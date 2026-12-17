@@ -1,0 +1,1252 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\CSAT}{\mbox{\textup{CircuitSAT}}}
+\newcommand{\SSAT}{\mbox{\textup{\#SAT}}}
+\newcommand{\Ostar}{O^{*}}
+\newcommand{\fo}{\operatorname{fo}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\eqdef}{\coloneqq}
+
+\title{Breaking the $3n$ Barrier for Unrestricted Full-$B_2$ \CSAT{} and Exact Deterministic Poly-Space \SSAT{} for Bounded and Growing AND-Depth}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study satisfiability and model counting for Boolean circuits over the full binary basis $B_2$ (all sixteen fan-in-two gates, unbounded fan-out).
+
+\emph{Part I.} We give a deterministic polynomial-space algorithm that decides satisfiability of $n$-input $B_2$-circuits with at most $cn$ gates in time $2^{(1-\varepsilon_c)n}\poly(n)$ for every constant $c<73/24\approx 3.04167$. To our knowledge this is the first algorithm that beats exhaustive search for unrestricted $B_2$-circuits of size $cn$ with $c\ge 3$; the previous frontier was the $(3-\epsilon)n$ counting algorithm of Golovnev, Kulikov, Smal and Tamaki. The algorithm is a measure-and-conquer branching procedure with potential $H=s+eX-aL$, certified by an explicit system of $28$ branching vectors and an exact second-order rational certificate that is uniform in the distance to the threshold. It uses no fast matrix multiplication. Along the way we prove a general root-transfer theorem: every algorithm that decides satisfiability of circuits with at most $\mu n$ nonlinear gates in time $2^{(1-\delta)n}$ extends to all circuits with at most $cn$ gates, for every $c<(70+3\mu)/24$, again with an exponential saving. Under explicitly stated hypotheses on such root solvers, this gives $c<1855879/600000\approx 3.09313$ (deterministic, exponential space) and $c<19/6$ (randomized, polynomial space). We prove these two bounds only conditionally.
+
+\emph{Part II.} For circuits with $M$ nonlinear gates, unboundedly many XOR gates, arbitrary skip wires and AND-depth at most $d$, we count satisfying assignments exactly, deterministically, in polynomial space and time $2^{\frac{2^d-2}{2^d-1}M}\poly(n+s)$. The bound holds uniformly for all $d$, including growing depths $d\le c\log_2\log_2 M$. We also prove the following.
+\begin{itemize}[nosep]
+\item A sharp degree lemma for $2$-adic partial sums of low-degree polynomials, giving black-box exact counting in time $2^{h_D n}\poly(n)$ with $h_D<1-\frac1{2D}$.
+\item Improved bounds for mixed AND-depth-$2$ circuits.
+\item An $O(n^3)$ shortest-cycle pin-cover theorem, together with a matching barrier.
+\item A SETH barrier at AND-depth $\log_2 n+O(1)$.
+\end{itemize}
+All numerical claims are checked by an accompanying exact, float-free verification script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{Circuit satisfiability beyond brute force.}
+Let $C$ be a Boolean circuit with $n$ inputs and $s$ fan-in-two gates over the full binary basis $B_2$; fan-out is unbounded. Deciding whether $C$ is satisfiable (\CSAT) is the canonical problem for which no algorithm much faster than $2^n$ is expected when $s$ is a large polynomial. For circuits of \emph{linear} size, however, savings are possible. The study of such savings is tied to gate elimination, the technique behind every known explicit lower bound for unrestricted circuits, and to the algorithmic method of Williams~\cite{Wil13}.
+
+For $B_2$-circuits of size $s=cn$, the best previous results are the following.
+\begin{itemize}[nosep]
+\item Nurk~\cite{Nur09} decides satisfiability in time $2^{0.4058 s}$ and Savinov~\cite{Sav14} in time $2^{0.389667 s}$. These beat $2^n$ only for $c<2.4643$ and $c<2.5663$ respectively.
+\item Chen and Kabanets~\cite{CK16} count satisfying assignments of $B_2$-circuits of size $s<2.5n$ in time $2^{n-\Omega((2.5n-s)^2/n)}$, and of De Morgan circuits of size $s<3n$ in time $2^{n-\Omega((3n-s)^2/n)}$.
+\item Golovnev, Kulikov, Smal and Tamaki~\cite{GKST18} built a general gate-elimination framework yielding \SSAT{} algorithms. In particular they count satisfying assignments of $B_2$-circuits of size at most $(3-\epsilon)n$, for instance $2.99n$, in time $(2-\delta(\epsilon))^n$~\cite[Remark~2]{GKST18}.
+\end{itemize}
+Hence $3n$ has been a natural barrier for unrestricted $B_2$-circuits for a decade. The best explicit lower bounds are $(3+\frac1{86})n$~\cite{FGHK16} and $3.1n-o(n)$~\cite{LY22}; these lie just above it.
+
+\paragraph{Main result of Part I.}
+We break this barrier for the \emph{decision} problem.
+
+\begin{theorem}[Main theorem, informal; see Theorem~\ref{thm:main}]\label{thm:intro-main}
+For every constant $c<73/24=3+\frac1{24}$ there is $\varepsilon_c>0$ and a deterministic polynomial-space algorithm that decides satisfiability of every $n$-input $B_2$-circuit of size at most $cn$ in time $2^{(1-\varepsilon_c)n}\poly(n)$. One may take $\varepsilon_c=1/(5760000\,C^2)$ for any integer $C\ge 4$ with $C(73-24c)\ge5$. No fast matrix multiplication is used.
+\end{theorem}
+
+We stress two points of scope.
+\begin{itemize}[nosep]
+\item Our algorithm decides \emph{existence} of a satisfying assignment, whereas~\cite{GKST18} counts. Some branching steps are \emph{saving projections}: they keep a subset of partial assignments that is guaranteed to contain a witness whenever one exists, but they discard others.
+\item The satisfiability-preserving compiler of Corollary~\ref{cor:compiler} produces circuits of \emph{polynomial} size with $\lfloor(1-\varepsilon_c)n\rfloor$ free inputs. The word ``linear'' refers only to the size of the \emph{input} circuits.
+\end{itemize}
+
+The algorithm is a branching procedure analysed with the potential
+\[
+H=s+eX-aL,\qquad (a,e,\tau)=\Bigl(\tfrac23,\tfrac17,\tfrac{10}{3}\Bigr),
+\]
+where $X$ is the number of XOR-type gates and $L$ the number of inputs of degree one. The measure is $2^nR^{21(H-\tau n)}S^n$ with $R,S$ slightly larger than $1$. Every branching step of the case analysis lands on one of $28$ explicit branching vectors (Table~\ref{tab:vectors}). Ten of them are tight to first order, so we certify them with an exact second-order rational inequality. This inequality (Lemma~\ref{lem:uniform}) is uniform in the distance $73/24-c$, and we also check it in exact arithmetic at the endpoints $C=4$ and $C=10^9$. The case analysis contains several delicate configurations. For each we give explicit arguments, namely the \emph{guarded shared-parent rule}, the \emph{sole-successor extra deletion}, the \emph{swap guard $c_B=c_A$}, the \emph{acyclicity argument when the second successor is the successor of $A$}, and the tight vector $(3-a,\,5-a)$. Without them the case analysis would fail; Sections~\ref{sec:cleanup} and~\ref{sec:branch} give counterexamples to the naive versions.
+
+\paragraph{A root-transfer theorem.}
+Both the threshold and the analysis are governed by the number $M$ of nonlinear (AND-type) gates at the root. We prove (Theorem~\ref{thm:transfer}) that whenever circuits with at most $\mu_0 n$ nonlinear gates admit $2^{(1-\delta)n}$-time satisfiability algorithms, all circuits with at most $cn$ gates do too, for $c<(70+3\mu_0)/24$. The proof of Theorem~\ref{thm:intro-main} instantiates this with the elementary $2^M$ affine-flat algorithm at $\mu_0\uparrow 1$. Two further instantiations rest on root solvers that we do \emph{not} prove here; we state them as conditional corollaries (Corollary~\ref{cor:conditional}).
+\begin{itemize}[nosep]
+\item A deterministic exponential-space solver for $M\le 1.41172\,n$ in time $\Ostar(2^{0.708351 M})$ (based on fast Walsh--Hadamard evaluation and fast rectangular matrix multiplication) would give $c<1855879/600000\approx 3.09313$.
+\item A randomized polynomial-space solver for $M<2n$ in time $\Ostar(2^{M/2})$ (based on $2$-adic evaluation of degree-two exponential sums at linear-tail leaves) would give $c<19/6\approx3.16667$.
+\end{itemize}
+
+\paragraph{Part II: exact counting parameterized by nonlinear gates.}
+Write $M$ for the number of nonlinear gates of a circuit that may contain any number of XOR gates. Exhaustive guessing of one operand of every nonlinear gate gives an $\Ostar(2^M)$ algorithm~\cite{ST13}. For AND-depth one the output is a quadratic polynomial over $\F_2$, and its zeros can be counted in $O(n^3)$ time by the theorem of Ehrenfeucht and Karpinski~\cite[Thm.~3]{EK90}. We prove:
+
+\begin{theorem}[see Theorem~\ref{thm:depthd}]\label{thm:intro-depthd}
+Let $C$ be a circuit with $n$ inputs, $M$ nonlinear gates, any number of XOR and degenerate gates, arbitrary skip wires and AND-depth at most $d\ge1$. Then $\SSAT(C)$ can be computed deterministically in time $2^{\frac{2^d-2}{2^d-1}M}\poly(n+s)$ and polynomial space. The search uses $O((n+M)^2)$ bits of stack. The polynomial factor does not depend on $d$, so the bound also holds for growing depth: for $d\le c\log_2\log_2 M$ the saving is at least $M/((\log_2 M)^c-1)$ bits.
+\end{theorem}
+
+The case $d=1$ is exactly~\cite[Thm.~3]{EK90}. For \emph{decision}, the classical Reed--Muller distance bound already gives a deterministic polynomial-time algorithm for every fixed $d$ (Remark~\ref{rem:rm}). The new content of Theorem~\ref{thm:intro-depthd} is \emph{exact counting} in \emph{deterministic polynomial space}, \emph{parameterized by $M$}. Algorithms for counting solutions of polynomial systems over $\F_2$~\cite{LPTWY17,BKW19,Din21} use exponential space and are parameterized by $n$. Section~\ref{sec:depthd} also states the resulting \CSAT{} thresholds $149/48$, $49/16$ and $1025/336$ for input circuits of AND-depth at most $2,3,4$, together with their (limited) significance.
+
+We complement this with three further results.
+\begin{itemize}[nosep]
+\item A \emph{sharp degree lemma} for $2$-adic partial sums of degree-$D$ polynomials. It yields a black-box exact counter running in time $2^{h_D n}\poly(n)$ with $h_D=(D-1)\log_2 r_D<1-\frac1{2D}$, where $r_D^D=1+r_D$. The saving is superpolynomial whenever $D=n/\omega(\log n)$ (Theorem~\ref{thm:mod2t}).
+\item Exact polynomial-space counting in time $\Ostar(2^{M/2})$ for unmixed AND-depth-$2$ circuits and $\Ostar(2^{0.61315M})$ for semi-mixed ones. With these we prove an $O(n^3)$ shortest-cycle \emph{pin-cover theorem} for $m_1\le n$ first-layer gates, and show that it fails at $m_1=n+1$ (Section~\ref{sec:mixed}).
+\item A SETH barrier: no $\Ostar(2^{(1-\delta)n})$ algorithm exists for linear-size circuits of AND-depth $\log_2 n+O(1)$ unless SETH fails (Theorem~\ref{thm:seth}).
+\end{itemize}
+
+\paragraph{What we do not claim.}
+\begin{itemize}[nosep]
+\item Our algorithms do not yield new circuit lower bounds. Williams' connection~\cite{Wil13} requires savings for circuits considerably larger than those being lower-bounded, and an easy-witness argument for the relevant class.
+\item The status of the corresponding lower-bound questions is as follows. Near-maximum circuit lower bounds $2^n/n$-type are known for $\Sigma_3^{E}\cap\Pi_3^{E}$~\cite{Kan82}, for $\Delta_3^{E}=\mathrm{E}^{\Sigma_2^P}$~\cite{MVW99}, and for $\Sigma_2^{E}\cap\Pi_2^E$ and $\mathrm{S}_2^E$~\cite{CHR24,Li24}. Proving $\mathrm{E}^{\mathrm{NP}}\not\subset\mathrm{SIZE}(2^n/(2n))$ remains \emph{open}, as does even a superlinear lower bound for $\mathrm{E}^{\mathrm{NP}}$.
+\item We do not claim a gate-count exponent of the form $2^{\gamma s}$ improving~\cite{Nur09,Sav14}.
+\end{itemize}
+
+\paragraph{Organization.}
+Section~\ref{sec:prelim} fixes notation. Part~I (Sections~\ref{sec:measure}--\ref{sec:main}) proves Theorem~\ref{thm:intro-main}, the transfer theorem and its corollaries. Part~II (Sections~\ref{sec:depthd}--\ref{sec:seth}) proves the counting results.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Circuits.}
+A \emph{circuit} is a directed acyclic multigraph. Its sources are the \emph{inputs} $x_1,\dots,x_n$. Every other node is a \emph{gate} with two ordered incoming wires, labelled by a function $f\in B_2=\{f:\{0,1\}^2\to\{0,1\}\}$. One node is the \emph{output}. The \emph{size} $s$ is the number of gates. The \emph{degree} $\deg(v)$ of a node is the number of wires leaving it, counting parallel wires separately. For a gate it is also called its \emph{fan-out} $\fo(v)$. Wires are \emph{signed}: negations are absorbed into the gate functions, so we may freely negate any signal. An input of degree one is \emph{private}; a gate of fan-out one is \emph{private}.
+
+\paragraph{Gate types.}
+A function $f\in B_2$ of operands $u,v$ is
+\begin{itemize}[nosep]
+\item \emph{degenerate} if it depends on at most one operand (six functions);
+\item \emph{XOR-type} if $f=u\oplus v\oplus\gamma$ (two functions);
+\item \emph{AND-type} if $f=(u\oplus\alpha)(v\oplus\beta)\oplus\gamma$ (eight functions).
+\end{itemize}
+Every non-degenerate function is of exactly one of the two latter types. We write $X$ and $M$ for the numbers of XOR-type and AND-type gates; AND-type gates are also called \emph{nonlinear}. For an AND-type gate $G=(u\oplus\alpha)(v\oplus\beta)\oplus\gamma$, the value $u=\alpha$ is \emph{controlling}: it forces $G\equiv\gamma$. The value $u=\alpha\oplus1$ is \emph{neutral}: it makes $G$ a signed copy of $v$. We write $c_G(u)\eqdef\alpha$. Two AND-type gates sharing an operand $p$ are \emph{controlled together} if $c_{G_1}(p)=c_{G_2}(p)$. After renaming literals we often orient a gate as $G=uv$, so that both controlling values are $0$.
+
+\paragraph{Affine forms and AND-depth.}
+Every signal of a circuit is an affine function over $\F_2$ of the inputs and of the outputs of its AND-type gates; this is obtained by substituting XOR-type and degenerate gates. The \emph{AND-depth} of a circuit is the maximum number of AND-type gates on a directed path.
+
+\paragraph{Satisfiability-preserving steps.}
+A \emph{restriction} replaces one input either by a constant or by an affine function, over $\F_2$, of signals that do not depend on that input; the latter is a \emph{substitution}. Both \emph{eliminate} one input. A list of (sequences of) restrictions $\rho_1,\dots,\rho_k$ is \emph{sound} for $C$ if $C$ is satisfiable exactly when some $C|_{\rho_i}$ is satisfiable. It is \emph{complete} if moreover every assignment of $C$ is represented in exactly one $C|_{\rho_i}$. Sound lists that are not complete are called \emph{saving projections}. All saving projections we use have at most $16$ members, each fixing at most $5$ inputs.
+
+\part*{Part I: Unrestricted $B_2$ satisfiability beyond $3n$}
+\addcontentsline{toc}{part}{Part I: Unrestricted $B_2$ satisfiability beyond $3n$}
+
+\section{The potential, the measure and the uniform certificate}\label{sec:measure}
+
+\paragraph{Weights.}
+Throughout Part~I we fix
+\begin{equation}\label{eq:weights}
+a=\frac23,\qquad e=\frac17,\qquad \tau=\frac{10}{3},\qquad H\eqdef s+eX-aL,
+\end{equation}
+where $L$ is the number of private inputs. With the common denominator $21$ we have $21a=14$, $21e=3$ and $21\tau=70$. The weights satisfy
+\begin{equation}\label{eq:sideconds}
+a+2e=\tfrac{20}{21}<1,\qquad 5a=\tfrac{10}{3}<4,\qquad H\ge -aL\ge -an .
+\end{equation}
+
+\paragraph{Measure.}
+Fix an integer $C\ge 4$ and put
+\begin{equation}\label{eq:RS}
+m=600,\quad K=4m^2=1440000,\quad P=4CK,\quad R=1+\frac1P,\quad S=1+\frac{K}{P^2},
+\end{equation}
+\begin{equation}\label{eq:measure}
+\Phi(\mathcal{C})\eqdef 2^{n}R^{21(H-\tau n)}S^{n}.
+\end{equation}
+If an outcome eliminates $d$ inputs and lowers $H$ by $g$ (the \emph{drop}), then the measure is multiplied by
+\begin{equation}\label{eq:mass}
+2^{-d}R^{W}S^{-d},\qquad W\eqdef 70d-21g\in\Z .
+\end{equation}
+For a list of outcomes $(d_i,g_i)_i$ (a \emph{branching vector}) the \emph{mass} is $\sum_i2^{-d_i}R^{W_i}S^{-d_i}$. A vector is \emph{full} if $\sum_i2^{-d_i}=1$. It is \emph{first-order valid} if moreover
+\begin{equation}\label{eq:firstorder}
+\sum_i 2^{-d_i}\bigl(\tau d_i-g_i\bigr)\le 0 ,\qquad\text{equivalently}\qquad \sum_i2^{-d_i}W_i\le 0 .
+\end{equation}
+A vector $(d_i,g_i')$ \emph{dominates} $(d_i,g_i)$ if $g_i'\ge g_i$ for all $i$; dominating vectors have smaller mass.
+
+\begin{lemma}[Basic bounds]\label{lem:basic}
+For every integer $C\ge4$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $R^{84}<5/4$, $R^{210}<2$, $R^{434}<32/31$ and $S^5<2$.
+\item $\Phi(\mathcal{C})\ge(8/5)^n\ge1$ for every circuit $\mathcal{C}$, and $\Phi(\mathcal{C})>2^{7}$ when $n\ge 21$.
+\item Deleting an unused input multiplies $\Phi$ by $2^{-1}R^{70}S^{-1}<1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For an integer $0\le V\le P/2$ the binomial theorem gives
+\[
+R^V=\sum_{j\ge0}\binom{V}{j}P^{-j}\le 1+\frac VP+\sum_{j\ge2}\Bigl(\frac VP\Bigr)^j\le 1+\frac VP+\frac{2V^2}{P^2}.
+\]
+Since $P\ge 16K>2^{24}$, part (a) follows; also $S^5\le 1+10K/P^2<2$. For (b), by \eqref{eq:sideconds} we have $21(H-\tau n)\ge-21(a+\tau)n=-84n$. Hence $\Phi\ge(2R^{-84})^n\ge(8/5)^n$, and $(8/5)^{21}>2^7$ (checked in exact arithmetic). Part (c) follows from $R^{70}<2$.
+\end{proof}
+
+\begin{lemma}[Uniform second-order certificate]\label{lem:uniform}
+Let $C\ge4$ be an integer and let $(d_i,g_i)$ be a full, first-order valid vector with $d_i\ge1$ and integral exponents $W_i$ satisfying $\max_iW_i-\min_iW_i\le m$. Then its mass is less than $1$. Moreover, every list with $\sum_i2^{-d_i}\le 31/32$, $1\le d_i\le5$ and $g_i\ge-4$ has mass less than $1$.
+\end{lemma}
+
+\begin{proof}
+Write $w_i=2^{-d_i}$, $h=\max(0,-\min_iW_i)$ and $V_i=W_i+h\in[0,m]$. By the estimate in the proof of Lemma~\ref{lem:basic},
+\[
+\sum_iw_iR^{V_i}\le 1+\frac{\sum_iw_iW_i+h}{P}+\frac{2m^2}{P^2}\le 1+\frac hP+\frac{2m^2}{P^2}\le R^{h}\Bigl(1+\frac{2m^2}{P^2}\Bigr),
+\]
+using \eqref{eq:firstorder} and $R^h\ge1+h/P$. Dividing by $R^h$ and using $S^{-d_i}\le S^{-1}$ gives mass at most $(1+2m^2/P^2)/(1+K/P^2)<1$, because $K=4m^2>2m^2$. For the second statement, $W_i=70d_i-21g_i\le 350+84=434$. Hence the mass is at most $\frac{31}{32}R^{434}<1$ by Lemma~\ref{lem:basic}(a).
+\end{proof}
+
+The verification script evaluates the \emph{exact} masses $\sum_i2^{-d_i}R^{W_i}S^{-d_i}$ of all vectors of Table~\ref{tab:vectors} as rational numbers at the two endpoints $C=4$ and $C=10^9$, and confirms that each is below $1$. This is an independent check of Lemma~\ref{lem:uniform}. The proof above covers every $C\ge4$.
+
+\paragraph{Leaves and terminal outcomes.}
+The algorithm is a depth-first search. At a node $\mathcal{C}$ it applies cleanup rules (Section~\ref{sec:cleanup}); each of them does not increase $\Phi$. It then either stops or applies a \emph{move}: a sound list of outcomes, each eliminating $d_i\ge1$ inputs. An outcome is \emph{terminal} if the resulting circuit is decided immediately, namely
+\begin{itemize}[nosep]
+\item its output is constant, or an affine function of the inputs, or an AND-type gate of two affine functions of the inputs, which is solved by at most four Gaussian eliminations; or
+\item it has at most $20$ inputs.
+\end{itemize}
+
+\begin{lemma}[Leaf bound]\label{lem:leaves}
+Suppose that at every node with $n\ge21$ the chosen move satisfies $\sum_i\mu_i\le1$, where
+\begin{itemize}[nosep]
+\item $\mu_i=2^{-d_i}R^{W_i}S^{-d_i}$ for a non-terminal outcome with true parameters dominating $(d_i,g_i)$, and
+\item $\mu_i$ is the same expression for an arbitrary \emph{charge} $(d_i,g_i)$ with $1\le d_i\le5$ and $-4\le g_i\le10$ for a terminal outcome.
+\end{itemize}
+Then the search tree has at most $\Phi(\mathcal{C}_{\rm root})$ leaves.
+\end{lemma}
+
+\begin{proof}
+By induction on the tree, every node $\mathcal{C}$ has at most $\Phi(\mathcal{C})$ leaves below it. A leaf satisfies this because $\Phi\ge1$. A non-terminal child has measure at most $\mu_i\Phi(\mathcal{C})$, since larger $d$ or larger $g$ only decrease~\eqref{eq:mass}, and cleanup does not increase $\Phi$. A terminal child contributes one leaf. Since $W_i\ge70-210$, Lemma~\ref{lem:basic} gives $\mu_i\ge2^{-5}R^{-210}S^{-5}>2^{-7}$, so a terminal child also contributes at most $\mu_i\Phi(\mathcal C)$ leaves when $\Phi(\mathcal{C})>2^7$.
+\end{proof}
+
+\paragraph{The 28 branching vectors.}
+Table~\ref{tab:vectors} lists every branching vector used by the case analysis of Section~\ref{sec:branch}. The drops are written in terms of $a,e$; for instance, $(3-a,\,5-a)$ means two outcomes, each fixing one input, with drops $3-a$ and $5-a$. Vectors $1$--$17$, $27$ and $28$ consist of two outcomes with $d=1$, so~\eqref{eq:firstorder} reads $g_1+g_2\ge 20/3$. Vectors $18$--$21$ and $23$--$26$ have outcomes with $(d_1,d_2,d_3)=(1,2,2)$, and \eqref{eq:firstorder} reads $2g_1+g_2+g_3\ge 20$. Vector $22$ has four outcomes with $d=2$. The column $F$ records the exact value of $\sum_i2^{-d_i}(\tau d_i-g_i)$. Ten vectors are tight ($F=0$):
+\begin{itemize}[nosep]
+\item the five vectors of the private-input family ($6+a=20/3$);
+\item the four vectors $(4-a,4-a)$, $(3,5-2a)$, $(2,6-2a)$, $(3-a,5-a)$ of the family with eight deletions and two possible losses;
+\item the three-outcome vector $18$.
+\end{itemize}
+Being tight, they have no first-order slack and need the second-order Lemma~\ref{lem:uniform}. As vectors in the variables $a,e$ the $28$ rows are pairwise distinct. At the chosen weights rows $10$ and $16$ coincide numerically, as do rows $11$ and $14$; all other rows are numerically distinct. In particular vector $28$, $(3-a,\,5-a)$, has integer exponents $W=(+21,-21)$, a multiset not shared by any other vector, so it must be certified separately. All integer exponents satisfy $-64\le W_i\le 50$, so Lemma~\ref{lem:uniform} applies with $m=600$. The two-outcome vector $(4,\,4-2a)$, which also occurs below, has the same exponent multiset $\{-14,+14\}$ as vector $15$ and is certified with it.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+\# & outcomes $(d,g)$ & $F$ & produced in \\
+\midrule
+1 & $(1,4),(1,4)$ & $-2/3$ & Lem.~\ref{lem:highdeg}(a), Lem.~\ref{lem:query}, \S\ref{sec:K} \\
+2 & $(1,2),(1,5)$ & $-1/6$ & Prop.~\ref{prop:twoxor}, \S\ref{sec:K} \\
+3 & $(1,3),(1,4)$ & $-1/6$ & Prop.~\ref{prop:twoxor} ($C$ feeds $J$) \\
+4 & $(1,3+a),(1,4-a)$ & $-1/6$ & Rem.~\ref{rem:conservative} \\
+5 & $(1,2),(1,5+e)$ & $-5/21$ & Props.~\ref{prop:firstxor}, \ref{prop:Band} \\
+6 & $(1,3),(1,4+e)$ & $-5/21$ & Prop.~\ref{prop:Band} \\
+7 & $(1,2),(1,5+2e)$ & $-13/42$ & Prop.~\ref{prop:firstxor} \\
+8 & $(1,3+2e),(1,4+2e-a)$ & $-5/42$ & Lem.~\ref{lem:highdeg}(c), Lem.~\ref{lem:query} \\
+9 & $(1,4-a),(1,4-a)$ & $0$ & Lem.~\ref{lem:highdeg}(c), Lem.~\ref{lem:query}, Rem.~\ref{rem:conservative} \\
+10 & $(1,3),(1,5-2a)$ & $0$ & Lem.~\ref{lem:highdeg}(c), Lem.~\ref{lem:query}, Rem.~\ref{rem:conservative} \\
+11 & $(1,2),(1,6-2a)$ & $0$ & Rem.~\ref{rem:conservative} \\
+12 & $(1,1),(1,5+a)$ & $0$ & Rem.~\ref{rem:conservative} (private-input family) \\
+13 & $(1,1+a),(1,5)$ & $0$ & Rem.~\ref{rem:conservative} (private-input family) \\
+14 & $(1,2),(1,4+a)$ & $0$ & Props.~\ref{prop:firstxor}, \ref{prop:Band}, \ref{prop:twoxor} \\
+15 & $(1,2+a),(1,4)$ & $0$ & Rem.~\ref{rem:conservative}; also certifies $(4,4-2a)$ \\
+16 & $(1,3),(1,3+a)$ & $0$ & Prop.~\ref{prop:Band} \\
+17 & $(1,3+3e),(1,3+3e)$ & $-2/21$ & Lem.~\ref{lem:highdeg}(b), Lem.~\ref{lem:query} \\
+18 & $(1,4+3e),(2,5+4e),(2,5+4e)$ & $0$ & \S\ref{sec:K}, $K$ XOR, two XOR successors \\
+19 & $(1,4+3e),(2,5+3e),(2,6+3e-a)$ & $-1/84$ & \S\ref{sec:K}, $K$ XOR, AND and XOR successors \\
+20 & $(1,4+3e),(2,6+2e-a),(2,6+2e-a)$ & $-1/42$ & \S\ref{sec:K}, $K$ XOR, two AND successors \\
+21 & $(1,4+3e),(2,5+2e),(2,7+2e-2a)$ & $-1/42$ & \S\ref{sec:K}, $K$ XOR, two AND successors \\
+22 & $(2,6+4e),(2,9+5e),(2,5+2e),(2,6+3e)$ & $-1/3$ & alternative (not needed), \S\ref{sec:K} \\
+23 & $(1,4+3e),(2,6+2e),(2,6+2e)$ & $-5/14$ & \S\ref{sec:K}, $K$ XOR, fan-out $\ge3$ \\
+24 & $(1,4+2e),(2,4+2e),(2,8+4e-a)$ & $-4/21$ & \S\ref{sec:K}, $K$ AND of two products \\
+25 & $(1,5+3e),(2,5+3e),(2,7+4e)$ & $-27/28$ & \S\ref{sec:K}, $K$ AND of two products \\
+26 & $(1,4+3e),(2,4+2e),(2,7+4e)$ & $-5/28$ & \S\ref{sec:K}, $K$ AND of XOR sums \\
+27 & $(1,3),(1,5+e-2a)$ & $-1/14$ & Rem.~\ref{rem:conservative} ($C$ XOR) \\
+28 & $(1,3-a),(1,5-a)$ & $0$ & Rem.~\ref{rem:conservative} (tight, not dominated) \\
+\bottomrule
+\end{tabular}
+\caption{The $28$ branching vectors at $(a,e,\tau)=(2/3,1/7,10/3)$ and the places where they are produced. $F=\sum_i2^{-d_i}(\tau d_i-g_i)$.}
+\label{tab:vectors}
+\end{table}
+
+\begin{remark}[Optimality of the weights]\label{rem:lp}
+Three tight families determine the weights. Weighted AM--GM applied to $(4-a,4-a)$, to $(3,3+a)$ and to vector $18$ forces
+\[
+\tau\le4-a,\qquad \tau\le\frac{6+a}2,\qquad \tau-3\le\frac73e .
+\]
+The first two coincide exactly at $a=2/3$, $\tau=10/3$, and the third then requires $e\ge1/7$. Combined with the root bound of Section~\ref{sec:main} this gives the threshold $(70+3\mu_0)/24$. The previously used vector $(3,4-a)$ would force $\tau\le(7-a)/2<10/3$. The structural strengthenings of Section~\ref{sec:branch} are exactly what removes it.
+\end{remark}
+
+\section{Cleanup rules and structural lemmas}\label{sec:cleanup}
+
+Before each move the algorithm applies the following rules exhaustively. For each rule we state the change $\Delta H$ of the potential. Every rule decreases $s$ or $n$, so at most $s+n$ applications occur. Every rule preserves satisfiability in both directions, and witnesses can be recovered.
+
+\begin{enumerate}[label=(C\arabic*),leftmargin=3.2em]
+\item\label{r:unused} \emph{Unused inputs.} An input of degree $0$ is deleted; it is set arbitrarily. By Lemma~\ref{lem:basic}(c) this decreases $\Phi$.
+\item\label{r:degen} \emph{Constants, degenerate, dead and duplicate gates.} A gate computing a constant, or a signed copy of one operand (in particular a gate whose two operands coincide), is replaced accordingly; its outgoing wires are redirected with signs adjusted. A gate of fan-out $0$ other than the output is deleted. Two gates with the same operands computing the same function up to output negation are merged. Here $\Delta H\le-1+a<0$. Indeed one gate disappears. Inputs feeding it can only lose wires, except an operand $u$ that replaces it, which gains $\fo-1\ge0$ wires and may thereby leave $L$ (cost at most $a$). An input losing its last wire is removed by~\ref{r:unused}.
+\item\label{r:privxor} \emph{Private-XOR rule.} If an XOR-type gate $G=z\oplus u\oplus\gamma$ has a private input $z$, then $G$ is replaced by a fresh input $z'$ and $z$ is deleted. Since $u$ does not depend on $z$, any assignment is recovered by $z\eqdef z'\oplus u\oplus\gamma$. The input count is unchanged, $s$ and $X$ decrease by one, and $z$ leaves $L$. Hence $\Delta H\le-(1+e)+a=-\frac{10}{21}$.
+\item\label{r:shared} \emph{Guarded shared-parent rule.} Let $G$ have operands $p,u$ and let a successor $J$ of $G$ also read $p$. Then $J$ computes a function $J'(p,u)$. We apply the rule only in the three \emph{gate-decreasing} cases:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\fo(G)=1$: $J$ is recomputed by one gate (or a constant or wire) on $(p,u)$ and $G$ is deleted;
+\item $J'$ is degenerate (constant, $\pm p$ or $\pm u$): $J$ is replaced accordingly;
+\item $J'\equiv\pm G$: $J$ is replaced by $\pm G$.
+\end{enumerate}
+Here $\Delta H\le-1+a<0$. In (ii) and (iii) the gate $J$ disappears and no gate is created; only $u$ can leave $L$ (when $J'=\pm u$). In (i) $G$ disappears and $p$ loses a wire. Moreover $J'$ is never XOR-type, since $J'$ is constant on the half $p=c_G(p)$ if $G$ is AND-type and is degenerate or AND-type if $G$ is XOR-type; hence $X$ does not grow. Actually $\Delta H\le-1$ in case (i). Case (iii) cannot be dropped. Consider the window $A=xy$, $B=x\wedge w$, $C=y\vee B$, $S_A=A\vee C$, $S_C=C\wedge z_0$, where $z_0$ is private, $S_A$ has one further consumer and $S_C$ has two. Fixing $x$ has the vector $(4,\,3+a)$ with the full rule, but only $(4,\,2)$ without case (iii): on $x=1$ we have $S_A\equiv y\vee(y\vee w)\equiv C$, so case (iii) deletes $S_A$ and $y$ becomes private.
+\item\label{r:collapse} \emph{Three-gate collapse.} Let $G_1=G_1(K,u_1)$ and $G_2=G_2(K,u_2)$ be private AND-type gates, controlled together by $K$ with $c_{G_1}(K)=c_{G_2}(K)=\kappa$, whose common sole successor is $S=S(G_1,G_2)$. On $K=\kappa$ both $G_i$ are constant, so $S$ is a constant $c_0$. On $K=\kappa\oplus1$ each $G_i$ is a signed copy of $u_i$, so $S\equiv c_0\oplus h(u_1,u_2)$ for a function $h$ of the same type as $S$ or degenerate. Thus
+\begin{equation}\label{eq:collapse}
+S\equiv c_0\oplus\bigl([K=\kappa\oplus1]\wedge h(u_1,u_2)\bigr),
+\end{equation}
+and the three gates are replaced by at most two gates: $N=h(u_1,u_2)$ and the AND-type gate $[K=\kappa\oplus1]\wedge N\oplus c_0$. The gate count drops by one. No XOR-type gate is created that was not there ($N$ has the type of $S$). $K$ loses a wire and $u_1,u_2$ keep theirs or lose them. Hence $\Delta H\le-1$. (If $c_{G_1}(K)\ne c_{G_2}(K)$, then $S$ may be a multiplexer, which requires three gates. The verification script confirms this by enumerating all functions computable with two gates. Such configurations are handled by branching.)
+\item\label{r:cancel} \emph{Private XOR trees.} Call an AND-type gate, or an XOR-type gate of fan-out at least two (a \emph{branching XOR}), \emph{marked}. Below a marked gate, the private XOR-type gates form \emph{private XOR trees} whose leaves are inputs or marked gates. A node occurring twice among the leaves of one tree (including the tree rooted at a branching XOR) cancels: the tree is rebuilt without both occurrences. This removes at least one XOR gate, and the surviving leaves keep their degrees. Hence $\Delta H\le-(1+e)$.
+\item\label{r:enable} \emph{Enabled-value substitution and coincident forms.}
+\begin{itemize}[nosep]
+\item Suppose an AND-type gate $A=(y\oplus\alpha)(U\oplus\beta)\oplus\gamma$ has a bare input operand $y$ and a private XOR tree $U$ containing $y$ as a leaf. Then that leaf may be replaced by the constant $\alpha\oplus1$, because $A$ ignores $U$ when $y=\alpha$. This removes one XOR gate and $\Delta H\le-(1+e)$.
+\item Suppose the two operand trees of an AND-type gate compute affine forms of the inputs with equal linear parts. Then the gate is constant or a signed copy of one tree, and it is removed as in~\ref{r:degen}.
+\end{itemize}
+\end{enumerate}
+
+A circuit to which no rule applies is \emph{reduced}. Two \emph{saving rules} have the highest priority among moves.
+\begin{enumerate}[label=(S\arabic*),leftmargin=3.2em]
+\item\label{s:privand} If an AND-type gate $G$ has a private input $z$ and an input $y$ as operands, branch on $y=c_G(y)\oplus1$ ($d=1$) and on $y=c_G(y)$. In the second outcome $z$ becomes unused and is set to $0$ ($d=2$). The total $\sum2^{-d}$ is $\frac34$ and every drop is at least $-a\ge-4$, so Lemma~\ref{lem:uniform} applies.
+\item\label{s:outand} If the output is an AND-type gate with an input operand $y$, fix $y$. The controlling outcome is terminal and is charged $(5,-4)$; the other outcome is charged $(1,-4)$. The total $\frac1{32}+\frac12\le\frac{31}{32}$.
+\end{enumerate}
+In general, an outcome of a saving projection that fixes or substitutes at most $5$ inputs loses at most $5a<4$ of potential before cleanup. Hence every saving projection with $\sum2^{-d_i}\le\frac{31}{32}$ is charged $g=-4$ and is covered by Lemma~\ref{lem:uniform}.
+
+\paragraph{Accounting.}
+Consider an outcome and the set $D$ of gates it deletes.
+\begin{itemize}[nosep]
+\item A gate is deleted when it becomes constant, when it becomes a signed copy of an operand, or when it is absorbed by~\ref{r:privxor}.
+\item The degree of an input $v$ changes only when a gate reading $v$ is deleted. If that gate is replaced by a constant or by the other operand, $v$ loses a wire. If it is replaced by $\pm v$, $v$ gains $\fo-1$ wires.
+\end{itemize}
+Hence the drop $g$ of the outcome satisfies
+\begin{equation}\label{eq:accounting}
+g\;\ge\;|D|+e\,|D\cap\mathrm{XOR}|\;-\;a\,\ell\;+\;a\,j,
+\end{equation}
+where $\ell$ is the number of \emph{private} inputs read by gates of $D$, and $j$ is the number of inputs whose degree drops from $2$ to $1$ (they \emph{earn} $+a$). The fixed or substituted inputs themselves cost nothing beyond~$d$. In the analysis we always exhibit $D$ explicitly, and we say \emph{$0$ $L$-loss} when $\ell=0$.
+
+\begin{lemma}[Consumers of shared inputs]\label{lem:noprivate}
+In a reduced circuit to which~\ref{s:privand} does not apply, no XOR-type gate reads a private input, and no gate reads both a private input and an input. In particular, a consumer of an input of degree at least two has no private input as its other operand.
+\end{lemma}
+
+\begin{proof}
+This is immediate from~\ref{r:privxor} and~\ref{s:privand}.
+\end{proof}
+
+\begin{lemma}[Escape lemma]\label{lem:escape}
+In a reduced circuit, every AND-type gate $G$ that is not the output has, for each operand $p$ of $G$, a successor that does not read $p$.
+\end{lemma}
+
+\begin{proof}
+Let $u$ be the other operand. Every successor $J$ reading $p$ computes a function $J'(p,u)$. It is constant on $p=c_G(p)$, and on $p=c_G(p)\oplus1$ it is a constant or a signed copy of $u$. Up to output sign, the only such functions are
+\begin{itemize}[nosep]
+\item constants, and $\pm p$;
+\item $\pm G$;
+\item $\pm\widetilde G$, where $\widetilde G=[p=c_G(p)\oplus1]\wedge[u=c_G(u)]$ is the companion of $G$.
+\end{itemize}
+If $\fo(G)=1$, rule~\ref{r:shared}(i) applies. If some successor computes a degenerate function or $\pm G$, rule~\ref{r:shared}(ii) or (iii) applies. Otherwise all successors compute $\pm\widetilde G$ from the operands $(p,G)$, and two of them would be duplicates, so~\ref{r:degen} applies.
+\end{proof}
+
+\begin{lemma}[Constant propagation]\label{lem:propagate}
+In a non-terminal outcome, let $Y\neq\emptyset$ be the set of gates that become constant. Then every gate of $Y$, and every gate outside $Y$ with an operand in $Y$, is deleted. Every gate outside $Y$ with an operand in $Y$ has exactly one operand in $Y$ and becomes a signed wire. Every gate of $Y$ has a path to the output whose first gate outside $Y$ is such a gate.
+\end{lemma}
+
+\begin{proof}
+A gate with both operands constant is constant, hence in $Y$. Since dead gates were removed and the output is not constant, every gate of $Y$ has a path to the output. The path leaves $Y$ at a gate reading a member of $Y$.
+\end{proof}
+
+\paragraph{Parity queries.}
+Let $T$ be a private XOR tree, possibly including a branching XOR at its root, computing $\ell(z,\dots)=z\oplus\bigoplus_{j}\lambda_j\oplus\gamma$ with an input leaf $z$ of degree $2$. Call $z$ \emph{free} in $T$ if no other leaf $\lambda_j$ of $T$ is a descendant of $z$.
+\begin{itemize}[nosep]
+\item \emph{Querying} $T$ means branching on $T=\beta$ for $\beta\in\{0,1\}$. In each outcome the root of $T$ becomes the constant $\beta$ and the other use of $z$ is supplied by $\beta\oplus\bigoplus_j\lambda_j\oplus\gamma$, built with one XOR gate fewer.
+\item This is a complete pair of substitutions, each eliminating one input, and it is well defined because no $\lambda_j$ depends on $z$.
+\item It deletes one XOR gate net, together with everything that becomes constant downstream of the root.
+\item The leaves other than $z$ keep their degrees, and $z$ had degree $2$, so the query itself has $0$ $L$-loss.
+\end{itemize}
+A bare input of degree two is queried by fixing it. A branching XOR is \emph{queryable} if its tree has a free input leaf of degree $2$. Querying never increases the gate count. It may increase the AND-depth, because the substituted parity may contain outputs of AND-type gates; this is harmless because Part~I never uses depth below the root (Remark~\ref{rem:rootonly}).
+
+\section{The branching step}\label{sec:branch}
+
+We now show that every reduced, non-terminal circuit with $n\ge21$ admits a move whose vector dominates a row of Table~\ref{tab:vectors}, or which is a saving projection of total weight at most $31/32$. The moves are tried in the order of this section. Throughout, ``fixing $x$'' is the complete pair $x=0$, $x=1$. Drops are computed with~\eqref{eq:accounting}, listing the deleted gates explicitly.
+
+\subsection{High degrees and queryable branching XORs}
+
+\begin{lemma}[High-degree inputs]\label{lem:highdeg}
+Let $x$ be an input of degree at least $3$. Fixing $x$ has a vector dominating
+\begin{enumerate}[label=(\alph*),nosep]
+\item $(4,4)$ if $\deg(x)\ge4$;
+\item $(3+3e,\,3+3e)$ if $\deg(x)=3$ and all consumers of $x$ are XOR-type;
+\item one of $(3+2e,\,4+2e-a)$, $(4-a,\,4-a)$, $(3,\,5-2a)$ otherwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The consumers of $x$ are distinct gates (no gate reads $x$ twice, by~\ref{r:degen}). On either value of $x$ each consumer becomes constant or a signed wire and is deleted. By Lemma~\ref{lem:noprivate} no consumer reads a private input, and $x\notin L$. Hence $\ell=0$, which proves (a) and (b).
+
+For (c), let $G_1$ be an AND-type consumer and $\kappa_1=c_{G_1}(x)$. Fix an outcome $x=\kappa$, and let $Y$ be the set of gates that become constant. A consumer of $x$ that reads a gate of $Y$ has both operands constant, so it belongs to $Y$. Hence every gate outside $Y$ with an operand in $Y$ (an \emph{exit} gate) is \emph{not} a consumer of $x$. Gates of $Y$ that are not consumers of $x$ are deleted at no cost: if such a gate reads a private input, that input becomes unused. Each exit gate reads at most one private input.
+
+By Lemma~\ref{lem:escape}, $G_1$ has a successor not reading $x$; it is a gate of $Y$ or an exit gate. So the outcome $x=\kappa_1$ deletes a gate outside the three consumers, at cost at most $a$.
+\begin{itemize}[nosep]
+\item If the other two consumers are XOR-type, we obtain $(3+2e,\;4+2e-a)$.
+\item If a second consumer $G_2$ is AND-type with $\kappa_2\neq\kappa_1$, each outcome gains such a gate, giving $(4-a,4-a)$.
+\item If $\kappa_1=\kappa_2=\kappa$, we claim that $x=\kappa$ deletes at least two gates outside the consumers. Otherwise, by Lemma~\ref{lem:escape}, every successor of $G_1$ and of $G_2$ not reading $x$ is one and the same gate $F$. Then $F$ reads $G_1$ and $G_2$, so $F\in Y$. Since the outcome is non-terminal, Lemma~\ref{lem:propagate} yields a further exit gate.
+\end{itemize}
+Two such gates cost at most $2a$, giving $(3,5-2a)$.
+\end{proof}
+
+\begin{lemma}[Queryable branching XORs]\label{lem:query}
+Let $X_0$ be a queryable branching XOR, and suppose all inputs have degree at most $2$.
+\begin{itemize}[nosep]
+\item If some AND-type successor of $X_0$ reads a private input, querying $X_0$ is a saving projection.
+\item Otherwise querying $X_0$ has a vector dominating $(4,4)$ if $\fo(X_0)\ge3$, and $(3+3e,3+3e)$ if $X_0$ has two XOR-type successors.
+\item With two successors one of which is AND-type, the vector dominates one of $(3+2e,4+2e-a)$, $(4-a,4-a)$, $(3,5-2a)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Suppose an AND-type successor $F=F(X_0,z)$ has a private input $z$. Then the outcome $X_0=c_F(X_0)$ makes $z$ unused, so the query has $d=(1,2)$ and $\sum 2^{-d}=\frac34$. Otherwise both outcomes delete one XOR gate net and every successor of $X_0$, with $\ell=0$. The successors read no private input: XOR-type ones by~\ref{r:privxor}, AND-type ones by the first case. The remaining counts are those of Lemma~\ref{lem:highdeg}, with the three consumers replaced by the query XOR and the successors of $X_0$. The argument for exit gates applies verbatim, since a successor of the constant $X_0$ that reads a constant gate is itself constant.
+\end{proof}
+
+After these two lemmas, all inputs have degree $1$ or $2$ and no branching XOR is queryable.
+\begin{itemize}[nosep]
+\item Every \emph{first} marked gate (one with no marked predecessor) is AND-type. A first branching XOR has only input leaves; inputs are sources, so every leaf is free and the XOR is queryable.
+\item If there is no marked gate, the output is affine and the node is terminal.
+\end{itemize}
+
+\subsection{A first AND with an XOR-tree operand}
+
+Let $A$ be a first marked gate, with operand trees $T_1,T_2$. These are private XOR trees whose leaves are inputs; after~\ref{r:cancel} and~\ref{r:enable} each input occurs at most once per tree, and the two forms have distinct linear parts. Leaves inside XOR gates have degree $2$ (Lemma~\ref{lem:noprivate}).
+
+\begin{proposition}[First AND with an XOR-tree operand]\label{prop:firstxor}
+Suppose $A$ is not the output (that case is terminal) and at least one of $T_1,T_2$ contains an XOR gate. Then there is a saving projection, or a move with vector dominating $(2,5+2e)$, $(2,5+e)$ or $(2,4+a)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Saving cases.}
+\begin{enumerate}[label=(\roman*),nosep]
+\item If one operand is a bare private input $z$, query the other tree. Its controlling outcome makes $A$ constant and $z$ unused, so we get $d=(1,2)$.
+\item Suppose a successor $F$ of $A$ reads a private input $z$; then $F$ is AND-type. If $A$ has at most $4$ input leaves in total, enumerate all their assignments. Since $A$ takes both values, some assignment sets $A=c_F(A)$ and frees $z$. The total weight is at most $1-2^{-5}=\frac{31}{32}$.
+\end{enumerate}
+From now on assume neither applies.
+
+\emph{One bare input $y$ (necessarily of degree $2$) and a tree $U$ with at least one gate.} Then $y\notin U$ by~\ref{r:enable}. Fix $y$. Both outcomes delete $A$ and the other consumer $B$ of $y$, and $B$ reads no private input. On $y=c_A(y)$ the tree $U$ dies (it is private to $A$), and by Lemma~\ref{lem:escape} a successor $S_A$ of $A$ that does not read $y$ is deleted.
+
+Suppose first $|U|\ge2$. Then $U$ has at least three leaves $p_1,p_2,p_3$ of degree $2$, each losing its $U$-wire. If $S_A$ reads a private input, it reads no $p_i$; $B$ reads at most one $p_i$. So at least two leaves drop to degree $1$ or become unused, earning at least $2a$, which pays the possible loss $a$ at $S_A$. Hence we obtain $(2,\,5+2e)$.
+
+If $|U|=1$, say $U=p\oplus q$, then $A$ has three input leaves, so by (ii) no successor of $A$ reads a private input. On $y=c_A(y)$ we delete $A$, $B$, $U$ and $S_A$.
+\begin{itemize}[nosep]
+\item If $\fo(A)\ge2$, this gives $(2,5+e)$.
+\item Otherwise, if $p$ or $q$ keeps a single use, it earns $+a$, giving $(2,4+e+a)$.
+\item Otherwise the second uses of $p$ and $q$ are at $B$ and at $S_A$, one each. Then $y,p,q$ have no uses outside $\{A,U,B,S_A\}$, and only $B$ and $S_A$ leave this set. Keeping one assignment of $(y,p,q)$ for each attainable value of the pair $(B,S_A)$ is a saving projection with at most $4$ members fixing $3$ inputs.
+\end{itemize}
+
+\emph{Two trees with gates.} Query one tree, solving for a leaf that does not occur in the other tree. Such a leaf exists, since equal leaf sets mean equal linear parts. Choose the \emph{discarded} tree to have at least two gates if possible. Both outcomes delete the query XOR and $A$. The controlling outcome also deletes the discarded tree and $S_A$. With at least two discarded gates the leaf argument above, where now the queried leaf plays the role of $B$, gives $(2,5+2e)$.
+
+If both trees are single gates, then $A$ has at most four leaves, so successors of $A$ read no private input. Then:
+\begin{itemize}[nosep]
+\item $\fo(A)\ge2$ gives $(2,5+e)$;
+\item otherwise a leaf of the discarded tree keeps one use and earns $+a$, giving $(2+e,4+2e+a)$;
+\item or else, exactly as before, at most four representatives on three inputs give a saving projection.
+\end{itemize}
+\end{proof}
+
+\subsection{A first AND on two inputs with an AND-type consumer}
+
+Now let $A=xy$ (oriented, $c_A(x)=c_A(y)=0$) be a first marked gate on two inputs of degree $2$. Let $B$ and $C$ be the other consumers of $x$ and $y$.
+
+\paragraph{Preliminary reductions.}
+\begin{enumerate}[label=(P\arabic*),leftmargin=3em]
+\item\label{p:outxor} If $B$ (or $C$) is the output and XOR-type, the circuit is satisfiable. Set $y=0$; then $A$ is constant, and $B=x\oplus w$ can be set to $1$ through $x$, since $w$ does not depend on $x$ once $A$ is fixed.
+\item\label{p:BeqC} If $B=C$, the pair $(A,B)$ is a function of $(x,y)$ alone. Since $A=0$ on three points, it takes at most three values. One representative per value is a saving projection with three members fixing two inputs each.
+\item\label{p:succ} If $B$ (say) is a successor of $A$, then by the proof of Lemma~\ref{lem:escape}, $B$ computes a constant, $\pm x$, $\pm A$ or the companion $\pm\widetilde A$, as a function of $(x,y)$.
+\begin{itemize}[nosep]
+\item In the first three cases, or if $A$ is private to $B$, rule~\ref{r:shared} applies.
+\item In the last case we rewrite $B$ as an AND-type gate on $(x,y)$. This leaves $s$ and $L$ unchanged and does not increase $X$. Then $y$ has degree $3$, so Lemma~\ref{lem:highdeg} applies immediately; the combined move has the vector of that lemma.
+\end{itemize}
+\end{enumerate}
+Hence we may assume that $B\neq C$, that neither is a successor of $A$, and that neither is an output XOR.
+
+\emph{Private-input bookkeeping.}
+\begin{itemize}[nosep]
+\item $A$ and $B$ read no private input (Lemma~\ref{lem:noprivate}).
+\item Since $A$ has only two input leaves, Proposition~\ref{prop:firstxor}(ii) shows that no successor of $A$ reads a private input.
+\item For an AND-type $B$, a successor of $B$ that is an AND-type gate with a private input operand is called \emph{pendant}. A pendant successor is \emph{neutral} if the constant taken by $B$ on $x=c_B(x)$ is neutral for it. Any successor of $B$ that is not pendant reads no private input.
+\end{itemize}
+
+\begin{lemma}[Saving and knot-breaking projections]\label{lem:knots}
+Let $A=xy$ as above, and let all named private inputs be distinct inputs of degree $1$. Each of the following two-member lists is sound. Each has $d=(1,2)$ and total weight $\frac34$.
+\begin{enumerate}[label=(K\arabic*),leftmargin=3em]
+\item\label{k:saving} \emph{Private-successor saving.} $B=B(x,w)$ is AND-type, and \emph{every} successor of $B$ is a neutral pendant. List: $\{y=1\}$, $\{y=0,\ x=c_B(x)\}$.
+\item\label{k:xor} \emph{XOR knot-breaker.} $C=y\oplus B\oplus\gamma$, $B=B(x,w)$ is AND-type with $c_B(x)=0$, and every successor of $B$ other than $C$ is a neutral pendant. List: $\{x=0\}$, $\{x=1,\ y=1\}$.
+\item\label{k:and} \emph{AND knot-breaker.} $C=C(y,v)$ is AND-type, $B=B(x,C)$ with $c_B(x)=0$, and every successor of $C$ other than $B$ is an AND-type gate with a private input that is neutral for the constant taken by $C$ on $y=c_C(y)$. List: $\{x=1\}$, $\{x=0,\ y=c_C(y)\}$.
+\item\label{k:sym} \emph{Symmetric AND knot-breaker.} $C=C(y,B)$ is AND-type with $c_C(y)=0$, $B=B(x,w)$ is AND-type, and every successor of $B$ other than $C$ is a neutral pendant. List: $\{y=1\}$, $\{y=0,\ x=c_B(x)\}$.
+\end{enumerate}
+If any hypothesis is dropped, each list fails on some instance. The failing hypotheses are a degree-$2$ ``private'' input, a successor that is controlled rather than neutral, an extra non-pendant consumer, and mismatched controlling values. In particular, the list $\{x=0\},\{x=1,y=1\}$ is unsound when $B$ has a further non-pendant successor. This is shown by the circuit $A=xy$, $B=xw$, $C=y\oplus B$, $\mathrm{out}=\neg A\wedge B\wedge C$, whose unique satisfying assignment $(x,y,w)=(1,0,1)$ is missed.
+\end{lemma}
+
+\begin{proof}
+All four arguments are \emph{reproduction} arguments. Take any satisfying assignment that is not already covered by the list, and modify it inside the window so that every signal leaving the window keeps its value.
+
+\ref{k:saving}: An uncovered assignment has $y=0$, so $A=0$ regardless of $x$. Resetting $x$ to $c_B(x)$ changes only $B$, which becomes constant. Each pendant successor $F_i=F_i(B,z_i)$ is then a signed copy of $z_i$, and $z_i$ feeds only $F_i$, so choosing $z_i$ restores the old value of $F_i$.
+
+\ref{k:xor}: An uncovered assignment has $x=1$ and $y=0$, hence $A=0$. Setting $x=0$ keeps $A=0$ and makes $B$ constant. Then $C=y\oplus B\oplus\gamma$ is restored by choosing $y$ (whose only other use is $A$), and the pendants are restored through their private inputs.
+
+\ref{k:and}: An uncovered assignment has $x=0$, so $A=0$ and $B$ is constant (controlled by $x$) independently of $C$. Setting $y=c_C(y)$ keeps $A=0$ and makes $C$ constant. The successors of $C$ other than $B$ are restored through their private inputs, and $B$ is unaffected.
+
+\ref{k:sym} is~\ref{k:and} with the roles of $x$ and $y$ exchanged.
+
+The verification script checks all four lists in every context. For every assignment to the window inputs and to opaque external signals, it reproduces all outgoing signals from some member of the list. It does this for up to three pendant successors and all gate polarities. It also checks that each dropped hypothesis yields an unsound list, and that the displayed circuit has exactly one witness, which the naive list misses.
+\end{proof}
+
+\begin{proposition}[AND-type consumer]\label{prop:Band}
+Suppose $B$ or $C$ is AND-type, and call an AND-type one $B$. If both are AND-type and one reads the other, call the reading one $B$. Then there is a saving projection, or a move whose vector dominates one of $(2,5+e)$, $(3,4+e)$, $(2,4+a)$ or $(3,3+a)$.
+\end{proposition}
+
+\begin{proof}
+If a successor of $B$ is a pendant that is \emph{controlled} by the constant of $B$ on $x=c_B(x)$, fixing $x$ frees its private input; this is a saving projection. If all successors of $B$ are neutral pendants,~\ref{k:saving} applies. Hence $B$ has a non-pendant successor $F^*$, and $F^*$ reads no private input. The same holds for $C$ when $C$ is AND-type; call its non-pendant successor $G^*$. Write $S_A$ for a successor of $A$, which reads no private input.
+
+\emph{Case I: $C$ is XOR-type.}
+\begin{itemize}
+\item[(I.1)] \emph{$C$ reads $B$ and $c_B(x)=0$.} If every successor of $B$ other than $C$ is a neutral pendant, use~\ref{k:xor}. Otherwise $B$ has a non-pendant successor $F_2\ne C$. Fix $x$. On $x=1$ we delete $A\equiv y$ and $B\equiv\pm w$. On $x=0$, $A$ and $B$ are constant and $C\equiv\pm y$ is deleted; all successors of $A$ and $F_2$ are deleted too.
+\begin{itemize}[nosep]
+\item If $A$ has a successor different from $F_2$, the five gates $A,B,S_A,F_2,C$ are distinct, and we obtain $(2,\,5+e)$ with $\ell=0$.
+\item \emph{Acyclicity argument.} Otherwise $\fo(A)=1$ and the sole successor of $A$ is $S_A=F_2$, which reads $A$ and $B$. We claim $\fo(C)=1$. If $\fo(C)\ge2$, then $C$ is a branching XOR with leaves $y$ and $B$, and $y$ is free. A path from $y$ to $w$ would leave $y$ either through $A$, and hence through $S_A$, which is a descendant of $w$ (it reads $B=B(x,w)$), or through $C$, which also reads $B$. Both close a cycle. So $C$ would be queryable, contradicting the priority of Lemma~\ref{lem:query}.
+\end{itemize}
+Hence $\fo(C)=1$. On $x=0$ the gates $A,B,S_A,C$ are deleted and $y$, now a single wire into the successor of $C$, earns $+a$. This gives $(2,\,4+a+e)$.
+
+Without this argument the five-gate list double-counts. On the circuit $A=xy$, $B=xw$, $C=y\oplus B$, $S_A=A\wedge B$ with $\fo(C)=2$, the true vector is $(2,94/21)$, which fails. That configuration is, however, handled earlier, as a queryable branching XOR.
+\item[(I.2)] \emph{$C$ reads $B$ and $c_B(x)=1$.} On $x=0$ we delete $A,B,S_A$, and $y$, now private to $C$, absorbs $C$ by~\ref{r:privxor}. On $x=1$ we delete $A$, $B$ (constant) and $C\equiv\pm y$. This gives $(4+e,\,3+e)$.
+\item[(I.3)] \emph{$C$ does not read $B$.} Then $F^*\neq C$, and on $x=0$ the input $y$ absorbs $C$.
+\begin{itemize}[nosep]
+\item If $c_B(x)=1$, the outcome $x=1$ deletes $A,B,F^*$, giving $(4+e,\,3)$.
+\item If $c_B(x)=0$ and some $S_A\neq F^*$, the outcome $x=0$ deletes $A,B,S_A,F^*,C$, giving $(2,\,5+e)$.
+\item In the remaining configuration $\fo(A)=1$, and $S_A$ is the only non-pendant successor of $B$. If $B$ had no pendant successor, $A$ and $B$ would be private, controlled together and with common successor $S_A$, so~\ref{r:collapse} would have applied. Let $P_1$ be a neutral pendant of $B$. On $x=0$ the gates $A,B,S_A\in Y$ and $C$ are deleted and $P_1$ is deleted at cost $a$, for a drop of at least $5+e-a$. One more unit of $a$ is gained in each of the following sub-cases:
+\begin{itemize}[nosep]
+\item a second pendant, a second successor of $S_A$, or an exit gate of $S_A$ other than $C$ gives an extra deletion;
+\item if $C$ is the only exit of $S_A$ and $\fo(C)=1$, then $y$ earns $+a$;
+\item if $C$ is the only exit of $S_A$, $\fo(C)\ge2$ and $\fo(S_A)=1$, then on $x=1$ the gate $C$ reads $y$ and $S_A$, which reads $A\equiv y$. Either the private tree of $C$ cancels the two occurrences of $y$ by~\ref{r:cancel}, or rule~\ref{r:shared}(i) deletes $S_A$; in both cases $x=1$ deletes at least three gates.
+\end{itemize}
+In all sub-cases the vector dominates $(2,4+a)$ or $(3,4+e)$.
+\end{itemize}
+\end{itemize}
+
+\emph{Case II: $C$ is AND-type.} By the naming convention, $C$ does not read $B$; hence $F^*\neq C$ and $S_A\neq C$.
+\begin{itemize}
+\item[(II.a)] \emph{$c_B(x)\neq c_A(x)$.} Fix $x$.
+\begin{itemize}[nosep]
+\item On $x=0$: $A$ is constant, $B\equiv\pm w$ and $S_A$ are deleted, and $y$ keeps the single use $C$, earning $+a$. If $C$ is itself deleted, the gain is $1\ge a$; if it becomes constant, $y$ is freed.
+\item On $x=1$: $A\equiv y$, $B$ is constant, and $F^*$ is deleted.
+\end{itemize}
+The vector dominates $(3+a,\,3)$.
+\item[(II.b)] \emph{$c_B(x)=c_A(x)=0$, and some successor $S_A$ of $A$ differs from $F^*$.} On $x=0$ we delete $A,B,S_A,F^*$ with $\ell=0$, and $y$ earns $+a$ as in (II.a). On $x=1$ we delete $A$ and $B$. This gives $(2,\,4+a)$.
+\item[(II.c)] \emph{$c_B(x)=c_A(x)$, and the only successor of $A$ is the only non-pendant successor $S_A$ of $B$.} Here we branch on $y$ instead of $x$. This is the \emph{swap}, and it is used \emph{only} under the guard $c_B(x)=c_A(x)$. Since $S_A$ reads $A$ and $B$, it does not read $C$, so $S_A\neq G^*$.
+\begin{itemize}[nosep]
+\item If $c_C(y)\neq c_A(y)$, the analysis of (II.a) with the roles of $x$ and $y$ exchanged gives $(3+a,3)$.
+\item If $c_C(y)=c_A(y)$ and $C$ has a non-pendant successor other than $B$, the analysis of (II.b) gives $(2,4+a)$. On $y=0$ the input $x$ earns $+a$, or $B$, if it reads $C$, is deleted.
+\item Otherwise $B$ reads $C$, $B$ is the only non-pendant successor of $C$, and~\ref{k:and} applies.
+\end{itemize}
+\end{itemize}
+
+\emph{The swap guard is necessary.} Consider the circuit
+\[
+A=xy,\quad C=y\wedge v,\quad B=\neg x\wedge\neg C,\quad S_A=A\equiv B,\quad S_B=B\wedge z_0,
+\]
+where $\fo(B)=2$, $z_0$ is private, and $S_A$ and $S_B$ each have one further consumer. Here $c_B(x)\neq c_A(x)$. The unguarded rule ``swap whenever $S_A$ is the unique non-private successor of $B$'' would branch on $y$, with drops $(4+e,\,2)$ summing to $43/7<20/3$. The prescribed branch on $x$ passes.
+\end{proof}
+
+\begin{remark}[Conservative form of the count; the vector $(3-a,5-a)$]\label{rem:conservative}
+In an earlier, more conservative form of the argument one does not use non-pendant successors. When $A$ or $B$ has fan-out at least two, one instead counts $A$ and $B$ on both outcomes, one successor of $A$, two further successors of $A$ or $B$ that may each lose a private input, and the gate $C$, which is absorbed by $y$ or deleted on $x=c_A(x)$. This gives eight deletions with at most two losses, at least three on the outcome $x=c_A(x)$ and at least two on the other. All resulting distributions are certified in Table~\ref{tab:vectors}:
+\[
+(2,6-2a),\ (3,5-2a),\ (3-a,5-a),\ (4-a,4-a),\ (4,4-2a),\ (3,5+e-2a),
+\]
+together with the private-input family $(k_0,\,k_1+a)$ with $k_0+k_1=6$, which arises when one outcome earns $+a$. In particular the tight vector $(3-a,5-a)$ arises when one loss falls on each outcome. It is not dominated by any other row and is therefore certified separately as vector $28$. The analysis of Proposition~\ref{prop:Band} lands on stronger vectors; we keep the conservative rows so that both forms of the argument are covered by the certificate.
+\end{remark}
+
+\subsection{A first AND on two inputs with two XOR consumers}
+
+\begin{proposition}[Two XOR consumers]\label{prop:twoxor}
+Let $A=xy$, $B=x\oplus\cdots$ and $C=y\oplus T$ be as above, with $B,C$ XOR-type, and suppose the preliminary reductions do not apply. Then either there is a saving projection or a move whose vector dominates $(2,5)$, $(3,4)$ or $(2,4+a)$, or the following holds:
+\begin{equation}\label{eq:deferred}
+\parbox{0.8\linewidth}{\centering $\fo(A)=1$, and both $B$ and $C$ are non-queryable branching XORs\\ that depend on the sole successor $J$ of $A$.}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $x$. On $x=1$ we delete $A\equiv y$ and $B$, for a drop of $2+e$. On $x=0$ we delete $A$, $B$ and every successor of $A$; moreover $y$ becomes private to $C$ and absorbs it by~\ref{r:privxor}. No deleted gate reads a private input. If $\fo(A)\ge2$ this gives $(2+e,\,5+2e)$. Let now $J$ be the sole successor of $A$, and suppose $\fo(C)=1$.
+\begin{itemize}[nosep]
+\item \emph{$C$ feeds $B$.} The only signals leaving $\{A,C,B\}$ are $A$ and $B=x\oplus y\oplus T$ (up to sign), and $(x,y)\mapsto(xy,\,x\oplus y)$ takes three values. The three representatives $(1,1),(0,1),(0,0)$ form a saving projection. This holds even if $T$ depends on $A$, because $A$ is preserved.
+\item \emph{$C$ feeds $J$.} On $x=1$ we have $A\equiv y$, and $J$ becomes a function of $y$ and $T$. So $C$ and $J$ are replaced by one gate, giving $(3,4)$. Here $\ell=0$: the only inputs feeding $C$ and $J$ are $y$ and possibly $T$, and $T$ is not private by~\ref{r:privxor}.
+\item \emph{Sole-successor extra deletion.} Let $Q\notin\{B,J\}$ be the sole successor of $C$. If $Q$ is deleted on $x=0$, the outcome $x=0$ deletes $A,B,C,J,Q$. For instance, $Q$ is deleted when its other operand becomes constant, as when $Q$ reads $J$. The fresh input replacing $C$ is new, so no old private input is lost; this gives $(2,5)$.
+\item Otherwise $Q$ survives, and the fresh input standing for $C$ has the single use $Q$, earning $+a$. This gives $(2+e,\,4+2e+a)$.
+\end{itemize}
+The extra-deletion clause is necessary. Without it, the claim ``the fresh input is private'' fails, for instance when $Q=C\oplus J$ with $J=A\wedge j$, so that $Q$ collapses on $x=0$. With the clause, the count is correct in all cases.
+
+By symmetry the same applies if $\fo(B)=1$, branching on $y$. Hence both $B$ and $C$ are branching XORs. Since $B$ is not queryable, some leaf of its tree depends on $x$. The consumers of $x$ are $A$ and $B$, so that leaf is a descendant of $J$; similarly for $C$. This is~\eqref{eq:deferred}.
+\end{proof}
+
+\subsection{The earliest non-first marked gate}\label{sec:K}
+
+Suppose no move of the previous subsections applies. Then every first marked gate is a product $A_i=x_iy_i$ of two inputs of degree $2$ with $\fo(A_i)=1$. The other consumers $B_i$ (of $x_i$) and $C_i$ (of $y_i$) are branching XORs downstream of the successor of $A_i$. In particular non-first marked gates exist. Let $K$ be the earliest non-first marked gate in a fixed topological order. The leaves of the private XOR trees below $K$ are inputs and first products. We use freely that private XOR trees may be rearranged without changing the computed parity; this changes neither $s$, $X$ nor any degree.
+
+\begin{lemma}\label{lem:KnotB}
+If $K\in\{B_i,C_i\}$ for a first product $A_i$ below $K$, then fixing the other operand of $A_i$ has vector $(4,4)$. Otherwise no operand of a first product below $K$ occurs as a leaf below $K$.
+\end{lemma}
+
+\begin{proof}
+An operand $x_i$ occurring as a leaf below $K$ would feed a private XOR gate, but its consumer other than $A_i$ is the branching XOR $B_i$; hence $K=B_i$. Then $K=x_i\oplus A_i\oplus T$, and the tree of $K$ has $m\ge2$ XOR gates, since $B_i$ is not a successor of $A_i$. Fix $y_i$.
+\begin{itemize}[nosep]
+\item On $y_i=0$: $A_i=0$ and $C_i$ are deleted, and $x_i$ becomes private and absorbs the whole tree of $K$ (at least $4$ gates).
+\item On $y_i=1$: $A_i\equiv x_i$ cancels against the leaf $x_i$ by~\ref{r:cancel}, deleting $A_i$, $C_i$ and two XOR gates.
+\end{itemize}
+In both outcomes $\ell=0$.
+\end{proof}
+
+\paragraph{Case 1: $K$ is a branching XOR.}
+A leaf $z$ of the tree of $K$ that is an input would be free: by Lemma~\ref{lem:KnotB} it is not an operand of a first product below $K$, so no other leaf depends on it. Then $K$ would be queryable. Hence all leaves are first products $A_1,\dots,A_r$ with $r\ge2$. Write $K=A_1\oplus T_1$.
+\begin{itemize}
+\item[(1a)] \emph{$K$ feeds some $B_i$ or $C_i$}, say $B_1=x_1\oplus K$. Fix $y_1$.
+\begin{itemize}[nosep]
+\item On $y_1=0$ we delete $A_1$, $C_1$ and one XOR of the tree, and $x_1$ absorbs $B_1$.
+\item On $y_1=1$ we delete $A_1$ and $C_1$; rearranging the tree to $K=x_1\oplus T_1$, rule~\ref{r:shared}(ii) replaces $B_1$ by $\pm T_1$, and then $x_1$ absorbs $K$.
+\end{itemize}
+This gives $(4,4)$.
+\item[(1b)] \emph{An AND-type successor $F$ of $K$ reads a private input $z$.} Branch on $x_1=0$ ($d=1$). On $x_1=1$, $y_1$ becomes a free leaf of $K=y_1\oplus T_1$, since $C_1$ is downstream of $K$; query $K$. The outcome controlling $F$ frees $z$. The weights are $\frac12+\frac14+\frac18=\frac78$, a saving projection.
+\item[(1c)] \emph{Main move.} The successors of $K$ avoid all $B_i,C_i$ and read no private input. Branch on $x_i=0$ ($d=1$), and on $x_i=1$ query $K=y_i\oplus T_i$ ($d=2$ each).
+\begin{itemize}[nosep]
+\item On $x_i=0$ we delete $A_i$, $B_i$, $C_i$ (absorbed by $y_i$) and one XOR of the tree: $4+3e$.
+\item On $x_i=1,\ K=c$ we delete $A_i$, $B_i$ and the query XOR, and $K$ becomes constant, so all its successors are deleted: $3+2e$ plus the successors.
+\end{itemize}
+This gives:
+\begin{itemize}[nosep]
+\item $\fo(K)\ge3$: vector $23$.
+\item Two XOR successors: vector $18$ (tight; average drop $3+\frac73e$ per input).
+\item One AND successor $G$ and one XOR successor: on the value of $K$ controlling $G$, an escape successor $S_G$ of $G$ (Lemma~\ref{lem:escape}) is also deleted, at cost at most $a$. This gives vector $19$.
+\item Two AND successors $G_1,G_2$: if they are private, controlled together and have a common successor, then~\ref{r:collapse} applies. If they are controlled by opposite values, each controlling outcome gains an escape successor (vector $20$). If they are controlled together, the controlling outcome gains two further gates by the exit-gate argument of Lemma~\ref{lem:highdeg} (vector $21$).
+\end{itemize}
+In the last three items the extra gates must not be $B_i$, which is already deleted. Since $r\ge2$ and the $B_j$ are distinct, we choose the index $i$ so that the relevant escape successors differ from $B_i$. The only exceptional configuration is $r=2$ with the escape successors of $G_1,G_2$ exactly $B_1,B_2$. There we branch on $y_1$ instead of $x_1$. Then $C_1$ is deleted in place of $B_1$, and $B_1,B_2$ become genuine extra deletions; the counts are unchanged. Vector $22$ of Table~\ref{tab:vectors} certifies an alternative four-outcome treatment of this configuration and is not needed.
+\end{itemize}
+
+\paragraph{Case 2: $K$ is AND-type.}
+Let $T_L,T_R$ be its operand trees; at least one contains a first product.
+\begin{itemize}
+\item[(2a)] \emph{One side has an input leaf and the other contains a first product.}
+\begin{itemize}[nosep]
+\item If $T_L$ is a bare private input $z$, there are three possibilities. Querying $T_R$, if it has an input leaf, frees $z$. If $T_R$ is a single first product, Proposition~\ref{prop:firstxor}(ii) already applied. If $T_R=A_1\oplus\cdots\oplus A_r$ with $r\ge2$, the move of (1b) is a saving projection of weight $\frac78$.
+\item Otherwise let $T_L$ contain an input leaf $z$ of degree $2$, and let $T_R$ contain a first product $A'=x'y'$. Query $T_L$, or fix $z$ if it is bare. Both outcomes delete at least two gates. The controlling outcome discards $T_R$ and $A'$, and $x',y'$ become private and absorb $B',C'$. The gates $B'$ and $C'$ are distinct, and neither is the second consumer of $z$, because their other operands depend on $A'$ through $K$. This gives $(2,5)$ with $\ell=0$.
+\end{itemize}
+\item[(2b)] \emph{Both sides contain only first products, and $T_L=A_1\oplus T_1$ has $r\ge2$.} Branch on $x_1=0$, and on $x_1=1$ query $T_L$.
+\begin{itemize}[nosep]
+\item On $x_1=0$ we delete $A_1,B_1,C_1$ and one XOR: $4+3e$.
+\item On the neutral query value we delete $A_1,B_1$, one XOR and $K$: $4+2e$.
+\item On the controlling value we additionally delete $A'$ and the absorbed $B',C'$: $7+4e$.
+\end{itemize}
+This is vector $26$.
+\item[(2c)] \emph{$K=K(A,A')$ with $A=xy$, $A'=uv$.} The four inputs are distinct, and their other consumers $B_x,B_y,B_u,B_v$ are four distinct branching XORs downstream of $K$.
+\begin{itemize}[nosep]
+\item If $0$ at $A$ controls $K$, fixing $x$ deletes $A$ and $B_x$ on $x=1$. On $x=0$ it deletes $A$, $B_x$, $B_y$, $K$, $A'$, $B_u$ and $B_v$, giving $(2,7)$.
+\item Otherwise $1$ at $A$ (and at $A'$) controls $K$. Use the three outcomes $\{x=0\}$, $\{x=1,\ y=0\}$ and $\{x=y=1\}$. Let $Y_c$ be the set of those gates among $K$, $B_x$, $B_y$ that are constant on $x=y=1$.
+\begin{enumerate}[nosep]
+\item If $Y_c$ contains the output, $x=y=1$ is terminal and is charged as in vector $24$.
+\item If a gate of $Y_c$ has a successor $W\notin\{B_x,B_y,B_u,B_v\}$, then $x=y=1$ deletes $A$, $A'$, $K$, $B_x$, $B_y$, $B_u$, $B_v$ and $W$. The other two outcomes delete $A$, $K\equiv\pm A'$, $B_x$ and $B_y$. This gives vector $24$.
+\item If $Y_c=\{K\}$ and all successors of $K$ lie in $\{B_u,B_v\}$, then on the first two outcomes $K\equiv\pm uv$. The gates $A'$, $K$ and those of $B_u,B_v$ present collapse: three gates $A',B_u,B_v$ (one AND and two XOR) are replaced by two AND gates on $(u,v)$, using $u\oplus uv=u\wedge\neg v$ and $v\oplus uv=\neg u\wedge v$. If only $B_u$ is present, rule~\ref{r:shared}(i) applies. This gives at least $5+3e$ on both outcomes and $7+4e$ on $x=y=1$, which is vector $25$.
+\item Otherwise $Y_c\supsetneq\{K\}$ and every edge leaving $Y_c$ ends in $Y_c\cup\{B_u,B_v\}$. Then the region $\{A,A'\}\cup Y_c\cup\{B_u,B_v\}$ reads only $x,y,u,v$, and the outside sees only $B_u$, $B_v$ and at most one input wire. Hence $8$ assignments of $(x,y,u,v)$ realize all attainable outgoing tuples: a saving projection with weight $8\cdot2^{-4}=\frac12$.
+\end{enumerate}
+\end{itemize}
+\end{itemize}
+
+\subsection{Exhaustiveness}
+
+\begin{lemma}[Some move always applies]\label{lem:exhaustive}
+Let the circuit be reduced and non-terminal with $n\ge21$. Then one of the moves of this section applies. Its vector dominates a row of Table~\ref{tab:vectors}, or it is a saving projection with $\sum2^{-d}\le\frac{31}{32}$ and $d\le5$.
+\end{lemma}
+
+\begin{proof}
+Table~\ref{tab:cases} lists the moves in priority order.
+\begin{itemize}[nosep]
+\item If some input has degree at least $3$, Lemma~\ref{lem:highdeg} applies. Otherwise, if a branching XOR is queryable, Lemma~\ref{lem:query} applies.
+\item Otherwise marked gates exist, since the output is not affine, and every first marked gate $A$ is AND-type.
+\item If an operand of $A$ is a tree with an XOR gate, Proposition~\ref{prop:firstxor} applies. Otherwise both operands are inputs.
+\item If one of them is private,~\ref{s:privand} applies. Otherwise both have degree $2$, and the preliminary reductions, Proposition~\ref{prop:Band} or Proposition~\ref{prop:twoxor} apply.
+\item If only configuration~\eqref{eq:deferred} remains for every first marked gate, Section~\ref{sec:K} applies.
+\end{itemize}
+All moves were shown to have the stated vectors.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+configuration (in priority order) & handled by & vectors / outcome \\
+\midrule
+AND with private input and input operand & \ref{s:privand} & saving \\
+output AND with input operand & \ref{s:outand} & saving \\
+input of degree $\ge4$ & Lem.~\ref{lem:highdeg}(a) & 1 \\
+input of degree $3$ & Lem.~\ref{lem:highdeg}(b),(c) & 17; 8, 9, 10 \\
+queryable branching XOR & Lem.~\ref{lem:query} & saving; 1, 17, 8, 9, 10 \\
+first AND with XOR-tree operand & Prop.~\ref{prop:firstxor} & saving; 7, 5, 14 \\
+first AND on inputs: reductions & \ref{p:outxor}--\ref{p:succ} & stop / saving / Lem.~\ref{lem:highdeg} \\
+first AND, consumer AND, consumer XOR & Prop.~\ref{prop:Band}, case I & \ref{k:xor}, saving; 5, 6, 14 \\
+first AND, both consumers AND & Prop.~\ref{prop:Band}, case II & \ref{k:saving}, \ref{k:and}, saving; 16, 14 \\
+first AND, two XOR consumers & Prop.~\ref{prop:twoxor} & saving; 2, 3, 14 \\
+earliest non-first marked $K\in\{B_i,C_i\}$ & Lem.~\ref{lem:KnotB} & 1 \\
+$K$ branching XOR & \S\ref{sec:K}, (1a)--(1c) & 1; saving; 18--21, 23 \\
+$K$ AND & \S\ref{sec:K}, (2a)--(2c) & saving; 2, 24--26 \\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive case table. The conservative variant of Remark~\ref{rem:conservative} lands on vectors $4$, $9$--$16$, $27$ and $28$, and on $(4,4-2a)$.}
+\label{tab:cases}
+\end{table}
+
+\section{Main theorems of Part I}\label{sec:main}
+
+\begin{lemma}[Affine-flat solver~\cite{ST13}]\label{lem:affine}
+Satisfiability, and even the number of satisfying assignments, of an $n$-input circuit with $M$ AND-type gates and size $s$ can be computed deterministically in time $2^{M}\poly(n+s)$ and polynomial space.
+\end{lemma}
+
+\begin{proof}
+Process the AND-type gates in topological order, maintaining an affine flat $V\subseteq\F_2^n$ on which every processed signal is an affine function of $x$. Initially $V=\F_2^n$.
+\begin{itemize}[nosep]
+\item The operands of the next AND-type gate $(u\oplus\alpha)(v\oplus\beta)\oplus\gamma$ are affine on $V$. Branch on $u\oplus\alpha=\beta'\in\{0,1\}$, intersecting $V$ with this affine equation.
+\item On the branch the gate equals $\beta'(v\oplus\beta)\oplus\gamma$, which is affine. The two branches partition $V$, and empty flats are discarded.
+\item At a leaf the output is an affine function on a flat. Its satisfiability and the number of its ones follow by Gaussian elimination.
+\end{itemize}
+The depth-first search has at most $2^M$ leaves.
+\end{proof}
+
+\begin{theorem}[Root-transfer theorem]\label{thm:transfer}
+Let $c,\mu_0>0$, and let $C\ge4$ be an integer with $C(70+3\mu_0-24c)\ge2$. Put $P=5760000\,C$. Suppose an algorithm $\mathcal A$ decides satisfiability of $n$-input circuits having at most $\mu_0 n$ AND-type gates in time $T(n)$ and space $Z(n)$. Then satisfiability of $n$-input $B_2$-circuits of size at most $cn$ can be decided in time
+\[
+T(n)+2^{(1-1/(CP))n}\poly(n)
+\]
+and space $Z(n)+\poly(n)$. The new algorithm is deterministic if $\mathcal A$ is, and has one-sided error if $\mathcal A$ has.
+\end{theorem}
+
+\begin{proof}
+Let $M$ be the number of AND-type gates of the input circuit. If $M\le\mu_0n$, run $\mathcal A$. Otherwise $X\le s-M$, so
+\[
+21(H-\tau n)\le 21\Bigl(s+\frac{s-M}{7}\Bigr)-70n=24s-3M-70n<(24c-3\mu_0-70)n\le-\frac{2n}{C}.
+\]
+By the binomial estimate, $S^{CP}\le\sum_j(CK/P)^j=\sum_j4^{-j}<2$, while $R^P\ge 2$; hence $S^C<R$. Therefore
+\[
+\Phi_{\rm root}\le 2^nR^{-2n/C}S^n<2^nR^{-n/C}\le 2^{(1-1/(CP))n}.
+\]
+Now run the depth-first branching algorithm: clean up, stop at terminal nodes, and otherwise apply the first applicable move of Section~\ref{sec:branch}.
+\begin{itemize}[nosep]
+\item By Lemma~\ref{lem:exhaustive}, every non-terminal node with $n\ge21$ has a move.
+\item Its vector dominates a row of Table~\ref{tab:vectors} (mass less than $1$ by Lemma~\ref{lem:uniform}), or it is a saving projection (mass less than $1$ by the second part of Lemma~\ref{lem:uniform}). Terminal outcomes are charged as in Lemma~\ref{lem:leaves}.
+\item By Lemma~\ref{lem:leaves} there are at most $\Phi_{\rm root}$ leaves.
+\item Every outcome eliminates an input, so the depth is at most $n$. Every node takes polynomial time (cleanup, case detection on bounded windows, Gaussian elimination), and the stack has polynomial size.
+\end{itemize}
+Soundness of every move gives correctness.
+\end{proof}
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $c<73/24$, and let $C\ge4$ be an integer with $C(73-24c)\ge5$. Satisfiability of $n$-input $B_2$-circuits of size at most $cn$ can be decided deterministically in time $2^{(1-\varepsilon)n}\poly(n)$ and polynomial space, where
+\[
+\varepsilon=\frac{1}{5760000\,C^2}.
+\]
+No fast matrix multiplication is used. For example, $c=3.04$ admits $C=125$ and $\varepsilon=1/(9\cdot10^{10})$.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:transfer} with $\mu_0=1-1/C$; then $C(70+3\mu_0-24c)=C(73-24c)-3\ge2$. Use Lemma~\ref{lem:affine} as $\mathcal A$, which runs in time $2^{(1-1/C)n}\poly(n+s)$. Since $1/(CP)<1/C$, the total time is $2^{(1-1/(CP))n}\poly(n)$, and $CP=5760000\,C^2$.
+\end{proof}
+
+\begin{corollary}[Satisfiability-preserving compiler]\label{cor:compiler}
+For $c$, $C$ and $\varepsilon$ as in Theorem~\ref{thm:main}, a deterministic polynomial-time algorithm maps every $n$-input circuit of size at most $cn$ to an equisatisfiable circuit with at most $\lfloor(1-\varepsilon)n\rfloor$ inputs and \emph{polynomial} size.
+\end{corollary}
+
+\begin{proof}
+If $M\le(1-1/C)n$, the guessed bits of Lemma~\ref{lem:affine} serve as inputs. The decoder replays the guesses and performs the final Gaussian elimination in polynomial time; this deterministic computation is unrolled into a circuit of polynomial size.
+
+Otherwise, assign to the search tree a family of half-open subintervals of $[0,1)$.
+\begin{itemize}[nosep]
+\item The root gets $[0,1)$. A node splits its interval among its outcomes in proportion to the rational masses of Section~\ref{sec:measure}; the unused mass goes to the first outcome.
+\item A non-terminal child receives at least the fraction $\mu_i\ge\Phi_{\rm child}/\Phi_{\rm parent}$ of its parent's interval, and a terminal child at least the fraction $\mu_i>2^{-7}>1/\Phi_{\rm parent}$ (proof of Lemma~\ref{lem:leaves}). By telescoping, each leaf interval has length at least $1/\Phi_{\rm root}\ge2^{-(1-\varepsilon)n}$.
+\item Hence each leaf interval contains a dyadic point with $N=\lfloor(1-\varepsilon)n\rfloor+1$ binary digits.
+\end{itemize}
+The decoder reads such a point $t$, walks down the tree choosing the child whose interval contains $t$, and accepts iff the reached leaf is satisfiable. All interval endpoints have polynomial bit length, so this is a deterministic polynomial-time computation, which we unroll into a polynomial-size circuit $D(t)$. Taking two copies of $D$ with the last bit of $t$ fixed to $0$ and to $1$, and joining them by an OR, leaves $N-1$ free inputs. Soundness of every move shows that $\bigvee_t D(t)=1$ iff the input circuit is satisfiable.
+\end{proof}
+
+\begin{corollary}[Conditional thresholds]\label{cor:conditional}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item Suppose satisfiability of circuits with $M\le\frac{141172}{100000}n$ AND-type gates can be decided deterministically in time $\Ostar(2^{\gamma M})$ with $\gamma=\frac{708351}{10^6}$. Then for every $c<\frac{1855879}{600000}\approx3.09313$ there is $\varepsilon>0$ such that circuits of size at most $cn$ can be solved deterministically in time $2^{(1-\varepsilon)n}$, in the space of the hypothesized algorithm plus polynomial space.
+\item Suppose that for every $\mu<2$, satisfiability of circuits with $M\le\mu n$ AND-type gates can be decided by a randomized polynomial-space algorithm with one-sided error in time $\Ostar(2^{M/2})$. Then for every $c<19/6$ there is $\varepsilon>0$ such that circuits of size at most $cn$ can be solved by a randomized polynomial-space algorithm with one-sided error in time $2^{(1-\varepsilon)n}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (a) take $\mu_0=\frac{141172}{100000}$. Then $\gamma\mu_0<1$ (indeed $708351\cdot141172<10^{11}$), and $(70+3\mu_0)/24=\frac{1855879}{600000}$. For (b) take $\mu_0=2-1/C$, which gives time $2^{(1-1/(2C))n}$ at the root and threshold $(70+6)/24=19/6$ as $C\to\infty$. Apply Theorem~\ref{thm:transfer} in both cases.
+\end{proof}
+
+\begin{remark}[Status of the two hypotheses]\label{rem:hyp}
+Corollary~\ref{cor:conditional} isolates exactly what the two root solvers must provide; everything else is proved above.
+\begin{itemize}[nosep]
+\item The deterministic exponential-space hypothesis of (a) is the component that uses fast Walsh--Hadamard evaluation and fast rectangular matrix multiplication.
+\item The randomized polynomial-space hypothesis of (b) is the component that uses $2$-adic evaluation of degree-two exponential sums at linear-tail leaves.
+\end{itemize}
+We do not prove either hypothesis in this paper. Accordingly we claim the thresholds $\frac{1855879}{600000}$ and $\frac{19}{6}$ only conditionally. The constraint $\tau-3\le\frac73e$ of Remark~\ref{rem:lp} shows that, with these charges, the threshold is exactly $\frac{70+3\mu_0}{24}$.
+\end{remark}
+
+\begin{corollary}[Input circuits of bounded AND-depth]\label{cor:depthsat}
+Let $d\ge2$, $\mu_d=\frac{2^d-1}{2^d-2}$ and $c<\frac{70+3\mu_d}{24}$. For \emph{input circuits of AND-depth at most $d$} and size at most $cn$, satisfiability can be decided deterministically in polynomial space and time $2^{(1-\varepsilon)n}$ for some $\varepsilon>0$. The thresholds are:
+\begin{itemize}[nosep]
+\item $c<\frac{149}{48}$ for input circuits of AND-depth at most $2$;
+\item $c<\frac{49}{16}$ for input circuits of AND-depth at most $3$;
+\item $c<\frac{1025}{336}$ for input circuits of AND-depth at most $4$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+Use Theorem~\ref{thm:transfer} with $\mathcal A$ the algorithm of Theorem~\ref{thm:depthd}, which takes time $2^{M/\mu_d}\poly$, at any $\mu_0<\mu_d$. Theorem~\ref{thm:transfer} invokes $\mathcal A$ only on the input circuit itself, whose AND-depth is at most $d$ by assumption (Remark~\ref{rem:rootonly}). Then $(70+3\cdot\frac32)/24=\frac{149}{48}$, $(70+3\cdot\frac76)/24=\frac{49}{16}$ and $(70+3\cdot\frac{15}{14})/24=\frac{1025}{336}$.
+\end{proof}
+
+\begin{remark}[The depth test is applied only at the root]\label{rem:rootonly}
+In Corollary~\ref{cor:depthsat} the AND-depth hypothesis is used only once, for the input circuit. Branching does not preserve AND-depth, because a parity query substitutes an input by a parity of gate outputs. Consider
+\[
+P_1=p_1\wedge p_2,\quad P=P_1\wedge p_3,\quad X_0=z\oplus P,\quad Q=z\wedge w,\quad R=Q\wedge p_1,\quad \text{output } R\oplus X_0,
+\]
+which has AND-depth $2$. Querying $X_0=0$ substitutes $z\eqdef P$ and produces $R=(P\wedge w)\wedge p_1$ of AND-depth $4$. Hence the counting algorithm of Part~II must never be invoked at internal nodes of the branching. Moreover, for \emph{decision} the corollary is superseded: by Remark~\ref{rem:rm}, satisfiability of circuits of AND-depth $d$ is decidable deterministically in time $n^{O(2^d)}\cdot s$ for every size. The substantive content of Part~II is \emph{exact counting} in deterministic polynomial space parameterized by $M$.
+\end{remark}
+
+\part*{Part II: Exact counting for bounded and growing AND-depth}
+\addcontentsline{toc}{part}{Part II: Exact counting for bounded and growing AND-depth}
+
+\section{Exact deterministic polynomial-space counting for AND-depth \texorpdfstring{$d$}{d}}\label{sec:depthd}
+
+\paragraph{Normal form.}
+Let $C$ have $n$ inputs, size $s$, AND-type gates $g_1,\dots,g_M$ in topological order, and any number of XOR-type and degenerate gates, with arbitrary skip wires. Substituting XOR-type and degenerate gates in topological order expresses every operand of $g_j$ as an affine form over $(1,x,y_1,\dots,y_{j-1})$, where $y_i$ is the output of $g_i$. Absorbing the output constant $\gamma_j$ of each AND-type gate into later forms, we obtain affine forms $A_j,B_j$ and $O$ such that
+\begin{equation}\label{eq:normal}
+y_j=A_j(x,y_{<j})\cdot B_j(x,y_{<j})\quad(1\le j\le M),\qquad C(x)=O(x,y).
+\end{equation}
+This takes time $\poly(s)$ and stores $O(M(n+M))$ bits. Define layers by $\lambda(j)=1+\max\{\lambda(i):y_i\text{ occurs in }A_j\text{ or }B_j\}$, with $\max\emptyset=0$. Then $\lambda(j)$ is at most the AND-depth of $g_j$. Let $L_t=\{j:\lambda(j)=t\}$ and $m_t=|L_t|$ for $1\le t\le d$, so that $\sum_tm_t=M$. Since $\SSAT(C)=\frac12\bigl(2^n-\Sigma\bigr)$ with $\Sigma=\sum_{x}(-1)^{C(x)}$, it suffices to compute $\Sigma$.
+
+\begin{lemma}[Dickson; exponential sums of quadratics]\label{lem:dickson}
+Let $Q(t)=\sum_{i<j}q_{ij}t_it_j+\sum_i\ell_it_i+c$ over $\F_2$ in $r$ variables. Then $\sum_{t\in\F_2^r}(-1)^{Q(t)}$ is $0$ or $\pm2^{r-h}$ for some $0\le h\le r/2$, and can be computed with $O(r^3)$ bit operations.
+\end{lemma}
+
+\begin{proof}
+If $Q$ has no quadratic term, the sum is $(-1)^c2^r$ if $\ell=0$ and $0$ otherwise. Otherwise pick $q_{uv}=1$ and write
+\[
+Q=t_ut_v+t_uA+t_vB+C'=(t_u+B)(t_v+A)+AB+C',
+\]
+where $A$ and $B$ are affine and $C'$ is quadratic in the remaining $r-2$ variables. For fixed remaining variables, the substitution $(t_u,t_v)\mapsto(t_u+B,t_v+A)$ is a bijection, and $\sum_{s,s'\in\F_2}(-1)^{ss'}=2$. Hence the sum equals $2\sum(-1)^{AB+C'}$ over $r-2$ variables, where $AB+C'$ is again quadratic. Diagonal terms are folded into linear ones via $t_i^2=t_i$. Each step costs $O(r^2)$.
+\end{proof}
+
+For bits $a,b$ we use the \emph{Walsh identity}
+\begin{equation}\label{eq:walsh}
+(-1)^{ab}=\tfrac12\bigl(1+(-1)^a+(-1)^b-(-1)^{a\oplus b}\bigr).
+\end{equation}
+
+\paragraph{The cut-layer algorithm.}
+Fix a cut $k\in\{0,\dots,d-1\}$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{Forward guessing on $L_1,\dots,L_k$.} Maintain an affine flat $V$ (initially $\F_2^n$) and affine forms $Y_i(x)$ on $V$ for the processed gates. Process the gates of $L_1\cup\cdots\cup L_k$ in topological order.
+\begin{itemize}[nosep]
+\item For the next gate $j$, substituting the known $Y_i$ turns $A_j$ and $B_j$ into affine forms $a_j(x)$ and $b_j(x)$ on $V$; this uses $\lambda(i)<\lambda(j)\le k$.
+\item Branch on $\beta\in\{0,1\}$, replacing $V$ by $V\cap\{a_j=\beta\}$ and setting $Y_j=\beta\,b_j$. Empty flats are discarded.
+\end{itemize}
+The flats at the leaves partition $\F_2^n$.
+\item \emph{Reverse Walsh expansion of $L_d,\dots,L_{k+2}$.} The current term is $\pm2^{-h}\sum_{x\in V}(-1)^{\psi(x,y)}$, with an affine form $\psi$, initially $O$. Process the gates $j$ with $\lambda(j)\ge k+2$ in \emph{decreasing} order of $j$.
+\begin{itemize}[nosep]
+\item If the coefficient of $y_j$ in $\psi$ is $0$, do nothing.
+\item If it is $1$, expand $(-1)^{y_j}=(-1)^{A_jB_j}$ by~\eqref{eq:walsh} into four terms, with $\psi$ replaced by $\psi\oplus y_j\oplus\{0,\,A_j,\,B_j,\,A_j\oplus B_j\}$.
+\end{itemize}
+The forms $A_j$ and $B_j$ involve only $y_i$ with $i<j$, so every coefficient remains a constant in $\{0,1\}$, and no expanded gate reappears.
+\item \emph{Leaf.} Now $\psi$ involves $x$, the $y_i$ with $\lambda(i)\le k$ (affine on $V$) and the $y_i$ with $i\in L_{k+1}$. Each of the latter is a product of two forms that are affine on $V$. Parameterizing $V=\{x_0+Gt\}$, the term is an exponential sum of a quadratic polynomial in $t$, evaluated by Lemma~\ref{lem:dickson}.
+\end{enumerate}
+
+\begin{lemma}[Leaf count]\label{lem:leafcount}
+The cut-$k$ algorithm computes $\Sigma$ exactly with at most $2^{E_k}$ leaves, where
+\[
+E_k=\sum_{i\le k}m_i+2\sum_{i\ge k+2}m_i .
+\]
+\end{lemma}
+
+\begin{proof}
+Step (1) partitions the cube into at most $2^{m_1+\cdots+m_k}$ flats. Step (2) is an exact identity applied pointwise for each $x$ and produces at most $4^{m_{k+2}+\cdots+m_d}$ terms per flat. Step (3) is exact by Lemma~\ref{lem:dickson}.
+\end{proof}
+
+\begin{lemma}[LP bound]\label{lem:lp}
+For all $m_1,\dots,m_d\ge0$ with sum $M$, $\min_{0\le k\le d-1}E_k\le\frac{2^d-2}{2^d-1}M$. Equality holds when $m_j\propto2^{d-j}$.
+\end{lemma}
+
+\begin{proof}
+Use the weights $w_k=2^k/(2^d-1)$, which sum to $1$. The coefficient of $m_j$ in $\sum_kw_kE_k$ is
+\[
+\frac{\sum_{k=j}^{d-1}2^k+2\sum_{k=0}^{j-2}2^k}{2^d-1}=\frac{(2^d-2^j)+(2^j-2)}{2^d-1}=\frac{2^d-2}{2^d-1}
+\]
+for every $j$, so $\min_kE_k\le\sum_kw_kE_k$. For $m_j=2^{d-j}$ a direct computation shows that all $E_k$ are equal.
+\end{proof}
+
+\begin{theorem}[Exact counting for AND-depth $d$]\label{thm:depthd}
+Let $C$ be a circuit with $n$ inputs, size $s$, $M$ AND-type gates, any number of XOR-type and degenerate gates, arbitrary skip wires and AND-depth at most $d\ge1$. Then $\SSAT(C)$ can be computed deterministically in time
+\[
+2^{\frac{2^d-2}{2^d-1}M}\cdot\poly(n+s)
+\]
+and polynomial space. The depth-first search uses $O((n+M)^2)$ bits beyond the normal form, and the polynomial factor is independent of $d$. For $d=1$ the algorithm runs in polynomial time; this case is the theorem of Ehrenfeucht and Karpinski~\cite[Thm.~3]{EK90}.
+\end{theorem}
+
+\begin{proof}
+Choose $k$ minimizing $E_k$ (computable from the layer sizes) and run the cut-$k$ algorithm as a depth-first search.
+\begin{itemize}[nosep]
+\item By Lemmas~\ref{lem:leafcount} and~\ref{lem:lp} there are at most $2^{\frac{2^d-2}{2^d-1}M}$ leaves.
+\item The search depth is at most $M$. Every node does polynomial work: Gaussian elimination, substitution into forms with $n+M+1$ coefficients, and Lemma~\ref{lem:dickson}. None of this work depends on $d$.
+\item Each stack frame stores only its incremental change: one new equation and one new form $Y_j$, or one updated phase $\psi$ with its exponent $h$. That is $O(n+M)$ bits per frame and $O(M(n+M))$ bits in total. The final sum $\Sigma$ is an integer of $n+1$ bits, accumulated exactly.
+\end{itemize}
+For $d=1$ we take $k=0$, and $E_0=0$.
+\end{proof}
+
+\begin{corollary}[Growing depth]\label{cor:growing}
+If $d\le c\log_2\log_2M$ for a constant $c>0$, the running time of Theorem~\ref{thm:depthd} is at most $2^{M-M/((\log_2M)^c-1)}\poly(n+s)$.
+\end{corollary}
+
+\begin{proof}
+$\frac{2^d-2}{2^d-1}M=M-\frac{M}{2^d-1}$ and $2^d\le(\log_2M)^c$.
+\end{proof}
+
+\begin{remark}[Decision is classical; Reed--Muller and Warning]\label{rem:rm}
+A circuit of AND-depth $d$ computes an $\F_2$-polynomial of degree at most $D=2^d$.
+\begin{itemize}[nosep]
+\item If $P\neq0$ has degree at most $D$, take a monomial $x^S$ of $P$ that is minimal under inclusion. Then $P(1_S)=1$, because all proper subsets of $S$ have coefficient $0$, and $|S|\le D$. Hence evaluating $C$ on the Hamming ball of radius $D$ around $0$ decides satisfiability deterministically in time $s\cdot n^{O(2^d)}$ for every fixed $d$ and every size. This is the Reed--Muller distance bound~\cite{Ree54,Mul54}.
+\item By Warning's theorem~\cite{War35}, $|P^{-1}(1)|\ge2^{n-D}$, so $O(2^D)$ random evaluations suffice with constant one-sided error.
+\end{itemize}
+Theorem~\ref{thm:depthd} is therefore of interest for \emph{exact counting}, for which degree-$3$ polynomials are already \#P-complete~\cite[Thm.~1]{EK90}. Its features are a deterministic algorithm, polynomial space, and parameterization by $M$ with unboundedly many XOR gates. Algorithms for counting solutions of polynomial systems over $\F_2$~\cite{LPTWY17,BKW19,Din21} use exponential space and are parameterized by $n$; the baseline $\Ostar(2^M)$ is Lemma~\ref{lem:affine}.
+\end{remark}
+
+\section{Black-box counting through 2-adic partial sums}\label{sec:mod2t}
+
+Throughout this section $D\ge2$, $P:\F_2^n\to\{0,1\}$ has $\F_2$-degree at most $D$, and $P$ is given as an oracle. Split the variables as $(y,z)$ with $y\in\F_2^t$ and $z\in\F_2^{n-t}$, and let
+\[
+H_t(z)\eqdef\sum_{y\in\F_2^t}P(y,z)\in\{0,1,\dots,2^t\}.
+\]
+Every function $f:\F_2^m\to\Z/2^k$ has a unique multilinear representation $f=\sum_Sc_Sz^S$, where
+\begin{equation}\label{eq:mobius}
+c_S=\sum_{T\subseteq S}(-1)^{|S\setminus T|}f(1_T).
+\end{equation}
+We write $\deg f$ for the largest $|S|$ with $c_S\neq0$.
+
+\begin{lemma}[Sharp degree lemma]\label{lem:degree}
+For $0\le t\le n$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\deg\bigl(H_t\bmod2^{t+1}\bigr)\le(D-1)(t+1)+1$;
+\item $\deg\bigl(H_t\bmod2^{t}\bigr)\le(D-1)t$;
+\item both bounds are attained by explicit polynomials when $n$ is large enough.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For bits $b_1,\dots,b_m$ we have $1-2(b_1\oplus\cdots\oplus b_m)=\prod_j(1-2b_j)$, hence
+\begin{equation}\label{eq:xorint}
+b_1\oplus\cdots\oplus b_m=\sum_{\emptyset\neq J\subseteq[m]}(-2)^{|J|-1}\prod_{j\in J}b_j .
+\end{equation}
+Apply~\eqref{eq:xorint} to the monomials of $P$. For each $J$, the product of its monomials is a monomial $y^{T_J}z^{S_J}$ with $|T_J|+|S_J|\le D|J|$. Summing over $y$ multiplies it by $2^{t-|T_J|}$, so
+\[
+H_t=\sum_J(-2)^{|J|-1}2^{t-|T_J|}z^{S_J}.
+\]
+The coefficient of the term for $J$ has $2$-adic valuation at least $|J|-1+t-|T_J|$.
+\begin{itemize}[nosep]
+\item Modulo $2^{t+1}$ the surviving terms have $|T_J|\ge|J|-1$, so $|S_J|\le D|J|-|T_J|\le(D-1)|T_J|+D\le(D-1)t+D$.
+\item Modulo $2^t$ the surviving terms have $|T_J|\ge|J|$, so $|S_J|\le(D-1)t$.
+\end{itemize}
+By uniqueness of the representation this proves (a) and (b).
+
+For (c), let $\mu_0=z_1\cdots z_D$ and $\mu_j=y_j\,w_{j,1}\cdots w_{j,D-1}$ for $1\le j\le t$, with fresh $z$-variables $w_{j,i}$.
+\begin{itemize}[nosep]
+\item For $P=\mu_0\oplus\cdots\oplus\mu_t$, only $J=\{0,\dots,t\}$ produces the monomial containing all fresh variables, and its coefficient is $(-2)^t\not\equiv0\pmod{2^{t+1}}$. Its degree is $D+t(D-1)$.
+\item For $P=\mu_1\oplus\cdots\oplus\mu_t$, the coefficient is $(-2)^{t-1}\not\equiv0\pmod{2^t}$, at degree $t(D-1)$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Ball lemma]\label{lem:ball}
+Let $r_D>1$ be the root of $r^D=1+r$, and put $h_D=\log_2(1+1/r_D)=(D-1)\log_2r_D$. Then $\binom{a}{i}\le r_D^{(D-1)a+i}$ for all $0\le i\le a$. Consequently, for every $b\ge0$,
+\[
+|B(a,b)|\le(b+1)\,2^{h_D(a+b/(D-1))},
+\]
+where $B(a,b)$ is the Hamming ball of radius $b$ in $\F_2^a$.
+\end{lemma}
+
+\begin{proof}
+Put $p=1/(1+r_D)=r_D^{-D}$; then $1-p=r_D^{1-D}$. From $1\ge\binom ai p^i(1-p)^{a-i}=\binom ai r_D^{-(D-1)a-i}$ the first claim follows. Summing over $i\le\min(a,b)$ gives the second, using $r_D^{D-1}=1+1/r_D$.
+\end{proof}
+
+\begin{lemma}\label{lem:hD}
+For every $D\ge2$, $h_D<1-\frac1{2D}$.
+\end{lemma}
+
+\begin{proof}
+Put $s=\frac1{2D}\in(0,\frac14]$, $w=1-2^{-s}$ and $\rho=1/(1-2w)$. Then $1+1/\rho=2^{1-s}$, so it suffices to show $\rho<r_D$. Since $r\mapsto r^D-r-1$ is increasing on $[1,\infty)$ and $\rho\ge1$, it suffices to show $\rho^{D-1}<1+1/\rho=2^{1-s}$, that is,
+\[
+-(D-1)\ln(1-2w)<(1-s)\ln2 .
+\]
+With $L=\ln2$ and $D-1=\frac{1-2s}{2s}$, and since $w\le Ls$, it suffices that
+\[
+g(s)=\frac{2Ls(1-s)}{1-2s}+\ln(1-2Ls)>0\quad\text{for } 0<s\le\tfrac14 .
+\]
+We have $g(0)=0$, and
+\[
+g'(s)=2L\Bigl[\frac{1-2s+2s^2}{(1-2s)^2}-\frac1{1-2Ls}\Bigr],
+\]
+whose sign is that of $2s\bigl[(1-L)-s(1-2L)-2Ls^2\bigr]$. This is positive for $0<s\le\frac14$ because $\frac12<L<\frac89$.
+\end{proof}
+
+The verification script also checks $h_D<1-\frac1{2D}$ for $2\le D\le64$ with exact integer certificates. Numerically, $h_2=\log_2\varphi\approx0.6942$, $h_3\approx0.8114$, $h_4\approx0.8633$ and $h_8\approx0.9348$.
+
+\begin{theorem}[Black-box exact counting]\label{thm:mod2t}
+Given oracle access to $P:\F_2^n\to\{0,1\}$ of $\F_2$-degree at most $D\ge2$, the number $|P^{-1}(1)|$ can be computed deterministically.
+\begin{itemize}[nosep]
+\item The algorithm queries $P$ only on the Hamming ball $B(n,D)$.
+\item It uses $2^{h_Dn}\poly(n)$ arithmetic operations on $(n+1)$-bit integers, and space of the same order.
+\end{itemize}
+Since $h_D<1-\frac1{2D}$, the running time is $2^{n-n/(2D)}\poly(n)$. This is $2^n/n^{\omega(1)}$ whenever $D=n/\omega(\log n)$.
+\end{theorem}
+
+\begin{proof}
+Let $\rho_t=(D-1)(t+1)+1$ and $\sigma_t=\rho_{t+1}+1$, with radii capped at $n-t$. We maintain the exact values of $H_t$ on $B(n-t,\rho_t)$. For $t=0$ these are the values of $P$ on $B(n,D)$. Step $t\to t+1$ is as follows.
+\begin{enumerate}[nosep]
+\item Compute the coefficients of $H_t\bmod2^{t+1}$ by~\eqref{eq:mobius} restricted to the ball. Balls are down-closed, and the degree bound of Lemma~\ref{lem:degree}(a) says these coefficients determine $H_t\bmod2^{t+1}$.
+\item Evaluate $H_t\bmod2^{t+1}$ on $B(n-t,\sigma_t)$ by the zeta transform. Since $0\le H_t\le2^t<2^{t+1}$, the residues are the exact values.
+\item Set $H_{t+1}(z')=H_t(0,z')+H_t(1,z')$ for $|z'|\le\rho_{t+1}$.
+\end{enumerate}
+At the end, $H_n=|P^{-1}(1)|$. The transforms on a down-closed set of $N$ points in dimension $n-t$ cost $O(nN)$ operations. By Lemma~\ref{lem:ball}, $|B(n-t,\sigma_t)|\le(\sigma_t+1)2^{h_D(n-t+\sigma_t/(D-1))}$, and $n-t+\sigma_t/(D-1)=n+2+\frac2{D-1}\le n+4$. Summing over $t\le n$ gives the bound.
+\end{proof}
+
+\section{Mixed AND-depth two and the pin-cover theorem}\label{sec:mixed}
+
+Consider a circuit of AND-depth $2$ in the normal form~\eqref{eq:normal}.
+\begin{itemize}[nosep]
+\item Its first-layer gates are $y_i=A_i(x)B_i(x)$ for $i\in[m_1]$.
+\item Its second-layer gates are $y'_j=U_jV_j$ for $j\in[m_2]$, with $U_j,V_j$ affine in $(x,y)$; the output is affine; and $M=m_1+m_2$.
+\end{itemize}
+A second-layer gate is
+\begin{itemize}[nosep]
+\item \emph{unmixed} if both operands are first-layer literals $y_a\oplus c$, $y_b\oplus c'$;
+\item \emph{semi-mixed} if exactly one operand is such a literal;
+\item \emph{fully mixed} otherwise.
+\end{itemize}
+Let $s_0,s_1,s_2$ count these three kinds. A \emph{pin choice} is a tuple $p=(p_1,\dots,p_{m_1})$ with $p_i\in\{A_i,B_i\}$. Its \emph{rank} $r(p)$ is the rank of the linear parts of $p_1,\dots,p_{m_1}$, so $r(p)\le\min(m_1,n)$. The \emph{pin rank} is $r_1=\min_pr(p)$.
+
+\begin{theorem}[Mixed depth two]\label{thm:mixed}
+Given such a circuit and any pin choice $p$, $\SSAT$ can be computed deterministically in polynomial space and time
+\[
+\poly(n+s)\cdot\min\bigl(2^{r(p)},\ 2^{s_0}3^{s_1}4^{s_2}\bigr).
+\]
+Consequently, taking an arbitrary pin choice:
+\begin{itemize}[nosep]
+\item if all second-layer gates are unmixed, the time is $\Ostar(2^{M/2})$, which beats $2^n$ for $M<2n$;
+\item if none is fully mixed, the time is $\Ostar(2^{0.61315\,M})$, which beats $2^n$ for $M<(1+\log_32)\,n\approx1.6309\,n$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Both quantities in the minimum are computed first (the rank by Gaussian elimination), and the cheaper of the following two procedures is run.
+
+\emph{First bound.} Forward-guess the pinned operands $p_i$ as in step (1) of Section~\ref{sec:depthd}, writing $y_i=\beta_i q_i$ on the flat $\{p_i=\beta_i\}$, where $q_i$ is the other operand. The non-empty flats after $j$ guesses correspond to the values of the affine map $x\mapsto(p_1(x),\dots,p_j(x))$, so there are at most $2^{r(p)}$ of them. Hence there are at most $2^{r(p)}$ leaves and at most $(m_1+1)2^{r(p)}$ nodes. At each leaf every $y_i$ is affine and every $y'_j$ is a product of two affine forms, so the phase is quadratic and Lemma~\ref{lem:dickson} applies.
+
+\emph{Second bound.} Expand the second-layer gates with coefficient $1$ in the phase $O$, each with one of three identities. Polarities are absorbed into the phase first: for instance $(y_a\oplus c)(y_b\oplus c')=y_ay_b\oplus c'y_a\oplus cy_b\oplus cc'$ and $(y_a\oplus c)V=y_aV\oplus cV$, and the extra terms are affine in $x$ and the first-layer outputs. Expanding a gate never changes the coefficient of another second-layer output in the phase, because the operands of second-layer gates involve only $x$ and first-layer outputs.
+\begin{itemize}[nosep]
+\item For an unmixed gate, $(-1)^{y_ay_b}=1-2[A_a=1][B_a=1][A_b=1][B_b=1]$. This gives two terms, the second restricted to an affine flat.
+\item For a semi-mixed gate, $(-1)^{y_aV}=1-[A_a=1][B_a=1]+[A_a=1][B_a=1](-1)^{V}$. This gives three terms.
+\item For a fully mixed gate we use~\eqref{eq:walsh}, which gives four terms.
+\end{itemize}
+Here $[y_a=1]=[A_a=1][B_a=1]$ is the indicator of an affine flat. Every term is an affine restriction together with an affine change of phase. At a leaf the phase is affine in $x$ and the first-layer outputs $y_i=A_iB_i$, hence quadratic on the flat, and Lemma~\ref{lem:dickson} applies. The number of leaves is at most $2^{s_0}3^{s_1}4^{s_2}$, and the search depth is at most $m_2$.
+
+\emph{Consequences.} The unmixed bound follows from $r(p)\le m_1$, $s_0=m_2$ and $\min(m_1,m_2)\le M/2$. For the semi-mixed bound, let $\lambda=\log_23$. Then $\min(m_1,\lambda m_2)\le\frac{\lambda}{1+\lambda}M$, by the convex combination with weights $\frac\lambda{1+\lambda}$ and $\frac1{1+\lambda}$. Moreover $\frac{\lambda}{1+\lambda}\in(0.61314,0.61315)$, which is equivalent to $3^{38686}>2^{61314}$ and $3^{38685}<2^{61315}$; both are verified exactly.
+\end{proof}
+
+\begin{theorem}[Pin-cover theorem]\label{thm:pincover}
+Let $(a_i,b_i)_{i\le m_1}$ be pairs of linearly independent vectors of $\F_2^n$ (that is, $a_i,b_i\neq0$ and $a_i\neq b_i$) with $m_1\le n$. Then a vector $u\neq0$ with $\langle a_i,u\rangle\langle b_i,u\rangle=0$ for all $i$ exists and can be computed in $O(n^3)$ time. Equivalently, some pin choice $p_i\in\{a_i,b_i\}$ has rank at most $n-1$, and such a choice is computed in $O(n^3)$ time. In particular $r_1\le n-1$ for non-degenerate first layers with $m_1\le n$, where the $a_i,b_i$ are the linear parts of $A_i,B_i$; non-degeneracy means that each $y_i$ is neither constant nor affine.
+\end{theorem}
+
+\begin{proof}
+\emph{Equivalence.} Given $u$, choose $p_i$ to be an element of the pair orthogonal to $u$. Conversely, a pin choice of rank at most $n-1$ has a nonzero common orthogonal vector.
+
+\emph{Existence.} If the $a_i$ do not span $\F_2^n$, take $u\perp$ all $a_i$. Otherwise $m_1=n$ and the matrix $A$ with rows $a_i$ is invertible. Write $v=Au$, so that $\langle a_i,u\rangle=v_i$ and $\langle b_i,u\rangle=(Bv)_i$ with $B=(b_1,\dots,b_n)^{\top}A^{-1}$.
+\begin{itemize}[nosep]
+\item If some $B_{ii}=0$, take $v=e_i$.
+\item Otherwise every row of $B$ has an off-diagonal $1$, since $b_i\neq a_i$. Hence the digraph with arcs $i\to j$ for $B_{ij}=1$, $i\neq j$, has minimum out-degree $1$ and contains a cycle. Let $i_1\to\cdots\to i_\ell\to i_1$ be a shortest cycle. It has no chord: a chord $i_r\to i_q$ would close a cycle of length $1+((r-q)\bmod\ell)<\ell$. For $v=\sum_re_{i_r}$ we then get $(Bv)_{i_r}=1\oplus1=0$, and $v_t=0$ off the cycle.
+\end{itemize}
+Breadth-first search and matrix inversion take $O(n^3)$ time.
+\end{proof}
+
+\begin{proposition}[Sharp barrier at $m_1=n+1$]\label{prop:barrier}
+Let $n\ge2$.
+\begin{itemize}[nosep]
+\item For the $n$ pairs $a_i=e_i$, $b_i=e_i+e_{i+1}$ (indices mod $n$), the only nonzero common solution is $u=\mathbf 1$. Hence some pin choice has rank $n-1$, and none has rank at most $n-2$.
+\item Adding the pair $(e_1,e_2)$ gives $n+1$ non-degenerate pairs for which \emph{every} one of the $2^{n+1}$ pin choices has rank $n$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+If $u_i=1$, then $\langle a_i,u\rangle=1$, so $\langle b_i,u\rangle=u_i\oplus u_{i+1}=0$ forces $u_{i+1}=1$. Hence a nonzero solution is $\mathbf 1$, and $\mathbf 1$ is indeed a solution. The pin choice $p_i=b_i$ is orthogonal to $\mathbf 1$ and has rank $n-1$. The pair $(e_1,e_2)$ kills $\mathbf 1$, since $\langle e_1,\mathbf 1\rangle\langle e_2,\mathbf 1\rangle=1$.
+
+More generally, a pin choice of rank at most $n-k$ exists iff some $k$-dimensional subspace $U$ satisfies $U\subseteq a_i^{\perp}\cup b_i^{\perp}$ for all $i$. Equivalently $U\subseteq a_i^\perp$ or $U\subseteq b_i^\perp$ for each $i$, since a vector space is never the union of two proper subspaces. For $k=2$ such a $U$ would contain three nonzero solutions, but only $\mathbf 1$ survives.
+\end{proof}
+
+The barrier shows that pin selection alone cannot push the first cut below $r_1=n-1$ at $m_1=n$, and cannot save anything at $m_1=n+1$.
+
+\section{A SETH barrier at logarithmic AND-depth}\label{sec:seth}
+
+The Strong Exponential Time Hypothesis (SETH)~\cite{IP01,CIP09} states that for every $\delta>0$ there is $k$ such that $k$-SAT on $n$ variables cannot be solved in time $O(2^{(1-\delta)n})$.
+
+\begin{theorem}\label{thm:seth}
+Assume SETH. Then for every $\delta>0$ there are constants $c_\delta$ and $C_\delta$ such that no algorithm decides satisfiability of $n$-input circuits over $\{\wedge,\vee,\neg\}\subset B_2$ with at most $c_\delta n$ gates and AND-depth at most $\log_2n+C_\delta$ in time $O(2^{(1-\delta)n})$.
+\end{theorem}
+
+\begin{proof}
+By SETH, choose $k$ such that $k$-SAT has no $O(2^{(1-\delta/2)n})$ algorithm. Let $\epsilon=\delta/4$. The sparsification lemma~\cite{IPZ01} writes a $k$-CNF $F$ as a disjunction of at most $2^{\epsilon n}$ $k$-CNFs $F_i$, each with at most $c(k,\epsilon)n$ clauses, computable in time $2^{\epsilon n}\poly(n)$.
+\begin{itemize}[nosep]
+\item Each clause is an OR of $k$ literals. It is computed by $k-1$ AND-type gates in a balanced tree of depth $\lceil\log_2k\rceil$; literal negations are absorbed into the gates.
+\item The conjunction of the $m\le c(k,\epsilon)n$ clauses is a balanced tree of $m-1$ AND gates of depth $\lceil\log_2m\rceil$.
+\item The resulting circuit has fewer than $k\,c(k,\epsilon)\,n$ gates, and its AND-depth is at most
+\[
+\lceil\log_2k\rceil+\lceil\log_2m\rceil\le\log_2n+\log_2c(k,\epsilon)+\lceil\log_2k\rceil+1 .
+\]
+\end{itemize}
+An $O(2^{(1-\delta)n})$ circuit algorithm would thus solve $k$-SAT in time
+\[
+2^{\epsilon n}\cdot O\bigl(2^{(1-\delta)n}\bigr)\poly(n)=O\bigl(2^{(1-\delta/2)n}\bigr),
+\]
+contradicting the choice of $k$.
+\end{proof}
+
+Theorem~\ref{thm:depthd} saves $M/(2^d-1)$ bits. At AND-depth $\log_2n+O(1)$ and linear size this saving is $O(1)$. Theorem~\ref{thm:seth} shows that no algorithm can save $\delta n$ bits there, while Corollary~\ref{cor:growing} gives superconstant savings up to depth $c\log_2\log_2M$.
+
+\section*{Acknowledgments and Provenance}
+\addcontentsline{toc}{section}{Acknowledgments and Provenance}
+
+The results of this paper were obtained in a collaborative workflow with several AI models. That workflow combined discovery, formalization and independent cold-start adversarial verification.
+\begin{itemize}[nosep]
+\item \textbf{GPT-6.3-Astra} produced the initial fixed-wire branching compiler that first went beyond $3n$ for unrestricted $B_2$-circuits, within a single-output framework at the threshold $292/97=3+\frac1{97}$.
+\item \textbf{Gemini 4 Neon} pushed the potential to the weights $(2/3,1/7,10/3)$ and the threshold $73/24$, and formulated the conditional $19/6$ threshold. It also developed the exact $\frac{2^d-2}{2^d-1}M$ counting algorithm for AND-depth $d$, the $2$-adic degree lemma with the black-box counter, and the SETH barrier.
+\item \textbf{Gemini 4 Hydrogen} extended the counting algorithm uniformly to growing depth $d\le c\log_2\log_2M$, with no per-leaf $2^d$ overhead and an $O((n+M)^2)$-bit stack.
+\item \textbf{Claude Opus 5.5} performed cold-start hostile verification. It caught, and then validated patches for, four defects:
+\begin{itemize}[nosep]
+\item the sole-successor extra deletion in the two-XOR-consumer case;
+\item the guard $c_B=c_A$ on the exchange of $x$ and $y$;
+\item the acyclicity argument when the second non-pendant successor of $B$ is the successor of $A$;
+\item the missing tight vector $(3-a,\,5-a)$.
+\end{itemize}
+It also confirmed the guarded shared-parent rule, the knot-breaking projections and the root-only use of depth, and it audited the growing-depth counting algorithm.
+\end{itemize}
+
+All proofs in this paper are self-contained. They rely only on classical published results and on no external 2026 preprints. Two root solvers are \emph{not} proved here, and the corresponding thresholds are therefore stated only conditionally (Corollary~\ref{cor:conditional} and Remark~\ref{rem:hyp}).
+
+Every exact rational inequality, certificate, witness construction and finite brute-force check in this paper is verified by the accompanying script \texttt{verify.py}. The script uses only the Python standard library and exact integer and rational arithmetic, and it contains no floating-point operations.
+
+\begin{thebibliography}{99}
+
+\bibitem{BKW19}
+A.~Bj\"orklund, P.~Kaski, and R.~Williams.
+\newblock Solving systems of polynomial equations over {GF(2)} by a parity-counting self-reduction.
+\newblock In \emph{Proc.\ 46th ICALP}, LIPIcs 132, pages 26:1--26:13, 2019.
+
+\bibitem{CIP09}
+C.~Calabro, R.~Impagliazzo, and R.~Paturi.
+\newblock The complexity of satisfiability of small depth circuits.
+\newblock In \emph{Proc.\ 4th IWPEC}, LNCS 5917, pages 75--85, 2009.
+
+\bibitem{CHR24}
+L.~Chen, S.~Hirahara, and H.~Ren.
+\newblock Symmetric exponential time requires near-maximum circuit size.
+\newblock In \emph{Proc.\ 56th STOC}, pages 1990--1999, 2024.
+
+\bibitem{CK16}
+R.~Chen and V.~Kabanets.
+\newblock Correlation bounds and \#{SAT} algorithms for small linear-size circuits.
+\newblock \emph{Theoretical Computer Science}, 654:2--10, 2016. Preliminary version in COCOON 2015.
+
+\bibitem{Din21}
+I.~Dinur.
+\newblock Improved algorithms for solving polynomial systems over {GF(2)} by multiple parity-counting.
+\newblock In \emph{Proc.\ 32nd SODA}, pages 2550--2564, 2021.
+
+\bibitem{EK90}
+A.~Ehrenfeucht and M.~Karpinski.
+\newblock The computational complexity of ({XOR}, {AND})-counting problems.
+\newblock Technical Report CS-Report 8543, University of Bonn, 1990.
+
+\bibitem{FGHK16}
+M.~G. Find, A.~Golovnev, E.~A. Hirsch, and A.~S. Kulikov.
+\newblock A better-than-$3n$ lower bound for the circuit complexity of an explicit function.
+\newblock In \emph{Proc.\ 57th FOCS}, pages 89--98, 2016.
+
+\bibitem{GKST18}
+A.~Golovnev, A.~S. Kulikov, A.~V. Smal, and S.~Tamaki.
+\newblock Gate elimination: circuit size lower bounds and \#{SAT} upper bounds.
+\newblock \emph{Theoretical Computer Science}, 719:46--63, 2018. Preliminary version: Circuit size lower bounds and \#SAT upper bounds through a general framework, MFCS 2016.
+
+\bibitem{IP01}
+R.~Impagliazzo and R.~Paturi.
+\newblock On the complexity of $k$-{SAT}.
+\newblock \emph{Journal of Computer and System Sciences}, 62(2):367--375, 2001.
+
+\bibitem{IPZ01}
+R.~Impagliazzo, R.~Paturi, and F.~Zane.
+\newblock Which problems have strongly exponential complexity?
+\newblock \emph{Journal of Computer and System Sciences}, 63(4):512--530, 2001.
+
+\bibitem{Kan82}
+R.~Kannan.
+\newblock Circuit-size lower bounds and non-reducibility to sparse sets.
+\newblock \emph{Information and Control}, 55(1--3):40--56, 1982.
+
+\bibitem{Li24}
+Z.~Li.
+\newblock Symmetric exponential time requires near-maximum circuit size: simplified, truly uniform.
+\newblock In \emph{Proc.\ 56th STOC}, pages 2000--2007, 2024.
+
+\bibitem{LY22}
+J.~Li and T.~Yang.
+\newblock $3.1n-o(n)$ circuit lower bounds for explicit functions.
+\newblock In \emph{Proc.\ 54th STOC}, pages 1180--1193, 2022.
+
+\bibitem{LPTWY17}
+D.~Lokshtanov, R.~Paturi, S.~Tamaki, R.~Williams, and H.~Yu.
+\newblock Beating brute force for systems of polynomial equations over finite fields.
+\newblock In \emph{Proc.\ 28th SODA}, pages 2190--2202, 2017.
+
+\bibitem{MVW99}
+P.~B. Miltersen, N.~V. Vinodchandran, and O.~Watanabe.
+\newblock Super-polynomial versus half-exponential circuit size in the exponential hierarchy.
+\newblock In \emph{Proc.\ 5th COCOON}, LNCS 1627, pages 210--220, 1999.
+
+\bibitem{Mul54}
+D.~E. Muller.
+\newblock Application of {B}oolean algebra to switching circuit design and to error detection.
+\newblock \emph{IRE Transactions on Electronic Computers}, EC-3(3):6--12, 1954.
+
+\bibitem{Nur09}
+S.~Nurk.
+\newblock An $O(2^{0.4058m})$ upper bound for Circuit SAT.
+\newblock PDMI Preprint 10/2009, Steklov Institute of Mathematics at St.~Petersburg, 2009.
+
+\bibitem{Ree54}
+I.~S. Reed.
+\newblock A class of multiple-error-correcting codes and the decoding scheme.
+\newblock \emph{Transactions of the IRE Professional Group on Information Theory}, 4(4):38--49, 1954.
+
+\bibitem{Sav14}
+A.~Savinov.
+\newblock Upper bounds for the Boolean circuit satisfiability problem.
+\newblock Master's thesis, St.~Petersburg Academic University of the Russian Academy of Sciences, 2014. In Russian.
+
+\bibitem{ST13}
+K.~Seto and S.~Tamaki.
+\newblock A satisfiability algorithm and average-case hardness for formulas over the full binary basis.
+\newblock \emph{Computational Complexity}, 22(2):245--274, 2013. Preliminary version in CCC 2012.
+
+\bibitem{War35}
+E.~Warning.
+\newblock Bemerkung zur vorstehenden {A}rbeit von {H}errn {C}hevalley.
+\newblock \emph{Abhandlungen aus dem Mathematischen Seminar der Universit\"at Hamburg}, 11:76--83, 1935.
+
+\bibitem{Wil13}
+R.~Williams.
+\newblock Improving exhaustive search implies superpolynomial lower bounds.
+\newblock \emph{SIAM Journal on Computing}, 42(3):1218--1244, 2013. Preliminary version in STOC 2010.
+
+\end{thebibliography}
+
+\end{document}

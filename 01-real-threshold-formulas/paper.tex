@@ -1,0 +1,2082 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\KK}{\mathbb{K}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\PARITY}{\mathrm{PARITY}}
+\newcommand{\LOGSPACE}{\mathsf{LOGSPACE}}
+\newcommand{\ind}[1]{\mathbf{1}[#1]}
+\newcommand{\Ft}{\widetilde{F}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+
+\title{Superlinear Parity and Superquadratic Explicit Lower Bounds\\
+for Unbounded-Depth Real-Threshold Formulas}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A real-threshold formula is a tree whose internal gates are linear threshold
+functions with arbitrary real weights and unbounded fan-in, with no restriction
+on depth; its size is the number of leaves.
+We prove that every such formula $F$ with $S\ge 1$ leaves has total influence
+\[
+  I(F)\le \tfrac{13}{4}\,S\,2^{-\sqrt{(5/26)\log_2 S}}
+  \qquad\text{and}\qquad
+  I(F)\le 2^{20}(1+\log_2 S)^2\,S\,2^{-\sqrt{(4/5)\log_2 S}} .
+\]
+The first bound comes from an elementary induction on the multiplicity of input
+labels whose constants obey $C_k=(15\cdot 3^k-11)/4$; it holds at every size and
+also yields fractional-influence estimates $\sum_i I_i(F)^{\gamma}\le
+O_\gamma(S\,2^{-\Omega_\gamma(\sqrt{\log S})})$ for all
+$0<\gamma<1/(1+\log_2 3)$.  The second comes from a skew splitting rule that
+adapts the stopping fraction to the size and multiplicity, combined with
+second-moment control of local orientations.  Consequently every unbounded-depth
+real-threshold formula with correlation $\rho$ with $\PARITY_N$ has at least
+$\frac{4\rho}{13}N\,2^{\sqrt{(5/26)\log_2 N}}$ leaves, and
+$\Omega(\rho N\,2^{\sqrt{(4/5)\log_2 N}}/\log^2 N)$ leaves.
+
+We then give an explicit function $F_N\in\LOGSPACE$: the constant coefficient
+of $z\cdot x^{-1}$ in the field $\FF_2[U]/(U^{2\cdot 3^j}+U^{3^j}+1)$, the top
+of the cubic Kummer tower over $\FF_4$.  Every real-threshold formula whose
+correlation with $F_N$ is at least $\rho\ge N^{-1/5}$ has
+\[
+  \Omega\!\left(\frac{\rho^3N^2\,2^{\sqrt{(4/5)\log_2 N}}}{\log^6 N}\right)
+  \quad\text{and}\quad
+  \Omega\!\left(\frac{\rho^3N^2\,2^{\sqrt{(5/26)\log_2 N}}}{\log^5 N}\right)
+\]
+leaves, the second bound following from the elementary influence estimate
+alone.  The bound survives the addition of auxiliary binary, symmetric and
+abelian-group gates with $O(N^{2-\delta})$ input pins in total, with the
+exponent $\sqrt{(4\delta/5)\log_2 N}$.  To our knowledge these are the first
+lower bounds for an explicit function against unbounded-depth real-threshold
+formulas that exceed $N^2$ by more than a polylogarithmic factor, even for
+worst-case computation.  All proofs are self-contained; the exact numerical
+facts are checked by an accompanying zero-float verification script.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{The model}
+
+A \emph{real-threshold formula} on Boolean variables $x_1,\dots,x_n$ is a rooted
+tree.  Each leaf is a literal $x_i$ or $\neg x_i$ or a constant, and each
+internal node with children computing $y_1,\dots,y_k$ outputs
+$\ind{\sum_{j} w_j y_j\ge\theta}$ for real weights $w_j$ and a real threshold
+$\theta$.  Fan-in, depth, weights and the repetition of variables are all
+unrestricted.  The \emph{size} $S(F)$ is the number of literal leaves, counted
+with repetition.  Every gate has fan-out one; we count leaves, not gates or
+wires.  Since $\neg$, $\wedge$, $\vee$ and majority are threshold gates, De
+Morgan formulas and majority formulas are special cases, but real-threshold
+formulas are far stronger: a single gate computes any linear threshold
+function.
+
+For a Boolean function $f$ on the uniform cube, the \emph{influence} of
+coordinate $i$ is $I_i(f)=\Pr_x[f(x)\ne f(x\oplus e_i)]$, and the total influence
+is $I(f)=\sum_i I_i(f)$.  The correlation of $f$ and $g$ is
+$\cor(f,g)=\bigl|\E_x(-1)^{f(x)+g(x)}\bigr|$.  All logarithms are binary unless
+written $\ln$.
+
+\subsection{Results}
+
+The first two theorems bound the total influence of every real-threshold
+formula by its size times a factor $2^{-\Omega(\sqrt{\log S})}$.
+
+\begin{mainthm}[Multiplicity splitting]\label{thm:A}
+Let $F$ be a real-threshold formula with $S\ge 1$ leaves. Then
+\[
+  I(F)\;\le\;\frac{13}{4}\,S\,2^{-\sqrt{(5/26)\log_2 S}} .
+\]
+Moreover, for every $0<\gamma<1/(1+\log_2 3)$, and in particular for every
+$0<\gamma\le 5/13$, with $\beta_\gamma=1-(1+\log_2 3)\gamma>0$,
+\[
+  \sum_i I_i(F)^{\gamma}\;\le\;2^{2+5\gamma/2}\,S\,2^{-\sqrt{2\gamma\beta_\gamma\log_2 S}},
+  \qquad\text{e.g.}\qquad
+  \sum_i I_i(F)^{1/8}\;\le\;5\,S\,2^{-\sqrt{(27/160)\log_2 S}} .
+\]
+Consequently, every real-threshold formula $F$ on $N$ variables with
+$\cor(F,\PARITY_N)\ge\rho>0$ has
+\[
+  S(F)\;\ge\;\frac{4\rho}{13}\,N\,2^{\sqrt{(5/26)\log_2 N}} .
+\]
+\end{mainthm}
+
+The proof (Section~\ref{sec:mult}) is an induction on the maximum multiplicity of
+a label.  The constants satisfy $C_k=\frac{11}{2}+3C_{k-1}$, so
+$C_k=(15\cdot 3^k-11)/4$; they improve the constants $(11\cdot 4^k-8)/3$ of the
+cruder version of the same argument, which gives
+$I(F)\le 3S\,2^{-\sqrt{(\log_2 S)/6}}$ (Remark~\ref{rem:4k}).  The exponent
+$\sqrt{5/26}\approx 0.4385$ is a rational under-approximation of the optimum
+$1/\sqrt{2+2\log_2 3}\approx 0.4398$ of the method, which the same proof also
+attains with the constant $13/4$ (Remark~\ref{rem:optimal}).
+
+\begin{mainthm}[Skew splitting]\label{thm:B}
+Let $F$ be a real-threshold formula with $S\ge 1$ leaves and $L=\log_2 S$. Then
+\[
+  I(F)\;\le\;2^{20}\,(1+L)^2\,S\,2^{-\sqrt{(4/5)L}} .
+\]
+Consequently, every real-threshold formula on $N\ge 2$ variables with
+$\cor(F,\PARITY_N)\ge\rho>0$ has
+\[
+  S(F)\;\ge\;2^{-20}\,\rho\,N\,\frac{2^{\sqrt{(4/5)\log_2 N}}}{(1+2\log_2 N)^2}
+  \;=\;\Omega\!\left(\frac{\rho N\,2^{\sqrt{(4/5)\log_2 N}}}{(\log_2 N)^2}\right).
+\]
+\end{mainthm}
+
+The constant $\sqrt{4/5}\approx 0.894$ in the exponent is about twice that of
+Theorem~\ref{thm:A}, at the price of the factor $(1+L)^2$ and of a large
+constant.  For the applications below either theorem suffices; the second gives
+the stronger asymptotics.
+
+The second part of the paper transfers these influence bounds into
+superquadratic lower bounds for an explicit function in logarithmic space.  Let
+$n=2\cdot 3^j$ and
+\[
+  \KK_n=\FF_2[U]\big/\bigl(U^{n}+U^{n/2}+1\bigr),
+\]
+a field with $2^n$ elements (Lemma~\ref{lem:irred}); it is the $j$-th layer of
+the tower $\FF_4\subset\FF_{2^6}\subset\FF_{2^{18}}\subset\cdots$ in which each
+step adjoins a cube root of the previous generator.  Identify $x,z\in\{0,1\}^n$
+with field elements via the polynomial basis, let $\ell(a)$ denote the constant
+coefficient of $a\in\KK_n$, and put $\inv(x)=x^{-1}$ for $x\ne 0$ and
+$\inv(0)=0$.  For an input length $N\ge 4$ let $n=2\cdot 3^j$ be the largest such
+number with $2n\le N$ (so $N/6<n\le N/2$), and define
+\[
+  F_N(x,z,\pi)=\ell\bigl(z\cdot\inv(x)\bigr),
+\]
+where $\pi$ denotes the $N-2n$ ignored padding bits ($F_N\equiv 0$ for $N<4$).
+
+\begin{mainthm}[Explicit superquadratic bound]\label{thm:C}
+$F_N\in\LOGSPACE$.  There are absolute constants $c_0>0$ and $N_0$ such that
+for every $N\ge N_0$ and every $\rho\in[N^{-1/5},1]$, every real-threshold
+formula $\Phi$ on $N$ variables with $\cor(\Phi,F_N)\ge\rho$ satisfies
+\[
+  S(\Phi)\;\ge\;c_0\,\rho^3\,\frac{N^2\,2^{\sqrt{(4/5)\log_2 N}}}{(\log_2 N)^6}
+  \qquad\text{and}\qquad
+  S(\Phi)\;\ge\;c_0\,\rho^3\,\frac{N^2\,2^{\sqrt{(5/26)\log_2 N}}}{(\log_2 N)^5}.
+\]
+The same holds if a different formula on $x$ is used for every value of
+$(z,\pi)$, provided each has at most $S$ leaves and their correlations with
+$F_N(\cdot,z,\pi)$ average to at least $\rho$.
+\end{mainthm}
+
+The second bound uses only the elementary Theorem~\ref{thm:A}, whose constants
+are explicit and valid at every size; the general transfer theorem
+(Theorem~\ref{thm:transfer}) applied to Theorem~\ref{thm:A} in fact gives the
+exponent $4$ on the logarithm.  For the mixed model we fix $d\in\{1,2\}$ and
+allow, besides real threshold gates, \emph{auxiliary gates} of the following
+kinds: arbitrary Boolean functions of two inputs, symmetric Boolean functions of
+any fan-in, and, when $d=2$, tests $\ind{\sum_j g_jy_j=t}$ of a weighted sum in
+an arbitrary abelian group together with their complements.  Wires may be
+negated freely.  Let $h$ be the total fan-in (number of input pins) of the
+auxiliary gates.
+
+\begin{mainthm}[Mixed formulas with sparse auxiliary pins]\label{thm:D}
+Fix $d\in\{1,2\}$, $0<\delta\le 1$, $C_h>0$ and $0<\rho\le 1$.  There are an
+absolute constant $c_1>0$ and $N_1=N_1(\delta,\rho,C_h)$ such that for all
+$N\ge N_1$, every formula of the mixed model with $S$ leaves,
+$h\le C_hN^{2-\delta}$ auxiliary pins and correlation at least $\rho$ with $F_N$
+has
+\[
+  S\;\ge\;c_1\,\rho^3\,\frac{N^2\,2^{\sqrt{(4\delta/5)\log_2 N}}}{(\log_2 N)^{5+d}}
+  \;=\;\Omega_\delta\!\left(\rho^3\,\frac{N^2\,2^{\sqrt{(4\delta/5)\log_2 N}}}{(\log_2 N)^{5+d}}\right).
+\]
+\end{mainthm}
+
+Note the factor $\sqrt\delta$ inside the exponent: with $O(N^{2-\delta})$
+auxiliary pins the gain is $2^{\sqrt{(4\delta/5)\log_2 N}}$, not
+$2^{\sqrt{(4/5)\log_2 N}}$.  All bounds above are of the form
+$N^{2+o(1)}$ times a factor $2^{\Theta(\sqrt{\log N})}$ that beats every power
+of $\log N$; they are not of the form $N^{2+\varepsilon}$, and the factor only
+dominates the logarithmic losses for astronomically large $N$
+(Remark~\ref{rem:scale}).
+
+\subsection{Context}
+
+\paragraph{Formulas.}
+For De Morgan formulas, Khrapchenko~\cite{Khr71} proved that parity requires
+$n^2$ leaves, and Andreev's method~\cite{And87} combined with H{\aa}stad's
+shrinkage theorem~\cite{Has98} gives $n^{3-o(1)}$ for an explicit function.  These
+arguments rely on the weakness of fan-in two $\wedge/\vee$ gates and do not
+apply to threshold gates.  For formulas over a general basis, Ne\v{c}iporuk's
+counting method~\cite{Nec66} gives explicit lower bounds of order $n^2/\log n$
+for the full binary basis.  Arguments of the same type apply to richer bases,
+including analog gates of bounded fan-in~\cite{TV97}, and, combined with the
+hyperplane count of Lemma~\ref{lem:count}, to threshold formulas, where they give
+$\Omega(n^2/\log^2 n)$; such counting is, however, intrinsically limited to bounds
+that are at most quadratic up to logarithmic factors.  We are not aware
+of any previous lower bound exceeding $n^2$ by a superpolylogarithmic factor for
+an explicit function against unbounded-depth real-threshold formulas, even in
+the worst case.
+
+\paragraph{Bounded-depth threshold circuits.}
+Paturi and Saks~\cite{PS94} proved an $\widetilde\Omega(n^2)$ lower bound on
+the number of wires of depth-two majority circuits computing parity.
+Impagliazzo, Paturi and Saks~\cite{IPS97} proved that depth-$d$ threshold
+circuits with arbitrary real weights computing parity need $n^{1+c\theta^{-d}}$
+wires, for constants $c>0$ and $\theta>1$ independent of $n$ and $d$.  Kane and
+Williams~\cite{KW16} proved average-case lower bounds of
+$\widetilde\Omega(n^{3/2})$ gates and $\widetilde\Omega(n^{5/2})$ wires for
+depth-two threshold circuits computing Andreev's function.  Chen, Santhanam and
+Srinivasan~\cite{CSS16,CSS18} proved that for each depth $d$ there is
+$\varepsilon_d>0$ such that depth-$d$ threshold circuits with $n^{1+\varepsilon_d}$
+wires have small correlation with parity and with a generalized Andreev
+function.  They also proved average-case lower bounds for threshold formulas of
+arbitrary depth: in the journal version~\cite[Theorem~7.2]{CSS18}, every
+threshold formula with at most $n^{2-3\gamma}$ wires has correlation
+$\exp(-n^{\Omega(\gamma)})$ with the generalized Andreev function, by a
+refinement of Ne\v{c}iporuk's counting argument.
+
+These bounds and ours are incomparable.  The bounds of~\cite{IPS97,PS94,KW16}
+and the circuit bounds of~\cite{CSS18} degrade with depth: for parity,
+$n^{1+c\theta^{-d}}$ is larger than $n\,2^{\Theta(\sqrt{\log n})}$ only while
+$\theta^{d}\lesssim\sqrt{\log n}$, that is, for
+$d\lesssim\frac12\log_\theta\log n$, and the depth-two wire bound
+of~\cite{KW16} is polynomially stronger than ours in its setting.  The formula
+bound of~\cite{CSS18} holds at every depth and gives exponentially small
+correlation, but it applies only to formulas with $n^{2-\Omega(1)}$ wires.
+Theorems~\ref{thm:A}--\ref{thm:D} hold with no restriction on depth, and
+Theorems~\ref{thm:C} and~\ref{thm:D} go beyond the quadratic barrier of
+counting methods, by a factor $2^{\Omega(\sqrt{\log N})}$ over $N^2$, at the
+price of requiring correlation at least $N^{-1/5}$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Source & Model & Function & Bound \\
+\midrule
+\cite{Nec66} & full binary basis formulas & explicit & $\Omega(n^2/\log n)$ \\
+\cite{PS94} & depth-2 majority circuits & parity & $\widetilde\Omega(n^2)$ wires \\
+\cite{IPS97} & depth-$d$ threshold circuits & parity & $n^{1+c\theta^{-d}}$ wires \\
+\cite{KW16} & depth-2 threshold circuits & Andreev, average & $\widetilde\Omega(n^{5/2})$ wires \\
+\cite{CSS18} & depth-$d$ threshold circuits & parity, average & $n^{1+\varepsilon_d}$ wires \\
+\cite{CSS18} & threshold formulas, any depth & explicit, average & $n^{2-3\gamma}$ wires \\
+Thm.~\ref{thm:A}, \ref{thm:B} & real-threshold formulas, any depth & parity, average &
+  $n\,2^{\sqrt{(4/5)\log n}}/\log^2 n$ \\
+Thm.~\ref{thm:C} & real-threshold formulas, any depth & $F_N\in\LOGSPACE$, average &
+  $n^2\,2^{\sqrt{(4/5)\log n}}/\log^6 n$ \\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for threshold models (constants and correlation
+parameters suppressed).}
+\end{table}
+
+\subsection{Techniques}
+
+\paragraph{Influence of real-threshold formulas.}
+A threshold gate is unate in each child, so a read-once formula is unate in
+every variable and has total influence at most $\sqrt S$ by the Cauchy--Schwarz
+inequality.  Repetitions of labels destroy unateness.  We cut the formula into
+$O(S/T)$ pieces of size about $T$ (stars and segments) and, for every label,
+select the deepest piece containing a majority of its occurrences.  Along an
+edge in direction $i$, either one of a small number of charged pieces changes,
+or the root changes in the direction predicted by a local orientation.  The
+first event is paid for by induction on a smaller multiplicity; the second by
+a signed-sum estimate.  The key quantitative facts are that the total number of
+charged occurrences is at most $\frac32 S$ and that the orientations have few
+dependencies; this yields the recursion $C_k=\frac{11}2+3C_{k-1}$.  The skew
+refinement stops instead at the deepest piece containing more than a
+$\lambda$-fraction of the occurrences, where $\lambda>1/2$ is tuned to the size
+and multiplicity, and controls the orientations through the second moments of
+the sensitivities of the pieces, which are bounded by the same induction.
+
+\paragraph{Transfer to an explicit function.}
+We restrict a formula to a random face consisting of one live coordinate in each
+of $r\approx\log n$ rows of $m\approx n/\log n$ coordinates.  A weighted form of
+the influence bound, a path estimate for planted walks with adaptive
+orientations, and a two-level decomposition show that the expected residual
+formula has $O(r\Lambda^2 p\varepsilon W)$ leaves, where $p=1/m$,
+$\varepsilon=2^{-\Omega(\sqrt{\log n})}$ is the influence saving and
+$\Lambda=O(\sqrt{\log n})$.  On the other hand, for the inversion function the
+restricted truth tables are uniformly random as $z$ varies, because the
+$2^r$ inverses of the points of a face are linearly independent with
+overwhelming probability, so a residual formula needs about $n/\log n$ leaves.
+Comparing the two gives $W\gtrsim n^2/(\varepsilon\cdot\mathrm{polylog}\,n)$.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} collects the common tools.  Section~\ref{sec:mult}
+proves Theorem~\ref{thm:A} and Section~\ref{sec:skew} proves
+Theorem~\ref{thm:B}.  Section~\ref{sec:target} constructs $F_N$ and proves its
+algebraic properties.  Section~\ref{sec:transfer} proves the general transfer
+theorem, and Section~\ref{sec:main} derives Theorems~\ref{thm:C}
+and~\ref{thm:D}.  Section~\ref{sec:open} discusses open problems.
+
+%======================================================================
+\section{Preliminaries}\label{sec:prelim}
+%======================================================================
+
+\subsection{Normal form}
+
+The \emph{multiplicity} of a variable $x_i$ in a formula is the number of leaves
+labeled $x_i$ or $\neg x_i$.  A gate is \emph{monotone} if all its weights are
+nonnegative; it is then nondecreasing in each child.
+
+\begin{lemma}[Normal form]\label{lem:normal}
+Every real-threshold formula $F$ can be converted into a real-threshold
+formula $F^*$ computing the same function such that every gate of $F^*$ is
+monotone, $F^*$ has no constant leaves unless $F^*$ is a single constant, and
+the leaves of $F^*$ correspond injectively to leaves of $F$ with the same
+underlying variable (only the sign of the literal may change).  In particular
+$S(F^*)\le S(F)$ and no multiplicity increases.
+\end{lemma}
+
+\begin{proof}
+On the finite set of values taken by the children, $\ind{a\ge\theta}$ and
+$\ind{a>\theta-\eta}$ agree for all sufficiently small $\eta>0$, and
+$\neg\ind{a>\theta'}=\ind{-a\ge-\theta'}$.  Hence the complement of a threshold
+gate is a threshold gate on the same children with all weights negated, and
+complementing a leaf changes the sign of its literal.  A child $y$ with weight
+$w<0$ can be replaced by $\neg y$ with weight $|w|$ after adding $|w|$ to the
+threshold.  Processing the tree from the root down, at each gate we replace every
+child with a negative weight by its complement, pushing the complement into that
+child's gate by the first observation; the child is processed afterwards.  A
+constant child is absorbed into the threshold; a gate all of whose children are
+constants becomes a constant and is absorbed into its parent.  None of these
+steps creates leaves, and each surviving leaf keeps its variable.
+\end{proof}
+
+A formula with monotone gates is nondecreasing in each leaf value: by induction
+on depth, if a leaf value increases then the child containing it does not
+decrease, and a monotone gate does not decrease.  In particular, if a variable
+has multiplicity one in a monotone formula, the formula is monotone in that
+variable (nondecreasing for a positive literal and nonincreasing for a negative
+one).
+
+\subsection{Influence, derivatives and correlation}
+
+Write $x^{i\gets b}$ for $x$ with coordinate $i$ set to $b$, and $x^i=x\oplus e_i$.
+For a Boolean $f$ put
+\[
+  D_if(x)=f(x^{i\gets 1})-f(x^{i\gets 0})\in\{-1,0,1\},\qquad
+  I_i(f)=\Pr[D_if\ne 0],\qquad s_f(x)=\#\{i:D_if(x)\ne 0\},
+\]
+so that $\E s_f=I(f)$.  Let $\chi_i(x)=2x_i-1$ and $\widetilde f=2f-1$.  Since
+$\E_{x_i}[\chi_i\widetilde f]=D_if$, every function $\tau$ that does not depend on
+$x_i$ satisfies
+\begin{equation}\label{eq:signed}
+  \E[\tau D_if]=\E[\tau\chi_i\widetilde f] .
+\end{equation}
+For every $\tau:\{0,1\}^n\to\{-1,0,1\}$ not depending on $x_i$,
+\begin{equation}\label{eq:negedge}
+  I_i(f)=\E[\tau D_if]+2\Pr[\tau D_if=-1]\quad\text{whenever }\tau\ne 0
+  \text{ wherever }D_if\ne 0,
+\end{equation}
+because both sides count the edges with $\tau D_if=1$ once and those with
+$\tau D_if=-1$ with total weight one.
+
+\begin{lemma}[Conditioning]\label{lem:cond}
+Let $A$ be a set of variables and $\varrho$ a uniform assignment to the variables
+outside $A$.  For $i\in A$ we have $I_i(F)=\E_\varrho I_i(F|_\varrho)$, where
+$F|_\varrho$ replaces the leaves of variables outside $A$ by the constants given by
+$\varrho$.  The formula $F|_\varrho$ is a real-threshold formula whose literal
+leaves are exactly the leaves of $F$ labeled by variables of $A$.
+\end{lemma}
+
+\begin{proof}
+Average $\Pr[D_iF\ne 0]$ first over the coordinates outside $A$.
+\end{proof}
+
+Consequently, in a bound for $\sum_{i\in A}I_i(F)$ that depends only on the
+occurrences of variables of $A$, we may assume that every leaf of $F$ is labeled
+by a variable of $A$, and by Lemma~\ref{lem:normal} that $F$ is in normal form.
+
+\begin{lemma}[Parity]\label{lem:parity}
+If $\cor(f,\PARITY_N)\ge\rho$, then $I_i(f)\ge\rho$ for every $i\le N$; hence
+$I(f)\ge\rho N$, and if $\rho>0$ every variable occurs in every formula
+computing $f$.
+\end{lemma}
+
+\begin{proof}
+Average $(-1)^{f(x)+x_1+\cdots+x_N}$ first over $x_i$.  The inner average
+vanishes when $D_if(x)=0$ and has absolute value at most one otherwise, so
+$\rho\le\Pr[D_if\ne 0]$.
+\end{proof}
+
+\subsection{Two second-moment lemmas}
+
+\begin{lemma}[Orientation lemma]\label{lem:orient}
+Let $F$ be Boolean, let $A$ be a set of coordinates, and for $i\in A$ let
+$\tau_i:\{0,1\}^n\to[-1,1]$ not depend on $x_i$.  Let $e$ be the number of
+ordered pairs $(i,k)$ of distinct elements of $A$ such that $\tau_i$ depends on
+$x_k$.  Then
+\[
+  \sum_{i\in A}\bigl|\E[\tau_iD_iF]\bigr|\le\sqrt{|A|+e}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose signs $\sigma_i$ with $\sigma_i\E[\tau_iD_iF]\ge 0$ and put
+$R=\sum_{i\in A}\sigma_i\tau_i\chi_i$.  By~\eqref{eq:signed} the left side equals
+$\E[\widetilde FR]\le(\E R^2)^{1/2}$.  The diagonal terms of $\E R^2$ are at most
+one.  For $i\ne k$, if $\tau_i$ does not depend on $x_k$, then
+$\chi_k$ is the only factor of $\tau_i\tau_k\chi_i\chi_k$ that depends on $x_k$,
+so the term vanishes on averaging over $x_k$.  At most $e$ off-diagonal terms
+remain, each of absolute value at most one.
+\end{proof}
+
+\begin{lemma}[Two-face lemma]\label{lem:twoface}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For Boolean $g$ and $i\ne k$,
+  \[
+    \Pr[D_ig(x)\ne D_ig(x^k)]\le 4\Pr[D_ig(x)\ne 0\ne D_kg(x)];
+  \]
+  hence
+  \[
+    \sum_{i\ne k}\Pr[D_ig(x)\ne D_ig(x^k)]\le 4\E[s_g(s_g-1)].
+  \]
+\item Let $g_1,\dots,g_q$ be Boolean, and for every $i$ let
+  $\tau_i(x)=\Psi_i(D_ig_1(x),\dots,D_ig_q(x))$ for a function
+  $\Psi_i:\{-1,0,1\}^q\to[-1,1]$.  Then
+  \[
+    V:=\sum_{i\ne k}\Pr[\tau_i(x)\ne\tau_i(x^k)]\le 4\sum_{j\le q}\E[s_{g_j}(s_{g_j}-1)].
+  \]
+\item Every family $\tau_i\in[-1,1]$ such that $\tau_i$ does not depend on $x_i$
+  satisfies $\E R^2\le\sum_i\E\tau_i^2+V$ for $R=\sum_i\chi_i\tau_i$.  In the
+  situation of (b), if moreover $\Psi_i(0,\dots,0)=0$ for all $i$, then
+  $\E R^2\le 4\sum_j\E s_{g_j}^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Fix all coordinates other than $i,k$.  The event $D_ig(x)\ne D_ig(x^k)$
+depends only on the resulting square and says that $g$ has a nonzero mixed
+difference there.  A Boolean function on a square with nonzero mixed difference
+either has exactly one or exactly three ones, or is an alternating pattern
+($x_i\oplus x_k$ or its complement).  In the first case exactly one of the four
+corners is sensitive in both directions, in the second all four are.  So the
+indicator of the event is at most four times the fraction of corners at which both
+$D_ig$ and $D_kg$ are nonzero; average over the square.  Summing over ordered
+pairs gives $\E\sum_{i\ne k}\ind{D_ig\ne0}\ind{D_kg\ne 0}=\E[s_g(s_g-1)]$.
+
+(b) If $\tau_i(x)\ne\tau_i(x^k)$ then some $D_ig_j$ differs at $x$ and $x^k$;
+apply (a) and the union bound.  The terms $i=k$ vanish since $D_ig_j$ does not
+depend on $x_i$.
+
+(c) For $i\ne k$, averaging over $x_k$ first,
+$|\E[\chi_i\chi_k\tau_i\tau_k]|\le\E\bigl|\E_{x_k}[\chi_k\tau_i]\bigr|
+=\E\bigl|\tfrac12(\tau_i(x^{k\gets1})-\tau_i(x^{k\gets 0}))\bigr|
+\le\Pr[\tau_i(x)\ne\tau_i(x^k)]$, because $\chi_i$ and $\tau_k$ do not depend on
+$x_k$ and $|\tau_i|\le 1$.  This proves the first claim.  If
+$\Psi_i(0,\dots,0)=0$, then $\tau_i\ne 0$ only if some $g_j$ is sensitive at $i$,
+so $\sum_i\E\tau_i^2\le\sum_j\E s_{g_j}$, and the second claim follows from (b).
+\end{proof}
+
+\subsection{Stars, segments and the contracted tree}
+
+We use one decomposition throughout, for trees with nonnegative vertex weights
+$\omega$.  For a real-threshold formula every leaf has weight one and every gate
+weight zero; in Section~\ref{sec:transfer} auxiliary gates also carry weight.  The
+\emph{weighted size} of a vertex is the total weight of its subtree.
+
+\begin{lemma}[Decomposition]\label{lem:decomp}
+Let $\mathcal{F}$ be a rooted tree with nonnegative vertex weights of total $W$,
+every leaf of weight at most one, and let $1<\Theta\le W$.  Call a vertex
+\emph{marked} if its weighted size is at least $\Theta$.  For a marked vertex
+$v$ let its \emph{side} be $\omega(v)$ plus the weighted sizes of its unmarked
+children.  A marked vertex is a \emph{star} if it has no marked child, at least
+two marked children, or side at least $\Theta$.  The remaining marked vertices
+have exactly one marked child; cut every maximal chain of them, from the top,
+into \emph{segments}, closing a segment as soon as the sum of the sides of its
+vertices reaches $\Theta$.  Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item there are fewer than $3W/\Theta$ stars and fewer than $4W/\Theta$ segments;
+\item every unmarked child of a marked vertex has weighted size less than
+  $\Theta$, and every segment has total side less than $2\Theta$;
+\item the stars and segments form a rooted tree $\cT$ (the \emph{contracted
+  tree}) with fewer than $7W/\Theta$ vertices, in which the children of a star
+  are the vertices containing its marked children, and the child of a segment is
+  the vertex containing the marked child of its lowest vertex;
+\item the sides of the vertices of $\cT$ (for a segment, the union of the sides
+  of its vertices together with the unmarked subtrees hanging from them)
+  partition the vertices of $\mathcal F$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The root is marked, and the marked vertices are closed under taking parents.
+Minimal marked vertices have disjoint subtrees of weight at least $\Theta$, so
+there are $\mu\le W/\Theta$ of them, and fewer than $\mu$ marked vertices have
+at least two marked children.  Different marked vertices have disjoint sides,
+so at most $W/\Theta$ sides are at least $\Theta$.  Hence there are fewer than
+$3W/\Theta$ stars.  Following the unique marked child from a non-star marked
+vertex we must reach a star, so each maximal chain of non-star marked vertices
+ends directly above a star, and distinct chains end above distinct stars.  Each
+closed segment has side at least $\Theta$, so there are at most $W/\Theta$ of
+them, and each chain has at most one unclosed final segment.  A closed segment
+had side less than $\Theta$ before its last vertex was added, and that vertex,
+not being a star, has side less than $\Theta$; this proves (ii) for segments,
+and unmarked children have weighted size less than $\Theta$ by definition.
+Parts (iii) and (iv) follow from the construction.
+\end{proof}
+
+For a vertex $v$ of $\cT$ let $\mathrm{top}(v)$ be its highest vertex in
+$\mathcal F$ and $G_v$ the subformula rooted at $\mathrm{top}(v)$; its weighted
+size is at least $\Theta$.  If $F$ is a formula and $v\ne$ root, write
+$U_v^{(b)}$ for the formula obtained from $F$ by replacing the subtree $G_v$ by
+the constant $b\in\{0,1\}$ (the two \emph{upper cofactors}); for the root put
+$U^{(b)}_v\equiv b$.  For a segment $v$ with continuation (contracted child) $c$,
+write $D_v^{(b)}$ for the formula obtained from $G_v$ by replacing $G_c$ by $b$
+(the two \emph{segment cofactors}); they are formulas on the side leaves of the
+segment.  If all gates are monotone, then $U_v^{(0)}\le U_v^{(1)}$ and
+$D_v^{(0)}\le D_v^{(1)}$ pointwise.
+
+\begin{lemma}[Charging lemma]\label{lem:charge}
+Let $F$ be a real-threshold formula in normal form with contracted tree $\cT$,
+let $i$ be a variable, and let $v\in\cT$.  Define $\tau_i(x)\in\{-1,0,1\}$ by
+\begin{itemize}[leftmargin=2em]
+\item if $v$ is a star with unmarked children $q_j$ and weights $w_j$:
+  $\tau_i=\sgn D_i\bigl(\sum_j w_jq_j\bigr)$;
+\item if $v$ is a segment: $\tau_i=\sgn D_i\bigl(D_v^{(0)}+D_v^{(1)}\bigr)$.
+\end{itemize}
+Call the formulas $U_v^{(0)},U_v^{(1)}$ and $G_u$, for the children $u$ of $v$
+in $\cT$, the \emph{pieces} of $v$.  Then for every $x$,
+\[
+  \ind{D_iF(x)\ne 0}\le\tau_i(x)D_iF(x)+2\,\ind{D_iP(x)\ne 0\text{ for some piece }P\text{ of }v},
+\]
+and consequently
+$I_i(F)\le\E[\tau_iD_iF]+2\sum_{P}I_i(P)$, the sum over the pieces of $v$.
+\end{lemma}
+
+\begin{proof}
+Since $|\tau_iD_iF|\le 1$, the inequality is trivial if some piece changes along
+the edge $\{x^{i\gets 0},x^{i\gets 1}\}$, and both sides are nonnegative if
+$D_iF(x)=0$.  Suppose no piece changes and $D_iF(x)\ne 0$.  We have
+$F=U_v^{(G_v)}$, and $b\mapsto U_v^{(b)}$ is the same nondecreasing map
+$\{0,1\}\to\{0,1\}$ at both endpoints; it is constant or the identity, and it
+is not constant because $F$ changes.  Hence $D_iF=D_iG_v$.  If $v$ is a star,
+its marked children are unchanged, and a monotone gate changes only if its
+unmarked score changes in the same direction; so $\tau_iD_iG_v=1$.  If $v$ is a
+segment, its continuation $\zeta=G_c$ is unchanged and $G_v=D_v^{(\zeta)}$.  At
+each endpoint the pair $(D_v^{(0)},D_v^{(1)})$ lies in the chain
+$(0,0)<(0,1)<(1,1)$, and a change of its $\zeta$-component moves the pair along
+the chain in the same direction, hence changes $D_v^{(0)}+D_v^{(1)}$ with the
+same sign.  Again $\tau_iD_iG_v=1$.  Taking expectations gives the second claim.
+\end{proof}
+
+%======================================================================
+\section{Multiplicity splitting}\label{sec:mult}
+%======================================================================
+
+For a formula $F$ and a set $A$ of variables, let $s_A(F)$ be the number of
+leaves of $F$ labeled by variables of $A$.  Throughout this section
+\[
+  C_k=\frac{15\cdot 3^k-11}{4}\qquad(k\ge 0),\qquad\text{so that}\qquad
+  C_0=1,\quad C_k=\frac{11}{2}+3C_{k-1},\quad C_1=\frac{17}{2},\quad C_2=31 .
+\]
+
+\begin{proposition}[Bounded multiplicity]\label{prop:mult}
+Let $k\ge 0$ be an integer, $F$ a real-threshold formula, and $A$ a set of
+variables each of multiplicity at most $2^{k+1}-1$ in $F$.  Then, with
+$s=s_A(F)$,
+\[
+  \sum_{i\in A}I_i(F)\;\le\;C_k\,s^{\,1-1/(2k+2)} .
+\]
+\end{proposition}
+
+\begin{proof}
+We induct on $k$.  By Lemma~\ref{lem:cond} it suffices to prove the bound for
+each formula $F|_\varrho$; these have the same $A$-leaves.  By
+Lemma~\ref{lem:normal} we may then normalize, which only deletes leaves; since
+the right side is nondecreasing in $s$, we may assume that $F$ is in normal
+form and every leaf is labeled by a variable of $A$, so $S(F)=s$.  Variables of
+$A$ that do not occur have influence zero, so we also assume that every variable
+of $A$ occurs, whence $|A|\le s$.  If $s=0$ there is nothing to prove.  Let
+$r_i\ge 1$ be the multiplicity of $i\in A$.
+
+\emph{The case $k=0$.}  Every variable of $A$ occurs once, so $F$ is monotone in
+each $x_i$, and there are constant signs $\tau_i\in\{\pm1\}$ with
+$\tau_iD_iF=|D_iF|$.  Lemma~\ref{lem:orient} with $e=0$ gives
+$\sum_iI_i(F)=\sum_i\E[\tau_iD_iF]\le\sqrt{|A|}\le\sqrt s$.
+
+\emph{The case $k\ge 1$.}  Put $\delta=1/(2k)$ and $T=14\,s^{k/(k+1)}$.  If
+$T\ge s$ then $s^{1/(k+1)}\le 14$, so $s^{1/(2k+2)}\le\sqrt{14}<C_1\le C_k$ and
+$\sum_{i\in A}I_i(F)\le|A|\le s\le C_ks^{1-1/(2k+2)}$.  Assume $T<s$, and apply
+Lemma~\ref{lem:decomp} with unit leaf weights, $W=s$ and $\Theta=T$, obtaining
+the contracted tree $\cT$ with fewer than $7s/T$ vertices.  For $v\in\cT$ let
+$m_i(v)$ be the number of leaves labeled $i$ in $G_v$.  For $i\in A$ let $v(i)$
+be the deepest vertex of $\cT$ with $m_i(v)>r_i/2$.  It exists because the root
+qualifies, and it is unique because two incomparable vertices have disjoint
+subtrees and cannot both contain more than half of the occurrences of $i$,
+while every ancestor of a qualifying vertex qualifies.  Let $\tau_i$ be the
+orientation of Lemma~\ref{lem:charge} at $v=v(i)$.
+
+\emph{The orientation term.}  At a star $v$, the function $D_i(\sum_jw_jq_j)$
+vanishes identically unless $i$ occurs in an unmarked child $q_j$, and it depends
+only on variables occurring in the unmarked children that contain $i$.  At a
+segment $v$, the cofactors $D_v^{(0)},D_v^{(1)}$ are formulas on the side of $v$,
+so $\tau_i\equiv 0$ unless $i$ occurs in the side, and $\tau_i$ depends only on
+side variables.  Let $s_q<T$ denote the size of an unmarked child $q$ of a star
+and $s_D<2T$ the side size of a segment $D$.  If $v(i)$ is a star, $\tau_i$
+depends on at most $\sum_{q\ni i}(s_q-1)$ other variables, the sum over its
+unmarked children containing $i$; if $v(i)$ is a segment $D$, then $\tau_i$
+depends on at most $s_D-1$ other variables, and on none unless $i$ occurs in
+the side of $D$.  Summing over $i$,
+\[
+  |A|+e\;\le\;s+\sum_{q}s_q(s_q-1)+\sum_{D}s_D(s_D-1)
+  \;\le\;s+(2T-1)\Bigl(\sum_qs_q+\sum_Ds_D\Bigr)\;\le\;2Ts,
+\]
+where $q$ ranges over all unmarked children of stars and $D$ over all segments;
+these leaf sets are disjoint by Lemma~\ref{lem:decomp}(iv).  By
+Lemma~\ref{lem:orient}, $\sum_{i\in A}\E[\tau_iD_iF]\le\sqrt{2Ts}$.
+
+\emph{The pieces.}  Let $\mathcal P$ be the list consisting of $U_v^{(0)}$ and
+$U_v^{(1)}$ for every $v\in\cT$ and of $G_u$ for every non-root $u\in\cT$; then
+$|\mathcal P|<3\cdot 7s/T=21s/T$.  For $P\in\mathcal P$ let $A_P$ be the set of
+$i\in A$ such that $P$ is a piece of $v(i)$, and let $a_P=s_{A_P}(P)$.
+Lemma~\ref{lem:charge} gives
+\begin{equation}\label{eq:mult-split}
+  \sum_{i\in A}I_i(F)\le\sqrt{2Ts}+2\sum_{P\in\mathcal P}\sum_{i\in A_P}I_i(P).
+\end{equation}
+If $i\in A_P$, then $i$ has at most $2^k-1$ occurrences in $P$: a child $G_u$ of
+$v(i)$ contains $m_i(u)\le r_i/2\le(2^{k+1}-1)/2$ of them by the choice of the
+deepest vertex, and $U^{(b)}_{v(i)}$ contains $r_i-m_i(v(i))<r_i/2$ of them.
+By the induction hypothesis,
+$\sum_{i\in A_P}I_i(P)\le C_{k-1}a_P^{1-\delta}$.
+
+\emph{Leaf conservation.}  Writing $m_i=m_i(v(i))$ and using
+$\sum_{u}m_i(u)\le m_i$ over the children $u$ of $v(i)$,
+\begin{equation}\label{eq:conservation}
+  \sum_{P\in\mathcal P}a_P=\sum_{i\in A}\Bigl(2(r_i-m_i)+\sum_u m_i(u)\Bigr)
+  \le\sum_{i\in A}(2r_i-m_i)<\sum_{i\in A}\frac{3r_i}{2}=\frac32\,s .
+\end{equation}
+By concavity of $t\mapsto t^{1-\delta}$ (H\"older's inequality),
+\[
+  \sum_{P}a_P^{1-\delta}\le|\mathcal P|^{\delta}\Bigl(\sum_Pa_P\Bigr)^{1-\delta}
+  \le\Bigl(\frac{21s}{T}\Bigr)^{\delta}\Bigl(\frac{3s}{2}\Bigr)^{1-\delta}.
+\]
+
+\emph{Conclusion.}  Since $T=14s^{k/(k+1)}$ we have
+$\sqrt{2Ts}=\sqrt{28}\,s^{1-1/(2k+2)}$ and
+$(21s/T)^\delta(3s/2)^{1-\delta}=(3/2)^{\delta}(3/2)^{1-\delta}
+s^{\delta/(k+1)+1-\delta}=\frac32\,s^{1-1/(2k+2)}$, because
+$\delta-\delta/(k+1)=1/(2k+2)$.  Substituting into~\eqref{eq:mult-split},
+\[
+  \sum_{i\in A}I_i(F)\le\bigl(\sqrt{28}+3C_{k-1}\bigr)s^{1-1/(2k+2)}
+  \le\Bigl(\frac{11}{2}+3C_{k-1}\Bigr)s^{1-1/(2k+2)}=C_ks^{1-1/(2k+2)},
+\]
+using $28<(11/2)^2$.
+\end{proof}
+
+\begin{theorem}\label{thm:total}
+Let $c_\star=(2+2\log_2 3)^{-1/2}$, so that $0.43979<c_\star<0.43981$ and
+$\sqrt{5/26}<c_\star$.  For every real-threshold formula $F$ with $S\ge 1$
+leaves and every $0<c\le c_\star$,
+\[
+  I(F)\le\frac{13}{4}\,S\,2^{-c\sqrt{\log_2 S}};\qquad\text{in particular}\qquad
+  I(F)\le\frac{13}{4}\,S\,2^{-\sqrt{(5/26)\log_2 S}} .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $L=\log_2 S$ and $x=c\sqrt L$.  If $x<1$ the bound exceeds
+$\frac{13}{8}S>S\ge I(F)$.  Otherwise let $k=\lfloor x\rfloor-1\ge 0$, and let
+$A$ be the set of variables of multiplicity at most $2^{k+1}-1$.  By
+Proposition~\ref{prop:mult}, using $s_A(F)\le S$,
+\[
+  \sum_{i\in A}I_i(F)\le C_kS^{1-1/(2k+2)}=C_k\,S\,2^{-L/(2\lfloor x\rfloor)}
+  \le C_k\,S\,2^{-L/(2x)} .
+\]
+Now $L/(2x)=x/(2c^2)\ge(1+\log_2 3)x$, and
+$C_k<\frac{15}{4}3^k=\frac54\,3^{\lfloor x\rfloor}\le\frac54\,2^{x\log_2 3}$.
+Hence $\sum_{i\in A}I_i(F)\le\frac54S\,2^{-x}$.  Every other variable has at
+least $2^{k+1}=2^{\lfloor x\rfloor}>2^{x-1}$ occurrences, so there are fewer
+than $2S\,2^{-x}$ of them, each of influence at most one.  Altogether
+$I(F)<(\frac54+2)S\,2^{-x}$.  Finally $c_\star^2=1/(2+2\log_2 3)>5/26$ because
+$3^5<2^8$ gives $\log_2 3<8/5$; the numerical bracket for $c_\star$ is checked in
+\texttt{verify.py}.
+\end{proof}
+
+\begin{remark}[The optimal exponent of the method]\label{rem:optimal}
+The proof balances the three costs $C_k\approx 3^{k+1}$,
+$2^{-L/(2k+2)}$ and $2^{-(k+1)}$; with $y=k+1$ the exponents $L/(2y)-y\log_23$
+and $y$ are equal when $y^2(2+2\log_2 3)=L$, which is the choice $c=c_\star$.
+Thus $\sqrt{5/26}$ is a rational under-approximation of the best constant
+$c_\star$ obtainable from Proposition~\ref{prop:mult}, and $5/26$ is exactly
+what results from replacing $\log_2 3$ by its upper bound $8/5$.
+\end{remark}
+
+\begin{remark}[The $4^k$ precursor]\label{rem:4k}
+The cruder estimates $|A|+e\le 4Ts$ and $\sum_Pa_P\le 2s$, together with the
+choice $T=16s^{k/(k+1)}$, give in the same way the recursion
+$C'_k=8+4C'_{k-1}$, $C'_0=1$, that is $C'_k=(11\cdot 4^k-8)/3$: indeed
+$\sqrt{4Ts}=8s^{1-1/(2k+2)}$ and $2C'_{k-1}(21s/T)^\delta(2s)^{1-\delta}
+=4C'_{k-1}(21/32)^\delta s^{1-1/(2k+2)}$, while $T\ge s$ forces
+$s^{1/(2k+2)}\le 4\le C'_k$.  With $x=\sqrt{L/6}$ and $k=\lfloor x\rfloor-1$ one
+gets $L/(2k+2)\ge 3x$ and $C'_k<\frac{11}{12}4^{k+1}\le 2^{2x}$, hence
+$I(F)\le 3S\,2^{-\sqrt{(\log_2S)/6}}$.  The two sharpenings behind
+Proposition~\ref{prop:mult} are the leaf conservation~\eqref{eq:conservation}
+($\frac32s$ instead of $2s$, by stopping at a majority of the \emph{actual}
+occurrences) and the disjoint incidence count ($2Ts$ instead of $4Ts$); they
+replace $4^k$ by $3^k$ and $1/\sqrt6\approx 0.408$ by $c_\star\approx 0.440$.
+\end{remark}
+
+\begin{remark}[The factor two]\label{rem:factor2}
+The factor $2$ in Lemma~\ref{lem:charge} cannot be lowered.  Take the single
+gate $F=\ind{2g+\neg x_1+\neg y\ge 2}$ with marked child $g=x_1\wedge y$ and
+unmarked children $\neg x_1,\neg y$.  Then $F=\neg(x_1\oplus y)$ and the
+orientation is $\tau_1=\sgn D_1(\neg x_1+\neg y)\equiv-1$, so
+$I_1(F)=1$, $\E[\tau_1D_1F]=0$ and $I_1(g)=\frac12$: equality
+$I_1(F)=\E[\tau_1D_1F]+2I_1(g)$ holds.
+\end{remark}
+
+\begin{theorem}[Fractional influences]\label{thm:frac}
+Let $0<\gamma<1/(1+\log_2 3)$ and $\beta=1-(1+\log_2 3)\gamma$.  Every
+real-threshold formula $F$ with $S\ge 1$ leaves satisfies
+\[
+  \sum_iI_i(F)^\gamma\le 2^{2+5\gamma/2}\,S\,2^{-\sqrt{2\gamma\beta\log_2S}} .
+\]
+In particular the range contains $(0,5/13]$, and
+$\sum_iI_i(F)^{1/8}\le 5\,S\,2^{-\sqrt{(27/160)\log_2 S}}$.
+\end{theorem}
+
+\begin{proof}
+Let $L=\log_2 S$.  For $k\ge 0$ let $A_k$ be the set of variables with
+multiplicity in $[2^k,2^{k+1})$, $s_k$ their number of leaves and $p_k=s_k/S$.
+Then $|A_k|\le s_k2^{-k}$, and by the power-mean inequality and
+Proposition~\ref{prop:mult},
+\[
+  \sum_{i\in A_k}I_i^\gamma\le|A_k|^{1-\gamma}\Bigl(\sum_{i\in A_k}I_i\Bigr)^{\gamma}
+  \le\bigl(s_k2^{-k}\bigr)^{1-\gamma}C_k^{\gamma}s_k^{\gamma-\gamma/(2k+2)} .
+\]
+Using $C_k\le 4\cdot 3^k$ and $s_k=p_kS$, the right side is at most
+\[
+  4^\gamma\,2^{-k(1-\gamma-\gamma\log_23)}\,S^{1-\gamma/(2k+2)}\,p_k^{1-\gamma/(2k+2)}
+  =4^\gamma\,S\,p_k^{1-\gamma/(2k+2)}\,2^{-\beta k-\gamma L/(2k+2)} .
+\]
+By the arithmetic--geometric mean inequality,
+$\beta k+\gamma L/(2k+2)=\beta(k+1)+\gamma L/(2(k+1))-\beta\ge\sqrt{2\beta\gamma L}-\beta$.
+If $p_k\ge 2^{-(k+1)}$ then $p_k^{1-\gamma/(2k+2)}\le 2^{\gamma/2}p_k$; otherwise
+$p_k^{1-\gamma/(2k+2)}\le 2^{-(k+1)+\gamma/2}$.  Hence
+$\sum_kp_k^{1-\gamma/(2k+2)}\le 2^{\gamma/2}(1+1)$, and
+\[
+  \sum_iI_i(F)^\gamma\le 4^\gamma\,2^{1+\gamma/2}\,2^{\beta}\,S\,2^{-\sqrt{2\gamma\beta L}}
+  \le 2^{2+5\gamma/2}\,S\,2^{-\sqrt{2\gamma\beta L}} .
+\]
+Since $\log_23<8/5$, we have $1/(1+\log_23)>5/13$; at $\gamma=1/8$ we have
+$\beta>27/40$, so $2\gamma\beta>27/160$, and $2^{2+5/16}<5$ because
+$2^{37}<5^{16}$.
+\end{proof}
+
+\begin{corollary}[Parity]\label{cor:parity-A}
+Every real-threshold formula $F$ on $N$ variables with
+$\cor(F,\PARITY_N)\ge\rho>0$ has
+$S(F)\ge\frac{4\rho}{13}N\,2^{\sqrt{(5/26)\log_2 N}}$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:parity}, $S\ge N$ and $\rho N\le I(F)$.  By
+Theorem~\ref{thm:total},
+$\rho N\le\frac{13}{4}S\,2^{-\sqrt{(5/26)\log_2 S}}
+\le\frac{13}{4}S\,2^{-\sqrt{(5/26)\log_2 N}}$.
+\end{proof}
+
+Theorem~\ref{thm:A} consists of Theorem~\ref{thm:total},
+Theorem~\ref{thm:frac} and Corollary~\ref{cor:parity-A}.
+
+%======================================================================
+\section{Skew splitting}\label{sec:skew}
+%======================================================================
+
+In Proposition~\ref{prop:mult} the two upper cofactors together receive twice
+as many charged occurrences, per occurrence outside the chosen subtree, as the
+children receive per occurrence inside it.  We compensate by stopping at a
+fraction $\lambda>\frac12$ of the occurrences, chosen separately at every step
+of the induction, and we replace the dependency count of
+Lemma~\ref{lem:orient} by second moments of sensitivities, which are controlled
+by the induction hypothesis itself.
+
+\subsection{The statement}
+
+For real $\nu\ge 0$ let
+\[
+  K(\nu)=2+\nu+2\log_2(1+\nu).
+\]
+Then $K$ is increasing, $K(0)=2$, $K(1)=5$, $K(\nu)-K(\nu')\ge\nu-\nu'$ for
+$\nu\ge\nu'$, and $K'(\nu)=1+2/((1+\nu)\ln 2)<5$ because $\ln 2>1/2$.  Fix
+$\sigma$ with $\frac14<\sigma\le\frac12$ and put
+\[
+  C=C(\sigma)=\Bigl(\frac{256}{1-2^{1/2-2\sigma}}\Bigr)^2,\qquad
+  \Gamma(\nu,s)=C\,2^{(1+\sigma)K(\nu)-\nu}\,s^{1-1/K(\nu)} .
+\]
+Note that $2^{\sigma}>7/6$, because $(7/6)^4<2$ and $\sigma>1/4$.
+
+\begin{proposition}\label{prop:skew}
+Let $\nu\ge 0$ be real, $F$ a real-threshold formula, and $A$ a set of variables
+each of multiplicity at most $2^\nu$ in $F$; let $s=s_A(F)$.  Then
+$\sum_{i\in A}I_i(F)\le\Gamma(\nu,s)$.
+\end{proposition}
+
+The proof occupies Sections~\ref{ssec:skew-start}--\ref{ssec:skew-end}.  We
+induct on the pair $(\lfloor 2^\nu\rfloor,s)$ in lexicographic order.  As in
+the proof of Proposition~\ref{prop:mult}, Lemmas~\ref{lem:cond}
+and~\ref{lem:normal} allow us to assume that $F$ is in normal form, that every
+leaf is labeled by a variable of $A$, and that every variable of $A$ occurs;
+$\Gamma$ is nondecreasing in $s$, and $s=0$ is trivial.  Let $t_i$ be the
+multiplicity of $i\in A$.
+
+\subsection{Small cases and the cutoff}\label{ssec:skew-start}
+
+If $\nu<1$, every multiplicity is one and, as in Proposition~\ref{prop:mult},
+$\sum_iI_i(F)\le\sqrt s\le\Gamma(\nu,s)$, since $K(\nu)\ge 2$ and
+$C\,2^{(1+\sigma)K-\nu}\ge C\,2^{K-\nu}\ge 4C\ge 1$.  Assume $\nu\ge 1$ and write
+$K=K(\nu)$, $l=\log_2 s$ and
+\begin{equation}\label{eq:skewT}
+  T=64\,s^{1-1/(K-1)}\,2^{(1+\sigma)K^2/(K-1)} .
+\end{equation}
+
+\emph{The case $2T\ge s$.}  Then $l\le(1+\sigma)K^2+7(K-1)$, so
+$s^{1/K}\le 2^{(1+\sigma)K+7}$.  Fewer than $s/2^{\nu-1}$ variables have
+multiplicity greater than $2^{\nu-1}$; their total influence is at most
+$2s\,2^{-\nu}=\Gamma(\nu,s)\cdot 2s^{1/K}/(C2^{(1+\sigma)K})\le(256/C)\,\Gamma(\nu,s)$.
+The remaining variables have multiplicity at most $2^{\nu-1}$, and
+$\lfloor 2^{\nu-1}\rfloor\le\lfloor 2^\nu-1\rfloor<\lfloor 2^\nu\rfloor$ since
+$2^{\nu-1}\ge 1$.  By induction their total influence is at most
+$\Gamma(\nu-1,s)\le 2^{-\sigma}\Gamma(\nu,s)$, because $K(\nu-1)\le K-1$.  Finally
+$256/C=(1-2^{1/2-2\sigma})^2/256<1-2^{1/2-2\sigma}\le 1-2^{-\sigma}$, as
+$\sigma\le\frac12$.  So the claim holds.
+
+\emph{The case $2T<s$.}  Then
+\begin{equation}\label{eq:skewlarge}
+  l>(1+\sigma)K^2+7(K-1)\qquad\text{and}\qquad\log_2(2T)\ge K^2,
+\end{equation}
+the second because by~\eqref{eq:skewT} and the first,
+$\log_2(2T)=7+(1-\frac1{K-1})l+\frac{(1+\sigma)K^2}{K-1}>(1+\sigma)K^2+7(K-1)$.
+Apply Lemma~\ref{lem:decomp} with $W=s$ and $\Theta=T$, obtaining $\cT$ with
+fewer than $7s/T$ vertices.  Let $\mathcal Q$ be the collection of all unmarked
+children of stars together with both cofactors $D_v^{(0)},D_v^{(1)}$ of every
+segment $v$.  Every $g\in\mathcal Q$ has size $u_g<2T<s$, and
+$\sum_{g\in\mathcal Q}u_g\le 2s$ by Lemma~\ref{lem:decomp}(iv), each segment side
+being counted twice.
+
+\subsection{Second moments of the local functions}
+
+\begin{lemma}\label{lem:secondmoment}
+Every $g\in\mathcal Q$ satisfies
+$\E s_g^2\le 16\,C\,2^{2(K-\nu)}\,u_g\,2^{(\sigma-1)K}(2T)^{1-1/K}$.
+\end{lemma}
+
+\begin{proof}
+Every variable of $g$ lies in $A$ and has multiplicity at most $2^\nu$ in $g$.
+For $0\le j\le\lfloor\nu\rfloor$ let class $j$ consist of the variables whose
+multiplicity in $g$ lies in $[2^j,2^{j+1})$, let $u_j$ be the number of their
+leaves in $g$ and $Z_j(x)$ the number of them at which $g$ is sensitive at $x$;
+thus $s_g=\sum_jZ_j$, $\sum_ju_j=u_g$ and $Z_j\le u_j2^{-j}$.  Put
+$\nu_j=\min(j+1,\nu)$ and $J_j=K(\nu_j)$.  Class $j$ has multiplicities at most
+$2^{\nu_j}$, and $(\lfloor 2^{\nu_j}\rfloor,u_j)$ precedes
+$(\lfloor 2^\nu\rfloor,s)$ because $\nu_j\le\nu$ and $u_j<s$.  By induction
+$\E Z_j\le\Gamma(\nu_j,u_j)$, hence
+\[
+  \E Z_j^2\le u_j2^{-j}\,\E Z_j\le C\,u_j\,2^{(1+\sigma)J_j-\nu_j-j}u_j^{1-1/J_j}
+  \le 2C\,2^{2(K-\nu)}\,u_j\,2^{h(J_j)},
+\]
+where $h(y)=(\sigma-1)y+(1-1/y)\log_2(2T)$.  Here we wrote
+$(1+\sigma)J-\nu_j-j=2(J-\nu_j)+(\sigma-1)J+(\nu_j-j)$ and used
+$J_j-\nu_j=2+2\log_2(1+\nu_j)\le K-\nu$, $\nu_j-j\le 1$ and $u_j\le 2T$.  For
+$2\le y\le K$ we have $h'(y)=\sigma-1+\log_2(2T)/y^2\ge\sigma$
+by~\eqref{eq:skewlarge}.  The values $J_j$ for $j<\lfloor\nu\rfloor$ are
+$K(1)<\dots<K(\lfloor\nu\rfloor)\le K$ with consecutive gaps at least one, and
+$J_{\lfloor\nu\rfloor}=K$.  Therefore
+\[
+  \sum_j2^{h(J_j)}\le 2^{h(K)}\Bigl(1+\sum_{t\ge 0}2^{-\sigma t}\Bigr)
+  =2^{h(K)}\Bigl(1+\frac{1}{1-2^{-\sigma}}\Bigr)<8\cdot 2^{h(K)},
+\]
+using $2^\sigma>7/6$.  By the triangle inequality in $L^2$ and the
+Cauchy--Schwarz inequality,
+\[
+  (\E s_g^2)^{1/2}\le\sum_j(\E Z_j^2)^{1/2}\le(2C)^{1/2}\,2^{K-\nu}
+  \Bigl(\sum_ju_j\Bigr)^{1/2}\Bigl(\sum_j2^{h(J_j)}\Bigr)^{1/2},
+\]
+which gives the claim since $2^{h(K)}=2^{(\sigma-1)K}(2T)^{1-1/K}$.
+\end{proof}
+
+\subsection{The stopping fraction and the orientation term}
+
+Let $X=l/K^2+\sigma$.  If $\nu\ge 2$ put $\lambda=2^{1/X}/(1+2^{1/X})$, and if
+$1\le\nu<2$ put $\lambda=\frac12$.  Let $\mu=1-\lambda$, $a=-\log_2\lambda$ and
+$b=-\log_2\mu$.
+
+\begin{lemma}\label{lem:lambda}
+$\frac23\le a\le 1\le b\le\frac32$, $\nu-b\ge 0$, and if $\nu\ge 2$ then
+$b-a=1/X$.  Moreover $\lfloor 2^{\nu-\eta}\rfloor<\lfloor 2^{\nu}\rfloor$ for
+$\eta\in\{a,b\}$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:skewlarge}, $X>1+2\sigma>\frac32$.  As $2^{1/X}\ge 1$ we get
+$\lambda\ge\frac12\ge\mu$, that is $a\le 1\le b$.  As $2^{1/X}<2^{2/3}<\frac85$
+(since $(8/5)^3>4$), we get $\lambda<\frac8{13}$ and $\mu>\frac5{13}$, so
+$a>\log_2\frac{13}{8}>\frac23$ and $b<\log_2\frac{13}{5}<\frac32$, because
+$(13/8)^3>4$ and $(13/5)^2<8$.  The ratio $\lambda/\mu=2^{1/X}$ gives $b-a=1/X$.
+If $\nu\ge 2$ then $\nu-b>\frac12$, and if $\nu<2$ then $b=1\le\nu$.  For the
+last claim: if $\nu<2$ then $\eta=1$, handled above; if $\nu\ge 2$ then
+$2^\nu-2^{\nu-\eta}\ge 4(1-2^{-2/3})>1$ because $(4/3)^3<4$.
+\end{proof}
+
+For $i\in A$ let $v(i)$ be the deepest vertex of $\cT$ with $m_i(v)>\lambda t_i$.
+The root qualifies since $\lambda<1$, and as $\lambda\ge\frac12$ the qualifying
+vertices form a chain, so $v(i)$ is well defined.  Let $\tau_i$ be the
+orientation of Lemma~\ref{lem:charge} at $v(i)$, and $R=\sum_{i\in A}\chi_i\tau_i$.
+Each $\tau_i$ is a function of the derivatives $(D_ig)_{g\in\mathcal Q}$ that
+vanishes when they all vanish: at a star it is the sign of
+$\sum_jw_jD_iq_j$, at a segment the sign of $D_iD_v^{(0)}+D_iD_v^{(1)}$.  By
+Lemma~\ref{lem:twoface}(c) and Lemma~\ref{lem:secondmoment},
+\[
+  \E R^2\le 4\sum_{g\in\mathcal Q}\E s_g^2\le 128\,C\,2^{2(K-\nu)}\,s\,
+  2^{(\sigma-1)K}(2T)^{1-1/K}.
+\]
+By~\eqref{eq:skewT}, $(2T)^{1-1/K}=128^{1-1/K}s^{1-2/K}2^{(1+\sigma)K}$, hence
+\begin{equation}\label{eq:skew-R}
+  s\,2^{(\sigma-1)K}(2T)^{1-1/K}\le 128\cdot 2^{2\sigma K}s^{2-2/K},\qquad
+  \E R^2\le\Bigl(\frac{128}{\sqrt C}\Bigr)^2\Gamma(\nu,s)^2 .
+\end{equation}
+By~\eqref{eq:signed},
+$\sum_{i\in A}\E[\tau_iD_iF]=\E[\Ft R]\le(\E R^2)^{1/2}\le
+\frac{128}{\sqrt C}\Gamma(\nu,s)=\frac{1-2^{1/2-2\sigma}}{2}\Gamma(\nu,s)$.
+
+\subsection{The charged lists}
+
+Consider the three lists $\mathcal P_0=(U_v^{(0)})_{v\in\cT}$,
+$\mathcal P_1=(U_v^{(1)})_{v\in\cT}$ and $\mathcal P_c=(G_u)_{u\ne\mathrm{root}}$,
+each of fewer than $7s/T$ formulas.  For a formula $P$ in a list let $A_P$ be the
+set of $i\in A$ such that $P$ is a piece of $v(i)$, and $a_P=s_{A_P}(P)$.  A
+variable $i\in A_P$ has fewer than $\mu t_i\le 2^{\nu-b}$ occurrences in $P$
+if $P$ is an upper cofactor, and at most $\lambda t_i\le 2^{\nu-a}$ if $P$ is a
+child.  Let $\theta s=\sum_{i\in A}(t_i-m_i(v(i)))$.  Then
+\[
+  \sum_{P\in\mathcal P_0}a_P=\sum_{P\in\mathcal P_1}a_P=\theta s,\qquad
+  \sum_{P\in\mathcal P_c}a_P\le\sum_{i\in A}m_i(v(i))=(1-\theta)s,
+\]
+and $\theta\le\frac12$ when $\lambda=\frac12$.  For $\eta\in\{a,b\}$ write
+$K_\eta=K(\nu-\eta)$.  By Lemma~\ref{lem:lambda} the induction hypothesis
+applies, and by concavity a list with parameter $\eta$ and total $zs$ satisfies
+\[
+  \sum_P\sum_{i\in A_P}I_i(P)\le\sum_P\Gamma(\nu-\eta,a_P)
+  \le C\,2^{(1+\sigma)K_\eta-\nu+\eta}\Bigl(\frac{7s}{T}\Bigr)^{1/K_\eta}(zs)^{1-1/K_\eta} .
+\]
+Substituting~\eqref{eq:skewT}, twice this quantity equals
+$\Gamma(\nu,s)\cdot 2\cdot 2^{B_\eta}D_\eta(z)$, where
+\begin{equation}\label{eq:Bd}
+  D_\eta(z)=\Bigl(\frac{7}{64}\Bigr)^{1/K_\eta}z^{1-1/K_\eta},\qquad
+  B_\eta=-(1+\sigma)(K-K_\eta)+\eta+\frac lK-\frac{(1-\frac1{K-1})\,l+\frac{(1+\sigma)K^2}{K-1}}{K_\eta}.
+\end{equation}
+
+\begin{lemma}[The gain]\label{lem:gain}
+$B_\eta\le-1-2\sigma+(1-\eta)X$.  If $1\le\nu<2$ (so $\eta=1$), then
+$B_1\le-1-2\sigma-\frac14$.
+\end{lemma}
+
+\begin{proof}
+Let $\Delta=K-K_\eta=\eta+2\log_2\frac{1+\nu}{1+\nu-\eta}$.  Since
+$-\ln(1-y)\ge y$, $\ln 2<\frac45$ and $K\ge 1+\nu$,
+\begin{equation}\label{eq:Delta}
+  \Delta\ge\eta+\frac{2\eta}{(1+\nu)\ln 2}\ge\eta+\frac{5\eta}{2K}.
+\end{equation}
+Using $\eta(\eta-1)\ge-\frac14$, $\frac23\le\eta\le\frac32$ and $K\ge 5$,
+\[
+  (K-1+\eta)\Delta-K\eta\ge\eta(\eta-1)+\frac{5\eta}{2}\Bigl(1-\frac{1-\eta}{K}\Bigr)
+  \ge-\frac14+\frac53\cdot\frac{14}{15}=\frac{47}{36}>\frac54\ge\frac{K}{K-1}.
+\]
+Clearing the positive denominators $K^2$, $K-1$ and $K_\eta=K-\Delta$, the
+inequality $\frac{K}{K-1}\le(K-1+\eta)\Delta-K\eta$ is equivalent to
+\[
+  \frac1K-\frac{1-\frac{1}{K-1}}{K_\eta}\le\frac{1-\eta}{K^2}.
+\]
+Multiplying by $l>0$, and using $\Delta\ge\eta$ and
+$K^2\ge(K-1)K_\eta$, we obtain from~\eqref{eq:Bd}
+\[
+  B_\eta\le-(1+\sigma)\eta+\eta+\frac{(1-\eta)l}{K^2}-(1+\sigma)
+  =-1-2\sigma+(1-\eta)\Bigl(\frac{l}{K^2}+\sigma\Bigr).
+\]
+If $1\le\nu<2$ then $\eta=1$ and $K<K(2)=4+2\log_23<8$, so
+by~\eqref{eq:Delta} $\Delta-\eta>\frac5{16}$, and keeping the term
+$-(1+\sigma)(\Delta-\eta)<-\frac54\cdot\frac{5}{16}<-\frac14$ gives the second
+claim.
+\end{proof}
+
+\subsection{Closing the induction}\label{ssec:skew-end}
+
+By Lemma~\ref{lem:charge},
+$\sum_{i\in A}I_i(F)\le\E[\Ft R]+2\sum_{\text{lists}}\sum_P\sum_{i\in A_P}I_i(P)$.
+We bound the contribution of the three lists, divided by $\Gamma(\nu,s)$.
+
+\emph{If $\nu\ge 2$:} by Lemma~\ref{lem:gain} the ratio is at most
+\[
+  2^{-2\sigma}\Bigl(2\cdot 2^{(1-b)X}D_b(\theta)+2^{(1-a)X}D_a(1-\theta)\Bigr)
+  =2^{-2\sigma}(2\lambda)^X\bigl(D_b(\theta)+D_a(1-\theta)\bigr),
+\]
+because $b-a=1/X$ gives $2\cdot 2^{(1-b)X}=2^{(1-a)X}=2^X\lambda^X$.  With
+$q=2^{1/(2X)}$ we have $2\lambda=2q^2/(1+q^2)\le q$, so $(2\lambda)^X\le\sqrt 2$.
+By the weighted arithmetic--geometric mean inequality,
+$D_\eta(z)\le\frac{7}{64K_\eta}+(1-\frac1{K_\eta})z$, so, as $K_b\le K_a$,
+\[
+  D_b(\theta)+D_a(1-\theta)\le 1+\frac{7}{64}\Bigl(\frac1{K_a}+\frac1{K_b}\Bigr)
+  -\frac{\theta}{K_b}-\frac{1-\theta}{K_a}
+  \le 1-\frac1{K_a}\Bigl(1-\frac7{64}\Bigl(1+\frac{K_a}{K_b}\Bigr)\Bigr)\le 1,
+\]
+because $K_b\ge K(0)=2$ and $K_a-K_b\le 5(b-a)\le 5$ give $K_a/K_b\le\frac72$.
+Hence the ratio is at most $2^{1/2-2\sigma}$.
+
+\emph{If $1\le\nu<2$:} all three lists have $\eta=1$ and the ratio is at most
+$2^{-2\sigma-1/4}\bigl(2D_1(\theta)+D_1(1-\theta)\bigr)$.  By concavity of $D_1$
+and $\theta\le\frac12$,
+$2D_1(\theta)+D_1(1-\theta)\le 3D_1(\frac{1+\theta}3)\le 3D_1(\frac12)
+=\frac32(\frac{7}{32})^{1/K_1}\le\frac32$, and
+$\frac32\cdot 2^{-1/4}<\sqrt 2$ because $(3/2)^4=\frac{81}{16}<8$.  Again the
+ratio is less than $2^{1/2-2\sigma}$.
+
+Adding the orientation term,
+\[
+  \sum_{i\in A}I_i(F)\le\Bigl(\frac{1-2^{1/2-2\sigma}}{2}+2^{1/2-2\sigma}\Bigr)
+  \Gamma(\nu,s)<\Gamma(\nu,s),
+\]
+since $2^{1/2-2\sigma}<1$.  This completes the proof of
+Proposition~\ref{prop:skew}.
+
+\subsection{Removing the multiplicity parameter}
+
+\begin{theorem}\label{thm:skew}
+Every real-threshold formula $F$ with $S\ge 1$ leaves satisfies, with
+$L=\log_2 S$,
+\[
+  I(F)\le 2^{20}(1+L)^2\,S\,2^{-\sqrt{(4/5)L}} .
+\]
+\end{theorem}
+
+\begin{proof}
+If $L<16$ then $\sqrt{4L/5}<4$ and the right side exceeds $S\ge I(F)$.  Let
+$L\ge 16$ and $\sigma=\frac14+L^{-1/2}\in(\frac14,\frac12]$.  With
+$u=2L^{-1/2}\le\frac12$, concavity of $u\mapsto 1-2^{-u}$ on $[0,1]$ gives
+$1-2^{1/2-2\sigma}=1-2^{-u}\ge u/2=L^{-1/2}$, so $C\le 2^{16}L$.  Choose
+$\nu\ge 0$ with $K(\nu)^2=L/(1+\sigma)$; this is possible since
+$L/(1+\sigma)\ge 16/(3/2)>4=K(0)^2$.  Let $A$ be the set of variables of
+multiplicity at most $2^\nu$.  Proposition~\ref{prop:skew} and $(1+\sigma)K^2=L$
+give
+\[
+  \sum_{i\in A}I_i(F)\le C\,2^{(1+\sigma)K-\nu}S^{1-1/K}=C\,2^{-\nu}S\,
+  2^{(1+\sigma)K-L/K}=C\,2^{-\nu}S .
+\]
+The other variables number fewer than $S2^{-\nu}$.  Hence
+$I(F)\le(C+1)2^{-\nu}S=(C+1)\cdot 4(1+\nu)^2\,2^{-K}S$, by the definition of
+$K(\nu)$.  Since $1+\sigma=\frac54(1+\frac45L^{-1/2})$ and
+$(1+y)^{-1/2}\ge 1-\frac y2$,
+\[
+  K=\sqrt{\tfrac{4L}{5}}\Bigl(1+\tfrac45L^{-1/2}\Bigr)^{-1/2}
+  \ge\sqrt{\tfrac{4L}{5}}-\tfrac25\sqrt{\tfrac45}>\sqrt{\tfrac{4L}5}-1 .
+\]
+Also $\nu\le K\le\sqrt{4L/5}$, so $(1+\nu)^2\le 2(1+\frac{4L}5)\le 2(1+L)$, and
+$C+1\le 2^{16}(1+L)$.  Therefore
+$I(F)\le 2^{16}(1+L)\cdot 8(1+L)\cdot 2\cdot 2^{-\sqrt{4L/5}}S$.
+\end{proof}
+
+\begin{corollary}[Parity]\label{cor:parity-B}
+Let $F$ be a real-threshold formula on $N\ge 2$ variables, and let
+$\rho>0$ with $\cor(F,\PARITY_N)\ge\rho$.  Then
+\[
+  S(F)\ge 2^{-20}\rho N\,2^{\sqrt{(4/5)\log_2N}}/(1+2\log_2 N)^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+If $S\ge N^2$ we are done, since $2^{\sqrt{(4/5)\log_2 N}}\le N$.  Otherwise
+$N\le S<N^2$ by Lemma~\ref{lem:parity}, so $1+\log_2S\le 1+2\log_2N$ and
+$2^{-\sqrt{(4/5)\log_2S}}\le 2^{-\sqrt{(4/5)\log_2N}}$, and
+Theorem~\ref{thm:skew} with $\rho N\le I(F)$ gives the claim.
+\end{proof}
+
+Theorem~\ref{thm:B} consists of Theorem~\ref{thm:skew} and
+Corollary~\ref{cor:parity-B}.
+
+%======================================================================
+\section{The explicit function}\label{sec:target}
+%======================================================================
+
+\subsection{The cubic tower}
+
+\begin{lemma}\label{lem:irred}
+Let $j\ge 0$, $n=2\cdot 3^j$ and $P=3^{j+1}=3n/2$.  The polynomial
+$\Phi_n(U)=U^n+U^{n/2}+1$ is irreducible over $\FF_2$.  Hence
+$\KK_n=\FF_2[U]/(\Phi_n)$ is a field with $2^n$ elements, and $U^P=1$ in $\KK_n$.
+\end{lemma}
+
+\begin{proof}
+With $a=U^{n/2}$ we have $(a^2+a+1)(a+1)=a^3+1$ over $\FF_2$, so
+$\Phi_n(U)(U^{n/2}+1)=U^P+1$ and $U^P=1$ in $\KK_n$.  Since $P$ is odd, $U^P+1$
+has distinct roots in an algebraic closure of $\FF_2$, and the roots of $\Phi_n$
+are exactly the $P$-th roots of unity that are not $3^j$-th roots of unity,
+that is, the roots of unity of order exactly $P$.  Let $\zeta$ be one of them.
+The degree of its minimal polynomial over $\FF_2$ is the least $t\ge 1$ with
+$\zeta^{2^t}=\zeta$, i.e.\ with $P\mid 2^t-1$.  We claim that this least $t$ is
+$2\cdot 3^j=\deg\Phi_n$, so $\Phi_n$ is the minimal polynomial of $\zeta$ and is
+irreducible.  As $2^t\equiv(-1)^t\pmod 3$, $t$ must be even, $t=2t'$.  For an
+integer $c\equiv 1\pmod 3$, writing $c=1+3e$, we have
+$c^2+c+1=3+9e+9e^2\equiv 3\pmod 9$, so $v_3(c^3-1)=v_3(c-1)+1$; and if
+$3\nmid t''$ then $(c^{t''}-1)/(c-1)=\sum_{l<t''}c^l\equiv t''\not\equiv 0\pmod 3$.
+Applying these facts to $c=4$ gives $v_3(4^{t'}-1)=1+v_3(t')$, which is at least
+$j+1$ if and only if $3^j\mid t'$.
+\end{proof}
+
+\begin{remark}[The Kummer tower]\label{rem:kummer}
+For $n=2\cdot 3^j$ with $j\ge 1$, the element $U^3\in\KK_n$ has order $3^j$, so
+$\KK_{n/3}$ embeds into $\KK_n$ via $U\mapsto U^3$, and $\KK_n$ is obtained from
+$\KK_{n/3}$ by adjoining a cube root $U$ of the generator $U^3$; the degree is
+$3$.  The bottom field $\KK_2=\FF_2[U]/(U^2+U+1)=\FF_4$ contains the primitive
+cube roots of unity, so every layer of
+$\FF_4=\KK_2\subset\KK_6\subset\KK_{18}\subset\cdots$ is a cyclic cubic Kummer
+extension.  We only use Lemma~\ref{lem:irred} and the relations
+$U^P=1$, $U^n=U^{n/2}+1$.
+\end{remark}
+
+\subsection{The function and its complexity}
+
+Identify $x\in\{0,1\}^n$ with $\sum_{i<n}x_iU^i\in\KK_n$, let $\ell(a)$ be the
+coefficient of $U^0$ of $a$ in the basis $1,U,\dots,U^{n-1}$, and let
+$\inv(x)=x^{-1}$ for $x\ne 0$ and $\inv(0)=0$.  For $N\ge 4$ let $n=2\cdot 3^j$
+be largest with $2n\le N$; then $N/6<n\le N/2$.  On inputs
+$(x,z,\pi)\in\{0,1\}^n\times\{0,1\}^n\times\{0,1\}^{N-2n}$ put
+\[
+  F_N(x,z,\pi)=\ell\bigl(z\cdot\inv(x)\bigr),
+\]
+and $F_N\equiv 0$ for $N<4$.
+
+\begin{lemma}[Nondegenerate pairing]\label{lem:pairing}
+If $a_1,\dots,a_q\in\KK_n$ are linearly independent over $\FF_2$, then the map
+$z\mapsto(\ell(za_1),\dots,\ell(za_q))$ is a surjective $\FF_2$-linear map
+$\KK_n\to\FF_2^q$; in particular it maps the uniform distribution to the uniform
+distribution.
+\end{lemma}
+
+\begin{proof}
+If the image were a proper subspace, some nonzero $c\in\FF_2^q$ would satisfy
+$\ell(z\sum_kc_ka_k)=\sum_kc_k\ell(za_k)=0$ for all $z$.  But
+$a=\sum_kc_ka_k\ne 0$, so $z\mapsto za$ is a bijection of $\KK_n$ and
+$\ell(za)$ is not identically zero.  A surjective linear map pushes the uniform
+distribution forward to the uniform distribution.
+\end{proof}
+
+\begin{proposition}\label{prop:logspace}
+$F_N$ is computable in deterministic space $O(\log N)$.
+\end{proposition}
+
+\begin{proof}
+Computing $j$, $n$ and $P$ from $N$ takes logarithmic space.  Since
+$|\KK_n^\times|=2^n-1$, we have $\inv(x)=x^{2^n-2}=\prod_{t=1}^{n-1}x^{2^t}$ for
+every $x$, including $x=0$.  In characteristic two and with $U^P=1$,
+$x^{2^t}=\sum_ix_iU^{i2^t}=\sum_ix_iU^{(i2^t\bmod P)}$.  Consider the
+polynomials over $\FF_2$
+\[
+  P_t(U)=\sum_{i<n}x_iU^{(i2^t\bmod P)}\quad(1\le t<n),\qquad
+  Q(U)=z(U)\prod_{t=1}^{n-1}P_t(U),
+\]
+so that $\deg Q\le(n-1)P<2n^2$ and $Q\equiv z\cdot\inv(x)\pmod{\Phi_n}$.  As
+$\Phi_n$ divides $U^P+1$, $Q$ is congruent modulo $\Phi_n$ to
+$R=\sum_{e<P}R_eU^e$ with $R_e=\sum_{k\equiv e\,(P)}Q_k$.  Writing $R=R'+U^nR''$
+with $\deg R'<n$ and $\deg R''<n/2$, the relation $U^n=U^{n/2}+1$ gives
+$R\equiv R'+U^{n/2}R''+R''$, a polynomial of degree less than $n$ whose constant
+coefficient is $R_0+R_n$.  Therefore
+\[
+  F_N(x,z,\pi)=\sum_{k\equiv 0\text{ or }n\pmod P}Q_k\pmod 2 .
+\]
+To compute a coefficient $Q_k$, let $h$ be least with $2^h-1>2n^2$, and find the
+lexicographically first irreducible polynomial of degree $h$ over $\FF_2$ by
+trial division; this defines a field $\mathbb E=\FF_{2^h}$ whose elements are
+$O(\log n)$-bit strings.  For an integer $e$, the sum $\sum_{\alpha\in\mathbb
+E^\times}\alpha^e$ equals $1$ if $(2^h-1)\mid e$ and $0$ otherwise (a geometric
+sum over a cyclic group of odd order).  Since $\deg Q<2^h-1$, this gives
+$Q_k=\sum_{\alpha\in\mathbb E^\times}Q(\alpha)\alpha^{2^h-1-k}$ for
+$0\le k\le\deg Q$.  Each value
+$Q(\alpha)=z(\alpha)\prod_tP_t(\alpha)$ is computed with a running product in
+$\mathbb E$, evaluating $P_t(\alpha)$ term by term from the input bits, the
+exponent $i2^t\bmod P$ by repeated doubling modulo $P$, and powers of $\alpha$
+by repeated squaring.  All loop counters and stored field elements have
+$O(\log N)$ bits, so the whole computation uses logarithmic space.
+\end{proof}
+
+\subsection{Random faces give random tables}
+
+For a set $I$ of coordinates let $V_I=\mathrm{span}\{U^i:i\in I\}$ and
+$V_I^c=\mathrm{span}\{U^i:i\notin I\}$, so $\KK_n=V_I^c\oplus V_I$.
+
+\begin{lemma}[Random-face lemma]\label{lem:face}
+Let $|I|=r$ and let $u$ be uniform in $V_I^c$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For every nonempty $D\subseteq V_I$,
+  $\Pr_u\bigl[\sum_{y\in D}\inv(u+y)=0\bigr]\le 2|D|\,2^{r-n}$.
+\item The $2^r$ elements $\inv(u+y)$, $y\in V_I$, are linearly independent
+  over $\FF_2$ except with probability at most $2^{2^r+1+2r-n}$.
+\item If they are independent, then for uniform $z\in\KK_n$ the table
+  $\bigl(\ell(z\cdot\inv(u+y))\bigr)_{y\in V_I}$ is uniform on
+  $\{0,1\}^{V_I}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $D=\{y_1,\dots,y_q\}$.  Since $V_I\cap V_I^c=\{0\}$, the element $u+y_k$
+vanishes only if $u=y_k=0$.  For the other $u$,
+$\sum_k\inv(u+y_k)=N(u)/\prod_k(u+y_k)$ with
+$N(T)=\sum_k\prod_{l\ne k}(T+y_l)\in\KK_n[T]$, a polynomial of degree at most
+$q-1$ with $N(y_1)=\prod_{l\ne 1}(y_1+y_l)\ne 0$.  So at most $q-1+1$ of the
+$2^{n-r}$ equally likely values of $u$ are bad.
+(b) A linear dependence is a vanishing sum over some nonempty $D\subseteq V_I$;
+apply (a) to each of the fewer than $2^{2^r}$ sets $D$, with $|D|\le 2^r$.
+(c) Lemma~\ref{lem:pairing}.
+\end{proof}
+
+%======================================================================
+\section{The transfer theorem}\label{sec:transfer}
+%======================================================================
+
+Throughout this section we assume that every real-threshold formula $g$ with
+$s\ge 1$ leaves satisfies
+\begin{equation}\label{eq:H}
+  I(g)\le C_0\,s\,\phi(s),\qquad\text{where}\qquad
+  \phi(s)=(1+\log_2 s)^{\kappa}\,2^{-c\sqrt{\log_2 s}},
+\end{equation}
+and $C_0\ge 1$, $\kappa\ge 0$ and $0<c\le 1$ are fixed.
+Theorem~\ref{thm:total} gives~\eqref{eq:H} with
+$(C_0,\kappa,c)=(\frac{13}{4},0,\sqrt{5/26})$, and Theorem~\ref{thm:skew} with
+$(C_0,\kappa,c)=(2^{20},2,\sqrt{4/5})$.  Constants called $C_{\mathrm{inf}}$,
+$C_{\mathrm{pc}}$, $C_{\mathrm{res}}$, $c_{\mathrm T}$, $n_{\mathrm T}$, and the
+constants implied by $O(\cdot)$, depend only on $(C_0,\kappa,c)$.
+
+\subsection{Mixed formulas and weighted size}
+
+Fix $d\in\{1,2\}$.  A \emph{mixed formula} is a rooted tree whose leaves are
+literals or constants and whose internal gates, each with at least one input,
+are real threshold gates or \emph{auxiliary gates}; every wire may carry a
+negation at no cost.  In the class $\cM_1$ the auxiliary gates are the Boolean
+functions of two inputs and the symmetric Boolean functions of any number of
+inputs.  In $\cM_2$ we also allow, for every abelian group $G$ and all
+$g_1,\dots,g_k,t\in G$, the gate $\ind{\sum_{j\le k}g_jy_j=t}$ (sum in $G$) and
+its complement.  Formulas without auxiliary gates are real-threshold formulas;
+we call them \emph{pure}.  As before $S(g)$ is the number of literal leaves; $h(g)$
+denotes the total number of input pins of auxiliary gates.  Each gate class is
+closed under fixing some inputs to constants: a threshold gate absorbs constants
+into its threshold, a symmetric gate becomes a symmetric function of the
+remaining inputs, and a group test becomes a group test with a shifted target.
+In particular a gate with a single nonconstant input computes a unary function
+(identity, negation or constant) of it.
+
+For $w\ge 2$ the \emph{weighted size} of a mixed formula $g$ is
+$\|g\|=S(g)+w\,h(g)$: literal leaves have weight one, constant leaves and
+threshold gates weight zero, and an auxiliary gate with $k$ pins weight $wk$.
+Replacing a subformula by a constant does not increase $\|\cdot\|$.  Put
+\begin{equation}\label{eq:eps}
+  \varepsilon=\min\{1,\phi(w)\} .
+\end{equation}
+
+\begin{lemma}[Weighted influence]\label{lem:weighted}
+Assume~\eqref{eq:H}.  There is $C_{\mathrm{inf}}$ such that for every $w\ge 2$
+and every mixed formula $g$, even with arbitrary Boolean functions as auxiliary
+gates,
+\[
+  I(g)\le C_{\mathrm{inf}}\,\varepsilon\,\bigl(\|g\|+w\bigr) .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $u=\|g\|$.  Let $w_0\ge 2^9$ be such that $\log_2w_0\ge(2\kappa/(c\ln 2))^2$.
+For $w<w_0$ we have $\varepsilon\ge\varepsilon_0:=\min_{2\le w'\le w_0}\min\{1,\phi(w')\}>0$
+and $I(g)\le S(g)\le\varepsilon_0^{-1}\varepsilon u$.  Let $w\ge w_0$, $R=1/\varepsilon$
+and $t_0=w\varepsilon^3$.
+
+\emph{Pure pieces.}  We claim that every pure formula $Q$ with $a\ge t_0$ leaves has
+$I(Q)\le 8C_0\varepsilon a$.  This is trivial if $\varepsilon=1$.  Otherwise
+$\varepsilon=\phi(w)$ and
+$\log_2t_0=\log_2w-3c\sqrt{\log_2w}+3\kappa\log_2(1+\log_2w)\ge\log_2 w-3\sqrt{\log_2 w}\ge 0$.
+If $t_0\le a\le w$, then $(1+\log_2a)^\kappa\le(1+\log_2w)^\kappa$ and
+\[
+  \sqrt{\log_2w}-\sqrt{\log_2a}\le\frac{\log_2w-\log_2t_0}{\sqrt{\log_2w}}\le 3c,
+\]
+so $\phi(a)\le 2^{3c^2}\phi(w)\le 8\varepsilon$.  If $a>w$, then
+$\phi(a)\le\phi(w)$, because the derivative of
+$\ell\mapsto\kappa\ln(1+\ell)-c\ln 2\,\sqrt\ell$ is at most
+$\ell^{-1/2}(\kappa\ell^{-1/2}-\frac12c\ln 2)\le 0$ for $\ell\ge\log_2w_0$.  Now
+apply~\eqref{eq:H}.
+
+\emph{Frequent variables.}  Let $\mathcal H$ be the set of variables with more than
+$R$ occurrences in $g$.  Then $|\mathcal H|<S(g)/R\le\varepsilon u$, so these
+variables contribute less than $\varepsilon u$ to $I(g)$.  If $g$ is pure, then
+$I(g)\le 8C_0\varepsilon u$ if $u\ge t_0$ and $I(g)\le u<t_0\le\varepsilon w$
+otherwise; so assume that $g$ has auxiliary gates, and let $h_g=h(g)$.
+
+\emph{The marked tree.}  Mark every auxiliary gate and all its ancestors.  Call
+\emph{kept} the auxiliary gates and the threshold gates with at least two marked
+children.  The other marked gates are thresholds with exactly one marked child;
+the maximal chains of them are called \emph{chains}.  Minimal marked gates are
+auxiliary, so there are fewer kept threshold gates than auxiliary gates, and at
+most $2h_g$ kept gates.  Every chain ends directly above a kept gate, distinct
+chains above distinct kept gates, so there are at most $2h_g$ chains, and the
+kept threshold gates have at most $4h_g$ marked children altogether.
+
+\emph{Local inequalities.}  Fix $i\notin\mathcal H$.
+(a) At an auxiliary gate $v$ with children $g_j$, the union bound gives
+$I_i(v)\le\sum_jI_i(g_j)$.
+(b) Let $v$ be the top of a chain, $\zeta$ the marked child of its lowest gate,
+and $D^{(b)}$ the formula obtained from the subformula at $v$ by replacing the
+subformula at $\zeta$ by the constant $b$.  It is a pure formula on the leaves of
+the unmarked subtrees hanging from the chain, $v=D^{(\zeta)}$, and
+$I_i(v)\le I_i(\zeta)+I_i(D^{(0)})+I_i(D^{(1)})$.
+(c) Let $v=\ind{\sum_j\omega_jg_j\ge\theta}$ be a kept threshold gate.  Call a
+child \emph{heavy} if it is marked or has more than $w$ leaves, \emph{medium} if it
+is unmarked with more than $t_0$ and at most $w$ leaves, and \emph{light}
+otherwise.  Let $h^{\mathrm{lt}}=\sum_{j\ \mathrm{light}}\omega_jg_j$, and let
+$\tau_{v,i}(x)=1$ if $h^{\mathrm{lt}}(x^{i\gets1})\ge h^{\mathrm{lt}}(x^{i\gets0})$
+and $\tau_{v,i}(x)=-1$ otherwise; it does not depend on $x_i$.  If
+$\tau_{v,i}D_iv=-1$ at $x$, then moving $x_i$ in the direction $\tau_{v,i}$ does not
+decrease $h^{\mathrm{lt}}$ but decreases $v$, so some heavy or medium $g_j$ with
+$\omega_j\ne 0$ has $\sgn(\omega_j)\tau_{v,i}D_ig_j=-1$.  Applying~\eqref{eq:negedge}
+to $v$ with $\tau_{v,i}$ and to $g_j$ with $\sgn(\omega_j)\tau_{v,i}$,
+\begin{equation}\label{eq:keptthr}
+  I_i(v)\le\bigl|\E[\tau_{v,i}D_iv]\bigr|
+  +\sum_{j\ \mathrm{heavy}}\Bigl(I_i(g_j)+\bigl|\E[\tau_{v,i}D_ig_j]\bigr|\Bigr)
+  +2\sum_{j\ \mathrm{medium}}I_i(g_j) .
+\end{equation}
+If $i$ occurs in no light child of $v$, the union bound gives the same estimate
+without the terms $|\E[\tau_{v,i}D_i\,\cdot\,]|$.
+
+\emph{Unrolling.}  The root is marked.  Applying (a)--(c) from the root down
+through the marked gates, we get for every $i\notin\mathcal H$
+\[
+  I_i(g)\le\sum_Q\mu_QI_i(Q)+\sum_{(v,P)}\ind{i\in A_{v,P}}\bigl|\E[\tau_{v,i}D_iP]\bigr| ,
+\]
+where $Q$ ranges over the \emph{pieces}, namely the unmarked children of auxiliary
+gates ($\mu_Q=1$), the formulas $D^{(0)},D^{(1)}$ of every chain ($\mu_Q=1$), and
+the unmarked heavy ($\mu_Q=1$) and medium ($\mu_Q=2$) children of kept threshold
+gates; $(v,P)$ ranges over the pairs of a kept threshold gate $v$ and $P=v$ or a
+heavy child $P$ of $v$; and $A_{v,P}$ is the set of variables outside
+$\mathcal H$ occurring both in a light child of $v$ and in $P$.  Every leaf of $g$
+lies in at most one piece, or in the two formulas of one chain, so
+$\sum_Q\mu_QS(Q)\le 2S(g)$, and the pieces with at least $t_0$ leaves contribute at
+most $16C_0\varepsilon u$.  Heavy and medium children have more than $t_0$ leaves,
+so the other pieces are formulas of chains or children of auxiliary gates; there
+are at most $5h_g$ of them, each of influence less than $t_0$, contributing less
+than $5h_gw\varepsilon^3\le 5\varepsilon u$.
+
+\emph{Orientation terms.}  Let $m_{v,i}$ be the number of occurrences of $i$ in the
+light children of $v$.  The function $\tau_{v,i}$ depends only on variables that
+occur together with $i$ in a light child of $v$, and a light child has at most
+$t_0$ leaves, so it depends on at most $(t_0-1)m_{v,i}$ variables other than
+$x_i$.  Hence Lemma~\ref{lem:orient}, with $|A_{v,P}|+e\le t_0\sum_{i\in A_{v,P}}m_{v,i}$,
+gives
+$\sum_{i\in A_{v,P}}|\E[\tau_{v,i}D_iP]|\le\bigl(t_0\sum_{i\in A_{v,P}}m_{v,i}\bigr)^{1/2}$.
+There are at most $h_g+4h_g+S(g)/w\le 5u/w$ pairs $(v,P)$, as unmarked heavy
+children are disjoint and have more than $w$ leaves.  For fixed $v$ and
+$i\notin\mathcal H$ there are at most $1+R$ pairs $(v,P)$ with $i\in A_{v,P}$,
+since the heavy children of $v$ are disjoint, and light children of distinct kept
+gates are disjoint; hence $\sum_{(v,P)}\sum_{i\in A_{v,P}}m_{v,i}\le(1+R)S(g)$.  By
+the Cauchy--Schwarz inequality the orientation terms total at most
+$\bigl((5u/w)\,t_0(1+R)u\bigr)^{1/2}\le u\,(10\varepsilon^2)^{1/2}<4\varepsilon u$.
+Altogether $I(g)\le(10+16C_0)\varepsilon u$, and we may take
+$C_{\mathrm{inf}}=\max\{10+16C_0,\varepsilon_0^{-1}\}$.
+\end{proof}
+
+\subsection{Random row faces and a path estimate}
+
+Let $n\ge 2^{16}$, $r=\lfloor\log_2n\rfloor-2$ and $m=\lfloor n/r\rfloor$.  Then
+$r\ge 14$, $n/8<2^r\le n/4$, $m\ge n/(2r)$ and $r^2\le m$.  Fix disjoint
+\emph{rows} $R_1,\dots,R_r\subseteq\{0,\dots,n-1\}$ of $m$ coordinates each; the
+fewer than $r$ remaining coordinates lie in no row.  Put $p=1/m$.  A \emph{random
+face} consists of $U=\{i_1,\dots,i_r\}$, where $i_a$ is uniform in $R_a$ and the
+$i_a$ are independent, and an independent uniform $y\in\{0,1\}^n$.  The
+coordinates in $U$ are \emph{live}.  For $f:\{0,1\}^n\to\{0,1\}$ let
+$f_{U,y}:\{0,1\}^U\to\{0,1\}$ be obtained by fixing the coordinates outside $U$
+as in $y$; filling the live coordinates uniformly recovers the uniform
+distribution.  For distinct coordinates $i_1,\dots,i_k$,
+\begin{equation}\label{eq:incl}
+  \Pr\bigl[\{i_1,\dots,i_k\}\subseteq U\bigr]\le p^k ,
+\end{equation}
+with equality if they lie in distinct rows; the same holds conditionally on
+$\{i,k\}\subseteq U$ for coordinates other than $i,k$.  If $2\le w\le m$, then
+$\log_2m\ge 4$, $\kappa\ge 0$ and $c\le 1$ give
+\begin{equation}\label{eq:rp}
+  \varepsilon\ge 2^{-\sqrt{\log_2 m}}\ge m^{-1/2}\ge r/m=rp .
+\end{equation}
+
+\begin{lemma}[Path estimate]\label{lem:path}
+Let $f:\{0,1\}^n\to\{0,1\}$, and for every row coordinate $i$ let
+$\tau_i:\{0,1\}^n\to\{-1,1\}$ not depend on $x_i$.  Let
+$V=\sum_{i\ne k}\Pr_x[\tau_i(x)\ne\tau_i(x^k)]$, the sum over ordered pairs of
+distinct row coordinates.  Let $E$ be the event that every $\tau_i$ with $i\in U$
+is constant on the face $\{x:x_{\overline U}=y_{\overline U}\}$, and on $E$ let
+$y^+$ and $y^-$ be the points of the face with $x_i=\frac12(1+\tau_i)$,
+respectively $x_i=\frac12(1-\tau_i)$, for all $i\in U$.  Then
+\[
+  \Pr\bigl[E\text{ and }f(y^+)\ne f(y^-)\bigr]
+  \le 2e^2\,p\,I(f)+8(1+e^2)\,p^2(rm+V)\le 68\bigl(p\,I(f)+p^2(rm+V)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to prove
+$\Pr[E,\ f(y^\sigma)\ne f(y)]\le e^2pI(f)+4(1+e^2)p^2(rm+V)$ for
+$\sigma\in\{+,-\}$.  Fix $\sigma$, and let $\sigma_i=\tau_i$ if $\sigma=+$ and
+$\sigma_i=-\tau_i$ otherwise.  A row coordinate $i$ \emph{matches} at $z$ if
+$2z_i-1=\sigma_i(z)$.  Let $K_a(z)$ be the number of matching coordinates of row
+$a$ and $K=\sum_aK_a$.  As $\sigma_i$ does not depend on $x_i$, we have
+$K-\frac{rm}2=\frac12\sum_i\chi_i\sigma_i$, so for uniform $z$, $\E K=rm/2$ and
+$\mathrm{Var}\,K\le\frac14(rm+V)$ by Lemma~\ref{lem:twoface}(c).
+
+Take a uniformly random order $a_1,\dots,a_r$ of the rows, independent of
+everything else, and walk from $z^{(0)}=y$: at step $t$ let $i=i_{a_t}$ and let
+$z^{(t)}$ be $z^{(t-1)}$ with coordinate $i$ set to
+$\frac12(1+\sigma_i(z^{(t-1)}))$, so that $i$ matches at $z^{(t)}$.  On $E$ the
+signs $\sigma_i$, $i\in U$, are constant on the face, so every forced coordinate
+still matches at the end and $z^{(r)}=y^\sigma$.
+
+\emph{Density.}  Let $0\le t<r$, $z\in\{0,1\}^n$, and let $i$ be a coordinate of
+row $b$.  We claim that if $K(z)\le\frac{rm}2+\frac m2$, then
+\begin{equation}\label{eq:density}
+  \Pr\bigl[E,\ z^{(t)}=z,\ i_{a_{t+1}}=i\bigr]\le\frac{e^2\,2^{-n}}{rm} .
+\end{equation}
+The events $a_{t+1}=b$ and $i_b=i$ have probabilities $1/r$ and $1/m$ and are
+independent of $y$ and of $(i_a)_{a\ne b}$; condition on them and on the order,
+and let $T=\{a_1,\dots,a_t\}$.  On $E\cap\{z^{(t)}=z\}$ every $i_a$ with $a\in T$
+matches at $z$, since it matched when it was forced and its sign has not changed
+since; this has probability $\prod_{a\in T}K_a(z)/m$.  Given $(i_a)_{a\in T}$, the
+word $y$ must agree with $z$ outside these $t$ coordinates, which has probability
+at most $2^{t-n}$.  Hence the left side of~\eqref{eq:density} is at most
+$\frac{2^{-n}}{rm}\E_T\prod_{a\in T}\frac{2K_a(z)}{m}$, where $T$ is a uniform
+$t$-subset of the rows other than $b$.  By Maclaurin's inequality the mean of
+the products of $t$ distinct terms of a nonnegative sequence is at most the
+$t$-th power of its mean, and the mean of $2K_a(z)/m$ over $a\ne b$ is at most
+$2K(z)/((r-1)m)\le\frac{r+1}{r-1}$.  As $(\frac{r+1}{r-1})^{r-1}\le e^2$,
+\eqref{eq:density} follows.
+
+\emph{Low steps.}  Call $z$ \emph{low} if $K(z)\le\frac{rm}2+\frac m2$.  A step from
+$z^{(t)}=z$ changes $f$ only if it flips a coordinate $i$ with $D_if(z)\ne 0$.
+Summing~\eqref{eq:density} over $z$ and $i$, the probability of $E$ and a change of
+$f$ at step $t+1$ from a low word is at most $\frac{e^2}{rm}I(f)$; over all $r$
+steps this gives $e^2pI(f)$.  A flip of $i$ changes the matching of $i$ and of
+those $k$ with $\sigma_k(z)\ne\sigma_k(z^i)$, so in the same way
+\[
+  \E\Bigl[\ind{E}\sum_{t<r}\ind{z^{(t)}\text{ low}}\,
+  \bigl|K(z^{(t+1)})-K(z^{(t)})\bigr|\Bigr]
+  \le\frac{e^2r}{rm}\sum_i\E_z\bigl|K(z^i)-K(z)\bigr|\le e^2p\,(rm+V).
+\]
+
+\emph{Exit.}  Suppose $E$ holds, $f(y^\sigma)\ne f(y)$, and $f$ changes at no step
+from a low word.  Some step changes $f$, so some $z^{(t)}$ is not low.  Either
+$K(y)>\frac{rm}2+\frac m4$, which by Chebyshev's inequality has probability at
+most $\frac{(rm+V)/4}{(m/4)^2}=4p^2(rm+V)$; or $K$ increases by more than
+$\frac m4$ along steps from low words before the first word that is not low, which
+by Markov's inequality and the last display has probability at most
+$4e^2p^2(rm+V)$.  This proves the claim.  Finally $e^2<\frac{37}5$, so
+$2e^2<68$ and $8(1+e^2)<68$.
+\end{proof}
+
+\begin{lemma}[Nonlinear groups]\label{lem:nonlinear}
+Let $\mathcal A$ be a set of at most $2m$ coordinates, and let $q_1,\dots,q_t$ be
+Boolean functions depending only on coordinates in $\mathcal A$.  Let
+$J=|U\cap\mathcal A|$, and let $\mathcal N$ be the event that some $(q_l)_{U,y}$
+depends on at least two variables.  Then
+\[
+  \E\bigl[2^J\ind{\mathcal N}\bigr]\le 64e^6p^2\sum_{l\le t}\E\bigl[s_{q_l}^2\bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+Let $q=q_l$.  If every mixed difference $D_iq(\zeta)-D_iq(\zeta^k)$, with
+$i\ne k$ live and $\zeta$ in the face, vanishes, then each $D_iq$ is constant on
+the face and, by telescoping, $q_{U,y}(\zeta)=q_{U,y}(0)+\sum_i\beta_i\zeta_i$ for
+constants $\beta_i\in\{-1,0,1\}$.  Two nonzero $\beta$'s are impossible for a
+$\{0,1\}$-valued function: the values $q_{U,y}(0)+\beta_1$ and
+$q_{U,y}(0)+\beta_2$ force $\beta_1=\beta_2=1-2q_{U,y}(0)$, and then
+$q_{U,y}(0)+\beta_1+\beta_2\notin\{0,1\}$.  So on $\mathcal N$ there are a test $q$,
+live $i\ne k$ in $\mathcal A$ and a filling of the $J$ live coordinates of
+$\mathcal A$ at which $D_iq(y)\ne D_iq(y^k)$.  Since $y_U$ is uniform given $U$
+and $y_{\overline U}$, such a filling has probability $2^{-J}$, so
+\[
+  2^J\ind{\mathcal N}\le 4^J\sum_l\sum_{i\ne k\in U\cap\mathcal A}
+  \Pr_{y_U}\bigl[D_iq_l(y)\ne D_iq_l(y^k)\bigr].
+\]
+Taking expectations and using the independence of $y$ and $U$, it remains to
+bound $\E_U[4^J\ind{i,k\in U}]$.  Given $\{i,k\}\subseteq U$, expand
+$4^{J-2}=\prod_{a\in\mathcal A\setminus\{i,k\}}(1+3\cdot\ind{a\in U})$ over subsets;
+by~\eqref{eq:incl} its conditional expectation is at most
+$(1+3p)^{|\mathcal A|}\le e^{6}$.  Hence $\E_U[4^J\ind{i,k\in U}]\le 16e^6p^2$,
+and Lemma~\ref{lem:twoface}(a) gives
+$\sum_{i\ne k}\Pr[D_iq_l(y)\ne D_iq_l(y^k)]\le 4\E s_{q_l}^2$.
+\end{proof}
+
+\begin{lemma}[Truth tables]\label{lem:table}
+Every Boolean function of $J\ge 1$ variables is computed by a real-threshold
+formula with at most $3\cdot 2^{J-1}-2<\frac32\,2^J$ leaves.
+\end{lemma}
+
+\begin{proof}
+For $J=1$ use a literal or a constant.  For $J\ge 2$ write
+$f=(x_J\wedge f_1)\vee(\neg x_J\wedge f_0)$ with subfunctions $f_b$ of $J-1$
+variables; $\wedge$ and $\vee$ are threshold gates, and
+$2+2(3\cdot2^{J-2}-2)=3\cdot 2^{J-1}-2$.
+\end{proof}
+
+\subsection{Residual formulas}
+
+In the rest of this section the \emph{class} is either the class of pure formulas
+or $\cM_d$.  For a formula $g$ of the class, $\res(g)=\res(g;U,y)$ denotes the
+least number of leaves of a formula of the class on the live variables that
+computes $g_{U,y}$ (zero if $g_{U,y}$ is constant).  Pure formulas are assumed to
+have monotone gates (Lemma~\ref{lem:normal}); subformulas of a monotone formula,
+and formulas obtained from it by replacing subformulas by constants, again have
+monotone gates.  We assume $n\ge 2^{16}$ and $2\le w\le m$, and put
+\[
+  B=m/\varepsilon,\qquad\Lambda=2+\log_2(2/\varepsilon) .
+\]
+By Lemma~\ref{lem:weighted}, every formula $q$ with $\|q\|\le 2m$ has
+$I(q)\le 3C_{\mathrm{inf}}\varepsilon m$, and as $s_q$ is at most the number of
+leaves of $q$,
+\begin{equation}\label{eq:second}
+  \E\,s_q^2\le\|q\|\,I(q)\le 3C_{\mathrm{inf}}\,\varepsilon\,m\,\|q\| .
+\end{equation}
+
+\begin{proposition}[Pieces]\label{prop:piece}
+There is $C_{\mathrm{pc}}$ such that every formula $g$ of the class with
+$u=\|g\|\le 2B$ satisfies
+\[
+  \E\,\res(g)\le C_{\mathrm{pc}}\bigl(r\Lambda^2p\,\varepsilon\,u+\ind{u<m}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Small pieces.}  If $u<m$, then $g_{U,y}$ is a constant or a literal, or it
+depends on at least two of the $J$ live variables occurring in $g$ and has a
+formula with fewer than $\frac32 2^J$ leaves (Lemma~\ref{lem:table}).  By
+Lemma~\ref{lem:nonlinear} for the single function $g$ and~\eqref{eq:second},
+$\E\res(g)\le 1+96e^6p^2\cdot 3C_{\mathrm{inf}}\varepsilon mu=1+O(p\varepsilon u)$.
+
+\emph{Decomposition.}  Let $u\ge m$.  Apply Lemma~\ref{lem:decomp} to $g$ with the
+weights defining $\|\cdot\|$ and $\Theta=m$, and let $\cT$ be the contracted
+tree; $|\cT|<7u/m$.  The \emph{groups} are the unmarked children of the stars, each
+taken separately, and the sides of the segments.  They are disjoint, of weight
+less than $m$ for stars and less than $2m$ for segments.  The \emph{tests} of a
+star group $q$ consist of $q$ itself; the tests of the group of a segment $v$ are
+the cofactors $D_v^{(0)},D_v^{(1)}$, of weighted size less than $2m$.  A group is
+\emph{nonlinear} if some restricted test depends on at least two variables, and
+\emph{linear} otherwise, in which case every restricted test is a constant or a
+literal.  Let $J_Q$ be the number of live variables occurring in the group $Q$.
+
+At every vertex $v$ of $\cT$ with children designate a child $\mathrm{des}(v)$
+maximizing $\|G_{\mathrm{des}(v)}\|$; the other children are \emph{light}.  A
+light child $u$ of $v$ has $\|G_u\|\le\frac12\|G_v\|$, as $G_v$ contains $G_u$
+and $G_{\mathrm{des}(v)}$ disjointly.  Since $m\le\|G_v\|\le 2m/\varepsilon$ for
+all $v\in\cT$, every downward path in $\cT$ has at most
+$\log_2(2/\varepsilon)=\Lambda-2$ light edges.  Let $G_v^{[b]}$ be $G_v$ with
+$G_{\mathrm{des}(v)}$ replaced by the constant $b$, or $G_v$ itself if $v$ is a
+leaf of $\cT$.  A weighted vertex of $g$ in the side of $v_0\in\cT$ belongs to
+$G_v^{[b]}$ only if $v$ lies on the path from the root of $\cT$ to $v_0$ and this
+path ends at $v$ or leaves $v$ through a light edge.  Hence
+$\sum_v\|G_v^{[b]}\|\le(\Lambda-1)u$, and Lemma~\ref{lem:weighted} with $w\le m$
+gives
+\begin{equation}\label{eq:clamped}
+  \sum_{v\in\cT}\bigl(I(G_v^{[0]})+I(G_v^{[1]})\bigr)
+  \le 2C_{\mathrm{inf}}\,\varepsilon\bigl((\Lambda-1)u+|\cT|\,w\bigr)
+  \le 2C_{\mathrm{inf}}(\Lambda+6)\,\varepsilon\,u .
+\end{equation}
+
+\emph{Events.}  For $v\in\cT$ consider the following events.
+\begin{enumerate}[label=(E\arabic*),leftmargin=3em]
+\item Some group of $v$ is nonlinear.
+\item $v$ is a segment with a linear group, and a restricted cofactor
+  $(D_v^{(b)})_{U,y}$ is nonconstant.
+\item $v$ is a star with an auxiliary top gate, and some linear group of $v$ is
+  nonconstant on the face; we count these groups.
+\item $v$ is a star with a threshold top gate, all groups of $v$ are linear,
+  $(G_u)_{U,y}$ is constant for every light child $u$ of $v$, and
+  $(G_v^{[b]})_{U,y}$ is nonconstant for some $b$.
+\end{enumerate}
+By Lemma~\ref{lem:nonlinear} for each group and its tests, and~\eqref{eq:second},
+as the tests have total weighted size at most $2u$,
+\begin{equation}\label{eq:E1}
+  \E\sum_Q2^{J_Q}\ind{Q\text{ nonlinear}}
+  \le 64e^6p^2\cdot 3C_{\mathrm{inf}}\varepsilon m\cdot 2u=O(p\varepsilon u) .
+\end{equation}
+If a restricted test $q$ of a linear group is nonconstant, it is a literal of a
+live variable $i$, so $D_iq(y)\ne 0$; by~\eqref{eq:incl} and the independence of
+$U$ and $y$ this has probability at most
+$\sum_i\Pr[i\in U]\Pr[D_iq(y)\ne 0]\le pI(q)$.  Summing over the fewer than $4u/m$
+segments, the expected number of vertices with (E2) is at most
+$8(u/m)\,p\cdot 3C_{\mathrm{inf}}\varepsilon m=O(p\varepsilon u)$.  The groups of
+auxiliary stars are at most $h(g)\le u/w$ disjoint subformulas, so their
+influences sum to at most $C_{\mathrm{inf}}\varepsilon(u+h(g)w)\le
+2C_{\mathrm{inf}}\varepsilon u$, and the expected count in (E3) is
+$O(p\varepsilon u)$.
+
+For (E4) let $v$ be a threshold star whose top gate is
+$\ind{\sum_j\omega_jq_j+\sum_u\omega_uG_u\ge\theta}$, where the $q_j$ are its
+groups and $u$ ranges over its children in $\cT$.  Let $h_v=\sum_j\omega_jq_j$,
+and let $\tau_i(x)=1$ if $h_v(x^{i\gets1})\ge h_v(x^{i\gets0})$ and $\tau_i(x)=-1$
+otherwise.  On (E4) every $(q_j)_{U,y}$ is a constant or a literal, so $h_v$ is
+affine on the face.  Hence every $\tau_i$ with $i\in U$ is constant on the face,
+so the event $E$ of Lemma~\ref{lem:path} holds, and $y^+$, $y^-$ maximize and
+minimize $h_v$ on the face.  Moreover $G_u$ is constant on the face for every
+light child $u$, so on the face $G_v^{[b]}=\ind{h_v\ge\theta_b}$ for a constant
+$\theta_b$, and if this is nonconstant then $G_v^{[b]}(y^+)=1\ne 0=G_v^{[b]}(y^-)$.
+Lemma~\ref{lem:path} for $f=G_v^{[b]}$, with $V\le 4\sum_j\E s_{q_j}^2$ by
+Lemma~\ref{lem:twoface}(b), gives
+\[
+  \Pr[\text{(E4) at }v]\le 68\sum_{b\in\{0,1\}}
+  \Bigl(p\,I(G_v^{[b]})+p^2rm+4p^2\sum_j\E s_{q_j}^2\Bigr).
+\]
+We sum over $v$ using~\eqref{eq:clamped}, $|\cT|\,p^2rm<7u\,rp^2\le 7p\varepsilon u$
+by~\eqref{eq:rp}, and~\eqref{eq:second} for the disjoint groups: the expected
+number of vertices with (E4) is $O(\Lambda p\varepsilon u)$.  Let $T$ be the number
+of vertices of $\cT$ at which one of (E1)--(E4) occurs; then
+$\E T=O(\Lambda p\varepsilon u)$.
+
+\emph{Reached vertices.}  Assume $g_{U,y}$ is nonconstant.  The root of $\cT$ is
+\emph{reached}, and a child $u$ of a reached vertex is reached if $(G_u)_{U,y}$ is
+nonconstant.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{A reached vertex $v$ without reached children has an event.}  If $v$ is
+  a segment with continuation $c$, then $(G_c)_{U,y}$ is a constant $b$ and
+  $(G_v)_{U,y}=(D_v^{(b)})_{U,y}$ is nonconstant: (E1) or (E2).  If $v$ is an
+  auxiliary star, some group of $v$ is nonconstant on the face: (E1) or (E3).  If
+  $v$ is a threshold star, then $(G_v)_{U,y}=(G_v^{[b]})_{U,y}$, where $b$ is the
+  constant value of the designated child if there is one: (E1) or (E4).
+\item \emph{A reached vertex $v$ with no event and no reached light child computes
+  on the face a nonconstant unary function of $(G_{\mathrm{des}(v)})_{U,y}$, which
+  is the identity in the pure case.}  By (i), $\mathrm{des}(v)$ is reached.  For a
+  segment both restricted cofactors are constant; for an auxiliary star all
+  groups and light children are constant on the face, so the gate is unary in the
+  remaining input; for a threshold star both $(G_v^{[b]})_{U,y}$ are constant, by
+  the absence of (E4).  For monotone gates a unary function is nondecreasing.
+\item \emph{At most $(\Lambda-2)T$ reached vertices have a reached light child.}  Map
+  each such $v$ to a reached vertex without reached children below a reached
+  light child of $v$.  The vertices mapped to a given $\lambda$ lie on the path
+  from the root to $\lambda$, each followed on this path by a light edge, so there
+  are at most $\Lambda-2$ of them, and $\lambda$ has an event by (i).
+\end{enumerate}
+
+\emph{The residual formula.}  We build formulas $\Psi_v$ computing $(G_v)_{U,y}$
+for reached $v$, from the bottom up.  If $v$ is as in (ii), let $\Psi_v$ be
+$\Psi_{\mathrm{des}(v)}$, negated if necessary (only in the mixed case).
+Otherwise $v$ has an event or a reached light child.  At a star we keep the top
+gate, with inputs $\Psi_u$ for every reached child $u$, the constant value of
+$G_u$ for every other child $u$, a formula from Lemma~\ref{lem:table} with fewer
+than $\frac32 2^{J_Q}$ leaves for every nonlinear group $Q$, and the restricted
+linear groups, which are constants or literals.  At a threshold gate the weighted
+sum of the latter equals a constant plus $\sum_{i\in U}\gamma_ix_i$, realized with
+at most $r$ leaves; at an auxiliary gate each nonconstant linear group costs one
+leaf, counted in (E3).  At a segment $v$ with continuation $c$, let $\Psi^{(b)}$
+be formulas for the restricted cofactors, with at most one leaf if the group is
+linear and fewer than $\frac32 2^{J_Q}$ leaves otherwise, let $\zeta$ be $\Psi_c$
+or the constant value of $G_c$, and put
+\[
+  \Psi_v=\Psi^{(0)}\vee\bigl(\zeta\wedge\Psi^{(1)}\bigr)\ \ \text{(pure case)},\qquad
+  \Psi_v=\Psi^{(0)}\oplus\bigl(\zeta\wedge(\Psi^{(0)}\oplus\Psi^{(1)})\bigr)\ \
+  \text{(mixed case)};
+\]
+the first is correct because $D_v^{(0)}\le D_v^{(1)}$ for monotone gates, and the
+second uses binary gates.  Every $\Psi_u$ is used once, so
+\[
+  \res(g)\le(r+3)\,T'+\#\text{(E3)}+\tfrac92\sum_Q2^{J_Q}\ind{Q\text{ nonlinear}} ,
+\]
+where $T'$ is the number of reached vertices with an event or a reached light
+child.  By (i) and (iii), $T'\le(\Lambda-1)T$.
+Taking expectations, $\E\res(g)\le(r+3)(\Lambda-1)\E T+O(p\varepsilon u)
+=O(r\Lambda^2p\,\varepsilon\,u)$.
+\end{proof}
+
+\begin{proposition}[Restrictions]\label{prop:assembly}
+There is $C_{\mathrm{res}}$ such that every formula $f$ of the class satisfies
+$\E\,\res(f)\le C_{\mathrm{res}}\bigl(1+r\Lambda^2p\,\varepsilon\,\|f\|\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Let $W=\|f\|$.  If $W<B$, use Proposition~\ref{prop:piece}.  Otherwise apply
+Lemma~\ref{lem:decomp} with $\Theta=B$: the contracted tree $\cT_B$ has fewer than
+$7W/B=7p\varepsilon W$ vertices, unmarked children of stars have weight less than
+$B$, and segment sides less than $2B$.  We keep every vertex of $\cT_B$ and build
+a formula for $f_{U,y}$ from the bottom up, using the formula of each vertex of
+$\cT_B$ once.  At a star we keep the top gate.  An unmarked child $q$ with
+$\|q\|\ge m$ is replaced by a residual formula from
+Proposition~\ref{prop:piece}, of expected size at most
+$C_{\mathrm{pc}}r\Lambda^2p\varepsilon\|q\|$.  An unmarked child $q$ with
+$\|q\|<m$ is replaced, if $q_{U,y}$ depends on at least two variables, by a
+formula from Lemma~\ref{lem:table}, at expected cost $O(p\varepsilon\|q\|)$ by
+Lemma~\ref{lem:nonlinear} and~\eqref{eq:second}; otherwise $q_{U,y}$ is a
+constant or a literal, and these are merged into at most $r$ leaves at a
+threshold gate, or cost one leaf each when nonconstant at an auxiliary gate, with
+expected total $O(p\varepsilon W)$ as for (E3).  At a segment we combine residual
+formulas of the two cofactors from Proposition~\ref{prop:piece} with the formula
+of the continuation exactly as above.  The expected number of leaves is at most
+\[
+  3C_{\mathrm{pc}}\,r\Lambda^2p\varepsilon W+(3C_{\mathrm{pc}}+r)\,|\cT_B|+O(p\varepsilon W)
+  =O\bigl(r\Lambda^2p\,\varepsilon\,W\bigr). \qedhere
+\]
+\end{proof}
+
+\subsection{Counting residual formulas}
+
+\begin{lemma}[Counting]\label{lem:count}
+There is an absolute constant $c_{\mathrm{cnt}}$ such that for all $r,j\ge 1$
+the formulas of $\cM_d$ on $r$ variables with at most $j$ leaves compute at most
+$2^{c_{\mathrm{cnt}}(1+j\,r\,(\log_2 2j)^{d-1})}$ distinct functions.  The pure
+formulas are among those of $\cM_1$.
+\end{lemma}
+
+\begin{proof}
+Let $\Psi$ compute a nonconstant function.  Substituting constants into gates
+(using the closure properties), replacing gates with constant output by
+constants, and replacing a gate with a single input by that input with a
+negation if needed, we obtain a formula for the same function with at most $j$
+literal leaves, no constant leaves, and gates of fan-in at least two; it has at
+most $j-1$ gates and at most $2j$ wires.  We encode it by its ordered tree shape
+($O(j)$ bits), the literal at each leaf ($j\log_2(2r)$ bits), a negation bit per
+wire, the kind of each gate, and finally the function of each gate given the
+truth tables of its children on $\{0,1\}^r$, from which the decoder recomputes all
+truth tables bottom-up.  A binary gate needs $4$ bits and a symmetric gate of
+fan-in $k$ needs $k+1$ bits.
+
+\emph{Threshold gates.}  Let the children of a gate of fan-in $k$ have tables
+$y_1,\dots,y_k$, and let $P_1,\dots,P_M$, $M\le 2^r$, be the distinct points
+$(y_1(\zeta),\dots,y_k(\zeta))$.  On the finite set of these points
+$\ind{\langle\omega,P\rangle\ge\theta}=\ind{\langle\omega,P\rangle>\theta'}$ for
+some $\theta'<\theta$, and increasing $\theta'$ slightly we may assume that no
+$P_l$ lies on the hyperplane $\{\langle\omega,P\rangle=\theta'\}$.  So the output
+table is determined by the region containing $(\omega,\theta')$ in the
+arrangement of the $M$ hyperplanes $H_l=\{(\omega,\theta'):\langle\omega,P_l\rangle=\theta'\}$
+in $\R^{k+1}$.  An arrangement of $M$ hyperplanes in $\R^D$ has at most
+$\sum_{i\le D}\binom Mi\le(1+M)^D$ regions: adding a hyperplane $H$ increases the
+number of regions by at most the number of regions of the arrangement induced on
+$H\cong\R^{D-1}$.  So a threshold gate needs at most $(k+1)(r+1)$ bits.
+
+\emph{Group tests} ($d=2$).  Let the accepted set on the occurring child vectors
+be $A\subseteq\{0,1\}^k$, for a test $\ind{\sum_lg_ly_l=t}$.  If $A\neq\emptyset$,
+fix $y^0\in A$ and let $\Delta\subseteq\Z^k$ be the subgroup generated by
+$\{y-y^0:y\in A\}$.  The homomorphism $\Z^k\to G$, $e_l\mapsto g_l$, vanishes on
+$\Delta$, so an occurring vector $y$ is accepted if and only if $y-y^0\in\Delta$.
+Let $a$ be the rank of $\Delta$ and choose $a$ linearly independent generators
+$v_1,\dots,v_a$ among the $y-y^0$; they have entries in $\{-1,0,1\}$, so some
+$a\times a$ minor $M_0$ is nonsingular with $|\det M_0|\le a!$.  Projection to
+these $a$ coordinates is injective on the rational span of $\Delta$, so
+$[\Delta:\langle v_1,\dots,v_a\rangle]\le[\Z^a:M_0\Z^a]=|\det M_0|\le a!$.  Adding
+generators $y-y^0$ outside the current subgroup one at a time at least halves the
+index each time, so $\Delta$ is generated by at most $a+\log_2(a!)$ of them.
+Specifying the empty flag, the point $\zeta$ of the face giving $y^0$, and the
+points giving these generators costs $O(rk\log_2(2k))$ bits.  Complements cost a
+negation.
+
+Summing, using $\sum(k+1)\le 3j$ and $\log_2(2k)\le\log_2(2j)$, the number of bits
+is $O(1+jr)$ for $\cM_1$ and $O(1+jr\log_2(2j))$ for $\cM_2$.
+\end{proof}
+
+\subsection{The transfer theorem}
+
+For $z\in\{0,1\}^n$ let $T_z(x)=\ell(z\cdot\inv(x))$, so that
+$F_N(x,z,\pi)=T_z(x)$.
+
+\begin{theorem}[Transfer]\label{thm:transfer}
+Assume~\eqref{eq:H} and let $d\in\{1,2\}$.  There are $c_{\mathrm T}>0$ and
+$n_{\mathrm T}$ such that the following holds for every $n=2\cdot 3^j\ge
+n_{\mathrm T}$, every $\rho\in[n^{-1/4},1]$ and every $2\le w\le m$.  Let $\Pi$ be
+a finite set, and for all $z\in\{0,1\}^n$ and $\pi\in\Pi$ let $\Phi_{z,\pi}$ be a
+formula of $\cM_d$ on the variables $x\in\{0,1\}^n$ with at most $S$ leaves and at
+most $h$ auxiliary pins.  If $\E_{z,\pi}\cor(\Phi_{z,\pi},T_z)\ge\rho$ for uniform
+$(z,\pi)$, then
+\[
+  S+wh\ge c_{\mathrm T}\,\rho^3\,
+  \frac{n^2\,2^{c\sqrt{\log_2 w}}}{(\log_2n)^{2+d}\,(1+\log_2 w)^{\kappa+1}} .
+\]
+For pure formulas the same holds with $d=1$.
+\end{theorem}
+
+\begin{proof}
+Let $L=\log_2 n$ and $W=S+wh$, and in the pure case replace every $\Phi_{z,\pi}$ by
+its normal form.  By Proposition~\ref{prop:assembly},
+$\E_{U,y}\res(\Phi_{z,\pi})\le R_0:=C_{\mathrm{res}}(1+r\Lambda^2p\varepsilon W)$
+for every $(z,\pi)$.  For functions on $\{0,1\}^U$ write
+$\langle a,b\rangle=\E_\zeta(-1)^{a(\zeta)+b(\zeta)}$.  As filling the live
+coordinates uniformly gives a uniform $x$,
+\[
+  \rho\le\E_{z,\pi}\E_{U,y}\bigl|\langle(\Phi_{z,\pi})_{U,y},(T_z)_{U,y}\rangle\bigr| .
+\]
+Let $J_0\ge 1$ be an integer to be chosen and $\cL$ the set of functions on
+$\{0,1\}^r$ computed by formulas of the class with at most $J_0$ leaves.  Call
+$(U,y)$ \emph{good} if the $2^r$ elements $\inv(x)$, for $x$ in the face, are
+linearly independent; by Lemma~\ref{lem:face}(b) applied with $I=U$, the face is
+bad with probability at most $2^{2^r+1+2r-n}\le 2^{-n/2}$.  The absolute
+correlation above is at most one; it is at most
+$\max_{\psi\in\cL}|\langle\psi,(T_z)_{U,y}\rangle|$ if the face is good and
+$\res(\Phi_{z,\pi})\le J_0$.  By Markov's inequality,
+$\Pr_{U,y}[\res(\Phi_{z,\pi})>J_0]\le R_0/J_0$ for every $(z,\pi)$.  For a good
+face, $(T_z)_{U,y}$ is a uniformly random function as $z$ varies, by
+Lemma~\ref{lem:face}(c).  For a fixed $\psi$, $\langle\psi,(T_z)_{U,y}\rangle$ is
+then an average of $2^r$ independent uniform signs, and since
+$\E e^{\lambda\epsilon}=\cosh\lambda\le e^{\lambda^2/2}$ for a uniform sign
+$\epsilon$, Markov's inequality gives
+$\Pr_z[|\langle\psi,(T_z)_{U,y}\rangle|\ge\frac\rho2]\le 2e^{-2^r\rho^2/8}$.  Hence
+\[
+  \rho\le\frac{R_0}{J_0}+2^{-n/2}+\frac\rho2+2\,|\cL|\,e^{-2^r\rho^2/8} .
+\]
+Let
+\[
+  J_0=\Bigl\lfloor\frac{2^r\rho^2}{16\,c_{\mathrm{cnt}}L^d}\Bigr\rfloor .
+\]
+As $2^r\rho^2>n^{1/2}/8$, for large $n$ we have $1\le J_0\le n/2$, hence
+$r(\log_22J_0)^{d-1}\le L^d$, and Lemma~\ref{lem:count} gives
+$|\cL|\le 2^{c_{\mathrm{cnt}}+2^r\rho^2/16}$.  With $e^{-a}\le 2^{-a}$, the last
+term above is at most
+\[
+  2^{1+c_{\mathrm{cnt}}-2^r\rho^2/16}\le 2^{1+c_{\mathrm{cnt}}-n^{1/2}/128} .
+\]
+For $n\ge n_{\mathrm T}$ this and $2^{-n/2}$ together are at most
+$n^{-1/4}/4\le\rho/4$, so $R_0\ge\rho J_0/4$.  Also
+$J_0\ge 2^r\rho^2/(32c_{\mathrm{cnt}}L^d)\ge n\rho^2/(256c_{\mathrm{cnt}}L^d)$, so
+\[
+  C_{\mathrm{res}}\bigl(1+r\Lambda^2p\varepsilon W\bigr)
+  \ge\frac{\rho^3n}{1024\,c_{\mathrm{cnt}}L^d}\ge 2C_{\mathrm{res}} ,
+\]
+the last step for large $n$ since $\rho^3n\ge n^{1/4}$.  Hence, with $m\ge n/(2r)$
+and $r\le L$,
+\[
+  W\ge\frac{\rho^3\,n\,m}{2048\,c_{\mathrm{cnt}}C_{\mathrm{res}}\,L^d\,r\,\Lambda^2\varepsilon}
+  \ge\frac{\rho^3\,n^2}{4096\,c_{\mathrm{cnt}}C_{\mathrm{res}}\,L^{d+2}\,\Lambda^2\varepsilon}.
+\]
+Finally $\Lambda^2\varepsilon\le 18(1+\log_2w)^{\kappa+1}2^{-c\sqrt{\log_2w}}$: if
+$\varepsilon=1$ then $\Lambda=3$ and $\phi(w)\ge 1$; otherwise
+$\Lambda=3+\log_2(1/\phi(w))\le 3+\sqrt{\log_2 w}$, so
+$\Lambda^2\le 18(1+\log_2w)$ and $\varepsilon=\phi(w)$.
+\end{proof}
+
+%======================================================================
+\section{Proofs of the main theorems}\label{sec:main}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+$F_N\in\LOGSPACE$ by Proposition~\ref{prop:logspace}.  Let $N\ge N_0$, where
+$N_0\ge 6^5$ is large, let $n=2\cdot 3^j$ be as in the definition of $F_N$, so
+that $N/6<n\le N/2$, and let $L=\log_2 n$.  Let $\rho\in[N^{-1/5},1]$; since
+$N\ge 6^5$, $\rho\ge N^{-1/5}\ge 6^{1/4}N^{-1/4}>n^{-1/4}$.  Let $\Phi$ be a
+real-threshold formula on $N$ variables with $\cor(\Phi,F_N)\ge\rho$.  For each
+$(z,\pi)$ let $\Phi_{z,\pi}$ be obtained from $\Phi$ by substituting $z$ and $\pi$
+into the corresponding leaves; it is a real-threshold formula on $x$ with at
+most $S(\Phi)$ leaves, and
+\[
+  \rho\le\Bigl|\E_{z,\pi}\E_x(-1)^{\Phi_{z,\pi}(x)+T_z(x)}\Bigr|
+  \le\E_{z,\pi}\cor(\Phi_{z,\pi},T_z) .
+\]
+In the message-dependent version this inequality is the hypothesis.  Apply
+Theorem~\ref{thm:transfer} with $h=0$, $d=1$ and $w=m$:
+\[
+  S(\Phi)\ge c_{\mathrm T}\,\rho^3\,\frac{n^2\,2^{c\sqrt{\log_2 m}}}{L^{3}(1+\log_2m)^{\kappa+1}} .
+\]
+Since $m\ge n/(2r)$ and $r\le L$, $\log_2m\ge L-\log_2(2L)$, so
+$\sqrt{\log_2 m}\ge\sqrt L-\log_2(2L)/\sqrt L\ge\sqrt L-1$ for $L\ge 49$; and
+$\sqrt L\ge\sqrt{\log_2N-\log_26}\ge\sqrt{\log_2N}-1$.  With $n>N/6$,
+$1+\log_2m\le 2L$ and $L\le\log_2N$ we obtain
+\[
+  S(\Phi)\ge\frac{c_{\mathrm T}}{144\cdot 2^{\kappa+1}}\,\rho^3\,
+  \frac{N^2\,2^{c\sqrt{\log_2N}}}{(\log_2N)^{4+\kappa}} .
+\]
+With the parameters $(\kappa,c)=(2,\sqrt{4/5})$ of Theorem~\ref{thm:skew} this
+is the first bound.  With the parameters $(\kappa,c)=(0,\sqrt{5/26})$ of
+Theorem~\ref{thm:total} it is
+$\Omega(\rho^3N^2\,2^{\sqrt{(5/26)\log_2N}}/(\log_2N)^4)$, which implies the
+second.
+\end{proof}
+
+\begin{remark}\label{rem:log4}
+The proof gives the exponent $4+\kappa$ on $\log_2N$.  For the elementary
+Theorem~\ref{thm:total} ($\kappa=0$) the second bound of Theorem~\ref{thm:C}
+therefore holds with $(\log_2N)^4$ in place of $(\log_2N)^5$; we state the weaker
+form only for uniformity.  The constant $c_0$ is not made explicit.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $L=\log_2n$ and $w=\min\{\lfloor n^\delta\rfloor,m\}$; for large $N$,
+$2\le w\le m$, $\rho\ge n^{-1/4}$, and $\log_2w\ge\delta L-\log_2(2L)$.  As in the
+previous proof, the restrictions $\Phi_{z,\pi}$ are formulas of $\cM_d$ on $x$ with
+at most $S$ leaves and $h$ auxiliary pins whose correlations with $T_z$ average to
+at least $\rho$.  Theorem~\ref{thm:transfer} with the parameters
+$(2^{20},2,\sqrt{4/5})$ of Theorem~\ref{thm:skew} gives
+\[
+  S+wh\ge c_{\mathrm T}\,\rho^3\,\frac{n^2\,2^{\sqrt{(4/5)\log_2w}}}{L^{2+d}(1+\log_2w)^{3}} .
+\]
+For $L\ge L_0(\delta)$ we have $\log_2(2L)\le\sqrt{\delta L}$, hence
+$\sqrt{\log_2w}\ge\sqrt{\delta L}-1\ge\sqrt{\delta\log_2N}-2$.  Together with
+$1+\log_2w\le 2\log_2N$ and $n>N/6$ this gives
+$S+wh\ge 2c_1\rho^3N^2\,2^{\sqrt{(4\delta/5)\log_2N}}/(\log_2N)^{5+d}$ with
+$c_1=c_{\mathrm T}/2304$.  On the other hand
+$wh\le n^\delta C_hN^{2-\delta}\le 36C_hn^2\le 9C_hN^2$, because $N<6n$ and
+$n\le N/2$.  For $N\ge N_1(\delta,\rho,C_h)$ we have
+$c_1\rho^3\,2^{\sqrt{(4\delta/5)\log_2N}}\ge 9C_h(\log_2N)^{5+d}$, and therefore
+$S\ge c_1\rho^3N^2\,2^{\sqrt{(4\delta/5)\log_2N}}/(\log_2N)^{5+d}$.
+\end{proof}
+
+The constant $c_1$ is absolute; only the threshold $N_1$ depends on $\delta$,
+$\rho$ and $C_h$.  As in Theorem~\ref{thm:C}, the conclusion of
+Theorem~\ref{thm:D} also holds when a different mixed formula on $x$, with at
+most $S$ leaves and at most $h$ auxiliary pins, is used for each value of
+$(z,\pi)$.  The factor $\sqrt\delta$ in the exponent is inherent in the argument:
+the auxiliary pins are paid for at weight $w$, and the saving
+$2^{-c\sqrt{\log_2w}}$ of Lemma~\ref{lem:weighted} is only available at the
+scale $w\le n^\delta$ for which $wh=O(n^2)$.
+
+\begin{remark}[Scale]\label{rem:scale}
+A factor $2^{c\sqrt{\log_2N}}$ beats every fixed power of $\log N$ only
+eventually, and here the crossover points are astronomically large.  Write
+$L=\log_2N$ and ignore all constant factors.  Then $2^{\sqrt{(4/5)L}}$ is smaller
+than $L^6$ at $L=7400$ and larger at $L=7500$, and the difference of the
+exponents $\sqrt{4L/5}-6\log_2L$ is increasing for $L\ge 405$.  Similarly
+$2^{\sqrt{(5/26)L}}$ is smaller than $L^5$ at $L=28000$ and larger at $L=29000$
+(the difference of exponents increasing for $L\ge 1170$), and smaller than $L^4$
+at $L=16000$ and larger at $L=17000$ (increasing for $L\ge 749$).  These facts are
+certified in \texttt{verify.py} with exact integer arithmetic.  Thus
+Theorems~\ref{thm:C} and~\ref{thm:D} exceed the quadratic bound only for
+astronomically large $N$; their interest lies in the form
+$N^2\cdot 2^{\Omega(\sqrt{\log N})}$ of the bounds.
+\end{remark}
+
+%======================================================================
+\section{Open problems}\label{sec:open}
+%======================================================================
+
+\paragraph{A power saving.}
+Is $I(F)\le O(S^{1-\eta})$ for every real-threshold formula, for some fixed
+$\eta>0$?  The transfer argument would then give a polynomial improvement over
+$N^2$.  Indeed, if pure formulas satisfy $I(g)\le C_0s^{1-\eta}$ with
+$0<\eta\le\frac12$, then with $w=m$ and $\varepsilon=m^{-\eta}$ every pure formula
+satisfies $I(g)\le C_0\varepsilon(\|g\|+m)$ (split at $\|g\|=m$), which is the only
+way in which~\eqref{eq:H} enters Section~\ref{sec:transfer}; moreover
+$rp\le\varepsilon$, and $\Lambda=O(\log n)$.  The proof of
+Theorem~\ref{thm:transfer} then yields $\Omega(\rho^3N^{2+\eta}/(\log N)^{5+\eta})$
+leaves for $F_N$.  The multiplicity inductions of Sections~\ref{sec:mult}
+and~\ref{sec:skew} lose a constant factor at each of about $\sqrt{\log S}$
+levels, which is why they save only a factor $2^{-\Theta(\sqrt{\log S})}$.
+
+\paragraph{Parity.}
+Our bound for parity is $N\,2^{\Omega(\sqrt{\log N})}$.  Is the real-threshold
+formula size of $\PARITY_N$ at least $N^{1+\Omega(1)}$?
+
+\paragraph{Correlation.}
+The transfer requires correlation at least $N^{-1/5}$ and loses a factor
+$\rho^3$.  Can the superquadratic bound be proved for exponentially small
+correlation, as the subquadratic bounds of~\cite{CSS18}?
+
+\paragraph{Better constants.}
+The constant $\sqrt{4/5}$ in Theorem~\ref{thm:B} is the optimum of our skew
+splitting rule, and $c_\star=(2+2\log_23)^{-1/2}$ is the optimum of the
+multiplicity induction (Remark~\ref{rem:optimal}).  Improving either constant
+improves Theorems~\ref{thm:C} and~\ref{thm:D} directly, since the transfer keeps
+the constant $c$ of~\eqref{eq:H}.
+
+\section*{Acknowledgments and Provenance}
+
+This work was carried out in a collaborative workflow between the author and
+several AI systems, which we record for transparency.  GPT-6.3-Astra made the
+initial discoveries of the fractional-influence, multiplicity-splitting and
+skew-splitting frameworks.  Gemini 4 Neon found the sharpening of the
+multiplicity induction from the constants $(11\cdot 4^k-8)/3$ to
+$(15\cdot 3^k-11)/4$, independently verified the arguments, and synthesized
+them.  Claude Opus 5.5 performed cold-start adversarial auditing of the proofs
+and of their numerical verification, including the precision corrections
+incorporated here (for instance the factor $\sqrt\delta$ in the exponent of
+Theorem~\ref{thm:D}), and assembled this self-contained version.  All proofs in
+this paper are complete and self-contained; they rely only on the classical
+results cited and on no external preprint from 2026.  Every exact numerical
+inequality, induction constant and finite check used in the proofs is verified
+by the accompanying script \texttt{verify.py}, which uses only exact integer and
+rational arithmetic and the Python standard library, with no floating-point
+operations.
+
+\begin{thebibliography}{99}
+
+\bibitem{And87}
+A.~E. Andreev.
+\newblock On a method for obtaining more than quadratic effective lower bounds
+  for the complexity of $\pi$-schemes.
+\newblock \emph{Moscow University Mathematics Bulletin}, 42(1), 1987.
+
+\bibitem{CSS16}
+R.~Chen, R.~Santhanam, and S.~Srinivasan.
+\newblock Average-case lower bounds and satisfiability algorithms for small
+  threshold circuits.
+\newblock In \emph{31st Conference on Computational Complexity (CCC 2016)},
+  LIPIcs 50, 2016.
+
+\bibitem{CSS18}
+R.~Chen, R.~Santhanam, and S.~Srinivasan.
+\newblock Average-case lower bounds and satisfiability algorithms for small
+  threshold circuits.
+\newblock \emph{Theory of Computing}, 14(9):1--55, 2018.
+
+\bibitem{Has98}
+J.~H{\aa}stad.
+\newblock The shrinkage exponent of de {M}organ formulas is 2.
+\newblock \emph{SIAM Journal on Computing}, 27(1):48--64, 1998.
+
+\bibitem{IPS97}
+R.~Impagliazzo, R.~Paturi, and M.~Saks.
+\newblock Size-depth tradeoffs for threshold circuits.
+\newblock \emph{SIAM Journal on Computing}, 26(3):693--707, 1997.
+
+\bibitem{KW16}
+D.~M. Kane and R.~Williams.
+\newblock Super-linear gate and super-quadratic wire lower bounds for depth-two
+  and depth-three threshold circuits.
+\newblock In \emph{Proceedings of the 48th Annual ACM Symposium on Theory of
+  Computing (STOC 2016)}, 2016.
+
+\bibitem{Khr71}
+V.~M. Khrapchenko.
+\newblock Complexity of the realization of a linear function in the class of
+  $\pi$-circuits.
+\newblock \emph{Mathematical Notes of the Academy of Sciences of the USSR},
+  9(1), 1971.
+
+\bibitem{Nec66}
+E.~I. Ne\v{c}iporuk.
+\newblock On a {B}oolean function.
+\newblock \emph{Soviet Mathematics Doklady}, 7, 1966.
+
+\bibitem{PS94}
+R.~Paturi and M.~Saks.
+\newblock Approximating threshold circuits by rational functions.
+\newblock \emph{Information and Computation}, 112(2), 1994.
+
+\bibitem{TV97}
+G.~Tur\'an and F.~Vatan.
+\newblock On the computation of {B}oolean functions by analog circuits of
+  bounded fan-in.
+\newblock \emph{Journal of Computer and System Sciences}, 54(1), 1997.
+
+\end{thebibliography}
+
+\end{document}

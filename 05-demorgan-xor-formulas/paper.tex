@@ -1,0 +1,1295 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\IP}{\mathrm{IP}}
+\newcommand{\Lx}{L_{\oplus}}
+\newcommand{\LDM}{L_{\mathrm{DM}}}
+\newcommand{\Lloc}{L_{\mathrm{loc}}}
+\newcommand{\An}[1]{\lVert #1\rVert_{A}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\EXA}{\mathrm{EXACTLY}_1}
+\newcommand{\DMX}{\mathrm{DM}\circ\oplus}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title{Quadratic-Scale Lower Bounds and Sharp Small-Formula Bounds\\ for De Morgan Formulas over Affine Parities}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study De Morgan formulas whose leaves are arbitrary affine functions over $\F_2$ (the class $\DMX$), with size measured by the number of leaves.
+In the first part we prove that an explicit function computable in logarithmic space requires $\DMX$ formulas of size $N^2\cdot 2^{-O(1+\log^* N)}$, even to achieve a constant correlation.
+The proof is self-contained.
+A formula is turned into a series--parallel resistor network; a walk of two reflections on its edge space averages returns to a special edge, and its Fourier $\ell_1$ norm is controlled by rank-one off-diagonal blocks of the cycle projection across subtree cuts, which give $\lVert\,\lvert R\rvert\,\rVert\le 1+2\lceil\log(s+1)\rceil$.
+This yields an approximant of Fourier norm $2^{O(\sqrt s\,\log\log s)}$, and a formal-series refinement of the leaf signs, iterated at a doubly-logarithmic size cutoff, improves the loss to $2^{O(1+\log^*s)}$.
+The bound extends to leaves of bounded Fourier norm, to a few arbitrary gates, and to formulas whose parity subtrees contain few nonlinear gates.
+In the second part we determine small formula sizes for inner product.
+We show $L_{\oplus}(\IP_2)=6$, strictly below the value $8$ for literal or block-local leaves; we give formulas of $12$ and $23$ leaves for $\IP_3$ and $\IP_4$ built from orthogonal transformations of the quadratic form, which yield $\tfrac43m^2$ and $\tfrac{23}{16}m^2$ leaves for $m=3\cdot2^t$ and $m=2^t\ge4$; and we prove $10\le L_{\oplus}(\IP_3)\le12$ by an exact induction over all $106$ alternating formula topologies.
+Finally, an exhaustive census of the parity Karchmer--Wigderson rectangles of all $254$ compositions $X\circ\IP_2$ over all $4095$ parities shows that a single gadget-local parity is optimal except for exactly two outer functions, $\EXA$ and its negation, whose best rectangles are cross-gadget.
+All finite claims are checked by an accompanying exact, zero-float verification script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The model}
+A \emph{De Morgan formula over affine parities} on $N$ Boolean inputs $y\in\{0,1\}^N=\F_2^N$ is a rooted tree whose internal nodes are AND and OR gates and whose leaves are labelled by affine functions $y\mapsto\ip{v}{y}+c$ with $v\in\F_2^N$ and $c\in\F_2$ (constants and negated literals are special cases).
+Its \emph{size} is the number of leaves, and $\Lx(f)$ denotes the minimum size of such a formula computing $f$.
+We write $\DMX$ for this class.
+Since the complement of an affine function is affine, negation gates can be pushed to the leaves at no cost, and $\Lx(\neg f)=\Lx(f)$.
+For comparison, $\LDM(f)$ denotes the usual De Morgan formula size with literal leaves.
+
+Parity leaves defeat the technique behind the strongest De Morgan formula lower bounds: random restrictions shrink formulas over literals~\cite{Andreev87,Hastad98,Tal14}, but they do not simplify a parity of many variables.
+The class $\DMX$ is the simplest model in which this obstruction appears, and it is also the natural top part of a general binary formula whose XOR gates are confined to subtrees computing affine functions.
+
+\subsection{Part I: a quadratic-scale lower bound}
+For $f\colon\{0,1\}^n\to\R$ write $\widehat f(v)=\E_y f(y)(-1)^{\ip vy}$ and $\An f=\sum_v\abs{\widehat f(v)}$.
+All logarithms are binary, and $\log^*s$ is the number of applications of $\log$ needed to bring $s$ to at most $1$.
+The \emph{sign} of a Boolean function $F$ is $(-1)^F$.
+Our central analytic statement applies to De Morgan formulas with arbitrary leaf functions, charged by their number of occurrences.
+
+\begin{theorem}[Walk approximation]\label{thm:walk}
+Let $F$ be a De Morgan formula with $s\ge1$ leaf occurrences whose leaf functions $g_j$ satisfy $\An{(-1)^{g_j}}\le B$, where $B\ge1$.
+For every $0<\eta\le1$ the sign $f=(-1)^F$ has a real approximant $p$ with
+\[
+\norm{p-f}_\infty\le\eta,\qquad \An p\le 1+2(BK_s)^T,\qquad K_s=1+2\lceil\log(s+1)\rceil,\qquad T=\Bigl\lceil \tfrac2\eta\sqrt{1+4s/\eta}\,\Bigr\rceil .
+\]
+\end{theorem}
+
+\begin{theorem}[Iterated-logarithm approximation]\label{thm:logstar}
+For every fixed $0<\eta\le1$ there is a constant $C_\eta$ such that, in the setting of Theorem~\ref{thm:walk}, the sign of $F$ has an approximant $p$ with $\norm{p-f}_\infty\le\eta$ and
+\[
+\log\bigl(2+\An p\bigr)\le \sqrt s\,\log(2B)\,C_\eta^{\,1+\log^*s}.
+\]
+\end{theorem}
+
+Our explicit targets are the inner product $\IP_n(a,b)=\sum_{i=1}^na_ib_i$ on $n=\lfloor N/2\rfloor$ pairs and a field-evaluation function $G_N$ (Section~\ref{sec:targets}); both are computable in logarithmic space.
+
+\begin{theorem}[Main lower bound]\label{thm:main}
+Let $f_N$ be $\IP_{\lfloor N/2\rfloor}$ (with one unused input when $N$ is odd) or $G_N$.
+For every constant $\epsilon>0$ there is $c_\epsilon>0$ such that every $\DMX$ formula $F$ on $N$ inputs with $\abs{\E_y(-1)^{F(y)+f_N(y)}}\ge\epsilon$ has size
+\[
+s\ \ge\ N^2\,2^{-c_\epsilon(1+\log^*N)}\qquad\text{and}\qquad s\ \ge\ c_\epsilon\,\frac{N^2}{(\log\log N)^2}\quad(N\ge4).
+\]
+For $G_N$ this holds even if the formula may be chosen after the message part and the padding of the input are fixed, and also for the mean size of such a family.
+\end{theorem}
+
+Since $\Lx(\IP_n)\le\frac{23}{16}n^2$ for $n=2^t\ge4$ (Theorem~\ref{thm:ipupper}), the quadratic order is tight for $\IP$ up to the factor $2^{O(1+\log^*N)}$.
+The method extends in three directions (Section~\ref{sec:sparse} and Section~\ref{sec:delayed}): leaves of Fourier norm $B$ cost a factor $\log^2(2B)$; inserting arbitrary gates with $h$ input pins anywhere in the formula changes the bound to $(1+h)s\ge N^22^{-O(1+\log^*N)}$; and for binary formulas in which every maximal subtree rooted at an XOR gate contains at most $b$ AND/OR gates, the leaf count $s_0$ satisfies $s_0=\Omega(N^2/(1+b+(\log\log N)^2))$ and $s_0\ge N^2(1+b)^{-1}2^{-O(1+\log^*N)}$.
+
+\subsection{Part II: sharp bounds for small inner products}
+We write $\Lloc$ for formula size when the inputs are grouped into the pairs $(a_i,b_i)$ and leaves are affine functions of a single pair.
+
+\begin{theorem}[Small inner products]\label{thm:small}
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\Lx(\IP_1)=2$ and $\Lx(\IP_2)=6$, whereas $\LDM(\IP_2)=\Lloc(\IP_2)=8$.
+\item $10\le\Lx(\IP_3)\le12$.
+\item $\Lx(\IP_4)\le23$ and $\Lx(\IP_5)\le36$. For every $t\ge0$, $\Lx(\IP_m)\le\frac43m^2$ for $m=3\cdot2^t$ and $\Lx(\IP_m)\le\frac{23}{16}m^2$ for $m=4\cdot2^t$.
+\end{enumerate}
+\end{theorem}
+
+The upper bounds in (ii) and (iii) come from formulas of the form $T(x)\wedge T(Mx)\wedge\cdots$, where $T$ is an OR of products whose zeros lie in the zeros of the inner product and $M$ ranges over orthogonal transformations of the quadratic form; the constant $\frac43$ is one third below the constant $2$ of the textbook construction.
+The lower bound in (ii) is an exact induction over the $106$ alternating AND/OR topologies with at most six leaves, combined with the bent structure of $\IP_3$ and two finite computations.
+
+For the parity version of the Karchmer--Wigderson game, the leaves of a $\DMX$ formula for $H$ partition $H^{-1}(1)\times H^{-1}(0)$ into rectangles on which a single parity separates every pair.
+For a bent gadget the largest such rectangle covers a fraction $2^{m-1}(2^{m-1}+1)/(4^m-1)\to\frac14$ of all pairs (Proposition~\ref{prop:bentrect}).
+We ask whether, for a composition $X\circ\IP_2$, the largest separating rectangle is always attained by a parity inside a single gadget.
+
+\begin{theorem}[Census]\label{thm:census}
+Let $H_X(y)=X(\IP_2(y^{(0)}),\IP_2(y^{(1)}),\IP_2(y^{(2)}))$ on $12$ variables, for each of the $254$ nonconstant $X\colon\{0,1\}^3\to\{0,1\}$.
+Among all $4095$ nonzero parities, the largest parity-monochromatic rectangle of $H_X$ is attained by a gadget-local parity strictly for $244$ functions $X$, local and cross-gadget parities tie for the $8$ affine $X$ that depend on at least two coordinates, and for exactly two functions, $\EXA$ and its negation, every optimal parity is cross-gadget, with ratio $1{,}091{,}328/1{,}074{,}560=8526/8395$.
+\end{theorem}
+
+The exceptional behaviour of $\EXA$ has a short analytic explanation: the local rectangle is governed by the first derivative $(1-p)(1-3p)$ of the multilinear extension at the gadget bias $p=3/8$, which nearly vanishes, while the cross-gadget rectangle is governed by the second derivative (Section~\ref{sec:census}).
+
+\subsection{Related work}
+Khrapchenko's method gives $\LDM(\oplus_n)\ge n^2$~\cite{Khrapchenko71}, Nechiporuk's method gives $N^2/\log N$ for formulas over the full binary basis~\cite{Nechiporuk66}, and Andreev's function needs De Morgan formulas of size $n^{3-o(1)}$~\cite{Andreev87,Hastad98,Tal14}.
+The quantum-walk evaluation of AND/OR formulas~\cite{FGG08,ACRSZ10} and Reichardt's span-program reflections~\cite{Reichardt11} show that a De Morgan formula of size $s$ is approximated by a polynomial of degree $O(\sqrt s)$ in its leaf values; Tal used this to prove an $\tilde\Omega(n^2)$ lower bound for \emph{bipartite} formulas computing inner product~\cite{Tal16,Tal17}.
+Bipartite formulas, whose leaves are arbitrary functions of one party's input, are incomparable with $\DMX$.
+Kabanets, Koroth, Lu, Myrisiotis and Oliveira~\cite{KKLMO20} studied De Morgan formulas whose leaves are functions of low communication complexity, a class containing parities, and proved lower bounds of order $n^2/\mathrm{polylog}(n)$ for generalized inner product as well as bounds for the minimum circuit size problem against formulas over XOR leaves.
+Combining the degree-$O(\sqrt s)$ approximation with a direct Fourier $\ell_1$ estimate over affine leaves gives bounds of order $N^2/\mathrm{polylog}(N)$.
+The present argument improves the loss to $(\log\log N)^2$ and then to $2^{O(1+\log^*N)}$.
+It uses only a walk of two real reflections on the edge space of a resistor network, an exact telescoping identity, and a rank-one property of the cycle projection; no quantum algorithm and no spectral theorem for span programs is needed.
+The composition questions of Part II are formula analogues of the Karchmer--Raz--Wigderson composition problem~\cite{KRW95,KW90}.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects preliminaries.
+Sections~\ref{sec:graph}--\ref{sec:targets} contain Part I: the resistor network and its energies (Section~\ref{sec:graph}), the reflection walk (Section~\ref{sec:walk}), rank-one cuts and the proof of Theorem~\ref{thm:walk} (Section~\ref{sec:rank}), reconstruction at unequal costs and sparse arbitrary gates (Section~\ref{sec:sparse}), the iterated-logarithm improvement (Section~\ref{sec:logstar}), unequal leaf norms (Section~\ref{sec:delayed}), and the explicit targets with the proof of Theorem~\ref{thm:main} (Section~\ref{sec:targets}).
+Sections~\ref{sec:ipupper}--\ref{sec:census} contain Part II, and Section~\ref{sec:verify} describes the verification script.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Fourier norm.}
+For real functions on $\{0,1\}^n$ we use the expansion $g=\sum_v\widehat g(v)\chi_v$ with $\chi_v(y)=(-1)^{\ip vy}$.
+The norm $\An g=\sum_v\abs{\widehat g(v)}$ satisfies, for all real $g,h$ and real $c$:
+\begin{enumerate}[label=(F\arabic*),nosep]
+\item $\abs{g(y)}\le\An g$ for every $y$, and $\An c=\abs c$ for constants;
+\item $\An{g+h}\le\An g+\An h$ and $\An{cg}=\abs c\An g$;
+\item $\An{gh}\le\An g\An h$, since $\widehat{gh}$ is the convolution of $\widehat g$ and $\widehat h$;
+\item $\E_y g(y)u(y)=\sum_v\widehat g(v)\widehat u(v)$, so $\abs{\E gu}\le\An g\max_v\abs{\widehat u(v)}$.
+\end{enumerate}
+An affine function $\ell$ has sign $(-1)^{\ell}=\pm\chi_v$ of norm one.
+The indicator of an affine subspace $\{y:\ip{v_k}y=c_k\ (k\le r)\}$ is $\prod_k\frac12(1+(-1)^{c_k}\chi_{v_k})$ and has norm at most one by (F3), and its sign $1-2\cdot\mathbf 1$ has norm at most $3$.
+
+\paragraph{Formulas.}
+A De Morgan formula has AND, OR and NOT gates; its leaves are occurrences of leaf functions $g_j\colon\{0,1\}^n\to\{0,1\}$, each charged once per occurrence.
+We may push negations to the leaves (complementing leaf functions, which preserves $\An{(-1)^{g}}$) and binarize AND and OR gates without changing the number of leaves.
+A leaf occurrence is \emph{active} at $y$ if its value is $1$.
+The \emph{sign norm} of a leaf is $\An{(-1)^{g}}$; affine leaves have sign norm one.
+A function $p$ is an \emph{$\eta$-approximant} of a sign $f$ if $\norm{p-f}_\infty\le\eta$.
+
+\begin{lemma}[Correlation]\label{lem:corr}
+If $\norm{p-f}_\infty\le\eta$ and $u$ is a sign with $\max_v\abs{\widehat u(v)}\le2^{-b}$, then $\abs{\E fu}\le\eta+2^{-b}\An p$.
+\end{lemma}
+\begin{proof}
+$\abs{\E fu}\le\abs{\E(f-p)u}+\abs{\E pu}\le\eta+2^{-b}\An p$ by (F4).
+\end{proof}
+
+\paragraph{Linear algebra.}
+For a real matrix $X$, $\norm X$ is the Euclidean operator norm and $\abs X$ the matrix of absolute values of the entries.
+If $X=\alpha\beta^\top$ has rank one then $\abs X=\abs\alpha\abs\beta^\top$ and $\norm{\abs X}=\norm\alpha\norm\beta=\norm X$.
+For a symmetric nonnegative matrix $A$, $\norm A$ equals its Perron root, and for every positive vector $x$ the Collatz--Wielandt inequality gives $\norm A\le\max_i(Ax)_i/x_i$~\cite{Collatz42,Wielandt50}; the Perron root is invariant under diagonal similarity.
+
+\part*{Part I: A quadratic-scale lower bound}
+\addcontentsline{toc}{part}{Part I: A quadratic-scale lower bound}
+
+\section{The resistor network of a formula and two energy bounds}\label{sec:graph}
+
+Fix a binarized De Morgan formula $F$ with negations at the leaves.
+To each subtree $\tau$ we associate a two-terminal graph $G_\tau$ with a first terminal $\sigma_\tau$, a second terminal $\theta_\tau$, and positive edge resistances $r^{(\tau)}_e$, one edge per leaf occurrence of $\tau$:
+\begin{itemize}[nosep]
+\item a leaf gives a single edge of resistance one, oriented from $\sigma$ to $\theta$;
+\item an AND node joins its two child graphs \emph{in series} (the second terminal of the first child is identified with the first terminal of the second child);
+\item an OR node joins its child graphs \emph{in parallel} (first terminals identified, second terminals identified).
+\end{itemize}
+Distinct leaf occurrences give distinct edges, even if parallel.
+If $\tau$ has $u$ leaves and its children have $u_1,u_2$ leaves, all resistances of child $i$ are multiplied by $\sqrt{u_i/u}$ for a series join and by $\sqrt{u/u_i}$ for a parallel join.
+An edge is \emph{active} at the input $y$ if its leaf has value $1$ at $y$.
+For a vertex potential $v$ and an edge $e$ we write $\Delta_ev$ for the value at the head minus the value at the tail.
+
+\begin{lemma}[Energies]\label{lem:energy}
+Let $\tau$ be a subtree with $u$ leaves, with its own resistances $r_e=r^{(\tau)}_e$, and let $y$ be an input.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $\tau(y)=1$ there is a unit flow $a$ from $\sigma_\tau$ to $\theta_\tau$, vanishing on inactive edges, with $\sum_e r_ea_e^2\le\sqrt u$.
+\item If $\tau(y)=0$ there is a potential $v$ with $v(\sigma_\tau)=0$, $v(\theta_\tau)=1$, constant across every active edge, with $\sum_e(\Delta_ev)^2/r_e\le\sqrt u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Induction on $\tau$.
+For a leaf ($u=1$, $r=1$) the unit flow along an active edge has energy $1$, and the potential $0,1$ across an inactive edge has energy $1$.
+Let $\tau$ have children $\tau_1,\tau_2$ with $u_1+u_2=u$, and write $E_i\le\sqrt{u_i}$ for the energies given by induction.
+
+\emph{AND, value one.} Both children are true; concatenate their flows. The energy is $\sum_i\sqrt{u_i/u}\,E_i\le\sum_iu_i/\sqrt u=\sqrt u$.
+
+\emph{AND, value zero.} Some child $\tau_i$ is false. Use its potential on $G_{\tau_i}$ and extend it by the constant $0$ on the vertices of the child before it and by the constant $1$ on the vertices of the child after it. The extension is constant across every edge of the other child, and the energy is $\sqrt{u/u_i}\,E_i\le\sqrt u$.
+
+\emph{OR, value one.} Some child $\tau_i$ is true; use its flow and zero elsewhere. The energy is $\sqrt{u/u_i}\,E_i\le\sqrt u$.
+
+\emph{OR, value zero.} Both children are false, and their potentials agree on the common terminals. The energy is $\sum_i\sqrt{u_i/u}\,E_i\le\sqrt u$.
+\end{proof}
+
+\paragraph{Rational coordinates.}
+Let $\rho_e=r_e/\sqrt s$ for the resistances of the whole graph ($s$ leaves).
+Along the path from the root to a leaf $e$, write each series factor as $\sqrt{u_c/u_v}=\sqrt{u_v/u_c}\cdot(u_c/u_v)$, where $v$ is a node and $c$ its child.
+The factors $\sqrt{u_v/u_c}$ telescope to $\sqrt{s/1}$, hence
+\begin{equation}\label{eq:rho}
+\rho_e=\prod_{\text{series steps }v\to c}\frac{u_c}{u_v}\in\mathbb Q_{>0}.
+\end{equation}
+Thus $\rho_e$ is computed recursively: $\rho=1$ at a leaf, multiplied by $u_c/u_v$ at each series step and unchanged at parallel steps.
+
+\section{The reflection walk}\label{sec:walk}
+
+Let $G$ be the graph of the whole formula, with $s$ leaves, first terminal $\sigma$ and second terminal $\theta$.
+Add a \emph{special edge} $0$ from $\sigma$ to $\theta$ with resistance $r_0=4\sqrt s/\eta$, so $\rho_0=4/\eta$.
+The edge set is $\{0,1,\dots,s\}$; let $e_0,\dots,e_s$ be the coordinate vectors of $\R^{s+1}$.
+Let $D$ be the weighted incidence matrix whose column for edge $e$ is $(\mathbf 1_{\mathrm{head}(e)}-\mathbf 1_{\mathrm{tail}(e)})/\sqrt{r_e}$, let $P$ be the orthogonal projection onto $\ker D$, and let $R=2P-I$, a symmetric orthogonal reflection.
+For an input $y$ let $\Pi_y$ be the coordinate projection onto the special edge and the active edges, let $J_y=2\Pi_y-I$, and put
+\[
+U_y=RJ_y,\qquad a(y)=\frac1T\sum_{j=1}^T\ip{e_0}{U_y^je_0},\qquad p(y)=1-2a(y).
+\]
+The matrix $J_y$ is diagonal with $(J_y)_{00}=1$ and $(J_y)_{ee}=-(-1)^{g_e(y)}$ for a leaf $e$ with leaf function $g_e$.
+
+\begin{lemma}[Uniform approximation]\label{lem:approx}
+If $T\ge\frac2\eta\sqrt{1+4s/\eta}$, then $\abs{p(y)-(-1)^{F(y)}}\le\eta$ for every input $y$.
+\end{lemma}
+
+\begin{proof}
+\emph{Value one.} Let $a$ be the flow of Lemma~\ref{lem:energy}(a) for the whole graph and let $h=e_0-\sum_{e\ne0}\sqrt{r_e/r_0}\,a_ee_e$.
+Then $Dh=r_0^{-1/2}\bigl[(\mathbf 1_\theta-\mathbf 1_\sigma)-\sum_ea_e(\mathbf 1_{\mathrm{head}(e)}-\mathbf 1_{\mathrm{tail}(e)})\bigr]=0$ because $a$ is a unit flow from $\sigma$ to $\theta$, so $Ph=h$ and $Rh=h$.
+Since $a$ vanishes on inactive edges, $\Pi_yh=h$ and $J_yh=h$; hence $U_yh=h$.
+Moreover $\norm h^2=1+r_0^{-1}\sum_er_ea_e^2\le1+\sqrt s/r_0=1+\eta/4$.
+As $\ip{e_0}h=1$, write $e_0=h/\norm h^2+g$ with $g\perp h$, so $\norm g^2=1-\norm h^{-2}$.
+The orthogonal map $U_y$ fixes $h$ and preserves $h^\perp$, so
+\[
+\ip{e_0}{U_y^je_0}=\norm h^{-2}+\ip g{U_y^jg}\in\bigl[2\norm h^{-2}-1,\,1\bigr],\qquad 2\norm h^{-2}-1\ge\frac{1-\eta/4}{1+\eta/4}\ge1-\frac\eta2 .
+\]
+Hence $a(y)\in[1-\eta/2,1]$ and $p(y)\in[-1,-1+\eta]$.
+
+\emph{Value zero.} Let $v$ be the potential of Lemma~\ref{lem:energy}(b) and $w=\sqrt{r_0}\,D^\top v$, so $w_e=\sqrt{r_0/r_e}\,\Delta_ev$ and $w_0=1$.
+Then $w\in(\ker D)^\perp$, so $Pw=0$ and $Rw=-w$.
+Since $v$ is constant across active edges, $\Pi_yw=e_0$, so $J_yw=2e_0-w$ and $U_yw=2Re_0+w$.
+As $J_ye_0=e_0$ we have $Re_0=U_ye_0$, hence
+\[
+(U_y-I)w=2U_ye_0,\qquad 2\sum_{j=1}^TU_y^je_0=\sum_{j=1}^TU_y^{j-1}(U_y-I)w=(U_y^T-I)w .
+\]
+Therefore $\abs{a(y)}\le\norm w/T$, and $\norm w^2=1+r_0\sum_{e\ne0}(\Delta_ev)^2/r_e\le1+r_0\sqrt s=1+4s/\eta$.
+By the choice of $T$, $\abs{a(y)}\le\eta/2$ and $\abs{p(y)-1}\le\eta$.
+\end{proof}
+
+\section{Rank-one cuts and the proof of Theorem~\ref{thm:walk}}\label{sec:rank}
+
+\begin{lemma}[Rank-one cuts]\label{lem:rankone}
+Let $A$ be the edge set of $G_\tau$ for a subtree $\tau$, and $A^c$ the remaining edges, including the special edge.
+Then $\rk P_{A,A^c}\le1$ and $\rk R_{A,A^c}\le1$, and the same holds for every submatrix.
+\end{lemma}
+
+\begin{proof}
+By the series--parallel construction, the edges of $A^c$ meet the vertices of $G_\tau$ only at $\sigma_\tau$ and $\theta_\tau$ (the special edge joins $\sigma$ and $\theta$, which belong to $G_\tau$ only as its terminals).
+Let $x$ be supported in $A^c$ and $z=(Px)_A$.
+From $D(Px)=0$ we get $D_Az=-D_{A^c}(Px)_{A^c}$; the left side is supported on vertices of $G_\tau$ and the right side on vertices incident with $A^c$, so $D_Az$ is supported on $\{\sigma_\tau,\theta_\tau\}$.
+Every column of $D$ sums to zero, so $D_Az$ lies in the line spanned by $\mathbf 1_{\theta_\tau}-\mathbf 1_{\sigma_\tau}$.
+Moreover $z\perp\ker D_A$: if $k\in\ker D_A$ and $\tilde k$ is its extension by zero, then $\tilde k\in\ker D$ and $\ip kz=\ip{\tilde k}{Px}=\ip{P\tilde k}x=\ip{\tilde k}x=0$.
+Since $D_A$ is injective on $(\ker D_A)^\perp$, all such $z$ lie in a fixed line.
+Hence $\rk P_{A,A^c}\le1$; the off-diagonal block of $I$ vanishes, so $R_{A,A^c}=2P_{A,A^c}$.
+\end{proof}
+
+\begin{lemma}[Absolute reflection]\label{lem:absR}
+$\norm{\abs R}\le K_s=1+2\lceil\log(s+1)\rceil$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal T$ be the binary tree obtained by joining the formula tree and a single leaf for the special edge under a new root; its leaves are the $s+1$ edges.
+For every node $x$ of $\mathcal T$ the block $R_{A_x,A_x^c}$ has rank at most one ($A_x$ the edges below $x$): for subtrees of the formula by Lemma~\ref{lem:rankone}, and trivially for the special leaf and for the root.
+
+Let $E'$ be a set of $m\ge2$ edges.
+Starting from the root, move to a child containing more than $2m/3$ elements of $E'$ as long as one exists.
+At the final node $x$ (which contains more than $2m/3\ge4/3$ elements, so it is not a leaf) both children contain at most $2m/3$ elements, so the larger child $c$ contains between $m/3$ and $2m/3$ of them.
+Split $E'$ into $E_1=E'\cap A_c$ and $E_2=E'\setminus A_c$, both of size at most $2m/3$.
+The block $R_{E_1,E_2}$ is a submatrix of $R_{A_c,A_c^c}$, so it has rank at most one, and norm at most $\norm R=1$; hence $\norm{\abs{R_{E_1,E_2}}}\le1$.
+The symmetric matrix consisting of the two blocks $\abs{R_{E_1,E_2}}$ and $\abs{R_{E_2,E_1}}=\abs{R_{E_1,E_2}}^\top$ therefore has norm at most one, and the block-diagonal part has norm $\max_i\norm{\abs R_{E_i,E_i}}$.
+So $\norm{\abs R_{E',E'}}\le1+\max_i\norm{\abs R_{E_i,E_i}}$.
+
+Iterate until singletons, whose single entry has absolute value at most one.
+After $j$ splits along a branch the set has at most $(2/3)^j(s+1)$ elements.
+With $k=\lceil\log(s+1)\rceil$ we have $(2/3)^{2k}(s+1)<2^{-k}(s+1)\le1$ because $(2/3)^2<1/2$; since a split needs at least two elements, every branch has at most $2k$ splits.
+Hence $\norm{\abs R}\le1+2k=K_s$.
+No assumption on the depth of the formula is needed.
+\end{proof}
+
+\begin{lemma}[Fourier norm of returns]\label{lem:returns}
+$\An{\ip{e_0}{U_y^je_0}}\le B^j(\abs R^j)_{00}\le(BK_s)^j$, where the norm is taken over $y$.
+\end{lemma}
+
+\begin{proof}
+Expanding the matrix product, $\ip{e_0}{(RJ_y)^je_0}=\sum R_{0i_{j-1}}(J_y)_{i_{j-1}i_{j-1}}\cdots R_{i_1i_0}(J_y)_{i_0i_0}$ over index paths with $i_0=0$.
+Each term is a real number times a product of $j$ diagonal entries of $J_y$, each of Fourier norm at most $B$; by (F2) and (F3) the sum has norm at most $B^j\sum\abs{R_{0i_{j-1}}}\cdots\abs{R_{i_1i_0}}=B^j(\abs R^j)_{00}\le B^j\norm{\abs R}^j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:walk}]
+Lemma~\ref{lem:approx} gives the error bound.
+By Lemma~\ref{lem:returns} and since $BK_s\ge1$,
+\[
+\An p\le1+\frac2T\sum_{j=1}^T(BK_s)^j\le1+2(BK_s)^T. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:corr}
+Let $F$ be as in Theorem~\ref{thm:walk} and let $u$ be a sign with $\max_v\abs{\widehat u(v)}\le2^{-b}$.
+If $\abs{\E(-1)^Fu}\ge\epsilon>0$, then $b\le C_\epsilon\sqrt s\,\bigl(\log(2B)+\log\log(4s)\bigr)$ for a constant $C_\epsilon$ depending only on $\epsilon$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:walk} with $\eta=\epsilon/2$ and Lemma~\ref{lem:corr}: $\epsilon/2\le2^{-b}(1+2(BK_s)^T)\le2^{-b}\cdot3(BK_s)^T$, so $b\le\log(6/\epsilon)+T\log(BK_s)$.
+Here $T\le1+\frac4\epsilon\sqrt{1+8s/\epsilon}=O_\epsilon(\sqrt s)$, and $K_s\le5+2\log s\le4\log(4s)$ gives $\log K_s\le2+\log\log(4s)$.
+Since $\log\log(4s)\ge1$ and $\log(2B)\ge1$, the claim follows.
+\end{proof}
+
+\paragraph{Exact rational coordinates.}
+Let $\Delta=\operatorname{diag}(\sqrt{\rho_e})$ with $\rho$ from~\eqref{eq:rho} and $\rho_0=4/\eta$, and let the columns of an integer matrix $\Phi$ span the cycle space of $G\cup\{0\}$.
+A vector $x$ lies in $\ker D$ exactly when $(x_e/\sqrt{r_e})_e$ is a circulation, so $\ker D$ is the column space of $s^{1/4}\Delta\Phi$ and
+\[
+P=\Delta M\Delta,\qquad M=\Phi\bigl(\Phi^\top\operatorname{diag}(\rho)\Phi\bigr)^{-1}\Phi^\top,\qquad \tilde R:=\Delta^{-1}R\Delta=2M\operatorname{diag}(\rho)-I .
+\]
+All entries of $M$ and $\tilde R$ are rational, $\tilde R^2=I$, products of entries along closed index paths agree for $R$ and $\tilde R$ (the diagonal factors telescope), so the returns $\ip{e_0}{(\tilde RJ_y)^je_0}$ equal those of the walk, and $\abs{\tilde R}=\Delta^{-1}\abs R\Delta$ has the same Perron root as the symmetric nonnegative matrix $\abs R$, namely $\norm{\abs R}$.
+In these coordinates the witnesses become $\hat h=(1,-a_e)_e$ with $\tilde RJ_y\hat h=\hat h$, and $\hat w=(\rho_0\Delta_ev/\rho_e)_e$ with $M\operatorname{diag}(\rho)\hat w=0$ and $(\tilde RJ_y-I)\hat w=2\tilde RJ_ye_0$.
+The verification script uses these coordinates to check every identity of Sections~\ref{sec:graph}--\ref{sec:rank} in exact rational arithmetic, with no square roots.
+
+\begin{remark}[Numerical slack; not used in any proof]\label{rem:slack}
+For the one-leaf graph at $\eta=1$ one finds $\abs{\tilde R}=\bigl(\begin{smallmatrix}3/5&2/5\\8/5&3/5\end{smallmatrix}\bigr)$ with positive eigenvector $(1,2)$, so $\norm{\abs R}=7/5=\frac7{15}K_1$ exactly.
+On the random test formulas of the verification script with $2$ to $6$ leaves, exact Collatz--Wielandt certificates give $\norm{\abs R}\le0.378\,K_s$, and the largest observed ratio $\abs{p(y)-(-1)^{F(y)}}/\eta$ is $9594/15625\approx0.614$.
+These figures depend on the formulas tested, and the one-leaf case shows that no universal constant below $7/15$ can replace $1$ in Lemma~\ref{lem:absR}; they only illustrate that Lemmas~\ref{lem:approx} and~\ref{lem:absR} are not vacuous.
+\end{remark}
+
+\section{Reconstruction at unequal costs and sparse arbitrary gates}\label{sec:sparse}
+
+Let $c_j=4^{-j}\binom{2j}{j}$, so that $(1-z)^{-1/2}=\sum_{j\ge0}c_jz^j$ for $\abs z<1$, $\bigl(\sum_jc_jz^j\bigr)^2=\sum_jz^j$, and $0<c_j\le1$.
+If $\norm{p-f}_\infty\le1/8$ for a sign $f$, then $x=\frac89p$ satisfies
+\begin{equation}\label{eq:xnorm}
+\tfrac79\le\abs x\le1,\qquad \sgn x=f,\qquad 0\le1-x^2\le\tfrac{32}{81},\qquad f=x\sum_{j\ge0}c_j(1-x^2)^j ,
+\end{equation}
+the last because $x(x^2)^{-1/2}=\sgn x$.
+
+\begin{lemma}[Reconstruction at unequal costs]\label{lem:recon}
+Let $m\ge1$, let $f_1,\dots,f_m$ be signs with $\frac18$-approximants $p_i$ such that $\An{p_i}\le2^{w_i}$, where $w_i\ge1$, and let $\Psi\colon\{-1,1\}^m\to\{-1,1\}$ be arbitrary.
+For every $0<\eta\le1$ the sign $\Psi(f_1,\dots,f_m)$ has an $\eta$-approximant $P$ with $\log\An P\le C\log(8/\eta)\sum_iw_i$, for an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+Let $x_i=\frac89p_i$ as in~\eqref{eq:xnorm}.
+Put index $i$ at \emph{level} $l$ if $2^l\le w_i<2^{l+1}$, let $J=\max_il$, and let $G_l$ be the set of indices at level $l$, of size $g=g_l$.
+For a nonempty level put $\delta_l=\frac\eta82^{l-J}$ and $D=D_l=\lceil5g+\log(1/\delta_l)\rceil$.
+For $S\subseteq G_l$ let
+\[
+R_S=\sum_{(j_i)_{i\in S}:\ \sum_ij_i\le D}\ \prod_{i\in S}x_ic_{j_i}(1-x_i^2)^{j_i}.
+\]
+Without the constraint $\sum j_i\le D$ the sum equals $\prod_{i\in S}f_i$ by~\eqref{eq:xnorm}.
+For $\sum_ij_i>D$ we have $\prod_i(32/81)^{j_i}\le2^{-D}\prod_i(64/81)^{j_i}$, so the discarded tail is at most
+\[
+2^{-D}\prod_{i\in S}\sum_{j\ge0}(64/81)^j\le2^{-D}(81/17)^g\le2^{-D}5^g\le\delta_l2^{-g}.
+\]
+For $b\in\{-1,1\}^{G_l}$ let $P_b=2^{-g}\sum_{S\subseteq G_l}\bigl(\prod_{i\in S}b_i\bigr)R_S$.
+With exact products, $2^{-g}\sum_S\prod_{i\in S}b_if_i=\prod_{i\in G_l}\frac{1+b_if_i}2$ is the indicator that $b$ equals the true sign string; hence at every input the vector $(P_b)_b$ differs in $\ell_1$ norm by at most $\delta_l$ from this point mass.
+
+For the Fourier norm, $\An{x_i}\le2^{w_i}\le2^{2^{l+1}}$ and $\An{1-x_i^2}\le1+\An{x_i}^2\le2^{2^{l+2}+1}$.
+Each $R_S$ has at most $\binom{D+g}g\le2^{D+g}$ terms, each of norm at most $2^{(2^{l+2}+1)(D+g)}$ by (F3), so
+\[
+\sum_b\An{P_b}\le\sum_S\An{R_S}\le2^g\,2^{D+g}\,2^{(2^{l+2}+1)(D+g)}\le2^{2^{l+3}(D+g)} .
+\]
+Now let $P=\sum_{b\in\{-1,1\}^m}\Psi(b)\prod_lP^{(l)}_{b_{G_l}}$, the product over nonempty levels.
+With exact point masses this equals $\Psi(f_1,\dots,f_m)$.
+Writing each group vector as point mass plus an error of $\ell_1$ norm at most $\delta_l$ and expanding the product, the total error is at most $\prod_l(1+\delta_l)-1$.
+Since $(1+\delta)(1-\delta)\le1$ and $\prod_l(1-\delta_l)\ge1-\sum_l\delta_l$, we get $\prod_l(1+\delta_l)\le(1-\sum_l\delta_l)^{-1}$; as $\sum_l\delta_l<\eta/4$, the error is at most $\frac{\eta/4}{1-\eta/4}\le\eta/3$.
+Finally $\An P\le\prod_l\sum_b\An{P^{(l)}_b}$, and
+\[
+\sum_l2^{l+3}(D_l+g_l)\le\sum_l2^{l+3}\bigl(6g_l+\log(8/\eta)+J-l+1\bigr)\le48\sum_iw_i+16\log(8/\eta)\max_iw_i+32\max_iw_i,
+\]
+using $\sum_l2^lg_l\le\sum_iw_i$, $\sum_{l\le J}2^l<2^{J+1}$, $\sum_{l=0}^J2^l(1+J-l)\le4\cdot2^J$ and $2^J\le\max_iw_i$.
+\end{proof}
+
+\begin{theorem}[Sparse arbitrary gates]\label{thm:sparse}
+Let $F$ be a formula with AND, OR and NOT gates, $s$ occurrences of leaf functions of sign norm at most $B$, and additional gates computing arbitrary Boolean functions, whose numbers of input pins sum to $h$.
+For every fixed $0<\eta\le1$ the sign of $F$ has an $\eta$-approximant $p$ with
+\begin{align*}
+\log(2+\An p)&\le C_\eta\sqrt{(1+h)s}\,\bigl(\log(2B)+\log\log(4s)\bigr)\qquad\text{and}\\
+\log(2+\An p)&\le\sqrt{(1+h)s}\,\log(2B)\,C_\eta^{1+\log^*s}.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Absorb negations into the arbitrary gates or push them to the leaves, simplify constants, and binarize the ordinary gates.
+Mark the arbitrary gates and all their ancestors; the marked nodes form a subtree whose leaves are arbitrary gates, of which there are at most $h$.
+\emph{Retain} the arbitrary gates and the ordinary nodes with two marked children; there are fewer ordinary retained nodes than leaves of the marked subtree, so at most $2h$ retained nodes in total.
+The other marked nodes have exactly one marked child and one unmarked side subtree, and form at most $2h$ disjoint chains, each entered from below by the output bit $\beta$ of a retained node.
+Along a chain the output is a monotone function of $\beta$ for fixed side values, so it equals $D_\beta$, where $D_0,D_1$ are the De Morgan formulas over the side subtrees obtained by fixing $\beta$.
+The \emph{pieces} are the unmarked children of retained nodes (at most $h$) and the two cofactors of each chain; each is a De Morgan formula over the original leaves, and every leaf occurrence lies in at most two pieces.
+Evaluating bottom-up, the output of $F$ is a Boolean function $\Psi$ of the $m\le5h+2$ piece values; constant pieces are absorbed into $\Psi$, and without arbitrary gates the whole formula is one piece.
+The piece sizes satisfy $\sum_is_i\le2s$.
+
+By Theorem~\ref{thm:walk} with $\eta=1/8$ each piece sign has a $\frac18$-approximant of norm at most $2^{w_i}$ with $1\le w_i\le C\sqrt{s_i}(\log(2B)+\log\log(4s))$.
+Lemma~\ref{lem:recon} and $\sum_i\sqrt{s_i}\le\sqrt{m\sum_is_i}\le\sqrt{(5h+2)2s}$ give the first bound.
+For the second bound use Theorem~\ref{thm:logstar} (proved in Section~\ref{sec:logstar}, independently of the present theorem) at error $1/8$ for the pieces, so that $w_i\le\sqrt{s_i}\log(2B)C^{1+\log^*s}$.
+\end{proof}
+
+\section{The iterated-logarithm improvement}\label{sec:logstar}
+
+\subsection{Approximate leaves inside the walk}
+For a formal power series $A(z)=\sum_{j\ge0}A_jz^j$ with matrix coefficients put $\mathcal N(A)=\sum_j2^j\norm{A_j}$.
+Since $(AB)_j=\sum_{i+k=j}A_iB_k$, we have $\mathcal N(AB)\le\mathcal N(A)\mathcal N(B)$.
+
+\begin{lemma}[Approximate leaves]\label{lem:approxleaves}
+Let $F$ be a De Morgan formula with $m$ leaf occurrences whose leaf signs $f_i$ have $\frac18$-approximants $p_i$ with $\An{p_i}\le2^W$, $W\ge1$.
+Then the sign of $F$ has a $\frac18$-approximant $p$ with $\log(2+\An p)\le C\sqrt m\,(W+\log K_m)$ for an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+Build the network and walk of Sections~\ref{sec:graph}--\ref{sec:walk} for $F$ with $\eta=1/16$, so $T=\lceil32\sqrt{1+64m}\rceil=O(\sqrt m)$.
+The diagonal entry of $J_y$ at leaf $i$ is $-f_i(y)$; let $x_i=-\frac89p_i$, so $\sgn x_i=-f_i$ and $\frac79\le\abs{x_i}\le1$.
+Replace $J_y$ by the diagonal series $J(z)=\sum_jJ_jz^j$ with $(J_j)_{00}=[j=0]$ and $(J_j)_{ii}=x_ic_j(1-x_i^2)^j$.
+At $z=1$ the series converge absolutely to $J_y$ by~\eqref{eq:xnorm}.
+At every fixed input, $\norm{J_0}\le1$ and $\norm{J_j}\le(32/81)^j$, so $\mathcal N(J)\le\sum_j(64/81)^j=81/17<5$, and $\mathcal N(R)=1$.
+Hence the return series $r_t(z)=\ip{e_0}{(RJ(z))^te_0}=\sum_jr_{t,j}z^j$ satisfies $\sum_j2^j\abs{r_{t,j}}\le5^t$, and $\sum_jr_{t,j}=\ip{e_0}{U_y^te_0}$.
+Truncating at total degree $D=8T$ changes each return by at most $2^{-D}5^t$, and the function $p=1-\frac2T\sum_{t\le T}\sum_{j\le D}r_{t,j}$ satisfies
+\[
+\abs{p-(-1)^F}\le\tfrac1{16}+2\cdot2^{-8T}5^T\le\tfrac1{16}+\tfrac{10}{256}<\tfrac18 .
+\]
+For the Fourier norm expand $\sum_{j\le D}r_{t,j}$ over index paths $0=i_0,i_1,\dots,i_t=0$ and over degree assignments $j_1+\dots+j_t\le D$, whose number is at most $\binom{D+t}t\le\binom{9T}{T}\le2^{9T}$.
+A coefficient $(J_j)_{ii}$ has Fourier norm at most $2^W(1+2^{2W})^j\le2^{W(1+3j)}$, so each assignment contributes a product of norm at most $2^{W(t+3D)}\le2^{25WT}$, and the absolute reflection weights of the paths sum to $(\abs R^t)_{00}\le K_m^t$ by Lemma~\ref{lem:absR}.
+Therefore $\An p\le1+2\cdot2^{9T+25WT}K_m^T$ and $\log(2+\An p)\le2+9T+25WT+T\log K_m$.
+\end{proof}
+
+\subsection{Pieces at a small size cutoff}
+
+\begin{lemma}[Pieces]\label{lem:pieces}
+Let $F$ be a binarized De Morgan formula with $s$ leaves and let $u<s$ be a positive integer.
+Then $F$ is a De Morgan formula $F_{\mathrm{out}}$ with at most $7s/u$ leaf occurrences, each of which is a De Morgan formula (a \emph{piece}) over the leaves of $F$ with at most $2u$ leaves.
+\end{lemma}
+
+\begin{proof}
+Mark the nodes whose subtrees have more than $u$ leaves; they form a subtree containing the root.
+A minimal marked node has two unmarked children, hence at most $2u$ leaves, and minimal marked nodes have disjoint subtrees, so there are at most $s/u$ of them.
+Marked nodes with two marked children are fewer than the minimal ones.
+Every other marked node has one marked child and an unmarked side subtree with at most $u$ leaves; these nodes form chains, at most $2s/u$ of them.
+Cut each chain, from the bottom, into segments by accumulating side sizes until the total first reaches $u$, and restart; a final segment may be short.
+Full segments have disjoint side subtrees of total size at least $u$, so there are at most $s/u$ of them, and at most $3s/u$ segments overall; each segment has total side size at most $2u-1$.
+A segment with entering bit $\beta$ computes a function that is monotone in $\beta$, namely $D_0\vee(\beta\wedge D_1)$, where $D_0\le D_1$ are its cofactors, each a De Morgan formula with at most $2u-1$ leaves.
+Replace minimal marked nodes by pieces, keep the marked nodes with two marked children as gates, and replace each segment by $D_0\vee(\beta\wedge D_1)$, which uses the entering formula once.
+The result has at most $s/u+2\cdot3s/u=7s/u$ leaf occurrences.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:logstar}}
+Let $E_B(s)$ be the supremum, over De Morgan formulas with at most $s$ leaf occurrences whose leaf functions have sign norm at most $B$ (on any number of variables), of the infimum of $\log(2+\An p)$ over $\frac18$-approximants $p$ of the output sign.
+By Theorem~\ref{thm:walk}, $E_B(s)\le\log(3+2(BK_s)^{T_s})<\infty$ with $T_s=\lceil16\sqrt{1+32s}\rceil$, and $E_B$ is nondecreasing.
+
+\emph{Recursive step.} Let $s\ge S_0:=2^{1024}$ and $u=\lceil(\log\log(4s))^2\rceil$, so $7\le u<s$.
+Let $F$ have at most $s$ leaves; if it has at most $u$ leaves its cost is at most $E_B(u)\le E_B(2u)$.
+Otherwise apply Lemma~\ref{lem:pieces}: the $m\le7s/u\le s$ pieces have $\frac18$-approximants of norm at most $2^W$ with $W=E_B(2u)+1$.
+Lemma~\ref{lem:approxleaves} and $\log K_m\le\log K_s\le2+\log\log(4s)\le2+\sqrt u$ give
+\[
+E_B(s)\le C\sqrt{7s/u}\,\bigl(E_B(2u)+3+\sqrt u\bigr)\le C_1\sqrt{s/u}\,\bigl(E_B(2u)+\sqrt u\bigr),
+\]
+hence $1+E_B(s)/\sqrt s\le C_2\bigl(1+E_B(2u)/\sqrt{2u}\bigr)$ with $C_2=1+\sqrt2\,C_1$.
+
+\emph{Size reduction.} Let $k=\lfloor\log\log s\rfloor\ge10$.
+Then $\log(4s)<2+2^{k+1}\le2^{k+2}$, so $\log\log(4s)<k+2$, $u\le(k+2)^2$ and $2u\le2(k+2)^2\le2^k\le\log s$; here $2(k+2)^2\le2^k$ holds for $k=10$ and propagates because $((k+3)/(k+2))^2\le(13/12)^2<2$.
+
+\emph{Iteration.} Put $s_0=s$ and $s_{i+1}=2u(s_i)$ while $s_i\ge S_0$.
+Since $s_{i+1}\le\log s_i$, this stops after $r\le\log^*s$ steps with $s_r<S_0$, and
+\[
+1+\frac{E_B(s)}{\sqrt s}\le C_2^{\,r}\bigl(1+E_B(S_0)\bigr)\le C_2^{\log^*s}\bigl(1+C_3\log(2B)\bigr),
+\]
+where $E_B(S_0)\le\log(3+2(BK_{S_0})^{T_{S_0}})\le C_3\log(2B)$ with an absolute constant $C_3$.
+This proves Theorem~\ref{thm:logstar} at error $\frac18$.
+For a smaller fixed error, apply Lemma~\ref{lem:recon} with $m=1$ and $\Psi$ the identity, which multiplies the logarithm of the norm by $O(\log(8/\eta))$.
+\qed
+
+The main point of the argument is that the \emph{same} formal variable refines all leaf approximations: at a fixed input the matrix coefficients are bounded in operator norm before the paths are expanded, so no count of paths enters the bound $5^t$, while the Fourier norm is computed only after truncation.
+
+\section{Unequal leaf norms and parity subtrees with nonlinear gates}\label{sec:delayed}
+
+Give every leaf occurrence $i$ its own bound $\An{(-1)^{g_i}}\le B_i$ with $B_i\ge1$, and put $b_i=\log(2B_i)\ge1$ and $S=\sum_ib_i^2$.
+
+\begin{theorem}[Unequal leaf norms]\label{thm:unequal}
+For every fixed $0<\eta\le1/8$ the sign of $F$ has an $\eta$-approximant $p$ with
+\[
+\log(2+\An p)\le\min\Bigl\{C_\eta\Bigl(\sum_i\bigl(b_i+\log\log(4s)\bigr)^2\Bigr)^{1/2},\ \sqrt S\,C_\eta^{1+\log^*S}\Bigr\}.
+\]
+\end{theorem}
+
+The first bound has no growing multiplier on large leaf norms; the second improves the cost of many small ones.
+
+\subsection{The delayed walk}
+Give each ordinary edge $i$ a positive integer delay $d_i$, set $d_0=1$, and let $M=\sum_{i\ne0}d_i^2$.
+In Section~\ref{sec:graph}, replace the size $u$ of each subtree by the sum of the squared delays of its leaves, keeping resistance one at a single leaf.
+The induction of Lemma~\ref{lem:energy}, whose starting cost at a leaf is now exactly $d_i=\sqrt{d_i^2}$, gives the bounds $\sqrt u$ for $\sum_id_ir_ia_i^2$ and for $\sum_id_i(\Delta_iv)^2/r_i$.
+Use $r_0=4\sqrt M/\eta$ and $T=\lceil\frac2\eta\sqrt{1+4M/\eta}\rceil$.
+Lemmas~\ref{lem:rankone} and~\ref{lem:absR} hold for arbitrary positive resistances, so still $\norm{\abs R}\le K_s$.
+On the space with coordinates $(i,l)$, $0\le l<d_i$, define
+\[
+V_y\colon\ e_{i,l}\mapsto e_{i,l+1}\quad(l+1<d_i),\qquad e_{i,d_i-1}\mapsto(J_y)_{ii}\sum_jR_{ji}\,e_{j,0} .
+\]
+
+\begin{lemma}[Delayed walk]\label{lem:delayed}
+\begin{enumerate}[label=(\roman*),nosep]
+\item $V_y$ is orthogonal, and $p(y)=1-\frac2T\sum_{t=1}^T\ip{e_{0,0}}{V_y^te_{0,0}}$ satisfies $\abs{p(y)-(-1)^{F(y)}}\le\eta$.
+\item Let $A_0=1$ and $A_i\ge\An{(-1)^{g_i}}$, and suppose that $H\ge1$ satisfies
+\begin{equation}\label{eq:cond10}
+A_i2^{-Hd_i}\le(4K_s)^{-1}\qquad(i\ne0).
+\end{equation}
+Then $\An{\ip{e_{0,0}}{V_y^te_{0,0}}}\le4\cdot2^{Ht}$ for every $t$; more precisely, the return at time $t$ is a sum over sequences of traversals of total delay $t$, and the weights $\prod\abs{R_{ji}}A_i$ of these sequences sum to at most $4\cdot2^{Ht}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The shift columns are distinct unit vectors at levels $l\ge1$; the final columns lie at level $0$ and are orthonormal because $R$ is orthogonal.
+Extend $x\in\R^{s+1}$ to $\bar x_{(i,l)}=x_i$.
+Then $(V_y-I)\bar x$ vanishes off level zero and equals $(U_y-I)x$ at level zero.
+Hence the extended flow witness is fixed by $V_y$, and since $d_0=1$ the extended potential witness satisfies $(V_y-I)\bar w=2V_ye_{0,0}$.
+The squared norms acquire exactly the delay weights: $\norm{\bar h}^2=1+r_0^{-1}\sum_id_ir_ia_i^2\le1+\eta/4$ and $\norm{\bar w}^2=1+r_0\sum_id_i(\Delta_iv)^2/r_i\le1+4M/\eta$, while $\ip{e_{0,0}}{\bar h}=1$.
+The proof of Lemma~\ref{lem:approx} applies verbatim.
+
+(ii) From $(i,0)$ the walk moves through $(i,1),\dots,(i,d_i-1)$ and then to $(j,0)$ with coefficient $R_{ji}(J_y)_{ii}$; this is a traversal of $i$ lasting $d_i$ steps.
+Let $Q=\abs R\operatorname{diag}(A_i2^{-Hd_i})$.
+Its column at $0$ has norm at most $2^{-H}\le\frac12$, and the matrix of the other columns has norm at most $\norm{\abs R}/(4K_s)\le\frac14$ by~\eqref{eq:cond10}; so $\norm Q\le\frac34$ and $\sum_{k\ge0}(Q^k)_{00}\le4$.
+A traversal sequence of total delay $t$ contributes its weight times $2^{-Ht}$ to this sum, which bounds the total weight at time $t$ by $4\cdot2^{Ht}$; by (F3) each sequence contributes a term of Fourier norm at most its weight.
+\end{proof}
+
+\begin{proof}[Proof of the first bound of Theorem~\ref{thm:unequal}]
+Take $H=1$, $A_i=B_i$ and $d_i=\lceil\log(4K_sB_i)\rceil$, so~\eqref{eq:cond10} holds.
+By Lemma~\ref{lem:delayed}, $\An p\le1+\frac2T\sum_{t\le T}4\cdot2^t\le1+8\cdot2^T$, and $T=O_\eta(\sqrt M)$ with
+$M\le\sum_i\bigl(5+\log\log(4s)+b_i\bigr)^2\le25\sum_i\bigl(b_i+\log\log(4s)\bigr)^2$, since $\log(4K_s)\le4+\log\log(4s)$.
+\end{proof}
+
+\subsection{Exact heavy leaves}
+\begin{proof}[Proof of the second bound of Theorem~\ref{thm:unequal}]
+Work at error $\frac18$; smaller errors follow from Lemma~\ref{lem:recon} with $m=1$.
+Let $E(S)$ be the supremum, over formulas with $\sum_ib_i^2\le S$, of the infimum of $\log(2+\An p)$ over $\frac18$-approximants; it is finite by the first bound, since $s\le S$.
+For $S\ge S_0=2^{1024}$ let $u=\lceil(\log\log(4S))^2\rceil$, call $b_i^2$ the \emph{mass} of a leaf, and apply the marking and segment construction of Lemma~\ref{lem:pieces} with mass in place of leaf count.
+A minimal marked node is either an internal node of mass at most $2u$ or a single \emph{heavy} leaf of mass above $u$, which we keep as an exact input; segments have side mass at most $2u$, and constants created by fixing the entering bit are simplified before the two cofactors are formed.
+This yields an outer De Morgan formula with $m=O(S/u)$ inputs, each an exact heavy leaf or an ordinary piece of mass at most $2u$; no heavy leaf is duplicated.
+
+Put $W=E(2u)+1$ and $H=W+\log(4K_m)$.
+Use delay $1$ and $A_i=1$ on ordinary pieces, whose signs have $\frac18$-approximants of norm at most $2^W$, and $d_i=\lceil\log(4K_mB_i)/H\rceil$, $A_i=B_i$ on heavy leaves; then~\eqref{eq:cond10} holds on the outer graph with $m$ inputs.
+Every heavy delay is at most $2+b_i/H$, so $M\le9m+2S/H^2$, and $T=O(\sqrt M)$ at outer error $\frac1{16}$.
+Replace the diagonal entries of the ordinary pieces by the series of Lemma~\ref{lem:approxleaves}.
+For the delayed operator, the degree-zero coefficient has orthogonal columns of norm at most one, so norm at most one; at degree $j\ge1$ only the final columns of ordinary pieces are nonzero, with norm at most $(32/81)^j$.
+Hence $\mathcal N(V(z))\le81/17<5$, and truncation at total degree $D=8T$ costs at most $\frac1{16}$.
+In the Fourier estimate, a return has at most $T$ traversals; degree assignments to the approximate slots and their coefficient norms cost at most $2^{9T+25WT}$ per traversal sequence as in Lemma~\ref{lem:approxleaves}, and the exact factors and reflection entries are covered by the weights of Lemma~\ref{lem:delayed}(ii).
+Therefore
+\[
+E(S)=O(HT)=O\bigl(H\sqrt m+\sqrt S\bigr)=O\Bigl(\sqrt{S/u}\,\bigl[E(2u)+\sqrt u\bigr]\Bigr),
+\]
+using $\log K_m\le2+\sqrt u$.
+The iteration of Section~\ref{sec:logstar} now applies verbatim with $S$ in place of $s$; for $S<S_0$ the first bound gives $E(S)=O(1)$.
+\end{proof}
+
+\subsection{Parity subtrees containing nonlinear gates}
+Every binary Boolean gate is a signed AND or OR (an AND or OR with optional negations at its inputs and output), an XOR or XNOR, a constant, or a projection.
+Consider binary formulas over literal leaves, normalized so that constants and projections are removed where possible, and let $s_0$ be the number of leaves.
+
+\begin{lemma}\label{lem:xorsub}
+A binary formula whose gates are XOR, XNOR and $t$ signed AND/OR gates, over literal or affine leaves, has at least $1+t$ leaves and computes a function whose sign has Fourier norm at most $2^t$.
+\end{lemma}
+
+\begin{proof}
+A binary tree with at least $t$ internal nodes has at least $t+1$ leaves.
+Process the gates in topological order, maintaining a partition of the cube into affine subspaces (\emph{cells}) on each of which every processed gate is affine.
+XOR and XNOR of affine functions are affine.
+At a signed AND or OR gate, both operands are affine on the current cell; splitting the cell by the value of one (negated) operand makes the gate constant on one part and equal to the other (negated) operand on the other.
+Each nonlinear gate at most doubles the number of cells, so the output is affine on each of at most $2^t$ affine cells, and its sign is $\sum_{\text{cells}}\mathbf 1_{\text{cell}}\,(-1)^{\ell_{\text{cell}}}$ with affine $\ell_{\text{cell}}$; each term has norm at most one by (F3) and the norm bound for indicators of affine subspaces.
+\end{proof}
+
+\begin{corollary}\label{cor:contract}
+Suppose every maximal subtree rooted at an XOR or XNOR gate contains at most $b$ signed AND/OR gates, counting all descendants.
+Contracting each such subtree to a single leaf yields a De Morgan formula with $s\le s_0$ leaves whose leaf signs have norms $B_i\le2^{t_i}$, $t_i\le b$, and
+\[
+\sum_ib_i^2\le\sum_i(1+t_i)^2\le(1+b)\sum_i(1+t_i)\le(1+b)\,s_0 ,
+\]
+where $t_i=0$ for uncontracted literal leaves.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:xorsub} gives $b_i=\log(2B_i)\le1+t_i$, and the contracted subtrees are disjoint with at least $1+t_i$ leaves each.
+The signed gates above the contracted leaves form a De Morgan formula after pushing negations to the leaves, which preserves sign norms.
+\end{proof}
+
+In a general binary formula even a single XOR at the output may have far more than $b$ nonlinear descendants (for instance the XOR of the pairwise products computes $\IP_n$ with $2n$ leaves), which is outside this hypothesis.
+
+\section{Explicit targets and the proof of Theorem~\ref{thm:main}}\label{sec:targets}
+
+\subsection{Inner product}
+For $\IP_n(a,b)=\sum_ia_ib_i$ and a character $(\alpha,\beta)$,
+\[
+\E_{a,b}(-1)^{\ip ab+\ip\alpha a+\ip\beta b}=\E_a(-1)^{\ip\alpha a}\,[a=\beta]=2^{-n}(-1)^{\ip\alpha\beta},
+\]
+so every Fourier coefficient of $(-1)^{\IP_n}$ has magnitude exactly $2^{-n}$ (that is, $\IP_n$ is bent~\cite{Rothaus76}).
+A counter and a parity bit compute $\IP_n$ in logarithmic space.
+
+\subsection{The field evaluation function}
+Let $m=2\cdot3^q$ be maximal with $3m\le N$, so $m>N/9$; for $N<6$ let $G_N=0$.
+The input consists of an $m$-bit message $X$, two $m$-bit words $a,z$, and $N-3m$ ignored padding bits.
+Let $\Phi(U)=U^m+U^{m/2}+1$, $K=\F_2[U]/(\Phi)$, identify words with residues $\sum_{i<m}a_iU^i$, let $P_X(Y)=\sum_{j<m}X_jY^j$, let $\ell\colon K\to\F_2$ be the coefficient parity $\ell(\sum_ic_iU^i)=\sum_ic_i$, and put
+\[
+G_N(X,a,z)=\ell\bigl(z\cdot P_X(a)\bigr).
+\]
+
+\begin{lemma}[The field]\label{lem:field}
+$\Phi$ is irreducible over $\F_2$, so $K$ is the field with $2^m$ elements.
+Moreover $U^{3m/2}=1$ in $K$, and $\ell(U^k)=1$ if $k\bmod 3m/2<m$ and $\ell(U^k)=0$ otherwise.
+\end{lemma}
+
+\begin{proof}
+With $V=U^{m/2}$ we have $(V+1)\Phi=V^3+1$, so every root $\zeta$ of $\Phi$ satisfies $\zeta^{3^{q+1}}=1$ and $\zeta^{3^q}\ne1$ (as $V^2+V+1$ has no root $V=1$); hence $\zeta$ is a primitive $3^{q+1}$-th root of unity.
+The derivative of $\Phi$ is $U^{m/2-1}$, coprime to $\Phi$, so $\Phi$ has $m$ distinct roots, which are exactly the $m=\varphi(3^{q+1})$ primitive $3^{q+1}$-th roots of unity.
+Each such root generates $\F_{2^d}$ with $d$ the order of $2$ modulo $3^{q+1}$.
+We claim $d=2\cdot3^q$.
+By induction $v_3(4^{3^j}-1)=j+1$: this holds for $j=0$, and if $x=4^{3^j}\equiv1\pmod3$ then $4^{3^{j+1}}-1=(x-1)(x^2+x+1)$ with $x^2+x+1\equiv3\pmod9$.
+Hence $2^{2\cdot3^q}\equiv1$ while $2^{2\cdot3^{q-1}}\not\equiv1\pmod{3^{q+1}}$ (for $q\ge1$), and $2^{3^q}\equiv2\pmod3$; so $d$ divides $2\cdot3^q$ but neither $2\cdot3^{q-1}$ nor $3^q$, which forces $d=2\cdot3^q=m$.
+Thus every irreducible factor of $\Phi$ has degree $m$, and $\Phi$ is irreducible.
+For the last claim, $U^k=U^{k\bmod 3m/2}$; for $j<m$ the residue $U^j$ is a single monomial, and for $m\le j<3m/2$ we have $U^j=U^{j-m}(U^{m/2}+1)=U^{j-m/2}+U^{j-m}$, two distinct monomials of degree less than $m$.
+\end{proof}
+
+\begin{proposition}[Logarithmic space]\label{prop:logspace}
+$G_N$ is computable in space $O(\log N)$.
+\end{proposition}
+
+\begin{proof}
+Compute $q$ and $m$ with counters.
+Let $A(U)=\sum_ia_iU^i$ and $Z(U)=\sum_iz_iU^i$ be the input polynomials and $\mathcal D(U)=Z(U)\,P_X(A(U))\in\F_2[U]$ before reduction; $\deg\mathcal D\le(m-1)+(m-1)^2<m^2$.
+By Lemma~\ref{lem:field}, $G_N=\ell(\mathcal D\bmod\Phi)=\sum_{k<m^2,\ k\bmod 3m/2<m}d_k\pmod2$, where $d_k$ are the coefficients of $\mathcal D$.
+Let $Q=2^r$ be minimal with $Q-1>m^2$, and find an irreducible polynomial of degree $r=O(\log N)$ by trial division, enumerating candidates and divisors of degree at most $r/2$; elements of $\F_Q$ use $r$ bits.
+Since $\F_Q^*$ is cyclic of odd order $Q-1$, $\sum_{u\in\F_Q^*}u^e$ equals $1$ if $(Q-1)\mid e$ and $0$ otherwise, so for $0\le k<m^2$,
+\[
+d_k=\sum_{u\in\F_Q^*}\mathcal D(u)\,u^{-k}\qquad(\text{computed in }\F_Q,\ \text{using }0\le j,k<m^2<Q-1).
+\]
+Loop over $k$ and $u$; compute $A(u)$ and $Z(u)$ by Horner's rule while reading the input bits, then $P_X(A(u))$ by Horner's rule over the message bits, then $\mathcal D(u)u^{Q-1-k}$ by repeated squaring, and accumulate.
+All counters and field registers have $O(\log N)$ bits.
+\end{proof}
+
+\begin{lemma}[Fourier bound for $G_N$]\label{lem:gfourier}
+If $X\notin\{0,e_0\}$, every Fourier coefficient of $(a,z)\mapsto(-1)^{G_N(X,a,z)}$ has magnitude at most $(m-1)2^{-m}$.
+For a uniformly random message, $X\in\{0,e_0\}$ has probability $2^{1-m}$.
+\end{lemma}
+
+\begin{proof}
+A character on $z$ is $z\mapsto(-1)^{\ell(cz)}$ for a unique $c\in K$: the map $c\mapsto\ell(c\,\cdot)$ is injective because $\ell\ne0$ and $K$ is a field, hence bijective by dimension.
+Averaging over $z$, $\E_z(-1)^{\ell(z(P_X(a)+c))}=[P_X(a)=c]$, so the coefficient at $(\alpha,c)$ is $\E_a[P_X(a)=c](-1)^{\ip\alpha a}$, of magnitude at most $\Pr_a[P_X(a)=c]$.
+For $X\notin\{0,e_0\}$ the polynomial $P_X-c$ is nonzero of degree at most $m-1$, so it has at most $m-1$ roots.
+$P_X$ is constant exactly when $X_j=0$ for all $j\ge1$.
+\end{proof}
+
+\subsection{Proofs of the lower bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $F$ have size $s$ and correlation at least $\epsilon$ with $f_N$; we may assume $s\le N^2$ and $N$ large.
+
+\emph{Inner product.} Here $b=n\ge(N-1)/2$ and $B=1$.
+Corollary~\ref{cor:corr} gives $n\le C_\epsilon\sqrt s\cdot2\log\log(4s)$, and $\log\log(4s)\le\log\log(4N^2)=O(\log\log N)$, so $s=\Omega_\epsilon(N^2/(\log\log N)^2)$.
+Theorem~\ref{thm:logstar} at error $\epsilon/2$ and Lemma~\ref{lem:corr} give $\epsilon/2\le2^{-n}\An p$, so $n-\log(2/\epsilon)\le\sqrt s\,C_{\epsilon/2}^{1+\log^*s}$; with $\log^*s\le\log^*(N^2)\le1+\log^*N$ this gives $s\ge N^22^{-c_\epsilon(1+\log^*N)}$.
+
+\emph{Field function.} By averaging, a fraction at least $\epsilon/2$ of the fixings of $(X,\mathrm{pad})$ leave correlation at least $\epsilon/2$ on $(a,z)$; for large $N$ at least an $\epsilon/4$ fraction also has $X\notin\{0,e_0\}$.
+Fixing inputs turns affine leaves into affine leaves or constants, so the restricted formula is a $\DMX$ formula of size at most $s$ in $2m$ variables, and Lemma~\ref{lem:gfourier} gives $b=m-\log(m-1)\ge m/2>N/18$.
+The argument for $\IP$ applies.
+If a different formula is used for each fixing, with mean size $\bar s$, then by Markov's inequality some good fixing has a formula of size at most $8\bar s/\epsilon$.
+\end{proof}
+
+\begin{theorem}[Extensions]\label{thm:ext}
+For both targets and every constant $\epsilon>0$, the following hold for formulas achieving correlation $\epsilon$, with constants depending only on $\epsilon$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item De Morgan formulas whose leaves have sign norm at most $B$ need $s=\Omega\bigl(N^2/(\log(2B)+\log\log N)^2\bigr)$ and $s\ge N^2\log^{-2}(2B)\,2^{-O(1+\log^*N)}$.
+\item If arbitrary gates with $h$ input pins in total are added to a $\DMX$ formula, then $(1+h)s=\Omega(N^2/(\log\log N)^2)$ and $(1+h)s\ge N^22^{-O(1+\log^*N)}$.
+\item Binary formulas whose maximal XOR-rooted subtrees contain at most $b$ signed AND/OR gates each need
+\[
+s_0=\Omega\Bigl(\frac{N^2}{1+b+(\log\log N)^2}\Bigr)\qquad\text{and}\qquad s_0\ge\frac{N^2}{1+b}\,2^{-O(1+\log^*N)} .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) follows as in the proof of Theorem~\ref{thm:main} from Corollary~\ref{cor:corr} and Theorem~\ref{thm:logstar}.
+(b) follows from Theorem~\ref{thm:sparse} in the same way; fixing inputs of the field function keeps the arbitrary gates.
+For (c), fixing inputs and simplifying does not increase $s_0$ and keeps the hypothesis, since AND and OR gates never become XOR gates.
+By Corollary~\ref{cor:contract} and the first bound of Theorem~\ref{thm:unequal}, $\log(2+\An p)=O\bigl(\sqrt{2(1+b)s_0+2s_0(\log\log4s_0)^2}\bigr)$, which gives the first estimate (we may assume $s_0\le N^2$).
+For the second estimate use the second bound of Theorem~\ref{thm:unequal} with $S\le(1+b)s_0$; we may assume $S\le N^2$, since otherwise $(1+b)s_0\ge S>N^2$.
+\end{proof}
+
+In (c) there is no restriction on the number of XOR gates or on the size of the De Morgan part above the parity subtrees.
+The first estimate exceeds $N^2/\log N$ by an unbounded factor whenever $b=o(\log N)$, and (b) stays above $N^2/\log N$ for $h=o(\log N/(\log\log N)^2)$.
+
+\part*{Part II: Sharp bounds for small inner products}
+\addcontentsline{toc}{part}{Part II: Sharp bounds for small inner products}
+
+\noindent Theorem~\ref{thm:small} follows from Theorems~\ref{thm:ip2} and~\ref{thm:ldm} (part (i)), Corollary~\ref{cor:ip3} (part (ii)), and Proposition~\ref{prop:ip4} with Theorem~\ref{thm:ipupper} (part (iii)); Theorem~\ref{thm:census} is proved in Section~\ref{sec:census}.
+
+\section{Formulas for inner product}\label{sec:ipupper}
+
+Write $\IP_m(a,b)=\sum_{i=1}^ma_ib_i$ on $\F_2^{2m}$, and let $Z_m=\IP_m^{-1}(0)$ and $O_m=\IP_m^{-1}(1)$, of sizes $2^{2m-1}+2^{m-1}$ and $2^{2m-1}-2^{m-1}$.
+An invertible linear map $M$ of $\F_2^{2m}$ is an \emph{isometry} if $\IP_m(Mx)=\IP_m(x)$ for all $x$; these maps form the orthogonal group $O^+(2m,2)$ of the quadratic form $\IP_m$.
+Let $T_m(a,b)=\bigvee_{i=1}^m(a_i\wedge b_i)$, a formula with $2m$ literal leaves.
+If $T_m(x)=0$ then no pair $(a_i,b_i)$ equals $(1,1)$, so $\IP_m(x)=0$; thus the zero set of $T_m$ is a subset of $Z_m$ of size $3^m$.
+For an isometry $M$, $T_m(Mx)$ is a $\DMX$ formula with $2m$ leaves (the linear forms $(Mx)_j$), and its zero set $M^{-1}T_m^{-1}(0)$ is again contained in $Z_m$.
+Hence, if formulas $G_1,\dots,G_r$ have zero sets contained in $Z_m$ whose union is $Z_m$, then $G_1\wedge\dots\wedge G_r$ computes $\IP_m$.
+
+\begin{proposition}\label{prop:ip2}
+The formulas
+\[
+\text{(A)}\quad (a_1\vee a_2)\wedge(b_1\vee b_2)\wedge\bigl((a_1\oplus b_2)\vee(a_2\oplus b_1)\bigr),\qquad
+\text{(B)}\quad \bigl((a_1\wedge b_1)\vee(a_2\wedge b_2)\bigr)\wedge\bigl((a_1\oplus a_2)\vee(b_1\oplus b_2)\bigr)
+\]
+compute $\IP_2$ with six affine leaves.
+\end{proposition}
+
+\begin{proof}
+The zero set of (A) is the union of the planes $\{a=0\}$, $\{b=0\}$ and $\{a_1=b_2,\ a_2=b_1\}$; on each, $\IP_2$ vanishes (on the third, $\IP_2=a_1a_2+a_2a_1=0$).
+Any two of them meet only in $0$, so their union has $12-3+1=10=\abs{Z_2}$ points.
+For (B): if both products are $1$ then $a_1=a_2$ and $b_1=b_2$, so the second factor vanishes; if exactly one product is $1$, say $a_1b_1=1$ and $(a_2,b_2)\ne(1,1)$, then $a_1\ne a_2$ or $b_1\ne b_2$; if neither product is $1$ the first factor vanishes.
+\end{proof}
+
+\begin{proposition}\label{prop:ip3}
+Let $M$ be the linear map $x\mapsto(u_1,u_2,u_3,v_1,v_2,v_3)$ with
+\[
+\begin{aligned}
+u_1&=b_1+b_2+b_3, & u_2&=a_1+a_3+b_2, & u_3&=a_1+a_3+b_1+b_2+b_3,\\
+v_1&=a_1+a_2+a_3+b_1+b_2, & v_2&=a_2+a_3+b_1+b_2+b_3, & v_3&=a_2+a_3+b_1 .
+\end{aligned}
+\]
+Then $M\in O^+(6,2)$, and $T_3(x)\wedge T_3(Mx)=T_3(x)\wedge\bigvee_{i=1}^3(u_i\wedge v_i)$ computes $\IP_3$ with $12$ leaves.
+\end{proposition}
+
+\begin{proof}
+Direct evaluation on the $64$ points of $\F_2^6$ shows that $M$ is bijective and $\sum_iu_iv_i=\IP_3$.
+The zero sets of $T_3$ and $T_3\circ M$ have $27$ points each and meet in $18$ points, so their union has $36=\abs{Z_3}$ points.
+\end{proof}
+
+\begin{proposition}\label{prop:ip4}
+Let $T_4'(w)=(w_1\wedge w_5)\vee(w_2\wedge w_6)\vee(w_3\wedge w_7)\vee w_4$, a formula with $7$ leaves, and let $M_2,M_3$ be the linear maps of $\F_2^8$ whose coordinate forms are listed in Table~\ref{tab:m23}.
+Then $M_2,M_3\in O^+(8,2)$ and
+\[
+\IP_4(x)=T_4(x)\wedge T_4(M_2x)\wedge T_4'(M_3x),
+\]
+a formula with $8+8+7=23$ leaves.
+\end{proposition}
+
+\begin{proof}
+Since $T_4'\ge T_4$ pointwise, all three zero sets lie in $Z_4$.
+Their sizes are $81,81,54$, their pairwise intersections have $44,29,29$ points and the triple intersection $22$, so the union has $216-102+22=136=\abs{Z_4}$ points.
+The isometry property and the counts are checked on all $256$ points.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$j$ & $(M_2x)_j$ & $(M_3x)_j$\\
+\midrule
+1 & $a_2+b_1+b_3$ & $a_3+a_4+b_1+b_3+b_4$\\
+2 & $a_1+a_2+b_1+b_2+b_3+b_4$ & $a_1+a_2+a_3+a_4+b_1+b_3$\\
+3 & $a_1+a_2+a_3+a_4+b_3+b_4$ & $a_1+a_3+b_1+b_2+b_3+b_4$\\
+4 & $a_2+a_4+b_3$ & $a_2+a_4+b_1+b_3$\\
+5 & $a_1+a_2+a_3+a_4+b_1+b_2$ & $a_1+a_3+b_2+b_4$\\
+6 & $a_2+a_4+b_1$ & $a_1+a_2+a_3+b_2+b_3+b_4$\\
+7 & $a_4+b_1+b_3$ & $a_1+a_2+a_4+b_1+b_3+b_4$\\
+8 & $a_3+a_4+b_1+b_2+b_3+b_4$ & $a_1+a_2+a_3+b_1+b_2$\\
+\bottomrule
+\end{tabular}
+\caption{The isometries $M_2,M_3\in O^+(8,2)$ of Proposition~\ref{prop:ip4}; coordinates $1$--$4$ play the role of $a$ and $5$--$8$ the role of $b$.}
+\label{tab:m23}
+\end{table}
+
+\begin{lemma}[XOR composition]\label{lem:xorcomp}
+For all Boolean functions $f,g$, $\Lx(f\oplus g)\le2\Lx(f)+2\Lx(g)$.
+\end{lemma}
+
+\begin{proof}
+$f\oplus g=(f\wedge\neg g)\vee(\neg f\wedge g)$, and $\Lx(\neg f)=\Lx(f)$.
+\end{proof}
+
+\begin{theorem}\label{thm:ipupper}
+$\Lx(\IP_5)\le36$, and for every $t\ge0$
+\[
+\Lx(\IP_{3\cdot2^t})\le12\cdot4^t=\tfrac43m^2\quad(m=3\cdot2^t),\qquad
+\Lx(\IP_{4\cdot2^t})\le23\cdot4^t=\tfrac{23}{16}m^2\quad(m=4\cdot2^t).
+\]
+\end{theorem}
+
+\begin{proof}
+$\IP_{2k}$ is the XOR of two copies of $\IP_k$ on disjoint pairs, so Lemma~\ref{lem:xorcomp} gives $\Lx(\IP_{2k})\le4\Lx(\IP_k)$; start from Propositions~\ref{prop:ip3} and~\ref{prop:ip4}.
+Similarly $\IP_5=\IP_3\oplus\IP_2$ gives $2\cdot12+2\cdot6=36$.
+\end{proof}
+
+\begin{remark}
+The textbook construction ($\Lx(\IP_1)\le2$ and the XOR recursion) gives $2m^2$ leaves for $m=2^t$; the constant $\frac43$ is one third smaller.
+Starting from $\Lx(\IP_2)\le6$ alone gives $\frac32m^2$, but only for $m=2^t\ge2$: for odd $m$ the recursion must use an odd base, and for instance $\IP_3=\IP_2\oplus\IP_1$ only gives $16>\frac32\cdot9$ leaves.
+Since $\frac{23}{16}<\frac32$, the bound of Theorem~\ref{thm:ipupper} supersedes $\frac32m^2$ for all $m=2^t\ge4$.
+Splitting $\IP_m$ as $\IP_{m/2}\oplus\IP_{m/2}$ for even $m$ and as $\IP_3\oplus\IP_{m-3}$ for odd $m\ge5$ gives, for example, $\Lx(\IP_6)\le48$, $\Lx(\IP_8)\le92$, $\Lx(\IP_{12})\le192$, $\Lx(\IP_{16})\le368$ and $\Lx(\IP_{24})\le768$.
+\end{remark}
+
+\section{Exact values for one and two pairs}\label{sec:exact}
+
+For $f\colon\F_2^n\to\F_2$ let $W_f(v)=\sum_x(-1)^{f(x)+\ip vx}$.
+For $\IP_m$ ($n=2m$) the computation of Section~\ref{sec:targets} gives $W(\alpha,\beta)=2^m(-1)^{\ip\alpha\beta}$.
+
+\begin{lemma}[Flats of a bent function]\label{lem:poisson}
+For an affine subspace $p+W$ of $\F_2^n$,
+\[
+\sum_{w\in W}(-1)^{f(p+w)}=\frac{\abs W}{2^n}\sum_{v\in W^\perp}(-1)^{\ip vp}\,W_f(v).
+\]
+\end{lemma}
+
+\begin{proof}
+$\sum_{v\in W^\perp}(-1)^{\ip v{x+p}}=\abs{W^\perp}\,[x+p\in W]$ and $\abs{W^\perp}=2^n/\abs W$; multiply by $(-1)^{f(x)}$ and sum over $x$.
+\end{proof}
+
+\begin{corollary}\label{cor:ip2flats}
+Every affine hyperplane of $\F_2^4$ contains $2$ or $4$ points of $O_2$, and no affine plane ($2$-flat) is contained in $O_2$.
+\end{corollary}
+
+\begin{proof}
+For a hyperplane, $\abs W=8$ and $W^\perp=\{0,v\}$, so the sum in Lemma~\ref{lem:poisson} is $\frac12(4\pm4)\in\{0,4\}$ and the number of ones is $(8-\sum)/2\in\{4,2\}$.
+For a plane, $\abs W=\abs{W^\perp}=4$ and the sum is $\frac14(4+4(\pm1\pm1\pm1))\in\{-2,0,2,4\}$, never $-4$.
+\end{proof}
+
+\begin{theorem}\label{thm:ip2}
+$\Lx(\IP_1)=2$ and $\Lx(\IP_2)=6$.
+\end{theorem}
+
+\begin{proof}
+$\IP_1=a\wedge b$ is not affine, so $\Lx(\IP_1)=2$.
+The upper bound for $\IP_2$ is Proposition~\ref{prop:ip2}.
+Let $F$ be a formula for $\IP_2$ of minimum size $s$ and suppose $s\le5$.
+Minimality implies that no leaf is constant and no child of the root computes a constant.
+Affine nonconstant leaves have hyperplanes as their sets of ones and of zeros; a size-two formula $\ell_1\wedge\ell_2$ has as its ones an intersection of two hyperplanes (a plane, a hyperplane, or empty) and a size-two formula $\ell_1\vee\ell_2$ has as its ones a union containing a hyperplane.
+
+\emph{OR root}, $F=F_1\vee F_2$: the ones of each $F_i$ lie in $O_2$, which has $6$ points.
+One child has at most two leaves; its ones would be a nonempty subset of $O_2$ that is a hyperplane, a plane, or contains a hyperplane, which is impossible by Corollary~\ref{cor:ip2flats}.
+
+\emph{AND root}, $F=F_1\wedge F_2$: the zeros of each $F_i$ lie in $Z_2$, and their union is $Z_2$ with $\abs{Z_2}=10$.
+A single leaf has a hyperplane of zeros, and every hyperplane contains at least two ones, so neither child is a leaf.
+A two-leaf child must be $\ell_1\vee\ell_2$ whose zero set is a plane $P\subseteq Z_2$ (the other shapes contain a hyperplane of zeros).
+If $s\le4$, both children have two leaves and cover at most $8<10$ zeros.
+If $s=5$, the split is $(2,3)$ with $F_1$ as above and $\abs{F_2^{-1}(0)}\ge6$.
+The three-leaf formulas $\ell_1\wedge\ell_2\wedge\ell_3$ and $\ell_1\wedge(\ell_2\vee\ell_3)$ have a hyperplane of zeros, and the zeros of $\ell_1\vee\ell_2\vee\ell_3$ form an intersection of hyperplanes, which is a hyperplane or has at most $4$ points; so $F_2=\ell_1\vee(\ell_2\wedge\ell_3)$, whose zeros lie in the hyperplane $H_1=\ell_1^{-1}(0)$.
+Since $\abs{H_1\cap Z_2}\le6$, we get $F_2^{-1}(0)=H_1\cap Z_2$ with $6$ points, so $H_1$ contains exactly $2$ ones, and $P\supseteq Z_2\setminus H_1$, a set of $4$ points; hence $P=Z_2\cap H_1^c$.
+The complementary hyperplane $H_1^c$ then splits into the plane $P$ and its parallel plane $H_1^c\setminus P=O_2\cap H_1^c$, a plane inside $O_2$, contradicting Corollary~\ref{cor:ip2flats}.
+\end{proof}
+
+\begin{theorem}\label{thm:ldm}
+$\LDM(\IP_2)=\Lloc(\IP_2)=8$.
+\end{theorem}
+
+\begin{proof}
+The formula $(a_1\wedge b_1\wedge(\neg a_2\vee\neg b_2))\vee((\neg a_1\vee\neg b_1)\wedge a_2\wedge b_2)$ has $8$ literal leaves, and literal formulas are block-local, so $\Lloc(\IP_2)\le\LDM(\IP_2)\le8$.
+Let $\Phi$ be a formula for $\IP_2$ whose leaves are affine functions of a single block $(a_1,b_1)$ or $(a_2,b_2)$.
+Fixing $(a_2,b_2)=(0,0)$ turns the block-$2$ leaves into constants, and the resulting formula $\Phi_0$ computes $a_1\wedge b_1$ as a \emph{monotone} function of the values of the block-$1$ leaves; fixing $(a_2,b_2)=(1,1)$ gives $\Phi_1$ computing $\neg(a_1\wedge b_1)$ in the same way.
+For a monotone combination, if the output is $1$ at $x$ and $0$ at $x'$, some leaf $\ell$ has $\ell(x)=1$ and $\ell(x')=0$.
+The nonconstant affine functions of $(a_1,b_1)$ are $a_1,b_1,\neg(a_1\oplus b_1)$, which take the value $1$ at $11$ and vanish on $\{00,01\}$, $\{00,10\}$, $\{01,10\}$ respectively, and their complements.
+Applying the separation property to $\Phi_0$ with $x=11$ and $x'\in\{00,01,10\}$ requires leaves of the first kind covering $\{00,01,10\}$ by their zero sets, hence at least two of them; applying it to $\Phi_1$ with $x'=11$ requires at least two leaves of the second kind.
+So $\Phi$ has at least four leaves on block $1$, and by symmetry at least four on block $2$.
+\end{proof}
+
+Thus $\Lx(\IP_2)=6<8=\LDM(\IP_2)=\Lloc(\IP_2)$: a cross-block parity such as $a_1\oplus b_2$ saves two leaves.
+Exhaustive enumeration confirms these values: the numbers of $4$-variable functions with $\DMX$ size at most $1,\dots,5$ are $32,312,2232,17024,57344$, none of which is $\IP_2$, and over literal or block-local leaves no formula with at most $7$ leaves computes $\IP_2$.
+
+\section{The lower bound $\Lx(\IP_3)\ge10$}\label{sec:ip3}
+
+Throughout this section $Z=Z_3$ ($36$ points) and $O=O_3$ ($28$ points), and $[G]=G^{-1}(1)$ denotes the set of ones of a formula $G$ on $\F_2^6$.
+For $A\in\{Z,O\}$ and $k\ge1$ let
+\[
+\operatorname{cap}_A(k)=\max\bigl\{\abs{[G]}:\ G\text{ a }\DMX\text{ formula with at most }k\text{ leaves and }[G]\subseteq A\bigr\}.
+\]
+Negating a formula (De Morgan duality, complementing the leaves) preserves its size and exchanges ones and zeros, so $\operatorname{cap}_Z(k)$ is also the largest number of zeros of a formula with at most $k$ leaves whose zeros lie in $Z$.
+
+\begin{theorem}\label{thm:caps}
+$\operatorname{cap}_Z(1),\dots,\operatorname{cap}_Z(6)=0,0,8,12,18,27$ and $\operatorname{cap}_O(1),\dots,\operatorname{cap}_O(5)=0,0,0,4,6$.
+\end{theorem}
+
+\begin{corollary}\label{cor:ip3}
+$10\le\Lx(\IP_3)\le12$.
+\end{corollary}
+
+\begin{proof}
+The upper bound is Proposition~\ref{prop:ip3}.
+Let $F$ be a formula for $\IP_3$ of minimum size $s\le9$, with root children $F_1,F_2$ of sizes $i\le s-i$; no child computes a constant.
+If the root is AND, the zero sets of $F_1,F_2$ lie in $Z$ and cover it, so $\operatorname{cap}_Z(i)>0$, i.e.\ $i\ge3$, and $\operatorname{cap}_Z(i)+\operatorname{cap}_Z(s-i)\ge36$; but $8+27=35$ and $12+18=30$ for the splits $(3,\le6)$ and $(4,\le5)$.
+If the root is OR, the ones of $F_1,F_2$ lie in $O$ and cover it, so $i\ge4$ and $\operatorname{cap}_O(4)+\operatorname{cap}_O(5)=10<28$.
+\end{proof}
+
+\subsection{Geometry of $\IP_3$}
+Write $Q=\IP_3$ and, for $v=(\alpha,\beta)\in\F_2^6$, let $\sigma(v)=(\beta,\alpha)$.
+For $v\ne0$ and $c\in\F_2$ let $H_{v,c}=\{x:\ip vx=c\}$; there are $126$ affine hyperplanes and $2604=4\cdot651$ affine $4$-flats in $\F_2^6$.
+
+\begin{lemma}\label{lem:ip3geom}
+\begin{enumerate}[label=(\alph*),nosep]
+\item $H_{v,c}$ contains $12$ ones of $Q$ if $Q(v)+c=0$ (type I) and $16$ ones if $Q(v)+c=1$ (type II); each type has $63$ members. On $H_{v,c}$ the translation $x\mapsto x+\sigma(v)$ preserves $H_{v,c}$ and satisfies $Q(x+\sigma(v))=Q(x)+c+Q(v)$.
+\item Every $4$-flat contains $4$, $6$, $8$ or $10$ ones of $Q$; the multiplicities are $315$, $1008$, $945$ and $336$.
+\item No hyperplane and no $4$-flat is contained in $Z$ or in $O$. The maximum of $\abs{F\cap Z}$ and of $\abs{F\cap O}$ is $20$ and $16$ over hyperplanes, and $12$ and $10$ over $4$-flats.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:poisson} with $W_Q(v)=8(-1)^{Q(v)}$, $\sum_{x\in H_{v,c}}(-1)^{Q(x)}=\frac{32}{64}\bigl(8+(-1)^c8(-1)^{Q(v)}\bigr)\in\{8,0\}$, giving $12$ or $16$ ones; for each $v$ exactly one $c$ gives type I.
+For the translation, $Q(x+r)=Q(x)+Q(r)+B(x,r)$ with the polar form $B(x,r)=\ip{\alpha_x}{\beta_r}+\ip{\alpha_r}{\beta_x}$, and for $r=\sigma(v)$ we get $B(x,r)=\ip vx=c$, $Q(r)=Q(v)$ and $\ip vr=2Q(v)=0$.
+(b) For a $4$-flat, $\abs W=16$ and $\abs{W^\perp}=4$, so the sum in Lemma~\ref{lem:poisson} is $2(1\pm1\pm1\pm1)\in\{-4,0,4,8\}$ and the number of ones is in $\{10,8,6,4\}$; the multiplicities are obtained by enumeration.
+(c) follows from (a) and (b).
+\end{proof}
+
+\subsection{Topologies and reduction rules}
+Call a formula \emph{reducible} if some formula with fewer leaves computes the same function.
+If $G$ has $k$ leaves, $[G]\subseteq A$, and $G$ is reducible, then $\abs{[G]}\le\operatorname{cap}_A(k-1)$; so it suffices to bound irreducible formulas.
+Subformulas of irreducible formulas are irreducible; an irreducible formula with at least two leaves has no constant leaf; and two leaf children $\ell,\ell'$ of one node are neither equal nor complementary (since $\ell\wedge\ell=\ell\vee\ell=\ell$, $\ell\wedge\neg\ell=0$, $\ell\vee\neg\ell=1$).
+Consequently a nonconstant leaf has a hyperplane as its ones, and an AND of two leaf children has a $4$-flat.
+
+Merging nested gates of the same type turns every formula into an \emph{alternating} tree: internal nodes have at least two children, and the children of an AND node are leaves or OR nodes and vice versa.
+Forgetting the leaf labels gives its \emph{shape}.
+For a fixed root label there are $1,2,5,12,33$ shapes with $2,3,4,5,6$ leaves (the series-reduced planted trees, sequence A000669 of~\cite{OEIS}), so $106$ shapes in total.
+
+For a shape $\pi$ with $k\ge2$ leaves we define a number $\operatorname{bd}_A(\pi)$ by the following rules, where for a node $p$ we put $\kappa_A(p)=\max_F\abs{F\cap A}$ over $4$-flats ($12$ for $Z$, $10$ for $O$) if $p$ is an AND of exactly two leaves, $\kappa_A(p)=\max_H\abs{H\cap A}$ over hyperplanes ($20$ for $Z$, $16$ for $O$) if $p$ has a leaf child, and $\kappa_A(p)=\abs A$ otherwise; $r_A(j)$ is defined in Lemma~\ref{lem:restricted}.
+\begin{enumerate}[label=(R\arabic*),start=0]
+\item A leaf: $\operatorname{bd}=0$.
+\item OR root with children $\pi_1,\dots,\pi_r$: $\operatorname{bd}=\sum_j\operatorname{bd}(\pi_j)$.
+\item AND root with a leaf child: $\operatorname{bd}=r_A(k-1)$.
+\item AND root without leaf children, with a child $C$ that has no leaf children: $\operatorname{bd}=\min_C\sum_{p}\kappa_A(p)$ over such $C$ and their children $p$.
+\item AND root with exactly two children $C_1,C_2$, each with at least one leaf child: $\operatorname{bd}=\operatorname{cap}_A(k-1)$ if some $C_i$ has two or more leaf children, and otherwise $\operatorname{bd}=\sum\kappa_A(p)$ over the non-leaf children $p$ of $C_1$ and $C_2$.
+\item AND root with three children, each an OR of two leaves ($k=6$): $\operatorname{bd}=64-37=27$.
+\end{enumerate}
+For $k\le6$ an AND root without leaf children has either two children (rules R3, R4) or three children of two leaves each (rule R5), so every shape is covered.
+In all rules the value is replaced by its maximum with $\operatorname{cap}_A(k-1)$, which accounts for reducible formulas.
+
+\begin{lemma}[Soundness]\label{lem:sound}
+If $G$ is an irreducible formula of shape $\pi$ with $[G]\subseteq A$, then $\abs{[G]}\le\operatorname{bd}_A(\pi)$.
+Consequently, for $k\ge2$, $\operatorname{cap}_A(k)\le\max\{\operatorname{cap}_A(k-1),\max_\pi\operatorname{bd}_A(\pi)\}$, the inner maximum over the shapes with $k$ leaves.
+\end{lemma}
+
+\begin{proof}
+We argue by induction on the number $k$ of leaves, rule by rule.
+If $k\ge2$, then $G$ has no constant leaf.
+\begin{itemize}[leftmargin=2.8em]
+\item[(R0)] A nonconstant leaf has a hyperplane of ones, which is not contained in $A$ by Lemma~\ref{lem:ip3geom}(c); the constant $0$ has no ones.
+\item[(R1)] $[G]=\bigcup_j[G_j]$, where each child $G_j$ is irreducible with $[G_j]\subseteq A$; apply the induction hypothesis to each child.
+\item[(R2)] Let $\ell$ be the leaf child, with hyperplane of ones $H$, and let $G'$ be the AND of the other children, a formula with $k-1$ leaves.
+Then $[G]=H\cap[G']$.
+Identify $H$ with $\F_2^5$ by an affine bijection.
+Restrictions of affine functions to $H$ are affine, so the restriction of $G'$ to $H$ is a formula on $H$ with $k-1$ leaves whose set of ones is $[G]\subseteq A\cap H$; hence $\abs{[G]}\le r_A(k-1)$.
+\item[(R3)] $[G]\subseteq[C]\cap A=\bigcup_p([p]\cap A)$, the union over the children $p$ of $C$.
+If $p$ is an AND of two leaves, then $[p]$ is a $4$-flat; if $p$ has a leaf child, then $[p]$ lies in a hyperplane.
+\item[(R4)] Let $\ell_i$ be a leaf child of $C_i$, with hyperplane of ones $H_i$.
+Then $H_1\cap H_2\subseteq[C_1]\cap[C_2]=[G]\subseteq A$.
+An intersection of two hyperplanes is a hyperplane, a $4$-flat or empty, and by Lemma~\ref{lem:ip3geom}(c) only the last case is possible: $H_2=H_1^c$ and $\ell_2=\neg\ell_1$.
+If $C_1$ had two leaf children, both would equal $\neg\ell_2$, contradicting irreducibility; so in this case no irreducible $G$ exists.
+Otherwise $C_1=\ell\vee R_1$ and $C_2=\neg\ell\vee R_2$, where $R_i$ is the OR of the non-leaf children of $C_i$.
+Then
+\[
+[G]=(H\cup[R_1])\cap(H^c\cup[R_2])\subseteq[R_1]\cup[R_2],
+\]
+and we conclude as in (R3).
+\item[(R5)] Here $G=\bigwedge_{i=1}^3(\ell_{2i-1}\vee\ell_{2i})$.
+Its zero set is $\bigcup_i(H_{2i-1}^c\cap H_{2i}^c)$, a union of three $4$-flats by irreducibility, and $[G]\subseteq Z$ means that this union contains $O$.
+By Lemma~\ref{lem:triple} the union has at least $37$ points, so $\abs{[G]}\le27$.
+For $A=O$ this shape does not occur, since we only need $k\le5$.
+\end{itemize}
+For the second statement, a formula with at most $k$ leaves has fewer than $k$ leaves, or is reducible, or is irreducible with a shape with $k$ leaves.
+\end{proof}
+
+\subsection{Two finite computations}
+An \emph{isometry} of $Q$ maps hyperplanes to hyperplanes and $4$-flats to $4$-flats, preserves $Z$ and $O$, and transforms formulas into formulas of the same size.
+We use the group generated by six isometries: $(a_1,a_2)\mapsto(a_1+b_2,a_2+b_1)$; $(a_1,b_2)\mapsto(a_1+a_2,b_2+b_1)$; the exchange $a\leftrightarrow b$; the map $M$ of Proposition~\ref{prop:ip3}; the cyclic shift of the indices $1\to2\to3\to1$ in both blocks; and the transposition of the indices $1,2$ in both blocks.
+Under this group the $126$ hyperplanes form $4$ orbits and the $2604$ four-flats form $10$ orbits.
+
+\begin{lemma}[Restricted caps]\label{lem:restricted}
+Let $r_A(j)$ be the maximum of $\abs{[g]}$ over hyperplanes $H$ and formulas $g$ on $H\cong\F_2^5$ with at most $j$ leaves and $[g]\subseteq A\cap H$.
+Then $r_Z(1),\dots,r_Z(4)=0,8,12,18$ and $r_O(1),\dots,r_O(4)=0,0,4,6$; trivially $r_A(5)\le\max_H\abs{H\cap A}$, which is $20$ for $Z$ and $16$ for $O$.
+\end{lemma}
+
+\begin{proof}
+The functions on $\F_2^5$ computed by $\DMX$ formulas with at most $1,2,3,4$ leaves number $64$, $1304$, $21144$ and $462336$; they are obtained by closing the $64$ affine functions under AND and OR with additive leaf counts.
+For one hyperplane in each orbit and each $A$, the maximum over all these functions is computed directly.
+\end{proof}
+
+\begin{lemma}[Triple covers]\label{lem:triple}
+If three $4$-flats $F_1,F_2,F_3$ cover $O$, then $\abs{F_1\cup F_2\cup F_3}\ge37$, with equality for $F_i=\{a_i=b_i=1\}$.
+\end{lemma}
+
+\begin{proof}
+Each $4$-flat contains at most $10$ ones and $10+8+8<28$, so at least two of the flats contain $10$ ones.
+The minimum is found by exhaustive search: by symmetry $F_1$ is one of the $10$ orbit representatives, $F_2$ contains the first point of $O$ not covered by $F_1$, and $F_3$ contains the first point not covered by $F_1\cup F_2$.
+For the equality case, each flat $\{a_i=b_i=1\}$ contains $10$ ones and lies in $\{T_3=1\}$; the three flats cover $O$ (a point with $a_ib_i=0$ for all $i$ is a zero of $\IP_3$), and their union is $\{T_3=1\}$, whose complement has $3^3=27$ points.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:caps}}
+We have $\operatorname{cap}_A(1)=0$ by (R0).
+For $k=2,\dots,6$ (for $A=Z$) and $k=2,\dots,5$ (for $A=O$) we evaluate the rules on all shapes with $k$ leaves, using Lemmas~\ref{lem:ip3geom}, \ref{lem:restricted} and~\ref{lem:triple} and the bounds already obtained for smaller $k$.
+Table~\ref{tab:rules} lists, for each rule, the largest value it produces; by Lemma~\ref{lem:sound}, $\operatorname{cap}_A(k)$ is at most the largest entry of its row and the bound for $k-1$.
+For example, for $k=6$ and $A=Z$ the rule (R3) is needed only for $((\ell\wedge\ell)\vee(\ell\wedge\ell))\wedge(\ell\vee\ell)$, which gets $12+12$, and the complementary case of (R4) only for $(\ell\vee(\ell\wedge\ell))\wedge(\ell\vee(\ell\wedge\ell))$, which also gets $12+12$.
+The verification script enumerates the $106$ shapes and applies exactly these rules.
+Finally, the formulas in Table~\ref{tab:caps} attain all the upper bounds.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule
+& \multicolumn{6}{c}{$A=Z$} & \multicolumn{4}{c}{$A=O$}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-11}
+$k$ & (R1) & (R2) & (R3) & (R4) & (R5) & bound & (R1) & (R2) & (R4) & bound\\
+\midrule
+$2$ & $0$ & $0$ & -- & -- & -- & $0$ & $0$ & $0$ & -- & $0$\\
+$3$ & $0$ & $8$ & -- & -- & -- & $8$ & $0$ & $0$ & -- & $0$\\
+$4$ & $8$ & $12$ & -- & $8$ & -- & $12$ & $0$ & $4$ & $0$ & $4$\\
+$5$ & $12$ & $18$ & -- & $12$ & -- & $18$ & $4$ & $6$ & $4$ & $6$\\
+$6$ & $18$ & $20$ & $24$ & $24$ & $27$ & $27$ & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Largest value of each rule over the shapes with $k$ leaves (a dash: no shape uses the rule). For $A=O$ the rules (R3) and (R5) do not occur when $k\le5$.}
+\label{tab:rules}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$k$ & $\operatorname{cap}_Z(k)$ & witness with $[G]\subseteq Z$ & $\operatorname{cap}_O(k)$, witness with $[G]\subseteq O$\\
+\midrule
+$1,2$ & $0$ & -- & $0$\\
+$3$ & $8$ & $\neg a_1\wedge\neg a_2\wedge\neg a_3$ & $0$\\
+$4$ & $12$ & $\neg b_3\wedge\neg a_1\wedge(\neg a_2\vee\neg b_2)$ & $4$,\ \ $a_1\wedge b_1\wedge\neg a_2\wedge\neg a_3$\\
+$5$ & $18$ & $\neg b_3\wedge(\neg a_1\vee\neg b_1)\wedge(\neg a_2\vee\neg b_2)$ & $6$,\ \ $\neg b_3\wedge a_1\wedge b_1\wedge(\neg a_2\vee\neg b_2)$\\
+$6$ & $27$ & $\bigwedge_{i=1}^3(\neg a_i\vee\neg b_i)$ & --\\
+\bottomrule
+\end{tabular}
+\caption{Exact covering numbers of $\IP_3$ and formulas attaining them.}
+\label{tab:caps}
+\end{table}
+
+The margin in Corollary~\ref{cor:ip3} is one point: $\operatorname{cap}_Z(3)+\operatorname{cap}_Z(6)=35<36$.
+
+\section{Parity Karchmer--Wigderson rectangles}\label{sec:census}
+
+\subsection{Separating rectangles}
+Let $H\colon\F_2^n\to\{0,1\}$ be nonconstant, with set of ones $O_H$, set of zeros $Z_H$ and $N_1=\abs{O_H}$.
+For $v\ne0$ and $b\in\F_2$ let $o_b(v)$ and $z_b(v)$ be the numbers of ones and of zeros of $H$ in the half-space $\{x:\ip vx=b\}$.
+A rectangle $S\times T\subseteq O_H\times Z_H$ is \emph{separated} by $v$ if $\ip vx\ne\ip vy$ for all $(x,y)\in S\times T$.
+If $S$ meets both half-spaces then $T$ is empty, so the largest rectangle separated by $v$ has
+\[
+R_H(v)=\max\{o_0(v)\,z_1(v),\ o_1(v)\,z_0(v)\}
+\]
+pairs.
+
+\begin{lemma}[Parity Karchmer--Wigderson]\label{lem:pkw}
+If a $\DMX$ formula with $s$ leaves computes $H$, then $O_H\times Z_H$ is the disjoint union of at most $s$ rectangles, each separated by a nonzero parity.
+Consequently $s\ge\abs{O_H}\abs{Z_H}/\max_{v\ne0}R_H(v)$.
+\end{lemma}
+
+\begin{proof}
+Given $(x,y)\in O_H\times Z_H$, walk down from the root, keeping the invariant that the current subformula $G$ satisfies $G(x)=1$ and $G(y)=0$.
+At an AND gate all children equal $1$ at $x$, and we move to the first child that vanishes at $y$; at an OR gate all children vanish at $y$, and we move to the first child that equals $1$ at $x$.
+The walk ends at a leaf $\ell(z)=\ip vz+c$ with $\ell(x)=1$ and $\ell(y)=0$, so $v\ne0$ and $\ip vx\ne\ip vy$.
+The choices at AND gates depend only on $y$ and those at OR gates only on $x$, so the pairs that end at a fixed leaf form a rectangle, separated by the parity of that leaf.
+\end{proof}
+
+Write $F_H(v)=\sum_{x\in O_H}(-1)^{\ip vx}=o_0(v)-o_1(v)$.
+Since each half-space has $2^{n-1}$ points, $z_b=2^{n-1}-o_b$, and
+\begin{equation}\label{eq:Rv}
+R_H(v)=2^{n-1}\max\{o_0,o_1\}-o_0o_1=2^{n-2}\bigl(N_1+\abs{F_H(v)}\bigr)-\tfrac14\bigl(N_1^2-F_H(v)^2\bigr),
+\end{equation}
+which for fixed $N_1$ is an increasing function of $\abs{F_H(v)}$.
+Replacing $H$ by $\neg H$ exchanges ones and zeros and leaves every $R_H(v)$ unchanged.
+
+\begin{proposition}[Bent gadgets]\label{prop:bentrect}
+Let $m\ge1$, $q=4^{m-1}$ and $s=2^{m-1}$.
+For every $v\ne0$ the two half-spaces $\{\ip vx=0\}$ and $\{\ip vx=1\}$ contain $q-s$ and $q$ ones of $\IP_m$, in an order that depends on $v$, and
+\[
+\frac{R_{\IP_m}(v)}{\abs{O_m}\,\abs{Z_m}}=\frac{s(s+1)}{4^m-1}=\frac14+\frac{2^{m+1}+1}{4(4^m-1)} .
+\]
+These fractions equal $\frac23,\frac25,\frac{20}{63},\frac{24}{85}$ for $m=1,2,3,4$ and decrease to $\frac14$.
+\end{proposition}
+
+\begin{proof}
+Since $\mathbf 1_{O_m}=\frac12\bigl(1-(-1)^{\IP_m}\bigr)$ and $\sum_x(-1)^{\ip vx}=0$, we get $F(v)=-\frac12W(v)=-s(-1)^{\IP_m(v)}$ with $W(v)=2^m(-1)^{\IP_m(v)}$ as in Section~\ref{sec:exact}.
+Hence $\{o_0,o_1\}=\{\frac12(N_1-s),\frac12(N_1+s)\}=\{q-s,q\}$, because $N_1=2q-s$, and the sign $(-1)^{\IP_m(v)}$ decides which half-space receives $q$ ones.
+By~\eqref{eq:Rv} with $2^{n-2}=q$ we get $R(v)=2q^2-\frac14\bigl((2q-s)^2-s^2\bigr)=q(q+s)$.
+Since $q=s^2$ and $4s^2=4^m$, we have $\abs{O_m}\abs{Z_m}=(2q-s)(2q+s)=s^2(4^m-1)$, and the ratio is $s(s+1)/(4^m-1)$.
+The second form follows from $s(s+1)/(4s^2-1)-\frac14=(4s+1)/(4(4s^2-1))$, and $(4s+1)/(4s^2-1)$ decreases in $s$.
+\end{proof}
+
+Thus for bent functions Lemma~\ref{lem:pkw} gives fewer than four leaves.
+Its interest lies elsewhere: a composition argument in the spirit of~\cite{KRW95,KW90} would try to show that a protocol for a composed function must essentially solve one gadget, and a first test of this intuition is whether the largest separating rectangle of a composed function is always attained by a parity that reads a single gadget.
+
+\subsection{Compositions with $\IP_2$}
+Let $X\colon\{0,1\}^3\to\{0,1\}$ and $H_X(y)=X\bigl(\IP_2(y^{(0)}),\IP_2(y^{(1)}),\IP_2(y^{(2)})\bigr)$ with blocks $y^{(i)}\in\F_2^4$, as in Theorem~\ref{thm:census}.
+For a parity $v=(v^{(0)},v^{(1)},v^{(2)})\ne0$ let $T(v)=\{i:v^{(i)}\ne0\}$.
+We call $v$ \emph{local} if $\abs{T(v)}=1$ (there are $3\cdot15=45$ such parities) and \emph{cross-gadget} otherwise ($4050$ parities).
+Let $p=\Pr[\IP_2=1]=\frac38$, let $\tilde X$ be the multilinear extension of $X$, and for $T\subseteq\{0,1,2\}$ let $\partial_T\tilde X$ denote the mixed partial derivative of $\tilde X$ in the variables of $T$, evaluated at $(p,p,p)$.
+
+\begin{lemma}[Block factorization]\label{lem:blockfac}
+For $u\in\F_2^4$ and $b\in\F_2$ let $A(b;u)=\sum_{y\in\F_2^4:\ \IP_2(y)=b}(-1)^{\ip uy}$.
+Then $A(0;0)=10$, $A(1;0)=6$, and $A(b;u)=2(-1)^{b+\IP_2(u)}$ for $u\ne0$.
+Moreover $\abs{O_{H_X}}=4096\,\tilde X(p,p,p)$ and, writing $\sigma_i=(-1)^{\IP_2(v^{(i)})}$,
+\[
+F_{H_X}(v)=4096\,\partial_{T(v)}\tilde X\prod_{i\in T(v)}\Bigl(-\frac{\sigma_i}{8}\Bigr),
+\qquad\text{so}\qquad
+\abs{F_{H_X}(v)}=\frac{4096}{8^{\abs{T(v)}}}\,\bigl\lvert\partial_{T(v)}\tilde X\bigr\rvert
+\]
+depends only on the set $T(v)$ of blocks that $v$ reads.
+\end{lemma}
+
+\begin{proof}
+For $u\ne0$ the proof of Proposition~\ref{prop:bentrect} with $m=2$ gives $A(1;u)=-2(-1)^{\IP_2(u)}$, and $A(0;u)=-A(1;u)$ because $\sum_y(-1)^{\ip uy}=0$.
+Expanding the character over the three blocks,
+\[
+F_{H_X}(v)=\sum_{g\in\{0,1\}^3}X(g)\prod_{i=0}^{2}A\bigl(g_i;v^{(i)}\bigr).
+\]
+For $i\notin T=T(v)$ the factor is $A(g_i;0)=16\,p^{g_i}(1-p)^{1-g_i}$, and for $i\in T$ it is $2\sigma_i(-1)^{g_i}$.
+Summing over $g_T$ with the signs $(-1)^{\sum_{i\in T}g_i}$ gives $(-1)^{\abs T}$ times the finite difference $\Delta_TX$ of $X$ in the coordinates of $T$, and summing over $g_{-T}$ with the weights $16^{3-\abs T}\prod_{i\notin T}p^{g_i}(1-p)^{1-g_i}$ evaluates the multilinear function $\Delta_T\tilde X$ at $p$.
+For a multilinear polynomial the finite difference in the variables of $T$ equals the mixed partial derivative, so
+\[
+F_{H_X}(v)=16^{3-\abs T}\,2^{\abs T}(-1)^{\abs T}\prod_{i\in T}\sigma_i\cdot\partial_T\tilde X=4096\,\partial_T\tilde X\prod_{i\in T}\Bigl(-\frac{\sigma_i}{8}\Bigr).
+\]
+The case $T=\emptyset$ gives $\abs{O_{H_X}}=4096\,\tilde X(p,p,p)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:census}]
+For a fixed $X$ the number $N_1$ of ones of $H_X$ is common to both sides, so by~\eqref{eq:Rv} comparing the largest local and cross-gadget rectangles amounts to comparing the largest values of $\abs{F_{H_X}(v)}$ on the two sides.
+By Lemma~\ref{lem:blockfac}, after division by $64$ these are
+\[
+D_{\mathrm{loc}}(X)=8\max_i\abs{\partial_{\{i\}}\tilde X}
+\qquad\text{and}\qquad
+D_{\mathrm{cross}}(X)=\max\Bigl\{\max_{i<j}\abs{\partial_{\{i,j\}}\tilde X},\ \tfrac18\abs{\partial_{\{0,1,2\}}\tilde X}\Bigr\}.
+\]
+These are explicit rationals.
+Evaluating them for the $254$ nonconstant $X$ gives $D_{\mathrm{loc}}>D_{\mathrm{cross}}$ for $244$ functions, equality for $8$ functions, and $D_{\mathrm{loc}}<D_{\mathrm{cross}}$ for exactly two.
+The ties are the eight affine functions $g_i\oplus g_j$, $g_0\oplus g_1\oplus g_2$ and their negations; for instance $X=g_0\oplus g_1$ has $\abs{\partial_{\{0\}}\tilde X}=1-2p=\frac14$ and $\abs{\partial_{\{0,1\}}\tilde X}=2$, so $D_{\mathrm{loc}}=D_{\mathrm{cross}}=2$.
+The two exceptions are $\EXA(g)=[g_0+g_1+g_2=1]$ and its negation.
+For $\EXA$,
+\[
+\tilde X=\sum_ig_i-2\sum_{i<j}g_ig_j+3g_0g_1g_2,\qquad
+\partial_{\{i\}}\tilde X=(1-p)(1-3p)=-\tfrac5{64},\qquad
+\partial_{\{i,j\}}\tilde X=3p-2=-\tfrac78,
+\]
+$\partial_{\{0,1,2\}}\tilde X=3$ and $\tilde X(p,p,p)=3p(1-p)^2=\frac{225}{512}$.
+Hence $N_1=1800$, and the parities reading one, two and three blocks have $\abs{F}=40$, $56$ and $24$.
+By~\eqref{eq:Rv} with $2^{n-2}=1024$, the largest local rectangle has $1024\cdot1840-\frac14(1800^2-40^2)=1{,}074{,}560$ pairs and the largest cross-gadget rectangle has $1024\cdot1856-\frac14(1800^2-56^2)=1{,}091{,}328$ pairs; the ratio is $8526/8395$.
+The negation has the same rectangles.
+The verification script evaluates the formula of Lemma~\ref{lem:blockfac} for every class of parities and, independently, the full $4096$-point Walsh--Hadamard transform of each of the $254$ functions $H_X$, that is, all $254\times4095$ pairs $(X,v)$, and both computations give the stated counts.
+\end{proof}
+
+\begin{remark}[The mechanism]
+For $\EXA$ the single-block weight is governed by the first derivative $(1-p)(1-3p)$, which vanishes at $p=\frac13$; the gadget bias $p=\frac38$ is close to $\frac13$, so $8\abs{\partial_{\{i\}}\tilde X}=\frac58$ falls below the second derivative $\abs{\partial_{\{i,j\}}\tilde X}=\frac78$, although the latter is discounted by an extra factor $\frac18$ in $F$.
+In Fourier terms, the degree-one part of the expansion of $\EXA$ around the bias of the gadget almost cancels.
+A composition argument for parity leaves must therefore cope with outer functions whose best separating parities mix gadgets.
+\end{remark}
+
+\begin{remark}[Composition with raw outer formulas]\label{rem:raw}
+Substituting formulas for a gadget $g$ and its negation into a De Morgan formula with literal leaves for $X$ gives $\Lx(X\circ g)\le\LDM(X)\,\Lx(g)$.
+An exhaustive computation over all $256$ functions of three variables gives the distribution of $\LDM$: the sizes $0,1,2,3,4,5,6,8,10$ occur $2,6,24,64,30,80,32,16,2$ times, the maximum $10$ is attained only by $\mathrm{XOR}_3$ and its negation, $\LDM(\mathrm{XOR}_2)=4$ and $\LDM((g_0\oplus g_1)\wedge g_2)=5$.
+Formulas over affine parities beat this substitution:
+\[
+\begin{aligned}
+\Lx(\IP_2)&\le6<8=4\cdot2, &\qquad \Lx(\IP_4)&\le23<24=4\cdot6,\\
+\Lx(\IP_3)&\le12<20=10\cdot2, & \Lx(\IP_6)&\le48<60=10\cdot6,
+\end{aligned}
+\]
+and $\Lx\bigl(((g_0\oplus g_1)\wedge g_2)\circ\IP_2\bigr)\le29<30=5\cdot6$, where $\IP_{2k}=\mathrm{XOR}_2\circ\IP_k$, $\IP_{3k}=\mathrm{XOR}_3\circ\IP_k$, the exact values $\Lx(\IP_1)=2$ and $\Lx(\IP_2)=6$ come from Theorem~\ref{thm:ip2}, and the $29$-leaf formula is the AND of the $23$-leaf formula for $\IP_4$ on the first two blocks with the $6$-leaf formula for $\IP_2$ on the third.
+The smallest ratio is $12/20=3/5$, so an inequality $\Lx(X\circ g)\ge c\,\LDM(X)\,\Lx(g)$ can hold only with $c\le\frac35$.
+These comparisons are relative to the raw size $\LDM(X)$ of the outer function.
+Measured in $\DMX$ itself, $\mathrm{XOR}_2$ and $\mathrm{XOR}_3$ are single leaves and $(g_0\oplus g_1)\wedge g_2$ has two leaves, the products $\Lx(X)\Lx(g)$ are $2,2,6,6,12$, all below the composed sizes, and no composition inequality stated within the single model is contradicted.
+\end{remark}
+
+\section{The verification script}\label{sec:verify}
+The accompanying script \texttt{verify.py} uses only the Python standard library.
+All arithmetic is exact: integers, rationals (\texttt{fractions.Fraction}) and bit operations over $\F_2$.
+Before any check, the script parses its own source and stops if it finds a floating-point literal, a true division, or a call to \texttt{float}, \texttt{round}, \texttt{pow} or a floating-point library function.
+It runs in a few seconds, performs more than $21{,}000$ exact checks, and exits with status $0$ exactly when all of them pass.
+It uses fixed random seeds, so every run is reproducible.
+Its coverage, by section, is as follows.
+\begin{description}[leftmargin=1.5em,font=\normalfont\itshape]
+\item[Sections~\ref{sec:graph}--\ref{sec:rank}.] On $24$ formulas (literal, affine and AND leaves; random, caterpillar and balanced shapes; $\eta\in\{1,\frac12,\frac14,\frac18\}$), in rational coordinates: $\tilde R^2=I$, the projection identities, rank one of every subtree cut, Collatz--Wielandt certificates for $\norm{\abs R}\le K_s$, both witnesses with their energy bounds, the location of the averaged returns, $\abs{p-f}\le\eta$ at every input, the path expansion for $j\le4$, and the exact one-leaf value $\frac7{15}K_1$.
+\item[Section~\ref{sec:sparse}.] The expansion of $\abs x^{-1}$, the tail estimate with $(81/17)^g\le5^g$, the rational product bound $1+\frac\eta3$, character inversion, and the counting of sparse gates.
+\item[Section~\ref{sec:logstar}.] The formal series ($\mathcal N(J)\le81/17<5$, truncation error below $\frac1{16}$) and the constants of the iteration ($2(k+2)^2\le2^k$ for $k\ge10$, $(13/12)^2<2$, and the splitting count $(2/3)^{2k}(s+1)<1$).
+\item[Section~\ref{sec:delayed}.] The delayed walk (orthogonality, energies, condition~\eqref{eq:cond10}, path weights at most $4\cdot2^{Ht}$) and the sign norm at most $2^t$ of parity subtrees with $t$ nonlinear gates.
+\item[Section~\ref{sec:targets}.] The Fourier coefficients of $\IP_n$, the order of $2$ modulo $3^{q+1}$ for $q<25$, irreducibility for $q\le2$, the Fourier bound for $G$ over $\F_{64}$, and the streaming evaluation of $G_N$.
+\item[Section~\ref{sec:ipupper}.] All formulas evaluated on all inputs, the isometry property of $M$, $M_2$ and $M_3$, the covering counts, and the leaf counts of the recursion.
+\item[Section~\ref{sec:exact}.] Bentness, the flat counts, and exhaustive formula enumeration for $\IP_2$ (no formula with $5$ leaves; $8$ leaves needed with literal or block-local leaves).
+\item[Section~\ref{sec:ip3}.] Hyperplane types, the $2604$ four-flats, the orbits, the restricted caps over all $462{,}336$ functions of size at most $4$ on $\F_2^5$, the triple-cover minimum $37$, the $106$ shapes with the rules (R0)--(R5), the witnesses, and all root splits.
+\item[Section~\ref{sec:census}.] The bent rectangle fractions for $m\le4$ and the closed form for $m<60$, the block factorization against brute-force transforms, the census by classes and by direct transforms, the values for $\EXA$, the raw De Morgan sizes of all three-variable functions, and the composed formulas.
+\end{description}
+
+\section*{Acknowledgments and Provenance}
+This work grew out of a collaborative workflow in which discovery, formalization and independent cold-start adversarial verification were carried out by different AI models under the author's direction.
+GPT-6.3-Astra discovered the conjugate reflection walk and the lower bound $N^2\cdot2^{-O(1+\log^*N)}$ of Part~I.
+Gemini~4~Neon found the record $6$-, $12$- and $23$-leaf formulas for $\IP_2$, $\IP_3$ and $\IP_4$, the topology induction behind $10\le\Lx(\IP_3)\le12$, and, by an exhaustive Walsh--Hadamard census, the exceptional role of $\EXA$.
+Claude Opus~5.5 carried out the cold-start adversarial verification: it re-derived the conjugate-walk proof in exact rational arithmetic, re-ran the induction over all $106$ binary AND/OR topologies, and recomputed the $254\times4{,}095$ census; it also assembled this exposition and the verification script.
+The audits led to several corrections that are incorporated here: constants observed on test instances are reported as measurements and not as bounds (Remark~\ref{rem:slack}), bent splits are stated as unordered, the $\frac32m^2$ recursion is restricted to $m=2^t$, and comparisons with naive composition are stated relative to the raw outer size (Remark~\ref{rem:raw}).
+All proofs in this paper are self-contained and rely on no external 2026 preprint, and every finite computation and exact rational inequality is checked by the accompanying zero-float script \texttt{verify.py}.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACRSZ10}
+A.~Ambainis, A.~M. Childs, B.~W. Reichardt, R.~{\v{S}}palek and S.~Zhang.
+\newblock Any {AND-OR} formula of size $N$ can be evaluated in time $N^{1/2+o(1)}$ on a quantum computer.
+\newblock \emph{SIAM J. Comput.}, 39(6):2513--2530, 2010. Preliminary version in FOCS 2007.
+
+\bibitem{Andreev87}
+A.~E. Andreev.
+\newblock On a method for obtaining more than quadratic effective lower bounds for the complexity of $\pi$-schemes.
+\newblock \emph{Moscow Univ. Math. Bull.}, 42(1):63--66, 1987.
+
+\bibitem{Collatz42}
+L.~Collatz.
+\newblock Einschlie{\ss}ungssatz f{\"u}r die charakteristischen Zahlen von Matrizen.
+\newblock \emph{Math. Z.}, 48:221--226, 1942.
+
+\bibitem{FGG08}
+E.~Farhi, J.~Goldstone and S.~Gutmann.
+\newblock A quantum algorithm for the {Hamiltonian NAND} tree.
+\newblock \emph{Theory Comput.}, 4:169--190, 2008.
+
+\bibitem{Hastad98}
+J.~H{\aa}stad.
+\newblock The shrinkage exponent of de {Morgan} formulas is $2$.
+\newblock \emph{SIAM J. Comput.}, 27(1):48--64, 1998.
+
+\bibitem{KKLMO20}
+V.~Kabanets, S.~Koroth, Z.~Lu, D.~Myrisiotis and I.~C. Oliveira.
+\newblock Algorithms and lower bounds for de {Morgan} formulas of low-communication leaf gates.
+\newblock In \emph{Proc. 35th Computational Complexity Conference (CCC)}, LIPIcs 169, pages 15:1--15:41, 2020.
+
+\bibitem{KRW95}
+M.~Karchmer, R.~Raz and A.~Wigderson.
+\newblock Super-logarithmic depth lower bounds via the direct sum in communication complexity.
+\newblock \emph{Comput. Complexity}, 5(3--4):191--204, 1995.
+
+\bibitem{KW90}
+M.~Karchmer and A.~Wigderson.
+\newblock Monotone circuits for connectivity require super-logarithmic depth.
+\newblock \emph{SIAM J. Discrete Math.}, 3(2):255--265, 1990.
+
+\bibitem{Khrapchenko71}
+V.~M. Khrapchenko.
+\newblock Complexity of the realization of a linear function in the class of $\Pi$-circuits.
+\newblock \emph{Math. Notes Acad. Sci. USSR}, 9(1):21--23, 1971.
+
+\bibitem{Nechiporuk66}
+{\`E}.~I. Nechiporuk.
+\newblock On a {Boolean} function.
+\newblock \emph{Soviet Math. Dokl.}, 7(4):999--1000, 1966.
+
+\bibitem{OEIS}
+OEIS Foundation Inc.
+\newblock The On-Line Encyclopedia of Integer Sequences, sequence A000669 (series-reduced planted trees with $n$ leaves).
+\newblock \url{https://oeis.org/A000669}.
+
+\bibitem{Reichardt11}
+B.~W. Reichardt.
+\newblock Reflections for quantum query algorithms.
+\newblock In \emph{Proc. 22nd ACM-SIAM Symposium on Discrete Algorithms (SODA)}, pages 560--569, 2011.
+
+\bibitem{Rothaus76}
+O.~S. Rothaus.
+\newblock On ``bent'' functions.
+\newblock \emph{J. Combin. Theory Ser. A}, 20(3):300--305, 1976.
+
+\bibitem{Tal14}
+A.~Tal.
+\newblock Shrinkage of de {Morgan} formulae by spectral techniques.
+\newblock In \emph{Proc. 55th IEEE Symposium on Foundations of Computer Science (FOCS)}, pages 551--560, 2014.
+
+\bibitem{Tal16}
+A.~Tal.
+\newblock The bipartite formula complexity of inner-product is quadratic.
+\newblock \emph{Electronic Colloquium on Computational Complexity (ECCC)}, TR16-181, 2016.
+
+\bibitem{Tal17}
+A.~Tal.
+\newblock Formula lower bounds via the quantum method.
+\newblock In \emph{Proc. 49th ACM Symposium on Theory of Computing (STOC)}, pages 1256--1268, 2017.
+
+\bibitem{Wielandt50}
+H.~Wielandt.
+\newblock Unzerlegbare, nicht negative {Matrizen}.
+\newblock \emph{Math. Z.}, 52:642--648, 1950.
+
+\end{thebibliography}
+
+\end{document}

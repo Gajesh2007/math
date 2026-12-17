@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Run all standalone zero-float verification scripts in Gajesh2007/math."""
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+PAPERS = [
+    "01-real-threshold-formulas",
+    "02-circuitsat-beyond-3n-and-and-depth-sharpsat",
+    "03-3cnf-fixed-wire-compiler",
+    "04-depth4-mixed-circuits",
+    "05-demorgan-xor-formulas",
+]
+
+
+def main() -> int:
+    root = Path(__file__).resolve().parent
+    t0 = time.monotonic()
+    for name in PAPERS:
+        paper_dir = root / name
+        script = paper_dir / "verify.py"
+        if not script.is_file():
+            print(f"[MISSING] {script}", file=sys.stderr)
+            return 1
+        print(f"\n==================== {name} ====================")
+        s0 = time.monotonic()
+        res = subprocess.run(
+            [sys.executable, "-B", "-W", "error", "verify.py"],
+            cwd=str(paper_dir),
+            check=False,
+        )
+        dt = time.monotonic() - s0
+        if res.returncode != 0:
+            print(f"[FAIL] {name} exited with {res.returncode} ({dt:.2f}s)", file=sys.stderr)
+            return res.returncode
+        print(f"[PASS] {name} ({dt:.2f}s)")
+    total = time.monotonic() - t0
+    print(f"\nALL {len(PAPERS)}/{len(PAPERS)} VERIFICATION SUITES PASSED ({total:.2f}s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
