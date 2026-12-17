@@ -1,0 +1,1677 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\FF}{\mathbb{F}_2}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Inf}{Inf}
+\DeclareMathOperator{\polylog}{polylog}
+\newcommand{\Lsp}{\mathsf{L}}
+\newcommand{\DMX}{\mathrm{DM}\circ\mathrm{XOR}_{\le w}}
+\newcommand{\THX}{\mathrm{THR}\circ\mathrm{XOR}_{\le w}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\title{Superlinear Lower Bounds and Sharp Barriers for Square-Zero Polynomial Systems, Depth-Free Bilinear Circuits, and Formulas over Small Parities}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study three restricted models of Boolean computation over $\FF$ and prove matching upper bounds and barriers alongside the lower bounds.
+
+\emph{Square-zero ideals at bounded AND-depth.} For every logspace-computable schedule $d=d(N)$ with $D=2^d=o(N)$ we construct a language in $\Lsp$ (deterministic logarithmic space) that requires and admits $\Theta(N^2/D)$ binary gates at AND-depth $d$. The lower bound counts only bottom AND gates; affine gates are free. It holds on every affine restriction of codimension $\lfloor N/131072\rfloor$, survives any additive perturbation of degree below $D$, and survives an arbitrary-depth nonlinear prefix within the same budget. The resulting bounds are $\Theta(N^{3/2})$, $\Theta(N^{1+1/96})$ and $\Theta(N\log^6N)$ at AND-depths $\lfloor\frac12\log_2N\rfloor$, $\lfloor\frac{95}{96}\lfloor\log_2N\rfloor\rfloor$ and $\log_2N-6\log_2\log_2N+O(1)$. A variant tolerates prefixes and restrictions of size $\beta N$ for any fixed $\beta<1/5$.
+
+\emph{Barriers for the method.} We show where pure square-zero counting stops:
+\begin{itemize}[nosep]
+\item a single nonuniform dictionary of $O(N^2/D)$ products of affine forms serves every function of degree at most $D$, and costs $O(N^2/D)$ binary gates to prepare;
+\item a forest of at most $N-1$ AND gates passes a whole hierarchy of homogeneous square-zero ideal tests at AND-depth $\lfloor\log_2N\rfloor+1$;
+\item an explicit linear-size function in $\Lsp$ has binary rank $2^{\Omega(N)}$ on every large rectangle, even after perturbation.
+\end{itemize}
+
+\emph{Data multipliers and separators.} For circuits analysed through control coefficients, we prove a depth-free and separator-free tradeoff in which every product term may carry an arbitrary data multiplier of unbounded degree. Under constant per-gate decomposition budgets it yields $\Omega(N^{4/3})$ and $\Omega(N^2)$ lower bounds. Feature/tap presentations require $\Omega(N^{2-2/t})$ gates. For circuits of unbounded internal degree whose gate graph has hereditary separators, we prove $\Omega(N\log^2N)$ and $\Omega(N\log N)$ lower bounds.
+
+\emph{Formulas over small parities.}
+\begin{itemize}[nosep]
+\item De Morgan formulas whose leaves are parities of weight at most $w$ need $\Omega_\varepsilon(N^{3-\varepsilon}/w^{2-\varepsilon/2})$ leaves for Andreev's function, for $w$ up to nearly $N/\log N$. This exceeds $N^2$ whenever $w\le N^{1/2-\delta}$ and $\varepsilon<\delta$.
+\item Full-basis formulas with at most $r$ XOR gates on every root-to-leaf path need $\Omega_\varepsilon(N^{3-\varepsilon}/2^r)$ leaves.
+\item Threshold formulas of arbitrary depth over parities of weight $w$ need $\Omega(N^2/(w\log^2N))$ leaves. The proof uses a corrected count of unbounded fan-in threshold formulas.
+\end{itemize}
+
+The finite and numerical certificates in the paper are checked by an exact verifier that uses no floating-point arithmetic.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+Superlinear lower bounds for explicit functions against unrestricted Boolean circuits remain out of reach. A natural way to make progress is to isolate a structural resource and prove bounds that are \emph{tight} for that resource. Equally, one wants to prove \emph{barriers} that show exactly where a method stops. This paper does both for three families of models.
+
+\paragraph{Polynomials with square-zero relations.} An $\FF$-circuit of AND-depth $d$ computes a polynomial of degree at most $D=2^d$. Cutting the circuit just above its first nonlinear layer writes the output as a polynomial of degree at most $D/2$ in the raw inputs and in the \emph{bottom features}, which are products of two affine forms. If the target has degree exactly $D$, its top-degree part can be computed in the \emph{square-zero algebra}
+\[\cE=\FF[X_1,\dots,X_v]/(X_1^2,\dots,X_v^2),\]
+because a Boolean repetition can only lower the degree. There the coefficient rows of the target are forced into the ideal generated by the pure quadratic parts of the features. Every positive-degree element of $\cE$ squares to zero in characteristic two. This yields the Hilbert-series inequality
+\[(1+\tau^2)^{-R}\ \le\ H_{\cE/\cI}(\tau)/H_{\cE}(\tau)\qquad(\tau>0)\]
+for an ideal $\cI$ with $R$ quadratic generators. A family of independent leading monomials bounds the quotient from above. Together these count $R$ (Section~\ref{sec:toolkit}). We call this the \emph{square-zero $E/I$ method}.
+
+\paragraph{Main results.} Table~\ref{tab:results} summarises the theorems. All of them are proved completely below. The only external ingredients are classical published theorems, each stated with a reference where it is used. The remaining parts of the paper are organised as follows.
+\begin{itemize}[leftmargin=*]
+\item Section~\ref{sec:windows}: tight bounded-AND-depth bounds and the large-prefix variant.
+\item Section~\ref{sec:barriers}: the three barriers.
+\item Section~\ref{sec:multipliers}: depth-free bounds with absorbed data multipliers, the feature/tap bound, and a one-hot obstruction.
+\item Section~\ref{sec:separators}: lower bounds under hereditary gate separators.
+\item Section~\ref{sec:formulas}: formulas over parities.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.43\textwidth}p{0.29\textwidth}p{0.2\textwidth}@{}}
+\toprule
+Model & Bound & Where \\
+\midrule
+AND-depth $d$, $D=2^d=o(N)$; bottom ANDs; affine gates free; restrictions and prefixes of size $N/131072$; perturbations of degree $<D$ & $\Theta(N^2/D)$ binary gates (tight) & Thm.~\ref{thm:main} \\
+{\raggedright the schedules $d=\frac12\log_2N$, $\frac{95}{96}\log_2N$, $\log_2N-6\log_2\log_2N$\par} & {\raggedright $\Theta(N^{3/2})$, $\Theta(N^{1+1/96})$, $\Theta(N\log^6N)$\par} & Cor.~\ref{cor:schedules}\\
+same, with restrictions and prefixes of size $\beta N$, $\beta<1/5$ & $\Theta_\beta(N^2/D)$ bottom ANDs & Thm.~\ref{thm:prefix}\\
+\addlinespace
+universal dictionary for all degree-$\le D$ functions & $\Theta(N^2/D)$; $O(N)$ at $D=\Theta(N)$ & Thm.~\ref{thm:universal}\\
+all homogeneous ideal tests at AND-depth $\lfloor\log_2N\rfloor+1$ & passed by $\le N-1$ gates & Thm.~\ref{thm:forest}\\
+linear-size function with robust high rank & $\log\rank\ge\frac D2\log_2\frac ND-O(D)$ & Thm.~\ref{thm:rank}\\
+\addlinespace
+control-coefficient presentations with data multipliers & $\Omega(N^{4/3})$ ($t=3$), $\Omega(N^2)$ ($t=4$) & Thm.~\ref{thm:absorb}, Cor.~\ref{cor:absorb}\\
+feature/tap presentations & $\Omega_t(N^{2-2/t})$ & Thm.~\ref{thm:peel}\\
+hereditary gate separators, any internal degree & $\Omega(N\log^2N)$; $\Omega(N\log N)$ dense & Thm.~\ref{thm:sep}\\
+\addlinespace
+De Morgan over parities of weight $\le w$ & $\Omega_\varepsilon(N^{3-\varepsilon}/w^{2-\varepsilon/2})$ & Thm.~\ref{thm:andreev-dm}\\
+full-basis formulas, XOR-depth $r$ & $\Omega_\varepsilon(N^{3-\varepsilon}/(2^rw^{2-\varepsilon/2}))$ & Cor.~\ref{cor:xordepth}\\
+threshold formulas over parities, any depth & $\Omega(N^2/(w\log^2N))$ & Thm.~\ref{thm:thr}\\
+\bottomrule
+\end{tabular}
+\caption{Summary of results. Unless stated otherwise, the hard functions are explicit languages in $\Lsp$.}
+\label{tab:results}
+\end{table}
+
+\paragraph{Tight square-zero bounds (Section~\ref{sec:windows}).} The hard language is built from \emph{shifted windows}. There are $2k$ copies. Each copy has $2m$ leaf pairs on a cycle and $m$ center pairs. A choice of center $g$ selects $b$ leaves from each of the consecutive windows $W_b(g)$ of length $2b$, for $b=1,2,4,\dots,m/2$. A third suffix bit at each selected leaf records the center: the bits sum to $g$. This encoding has three consequences.
+\begin{itemize}[leftmargin=*]
+\item \emph{A single affine parametrization isolates every choice simultaneously.} This uses increasing-weight sections and surjective pairings.
+\item \emph{Every coefficient row lies in the ideal generated by the bottom features.} This uses a folding lemma that controls Boolean repetitions.
+\item \emph{The target has a circuit of the same order $O(N^2/D)$, counting all binary gates.} Window products are accumulated progressively.
+\end{itemize}
+The lower bound is robust: it allows affine restrictions, perturbations of degree below $D$, and arbitrary-depth prefixes, all within the stated budget.
+
+\paragraph{Barriers (Section~\ref{sec:barriers}).}
+\begin{itemize}[leftmargin=*]
+\item A random sparse graph on redundant affine labels, combined with Hall's theorem, shows that $O(N^2/D)$ products of affine forms generate \emph{every} polynomial of degree at most $D$. So bottom-layer counting can never exceed $O(N^2/D)$, which is $O(N)$ at $D=\Theta(N)$.
+\item A forest of products, with ``holes'' at bit-reversed leaves, passes all homogeneous ideal tests of every layer at once with at most $N-1$ gates.
+\item An explicit function that is a symmetric function of block symmetric functions has binary rank $2^{\Omega(D\log(N/D))}$ on every large rectangle, robust to perturbations of degree below $D$, yet it has linear size.
+\end{itemize}
+
+\paragraph{Multipliers and separators (Sections~\ref{sec:multipliers}--\ref{sec:separators}).} Write a control-coefficient row of a cubic target as a combination of arbitrary data functions times low-degree residuals. Multiplying disjoint rows and counting standard monomials on a dense data set then charges each function by a weight. No degree bound on the functions is needed, because Boolean idempotence merges repeated factors. The method applies to every circuit through the back-substitution identity of Section~\ref{sec:multipliers}. For separators we combine repeated Cauchy--Schwarz with Moore determinants. The result is an exponential correlation bound against circuits whose gate graphs have hereditary separators. It holds even with free dense affine observations at every pin.
+
+\paragraph{Formulas over parities (Section~\ref{sec:formulas}).} A De Morgan formula over parities of weight at most $w$ is analysed through its \emph{leaf signals}. The published $O(\sqrt s)$ approximate-degree bound for formulas gives a sup-norm approximation in the leaves. Substituting parities multiplies the degree by at most $w$. This yields a Fourier tail, and from it a shrinkage exponent $2-2/(k+1)$ for every fixed $k$, with an $O(w)$-dependence on the parity weight. Andreev's counting argument then gives the stated bounds. For threshold formulas, a row-wise restriction keeps each leaf alive with probability at most $w/m$. A count of threshold formulas with unbounded fan-in finishes the argument. That count must handle Schr\"oder-type tree shapes, which exceed $4^{S'}$. We prove the bound $2^{4S'}$ for shapes and $2^{S'(3L+6)}$ overall.
+
+\paragraph{What is not claimed.} We prove no superlinear lower bound for unrestricted circuits, and no superquadratic lower bound for unrestricted formulas over parities of linear weight. Every lower bound in Sections~\ref{sec:windows}--\ref{sec:separators} is stated for the precise model in its theorem, and Section~\ref{sec:barriers} shows why the square-zero counting method alone cannot go further.
+
+%======================================================================
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Boolean polynomials.} Every function $f\colon\FF^n\to\FF$ has a unique representation as a multilinear polynomial over $\FF$ (its \emph{normal form}); $\deg f$ denotes the degree of this polynomial. For $S\subseteq[n]$ write $x_S=\prod_{i\in S}x_i$. Products of functions are computed in the Boolean ring, where $x_i^2=x_i$ (``folding''). For real-valued functions on $\{0,1\}^n$ we use the real multilinear representation and write $\deg_{\R}$; Fourier coefficients refer to the characters $\chi_S(y)=(-1)^{\sum_{i\in S}y_i}$.
+
+\paragraph{Square-zero algebras.} For a finite set of variables $V$ let
+\[\cE=\cE(V)=\FF[V]/(z^2:z\in V),\]
+graded by degree, with basis the squarefree monomials, so $\dim\cE_j=\binom{|V|}{j}$. For a graded vector space $\mathcal A$ put $H_{\mathcal A}(\tau)=\sum_j(\dim\mathcal A_j)\tau^j$. In characteristic two every homogeneous $f\in\cE$ of positive degree satisfies $f^2=0$: writing $f=\sum_Sc_Sz_S$, the cross terms of $f^2$ occur in equal pairs and $z_S^2=0$ for $S\ne\emptyset$.
+
+The following observation connects $\cE$ to Boolean functions and is used throughout. Let $f_1,\dots,f_r$ be Boolean polynomials of degrees $e_1,\dots,e_r$ and let $f_i^{\mathrm{top}}$ be the degree-$e_i$ homogeneous part. Then the homogeneous part of degree $e_1+\dots+e_r$ of the Boolean product $f_1\cdots f_r$ equals the image of $f^{\mathrm{top}}_1\cdots f^{\mathrm{top}}_r$ computed in $\cE$. Indeed, a product of monomials reaches the full degree only if all chosen monomials are top-degree and pairwise disjoint, and the square-zero product kills exactly the overlapping choices. The same holds after an affine substitution $x_i\mapsto c_i+\lambda_i$ with linear forms $\lambda_i$: the degree-$e$ part of the substituted product is obtained by substituting the linear parts in $\cE$.
+
+\paragraph{Circuits.} A \emph{binary circuit} has gates of fan-in two computing arbitrary functions in the full basis $B_2$; its \emph{size} is the number of gates. Every binary gate computes
+\[\alpha_0+\alpha_1u+\alpha_2v+\alpha_3uv\qquad(\alpha_i\in\FF)\]
+of its inputs $u,v$. It is \emph{affine} if $\alpha_3=0$ and \emph{nonaffine} (AND-type) otherwise. In lower bounds we often allow affine gates of unbounded fan-in at no cost. The \emph{AND-depth} of a circuit is the maximum number of nonaffine gates on a path. A nonaffine gate is a \emph{bottom AND} if no nonaffine gate precedes it. The \emph{layer} of a gate is the maximum number of nonaffine gates on a path ending at it. A function of degree $D$ needs AND-depth at least $\log_2D$, since a gate of layer $j$ has degree at most $2^j$.
+
+\paragraph{Affine restrictions.} An \emph{affine restriction} is an affine subspace $A=a_0+U\subseteq\FF^N$, the \emph{flat}. Its codimension is $N-\dim U$. Functions on $A$ are identified with functions of affine coordinates on $A$; degrees do not depend on the choice of coordinates. A circuit \emph{computes $f$ on $A$} if it agrees with $f$ at every point of $A$.
+
+\paragraph{Probability.} $\Pr_p$ refers to the product measure on subsets in which every element is included independently with probability $p$. We use $\binom{n}{k}\ge(n/k)^k$, and $\binom{R}{a}\le(3R/a)^a$ for $1\le a\le R$. The latter follows from $\binom Ra(a/R)^a\le(1+a/R)^R\le e^a<3^a$. All logarithms are binary unless written $\ln$.
+
+\paragraph{Languages.} A \emph{language} is a family $(F_N)_{N\ge1}$ with $F_N\colon\FF^N\to\FF$. It is in $\Lsp$ if $F_N(x)$ is computable in space $O(\log N)$ on input $x$. All constructions use the zero function at the finitely many lengths where their parameters are undefined, and all asymptotic statements refer to sufficiently large $N$.
+
+%======================================================================
+\section{The square-zero method}\label{sec:toolkit}
+
+\subsection{From circuits to quadratic features}
+
+\begin{definition}[Quadratic-feature representations]\label{def:features}
+Let $A\subseteq\FF^N$ be a flat and $f\colon A\to\FF$. A \emph{quadratic-feature representation of $f$ on $A$ of degree $J$ with $R$ features} consists of functions $\varphi_1,\dots,\varphi_R\colon A\to\FF$ of degree at most two and a polynomial $G\in\FF[x_1,\dots,x_N,z_1,\dots,z_R]$ of total degree at most $J$ such that $f(x)=G(x,\varphi_1(x),\dots,\varphi_R(x))$ for every $x\in A$.
+\end{definition}
+
+No bound is imposed on the number of monomials of $G$; only $R$ is counted.
+
+\begin{lemma}[Bottom ANDs]\label{lem:bottom}
+Let $d\ge1$. If a circuit of AND-depth at most $d$, with free affine gates of arbitrary fan-in and fan-out, computes $f$ on $A$ and has $R$ bottom ANDs, then $f$ has a quadratic-feature representation on $A$ of degree $2^{d-1}$ with $R$ features, each of which is a product of two affine forms.
+\end{lemma}
+
+\begin{proof}
+A bottom AND $g$ computes $\alpha_0+\alpha_1u+\alpha_2v+uv$ with $u,v$ affine in $x$, since no nonaffine gate precedes it. This equals $\varphi_g+\beta_g$ with $\varphi_g=(u+\alpha_2)(v+\alpha_1)$ and the constant $\beta_g=\alpha_0+\alpha_1\alpha_2$. Introduce a variable $z_g$ for every bottom AND. Assign a polynomial $P_g\in\FF[x,z]$ to every gate:
+\begin{itemize}[nosep]
+\item an input $x_i$ receives $x_i$;
+\item a bottom AND receives $z_g+\beta_g$;
+\item an affine gate receives the same affine combination of the polynomials of its inputs;
+\item any other nonaffine gate with inputs $u,v$ receives $\alpha_0+\alpha_1P_u+\alpha_2P_v+P_uP_v$.
+\end{itemize}
+By induction, $P_g(x,\varphi(x))$ is the value of $g$ at $x$.
+
+Let $\nu(g)$ be the maximum number of nonaffine gates on a path ending at $g$, counting $g$ itself. We claim that $\deg P_g\le 2^{\nu(g)-1}$ if $\nu(g)\ge1$ and $\deg P_g\le1$ if $\nu(g)=0$. The claim is clear for inputs, for bottom ANDs and for affine gates. A nonaffine gate that is not a bottom AND has an input with $\nu\ge1$, so $\nu(g)\ge2$. Both inputs then have degree at most $\max(1,2^{\nu(g)-2})=2^{\nu(g)-2}$, and the product doubles this. The output has $\nu\le d$, so $G=P_{\mathrm{out}}$ has degree at most $2^{d-1}$.
+\end{proof}
+
+\begin{definition}[Prefix circuits]\label{def:prefix}
+A circuit has an \emph{$(s,d)$-prefix structure} if its gates are partitioned into a \emph{prefix} and a \emph{suffix} with the following properties:
+\begin{itemize}[nosep]
+\item every input of a prefix gate is an input variable or a prefix gate;
+\item the prefix contains at most $s$ nonaffine gates;
+\item every path contains at most $d$ nonaffine suffix gates.
+\end{itemize}
+The prefix may have arbitrary depth.
+\end{definition}
+
+\begin{lemma}[Prefix linearization]\label{lem:prefix}
+Let a circuit with an $(s,d)$-prefix structure compute $f$ on a flat $A$. Then there is a flat $A'\subseteq A$ with $\codim A'\le\codim A+s$ on which every prefix gate computes an affine function. On $A'$ the function $f$ is computed by a circuit of AND-depth at most $d$ whose nonaffine gates are among the nonaffine suffix gates.
+\end{lemma}
+
+\begin{proof}
+Fix $a\in A$ and process the nonaffine prefix gates in topological order, maintaining a flat $A_i\ni a$ of codimension at most $\codim A+i$ on which all prefix gates processed so far, and all affine prefix gates depending only on them, are affine. The inputs $u,v$ of the next nonaffine prefix gate are then affine on $A_i$. Put
+\[A_{i+1}=\{x\in A_i: u(x)=u(a)\}.\]
+This flat contains $a$ and has codimension at most one in $A_i$. On it the gate computes $\alpha_0+\alpha_1u(a)+(\alpha_2+\alpha_3u(a))v$, which is affine. At the end, replace every prefix gate by a free affine gate computing its affine restriction to $A'$.
+\end{proof}
+
+\subsection{Two inequalities in the square-zero algebra}
+
+Throughout, $\cE=\cE(X)$ is the square-zero algebra on a finite set $X$ of $v$ variables, $\cI\subseteq\cE$ is a homogeneous ideal and $\cB=\cE/\cI$.
+
+\begin{lemma}[Hilbert inequality]\label{lem:hilbert}
+If $\cI$ is generated by $R$ homogeneous elements $Q_1,\dots,Q_R$ of degree $a\ge1$, then
+\[H_\cE(\tau)\ \le\ (1+\tau^a)^R\,H_\cB(\tau)\qquad\text{for every }\tau>0.\]
+\end{lemma}
+
+\begin{proof}
+Choose homogeneous lifts $(b_\beta)$ of a homogeneous basis of $\cB$, and put $Q_S=\prod_{i\in S}Q_i$ for $S\subseteq[R]$. We show by induction on $j$ that $\cE_j$ is spanned by the products $b_\beta Q_S$ of degree $j$.
+
+Let $\xi\in\cE_j$. Subtracting a combination of lifts of degree $j$ leaves an element of $\cI_j=\sum_iQ_i\cE_{j-a}$. By induction $\cE_{j-a}$ is spanned by products $b_\beta Q_S$. Consider $Q_ib_\beta Q_S$. If $i\in S$ it vanishes, because $Q_i^2=0$ (Section~\ref{sec:prelim}). Otherwise it equals $b_\beta Q_{S\cup\{i\}}$.
+
+Hence $\dim\cE_j\le\sum_{r\ge0}\binom Rr\dim\cB_{j-ar}$. Multiplying by $\tau^j$ and summing gives the claim.
+\end{proof}
+
+Give every variable an integer weight and extend weights additively to sets and monomials, writing $\wt(S)$ for $S\subseteq X$.
+
+\begin{lemma}[Leading terms]\label{lem:leading}
+Let $\cT$ be a family of subsets of $X$. Suppose every $S\in\cT$ has an element $r_S\in\cI_{|S|}$ such that $r_S-X_S$ is a sum of monomials $X_{S'}$ with $\wt(S')<\wt(S)$. Call $U\subseteq X$ \emph{good} if it contains a member of $\cT$. Then
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $\dim\cB_j$ is at most the number of $j$-subsets of $X$ that are not good;
+\item if in addition $\cI$ is generated by $R$ homogeneous elements of degree $a\ge1$, then for every $\tau>0$ and $p=\tau/(1+\tau)$,
+\[(1+\tau^a)^{-R}\ \le\ \frac{H_\cB(\tau)}{H_\cE(\tau)}\ \le\ \Pr_p[\,U\text{ is not good}\,],\]
+where $U$ is a $p$-random subset of $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For every good $U$ fix $S\in\cT$ with $S\subseteq U$, and put $e_U=X_{U\setminus S}\,r_S\in\cI_{|U|}$.
+\begin{itemize}[nosep]
+\item The term $X_{U\setminus S}X_S$ equals $X_U$.
+\item Every other term $X_{U\setminus S}X_{S'}$ either vanishes or has weight $\wt(U\setminus S)+\wt(S')<\wt(U)$.
+\end{itemize}
+Suppose a nonempty sum of distinct $e_U$ with $|U|=j$ vanished, and let $U^*$ have maximal weight among them. Only $e_{U^*}$ contains $X_{U^*}$: any other $e_U$ consists of $X_U\ne X_{U^*}$ and monomials of weight $<\wt(U)\le\wt(U^*)$. This is a contradiction. So $\dim\cI_j$ is at least the number of good $j$-sets.
+
+(ii) Each $j$-set has $\Pr_p$-probability $p^j(1-p)^{v-j}=\tau^j/(1+\tau)^v$, and $H_\cE(\tau)=(1+\tau)^v$. Hence (i) gives the right inequality. Lemma~\ref{lem:hilbert} gives the left one.
+\end{proof}
+
+\begin{corollary}[Counting generators]\label{cor:count}
+In the situation of Lemma~\ref{lem:leading}(ii) with $a=2$, suppose $0<p\le1/2$ and $\Pr_p[U\text{ is not good}]\le2^{-K}$. Then $R\ge K/(8p^2)$.
+\end{corollary}
+
+\begin{proof}
+Put $\tau=p/(1-p)\le2p$. Then $R\log_2(1+\tau^2)\ge K$. Moreover $\log_2(1+\tau^2)\le\tau^2/\ln2\le2\tau^2\le8p^2$, using $\ln(1+y)\le y$ and $\ln2\ge1/2$.
+\end{proof}
+
+\subsection{Rows and the folding lemma}
+
+Now split the variables into two banks $X$ and $Y$. Let $f$ be a Boolean function of $X\cup Y$, let $y_T$ be a squarefree $Y$-monomial and let $u\ge0$. The \emph{row} of $f$ at $(T,u)$ is
+\[\mathrm{row}_{T,u}(f)=\sum_{S\subseteq X,\ |S|=u}\bigl[y_TX_S\bigr]f\cdot X_S\ \in\ \cE_u(X),\]
+where $[\mu]f$ denotes the coefficient of $\mu$ in the normal form of $f$. For a Boolean polynomial $\varphi$ of degree at most two, its \emph{pure-$X$ quadratic part} is the sum of its degree-two monomials that involve only $X$-variables, viewed in $\cE_2(X)$.
+
+\begin{lemma}[Folding lemma]\label{lem:folding}
+Let $\psi_1,\dots,\psi_n$ be Boolean polynomials of degree at most one and $\varphi_1,\dots,\varphi_R$ Boolean polynomials of degree at most two, all in the variables $X\cup Y$. Let $Q_i$ be the pure-$X$ quadratic part of $\varphi_i$ and $\cI_1=(Q_1,\dots,Q_R)\subseteq\cE(X)$. Let $G$ be a polynomial of degree at most $J$ and $f=G(\psi,\varphi)$. Let $y_T$ have degree $t$, and suppose
+\[\Delta=2J-u-t\ \ge\ 0,\qquad s=\max\{0,\ u-J-\Delta\}.\]
+Then $\mathrm{row}_{T,u}(f)\in\cI_1^s$. In particular the row lies in $\cI_1$ whenever $u>J+\Delta$. No assumption is made on components of $f$ of degree other than $u+t$.
+\end{lemma}
+
+\begin{proof}
+Since $\psi$ and $\varphi$ are Boolean-valued we may replace $G$ by its multilinear reduction. Each monomial of $G$ is then a product of $q\le J$ distinct \emph{factors} $F_1,\dots,F_q$, each some $\psi_i$ or $\varphi_i$. Expand each factor in normal form and distribute. A \emph{choice} $(\mu_1,\dots,\mu_q)$ selects a monomial $\mu_l$ of $F_l$ and contributes the monomial on the union $\bigcup_l\mu_l$. The row collects the choices whose union has $Y$-part exactly $T$ and exactly $u$ variables from $X$.
+
+Fix one outer monomial and a contributing choice. For an $X$-variable $x$ let $\mathrm{mult}(x)$ be the number of $l$ with $x\in\mu_l$, and put $d_X=\sum_x(\mathrm{mult}(x)-1)_+$. The choice has $u+d_X$ occurrences of $X$-variables, at least $t$ occurrences of $Y$-variables, and at most $2q\le2J$ occurrences in total. Hence $0\le d_X\le\Delta$.
+
+Call $l$ a \emph{two-$X$ factor} if $\mu_l$ consists of two $X$-variables. Let $a$ be the number of such factors. Every other factor supplies at most one $X$-variable, so $u+d_X\le2a+(q-a)$, that is, $a\ge u+d_X-J$. Call a two-$X$ factor \emph{clean} if both of its variables have multiplicity one. A two-$X$ factor that is not clean contains an occurrence of a variable of multiplicity at least two. There are at most
+\[\sum_{\mathrm{mult}(x)\ge2}\mathrm{mult}(x)\ \le\ 2d_X\]
+such occurrences. Therefore the number of clean factors is at least $a-2d_X\ge u-J-d_X\ge u-J-\Delta$.
+
+Group the contributing choices by the exact set $C$ of clean factors and by the monomials $(\mu_l)_{l\notin C}$. In a nonempty group, let $S_{\mathrm{fix}}$ be the set of $X$-variables of $\bigcup_{l\notin C}\mu_l$. We claim that the choices in the group are exactly the completions $(\mu_l)_{l\in C}$ in which
+\begin{itemize}[nosep]
+\item each $\mu_l$ is a monomial of the pure-$X$ quadratic part of $F_l$, and
+\item the $\mu_l$ are pairwise disjoint and disjoint from $S_{\mathrm{fix}}$.
+\end{itemize}
+Every choice in the group has this form, by cleanness. Conversely, take such a completion. Compare it with a member of the group. It has the same $Y$-part $T$, since the factors in $C$ contribute no $Y$-variable. It has the same number $|S_{\mathrm{fix}}|+2|C|=u$ of $X$-variables. Each factor in $C$ is clean. A two-$X$ factor $l\notin C$ was not clean in the member of the group, so one of its variables also occurs in another factor. That factor is not in $C$, because clean factors share no variable. Hence it is a fixed factor, and $l$ remains unclean in the completion. So the set of clean factors is exactly $C$, which proves the claim.
+
+Consequently the contribution of the group to the row is the sum of $X_{S_{\mathrm{fix}}\cup\bigcup_{l\in C}\mu_l}$ over these completions. This sum is precisely the expansion of $X_{S_{\mathrm{fix}}}\prod_{l\in C}Q_{i(l)}$ in $\cE(X)$, where $F_l=\varphi_{i(l)}$: the square-zero product discards exactly the overlapping choices. As $|C|\ge s$, this lies in $\cI_1^s$. Summing over groups proves the lemma.
+\end{proof}
+
+\begin{example}[Sharpness of $u>J+\Delta$]\label{ex:fold}
+Let all variables lie in $X$, $J=2$, $\varphi_1=(a+b)c$, $\varphi_2=(a+d)e$ and $G=z_1z_2$. The normal form of $\varphi_1\varphi_2$ is $ace+acde+abce+bcde$, so the cubic row ($t=0$, $u=3$) is $ace$, with $\Delta=1$ and $u=J+\Delta$. The homomorphism $\cE(a,b,c,d,e)\to\cE(x,c,e)$ given by $a,b,d\mapsto x$ sends $Q_1=ac+bc$ and $Q_2=ae+de$ to $0$ and $ace$ to $xce\ne0$. Hence $ace\notin\cI_1$.
+\end{example}
+
+%======================================================================
+\section{Tight bounds at bounded AND-depth}\label{sec:windows}
+
+\subsection{The shifted-window language}
+
+\begin{definition}[Parameters]\label{def:params}
+Let $d=d(N)$ and $D=2^d$. Let $h=2^\ell$ be the largest power of two with $h\le N/(20D)$, let $m$ be the least power of two with $m>\ell$, and put $k=D/(2m)$. A length $N$ is \emph{valid} if $\ell\ge10$ and $D\ge2m$. At a valid length:
+\begin{itemize}[nosep]
+\item $m\ge16$ and $m/2\le\ell\le m-1$;
+\item $k$ is a positive power of two;
+\item $20Dh\le N<40Dh=80kmh$.
+\end{itemize}
+\end{definition}
+
+\noindent\textbf{Standing assumption (S).} The function $d$ is computable in space $O(\log N)$, $D=o(N)$, and $D\ge4\log_2(N/D)$ for all large $N$.
+
+Under (S) every large length is valid. Indeed $\ell\to\infty$. Moreover $m\le2\ell$ and $\ell<\log_2(N/D)$, so $2m\le4\ell<4\log_2(N/D)\le D$.
+
+\begin{definition}[Shifted windows]\label{def:windows}
+Index the \emph{leaves} by $\Z_{2m}$ and the \emph{centers} by $g\in\{0,\dots,m-1\}$. Let $\mathsf B=\{1,2,4,\dots,m/2\}$. For $b\in\mathsf B$ the window
+\[W_b(g)=\bigl(g+2b-2+\iota\bmod 2m:\ 0\le\iota<2b\bigr)\]
+is a list of $2b$ consecutive leaves. The windows $W_1(g),W_2(g),\dots,W_{m/2}(g)$ occupy the consecutive positions $g,g+1,\dots,g+2m-3$. They are therefore pairwise disjoint, since $2m-2<2m$.
+
+An \emph{allowed selection} for $g$ chooses exactly $b$ leaves from each $W_b(g)$. Listing the chosen leaves window by window, and in list order within each window, numbers them by \emph{positions} $r=1,\dots,m-1$. The leaves chosen from $W_b(g)$ occupy the positions $\Pi_b=\{b,\dots,2b-1\}$.
+\end{definition}
+
+\begin{definition}[The language]\label{def:lang}
+At a valid length the input contains $2k$ disjoint \emph{copies}; all remaining bits are ignored. Each copy consists of:
+\begin{itemize}[nosep]
+\item \emph{leaf pairs} $(Y_i,X_i)$ for $i\in\Z_{2m}$, with $Y_i\in\FF^{[h]\times\{0,1\}^3}$ and $X_i\in\FF^{[h]}$;
+\item \emph{center pairs} $(X'_g,X''_g)$ for $0\le g<m$, with $X'_g,X''_g\in\FF^{[h]}$.
+\end{itemize}
+A copy has $2m\cdot9h+m\cdot2h=20mh$ bits, so all copies together use $40kmh=20Dh\le N$ bits. Identify $[h]$ with $\{0,1\}^\ell$.
+
+For $s,t\in\{0,1\}^\ell$, a center $g$ and a position $r$, put
+\[\sigma_r(s,t,g)=(s_r,t_r,\mathbf 1[r\le g])\in\{0,1\}^3,\]
+where $s_r=t_r=0$ for $r>\ell$. Let $L_{i,\sigma}=\sum_{v\in[h]}Y_i[v,\sigma]X_i[v]$. The \emph{copy value} is
+\[\Phi=\sum_{g=0}^{m-1}\ \sum_{\text{allowed selections}}\ \sum_{s,t\in\{0,1\}^\ell}X'_g[s]\,X''_g[t]\prod_{r=1}^{m-1}L_{i_r,\sigma_r(s,t,g)},\]
+where $i_r$ is the leaf at position $r$. Fix a function $f=f(N)$, computable in space $O(\log N)$, with
+\[0\le f\le\lfloor(k-1)/(3m+1)\rfloor,\]
+and put $K=2m(k-f)$. Define
+\[F_N=e_{k-f}(\Phi_1,\dots,\Phi_{2k})=\sum_{|C|=k-f}\ \prod_{c\in C}\Phi_c.\]
+At invalid lengths $F_N=0$.
+\end{definition}
+
+The third suffix bits along the selected positions sum to $g$. This is how a row records its center (Step~4 below).
+
+\begin{lemma}[Monomials]\label{lem:monomials}
+At a valid length the normal form of $F_N$ is homogeneous of degree $K$. It is the sum, without repetitions, of the monomials
+\[\prod_{c\in C}\Bigl(X'_{g_c}[s_c]\,X''_{g_c}[t_c]\prod_{r=1}^{m-1}Y_{i_r}[v_r,\sigma_r(s_c,t_c,g_c)]\,X_{i_r}[v_r]\Bigr),\]
+taken over sets $C$ of $k-f$ copies, centers $g_c$, allowed selections for $g_c$, strings $s_c,t_c$, and labels $v_r\in[h]$. Here all variables carry the index of their copy, which we suppress.
+\end{lemma}
+
+\begin{proof}
+Every term of the defining expression is a product of variables from distinct blocks, so it is a monomial of degree $2m$ per copy. It remains to show that different data give different monomials. The blocks that occur determine $C$, every center $g_c$ and every set of selected leaves. A center together with a leaf set determines the selection, namely its intersection with each window, and hence the positions. The $Y$-variables then determine the labels $v_r$ and the suffixes. Finally the suffixes at positions $r\le\ell$ determine $s_c$ and $t_c$.
+\end{proof}
+
+\begin{lemma}\label{lem:logspace}
+Under (S), the language $F$ is in $\Lsp$ and computable in polynomial time.
+\end{lemma}
+
+\begin{proof}
+From $N$ and $d$, compute $D,h,\ell,m,k$ and $f$ in logarithmic space. Then, for each copy:
+\begin{itemize}[nosep]
+\item enumerate the center $g$ ($\log m$ bits), a selection mask on the $2m-2$ window positions (rejecting masks with the wrong count in a window), and $s,t$ ($2\ell$ bits);
+\item for each such tuple, run through the positions $r$, computing $i_r$ and $\sigma_r$. Evaluate each $L_{i_r,\sigma_r}$ by a loop over $v$ with one parity bit, multiplying into one running product bit;
+\item add the product into a parity bit for the copy.
+\end{itemize}
+Count the copies with value one in a counter $z$. By Lucas' theorem, or directly from $\prod_c(1+\Phi_cT)=(1+T)^z=\prod_{z_i=1}(1+T^{2^i})$ over $\FF$, we have $F_N=1$ iff every binary digit of $k-f$ is at most the corresponding digit of $z$. All counters and addresses have $O(\log N)$ bits, and the total number of loop iterations is $2^{O(\log N)}$.
+\end{proof}
+
+\subsection{A circuit with \texorpdfstring{$O(N^2/D)$}{O(N\^{}2/D)} binary gates}
+
+\begin{lemma}[Counting circuit]\label{lem:counter}
+Let $z_1,\dots,z_n$ be bits computed at AND-depth at most $\delta$, and let $1\le q\le n$ have highest binary place $2^\rho$. The bit $e_q(z_1,\dots,z_n)$ can be computed with $O(n)$ further binary gates. The AND-depth is at most $\delta+\rho$ if $q$ is a power of two and at most $\delta+\rho+1$ otherwise.
+\end{lemma}
+
+\begin{proof}
+Let $Z=\sum_iz_i$ and let $Z_0,Z_1,\ldots$ be its binary digits. As in Lemma~\ref{lem:logspace}, $e_q(z)=\prod_{i:\,q_i=1}Z_i$.
+
+To produce the digits, keep a multiset of bits, each attached to a binary place; initially all $z_i$ sit at place $0$. Process the places $0,1,\dots,\rho$ in turn. At the current place, repeat the following while possible:
+\begin{itemize}[nosep]
+\item three bits $a,b,c$ are replaced by $a+b+c$ at the same place and $(a+b)(a+c)+a=ab+ac+bc$ at the next place;
+\item if exactly two bits $a,b$ remain, they are replaced by $a+b$ and a carry $ab$.
+\end{itemize}
+The weighted sum of the bits stays $Z$, and finally one bit remains at each place $i<\rho$; that bit is $Z_i$. Since all later bits sit at higher places, $Z_\rho$ is the parity of the bits that reach place $\rho$.
+
+Each triple step costs $O(1)$ gates and lowers the number of bits by one. Hence $O(n)$ gates suffice, plus $O(\rho)$ for the pair steps.
+
+Every bit at place $i$ is an affine combination of the bits that arrived there. So if those have AND-depth at most $\delta+i$, the carries have AND-depth at most $\delta+i+1$, and by induction $Z_i$ has AND-depth at most $\delta+i$. If $q=2^\rho$ we output $Z_\rho$. Otherwise multiply the required digits in increasing order of place. After the factor $Z_i$ is included, the running product has AND-depth at most $\delta+i+1$.
+\end{proof}
+
+\begin{lemma}[Window circuit]\label{lem:windowcircuit}
+At valid lengths, the value $\Phi$ of one copy is computed by a binary circuit of AND-depth at most $1+\log_2m$ with $O(mh^2+m^6h)$ gates.
+\end{lemma}
+
+\begin{proof}
+First compute all $16m$ dot products $L_{i,\sigma}$ and all $mh^2$ center products $X'_g[s]X''_g[t]$. This takes one AND layer and $O(mh+mh^2)$ gates.
+
+Fix a center $g$. For $b\in\mathsf B$ let $\Pi_b^\circ=\Pi_b\cap[1,\ell]$ be the positions of window $b$ that carry digits. For an assignment $\alpha\in(\{0,1\}^2)^{\Pi^\circ_b}$ of digit pairs, let $\sigma^\alpha_r$ consist of $\alpha_r$ (or $00$ if $r\notin\Pi_b^\circ$) followed by $\mathbf 1[r\le g]$. Put
+\[T_b(\alpha)=\sum_{0\le\iota_1<\dots<\iota_b<2b}\ \prod_{a=1}^{b}L_{\,w(\iota_a),\ \sigma^\alpha_{b+a-1}},\]
+where $w(\iota)$ is the leaf at list index $\iota$ of $W_b(g)$. Because a selection consists of independent choices in the windows, distributivity gives
+\begin{equation}\label{eq:centerfactor}
+\sum_{\text{allowed selections}}\ \sum_{s,t}X'_g[s]X''_g[t]\prod_rL_{i_r,\sigma_r(s,t,g)}=\sum_{s,t}X'_g[s]X''_g[t]\prod_{b\in\mathsf B}T_b\bigl((s_r,t_r)_{r\in\Pi^\circ_b}\bigr).
+\end{equation}
+
+\emph{One entry of $T_b$.} Split the positions $\Pi_b$ by a balanced binary tree. For every node, with segment $[p,q]$ of positions, and every pair $\iota\le\iota'$ of list indices, maintain the sum $S_{[p,q]}(\iota,\iota')$ over increasing index sequences on the segment that start at $\iota$ and end at $\iota'$. A leaf of the tree has $S_{[r,r]}(\iota,\iota)=L_{w(\iota),\sigma_r^\alpha}$ and $S_{[r,r]}(\iota,\iota')=0$ for $\iota\neq\iota'$. A node with children $[p,r']$ and $[r'+1,q]$ uses
+\[S_{[p,q]}(\iota,\iota')=\sum_{\iota\le\kappa<\kappa'\le\iota'}S_{[p,r']}(\iota,\kappa)\,S_{[r'+1,q]}(\kappa',\iota').\]
+This is correct because every increasing sequence splits uniquely. Each of the $b-1$ internal nodes costs at most $2(2b)^4$ gates, and the root sum costs $(2b)^2$. So $T_b(\alpha)$ costs $O(b^5)$ gates at AND-depth $1+\log_2b$.
+
+\emph{Number of entries.} We claim $|\Pi^\circ_b|\le(\ell+1)/2$:
+\begin{itemize}[nosep]
+\item for $b\le m/4$ we have $|\Pi_b^\circ|\le b\le m/4\le\ell/2$;
+\item for $b=m/2$ we have $\Pi^\circ_b=[m/2,\ell]$, and $\ell-m/2+1\le(\ell+1)/2$ because $m\ge\ell+1$.
+\end{itemize}
+Hence each window needs at most $4^{(\ell+1)/2}=2h$ entries. All windows of one center cost $O(h\sum_bb^5)=O(m^5h)$ gates.
+
+\emph{Progressive summation.} Let $P_{1/2}(s,t)=X'_g[s]X''_g[t]$, indexed by the digit pairs at positions $[1,\ell]$. For $b=1,2,\dots,m/2$ define $P_b$, indexed by the digit pairs at positions $[2b,\ell]$, by
+\[P_b(\beta)=\sum_{\alpha}P_{b/2}(\alpha,\beta)\,T_b(\alpha).\]
+Since $[b,\ell]=\Pi_b^\circ\cup[2b,\ell]$, this is well defined. By \eqref{eq:centerfactor}, the single entry of $P_{m/2}$ (as $m>\ell$) is the contribution of $g$ to $\Phi$.
+
+Step $b$ uses $4^{\max(0,\ell-b+1)}$ multiplications and at most as many XORs. Summed over $b\in\mathsf B$ this is at most $\frac43h^2+\log_2m$ of each.
+
+By induction, $P_{b/2}$ has AND-depth at most $1+\log_2b$. This holds for $b=1$, and step $b$ adds one AND layer on top of the inputs $P_{b/2}$ and $T_b$, both of depth at most $1+\log_2b$. So the contribution of $g$ has AND-depth at most $1+\log_2m$. Summing over the $m$ centers proves the lemma.
+\end{proof}
+
+\begin{proposition}[Upper bound]\label{prop:upper}
+At every valid length, $F_N$ is computed by a binary circuit of AND-depth at most $d$ with $O(kmh^2)=O(N^2/D)$ gates.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:windowcircuit} to each of the $2k$ copies. Since $m\le2\ell=2\log_2h$, we have $m^5\le h$ for large $h$. Then apply Lemma~\ref{lem:counter} with $n=2k$, $q=k-f$ and $\delta=1+\log_2m$. If $f=0$, then $q=k=2^{\log_2k}$. If $f\ge1$, then $q<k$, so $\rho\le\log_2k-1$. In both cases the AND-depth is at most $1+\log_2m+\log_2k=\log_2D=d$. The size is $O(kmh^2)=O(Dh^2)\subseteq O(N^2/D)$ because $h\le N/(20D)$.
+\end{proof}
+
+\subsection{Three combinatorial lemmas}
+
+\begin{lemma}[Weighted sections]\label{lem:sections}
+Partition a set of \emph{active} coordinates of $\FF^N$ into blocks with pairwise distinct integer weights, and let $A=a_0+U$ be a flat of codimension $c_0$. For each block $P$ there are a subspace $U_P\subseteq\FF^P$, of codimension $c_P$, and a linear map $s_P\colon U_P\to\FF^N$ with the following properties:
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $\sum_Pc_P\le c_0$;
+\item $s_P(u)$ restricts to $u$ on $P$;
+\item $s_P(u)$ vanishes on the inactive coordinates and on every block of weight smaller than that of $P$;
+\item $a_0+\sum_Ps_P(u_P)\in A$ for all choices $u_P\in U_P$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $U'\subseteq U$ consist of the directions that vanish on the inactive coordinates. Its codimension in the space of active directions is at most $c_0$.
+
+List the blocks $P_1,P_2,\dots$ by increasing weight. Let $U'_r\subseteq U'$ consist of the vectors vanishing on $P_1,\dots,P_{r-1}$, and let $U_{P_r}$ be the projection of $U'_r$ onto $P_r$. The kernel of this projection is $U'_{r+1}$. Hence the dimensions $\dim U_{P_r}$ sum to $\dim U'$, which proves (i).
+
+Let $s_{P_r}\colon U_{P_r}\to U'_r$ be a linear right inverse of the projection. This gives (ii) and (iii). Property (iv) holds because $U'\subseteq U$.
+\end{proof}
+
+\begin{lemma}[Surjective pairings]\label{lem:pairing}
+Let $U_X\subseteq\FF^h$ have codimension $c_X$, and let $U_Y\subseteq(\FF^h)^q$ have codimension $c_Y$. Write $y=(y_\sigma)_\sigma$ for elements of $(\FF^h)^q$, and use the coordinate pairing $\ip{y_\sigma}{x}=\sum_vy_\sigma[v]x[v]$. For a subspace $V\subseteq U_X$, consider the map
+\[\pi_V\colon U_Y\to(V^*)^q,\qquad y\mapsto\bigl(\ip{y_\sigma}{\cdot}|_V\bigr)_\sigma.\]
+\begin{enumerate}[nosep,label=(\alph*)]
+\item There is $V\subseteq U_X$ with $\dim V\ge h-c_X-qc_Y$ such that $\pi_V$ is onto.
+\item There is $V\subseteq U_X$ with $\dim V\ge h-c_X-c_Y-q$ such that $\pi_V$ is onto.
+\end{enumerate}
+If $\pi_V$ is onto, so is $\pi_{V'}$ for every subspace $V'\subseteq V$.
+\end{lemma}
+
+\begin{proof}
+By duality, $\pi_V$ is onto iff no nonzero tuple in $V^q$ lies in $B_0=U_Y^\perp$, the annihilator of $U_Y$ in $(\FF^h)^q$. Note that $\dim B_0=c_Y$. This criterion is inherited by subspaces of $V$.
+
+(a) Let $P_0$ be the span of all components of all elements of $B_0$, so $\dim P_0\le qc_Y$. Take $V$ to be a complement of $U_X\cap P_0$ in $U_X$. Every component of a tuple in $V^q\cap B_0$ lies in $V\cap P_0=0$.
+
+(b) Grow $V$ greedily, starting from $V=0$, while keeping $V^q\cap B_0=0$. Write $\bar\cdot$ for reduction modulo $V$ in each component. Fix a nonzero $\eta\in\FF^q$. The map $\bar u\mapsto(\eta_\sigma\bar u)_\sigma$ is injective on $U_X/V$. Hence at most $|\bar B_0|\le2^{c_Y}$ classes $\bar u$ satisfy $(\eta_\sigma\bar u)_\sigma\in\bar B_0$.
+
+Suppose $\dim(U_X/V)\ge c_Y+q$. Then the union over the $2^q-1$ choices of $\eta$ contains fewer than $|U_X/V|$ classes. It contains $\bar0$, so some $u\notin V$ lies outside it.
+
+We claim $V'=V+\langle u\rangle$ keeps the property. An element of $V'^q\cap B_0$ has the form $(v_\sigma+\eta_\sigma u)_\sigma$. If $\eta\neq0$, reducing modulo $V$ gives $(\eta_\sigma\bar u)_\sigma\in\bar B_0$, which is excluded by the choice of $u$. If $\eta=0$, the element lies in $V^q\cap B_0=0$.
+
+So the process stops only when $\dim V>\dim U_X-c_Y-q$.
+\end{proof}
+
+\begin{lemma}[Coverage]\label{lem:coverage}
+Let $m\ge4$ be a power of two, and let $\mathrm{Bad}_L\subseteq\Z_{2m}$ and $\mathrm{Bad}_C\subseteq\{0,\dots,m-1\}$ satisfy $|\mathrm{Bad}_L|+|\mathrm{Bad}_C|\le m/16$. Then some center $g\notin\mathrm{Bad}_C$ satisfies
+\[|W_b(g)\setminus\mathrm{Bad}_L|\ge b\qquad\text{for all }b\in\mathsf B.\]
+\end{lemma}
+
+\begin{proof}
+Call $g$ \emph{failing} if $|W_b(g)\cap\mathrm{Bad}_L|>b$ for some $b$. We show that fewer than $8|\mathrm{Bad}_L|$ centers fail when $\mathrm{Bad}_L\neq\emptyset$, and none fail otherwise. Then the failing centers together with $\mathrm{Bad}_C$ number at most $8(m/16)=m/2<m$, and some center remains.
+
+Identify positions with the integers $0,\dots,4m-1$, where $p$ represents the leaf $p\bmod2m$, and call $p$ bad if its leaf is bad. A failing $g$ with witness $b$ gives the integer interval
+\[I_g=[g,\ g+4b-3]\subseteq[0,3m).\]
+It has length $4b-2$ and contains $W_b(g)$, hence more than $b>|I_g|/4$ bad positions.
+
+Let $g_1$ be the least failing center, and let $g_{r+1}$ be the least failing center beyond $\max I_{g_r}$. The intervals $I_{g_r}$ are pairwise disjoint, and every failing center lies in one of them. Therefore the number of failing centers is at most
+\[\sum_r|I_{g_r}|<4\sum_r\#\{\text{bad positions in }I_{g_r}\}\le4\cdot2|\mathrm{Bad}_L|,\]
+since every leaf has at most two representatives in $[0,3m)$.
+\end{proof}
+
+\subsection{The lower bound}
+
+\begin{theorem}[Tight bounds at AND-depth $d$]\label{thm:main}
+Assume (S), and let $f$ and $K=2m(k-f)$ be as in Definition~\ref{def:lang}. The language $F$ is in $\Lsp$, and for all large $N$ the following hold.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $F_N$ has degree exactly $K$ and is computed by a binary circuit of AND-depth at most $d$ with $O(N^2/D)$ gates.
+\item Let $A\subseteq\FF^N$ be a flat of codimension at most $\lfloor N/131072\rfloor$, and let $P\colon\FF^N\to\FF$ have degree less than $K$. If $F_N+P$ has a quadratic-feature representation on $A$ of degree $D/2$ with $R$ features, then
+\[R\ \ge\ \frac{mkh^2}{2^{21}}\ >\ \frac{N^2}{2^{33}D}.\]
+\item Suppose a circuit with an $(s,d)$-prefix structure computes $F_N+P$ on a flat of codimension $c_0$, where $c_0+s\le\lfloor N/131072\rfloor$. Then its suffix contains more than $N^2/(2^{33}D)$ nonaffine gates. In particular ($s=0$), every circuit of AND-depth at most $d$ computing $F_N+P$ on such a flat has more than $N^2/(2^{33}D)$ bottom ANDs.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (a) is Lemmas~\ref{lem:monomials} and~\ref{lem:logspace} together with Proposition~\ref{prop:upper}.
+
+Part (c) follows from (b). Lemma~\ref{lem:prefix} yields a flat $A'$ of codimension at most $c_0+s$, and an AND-depth-$d$ circuit on $A'$ whose bottom ANDs are nonaffine suffix gates. Lemma~\ref{lem:bottom} turns that circuit into a representation of degree $2^{d-1}=D/2$.
+
+We prove (b). Write $j=k-f$, $J=D/2=mk$, $T=(m-1)j$ and $M=(m+1)j$, so that $T+M=K$.
+
+\emph{Step 1: weights and sections.} Number all pairs of all copies by distinct positive integers $\omega$. Give the first block of a pair ($Y_i$ or $X'_g$) the weight $+\omega$ and the second block ($X_i$ or $X''_g$) the weight $-\omega$. By Lemma~\ref{lem:monomials}, every monomial of $F_N$ uses exactly one variable from each block of each pair it touches, so it has weight $0$.
+
+Apply Lemma~\ref{lem:sections}. Since $N<80kmh$, the total loss satisfies
+\[\sum_Pc_P\le N/131072<kmh/1024.\]
+The \emph{loss} of a copy or of a pair is the sum of $c_P$ over its blocks. Fewer than $k/2$ copies have loss above $mh/512$. Retain a set $\mathcal C$ of $c=\lceil3k/2\rceil$ copies of loss at most $mh/512$. In a retained copy fewer than $m/32$ pairs have loss above $h/16$. Call these pairs \emph{deleted} and the others \emph{kept}.
+
+\emph{Step 2: a common parametrization.} Let $H=h/2$.
+
+For a kept leaf pair $(Y_i,X_i)$ we have $c_X+8c_Y\le8(c_X+c_Y)\le h/2$. So Lemma~\ref{lem:pairing}(a) with $q=8$ gives $V_i\subseteq U_{X_i}$ of dimension exactly $H$ with $\pi_{V_i}$ onto. Choose a basis $e_{i,1},\dots,e_{i,H}$ of $V_i$. Then choose $y_{i,\sigma,a}\in U_{Y_i}$, for $\sigma\in\{0,1\}^3$ and $a\in[H]$, with
+\[\ip{y_{i,\sigma,a}[\cdot,\sigma']}{e_{i,b}}=\mathbf 1[\sigma=\sigma',\ a=b].\]
+For a kept center pair choose independent vectors $f'_{g,1},\dots,f'_{g,H}\in U_{X'_g}$ and $f''_{g,1},\dots,f''_{g,H}\in U_{X''_g}$. This is possible since $h-h/16\ge H$.
+
+Introduce new variables $X_{i,a}$, $Y_{i,\sigma,a}$, $X'_{g,a}$ and $X''_{g,a}$ for the kept pairs of retained copies. Put
+\begin{align*}
+x(X,Y)=a_0&+\sum s_{X_i}\Bigl(\sum_aX_{i,a}e_{i,a}\Bigr)+\sum s_{Y_i}\Bigl(\sum_{\sigma,a}Y_{i,\sigma,a}y_{i,\sigma,a}\Bigr)\\
+&+\sum s_{X'_g}\Bigl(\sum_aX'_{g,a}f'_{g,a}\Bigr)+\sum s_{X''_g}\Bigl(\sum_aX''_{g,a}f''_{g,a}\Bigr).
+\end{align*}
+By Lemma~\ref{lem:sections}(iv), $x(X,Y)\in A$. Let $\tilde f=(F_N+P)\circ x$. Composing the given representation with the affine map $x$ yields a representation of $\tilde f$ as $G(\psi,\varphi)$ in the variables $X\cup Y$. Here $G$ has degree at most $J$, each $\psi$ has degree at most one, and $R$ functions $\varphi_i$ have degree at most two. Every new variable inherits the weight of its block.
+
+\emph{Step 3: top degree and own blocks.} Each coordinate $x_q(X,Y)$ is affine, with linear part
+\[\lambda_q=\mathrm{own}_q+\mathrm{low}_q.\]
+By Lemma~\ref{lem:sections}(ii) and (iii), $\mathrm{own}_q$ involves only new variables of the block of $q$, and $\mathrm{low}_q$ involves only new variables of strictly smaller weight. Explicitly:
+\begin{itemize}[nosep]
+\item $\mathrm{own}_{X_i[v]}=\sum_aX_{i,a}e_{i,a}[v]$;
+\item $\mathrm{own}_{Y_i[v,\sigma']}=\sum_{\sigma,a}Y_{i,\sigma,a}\,y_{i,\sigma,a}[v,\sigma']$;
+\item $\mathrm{own}_{X'_g[s]}=\Lambda'_g(s)=\sum_aX'_{g,a}f'_{g,a}[s]$, and similarly $\Lambda''_g(t)$;
+\item $\mathrm{own}_q=0$ for blocks without new variables.
+\end{itemize}
+Since $\deg P<K=\deg F_N$, the degree-$K$ part of $\tilde f$ is the image of $F_N$ under $x_q\mapsto\lambda_q$, computed in $\cE(X\cup Y)$ (Section~\ref{sec:prelim}). Every resulting monomial has weight at most $0$, and has weight $0$ only if every variable was taken from an own part. Let $\psi_0$ be the ring homomorphism $x_q\mapsto\mathrm{own}_q$ into $\cE(X\cup Y)$. Then the duality relations give
+\[\psi_0(L_{i,\sigma'})=\sum_{v}\sum_{\sigma,a,b}Y_{i,\sigma,a}X_{i,b}\,y_{i,\sigma,a}[v,\sigma']e_{i,b}[v]=\sum_{a}Y_{i,\sigma',a}X_{i,a}.\]
+
+\emph{Step 4: leading terms.} A \emph{pattern} consists of a set $\mathcal J\subseteq\mathcal C$ of $j$ retained copies and, for each $c\in\mathcal J$, a center $g_c$ with an allowed selection, all of whose pairs are kept. A \emph{transversal} $S$ of the pattern takes one new $X$-variable from each $X$-block of the pattern: $X_{i,b_i}$ for each selected leaf $i$, and $X'_{g_c,a'_c}$, $X''_{g_c,a''_c}$ for each copy. Thus $|S|=M$, and $\wt(S)=-W$, where $W$ is the sum of the weights of the selected leaf pairs.
+
+For $s,t$ assigned to every copy, let $y_{T(s,t)}=\prod_iY_{i,\sigma_{r(i)}(s_c,t_c,g_c),\,b_i}$, where $r(i)$ is the position of $i$; this monomial has degree $T$ and weight $W$. By Step~3, every term $y_{T(s,t)}X_{S'}$ of $\tilde f$ has $\wt(S')\le-W$. The terms with $\wt(S')=-W$ are given by $\psi_0(F_N)=\sum_{|C|=j}\prod_{c\in C}\psi_0(\Phi_c)$. A term of this expansion with $Y$-part $y_{T(s,t)}$ must use the copies $\mathcal J$ and, in each, a choice with the selected leaf set of the pattern. Its suffixes must coincide with those of $T(s,t)$. The third suffix bits of $T(s,t)$ sum to $g_c$, so the center is $g_c$. The positions, and hence $s_c,t_c$, are then determined. Consequently the part of weight $-W$ of $\mathrm{row}_{T(s,t),M}(\tilde f)$ equals
+\[\prod_{c\in\mathcal J}\Lambda'_{g_c}(s_c)\,\Lambda''_{g_c}(t_c)\prod_iX_{i,b_i}.\]
+The matrix $(f'_{g,a}[s])_{s,a}$ has rank $H$. So there are coefficients $\beta'_c(s)$ with $\sum_s\beta'_c(s)\Lambda'_{g_c}(s)=X'_{g_c,a'_c}$, and similarly $\beta''_c(t)$. Then
+\[r_S=\sum_{(s_c,t_c)_{c\in\mathcal J}}\ \prod_c\beta'_c(s_c)\beta''_c(t_c)\cdot\mathrm{row}_{T(s,t),M}(\tilde f)\]
+is homogeneous of degree $M$. It equals $X_S$ plus monomials of weight below $\wt(S)$.
+
+\emph{Step 5: the rows lie in the ideal.} Apply Lemma~\ref{lem:folding} with $t=T$ and $u=M$. Here $\Delta=2J-K=2mf$ and
+\[u-J-\Delta=(m+1)(k-f)-mk-2mf=k-(3m+1)f\ \ge\ 1.\]
+So every row, and hence every $r_S$, lies in $\cI_1=(Q_1,\dots,Q_R)\subseteq\cE(X)$, an ideal generated by $R$ quadratics. Lemma~\ref{lem:leading} applies to the family of all transversals of all patterns.
+
+\emph{Step 6: probability.} Let $U$ contain each new $X$-variable independently with probability $p=256/H=512/h\le1/2$. A kept pair of a retained copy is \emph{available} if $U$ meets each of its $X$-blocks. It is \emph{missed} otherwise, which happens with probability at most $2(1-p)^H\le2e^{-256}<2^{-255}$, independently for different pairs.
+
+Call a copy \emph{successful} if some center pair is available and every window $W_b(g)$ of that center contains $b$ available leaves. In that case $U$ contains a transversal of a choice in this copy. If $j$ copies are successful, $U$ is good.
+
+By Lemma~\ref{lem:coverage}, a copy fails only if more than $m/16$ of its pairs are deleted or missed. Since fewer than $m/32$ are deleted, more than $m/32$ of its $3m$ pairs must be missed, which has probability at most
+\[2^{3m}\,2^{-255m/32}\le2^{-4m}.\]
+If $U$ is not good, at least $c-j+1>k/2$ retained copies fail. Since the copies are independent, this has probability at most $2^{c}(2^{-4m})^{k/2}\le2^{2k-2mk}\le2^{-mk}$.
+
+Corollary~\ref{cor:count} gives $R\ge mk/(8p^2)=mkh^2/2^{21}$. Finally, $mk=D/2$ and $h>N/(40D)$ give
+\[mkh^2/2^{21}>N^2/(3200\cdot2^{21}D)>N^2/(2^{33}D).\qedhere\]
+\end{proof}
+
+\begin{remark}
+The proof uses only the degree-$K$ coefficients of $F_N$. It allows features that are arbitrary quadratic functions, arbitrary sharing, and an outer polynomial with any number of monomials. The upper bound in (a) counts all binary gates, including XORs, so for these targets the square-zero method loses only a constant factor.
+\end{remark}
+
+\begin{corollary}[Schedules]\label{cor:schedules}
+Let $a=\lfloor\log_2N\rfloor$. For each of the AND-depth schedules
+\[\text{(i) } d=\lfloor\tfrac12\log_2N\rfloor,\qquad\text{(ii) } d=\lfloor\tfrac{95}{96}a\rfloor,\qquad\text{(iii) } d=a-6\lceil\log_2(a+1)\rceil,\]
+there is a language in $\Lsp$ computed at AND-depth $d$ by binary circuits of size $O(N^2/D)$. In every circuit of AND-depth at most $d$ for it, the number of bottom ANDs is $\Omega(N^2/D)$, even with free affine gates, after any affine restriction and prefix within the budget $\lfloor N/131072\rfloor$, and after adding any function of degree below $D$. The resulting bounds are
+\[\text{(i) }\Theta(N^{3/2}),\qquad\text{(ii) }\Theta(N^{1+1/96}),\qquad\text{(iii) }\Theta(N\log^6N).\]
+\end{corollary}
+
+\begin{proof}
+Take $f=0$ in Theorem~\ref{thm:main}. In each case $d$ is logspace-computable and assumption (S) holds. It remains to estimate $N/D$:
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $\sqrt N/2<D\le\sqrt N$.
+\item $D\le2^{95a/96}\le N^{95/96}$ and $D>2^{95a/96-1}\ge N^{95/96}/4$.
+\item $2^a\in(N/2,N]$ and $2^{6\lceil\log_2(a+1)\rceil}\in[(a+1)^6,64(a+1)^6)$, so $N/D\in[(a+1)^6,128(a+1)^6)$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Restrictions and prefixes of linear size}
+
+\begin{theorem}[Prefix fraction below one fifth]\label{thm:prefix}
+Fix $0\le\beta<1/5$ and a power of two $A\ge4$ with $\beta<(A-2)^2/(A(5A+3))$; for instance $A=16$ works when $\beta\le1/8$. Let $d$ be logspace-computable, with $D=2^d=o(N)$ and $D\ge16L$ for large $N$, where $L=\lceil\log_2(N/D)\rceil$. Let
+\[m=\min\{2^a\ge4L\},\quad k=\frac D{2m},\quad h=\Bigl\lfloor\frac{2N}{A(5A+3)D}\Bigr\rfloor,\quad H=\Bigl\lfloor\frac h{2A}\Bigr\rfloor.\]
+Let $f$ be logspace-computable with $0\le f\le\lfloor(k-1)/(3m+1)\rfloor$, and put $j=k-f$ and $K=2mj$. There is a language $F^{(A)}\in\Lsp$ of degree $K$ with the following properties.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item It is computed at AND-depth $d$ by polynomial-size circuits with $O_A(N^2/D)$ bottom ANDs.
+\item Every quadratic-feature representation of degree $D/2$ of $F^{(A)}_N+P$ ($\deg P<K$) on a flat of codimension at most $\lfloor\beta N\rfloor$ has at least $mkH^2/128=\Omega_A(N^2/D)$ features.
+\item Consequently the analogue of Theorem~\ref{thm:main}(c) holds with budget $\lfloor\beta N\rfloor$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Construction.} Let $\lambda=\lceil\log_2h\rceil$. Use $Ak$ copies. Each copy has:
+\begin{itemize}[nosep]
+\item $(A+1)m$ leaf pairs $(Y_i,X_i)$ with $Y_i\in\FF^{[h]\times\{0,1\}}$ and $X_i\in\FF^{[h]}$;
+\item $Am$ center pairs $(X'_g,X''_g)$ with $X'_g,X''_g\in\FF^{[h]}$.
+\end{itemize}
+This uses $A(5A+3)kmh\le N$ bits. A \emph{choice} in a copy is a center $g\in[Am]$ and a set of $m-1$ leaves, listed by increasing index as positions $1,\dots,m-1$. For $s,t\in[h]$ let
+\[w(s,t,g)\in\{0,1\}^{m-1}\]
+be the binary expansions of $s$ and $t$ with $\lambda$ bits each, followed by that of $g$ with $\log_2(Am)$ bits, followed by zeros. This fits because $2\lambda+\log_2(Am)\le3L\le m-1$ for large $N$.
+
+The copy value is
+\[\Phi=\sum_{\text{choices}}\ \sum_{s,t\in[h]}X'_g[s]X''_g[t]\prod_{r}L_{i_r,w_r(s,t,g)},\]
+where $L_{i,\sigma}=\sum_vY_i[v,\sigma]X_i[v]$, and $F^{(A)}_N=e_j(\Phi_1,\dots,\Phi_{Ak})$. As in Lemma~\ref{lem:monomials}, the monomials are distinct and of degree $K$. The block set determines the copies, centers and leaves, and the $Y$-labels determine the labels and the code words. Membership in $\Lsp$ follows as in Lemma~\ref{lem:logspace}, with masks of $O_A(\log N)$ bits.
+
+\emph{Upper bound.} Compute the $Ak(2(A+1)mh+Amh^2)=O_A(kmh^2)=O_A(N^2/D)$ products $Y_i[v,\sigma]X_i[v]$ and $X'_g[s]X''_g[t]$ as bottom ANDs. Form the $L$'s by XORs. Multiply the $m$ factors of each term by a balanced tree. Then apply Lemma~\ref{lem:counter} with $\delta=1+\log_2m$. Every later AND has an AND ancestor. The size is polynomial because $2^{(A+1)m}=N^{O_A(1)}$.
+
+\emph{Lower bound.} Proceed as in the proof of Theorem~\ref{thm:main}, with the following changes.
+
+\emph{Selection.} The total loss is at most $\beta N$. For large $N$ this is less than $(A-2)^2kmh$, because $h\ge2N/(A(5A+3)D)-1$ and $D=o(N)$. So fewer than $(A-2)k$ copies have loss above $(A-2)mh$. Retain $2k$ copies of loss at most $(A-2)mh$. In such a copy, fewer than
+\[\frac{(A-2)mh}{(1-1/A)h}=\frac{A(A-2)}{A-1}\,m<(A-1)m\]
+pairs have loss above $(1-1/A)h$, because $A(A-2)<(A-1)^2$. Hence more than $2m$ leaf pairs and more than $m$ center pairs have loss at most $(1-1/A)h$. Keep exactly $2m$ such leaf pairs and $m$ such center pairs.
+
+\emph{Parametrization.} Kept center blocks have dimension at least $h/A\ge H$. For kept leaf pairs, Lemma~\ref{lem:pairing}(b) with $q=2$ gives dimension at least $h/A-2\ge H$ for large $N$. Keep $H$ new variables in every kept $X$-block, together with dual preimages as in Step~2.
+
+\emph{Rows.} For a pattern of $j$ retained copies, use rows whose suffixes spell $w(s_c,t_c,g_c)$ along the positions of the pattern's leaves, with $s_c,t_c\in[h]$. Positions now depend only on the leaf set, and the code word determines $g_c$, $s_c$ and $t_c$. So Step~4 applies verbatim, and Step~5 applies with the same $J$, $T$, $M$ and $\Delta$.
+
+\emph{Probability.} Use $p=8/H\le1/2$. A block is missed with probability at most $e^{-8}<2^{-8}$. A retained copy fails only in two cases:
+\begin{itemize}[nosep]
+\item more than $m+1$ of its $2m$ kept leaf blocks are missed, which has probability at most $2^{2m}2^{-8m}$;
+\item each of its $m$ kept center pairs has a missed block, which has probability at most $(2\cdot2^{-8})^m=2^{-7m}$.
+\end{itemize}
+So it fails with probability at most $2^{-5m}$. If $U$ is not good, at least $2k-j+1>k$ copies fail, with probability at most $2^{2k}2^{-5mk}\le2^{-4mk}$.
+
+Corollary~\ref{cor:count} gives $R\ge4mk/(8p^2)=mkH^2/128$.
+\end{proof}
+
+%======================================================================
+\section{Where pure square-zero counting stops}\label{sec:barriers}
+
+\subsection{A universal quadratic dictionary}
+
+\begin{theorem}[Universal dictionary]\label{thm:universal}
+There is an absolute constant $C$ such that for every $N\ge2$ and every power of two $2\le D\le N$ the following hold.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item There is a list $\mathcal L$ of at most $CN^2/D$ products of two affine forms such that every polynomial $f\in\FF[x_1,\dots,x_N]$ of degree at most $D$ is, as a formal polynomial, a sum of products of exactly $D/2$ members of $\mathcal L$ (repetitions allowed).
+\item The whole list is computed by a binary circuit with at most $CN^2/D$ gates. Consequently every Boolean function of degree at most $D$ is computed at AND-depth $\log_2D$ by a circuit whose bottom ANDs are the members of $\mathcal L$ (its total size may be exponential).
+\item Conversely, let $\varphi_1,\dots,\varphi_R$ have degree at most two, and suppose every Boolean function on $\FF^N$ of degree at most $D$ has a quadratic-feature representation on $\FF^N$ of degree $D/2$ with the features $\varphi_1,\dots,\varphi_R$. Then $R\ge N^2/(6D)$.
+\end{enumerate}
+In particular, at $D=\Theta(N)$ every function of degree at most $D$ needs only $O(N)$ bottom ANDs at AND-depth $\log_2D$, so no argument that counts bottom ANDs can prove a superlinear bound there.
+\end{theorem}
+
+The proof occupies the rest of this subsection. Put $n=N+1$ and $m=512n$, and write $\bar x=(x,1)\in\FF^n$, so that affine forms in $x$ are linear forms in $\bar x$.
+
+\begin{lemma}[Encoder]\label{lem:encoder}
+There are $m$ affine forms $L_1,\dots,L_m$ in $x$ such that any $3m/4$ of them span the space of all affine forms. All of them are computed together by $O(N)$ binary gates.
+\end{lemma}
+
+\begin{proof}
+Repeat each bit of $\bar x$ $512$ times, apply a permutation $\pi_1$, take all prefix XORs, apply a permutation $\pi_2$, and take all prefix XORs again. The output coordinates are linear forms $L_i(\bar x)$.
+
+A prefix-XOR scan of length $m$ costs $O(m)$ gates: compute the totals of a balanced interval tree upwards, then pass downwards the XOR of everything before each interval. Permutations and repetitions are wiring.
+
+It suffices to choose $\pi_1,\pi_2$ so that every nonzero $\bar x$ is mapped to a vector of weight greater than $m/4$. Indeed, $3m/4$ forms that do not span all linear forms on $\FF^n$ have a common nonzero zero $\bar x$, and then at least $3m/4$ coordinates of the image of $\bar x$ vanish.
+
+\emph{One scan.} Let a string of weight $w\ge1$ be permuted uniformly at random, with ones at positions $t_1<\dots<t_w$, and put $t_0=0$, $t_{w+1}=m+1$. The gaps $t_{i+1}-t_i$ ($0\le i\le w$) are uniform over compositions of $m+1$ into $w+1$ positive parts, hence exchangeable. The weight $U$ of the prefix XOR is the sum of the gaps with odd $i$, of which there are $\lceil w/2\rceil$. So $U$ has the law of $t_{\lceil w/2\rceil}$. Let $\mathsf H$ be the number of ones among the first $b$ positions. A fixed set of $\lceil w/2\rceil$ ones lies there with probability at most $(b/m)^{\lceil w/2\rceil}$. A union bound over at most $2^w$ sets gives
+\[\Pr(U\le b)=\Pr(\mathsf H\ge w/2)\le(4b/m)^{w/2}\qquad(0\le b\le m).\]
+Also $3^{\mathsf H}=\prod_{r=1}^w(1+2\cdot\mathbf 1[\text{the $r$-th one lands early}])$. Expanding the product and applying the bound $(b/m)^{|T|}$ to each set $T$ of ones gives $\Ex3^{\mathsf H}\le\sum_T(2b/m)^{|T|}=(1+2b/m)^w$. With $b=m/4$ this gives
+\[\Pr(U\le m/4)\le(3/2)^w3^{-w/2}=(3/4)^{w/2}\le2^{-w/5},\]
+since $(3/4)^5\le1/4$.
+
+\emph{Two scans.} Fix $\bar x$ of weight $s\ge1$, so the first scan starts from weight $w=512s$. Put $B=64\sqrt{ns}$. The first scan ends with weight at most $B$ with probability at most
+\[(4B/m)^{256s}=2^{-256s}(s/n)^{128s}.\]
+Otherwise the second scan ends with weight at most $m/4$ with conditional probability at most $2^{-B/5}$. There are $\binom ns\le(3n/s)^s$ vectors of weight $s$. We use $\log_2(3y)\le4\sqrt y$ for $y\ge1$: with $\iota=\lfloor\log_2\sqrt y\rfloor$ we have $\log_2(3y)<2\iota+4\le4\cdot2^\iota$. Hence the expected number of bad vectors of weight $s$ is at most
+\[3^s2^{-256s}+2^{s\log_2(3n/s)-64\sqrt{ns}/5}\ \le\ 2^{-254s}+2^{-8s},\]
+because $s\log_2(3n/s)\le4\sqrt{ns}$ and $\sqrt{ns}\ge s$. Summing over $s\ge1$ gives less than one, so suitable permutations exist.
+\end{proof}
+
+Fix such labels. In the rest of the proof let $D\ge32$ and $\lambda=D/32$. Call a set $S$ of vertices of a graph \emph{good} if any two disjoint $\lambda$-subsets of $S$ are joined by an edge. The \emph{neighbourhood} of a set is the set of vertices adjacent to at least one of its members.
+
+\begin{lemma}[Sparse graph]\label{lem:graph}
+There is a graph $G$ on the $m$ labels with the following properties:
+\begin{enumerate}[nosep,label=(P\arabic*)]
+\item $G$ has at most $2^{15}m^2/D$ edges;
+\item every $\lambda$-set has a neighbourhood of size at least $3m/4$;
+\item fewer than an $8^{-D}$ fraction of the ordered $D$-tuples of distinct vertices have a set that is not good.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $D\le2^{14}$, the complete graph works; for (P2) note $m-\lambda\ge3m/4$. Otherwise take each edge independently with probability $p=2^{14}/D$, so that $p\lambda=512$.
+
+(P1) fails with probability at most $1/4$ by Markov's inequality, since $\Ex|E(G)|\le pm^2/2$.
+
+If (P2) fails for a $\lambda$-set $\Lambda$, then more than $m/4-\lambda\ge m/8$ vertices outside $\Lambda$ have no neighbour in $\Lambda$. So there are disjoint sets of sizes $\lambda$ and $\lceil m/8\rceil$ with no edge between them. Assigning each vertex to one of the two sets or to neither, the probability is at most $3^me^{-p\lambda m/8}<2^{2m-64m}$.
+
+For a fixed tuple, the probability that its set is not good is at most $3^De^{-p\lambda^2}<2^{2D-16D}$. So the expected bad fraction is below $2^{-14D}$, and by Markov's inequality it is at least $8^{-D}$ with probability at most $2^{-11D}$.
+
+The three failure probabilities sum to less than one.
+\end{proof}
+
+The dictionary is $\mathcal L=\{L_aL_b: ab\in E(G)\}$.
+
+\begin{lemma}[Expansion into good tuples]\label{lem:viable}
+Every product of $D$ affine forms is, formally, a sum of products $L_{i_1}\cdots L_{i_D}$ over ordered tuples of distinct labels whose sets are good.
+\end{lemma}
+
+\begin{proof}
+Consider the tree of ordered tuples of distinct labels of length at most $D$, in which a tuple's children append one unused label. A leaf (length $D$) is \emph{viable} if its set is good. An internal node is \emph{viable} if at least $3m/4$ of its children are viable.
+
+A nonviable internal node has at least $m-D$ children and fewer than $3m/4$ viable ones. Since $D\le N<m/8$, it has at least $m/8$ nonviable children. Hence, if the root were nonviable, at least $(m/8)^D$ leaves would be bad among at most $m^D$ leaves. This contradicts (P3).
+
+Now let a product $\ell_1\cdots\ell_D$ be given. The viable children of the root carry at least $3m/4$ labels, which span all affine forms, so $\ell_1$ is a sum of such labels. In each resulting summand, expand $\ell_2$ by the labels of the viable children of the current node, and so on. Distributivity yields the claim.
+\end{proof}
+
+\begin{lemma}[Pairing inside a good set]\label{lem:pairinside}
+If $S$ is a good set of $D$ labels, then $\prod_{i\in S}L_i$ is, formally, a sum of products of exactly $D/2$ members of $\mathcal L$.
+\end{lemma}
+
+\begin{proof}
+\emph{Pairs.} Take a maximal matching of $G[S]$. The unmatched vertices form an independent set, so there are fewer than $2\lambda$ of them by goodness; hence there are more than $15\lambda$ matched pairs. Give each pair a left and a right endpoint. Declare $8\lambda$ pairs \emph{rigid} and the others \emph{flexible}.
+
+\emph{Pruning.} While some side contains a nonempty set $\mathsf A$ of at most $\lambda$ current endpoints whose neighbourhood contains fewer than $|\mathsf A|$ current rigid endpoints of the opposite side, delete the $|\mathsf A|$ pairs meeting $\mathsf A$. We claim fewer than $2\lambda$ pairs are deleted in total.
+
+Otherwise stop at the first moment when at least $2\lambda$ pairs have been deleted. At that moment fewer than $3\lambda$ are deleted. The witness sets on one side, say the left, have a disjoint union $W$ with $\lambda\le|W|<3\lambda$. The rigid right endpoints only shrink, so fewer than $|W|<3\lambda$ of the surviving ones are adjacent to $W$. More than $8\lambda-3\lambda$ survive, so at least $\lambda$ of them have no neighbour in $W$. This contradicts goodness.
+
+After pruning, let $u$ be the number of vertices of $S$ outside the remaining pairs. Then $u<2\lambda+4\lambda=6\lambda$, $u$ is even, and more than $5\lambda$ flexible pairs remain.
+
+\emph{Hall's condition.} Delete arbitrary sets of $u/2$ flexible left endpoints and $u/2$ flexible right endpoints, leaving balanced sides $\mathrm{Left}'$ and $\mathrm{Right}'$. We claim there is a perfect matching between them by edges of $G$.
+
+Let $\mathsf A\subseteq\mathrm{Left}'$. If $|\mathsf A|\le\lambda$, it has at least $|\mathsf A|$ neighbours among the rigid right endpoints, which were not deleted.
+
+Suppose $|\mathsf A|>\lambda$ and $\mathsf A$ has fewer than $|\mathsf A|$ neighbours in $\mathrm{Right}'$. Then the set $\mathsf B\subseteq\mathrm{Right}'$ of non-neighbours of $\mathsf A$ satisfies $|\mathsf B|>|\mathrm{Left}'\setminus\mathsf A|\ge0$. Goodness forces $|\mathsf B|<\lambda$. But the neighbours of $\mathsf B$ among the rigid left endpoints lie in $\mathrm{Left}'\setminus\mathsf A$, a set smaller than $\mathsf B$, contradicting the end of pruning.
+
+So Hall's condition holds, and Hall's theorem~\cite{Hall} gives the matching.
+
+\emph{Conversion.} Write $\prod_{i\in S}L_i$ as the product over the remaining pairs times $\prod_{o\in O}L_o$, where $O$ is the set of the $u$ outside vertices. Designate the first $u/2$ outside vertices for the left side and the rest for the right side. Process the outside vertices one by one, separately in every summand. In each summand fewer than $3\lambda$ endpoints of the designated side have been consumed, so at least $2\lambda$ unused flexible endpoints remain there. Choose $\lambda$ of them. By (P2) their neighbourhood carries at least $3m/4$ labels, which span all affine forms. Hence $L_o=\sum_{b\in B_o}L_b$ with every $b\in B_o$ adjacent to a chosen endpoint $a_b$. In the summand for $b$, replace $L_{a_b}\cdot L_b$ by the dictionary entry $L_{a_b}L_b$ and mark $a_b$ consumed.
+
+At the end of the process, each summand has $u$ entries, and exactly $u/2$ flexible endpoints are consumed on each side. The matching from the Hall step pairs the remaining $D-2u$ endpoints into $(D-2u)/2$ entries. The total is $u+(D-2u)/2=D/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+(a) First let $D\ge32$. Pad each monomial of $f$ with factors $1$ to a product of $D$ affine forms. Then apply Lemma~\ref{lem:viable} and Lemma~\ref{lem:pairinside}. The list has at most $2^{15}m^2/D=O(N^2/D)$ members.
+
+For $2\le D<32$ use instead the at most $2N^2$ products $(x_i+a)(x_j+b)$ with $i<j$ and $a,b\in\FF$, together with the products $x_ix_i$. After padding, pair the factors of each monomial arbitrarily. The pairs $x_ix_j$ and $x_ix_i$ are entries. The other pairs are sums of entries, using any $j\ne i$:
+\[x_i=x_ix_j+x_i(x_j+1),\qquad1=\sum_{a,b}(x_i+a)(x_j+b).\]
+
+(b) By Lemma~\ref{lem:encoder} the labels cost $O(N)$ gates, and each entry costs one more gate; note $N\le N^2/D$. For a Boolean function of degree at most $D$, take the representation from (a). Multiply the $D/2$ entries of each product by a balanced tree of AND-depth $\log_2(D/2)$, then XOR the products.
+
+(c) Multilinearize the outer polynomial. A monomial with fewer than $D/2$ features, or with an affine factor, has degree below $D$. By the observation in Section~\ref{sec:prelim}, the degree-$D$ part of any representable function lies in the span of the $\binom R{D/2}$ square-zero products of $D/2$ distinct top parts $\varphi_i^{\mathrm{top}}$. All of $\cE_D(x)$, of dimension $\binom ND$, must be reached. Hence
+\[(N/D)^D\le\binom ND\le\binom R{D/2}\le(6R/D)^{D/2}.\qedhere\]
+\end{proof}
+
+\begin{remark}[Restrictions]\label{rem:restr}
+The same construction can be carried out in affine coordinates of any flat of dimension $n'\ge D$. So a lower bound for targets of degree at most $D$ that is required to hold on every flat of codimension at most $N-n'$ can never exceed $O(n'^2/D)$ bottom ANDs. This is consistent with the restriction budgets of Theorems~\ref{thm:main} and~\ref{thm:prefix}.
+\end{remark}
+
+\subsection{A forest passing every layer test}
+
+The lower bounds of Section~\ref{sec:windows} derive a contradiction from coefficient rows that are forced into ideal powers. The following definition packages all tests of that shape, for all layers at once.
+
+\begin{definition}[Layer tests]\label{def:tests}
+Let $D=2^d$. A \emph{layered list} is a sequence $(\mathcal L_1,\dots,\mathcal L_d)$ of finite lists of Boolean functions on $\FF^N$; think of $\mathcal L_j$ as the outputs of the gates of layer $j$. A \emph{parametrization} is an injective affine map
+\[\iota\colon\FF^X\times\FF^Y\to\FF^N,\qquad(X,Y)\mapsto c+\ell(X)+\mu(Y),\]
+for disjoint sets of variables $X$ and $Y$. For $g\in\mathcal L_j$ let $\mathrm{top}_j(g)\in\cE_{2^j}(X)$ be the sum of the monomials of degree $2^j$ involving only $X$-variables in the normal form of $g\circ\iota$. Let $\cI_j(\iota)\subseteq\cE(X)$ be the ideal generated by these elements.
+
+For $\lambda\in\{1,2\}$ put
+\[r_j(u,v)=\bigl[D/2^j-v-\lambda(D-u-v)\bigr]_+,\qquad[a]_+=\max(0,a).\]
+The list \emph{passes the $\lambda$-tests} if
+\[\cE_u(X)\subseteq\cI_j(\iota)^{r_j(u,v)}\]
+for every parametrization $\iota$, every $j\le d$, and all $0\le u\le|X|$, $0\le v\le|Y|$. Here the zeroth power is $\cE(X)$.
+\end{definition}
+
+For $j=1$ and $\lambda=2$ we get $r_1(u,v)=[2u+v-3D/2]_+$, which is exactly the exponent $s$ of Lemma~\ref{lem:folding} with $J=D/2$ and $t=v$. For a circuit whose bottom ANDs form $\mathcal L_1$, Lemma~\ref{lem:folding} places every row of every target in $\cI_1^{r_1}$. Passing the test means that every element of $\cE_u(X)$ lies there as well, so no row-membership argument of this kind can produce a contradiction, for any target. The tests with $j\ge2$ or $\lambda=1$ are stronger conditions of the same shape: they involve higher layers or a smaller allowance for collisions. We do not need to know whether they are necessary for circuits, because the following forest passes all of them.
+
+\begin{theorem}[A hole forest]\label{thm:forest}
+Let $N\ge1$, $D=2^d\ge N$, $\lambda\in\{1,2\}$ and $s_j=[D/2^j-\lambda(D-N)]_+$.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item There is a forest of binary AND gates that passes the $\lambda$-tests. In it each gate multiplies its two children and the leaves are distinct input variables. It has exactly $s_j$ gates at layer $j$, and at most $N-1$ gates in total.
+\item Every layered list that passes the $\lambda$-tests has $|\mathcal L_j|\ge s_j$ for every $j$. This already follows from the single test with $\iota=\mathrm{id}$, $Y=\emptyset$, $u=N$ and $v=0$.
+\end{enumerate}
+In particular, at AND-depth $\lfloor\log_2N\rfloor+1$ every test in the hierarchy is passed by at most $N-1$ nonaffine gates.
+\end{theorem}
+
+\begin{proof}
+(b) For $u=N$ and $v=0$ we have $r_j=s_j$, and the test requires $0\ne X_1\cdots X_N\in\cI_j^{s_j}$. If $\cI_j$ had fewer than $s_j$ generators, every product of $s_j$ generators would repeat one of them. Since the generators are homogeneous of positive degree, each squares to zero, so $\cI_j^{s_j}=0$.
+
+(a) \emph{Construction.} Take a complete binary tree on $D$ ordered leaves, and let $H=\min(D,\lambda(D-N))$. Declare the leaves whose $d$-bit indices are the bit reversals of $0,1,\dots,H-1$ to be \emph{holes}. A node of height $j$ is an aligned interval of $2^j$ leaves, indexed by the top $d-j$ bits of its leaves' indices. The interval of the hole with index $\mathrm{rev}_d(\eta)$ therefore has index $\mathrm{rev}_{d-j}(\eta\bmod2^{d-j})$. So exactly $\min(H,D/2^j)$ intervals of height $j$ contain holes.
+
+Assign distinct input variables to the $D-H\le N$ other leaves; note $D-\lambda(D-N)\le N$. Place a gate at every internal node without holes below it, computing the product of its children. Such a gate has layer equal to its height. The number at layer $j$ is $[D/2^j-H]_+=s_j$. The gates form disjoint full binary trees with at most $N$ leaves in total, so there are at most $N-1$ gates.
+
+\emph{The tests.} Let $\iota$ be a parametrization and write $x_i\circ\iota=c_i+\ell_i(X)+\mu_i(Y)$. Since $\iota$ is injective, the forms $\ell_i$ span the linear forms on $X$. Expanding each variable in $X$ in terms of them, and using $\ell_i^2=0$, shows that $\cE_u(X)$ is spanned by the products $\prod_{i\in S}\ell_i$ with $|S|=u$.
+
+For a gate $a$, by the observation in Section~\ref{sec:prelim}, the degree-$2^j$ part of $\prod_{i\text{ below }a}(c_i+\ell_i+\mu_i)$ is $\prod(\ell_i+\mu_i)$ in $\cE(X\cup Y)$. Its pure-$X$ part is
+\[P_a=\prod_{i\text{ below }a}\ell_i.\]
+
+Fix $S$ with $|S|=u$, and call a leaf \emph{bad} if it is a hole or carries a variable outside $S$. At least $u-(N-(D-H))$ assigned leaves carry variables in $S$, so
+\[|B|\le H+(N-u)\le\lambda(D-N)+N-u\le v+\lambda(D-u-v).\]
+The last inequality is equivalent to $(\lambda-1)(N-u-v)\ge0$. A bad leaf spoils at most one interval of height $j$. Hence at least $D/2^j-v-\lambda(D-u-v)$ intervals of height $j$ contain no bad leaf. They are disjoint, carry gates, and carry only variables of $S$. Therefore $\prod_{i\in S}\ell_i$ is the product of their elements $P_a$ and the remaining $\ell_i$, so it lies in $\cI_j^{r_j(u,v)}$.
+\end{proof}
+
+\subsection{Robust rank at linear size}
+
+Split the inputs into two banks. The \emph{rank} of a function on a rectangle $A\times B$ (with $A$ and $B$ sets of assignments to the two banks) is the $\FF$-rank of its matrix of values. The \emph{deficiency} of the rectangle is $N-\log_2(|A||B|)$.
+
+\begin{theorem}[Linear size with robust rank]\label{thm:rank}
+Let $w\ge32$ and $k$ be powers of two with $2\le k\le w/16$; both may depend on $N$ if they are logspace-computable. Let $q$ be the largest power of two with $2qw\le N$, and put $m=qw$, $D=qk$ and $K=D/2$, so that $N/4<m\le N/2$.
+
+The first bank consists of $x_{ij}$, and the second of $y_{ij}$ together with $N-2m$ padding bits, where $i\in[q]$ and $j\in[w]$. Define
+\[G_i=e_k(x_{i1}y_{i1},\dots,x_{iw}y_{iw}),\qquad F_N=e_{q/2}(G_1,\dots,G_q).\]
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $F\in\Lsp$ and $\deg F_N=D$. Moreover $F_N$ has a binary circuit with $O(N)$ gates, ordinary depth $O(\log N)$ and AND-depth $\log_2D$.
+\item On the full cube, $\rank F_N=\binom q{q/2}\binom wk^{q/2}\le2^{q+K\log_2(3w/k)}$.
+\item For every rectangle of deficiency at most $N/524288$ and every $P$ with $\deg P<D$,
+\[\log_2\rank(F_N+P)|_{A\times B}\ \ge\ K\log_2(w/k)-3K-D/4096-1\ \ge\ \tfrac D2\log_2\tfrac ND-3D.\]
+\end{enumerate}
+For example, $w=64$ and $k=2$ give $D=\Theta(N)$ and $\log_2\rank\ge D-D/4096-1$ on every such rectangle. For comparison, every function has rank at most $2^m\le2^{N/2}$ on every rectangle, since the first bank has $m$ bits.
+\end{theorem}
+
+\begin{proof}
+(a) The monomials of $F_N$ are exactly the products $x_Sy_S$, where $S$ consists of $k$ labels in each of $q/2$ chosen blocks. Let $\cT$ be the family of these sets $S$. Each such monomial arises once, so $\deg F_N=qk=D$.
+
+For membership in $\Lsp$, compute each $G_i$ as the bit of place $k$ of the number of true products in block $i$, and $F_N$ as the bit of place $q/2$ of the number of true $G_i$ (Lemma~\ref{lem:logspace}).
+
+For the circuit, compute the $m$ products in one AND layer and apply Lemma~\ref{lem:counter} inside each block and then to the $q$ block bits. This gives $O(m)$ gates and AND-depth $1+\log_2k+\log_2(q/2)=\log_2D$.
+
+The carry-save steps of Lemma~\ref{lem:counter} may be scheduled as a balanced tree: each merge of two clusters replaces four binary numbers by two through two rounds of three-to-two compressions, and the root ends with a ripple-carry addition. This keeps the invariant that every bit at place $i$ is an affine combination of the bits that arrived at place $i$. So the AND-depth bound is unchanged, the size stays linear, and the ordinary depth becomes $O(\log N)$.
+
+(b) The matrices of monomial evaluations on full cubes are invertible. So the rank equals the rank of the coefficient matrix, which is a partial identity of size $|\cT|$. The estimate follows from $\binom wk\le(3w/k)^k$.
+
+(c) Fix a value of the padding bits whose fibre in $B$ has at least average size. This yields an active rectangle $A\times B'$ of deficiency $r\le N/524288$ relative to $2m$ bits. Order the squarefree monomials on each side by degree. Within a degree, order the first side by increasing mask and the second side by decreasing mask, where the mask of $U$ is $\sum_{i\in U}2^i$ for a fixed numbering of the labels.
+
+On the first side, keep greedily the monomials whose evaluations on $A$ are independent of those of the earlier kept monomials. This gives a basis of the functions on $A$, so the kept family $\mathcal U_A$ has $|A|$ members. The family $\mathcal U_A$ is a downset. Indeed, multiply a dependence of $x_U$ on earlier monomials by $x_i$ with $i\notin U$. Every product $x_{U'}x_i=x_{U'\cup\{i\}}$ is earlier than $x_{U\cup\{i\}}$:
+\begin{itemize}[nosep]
+\item by degree, if $|U'|<|U|$ or $i\in U'$;
+\item by mask, since $\mathrm{mask}(U')+2^i<\mathrm{mask}(U)+2^i$, otherwise.
+\end{itemize}
+The same holds for $\mathcal U_{B'}$, with the reversed mask order. Let $\cH=\mathcal U_A\cap\mathcal U_{B'}$, a downset on the $m$ common labels.
+
+\emph{Triangularity.} Expand the normal form of $F_N+P$ (on the fibre) in the two bases. Each non-kept monomial is a combination of earlier kept monomials, so its expansion involves only basis monomials that are earlier and of at most its degree. Restrict the resulting coefficient matrix to the rows and columns indexed by $\cH\cap\cT$, whose members all have size $K$. A term $c_{U,V}x_Uy_V$ reaches such an entry only if $|U|,|V|\ge K$. Since the total degree is at most $D=2K$, this forces $|U|=|V|=K$. So the term is a monomial $x_Ty_T$ of $F_N$ with $T\in\cT$; $P$ contributes nothing. It reaches the entry $(S,S')$ only if $\mathrm{mask}(S)\le\mathrm{mask}(T)\le\mathrm{mask}(S')$, and the diagonal entries are $1$. So the restricted matrix is triangular with unit diagonal, and
+\[\rank(F_N+P)|_{A\times B}\ \ge\ |\cH\cap\cT|.\]
+
+\emph{Counting.} By the Harris--Kleitman inequality~\cite{Harris,Kleitman} for downsets in product measures,
+\[\mu_{1/2}(\cH)\ge\mu_{1/2}(\mathcal U_A)\,\mu_{1/2}(\mathcal U_{B'})=|A||B'|\,2^{-2m}\ge2^{-r}.\]
+Let $p=8k/w\le1/2$ and $\varsigma=w/(16k)=1/(2p)$, an integer. The union of $\varsigma$ independent $p$-random sets has independent coordinates of rate at most $1/2$. It lies in the downset $\cH$ only if every one of the sets does. Hence
+\[\mu_p(\cH)\ge2^{-2pr}\ge2^{-D/4096},\]
+using $2pr\le16kN/(524288w)<64qk/524288$.
+
+For a $p$-random set, a fixed block contains fewer than $k$ chosen labels with probability at most $2^k(1-p/2)^w\le2^{k-4k}$. The set contains no member of $\cT$ only if more than $q/2$ blocks are deficient, which has probability at most $2^q2^{-3kq/2}\le2^{-D}$. A set in $\cH$ that contains some $T\in\cT$ satisfies $T\in\cH\cap\cT$, and each fixed $T$ is contained with probability $p^K$. So
+\[|\cH\cap\cT|\,p^K\ge2^{-D/4096}-2^{-D}\ge2^{-D/4096-1}.\]
+Taking logarithms gives the first inequality. The second uses $w/k=m/D>N/(4D)$.
+\end{proof}
+
+\begin{remark}
+A cut that guesses $t$ wires writes $F_N+P$ as a sum of $2^t$ products of the checks with a residual function. Since rank is subadditive and submultiplicative, robust rank on large rectangles is the quantity that cut-based arguments must bound. Theorem~\ref{thm:rank} shows that this quantity can be $2^{\Omega(N)}$, after any perturbation of degree below $D$, for an explicit function of linear size and optimal AND-depth.
+\end{remark}
+
+%======================================================================
+\section{Depth-free bounds that absorb data multipliers}\label{sec:multipliers}
+
+\subsection{The target}
+
+Fix an integer $t\ge3$ and put $M=t+1$, $k=t-1$ and $\beta=1-2/t$. There are $k$ \emph{control banks} $Y_0,\dots,Y_{k-1}$ of width $n$, and $M$ \emph{data banks} $X_1,\dots,X_M$, where $X_i$ has width $c_in$ with $c_i=\sum_{j<k}i^j$. Let $C=\sum_ic_i$, so there are $m=Cn$ data variables, and choose $n=\lfloor N/(C+k)\rfloor$. For $a\in[n]^k$ put
+\[b_i(a)=\sum_{j=0}^{k-1}i^ja_j\in[c_in],\qquad G_t(X,Y)=\sum_{a\in[n]^k}\ \prod_{j<k}Y_j[a_j]\prod_{i=1}^MX_i[b_i(a)].\]
+The labels are computed over the integers. The language $(G_t)$ is in $\Lsp$ and has degree $2t$. The coefficient of the control monomial $y_a=\prod_jY_j[a_j]$ is the \emph{row} $P_a=X_{S_a}$, where
+\[S_a=\{X_1[b_1(a)],\dots,X_M[b_M(a)]\}.\]
+
+\begin{lemma}[Incidences]\label{lem:incidence}
+\begin{enumerate}[nosep,label=(\roman*)]
+\item A nonzero real polynomial with at most $r$ nonzero terms has at most $r-1$ distinct positive roots. Hence a matrix $(i^l)_{i\in I,\,l\in\Lambda}$ with $|I|=|\Lambda|$, distinct positive integers $I$ and distinct exponents $\Lambda$ is nonsingular.
+\item A set of $j$ data positions in distinct banks lies in at most $n^{k-j}$ sets $S_a$ if $j\le k$, and in at most one if $j\ge k$. In particular distinct $S_a$ share at most $k-1$ positions.
+\item Suppose distinct $a,a'$ agree in exactly $h$ coordinates and satisfy $b_i(a)=b_i(a')$ for $j$ distinct banks $i$. Then $h+j<k$. Moreover, for fixed $a$, a fixed set of $h$ coordinates and a fixed set of $j$ banks, at most $n^{k-h-j}$ tuples $a'$ satisfy these conditions.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Induct on $r$. Divide by the lowest power of the variable, which does not change the positive roots, and differentiate. The derivative has at most $r-1$ nonzero terms, and by Rolle's theorem it has a root strictly between any two consecutive positive roots. A kernel vector of the matrix would give a polynomial with at most $|I|$ terms vanishing at $|I|$ positive points.
+
+(ii) Fix $k-j$ coordinates of $a$. The remaining $j$ coordinates are then determined, by (i).
+
+(iii) The difference $a-a'$ defines a nonzero polynomial $\sum_l(a_l-a'_l)z^l$ with $k-h$ nonzero terms and $j$ positive roots. For the count, fix all but $j$ of the $k-h$ free coordinates; the last $j$ are determined by (i).
+\end{proof}
+
+\subsection{A weighted product lemma}
+
+For a family $\mathcal S$ of sets and a set $A$, let $L_{\mathcal S}(A)$ be the maximum number of pairwise disjoint members of $\mathcal S$ contained in $A$.
+
+\begin{lemma}[Weighted products]\label{lem:weighted}
+Let $M\ge2$, $C\ge1$ and $0<c\le1$, and put $\eta=c^2/(512C)$. Let $X$ be a set of $m\le Cn$ variables, $\mathcal S$ a family of $M$-subsets of $X$, and $0<p\le1/8$ with $np\ge64C/c^2$. Suppose that a $p$-random $A\subseteq X$ has $\Ex L_{\mathcal S}(A)\ge cnp$. Let $B\subseteq\FF^X$ have at least $2^{m-\eta n}$ points. Suppose there are arbitrary functions $f_1,\dots,f_s\colon B\to\FF$ and reals $w_1,\dots,w_s\ge0$ such that for every $S\in\mathcal S$, on $B$,
+\begin{equation}\label{eq:weightedrep}
+X_S=\sum_{I\subseteq[s]}q_{S,I}\prod_{i\in I}f_i,\qquad\deg q_{S,I}\le M-\max\{1,w(I)\},\quad w(I)=\sum_{i\in I}w_i.
+\end{equation}
+Then
+\[\sum_{i=1}^s\Bigl(\frac{2p}{1-p}\Bigr)^{w_i}\ \ge\ \frac{cnp}8.\]
+No bound is assumed on the degrees of the $f_i$.
+\end{lemma}
+
+\begin{proof}
+Let $\kappa=c^2/(32C)=16\eta$ and $r=\lfloor cnp/2\rfloor\ge cnp/3$.
+
+\emph{Concentration.} Expose the membership bits of $A$ one at a time, and let $Z_l$ be the conditional expectation of $L=L_{\mathcal S}(A)$ after $l$ bits. Coupling the remaining bits shows that setting the next bit to one rather than zero increases $L$ by an amount in $[0,1]$. Hence the increment is $Z_l-Z_{l-1}=u_l(b_l-p)$ with $u_l\in[0,1]$ determined by the past.
+
+For $0\le\lambda\le1$ we have $e^x\le1+x+2x^2$ on $[-1,1]$. Hence the conditional expectation of $e^{-\lambda(Z_l-Z_{l-1})}$ is at most $1+2\lambda^2p\le e^{2\lambda^2p}$. Multiplying over the at most $Cn$ steps and applying Markov's inequality with $\lambda=c/(8C)$ gives
+\[\Pr[L<r]\le\exp\bigl(2C\lambda^2np-\lambda cnp/2\bigr)=e^{-\kappa np}.\]
+
+\emph{Standard monomials.} Order the subsets of $X$ by size and then by the binary value of their indicator vectors. Multiplication by a disjoint monomial preserves this order. Let $\cD$ be the family of $U$ such that $X_U$ is not the largest monomial of any nonzero polynomial vanishing on $B$. Equivalently, the restriction of $X_U$ to $B$ is not a combination of restrictions of smaller monomials. So $\{X_U|_B:U\in\cD\}$ is a basis of the functions on $B$, and $|\cD|=|B|$.
+
+$\cD$ is a downset. If $h$ vanishes on $B$ with largest monomial $X_U$ and $x\notin U$, then $xh$ vanishes on $B$ and has largest monomial $X_{U\cup\{x\}}$: products with a repeated variable drop in degree, and the others keep their order.
+
+\emph{Biased measure.} We claim $\mu_p(\cD)\ge\mu_{1/2}(\cD)^\gamma$ with $\gamma=-\log_2(1-p)\le1$, for every downset $\cD$. Induct on the number of variables. Let the sections of $\cD$ without and with the last variable have uniform measures $a\ge a'$. It suffices to show
+\[(1-p)a^\gamma+p\,a'^\gamma\ge\bigl((a+a')/2\bigr)^\gamma.\]
+For $a>0$ put $v=a'/a\in[0,1]$. The ratio $\phi(v)=(1-p+pv^\gamma)/(1+v)^\gamma$ satisfies $\phi'(v)\propto pv^{\gamma-1}-(1-p)$, a decreasing function of $v$. So $\phi$ is minimized at an endpoint, and $\phi(0)=\phi(1)=1-p=2^{-\gamma}$.
+
+Hence $\mu_p(\cD)\ge2^{-\gamma\eta n}=(1-p)^{\eta n}\ge e^{-2p\eta n}$, and
+\begin{equation}\label{eq:goodprob}
+\Pr\bigl[A\in\cD,\ L(A)\ge r\bigr]\ \ge\ e^{-2\eta np}-e^{-16\eta np}\ \ge\ \tfrac12e^{-2\eta np},
+\end{equation}
+since $14\eta np\ge14/8>\ln2$.
+
+\emph{Counting.} Let $A\in\cD$ with $|A|=q$ and $L(A)\ge r$. Choose $r$ disjoint $S_1,\dots,S_r\in\mathcal S$ inside $A$. On $B$, expand
+\[X_A=\prod_{l\le r}X_{S_l}\cdot X_{A\setminus\bigcup S_l}\]
+using \eqref{eq:weightedrep}. By Boolean idempotence each term is $g\prod_{i\in J}f_i$ for a set $J\subseteq[s]$ of distinct indices. Its residual $g$ has degree at most
+\[\sum_l(M-\max\{1,w(I_l)\})+q-Mr\le q-\max\{r,w(J)\},\]
+because $\sum_l\max\{1,w(I_l)\}$ is at least $r$ and at least $w(J)$. The functions $X_A|_B$ with $A\in\cD$ are independent. Therefore the number of such $A$ of size $q$ is at most
+\[\sum_{J\subseteq[s]}\ \sum_{\ell\le q-\max\{r,w(J)\}}\binom m\ell.\]
+Multiply by $z^q/(1+z)^m=p^q(1-p)^{m-q}$, where $z=p/(1-p)\le1/7$, and sum over $q$. For fixed $J$ and $\ell$, extending the geometric tail gives at most $z^{\ell+\max\{r,w(J)\}}/(1-z)$; rounding the exponent of $z$ upwards only decreases the value. Since $2z\le1$, we have $z^{\max\{r,w\}}\le2^{-r}(2z)^w$. Hence
+\[\Pr\bigl[A\in\cD,\ L(A)\ge r\bigr]\le\frac{2^{-r}}{1-z}\prod_{i=1}^s\bigl(1+(2z)^{w_i}\bigr)\le\frac{2^{-r}}{1-z}\exp\Bigl(\sum_i(2z)^{w_i}\Bigr).\]
+Comparing with \eqref{eq:goodprob} gives
+\[\sum_i(2z)^{w_i}\ge r\ln2-2\eta np+\ln(1-z)-\ln2\ge\frac{cnp}6-\frac{cnp}{256}-\frac76\ge\frac{cnp}8,\]
+using $\ln2\ge\frac12$, $2\eta\le c/256$, $z\le1/7$ and $cnp\ge64$.
+\end{proof}
+
+\subsection{Control coefficients with data multipliers}
+
+For a Boolean function $V(X,Y)$ and $a\in[n]^k$, let $\pi_aV(X)$ be the coefficient of $y_a$ when $V$ is written as $\sum_TV_T(X)Y_T$ over squarefree control monomials $Y_T$. Write $\pi V=(\pi_aV)_a$. The operator $\pi$ is linear and commutes with multiplication by data-only functions. Since $k\ge2$, it vanishes on constants, raw inputs and data-only functions. Moreover $\pi G_t=(X_{S_a})_a$.
+
+\begin{theorem}[Absorbing data multipliers]\label{thm:absorb}
+Fix $t\ge3$. There are constants $c_t,\eta_t>0$ such that the following holds for all large $n$. Let $\mathcal C$ be a binary circuit of arbitrary depth, fan-out and size computing $G_t$ on $B\times\FF^Y$, where $B$ has density at least $2^{-\eta_tn}$. For every nonaffine gate $g$, with inputs $P_g,Q_g$, choose arbitrary data functions $A_g(X),B_g(X)$ and put
+\[U_g=\pi\bigl((P_g+A_g)(Q_g+B_g)\bigr).\]
+Suppose that on $B$ each $U_g$ is a sum of $k_{g,d}$ terms $f(X)R(X)$ for $d=1,\dots,M$. Here each $f$ is an arbitrary data function, and $R=(R_a)_a$ consists of polynomials of degree at most $M-d$. Then
+\begin{equation}\label{eq:absorb}
+\sum_{d=1}^M n^{-(d-2)\beta}\sum_gk_{g,d}\ \ge\ c_t\,n^{2-2/t}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+A nonaffine gate computes $b_0+b_1P+b_2Q+PQ$, and
+\[PQ=A_gQ+B_gP+A_gB_g+(P+A_g)(Q+B_g).\]
+Applying $\pi$ gives
+\[\pi g=(b_1+B_g)\pi P+(b_2+A_g)\pi Q+U_g,\]
+a linear recurrence with data-only coefficients; affine gates propagate linearly. Back substitution in reverse topological order gives
+\[\pi G_t=\sum_g\lambda_g(X)\,U_g.\]
+Here $\lambda_g$ accumulates the products of propagation coefficients over all paths from $g$ to the output, which is valid with arbitrary sharing.
+
+Substituting the decompositions, every row satisfies $X_{S_a}=\sum F(X)R_a(X)$ on $B$. Each function $F=\lambda_gf$ occurs in a single term with residual degree at most $M-d$. This is \eqref{eq:weightedrep} with one function of weight $w=d$ per term.
+
+Apply Lemma~\ref{lem:weighted} with $\mathcal S=\{S_a\}$ and $p=n^{-\beta}/8$, so that $np=n^{2/t}/8\to\infty$. We check that $\Ex L\ge cnp$ with $c=1/(2\cdot8^t)$. Write $\mu=n^kp^M=8^{-t}np$ for the expected number of contained sets. By Lemma~\ref{lem:incidence}(ii), the expected number of ordered pairs of distinct intersecting contained sets, divided by $\mu$, is at most
+\[\sum_{j=1}^{k-1}\binom Mjn^{k-j}p^{M-j}\le2^M\,n^{k-1}p^{M-1}=2^M8^{-t}<\tfrac12,\]
+using $np\ge1$. Deleting one set from each intersecting pair leaves a disjoint family, so $\Ex L\ge\mu/2$.
+
+The lemma gives $\sum n^{-\beta w}\ge\sum(2z)^w\ge cnp/8=(c/64)n^{1-\beta}$, since $2z\le n^{-\beta}$. Multiplying by $n^{2\beta}$ gives \eqref{eq:absorb} with $c_t=c/64$ and $\eta_t=c^2/(512C)$.
+\end{proof}
+
+\begin{corollary}[Superlinear consequences]\label{cor:absorb}
+In the situation of Theorem~\ref{thm:absorb}:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item If all decompositions have residual degree at most $M-d_0$, then $\sum_{g,d}k_{g,d}\ge c_tn^{1+(d_0-1)\beta}$.
+\item In particular, suppose every nonaffine gate admits a decomposition with at most $K$ terms of residual degree at most two. Then the circuit has at least $(c_t/K)\,n^{1+(t-2)\beta}$ nonaffine gates. This is $\Omega(N^{4/3})$ for $t=3$ and $\Omega(N^2)$ for $t=4$, with no assumption on depth, separators, fan-out or the degrees of the multipliers.
+\item A gate with a data-only input contributes nothing: taking $A_g=P_g$ gives $U_g=0$. Thus arbitrary data preprocessing, products of evolving signals with data functions, and data-controlled multiplexers $T+H(X)(R+T)$ are free.
+\item (Two pins.) Suppose $P_g+A_g=\sum_{l\le l_g}h_l(X)\phi_l$ and $Q_g+B_g=\sum_{r\le r_g}h'_r(X)\psi_r$. Here $h_l,h'_r$ are arbitrary data functions, and every control coefficient of $\phi_l$ (resp.\ $\psi_r$) has data degree at most $a_g$ (resp.\ $b_g$). If $a_g+b_g\le M-d$, then $k_{g,d}\le l_gr_g$, for arbitrary control degrees.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) For $d\ge d_0$ we have $n^{-(d-2)\beta}\le n^{-(d_0-2)\beta}$, and $2-2/t=1+\beta$.
+
+(b) Take $d_0=M-2=t-1$; then $n=\Theta_t(N)$.
+
+(c) If $A_g=P_g$, then $P_g+A_g=0$.
+
+(d) The control coefficients of $\phi_l\psi_r$ are sums of products of control coefficients of the factors. So each $\pi(\phi_l\psi_r)$ has data degree at most $a_g+b_g$, and $(P_g+A_g)(Q_g+B_g)=\sum_{l,r}h_lh'_r\,\phi_l\psi_r$.
+\end{proof}
+
+\begin{example}
+Let $t=3$, and let a gate multiply $\sum_iY_0[i]u(X)x_i$ by $\sum_jY_1[j]v(X)x'_j$, where $u,v$ are arbitrary data functions and the $x_i,x'_j$ are distinct data variables. Its contribution is the single term $u(X)v(X)\cdot(x_ix'_j)_{(i,j)}$ with residual degree two. So it costs $k_{g,2}=1$, although its $n^2$ rows $uv\,x_ix'_j$ can be linearly independent modulo polynomials of degree two (for instance when $u=v$ is a monomial in other data variables). The charge is per function, not per row.
+\end{example}
+
+\begin{remark}
+The same argument also gives the following.
+\begin{itemize}[nosep]
+\item Suppose the decompositions hold only up to an error matrix $E_{X,a}$ on $B$ of binary rank $e$. Writing the error as $e$ products of a data column and a constant row adds $e\,n^{-(M-2)\beta}$ to the left side of \eqref{eq:absorb}.
+\item Lemma~\ref{lem:weighted} with all weights equal to $d$ shows the following. Suppose arbitrary shared data functions $f_1,\dots,f_s$ satisfy $X_{S_a}=\sum_if_iQ_{i,a}$ with $\deg Q_{i,a}\le M-d$. Then $s=\Omega_t(n^{1+(d-1)\beta})$.
+\end{itemize}
+\end{remark}
+
+\subsection{Feature/tap presentations}
+
+Let $y^a$ denote the \emph{one-hot} control input in which exactly the bits $Y_j[a_j]$ are $1$, so that $G_t(X,y^a)=X_{S_a}$.
+
+\begin{definition}[Feature/tap presentations]\label{def:tap}
+A \emph{feature/tap presentation} with $W$ features, $H$ taps and $\nu$ advice bits consists of the following:
+\begin{itemize}[nosep]
+\item arbitrary functions of $Y$ alone, any number of them;
+\item features $e=Y_{j_e}[i_e]\,h_e(X)$ with arbitrary data functions $h_e$, for $e=1,\dots,W$;
+\item advice bits $\alpha_1(X),\dots,\alpha_\nu(X)$;
+\item an arbitrary binary circuit $\Gamma$ on all of these;
+\item an output $\varphi_0(X)+\sum_{l=1}^H\varphi_l(X)\sigma_l$, where the $\sigma_l$ are gates of $\Gamma$ and the $\varphi_l$ are arbitrary data functions.
+\end{itemize}
+It \emph{computes $G_t$ on one-hot inputs} if the output equals $X_{S_a}$ at $(X,y^a)$ for all $X$ and $a$.
+\end{definition}
+
+\begin{lemma}[Sparse rectangles]\label{lem:rectangle}
+Let $1\le L\le n$, and let $R=R_0\times\dots\times R_{k-1}$ with independent uniform $L$-subsets $R_j\subseteq[n]$. Let $D_j(R)$ count the ordered pairs of distinct $a,a'\in R$ with $b_i(a)=b_i(a')$ for at least $j$ banks $i$. Then
+\[\Ex\sum_{j=1}^{k-1}D_j(R)\,n^j/L^{2k}\le2^{2t}.\]
+\end{lemma}
+
+\begin{proof}
+Let $a,a'$ agree in exactly $h$ coordinates and in $j$ specified banks. By Lemma~\ref{lem:incidence}(iii), $h\le k-j-1$, and for fixed $a$ and fixed positions there are at most $n^{k-h-j}$ such $a'$. The probability that both tuples lie in $R$ is at most $(L/n)^h(L/n)^{2(k-h)}$. Summing over $a\in[n]^k$, over $h$ and over the $j$ banks,
+\[\Ex D_j\le\binom Mj\sum_h\binom kh n^kn^{k-h-j}(L/n)^{2k-h}=\binom Mj\frac{L^{2k}}{n^j}\Bigl(1+\frac1L\Bigr)^k.\]
+Finally, $\sum_j\binom Mj\,2^k\le2^{M+k}=2^{2t}$.
+\end{proof}
+
+\begin{theorem}[Feature/tap bound]\label{thm:peel}
+Fix $t\ge3$. There is $\eta_t>0$ such that every feature/tap presentation with at most $\eta_tn/2$ advice bits that computes $G_t$ on one-hot inputs satisfies
+\[(H+n)(1+W/n)^{t-1}=\Omega_t(n^{t-1}).\]
+Consequently, if a presentation derived from a physical circuit of size $S$ has $H+W\le K(S+n)$ for a constant $K$, then $S=\Omega_{t,K}(N^{2-2/t})$. This gives, for example, $\Omega(N^{4/3})$ at $t=3$ and $\Omega(N^{3/2})$ at $t=4$.
+\end{theorem}
+
+\begin{proof}
+Let $c=1/(4\cdot256^t)$ and $\eta=\eta_t=c^2/(512C)$, and put $L=\lfloor\eta n/(32(1+W/n))\rfloor$.
+
+If $L^k<n$, then $\eta n/(32(1+W/n))<2n^{1/k}$. So $(1+W/n)^k=\Omega_t(n^{k-1})$, and the claim holds because of the summand $n$.
+
+Otherwise $1\le L\le n$. A feature is \emph{retained} if $i_e\in R_{j_e}$; let $J(R)$ be the number of retained features, so $\Ex J=WL/n$. By Lemma~\ref{lem:rectangle} and Markov's inequality, some rectangle satisfies both
+\[J(R)\le8WL/n\le\eta n/4\qquad\text{and}\qquad\sum_jD_j(R)\,n^j/L^{2k}\le2^{2t+3}.\]
+Fix such an $R$. Let $B$ be the most frequent fibre of the joint values of the retained $h_e$ and the advice bits. Its density is at least $2^{-3\eta n/4}$.
+
+For $a\in R$ and $X\in B$, every feature is constant at $(X,y^a)$:
+\begin{itemize}[nosep]
+\item a non-retained feature vanishes, since $a_{j_e}\ne i_e$;
+\item a retained feature has $h_e$ fixed on $B$.
+\end{itemize}
+The control functions and the advice bits are constant as well. Hence every $\sigma_l$ takes a value $\kappa_l(a)$ independent of $X\in B$. This gives
+\[X_{S_a}=\varphi_0(X)+\sum_l\kappa_l(a)\varphi_l(X)\qquad\text{on }B,\ \text{for all }a\in R.\]
+This is \eqref{eq:weightedrep} with $s=H+1$ functions of weight $M$ and constant residuals.
+
+Let $u=(n/L^k)^{1/t}\le1$ and $p=u/256$; then $np\ge n^{2/t}/256$. The expected number of sets $S_a$ ($a\in R$) inside a $p$-random set is
+\[\mu=L^kp^M=np/256^t.\]
+Since distinct rows share at most $k-1$ positions, the expected number of ordered intersecting pairs is at most
+\[\sum_jD_j(R)\,p^{2M-j}\le2^{2t+3}L^{2k}p^{2M}\sum_{j\ge1}(np)^{-j}\le2^{2t+4}\mu^2/(np).\]
+Divided by $\mu$, this is $2^{4-6t}<1/2$. So $\Ex L_{\mathcal S}\ge\mu/2\ge cnp$.
+
+Lemma~\ref{lem:weighted} now gives $(H+1)(2z)^M\ge cnp/8$. Since $2z\le4p=u/64$ and $u\le1$,
+\[H+1\ \ge\ \frac{c\,64^M}{2048}\cdot\frac n{u^t}=\frac{c\,64^M}{2048}\,L^k.\]
+Since $L\ge\eta n/(64(1+W/n))$, this proves the claim.
+
+For the consequence, put $S'=S+n$. Then $H+n\le(K+1)S'$ and $1+W/n\le(K+1)S'/n$, so $(K+1)^tS'^t/n^{t-1}=\Omega_t(n^{t-1})$ and $S'=\Omega_{t,K}(n^{2-2/t})$. Since $2-2/t>1$, also $S=\Omega_{t,K}(n^{2-2/t})$.
+\end{proof}
+
+The hypotheses of Theorem~\ref{thm:peel} restrict only how new data enter control-dependent computation. Both pins of a product may be arbitrary computations on gated high-degree functions, for instance $\sum_iY_0[i]h_i(X)$ and $\sum_jY_1[j]h'_j(X)$, and their product may feed further unrestricted nonlinear computation. The next proposition shows that such a restriction is necessary for any argument that uses only one-hot inputs.
+
+\begin{proposition}[One-hot obstruction]\label{prop:onehot}
+For each fixed $t$ there is a binary circuit with $O_t(n)$ gates that agrees with $G_t$ on every input in which each control bank has at most one active coordinate.
+\end{proposition}
+
+\begin{proof}
+In each control bank, padded to a power of two, compute the OR of the bank and the binary address of an active coordinate by a balanced tree. At a node of height $\theta$:
+\begin{itemize}[nosep]
+\item the OR is the OR of the children's ORs;
+\item the top address bit is the OR of the right child;
+\item the lower address bits are the componentwise ORs of the children's addresses.
+\end{itemize}
+This costs $O(\theta)$ gates per node, hence $O(n)$ per bank. Compute the addresses $b_i(a)$ by additions and shifts with fixed integer coefficients, using $O_t(\log^2n)$ gates. Select $X_i[b_i(a)]$ in each data bank by a multiplexer tree, using $O(c_in)$ gates. Output the AND of the $M$ selected bits and the $k$ ORs.
+
+If every bank has exactly one active coordinate $a_j$, only the term for $a$ survives in $G_t$, and the circuit outputs $\prod_iX_i[b_i(a)]$. If some bank is empty, both sides vanish.
+\end{proof}
+
+Hence no bound obtained only from evaluations at one-hot control inputs can exceed $O(n)$ without charging something other than size, such as the parameter $W$ above. Theorem~\ref{thm:peel} forces every feature/tap presentation of the circuit of Proposition~\ref{prop:onehot} to have $W$ superlinear.
+
+%======================================================================
+\section{Gate separators and arbitrary internal degree}\label{sec:separators}
+
+\subsection{The language}
+
+Let $n=2\cdot3^j$ be largest with $2n\le N$ (so $n>N/6$), let $l=3^j$ and $b=\lfloor\log_2n\rfloor$, and let
+\[\mathbb K=\FF[Z]/(Z^n+Z^{n/2}+1).\]
+The input consists of $n$ \emph{data} bits $x$, read as an element of $\mathbb K$ in the polynomial basis, $n$ \emph{seed} bits $a$, and padding. Define
+\[F^{\mathrm{sep}}_N(x,a)=\ip a{x^{2^b-1}},\]
+the binary dot product of the coordinate vectors.
+
+\begin{lemma}\label{lem:field}
+$\mathbb K$ is a field, and $F^{\mathrm{sep}}\in\Lsp$.
+\end{lemma}
+
+\begin{proof}
+First, the order of $2$ modulo $3^{j+1}$ is $2\cdot3^j$. Indeed $2^r\equiv(-1)^r\pmod 3$, so the order is even. Moreover $v_3(4^{3^i}-1)=i+1$ by induction: writing $y=4^{3^i}=1+3s$, we get $y^2+y+1=3+9s+9s^2$. Hence $4^{3^j}\equiv1$ but $4^{3^{j-1}}\not\equiv1$ modulo $3^{j+1}$.
+
+Next, $(Z^l+1)(Z^{2l}+Z^l+1)=Z^{3l}+1$, which has simple roots since $3l$ is odd. If $\zeta$ is a root of the trinomial, then $\zeta^{3l}=1$ and $\zeta^l\ne1$, so $\zeta$ has order exactly $3^{j+1}$. Its Frobenius orbit therefore has $2\cdot3^j=n$ elements, so its minimal polynomial has degree $n$ and equals the trinomial.
+
+\emph{Evaluation.} In $\mathbb K$ we have $Z^{3l}=1$, so $x^{2^c}=\sum_ix_iZ^{i2^c\bmod3l}=:x^{[c]}$. The integer polynomial $\prod_{c<b}x^{[c]}$ over $\FF$ has degree below $D_0=2nb$.
+
+Let $e=2\cdot3^{t'}$ be least with $2^e-1>D_0$. By the first part, $\mathbb F_{2^e}=\FF[Z]/(Z^e+Z^{e/2}+1)$ is a field with $e=O(\log n)$. For a polynomial $Q$ of degree below $2^e-1$, its coefficient of $Z^{j'}$ equals $\sum_{u\in\mathbb F_{2^e}^*}u^{-j'}Q(u)$. This holds because $\sum_{u\neq0}u^s$ is $1$ if $(2^e-1)\mid s$ and $0$ otherwise.
+
+So each coefficient of the product is a sum of products of values $x^{[c]}(u)$, each computable with $O(\log n)$ bits of workspace. A recovered monomial $Z^E$ is reduced by replacing $E$ with $E\bmod 3l$ and then, if $E\ge n$, using $Z^E=Z^{E-n/2}+Z^{E-n}$ once; this leaves at most two basis monomials. Accumulate the dot product with $a$ by rereading the seed.
+\end{proof}
+
+\subsection{Correlation with products of local functions}
+
+For $u\in\mathbb K$ let $\partial_uf(x)=f(x+u)+f(x)$, applied coordinatewise to $\mathbb K$-valued functions.
+
+\begin{lemma}[Moore determinant~\cite{Moore,LidlNiederreiter}]\label{lem:moore}
+If $u_1,\dots,u_k\in\mathbb K$ ($k\le b$) are linearly independent over $\FF$, then the polynomial $\partial_{u_1}\cdots\partial_{u_k}X^{2^b-1}$ is nonzero and has degree at most $2^b-1$.
+\end{lemma}
+
+\begin{proof}
+Extend to independent $u_1,\dots,u_b$ (possible as $b\le n$). The polynomial $X^{2^b-1}=\prod_{i<b}X^{2^i}$ is a product of $b$ additive functions. So its full $b$-th difference is the constant
+\[\sum_{\sigma}\prod_{i<b}u_{\sigma(i)}^{2^i}=\det\bigl(u_j^{2^i}\bigr)_{i<b,\ j\le b},\]
+where the sum is over bijections $\sigma$; signs do not matter in characteristic two.
+
+If this Moore determinant vanished, a nonzero additive polynomial $\sum_ic_iY^{2^i}$ of degree at most $2^{b-1}$ would vanish on all $u_j$. By additivity it would then vanish on their span, which has $2^b$ elements. This is impossible.
+
+So the $b$-th difference is nonzero, and hence so is the $k$-th difference.
+\end{proof}
+
+\begin{lemma}[Seeded discrepancy]\label{lem:disc}
+Let $1\le k\le b$, and let $H_1,\dots,H_k\subseteq\FF^n$ be subspaces of dimension at least $h$. Fix $a\in\FF^n$. Let $A_\kappa\colon\FF^n\to[-1,1]$ satisfy $A_\kappa(x+u)=A_\kappa(x)$ for $u\in H_\kappa$, and let $P$ be a Boolean polynomial of degree less than $k$. Then
+\[\Bigl|\Ex_x(-1)^{\ip a{x^{2^b-1}}+P(x)}\prod_\kappa A_\kappa(x)\Bigr|^{2^k}\le R(a)=\Ex_{x,u_1\in H_1,\dots,u_k\in H_k}(-1)^{\ip a{\partial_{u_1}\cdots\partial_{u_k}x^{2^b-1}}},\]
+with $R(a)\ge0$. Moreover
+\[\Ex_aR(a)\le(2^k-1)2^{-h}+(2^b-1)2^{-n}=:\Delta(k,h)^{2^k}.\]
+\end{lemma}
+
+\begin{proof}
+Apply Cauchy--Schwarz $k$ times. At step $\kappa$, the product of the translates of $A_\kappa$ is constant on cosets of $H_\kappa$. Drop it by absolute value, then square the conditional mean over the coset. This replaces $x$ by the pair $x,x+u_\kappa$ with $u_\kappa\in H_\kappa$ uniform. After $k$ steps all factors $A_\kappa$ have disappeared, and $\partial^kP=0$ because each difference lowers the degree. The final expression is an average of squares over cosets of $H_k$, hence nonnegative.
+
+Averaging over $a$ gives
+\[\Ex_aR(a)=\Pr\bigl[\partial_{u_1}\cdots\partial_{u_k}x^{2^b-1}=0\bigr].\]
+The $u_\kappa$ are dependent with probability at most $\sum_\kappa2^{\kappa-1-h}$. Otherwise, by Lemma~\ref{lem:moore}, the difference is a nonzero polynomial of degree at most $2^b-1$, which vanishes at a uniform $x$ with probability at most $(2^b-1)2^{-n}$.
+\end{proof}
+
+\begin{lemma}[Walsh weights]\label{lem:walsh}
+For $f\colon\FF^2\to\FF$ and $c\in\FF$, let $w_f(c)$ be the sum of the absolute values of the four Walsh coefficients of the real indicator $[f(p_1,p_2)=c]$. Then $w_f(0)+w_f(1)\le5/2$.
+\end{lemma}
+
+\begin{proof}
+The indicator of a set $T\subseteq\FF^2$ has weight $0$, $1$, $1$, $3/2$ or $1$ for $|T|=0,1,2,3,4$. This holds since sets of size two are affine lines. The worst split of the four points is therefore $1+3$, giving $1+3/2=5/2$.
+\end{proof}
+
+\subsection{Cuts and colorings}
+
+\begin{definition}[Circuits with affine pin offsets]\label{def:offsets}
+For every seed $a$, the circuit has the same gates $g_1,\dots,g_S$, in topological order, and the same wiring. Each gate applies a table $f_g^{(a)}\colon\FF^2\to\FF$ to its two pins. Each pin equals
+\begin{itemize}[nosep]
+\item the output of an earlier gate or $0$,
+\item plus $\lambda(x)$, a linear form of the data that does not depend on the seed,
+\item plus a constant depending on $a$.
+\end{itemize}
+The output is an affine combination, depending on $a$, of the gate outputs and of $x$, plus a polynomial in $x$ of degree less than $k$. The \emph{gate graph} is the undirected graph on the gates in which $g\sim g'$ if one feeds a pin of the other.
+\end{definition}
+
+Ordinary circuits are the special case in which every pin is a gate, a data bit, or a seed bit (a constant once $a$ is fixed). The model allows arbitrary internal degree and arbitrary depth. Two gates that read the same input bit are not adjacent.
+
+\begin{lemma}[Cut inequality]\label{lem:cut}
+Let $2\le k\le b$. Remove a set $\mathcal Z$ of $z$ gates, and color the components (\emph{groups}) of the remaining gate graph with $k$ colors. For each color $\kappa$, let $O_\kappa$ be the span of the forms $\lambda$ at the pins of the gates of that color. If every $O_\kappa$ has rank at most $n-h$, then
+\[\bigl|\Ex_{x,a}(-1)^{\mathcal C(x,a)+F^{\mathrm{sep}}_N(x,a)}\bigr|\ \le\ (5/2)^z\,\Delta(k,h).\]
+\end{lemma}
+
+\begin{proof}
+Fix $a$ and guess $c\in\FF^z$ for the outputs of $\mathcal Z$. A pin of an uncut gate sees only gates of its own group or of $\mathcal Z$. So given $c$, every group is evaluated from $c$ and its own observations, which are the values of its forms $\lambda$. The pins of the cut gates and the output are then determined.
+
+The guess is \emph{consistent} if every cut gate reproduces its guessed value. By acyclicity, exactly one guess is consistent, namely the true one. Hence
+\[(-1)^{\mathcal C}=\sum_c(-1)^{\mathcal C_c}\prod_{i\in\mathcal Z}\bigl[f_i(p^c_{i,1},p^c_{i,2})=c_i\bigr].\]
+Expand each indicator in Walsh characters of its two pins. Each pin character is a product of an affine phase in $x$ and a $\pm1$ function of one group, or a constant.
+
+So every term is a coefficient times $(-1)^{\text{(degree}<k)}$ times a product, over colors $\kappa$, of a $[-1,1]$-valued function invariant under $\ker O_\kappa$. By Lemma~\ref{lem:disc}, applied with $H_\kappa=\ker O_\kappa$, each term is bounded at seed $a$ by its coefficient times $R(a)^{1/2^k}$.
+
+The absolute coefficients sum to at most $\sum_c\prod_iw_{f_i}(c_i)\le(5/2)^z$ (Lemma~\ref{lem:walsh}). Averaging over $a$ and using concavity, $\Ex_aR(a)^{1/2^k}\le(\Ex_aR(a))^{1/2^k}\le\Delta(k,h)$.
+\end{proof}
+
+\begin{lemma}[Colorings]\label{lem:colorings}
+Let the groups have observation ranks $a_g$.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item Some coloring has every color of rank at most $\sum_ga_g/k+\max_ga_g$.
+\item Suppose the forms of group $g$ lie in the span of a set $B_g$ of data coordinates. Put $d_j=\#\{g:j\in B_g\}$,
+\[W=\sum_{j=1}^n(1-1/k)^{d_j}\qquad\text{and}\qquad A=\sum_g|B_g|^2.\]
+Then some coloring leaves, for every color, at least $W-2\sqrt A$ coordinates unobserved.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Assign each group in turn to a color of least current total.
+
+(b) Color the groups independently and uniformly. For a fixed color, the number of unobserved coordinates has mean $W$.
+
+To bound its variance, reveal the colors one group at a time. Each martingale increment takes two values differing by at most $|B_g|$, with probabilities $1/k$ and $1-1/k$. So its variance is at most $|B_g|^2/k$, and the total variance is at most $A/k$.
+
+By Chebyshev's inequality, each color falls below $W-2\sqrt A$ with probability at most $1/(4k)$. A union bound over the $k$ colors finishes the proof.
+\end{proof}
+
+\subsection{The separator theorem}
+
+\begin{theorem}[Separator bounds]\label{thm:sep}
+Fix $0<\varepsilon<\alpha\le1$ and $C_0>0$, and let $k=\lfloor(\varepsilon/4)\log_2n\rfloor$. Consider circuits with affine pin offsets for $F^{\mathrm{sep}}_N$ whose gate graphs have hereditary separators: every induced subgraph on $s\ge\sqrt n$ vertices has a vertex separator of size at most $C_0s^{1-\alpha}$ leaving components of at most $2s/3$ vertices. For all large $N$:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item if $S\le nk/8$, then $|\Ex(-1)^{\mathcal C+F^{\mathrm{sep}}_N}|\le2^{-n^{1-\varepsilon}}$; hence exact computation needs $S>nk/8=\Omega(N\log N)$, even with arbitrary dense affine offsets at every pin;
+\item if every form $\lambda$ is a sum of at most $d$ data bits (for instance $d=1$ for ordinary circuits) and $S\le nk^2/(8d)$, the same conclusion holds; hence exact computation needs $S>nk^2/(8d)=\Omega(N\log^2N/d)$.
+\end{enumerate}
+No bound is assumed on the degree of any internal gate or on the depth.
+\end{theorem}
+
+\begin{proof}
+Let $\mathsf b=\lceil\sqrt n\rceil$. Recursively split every component with more than $\mathsf b$ vertices by a separator, and let $\mathcal Z$ be the set of all separator vertices removed.
+
+Charge $C_0s^{-\alpha}$ to each vertex of a component of size $s$ when it is split. Going backwards from the last split of a vertex, the component sizes grow by a factor of at least $3/2$ and all exceed $\mathsf b$. So each vertex is charged at most $C_0\mathsf b^{-\alpha}/(1-(2/3)^\alpha)$. Hence
+\[z=|\mathcal Z|=O(S\,n^{-\alpha/2}).\]
+The groups have at most $\mathsf b$ gates and hence ranks $a_g\le2\mathsf b$, and $\sum_ga_g\le2S$.
+
+Note first that $\Delta(k,h)^{2^k}\le2^{k-h}+2^{b-n}\le2^{1+b-h}\le2^{-h/2}$ whenever $h\ge2b+2$, so that
+\[\Delta(k,h)\le2^{-h/2^{k+1}}\qquad(h\ge2b+2),\]
+and recall $2^k\le n^{\varepsilon/4}$.
+
+(a) Here $\sum a_g/k\le n/4$ and $2\mathsf b\le n/4$. So Lemma~\ref{lem:colorings}(a) gives $h\ge n/2$, and $\Delta(k,n/2)\le2^{-n^{1-\varepsilon/4}/4}$ for large $n$. Also $(5/2)^z=2^{O(n^{1-\alpha/2}\log n)}$, and $1-\alpha/2<1-\varepsilon/4$.
+
+(b) If $d>k$, then (a) applies. Otherwise $|B_g|\le2d|g|$, so $\sum_jd_j\le2dS$. By convexity and $(1-1/k)^k\ge1/4$,
+\[W\ge n(1-1/k)^{2dS/n}\ge n2^{-4dS/(nk)}\ge n2^{-k/2}\ge n^{1-\varepsilon/8}.\]
+Moreover
+\[A\le\max_g|B_g|\cdot\sum_g|B_g|\le4d^2\mathsf bS\le k^3\mathsf bn,\]
+so $\sqrt A=O(n^{3/4}\log^{3/2}n)=o(W)$. Lemma~\ref{lem:colorings}(b) gives $h\ge W/2$ for every color. Then $\Delta(k,h)\le2^{-h/2^{k+1}}\le2^{-n^{1-3\varepsilon/8}/4}$, while $(5/2)^z=2^{O(n^{1-\alpha/2}\log^2n)}$ and $1-\alpha/2<1-3\varepsilon/8$.
+
+In both cases Lemma~\ref{lem:cut} bounds the correlation by $2^{-n^{1-\varepsilon}}$ for large $n$. Exact computation has correlation $1$. Finally, $n>N/6$.
+\end{proof}
+
+\begin{remark}
+Separators of the gate graph do not follow from logarithmic depth alone. The theorem is a restricted lower bound. Lemma~\ref{lem:cut} is nevertheless a necessary condition on every circuit: whatever cut and coloring one chooses, the stated inequality must fail for any exact circuit.
+\end{remark}
+
+%======================================================================
+\section{Formulas over parities}\label{sec:formulas}
+
+For background on formula lower bounds we refer to~\cite{Wegener,Jukna}. For De Morgan formulas over literals ($w=1$), Andreev's function needs $N^{3-o(1)}$ leaves by H\aa stad's shrinkage theorem~\cite{Hastad,Tal}, while Ne\v{c}iporuk's method~\cite{Neciporuk} gives at most order $N^2/\log N$ for any function. The point of this section is the explicit dependence on the weight $w$ of the parities at the leaves.
+
+\subsection{Models, restrictions and the hard function}
+
+An \emph{affine parity of weight at most $w$} on variables $y_1,\dots,y_n$ is a function
+\[\ell(y)=c+\sum_{i\in T}y_i\pmod 2,\qquad |T|\le w,\ c\in\FF.\]
+A \emph{$\DMX$ formula} is a rooted binary tree whose internal nodes are AND or OR gates and whose leaves are labelled by affine parities of weight at most $w$. Negations are absorbed into the constants $c$, and $w=1$ gives ordinary De Morgan formulas.
+
+A \emph{$\THX$ formula} is a rooted tree whose internal nodes are linear threshold gates
+\[g(u_1,\dots,u_t)=\Bigl[\sum_{i=1}^ta_iu_i\ge\vartheta\Bigr]\qquad(a_i,\vartheta\in\R)\]
+of arbitrary fan-in $t\ge1$, and whose leaves are affine parities of weight at most $w$. A \emph{full-basis formula} has binary gates from $B_2$.
+
+The \emph{size} of a formula is the number of its leaves labelled by non-constant parities. For a model $\mathcal M$, $L_{\mathcal M}(f)$ is the least size of a formula of the model computing $f$, with $L_{\mathcal M}(f)=0$ for constant $f$.
+
+Constant leaves can always be removed without increasing the size:
+\begin{itemize}[nosep]
+\item in a De Morgan formula, use $u\wedge0=0$, $u\wedge1=u$, and dually for OR;
+\item in a threshold formula, a constant child is absorbed into the threshold.
+\end{itemize}
+Fixing some variables to constants turns every leaf into an affine parity of weight at most $w$ in the remaining variables. Hence restrictions map formulas of a model to formulas of the same model of at most the same size.
+
+\begin{definition}[Andreev's function~\cite{Andreev}]\label{def:andreev}
+For $N\ge64$ let
+\[L=\lfloor\log_2(N/2)\rfloor\qquad\text{and}\qquad m=\lfloor(N-2^L)/L\rfloor.\]
+The input consists of:
+\begin{itemize}[nosep]
+\item a table $X\in\{0,1\}^{2^L}$, indexed by $\{0,1\}^L$;
+\item $L$ blocks $y^{(1)},\dots,y^{(L)}\in\{0,1\}^m$ of equal length $m$, so that $L$ divides the length $Lm$ of the $y$-part;
+\item fewer than $L$ padding bits.
+\end{itemize}
+Put
+\[A_N(X,y)=X\bigl(\oplus y^{(1)},\dots,\oplus y^{(L)}\bigr),\]
+where $\oplus y^{(j)}$ is the parity of block $j$.
+\end{definition}
+
+Clearly $A_N\in\Lsp$. We have $N/4<2^L\le N/2$ and, for large $N$, $m\ge N/(4L)$.
+
+\begin{remark}[Upper bound for wide parities]\label{rem:andreevupper}
+For $w\ge m$, write $z_j=\oplus y^{(j)}$. Then
+\[A_N=\bigvee_{a\in\{0,1\}^L}\Bigl(X_a\wedge\bigwedge_{j=1}^L[z_j=a_j]\Bigr),\]
+and $[z_j=a_j]$ is a single affine parity of weight $m$. This is a depth-two De Morgan formula, and also a depth-two threshold formula, with $2^L(L+1)$ leaves (not $2^LL$). So for $w\ge m$ the size of $A_N$ is $O(N\log N)$ in both models. This explains the restrictions on $w$ in the theorems below.
+\end{remark}
+
+We use two kinds of random restrictions of the $y$-part (the table $X$ and the padding are fixed):
+\begin{itemize}[nosep]
+\item $R_p$ keeps every variable alive independently with probability $p$, and otherwise fixes it to a uniform bit;
+\item the \emph{row-wise} restriction keeps exactly one uniformly chosen variable alive in each block, and fixes all other variables to uniform bits.
+\end{itemize}
+
+\subsection{Counting formulas on few variables}
+
+\begin{lemma}[De Morgan count]\label{lem:dmcount}
+For $L,s'\ge1$, at most $2^{s'(L+4)+1}$ functions $\{0,1\}^L\to\{0,1\}$ have $\DMX$ size at most $s'$. Here arbitrary affine parities on the $L$ variables are allowed as leaves.
+\end{lemma}
+
+\begin{proof}
+A formula with $t\ge1$ leaves is determined by three choices:
+\begin{itemize}[nosep]
+\item its shape, a binary tree with $t$ leaves, of which there are $\frac1t\binom{2t-2}{t-1}\le4^{t-1}$;
+\item its gate labels, at most $2^{t-1}$ choices;
+\item its leaf labels, at most $2^{(L+1)t}$ choices.
+\end{itemize}
+The product is $2^{t(L+4)-3}$. Summing over $1\le t\le s'$ and adding the two constants gives at most
+\[2+2^{s'(L+4)-2}\le2^{s'(L+4)+1}.\qedhere\]
+\end{proof}
+
+\begin{lemma}[Dichotomies; Schl\"afli, Cover~\cite{Cover}]\label{lem:cover}
+Let $P$ be a finite set of $M\ge1$ points in $\R^t$. The number of functions $P\to\{0,1\}$ of the form $u\mapsto[a\cdot u\ge\vartheta]$ is at most
+\[2\sum_{j=0}^{t}\binom{M-1}{j}\ \le\ 2M^t.\]
+\end{lemma}
+
+\begin{proof}
+For a sequence $Q=(q_1,\dots,q_M)$ of vectors in a real inner-product space $V$ of dimension $d\ge1$, let $D(Q)$ be the number of sign vectors $\sigma\in\{\pm1\}^M$ for which some $a\in V$ has $\sigma_i\,(a\cdot q_i)>0$ for all $i$. We show
+\[D(Q)\le2\sum_{j<d}\binom{M-1}j\]
+by induction on $M$. The case $M=1$ is clear.
+
+For $M\ge2$, let $Q'$ omit $p=q_M$. A sign vector of $Q'$ has at most two extensions. Suppose it has two, realised by $a^+$ and $a^-$ with $a^+\cdot p>0>a^-\cdot p$. Its realising set is an open convex cone, so it contains a point $a^0$ of the segment $[a^+,a^-]$ with $a^0\cdot p=0$. Hence the sign vector is realised inside $H=p^\perp$, that is, by the orthogonal projections of $Q'$ to $H$.
+
+If $d=1$, then $H=\{0\}$ realises nothing. Otherwise induction in dimension $d-1$ applies. By Pascal's rule,
+\[D(Q)\le2\sum_{j<d}\binom{M-2}j+2\sum_{j<d-1}\binom{M-2}j=2\sum_{j<d}\binom{M-1}j.\]
+
+Now take the lifted points $(u,1)\in\R^{t+1}$. Since $P$ is finite, $[a\cdot u\ge\vartheta]=[a\cdot u-\vartheta'>0]$ for some $\vartheta'<\vartheta$ with $a\cdot u\ne\vartheta'$ on $P$. This gives the first bound with $d=t+1$.
+
+Finally, $\sum_{j\le t}\binom{M-1}j\le\sum_{j\le t}\binom tj(M-1)^j=M^t$.
+\end{proof}
+
+\begin{lemma}[Threshold count]\label{lem:thrcount}
+For $L,S'\ge1$, at most $2^{S'(3L+6)+1}$ functions $\{0,1\}^L\to\{0,1\}$ have $\THX$ size at most $S'$, with arbitrary affine parities on the $L$ variables allowed as leaves.
+\end{lemma}
+
+\begin{proof}
+\emph{Unary gates are eliminated first.} A threshold gate of fan-in one computes a constant, its input, or the negation of its input. In the first two cases, absorb the constant into the parent's threshold or bypass the gate. A negated input of weight $a$ in a parent gate is replaced by the input with weight $-a$, lowering the threshold by $a$. At the root, use that the negation of a threshold function of finitely many points is a threshold function. Negated leaves are again affine parities.
+
+Repeating this, and absorbing constants, we may assume that every internal gate has fan-in at least two. Then a formula with $t$ leaves has $G\le t-1$ internal gates and $n\le2t-1$ nodes.
+
+\emph{Shapes.} There are $C_{n-1}\le4^{n-1}$ rooted plane trees with $n$ nodes, where $C_r$ denotes the Catalan number. So there are at most
+\[\sum_{n=1}^{2t-1}4^{n-1}<16^t=2^{4t}\]
+shapes. One cannot bound the shapes by $4^t$: trees with $t$ leaves and all fan-ins at least two are counted by the little Schr\"oder numbers, and these exceed $4^t$ for every $t\ge19$.
+
+\emph{Leaves.} The leaf labels give at most $2^{(L+1)t}$ choices.
+
+\emph{Gates.} Suppose the children of a gate of fan-in $t_g$ compute fixed functions $u_1,\dots,u_{t_g}$ of $z\in\{0,1\}^L$. The gate then computes one of at most $2\cdot(2^L)^{t_g}$ functions of $z$, by Lemma~\ref{lem:cover} applied to the at most $2^L$ points $(u_1(z),\dots,u_{t_g}(z))$. Proceeding bottom-up, the gates contribute at most
+\[\prod_g2^{Lt_g+1}=2^{L(n-1)+G}\le2^{2Lt+t}\]
+choices.
+
+Altogether at most $2^{4t+(L+1)t+2Lt+t}=2^{t(3L+6)}$ functions have size exactly $t$. Summing over $1\le t\le S'$ and adding the two constants gives the claim.
+\end{proof}
+
+\subsection{Shrinkage of De Morgan formulas over parities}
+
+We use one classical published fact.
+
+\begin{proposition}[Approximate degree of formulas~\cite{Reichardt,BBCMW}]\label{prop:approxdeg}
+There is an absolute constant $C_1\ge1$ with the following property. For every De Morgan formula $\Phi(z_1,\dots,z_t)$ in which each variable occurs exactly once, there is a real polynomial $q$ of degree at most $C_1\sqrt t$ with $|q(z)-\Phi(z)|\le1/3$ for all $z\in\{0,1\}^t$.
+\end{proposition}
+
+Indeed, Reichardt~\cite{Reichardt} showed that such formulas can be evaluated with $O(\sqrt t)$ quantum queries and bounded error. By Beals et al.~\cite{BBCMW}, the acceptance probability of a $T$-query algorithm is a real polynomial of degree at most $2T$. This fact was used for shrinkage of De Morgan formulas by Tal~\cite{Tal}; compare H\aa stad~\cite{Hastad} and Subbotovskaya~\cite{Subbotovskaya}.
+
+\begin{lemma}[Amplification]\label{lem:amp}
+For an integer $\nu\ge1$ put
+\[I_\nu=\int_0^1(1-x^2)^\nu\,dx\qquad\text{and}\qquad\Lambda_\nu(v)=\frac1{I_\nu}\int_0^v(1-x^2)^\nu\,dx.\]
+Then $\Lambda_\nu$ is an odd polynomial of degree $2\nu+1$ with
+\[|\Lambda_\nu(v)-\sgn(v)|\le4\sqrt\nu\,(24/25)^\nu\qquad\text{for }1/5\le|v|\le1.\]
+For $\nu=128e$ with an integer $e\ge1$, the right-hand side is at most $2^{-e}$.
+\end{lemma}
+
+\begin{proof}
+By Bernoulli's inequality,
+\[I_\nu\ge\int_0^{1/\sqrt\nu}(1-\nu x^2)\,dx=\frac{2}{3\sqrt\nu}.\]
+For $1/5\le v\le1$, the function $\Lambda_\nu$ is increasing with $\Lambda_\nu(1)=1$, and
+\[1-\Lambda_\nu(v)=\frac1{I_\nu}\int_v^1(1-x^2)^\nu\,dx\le\frac{3\sqrt\nu}{2}\cdot\frac45\Bigl(\frac{24}{25}\Bigr)^\nu.\]
+The case $v<0$ follows by oddness.
+
+For $\nu=128e$ use $(25/24)^{128}\ge2^7$ and $4\sqrt{128e}=2^{11/2}\sqrt e\le2^{6e}$.
+\end{proof}
+
+\begin{lemma}[Fourier tail]\label{lem:tail}
+Let $g$ be computed by a $\DMX$ formula with at most $2B$ leaves ($B\ge1$), and let $G=(-1)^g$. Put
+\[\lambda=C_2w\sqrt B,\qquad C_2=364\,C_1.\]
+Then for every integer $e\ge1$,
+\[\sum_{|S|>\lambda e}\widehat G(S)^2\le4^{-e}.\]
+\end{lemma}
+
+\begin{proof}
+Write $g(y)=\Phi(\ell_1(y),\dots,\ell_t(y))$, where $t\le2B$ and $\Phi$ is read-once. Take $q$ from Proposition~\ref{prop:approxdeg}, and put $Q(y)=q(\ell_1(y),\dots,\ell_t(y))$. As a real function,
+\[\ell_j(y)=\tfrac12\Bigl(1-(-1)^{c_j}\prod_{i\in T_j}(1-2y_i)\Bigr)\]
+has degree at most $w$. So $\deg Q\le C_1\sqrt{2B}\,w$ and $|Q-g|\le1/3$ pointwise.
+
+The values of $3(1-2Q)/5$ lie in $[1/5,1]$ where $g=0$ and in $[-1,-1/5]$ where $g=1$. With $\nu=128e$, the polynomial $P=\Lambda_\nu(3(1-2Q)/5)$ satisfies $|P-G|\le2^{-e}$ by Lemma~\ref{lem:amp}. Its degree is
+\[\deg P\le(256e+1)\,C_1\sqrt{2B}\,w\le\lambda e,\qquad\text{since }257\sqrt2<364.\]
+Multilinearising $P$ on the cube changes neither its values nor this bound. Since $G-\sum_{|S|\le\lambda e}\widehat G(S)\chi_S$ is orthogonal to all polynomials of degree at most $\lambda e$,
+\[\sum_{|S|>\lambda e}\widehat G(S)^2\le\Ex(G-P)^2\le4^{-e}.\qedhere\]
+\end{proof}
+
+\begin{lemma}[Degree under restriction]\label{lem:restrict}
+In the setting of Lemma~\ref{lem:tail}, let $\rho\sim R_p$ and $\theta=4p\lambda$. Then for every $r\ge1$,
+\[\Pr_\rho\bigl[\deg(g|_\rho)=r\bigr]\le3\theta^r,\]
+where $\deg$ is the real degree as a function of the live variables.
+\end{lemma}
+
+\begin{proof}
+Let $U$ be the set of live variables. For fixed $U$, the coefficient of $\chi_T$ ($T\subseteq U$) in $G|_\rho$ is $\sum_{S\cap U=T}\widehat G(S)\chi_{S\setminus U}$, evaluated at the fixed bits. Its expected square over the fixed bits is $\sum_{S\cap U=T}\widehat G(S)^2$. Hence
+\[\Ex_\rho\sum_{|T|=r}\widehat{G|_\rho}(T)^2=\sum_S\widehat G(S)^2\Pr\bigl[|S\cap U|=r\bigr]\le p^r\,\Ex_{S\sim\widehat G^2}\binom{|S|}r.\]
+
+By Lemma~\ref{lem:tail}, $\Pr[|S|>\lambda(e-1)]\le4^{1-e}$ for $e\ge2$. Using $x^r/r!\le3^x$, we get
+\[\Ex\binom{|S|}r\le\sum_{e\ge1}4^{1-e}\frac{(\lambda e)^r}{r!}\le\lambda^r\sum_{e\ge1}4^{1-e}3^e=12\lambda^r.\]
+
+Now suppose $h=g|_\rho$ has real degree $r\ge1$. Its $0/1$ multilinear representation has integer coefficients. Substituting $x_i=(1-\chi_i)/2$, the coefficient of $\chi_T$ with $|T|=r$ equals $(-1)^rc_T2^{-r}$, where $c_T$ is the integer coefficient of $x_T$. So $\sum_{|T|=r}\widehat{(-1)^h}(T)^2\ge4^{1-r}$. Markov's inequality gives
+\[\Pr[\deg(g|_\rho)=r]\le4^{r-1}\cdot12(p\lambda)^r=3\theta^r.\qedhere\]
+\end{proof}
+
+\begin{lemma}[Low degree means few variables~\cite{NisanSzegedy}]\label{lem:junta}
+A Boolean function $h$ of real degree $r\ge1$ depends on at most $r2^{r-1}$ variables. Consequently, for $k\ge2$, every Boolean function of real degree in $[1,k)$ has a De Morgan formula over literals with at most
+\[M_k=K2^K\ \text{leaves},\qquad K=(k-1)2^{k-2}.\]
+\end{lemma}
+
+\begin{proof}
+Write $\partial_ih=h|_{x_i=1}-h|_{x_i=0}$. For a relevant variable $i$, this is a nonzero multilinear polynomial of degree at most $r-1$.
+
+A nonzero multilinear polynomial of degree $d$ is nonzero on at least a $2^{-d}$ fraction of the cube. To see this, fix the variables outside an inclusion-maximal monomial with a nonzero coefficient; that coefficient survives. Hence $\Pr_x[h(x)\ne h(x\oplus e_i)]\ge2^{1-r}$.
+
+For $H=(-1)^h$, the sum of these probabilities over $i$ equals $\sum_S|S|\widehat H(S)^2\le r$. So there are at most $r2^{r-1}$ relevant variables. A disjunctive normal form on $K$ variables has at most $K2^K$ literals.
+\end{proof}
+
+\begin{lemma}[Decomposition]\label{lem:decomp}
+Let $\Phi$ be a De Morgan formula with $s$ leaves, and let $1\le B\le s$. Then there are formulas $\Psi_1,\dots,\Psi_{m'}$ and a skeleton $\mathcal T$ with the following properties:
+\begin{itemize}[nosep]
+\item $m'\le7s/B$;
+\item each $\Psi_i$ is built from fewer than $2B$ leaves of $\Phi$;
+\item $\mathcal T$ is a read-once formula in variables $v_1,\dots,v_{m'}$, using AND and OR gates and the gadget $(v,v',b)\mapsto v\vee(b\wedge v')$;
+\item $\Phi=\mathcal T(\Psi_1,\dots,\Psi_{m'})$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Call a node \emph{heavy} if its subtree has at least $B$ leaves. The heavy nodes form a subtree containing the root.
+
+Its leaves are the \emph{minimal} heavy nodes. Their subtrees are disjoint and have between $B$ and $2B-1$ leaves, so there are $\mu\le s/B$ of them. There are $\mu-1$ heavy nodes with two heavy children. The remaining heavy nodes have one heavy child and one light child (a subtree with fewer than $B$ leaves). They form at most $2\mu-1$ maximal vertical \emph{chains}.
+
+Cut every chain greedily from the top into \emph{segments}: close a segment as soon as its light subtrees contain at least $B$ leaves. Every segment then has fewer than $2B$ light leaves. A chain with $\ell_c$ light leaves gives at most $\ell_c/B+1$ segments, so there are at most $s/B+2\mu$ segments in total.
+
+A segment computes a function $\Gamma(b,\cdot)$ of the value $b$ entering it from below and of its light subtrees. Since De Morgan gates are monotone and $b$ enters positively,
+\[\Gamma(b,\cdot)=\Gamma(0,\cdot)\vee\bigl(b\wedge\Gamma(1,\cdot)\bigr).\]
+
+The pieces are:
+\begin{itemize}[nosep]
+\item the minimal heavy subtrees;
+\item the formulas $\Gamma(0,\cdot)$ and $\Gamma(1,\cdot)$ of each segment, obtained by substituting constants.
+\end{itemize}
+This gives $m'\le\mu+2(s/B+2\mu)\le7s/B$ pieces. The skeleton consists of the gates with two heavy children and one gadget per segment.
+\end{proof}
+
+\begin{theorem}[Shrinkage over parities]\label{thm:shrink}
+For every integer $k\ge2$ there are constants $c_k,A_k>0$ with the following property. Let $F$ be a $\DMX$ formula of size $s$, and let $p\in(0,1)$ with $pw\le c_k$. Then
+\[\Ex_{\rho\sim R_p}\bigl[L_{\DMX}(F|_\rho)\bigr]\le A_k\bigl((pw)^{2-\frac2{k+1}}s+1\bigr).\]
+\end{theorem}
+
+\begin{proof}
+Let $\kappa=4\sqrt2\,C_2$ and $c_k=(2\kappa)^{-(k+1)/2}$, and put
+\[B=\bigl\lceil(pw)^{-2(k-1)/(k+1)}\bigr\rceil\le2(pw)^{-2(k-1)/(k+1)}.\]
+Then
+\[\theta=4C_2pw\sqrt B\le\kappa(pw)^{2/(k+1)}\le\tfrac12.\]
+
+If $s\ge B$, decompose $F$ by Lemma~\ref{lem:decomp}; if $s<B$, take $F$ itself as a single piece. Replace each restricted piece $\Psi_i|_\rho$ as follows:
+\begin{itemize}[nosep]
+\item by nothing, if it is constant;
+\item by a formula with at most $M_k$ leaves (Lemma~\ref{lem:junta}), if its real degree lies in $[1,k)$;
+\item by $\Psi_i|_\rho$ itself, with fewer than $2B$ leaves, otherwise.
+\end{itemize}
+Plugging these into the skeleton computes $F|_\rho$, because the skeleton is read-once and uses AND, OR and the gadget.
+
+By Lemma~\ref{lem:restrict} and $\theta\le1/2$, each piece costs in expectation at most
+\[M_k\sum_{r\ge1}3\theta^r+2B\sum_{r\ge k}3\theta^r\le6M_k\theta+12B\theta^k.\]
+
+For $s\ge B$ this gives
+\[\Ex L(F|_\rho)\le\frac{7s}B\bigl(6M_k\theta+12B\theta^k\bigr)\le(42\kappa M_k+84\kappa^k)(pw)^{2k/(k+1)}s,\]
+using $1/B\le(pw)^{2(k-1)/(k+1)}$. For $s<B$, the bound is at most
+\[6M_k\theta+12B\theta^k\le3M_k+24\kappa^k.\]
+Note that $2k/(k+1)=2-2/(k+1)$.
+\end{proof}
+
+\subsection{De Morgan formulas over parities beyond $N^2$}
+
+\begin{theorem}[Andreev's function over parities]\label{thm:andreev-dm}
+For every $\varepsilon>0$ there are $c_\varepsilon,c'_\varepsilon>0$ such that the following holds for all large $N$ and all
+\[1\le w\le c_\varepsilon N/(\log_2N\log_2\log_2N).\]
+Every $\DMX$ formula computing $A_N$ has at least $c'_\varepsilon N^{3-\varepsilon}/w^{2-\varepsilon/2}$ leaves.
+
+The same bound holds for formulas computing $y\mapsto A_N(X,y)$, for all tables $X$ outside a $2^{-2^{L-1}}$ fraction, even if the formula depends on $X$. In particular the bound exceeds $N^2$ polynomially whenever $w\le N^{1/2-\delta}$ and $\varepsilon<\delta$.
+\end{theorem}
+
+\begin{proof}
+Let $k=\lceil4/\varepsilon\rceil$ and $\gamma=2/(k+1)\le\varepsilon/2$. Put $S^*=\lfloor(2^{L-1}-1)/(L+4)\rfloor$. By Lemma~\ref{lem:dmcount}, all tables outside a $2^{-2^{L-1}}$ fraction satisfy $L_{\DMX}(X)>S^*$, even with arbitrary parities on the $L$ index variables. Fix such an $X$, set the padding to $0$, and let $F$ compute $y\mapsto A_N(X,y)$ with $s$ leaves.
+
+Let $p=\lceil\log_2(4L)\rceil/m$ and $\rho\sim R_p$. Some block has no live variable with probability at most $L(1-p)^m\le L2^{-pm}\le1/4$. Otherwise, fix all but one live variable per block to $0$. The result computes $z\mapsto X(z\oplus c)$ for some $c\in\{0,1\}^L$, and the substitution $z\mapsto z\oplus c$ preserves sizes. Hence $L(F|_\rho)\ge S^*+1$ with probability at least $3/4$.
+
+Since $m\ge N/(4L)$ and $L\le\log_2N$, we have $pw\le8w\log_2N\log_2\log_2N/N$ for large $N$. Take $c_\varepsilon=c_k/8$, so that $pw\le c_k$. Theorem~\ref{thm:shrink} gives
+\[\tfrac34(S^*+1)\le A_k\bigl((pw)^{2-\gamma}s+1\bigr).\]
+Since $S^*+1\ge2^{L-2}/(L+4)>N/(16(L+4))$, this yields for large $N$
+\[s\ \ge\ \frac{S^*+1}{2A_k(pw)^{2-\gamma}}\ \ge\ \frac{N^{3-\gamma}}{w^{2-\gamma}(\log_2N)^{O(1)}}.\]
+Finally, $w^{2-\gamma}\le w^{2-\varepsilon/2}N^{\varepsilon/2-\gamma}$ because $w\le N$. So the right-hand side is at least $N^{3-\varepsilon}/w^{2-\varepsilon/2}$ for large $N$.
+
+A formula for $A_N$ restricts, by fixing $X$, to a formula for $y\mapsto A_N(X,y)$ of no larger size.
+\end{proof}
+
+\begin{corollary}[Bounded XOR-depth]\label{cor:xordepth}
+Let $F$ be a full-basis formula whose leaves are affine parities of weight at most $w$, with at most $r$ gates computing XOR or XNOR on every root-to-leaf path. If $F$ computes $A_N$, then under the hypotheses of Theorem~\ref{thm:andreev-dm} it has at least
+\[c'_\varepsilon N^{3-\varepsilon}/(2^rw^{2-\varepsilon/2})\]
+leaves. In particular, for $w=1$ and $r\le(1-\delta)\log_2N$, full-basis formulas need $\Omega_{\varepsilon}(N^{2+\delta-\varepsilon})$ leaves.
+\end{corollary}
+
+\begin{proof}
+Every gate of $B_2$ is degenerate (constant, a projection or its negation), AND-type, OR-type, XOR or XNOR. Degenerate gates are removed. Replace $a\oplus b$ by $(a\wedge\neg b)\vee(\neg a\wedge b)$, and XNOR similarly; this duplicates both subformulas. Then push negations to the leaves by De Morgan's laws, where they are absorbed into the parities.
+
+A leaf below at most $r$ XOR-type gates is copied at most $2^r$ times. So $L_{\DMX}(A_N)\le2^r\cdot\mathrm{size}(F)$, and Theorem~\ref{thm:andreev-dm} applies.
+\end{proof}
+
+\subsection{Threshold formulas over parities}
+
+\begin{theorem}[Threshold formulas, all depths]\label{thm:thr}
+For all large $N$ and all $1\le w\le m$, every $\THX$ formula computing $A_N$ has at least
+\[\frac{(S^*_{\mathrm{thr}}+1)\,m}{w}\ \ge\ \frac{N^2}{384\,w\log_2^2N}\]
+leaves, where $S^*_{\mathrm{thr}}=\lfloor(2^{L-1}-1)/(3L+6)\rfloor$. For $w>m$ the size is at least $S^*_{\mathrm{thr}}+1=\Omega(N/\log N)$. Both bounds hold for $y\mapsto A_N(X,y)$ for all $X$ outside a $2^{-2^{L-1}}$ fraction, and gates of every fan-in and every depth are allowed.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:thrcount} (with unary gates eliminated), all tables outside a $2^{-2^{L-1}}$ fraction need more than $S^*_{\mathrm{thr}}$ leaves, even with arbitrary parities on the $L$ index variables. Fix such an $X$ and a formula $F$ for $y\mapsto A_N(X,y)$ with $s$ leaves, and set the padding to $0$.
+
+Apply the row-wise restriction. The blocks have equal length $m$, so every block keeps exactly one live variable. The restricted function is then $z\mapsto X(z\oplus c)$, whose size is at least $S^*_{\mathrm{thr}}+1$. A leaf stays non-constant only if its support, of size at most $w$, contains a live variable; this happens with probability at most $w/m$. Hence
+\[S^*_{\mathrm{thr}}+1\le\Ex[\#\text{live leaves}]\le s\min(1,w/m).\]
+
+For the numerical bound, use $S^*_{\mathrm{thr}}+1>2^{L-2}/(3L+6)>N/(16(3L+6))$, $m\ge N/(4L)$ and $3L+6\le6L\le6\log_2N$.
+\end{proof}
+
+For small $w$, threshold formulas over parities can also be compared with threshold formulas over literals.
+
+\begin{lemma}[Parity gadgets]\label{lem:paritygadget}
+\begin{enumerate}[nosep,label=(\alph*)]
+\item For $z\in\{0,1\}^w$ and $\Sigma=\sum_rz_r$,
+\[\mathrm{PARITY}_w(z)=\Bigl[\Sigma-2\sum_{j=1}^{\lfloor w/2\rfloor}[\Sigma\ge2j]\ge1\Bigr].\]
+This is a depth-two threshold formula with $(\lfloor w/2\rfloor+1)w$ leaves. For $w=3$ it has six leaves, and so does its negation $[2[\Sigma\ge2]-\Sigma\ge0]$.
+\item Every affine parity of weight at most $w$ is computed by a threshold formula over literals with at most
+\[T(w)=6^{\lceil\log_3w\rceil}\le6\,w^{\log_36}\]
+leaves.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $0\le\Sigma\le w$, the inner sum equals $\lfloor\Sigma/2\rfloor$, and $\Sigma-2\lfloor\Sigma/2\rfloor$ is the parity.
+
+(b) Split the support into three parts of size at most $3^{\lceil\log_3w\rceil-1}$. Apply the six-leaf gadget, or its negation, to the three part-parities. Each part-parity occurs twice, so $T(3^j)\le6\,T(3^{j-1})$.
+\end{proof}
+
+\begin{proposition}[Transfer from threshold formulas over literals]\label{prop:transfer}
+For every Boolean function $f$ and every $w\ge1$,
+\[L_{\THX}(f)\ \ge\ \frac{L_{\mathrm{THR}}(f)}{6\,w^{\log_36}},\]
+where $L_{\mathrm{THR}}$ counts literal leaves.
+\end{proposition}
+
+\begin{proof}
+Replace every leaf by the formula of Lemma~\ref{lem:paritygadget}(b).
+\end{proof}
+
+Thus any lower bound for threshold formulas over literals transfers to parities of weight $w$ at the cost of a factor $6w^{\log_36}$, where $\log_36<1.631$. Theorem~\ref{thm:thr} loses only a factor $w$, and it remains nontrivial up to $w=m=\Theta(N/\log N)$. By Remark~\ref{rem:andreevupper}, it is tight up to a factor $O(\log^2N)$ at $w=m$.
+
+%======================================================================
+\section{Discussion}\label{sec:discussion}
+
+We list what the results leave open.
+\begin{itemize}[leftmargin=*]
+\item \emph{Beyond square-zero counting.} Section~\ref{sec:barriers} shows that pure counting of bottom features stops at $\Theta(N^2/D)$. Above AND-depth $\log_2N$ it is passed by $N-1$ gates. Any stronger bound at bounded AND-depth must use information beyond the homogeneous ideal tests, such as the interaction of several layers with the Boolean relations.
+\item \emph{Separators.} Theorem~\ref{thm:sep} needs hereditary separators of the gate graph. Logarithmic depth does not provide them. A version for short-path decompositions would be a natural next step.
+\item \emph{Dense parities.} For $w=\Theta(N)$, Remark~\ref{rem:andreevupper} shows that Andreev's function itself is easy. A superquadratic bound for De Morgan formulas over dense parities requires a different hard function.
+\item \emph{Threshold shrinkage.} The polynomial method behind Theorem~\ref{thm:shrink} relies on the $O(\sqrt s)$ approximate degree of De Morgan formulas. A single majority gate on $t$ inputs already has approximate degree $\Theta(t)$~\cite{Paturi}, so this method gives no shrinkage for threshold formulas, and Theorem~\ref{thm:thr} instead uses a counting argument.
+\end{itemize}
+
+%======================================================================
+\section*{Acknowledgments and Provenance}
+\addcontentsline{toc}{section}{Acknowledgments and Provenance}
+
+The results of this paper were obtained in a collaborative workflow of discovery, formalization and independent cold-start adversarial verification involving three AI models, under the direction of the author.
+\begin{itemize}[leftmargin=*]
+\item \emph{GPT-6.3-Astra} developed the square-zero $E/I$ lower bounds (Sections~\ref{sec:toolkit} and~\ref{sec:windows}), the depth-free absorption of unbounded-degree data multipliers for bilinear and cubic circuits (Section~\ref{sec:multipliers}), and the universal barriers for the square-zero method, including the depth barrier (Section~\ref{sec:barriers}).
+\item \emph{Gemini 4 Neon} developed the $\Omega_\varepsilon(N^{3-\varepsilon}/w^{2-\varepsilon/2})$ lower bound for De Morgan formulas over parities and the bounds for full-basis formulas of bounded XOR-depth (Theorem~\ref{thm:andreev-dm} and Corollary~\ref{cor:xordepth}). It also developed the bound for threshold formulas over parities and the parity-gadget transfer from threshold formulas over literals (Theorem~\ref{thm:thr} and Proposition~\ref{prop:transfer}), and carried out cold-start audits of the arguments.
+\item \emph{Claude Opus 5.5} carried out a cold-start hostile verification of the results on threshold formulas over parities. It found that shapes of unbounded fan-in formulas cannot be counted by $4^{S'}$, since the little Schr\"oder numbers exceed $4^{S'}$ from $S'=19$ on. It repaired the count to at most $2^{4S'}$ shapes and at most $2^{S'(3L+6)}$ functions of size $S'$ (Lemma~\ref{lem:thrcount}), with unary gates eliminated, and it required blocks of equal length, so that $L$ divides the length of the index part (Definition~\ref{def:andreev}).
+\end{itemize}
+
+Every theorem is proved completely in the text, with all corrections found during verification incorporated. Apart from the classical published results listed in the bibliography, the proofs are self-contained; no argument relies on any 2026 preprint. The accompanying script \texttt{verify.py} checks the finite instances, exact rational inequalities, algebraic identities and explicit numerical constants used in the proofs. It uses only exact integer, rational and finite-field arithmetic and no floating-point operations.
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Andreev}
+A.~E. Andreev.
+\newblock On a method for obtaining more than quadratic effective lower bounds for the complexity of $\pi$-schemes.
+\newblock \emph{Moscow Univ. Math. Bull.}, 42(1):63--66, 1987.
+
+\bibitem{BBCMW}
+R.~Beals, H.~Buhrman, R.~Cleve, M.~Mosca, and R.~de~Wolf.
+\newblock Quantum lower bounds by polynomials.
+\newblock \emph{J. ACM}, 48(4):778--797, 2001.
+
+\bibitem{Cover}
+T.~M. Cover.
+\newblock Geometrical and statistical properties of systems of linear inequalities with applications in pattern recognition.
+\newblock \emph{IEEE Trans. Electronic Computers}, EC-14(3):326--334, 1965.
+
+\bibitem{Hall}
+P.~Hall.
+\newblock On representatives of subsets.
+\newblock \emph{J. London Math. Soc.}, 10:26--30, 1935.
+
+\bibitem{Harris}
+T.~E. Harris.
+\newblock A lower bound for the critical probability in a certain percolation process.
+\newblock \emph{Proc. Cambridge Philos. Soc.}, 56:13--20, 1960.
+
+\bibitem{Hastad}
+J.~H{\aa}stad.
+\newblock The shrinkage exponent of de {M}organ formulas is 2.
+\newblock \emph{SIAM J. Comput.}, 27(1):48--64, 1998.
+
+\bibitem{Jukna}
+S.~Jukna.
+\newblock \emph{Boolean Function Complexity: Advances and Frontiers}.
+\newblock Springer, 2012.
+
+\bibitem{Kleitman}
+D.~J. Kleitman.
+\newblock Families of non-disjoint subsets.
+\newblock \emph{J. Combin. Theory}, 1:153--155, 1966.
+
+\bibitem{LidlNiederreiter}
+R.~Lidl and H.~Niederreiter.
+\newblock \emph{Finite Fields}.
+\newblock Cambridge University Press, second edition, 1997.
+
+\bibitem{Moore}
+E.~H. Moore.
+\newblock A two-fold generalization of {F}ermat's theorem.
+\newblock \emph{Bull. Amer. Math. Soc.}, 2(7):189--199, 1896.
+
+\bibitem{Neciporuk}
+{\'E}.~I. Ne{\v{c}}iporuk.
+\newblock On a {B}oolean function.
+\newblock \emph{Soviet Math. Dokl.}, 7(4):999--1000, 1966.
+
+\bibitem{NisanSzegedy}
+N.~Nisan and M.~Szegedy.
+\newblock On the degree of {B}oolean functions as real polynomials.
+\newblock \emph{Comput. Complexity}, 4(4):301--313, 1994.
+
+\bibitem{Paturi}
+R.~Paturi.
+\newblock On the degree of polynomials that approximate symmetric {B}oolean functions.
+\newblock In \emph{Proc. 24th ACM Symposium on Theory of Computing}, pages 468--474, 1992.
+
+\bibitem{Reichardt}
+B.~W. Reichardt.
+\newblock Reflections for quantum query algorithms.
+\newblock In \emph{Proc. 22nd ACM-SIAM Symposium on Discrete Algorithms}, pages 560--569, 2011.
+
+\bibitem{Subbotovskaya}
+B.~A. Subbotovskaya.
+\newblock Realizations of linear functions by formulas using $+,\cdot,-$.
+\newblock \emph{Soviet Math. Dokl.}, 2:110--112, 1961.
+
+\bibitem{Tal}
+A.~Tal.
+\newblock Shrinkage of {D}e {M}organ formulae by spectral techniques.
+\newblock In \emph{Proc. 55th IEEE Symposium on Foundations of Computer Science}, pages 551--560, 2014.
+
+\bibitem{Wegener}
+I.~Wegener.
+\newblock \emph{The Complexity of Boolean Functions}.
+\newblock Wiley--Teubner, 1987.
+
+\end{thebibliography}
+
+\end{document}
