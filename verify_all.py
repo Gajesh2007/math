@@ -11,6 +11,7 @@ PAPERS = [
     "03-3cnf-fixed-wire-compiler",
     "04-depth4-mixed-circuits",
     "05-demorgan-xor-formulas",
+    "06-char2-pg23-block-rank",
     "08-square-zero-polynomials-and-cubics",
     "09-gaussian-crossing-readers-and-partition-closures",
 ]

@@ -1,0 +1,1249 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,hyperref}
+\usepackage[margin=1in]{geometry}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\res}{\operatorname{res}}
+
+\title{Characteristic-2 Block-Rank Lower Bounds for the Projective Plane $\mathrm{PG}(2,3)$}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A block fitting of the projective plane $\PG(2,3)$ of block size $r$ is a
+$13\times 13$ array of $r\times r$ matrices, with rows indexed by the lines and
+columns by the points, whose blocks vanish on incident pairs and are invertible on
+non-incident pairs. Over $\F_3$ the plane itself gives rank $3r$. In
+characteristic two the plane is not representable, and we study the
+excess rank $d=\rk M-3r$. We prove unconditionally that every characteristic-2 fitting has
+$\rk M\ge 13r/4$. The proof uses an Edge Lemma in anti-flag charts that
+depends on $1+1=0$. In the other direction we give an explicit fitting of block size
+two and rank~$7$ over $\F_{16}$, so $13/4\le c_2\le 7/2$. Its direct sum with a scalar
+fitting of rank~$4$ is an explicit fitting of block size three and rank~$11$ over
+$\F_{16}$. We also prove an exact affine triangle-injection theorem: the
+characteristic-2 triangle identity reaches exactly the $72$ affine triangles of
+$\AG(2,3)$ and none of the $36$ concurrent triples. In addition we prove a Ceva refinement, a
+package of lattice inequalities, and the star lemma behind the size-three
+problem. We determine the frustration matrix of the $\F_4$ Hesse charts
+exactly. It is a weighing matrix $W(13,9)$, diagonally equivalent to the
+quadratic-character matrix $\chi(x\cdot L)$. Its opposite $4$-cycles have
+sign $+1$ in exactly $468$ cases and $-1$ in $702$, every sign
+assignment frustrates at least $39$ of the $117$ opposite pairs, and the induced point
+distribution is within total variation $1/\sqrt{32}<8/45$ of uniform. Finally we
+give exact integer certificates showing that a short, explicitly stated list of
+local inequalities implies $\rk M/r\ge 63/19$ and $\rk M/r\ge 10738/3231$. With the
+chart inequalities added it gives $105715/31738$ when the discarded eigenspace
+vanishes ($m=0$), and $50117/15024>10/3$ when moreover $f_1=0$. For block size three, a stated local
+classification excludes rank~$10$. Those local inequalities whose proofs are
+not given here are isolated as hypotheses. Every finite fact and certificate is
+checked by an accompanying exact, float-free script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Let $\F$ be a field and $r\ge1$. We consider $13r\times13r$ matrices $M$ over $\F$,
+partitioned into $r\times r$ blocks $M_{L,x}$ indexed by the lines $L$ and the
+points $x$ of the projective plane $\PG(2,3)$, such that
+\[
+  M_{L,x}=0 \quad (x\in L),\qquad M_{L,x}\in\GL_r(\F)\quad (x\notin L).
+\]
+We call $M$ a \emph{fitting} of block size $r$ and write $\rk M=3r+d$. Over $\F_3$
+the scalar matrix $(L\cdot x)$ is a fitting of rank $3$, and block-diagonal
+copies give rank $3r$. Over a field of characteristic two the plane
+$\PG(2,3)$ is not representable \cite{Oxley,Hirschfeld}, and the question is how large the excess
+$d$ must be. Rank problems for matrices with a prescribed pattern of zero and
+nonzero entries go back to Haemers' rank bound \cite{Haemers}. We write
+\[
+  c_2:=\inf\{\rk M/r\},
+\]
+the infimum over all fittings over all fields of characteristic two.
+
+\subsection{Unconditional results}
+
+\begin{theorem}[Edge bound and explicit fittings]\label{thm:A}
+Every fitting over a field of characteristic two satisfies $\rk M\ge 13r/4$.
+A scalar fitting of rank $4$ exists over $\F_4$. A fitting of block size $2$ and
+rank $7$ exists over $\F_{16}$. Hence $13/4\le c_2\le 7/2$. A fitting of block size
+$3$ and rank $11$ exists over $\F_{16}$.
+\end{theorem}
+
+The proof (Section~\ref{sec:edge}) works in an anti-flag chart and uses an
+identity that holds only in characteristic two. The explicit fittings are given in
+Section~\ref{sec:fittings}. The same identity produces
+the following triangle theorem (Section~\ref{sec:triangle}).
+
+\begin{theorem}[Affine triangle injection]\label{thm:B}
+Fix a line $M$ and let $P_R$ be the twelve projected spaces attached to the affine lines
+$R$ of $\PG(2,3)\setminus M$ (Definition~\ref{def:P}). For every affine
+triangle $\{R_1,R_2,R_3\}$ we have $\dim(P_{R_1}+P_{R_2}+P_{R_3})\ge r-d$. The
+characteristic-2 triangle identity reaches exactly the $72$ affine triangles: of the
+$220$ triples of affine lines, it reaches $72/72$ triangles, $0/36$ concurrent
+triples and $0/112$ triples containing a parallel pair. A Ceva refinement gives
+$r-u\le q-\alpha$ for the symmetrized statistics.
+\end{theorem}
+
+\begin{theorem}[The chart frustration matrix]\label{thm:C}
+The $13\times 13$ signed opposite matrix $S$ of the $\F_4$ Hesse charts
+(Section~\ref{sec:W139}) satisfies $S=D\,Q\,D$, where
+$Q_{x,L}=\chi(x\cdot L)$ is the quadratic-character matrix and $D$ is an explicit
+diagonal $\pm1$ matrix. Consequently:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $SS^{T}=S^{T}S=9I_{13}$, so $S$ is a weighing matrix $W(13,9)$.
+\item For distinct points $x,y$ and distinct lines $L,M$ with all four pairs opposite,
+$S_{xL}S_{xM}S_{yL}S_{yM}=+1$ if and only if $L\cap M\in xy$. This happens for $468$ of
+the $1170$ such configurations, and the product is $-1$ for the other $702$.
+\item For all sign vectors $\xi,\lambda\in\{\pm1\}^{13}$ the frustrated set
+$F=\{(x,L): \xi_x\lambda_L S_{xL}=-1\}$ has $|F|\ge 39$. Equality is attained by
+exactly $288$ of the $2^{13}$ vectors $\lambda$. The point marginal of $F$ is
+within total variation distance $1/\sqrt{32}<8/45$ of uniform.
+\item The nine Hesse labels of every chart form a Hesse configuration, and
+they are $\PGL_3(\F_4)$-independent of the chosen centre ($234/234$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Conditional records}
+
+The best lower bounds on $c_2$ come from combining the unconditional
+inequalities of Sections~\ref{sec:edge}--\ref{sec:lattice} with further local
+inequalities. Those further inequalities belong to a finer analysis of the charts that we do not
+reproduce. We state them as explicit hypotheses
+(Section~\ref{sec:hyp}): (L1), (L2), (C), (Pair) on the symmetrized statistics, and the chart
+inequalities (Ch1)--(Ch4). All implications below are proved
+completely by exact integer certificates.
+
+\begin{theorem}\label{thm:D}
+Let $M$ be a characteristic-2 fitting.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If its symmetrization satisfies \textup{(L1)} and \textup{(L2)}, then
+$12r+9\rho\le 36q+2d\le 38d$, hence $\rk M/r\ge 63/19 = 3.3157\ldots$.
+\item If it satisfies \textup{(L1)}, \textup{(L2)}, \textup{(C)} and
+\textup{(Pair)}, then $1045r\le3231d$, hence $\rk M/r\ge 10738/3231=3.3234\ldots$.
+\item If it satisfies \textup{(L1)}, \textup{(C)} and
+\textup{(Ch1)}--\textup{(Ch3)}, then $5045r\le 15024d+1908m+954f_1$. In particular
+$\rk M/r\ge 50117/15024=3.33579\ldots>10/3$ whenever $m=f_1=0$.
+\item If it satisfies \textup{(L1)}, \textup{(C)}, \textup{(Ch1)}, \textup{(Ch2)}
+and \textup{(Ch4)}, then $10501r\le 31738d+4028m$. In particular
+$\rk M/r\ge 105715/31738=3.330865\ldots$ whenever $m=0$, for arbitrary $f_1\ge0$.
+\end{enumerate}
+The certificates in \textup{(a)} and \textup{(b)} are optimal for the inequalities they use
+(Propositions~\ref{prop:barrier63} and~\ref{prop:barrier107}).
+\end{theorem}
+
+\begin{theorem}[Size three]\label{thm:E}
+Let $r=3$. A fitting of rank $10$ over a field of characteristic two would have
+to violate Hypothesis~\ref{hyp:local3}. The star lemma
+(Lemma~\ref{lem:star}) and the global counting (Section~\ref{sec:global}) are proved
+unconditionally. Rank $11$ is attained over $\F_{16}$
+(Corollary~\ref{cor:rank11}), so the least rank of a characteristic-2 fitting with
+$r=3$ is $11$ under Hypothesis~\ref{hyp:local3}, and is $10$ or $11$ in any case.
+\end{theorem}
+
+We emphasise what is \emph{not} claimed. We do not claim that the hypotheses of
+Section~\ref{sec:hyp} or Hypothesis~\ref{hyp:local3} are proved here. The bound $c_2\ge 13/4$ of
+Theorem~\ref{thm:A} is the only unconditional lower bound on $c_2$ proved in this paper.
+We do not know whether a fitting of block size two and rank $7$ exists over
+$\F_4$, $\F_8$, $\F_{32}$ or $\F_{64}$.
+
+\subsection{Verification}
+Every finite statement is checked by the accompanying script \texttt{verify.py}.
+This covers the incidence census, the triangle census, the Ceva census, the
+ordering lemma, the explicit fittings over $\F_4$ and $\F_{16}$, the orbit computations,
+the Shannon and Ingleton checks of the barrier
+vector, the $\F_4$ pairing computations, the weighing-matrix identities, the
+$4$-cycle law, the frustration minimum, the pointed $4$-caps and every integer
+certificate. The script uses only the Python standard library and exact
+arithmetic over $\mathbb{Z}$, $\mathbb{Q}$, $\F_4$ and $\F_{16}$. It asserts by an AST
+self-check that it contains no floating-point literal, no call of
+\texttt{float}, no true division and no import of \texttt{math}. It runs in about one second.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The planes}
+Points and lines of $\PG(2,3)$ are the $13$ nonzero vectors of $\F_3^3$ up to sign.
+We normalise each so that its first nonzero coordinate is $1$ and order them
+lexicographically. The point $x$ lies on the line $L$ iff $x\cdot L=0$. Each line has
+four points, each point lies on four lines, there are $52$ incident and $117$
+opposite (non-incident) pairs, and $x\cdot L$ is symmetric, so $x\mapsto x^{\perp}$ is a
+polarity. The collineation group $\PGL_3(\F_3)$ of order $5616$ acts sharply transitively
+on ordered quadrangles \cite{Hirschfeld}. Let $\Gamma$ be the group generated by
+$\PGL_3(\F_3)$ and the polarity; it has order $11232$.
+
+An \emph{anti-flag} is a pair $(G,M)$ with $G\notin M$. Removing $M$ leaves the
+affine plane $\AG(2,3)$. We give it coordinates $\F_3^2$ with origin $G$ and direction
+vectors
+\[
+  v_1=(1,0),\quad v_2=(0,1),\quad v_3=(1,1),\quad v_4=(1,2),
+\]
+so that the point $w_k\in M$ is the common point of the affine lines of direction
+$v_k$. There are $12$ affine lines in $4$ parallel classes of $3$. For two
+parallel lines $X\ne Y$ we write $X\ast Y$ for the third line of their class. The
+stabiliser of $M$ acts on $\AG(2,3)$ as $\AGL_2(\F_3)$ (order $432$). This group acts
+simply transitively on ordered affine triangles, i.e.\ triples of pairwise
+non-parallel, non-concurrent lines, of which there are $72$ unordered. The stabiliser of
+$(G,M)$ is $\GL_2(\F_3)$, and it acts on the four directions as the full
+symmetric group $S_4$.
+
+\subsection{Fittings as subspace configurations}
+
+\begin{lemma}\label{lem:model}
+Let $M$ be a fitting of rank $n=3r+d$ and $V=\F^n$. There are subspaces
+$A_x\subseteq V$ $(\dim A_x=r)$ and $W_L\subseteq V$ $(\dim W_L=n-r)$ with
+\begin{equation}\label{eq:model}
+  A_x\subseteq W_L\ \ (x\in L),\qquad A_x\oplus W_L=V\ \ (x\notin L).
+\end{equation}
+Conversely, any such configuration in $\F^n$ comes from a fitting of rank at most $n$.
+\end{lemma}
+
+\begin{proof}
+Write $M=RC$ with $R\in\F^{13r\times n}$ and $C\in\F^{n\times 13r}$, and let $R_L$, $C_x$ be
+the row and column blocks. Each point is off some line, so some $R_LC_x$ is
+invertible and $C_x$ has rank $r$; similarly every $R_L$ has rank $r$. Put
+$A_x=\im C_x$ and $W_L=\ker R_L$. If $x\in L$ then $R_LC_x=0$, so
+$A_x\subseteq W_L$. If $x\notin L$, invertibility of $R_LC_x$ gives
+$A_x\cap W_L=0$, and the dimensions add up to $n$. For the converse, choose
+$C_x$ with image $A_x$ and $R_L$ with kernel $W_L$.
+\end{proof}
+
+\begin{lemma}\label{lem:basic}
+\textup{(a)} $A_x\cap A_y=0$ for $x\ne y$.
+\textup{(b)} If $x,y,z$ are not collinear then $A_x+A_y+A_z$ is direct.
+\textup{(c)} $d\ge0$.
+\textup{(d)} For a collinear triple $x,y,z$ on $L$, the excess
+$\dim(A_x+A_y+A_z)-2r$ lies in $[0,d]$.
+\end{lemma}
+
+\begin{proof}
+(a) Choose $L\ni x$ with $y\notin L$; then $A_x\subseteq W_L$ and $A_y\cap W_L=0$.
+(b) $A_x\oplus A_y\subseteq W_{xy}$ and $A_z\cap W_{xy}=0$.
+(c) $W_L\supseteq A_x\oplus A_y$ for $x,y\in L$, so $n-r\ge 2r$.
+(d) $A_x\oplus A_y\subseteq A_x+A_y+A_z\subseteq W_L$.
+\end{proof}
+
+\paragraph{Operations.}
+(i) \emph{Field extension} preserves \eqref{eq:model} and all dimensions of sums
+and intersections. (ii) \emph{Relabelling} by $\gamma\in\PGL_3(\F_3)$ gives the
+fitting $(A_{\gamma^{-1}x},W_{\gamma^{-1}L})$. (iii) \emph{Duality.} Put
+$A'_L:=W_L^{\perp}$ and $W'_x:=A_x^{\perp}$ in $V^*$. Then $\dim A'_L=r$,
+$A'_L\subseteq W'_x$ iff $x\in L$, and $A'_L\cap W'_x=(W_L+A_x)^{\perp}=0$ for
+$x\notin L$. So $(A',W')$ is a fitting of the dual plane with the same $r$ and
+$n$; through the polarity it is a fitting of $\PG(2,3)$. (iv) \emph{Direct sums} of
+fittings are fittings. Block sizes, ranks and the dimension of every lattice
+expression in the $A$'s and $W$'s are additive.
+
+\begin{definition}\label{def:sym}
+The \emph{symmetrization} of a fitting $\Phi$ is $\Phi^{\Gamma}=\bigoplus_{\gamma\in\Gamma}\gamma\Phi$,
+where correlations act through duality. It has block size $|\Gamma|r$, rank $|\Gamma|n$ and
+the same ratio $\rk/r$. The dimension of any lattice expression in $\Phi^\Gamma$ depends
+only on the $\Gamma$-orbit of the underlying configuration. We call such fittings
+\emph{symmetric}.
+\end{definition}
+
+All bounds on $\rk M/r$ may therefore be proved for symmetric fittings. Every
+inequality below that is proved configuration-by-configuration holds before
+symmetrizing as well.
+
+\subsection{Explicit fittings}\label{sec:fittings}
+
+\begin{proposition}\label{prop:scalar}
+Over $\F_4=\{0,1,\omega,\omega^2\}$ (with $\omega^2=\omega+1$) define column vectors
+$c_x\in\F_4^4$ for the points $x$ in lexicographic order, coding $\omega,\omega^2$ as $2,3$:
+\[
+\begin{array}{lllllll}
+(1,0,0,0), & (0,1,0,0), & (0,0,0,1), & (0,1,0,1), & (0,0,1,0), & (0,1,1,2), & (0,1,2,2),\\
+(0,1,2,0), & (0,0,1,2), & (1,0,1,2), & (1,0,1,3), & (1,0,3,2), & (1,1,3,0). &
+\end{array}
+\]
+For each line $L$ the four $c_x$ with $x\in L$ span a plane; let $\rho_L$ be its
+normal. Then $(\rho_L\cdot c_x)_{L,x}$ is a $13\times13$ fitting of block size $1$
+and rank $4$. Hence $c_2\le4$.
+\end{proposition}
+
+\begin{proof}
+Finite computation (\texttt{verify.py}, \S2.4): exactly the $52$ incident entries vanish,
+and the rank is $4$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+\toprule
+$x$ & first generator & second generator & $x$ & first generator & second generator\\
+\midrule
+$(0,0,1)$ & \texttt{1000000} & \texttt{0100000} & $(1,0,2)$ & \texttt{104b91d} & \texttt{014fd9f}\\
+$(0,1,0)$ & \texttt{0000100} & \texttt{0000010} & $(1,1,0)$ & \texttt{0010100} & \texttt{0000001}\\
+$(0,1,1)$ & \texttt{104198d} & \texttt{011d85e} & $(1,1,1)$ & \texttt{1060600} & \texttt{01c0c06}\\
+$(0,1,2)$ & \texttt{10419bd} & \texttt{0168242} & $(1,1,2)$ & \texttt{1070700} & \texttt{019dad4}\\
+$(1,0,0)$ & \texttt{0010000} & \texttt{0001000} & $(1,2,0)$ & \texttt{0001010} & \texttt{0001101}\\
+$(1,0,1)$ & \texttt{104891d} & \texttt{012d6c3} & $(1,2,1)$ & \texttt{10489bd} & \texttt{01d4469}\\
+ & & & $(1,2,2)$ & \texttt{104b98d} & \texttt{019ddc4}\\
+\bottomrule
+\end{tabular}
+\caption{Generators of the point spaces $A_x\subseteq\F_{16}^7$ of the fitting of
+Proposition~\ref{prop:size2}. A vector is written as a string of seven hexadecimal
+digits, one per coordinate. The digit of $\sum_{l<4}a_lt^l\in\F_{16}$ is that of the
+integer $\sum_{l<4}a_l2^l$.}
+\label{tab:size2}
+\end{table}
+
+\begin{proposition}\label{prop:size2}
+Let $\F_{16}=\F_2[t]/(t^4+t+1)$. For each point $x$ let $A_x\subseteq\F_{16}^7$ be the
+span of the two vectors listed in Table~\ref{tab:size2}, and for each line $L$ put
+$W_L:=\sum_{x\in L}A_x$. Then $\dim A_x=2$ and $\dim W_L=5$ for all $x$ and $L$, and
+$A_x\oplus W_L=\F_{16}^7$ for all $117$ opposite pairs $(x,L)$. Hence there is a
+fitting of block size $2$ and rank $7$ over $\F_{16}$, and $c_2\le 7/2$.
+\end{proposition}
+
+\begin{proof}
+By definition $A_x\subseteq W_L$ for $x\in L$. The other assertions are $13$ rank computations
+($\dim W_L=5$) and $117$ rank computations ($\dim(W_L+A_x)=7$) over $\F_{16}$. They are
+carried out by \texttt{verify.py} (\S2.5). By Lemma~\ref{lem:model} the configuration
+comes from a fitting of block size $2$ and rank at most $7$. The script also builds this
+fitting explicitly. It takes for $C_x$ the $7\times2$ matrix of the listed generators and for $R_L$
+a $2\times7$ matrix with kernel $W_L$. It then checks that the $26\times26$ matrix
+$(R_LC_x)$ has $52$ zero incident blocks, $117$ invertible opposite blocks and rank $7$. The
+rank is at least $7$ also by the bound $\rk M\ge 13r/4=13/2$. Direct sums of copies give
+$\rk M/r=7/2$ for every even $r$, so $c_2\le 7/2$.
+\end{proof}
+
+\begin{remark}\label{rem:size2}
+In Table~\ref{tab:size2} the first two coordinates form $X=A_G$ for $G=(0,0,1)$. The
+last five coordinates form $W_M$ for the line $M=\{x_3=0\}$. The four points of $M$
+have $0/1$ generators inside $W_M$. Each affine point has generators of the form
+$\binom{I_2}{F_x}$, as in the graph maps of Section~\ref{sec:charts}. The
+configuration is invariant under the collineation exchanging the first two coordinates. This
+collineation is realised on $\F_{16}^7$ by an explicit linear involution. The witness was found by a Boolean
+satisfiability search over $\F_{16}$ that imposed this symmetry. The search plays no role in
+the proof, which is the finite verification above.
+\end{remark}
+
+\begin{corollary}\label{cor:rank11}
+Embed $\F_4$ in $\F_{16}$ by $\omega\mapsto t^2+t$. Let $c_x$ be the vectors of
+Proposition~\ref{prop:scalar} and $H_L=\sum_{x\in L}\F_{16}c_x$. Then the spaces
+$A_x\oplus\F_{16}c_x$ and $W_L\oplus H_L$ in $\F_{16}^7\oplus\F_{16}^4$ form a fitting of
+block size $3$ and rank $11$ over $\F_{16}$. The same holds over every field containing
+$\F_{16}$.
+\end{corollary}
+
+\begin{proof}
+This is the direct sum of the fittings of Propositions~\ref{prop:size2}
+and~\ref{prop:scalar} (Operations (i) and (iv)). The script checks the resulting
+$39\times39$ matrix directly: its $52$ incident $3\times3$ blocks vanish, its $117$
+opposite blocks are invertible, and its rank is $11$.
+\end{proof}
+
+\section{Anti-flag charts}\label{sec:charts}
+
+From now on $\operatorname{char}\F=2$, so that $-1=1$. Fix an anti-flag $(G,M)$ and put
+\[
+X:=A_G,\qquad V=X\oplus W_M,\qquad \pi:V\to X \text{ the projection with kernel } W_M .
+\]
+
+\subsection{Graph maps}
+For an affine point $p$, $A_p\cap W_M=0$, so $A_p=\{x+F_px: x\in X\}$ for a unique
+linear map $F_p:X\to W_M$. In particular $F_G=0$. Put $B_k:=A_{w_k}\subseteq W_M$.
+
+The next lemma uses only that $X$ is a complement of $W_M$. It holds verbatim for any
+complement, and in particular in the dual charts used in Section~\ref{sec:three}.
+
+\begin{lemma}\label{lem:graph}
+Let $N$ be an affine line of direction $k$ and $Y_N:=W_N\cap W_M$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\dim Y_N=r+d$, $B_k\subseteq Y_N$, and $W_N=A_p\oplus Y_N$ for each affine $p\in N$.
+\item $\im(F_p+F_{p'})\subseteq Y_N$ for affine $p,p'\in N$.
+\item If $y\notin N$ is affine and $p\in N$ is affine, then $W_M=\im(F_y+F_p)\oplus Y_N$.
+\item $B_j\cap Y_N=0$ for $j\ne k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $W_N+W_M\supseteq A_p+W_M=V$ gives $\dim Y_N=2(n-r)-n=r+d$. Also
+$A_p\cap Y_N\subseteq A_p\cap W_M=0$ and $r+(r+d)=\dim W_N$. Finally $w_k\in N\cap M$.
+(b) $x+F_px$ and $x+F_{p'}x$ lie in $W_N$, so their sum $(F_p+F_{p'})x$ lies in $W_N\cap W_M$.
+(c) If $(F_y+F_p)x\in Y_N$ then $x+F_yx=(x+F_px)+(F_y+F_p)x\in W_N\cap A_y=0$, so $x=0$.
+Dimensions: $r+(r+d)=\dim W_M$.
+(d) $w_j\notin N$.
+\end{proof}
+
+\subsection{\texorpdfstring{The spaces $H_i$ and the maps $T_i$}{The spaces H\_i and the maps T\_i}}
+Let $\ell_i$ be the line through $G$ of direction $i$, with affine points
+$G,v_i,-v_i$. Put
+\[
+  H_i:=X\cap(A_{v_i}+A_{-v_i}),\qquad q_i:=\dim(A_G+A_{v_i}+A_{-v_i})-2r\in[0,d].
+\]
+Then $\dim H_i=r-q_i$.
+
+\begin{lemma}\label{lem:T}
+Every $z\in H_i$ has a unique decomposition $z=\alpha+\alpha'$ with $\alpha\in A_{v_i}$ and
+$\alpha'\in A_{-v_i}$. The map $T_i:H_i\to X$, $T_iz:=\pi(\alpha)$, is linear and
+injective, and $\pi(\alpha')=z+T_iz$.
+\end{lemma}
+
+\begin{proof}
+Uniqueness follows from Lemma~\ref{lem:basic}(a). Since $\pi(z)=z$, we get
+$\pi(\alpha')=z+T_iz$. If $T_iz=0$ then $\alpha\in A_{v_i}\cap W_M=0$, so
+$z=\alpha'\in A_G\cap A_{-v_i}=0$.
+\end{proof}
+
+\subsection{The projected parallel spaces}
+
+\begin{definition}\label{def:P}
+For an affine line $R$, let $N,N'$ be the other two lines of its parallel class and put
+$P_R:=\pi(W_N\cap W_{N'})\subseteq X$. Write $P_i:=P_{\ell_i}$ for the four lines through $G$.
+\end{definition}
+
+The space $P_R$ depends only on $M$ (and on the identification $V/W_M\cong X$).
+
+\begin{lemma}\label{lem:dimP}
+$\dim P_R=\dim(A'_N+A'_{N'}+A'_M)-2r$. This is the excess of the collinear triple
+$N,N',M$ of the dual fitting, and these three lines are concurrent at the point at
+infinity of $R$.
+\end{lemma}
+
+\begin{proof}
+$\dim(W_N\cap W_{N'})=n-\dim(A'_N+A'_{N'})=n-2r$, and the kernel of $\pi$ on it
+is $W_N\cap W_{N'}\cap W_M=(A'_N+A'_{N'}+A'_M)^\perp$.
+\end{proof}
+
+\begin{lemma}[Annihilator duality]\label{lem:dual}
+For $U\subseteq V$, the restriction map $\res_X:V^*\to X^*$ satisfies
+$\res_X(U^\perp)=\ann_{X^*}(X\cap U)$. In particular
+$\ann_{X^*}(H_i)=\res_X(W'_{v_i}\cap W'_{-v_i})$. This is the projected
+parallel space $P'_{w_i}$ of the dual fitting in the dual chart whose line at
+infinity is the dual line $G^{*}$. In that dual chart the dual-affine lines are the
+points $\ne G$, and parallel classes are the lines through $G$ minus $G$.
+\end{lemma}
+
+\begin{proof}
+Clearly $\res_X(U^\perp)\subseteq\ann(X\cap U)$, and
+$\dim\res_X(U^\perp)=\dim U^\perp-\dim(U^\perp\cap X^\perp)=\dim(U+X)-\dim U=r-\dim(X\cap U)$.
+The kernel of $\res_X$ is $X^\perp=W'_G$, which is the space at infinity of the dual chart.
+\end{proof}
+
+\subsection{Symmetrized statistics}\label{sec:stats}
+Let the fitting be symmetric. By the transitivity facts of \S2.1 the following
+numbers do not depend on the choices made.
+
+\begin{center}
+\begin{tabular}{@{}lp{0.8\textwidth}@{}}
+\toprule
+symbol & definition (any chart $(G,M)$) \\
+\midrule
+$q$ & excess of a collinear triple; $=\dim P_R$ $=r-\dim H_i$ (Lemmas~\ref{lem:dimP}, \ref{lem:dual})\\
+$\alpha$ & $\dim(P_R\cap P_{R'})$, $R,R'$ meeting in an affine point\\
+$\rho$ & $\dim(P_{R_1}\cap P_{R_2}\cap P_{R_3})$, three concurrent affine lines\\
+$\tau$ & $\dim(P_{R_1}\cap P_{R_2}\cap P_{R_3})$, an affine triangle\\
+$u$ & $\dim(P_{R_1}+P_{R_2}+P_{R_3})$, an affine triangle\\
+$s$ & $\dim U_x$, $U_x:=\sum_{R\ni x}P_R$ (the four lines through an affine point $x$)\\
+$e$ & $\dim(U_x\cap U_y)-q$, $x\ne y$ affine\\
+$g$ & $s-(2q-\alpha)$\\
+$T$ & $\dim\sum_{R}P_R$ (all twelve affine lines)\\
+$w$ & $\dim\big((P_1\cap P_2)+(P_1\cap P_3)+(P_1\cap P_4)\big)$\\
+$\beta$ & $\dim(P_i\cap H_j\cap H_k)$, $\{i,j,k\}$ three distinct directions\\
+$b$ & $\dim L_i$, $L_i:=P_i\cap K_i$, $K_i:=\bigcap_{j\ne i}H_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+By Lemma~\ref{lem:dual}, $\ann(H_j)+\ann(H_k)=P'_{w_j}+P'_{w_k}$, where the dual-affine lines
+$w_j^*,w_k^*$ meet at the dual-affine point $M^*$. Hence, using the polarity in $\Gamma$,
+\begin{equation}\label{eq:HH}
+\dim(H_j\cap H_k)=r-2q+\alpha .
+\end{equation}
+
+\section{\texorpdfstring{The Edge Lemma and the bound $13/4$}{The Edge Lemma and the bound 13/4}}\label{sec:edge}
+
+\begin{lemma}[Edge Lemma]\label{lem:edge}
+Let $j\ne k$ be directions and put $m:=\operatorname{dir}(v_j-v_k)$ and
+$m':=\operatorname{dir}(v_j+v_k)$, so that $\{m,m'\}$ is the complement of $\{j,k\}$. For
+$z\in H_j\cap H_k$,
+\[
+T_jz+T_kz\in P_m,\qquad T_jz+T_kz+z\in P_{m'} .
+\]
+Consequently $H_j\cap H_k\subseteq P_m+P_{m'}$.
+\end{lemma}
+
+\begin{proof}
+Write $z=\alpha_j+\alpha_j'=\alpha_k+\alpha_k'$ as in Lemma~\ref{lem:T}. In characteristic two,
+\[
+\xi:=\alpha_j+\alpha_k=\alpha_j'+\alpha_k',\qquad \eta:=\alpha_j+\alpha_k'=\alpha_j'+\alpha_k .
+\]
+The affine line $N_1$ through $v_j,v_k$ and the line $N_2$ through $-v_j,-v_k$ are the two
+lines of direction $m$ other than $\ell_m$. The lines $N_3\ni v_j,-v_k$ and
+$N_4\ni -v_j,v_k$ are the two lines of direction $m'$ other than $\ell_{m'}$
+(\texttt{verify.py}, \S4.1). Now $\xi\in(A_{v_j}+A_{v_k})\cap(A_{-v_j}+A_{-v_k})\subseteq
+W_{N_1}\cap W_{N_2}$, and $\pi(\xi)=T_jz+T_kz$. Likewise $\eta\in W_{N_3}\cap W_{N_4}$
+and $\pi(\eta)=T_jz+(z+T_kz)$. The last claim follows because $z=\pi(\xi)+\pi(\eta)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+space & elements supplied by Lemma~\ref{lem:edge} \\
+\midrule
+$P_1$ & $T_2z+T_3z,\quad T_2z+T_4z+z,\quad T_3z+T_4z+z$\\
+$P_2$ & $T_1z+T_3z,\quad T_1z+T_4z,\quad T_3z+T_4z$\\
+$P_3$ & $T_1z+T_2z+z,\quad T_1z+T_4z+z,\quad T_2z+T_4z$\\
+$P_4$ & $T_1z+T_2z,\quad T_1z+T_3z+z,\quad T_2z+T_3z+z$\\
+\bottomrule
+\end{tabular}
+\caption{The twelve memberships of the Edge Lemma. Each entry holds for $z$ in the
+intersection of the two $H$'s whose indices occur.}
+\label{tab:edge}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+In any chart, $\dim(H_j\cap H_k)\ge(r-q_j)+(r-q_k)-r$, while
+$\dim(H_j\cap H_k)\le\dim P_m+\dim P_{m'}$. All four excesses are at most $d$
+(Lemmas~\ref{lem:basic}(d), \ref{lem:dimP}), so $r\le 4d$ and $\rk M=3r+d\ge 13r/4$. The upper
+bound is Proposition~\ref{prop:scalar}.
+\end{proof}
+
+In a symmetric fitting \eqref{eq:HH} gives the sharper form
+\begin{equation}\label{eq:t}
+r\le 4q-2\alpha,\qquad\text{i.e. } t:=4q-2\alpha-r\ge 0 .
+\end{equation}
+
+\begin{lemma}[Face relations]\label{lem:face}
+Fix $i$ and let $z\in K_i=\bigcap_{j\ne i}H_j$. For $j\ne i$ let $x_j$ be the entry of
+row $P_j$ of Table~\ref{tab:edge} whose $T$-indices avoid $i$ and $j$. Then
+$x_j\in P_j$, $x_j+x_k\in P_i$ for distinct $j,k\ne i$, and $\sum_{j\ne i}x_j=z$.
+\end{lemma}
+
+\begin{proof}
+Each claimed membership is an entry of Table~\ref{tab:edge}, and the sum is computed in
+characteristic two. For instance, for $i=1$ we have $x_2=T_3z+T_4z$, $x_3=T_2z+T_4z$ and
+$x_4=T_2z+T_3z+z$. All four cases are checked symbolically in \texttt{verify.py}, \S4.3.
+\end{proof}
+
+\begin{corollary}\label{cor:b}
+In a symmetric fitting:
+\textup{(a)} $\beta\ge r-3q+2\alpha$;
+\textup{(b)} $L_i\subseteq\sum_{j\ne i}(P_i\cap P_j)$, hence $b\le w$;
+\textup{(c)} $b\le\beta$.
+\end{corollary}
+
+\begin{proof}
+(a) Let $\{l\}$ be the fourth direction. By Lemma~\ref{lem:edge},
+$H_j\cap H_k\subseteq P_i+P_l$. Hence
+$\dim(P_i\cap H_j\cap H_k)\ge\dim(H_j\cap H_k)+\dim P_i-\dim(P_i+P_l)$, which equals
+$(r-2q+\alpha)+q-(2q-\alpha)$.
+(b) If $z\in P_i\cap K_i$, write $z=\sum_jx_j$ as in Lemma~\ref{lem:face}. Then
+$x_j=z+x_k+x_l\in P_i$, so $x_j\in P_i\cap P_j$.
+(c) $L_i\subseteq P_i\cap H_j\cap H_k$.
+\end{proof}
+
+\section{Triangle injection}\label{sec:triangle}
+
+\begin{theorem}[Triangle injection]\label{thm:tri}
+Let $A,B,C$ be non-collinear points. Let $D\in AB$, $E\in AC$ and $F\in BC$ be distinct from
+the vertices, with $D,E,F$ non-collinear. Then
+\[
+(A_A+A_F)\cap(A_B+A_E)\cap(A_C+A_D)\cap(A_A+A_B+A_C)=0 .
+\]
+In particular $\dim\big((A_A+A_F)\cap(A_B+A_E)\cap(A_C+A_D)\big)\le d$.
+\end{theorem}
+
+\begin{proof}
+The sum $A_A+A_B+A_C$ is direct (Lemma~\ref{lem:basic}(b)). Let $v=\alpha+\beta+\gamma$ lie in the
+intersection, with $\alpha\in A_A$, $\beta\in A_B$, $\gamma\in A_C$. From $v\in A_A+A_F$ write
+$v=\alpha^\circ+f$. Then $f+\beta+\gamma=\alpha+\alpha^\circ$. The left side lies in $W_{BC}$ and the right
+side in $A_A$, and $A_A\cap W_{BC}=0$. Hence $\alpha^\circ=\alpha$ and $f=\beta+\gamma\in A_F$. In the same way
+$e:=\alpha+\gamma\in A_E$ and $\delta:=\alpha+\beta\in A_D$. In characteristic two
+\[
+\delta+e+f=2(\alpha+\beta+\gamma)=0 .
+\]
+Since $D,E,F$ are non-collinear, $A_D+A_E+A_F$ is direct, so $\delta=e=f=0$. Then
+$\alpha=\beta=\gamma=0$ by Lemma~\ref{lem:basic}(a). The dimension bound holds because the
+intersection embeds into $V/(A_A\oplus A_B\oplus A_C)$, which has dimension $d$.
+\end{proof}
+
+\begin{corollary}[Dual form]\label{cor:tridual}
+Let $a,b,c$ be non-concurrent lines, and let $\delta\ni a\cap b$, $\varepsilon\ni a\cap c$,
+$\varphi\ni b\cap c$ be lines different from $a,b,c$, with $\delta,\varepsilon,\varphi$
+non-concurrent. Then
+\[
+\dim\big((W_a\cap W_\varphi)+(W_b\cap W_\varepsilon)+(W_c\cap W_\delta)\big)\ge 3r .
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:tri} to the dual fitting and take annihilators:
+$(A'_a+A'_\varphi)^\perp=W_a\cap W_\varphi$, and $n-d=3r$.
+\end{proof}
+
+\begin{theorem}[Affine triangle bound]\label{thm:affinetri}
+In any chart and for every affine triangle $\{R_1,R_2,R_3\}$,
+\[
+\dim(P_{R_1}+P_{R_2}+P_{R_3})\ge r-d .
+\]
+\end{theorem}
+
+\begin{proof}
+Given an ordered affine triangle $(a,b,c)$, let $\delta$ be the line through $a\cap b$
+parallel to $c$, $\varepsilon$ the line through $a\cap c$ parallel to $b$, and $\varphi$ the
+line through $b\cap c$ parallel to $a$. These are automatically pairwise
+non-parallel and distinct from $a,b,c$. Proposition~\ref{prop:census} shows that whenever
+$\delta,\varepsilon,\varphi$ are non-concurrent the triple
+$\{a\ast\varphi,\,b\ast\varepsilon,\,c\ast\delta\}$ is an affine triangle, and that every
+affine triangle arises this way. Since $a\cap\varphi\in M$, we have
+$\pi(W_a\cap W_\varphi)=P_{a\ast\varphi}$, and likewise for the other two terms. Apply $\pi$ to
+the space of Corollary~\ref{cor:tridual}. Its kernel on that space has dimension at most
+$\dim W_M=2r+d$, so $\dim(P_{R_1}+P_{R_2}+P_{R_3})\ge 3r-(2r+d)$.
+\end{proof}
+
+\begin{proposition}[Census]\label{prop:census}
+Among the $220$ triples of affine lines, the triples
+$\{a\ast\varphi,b\ast\varepsilon,c\ast\delta\}$ produced by admissible configurations are exactly
+the affine triangles. This covers $72/72$ triangles, $0/36$ concurrent triples and
+$0/112$ triples containing a parallel pair.
+\end{proposition}
+
+\begin{proof}
+Exhaustive enumeration over the $432$ ordered affine triangles (\texttt{verify.py}, \S5.2).
+\end{proof}
+
+\begin{proposition}[Ceva refinement]\label{prop:ceva}
+In the situation of Theorem~\ref{thm:tri}, suppose the cevians $AF$, $BE$, $CD$ pass through a
+common point $G\notin\{A,\dots,F\}$, and put
+\[
+H_1=A_G\cap(A_A+A_F),\qquad H_2=A_G\cap(A_B+A_E),\qquad H_3=A_G\cap(A_C+A_D).
+\]
+Then
+\begin{multline*}
+\dim(H_1\cap H_2\cap H_3)\\
+\le\dim\big(A_D\cap(A_C+A_G)\big)-\dim\big(A_D\cap(A_C+A_G)\cap(A_A+A_B)\big).
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+For $z\in H_1\cap H_2\cap H_3$ write uniquely $z=c+\delta$ with $c\in A_C$ and $\delta\in A_D$. Then
+$\delta=z+c\in A_D\cap(A_C+A_G)$, and $z\mapsto\delta$ is linear and injective, since
+$\delta=0$ forces $z=c\in A_G\cap A_C=0$. If $\delta\in A_A+A_B$, then
+$z\in A_A+A_B+A_C$, and $z$ also lies in the triple intersection of
+Theorem~\ref{thm:tri}, so $z=0$. Thus the image $I$ meets
+$A_D\cap(A_C+A_G)\cap(A_A+A_B)$ trivially inside $A_D\cap(A_C+A_G)$.
+\end{proof}
+
+\begin{corollary}\label{cor:R}
+In a symmetric fitting, $r-u\le q-\alpha$.
+\end{corollary}
+
+\begin{proof}
+Let $X_a,X_b,X_c$ be the fourth points of the cevians $GA,GB,GC$. By
+\texttt{verify.py}, \S5.4, the configurations of Proposition~\ref{prop:ceva} exist ($5616$ of them).
+In every one of them $X_a,X_b,X_c$ are non-collinear and pairwise non-collinear with $G$,
+i.e.\ they form a triangle of dual-affine lines in the dual chart at infinity $G^*$. By
+Lemma~\ref{lem:dual},
+$\dim(H_1\cap H_2\cap H_3)=r-\dim(P'_{X_a}+P'_{X_b}+P'_{X_c})=r-u$. On the right side,
+$\dim(A_D\cap(A_C+A_G))=r-q$, and $A_D\cap(A_C+A_G)\cap(A_A+A_B)$ is the intersection of
+two chart spaces $H$ at the centre $D$, on the lines $CD$ and $AB$. Take as line at
+infinity the line through the fourth points of $CD$ and $AB$; it does not pass through
+$D$. By \eqref{eq:HH} that intersection has dimension $r-2q+\alpha$.
+\end{proof}
+
+\section{Lattice inequalities}\label{sec:lattice}
+
+\begin{lemma}\label{lem:three}
+For subspaces $U_1,U_2,U_3$,
+\[
+\dim(U_1+U_2+U_3)\le\sum_i\dim U_i-\sum_{i<j}\dim(U_i\cap U_j)+\dim(U_1\cap U_2\cap U_3).
+\]
+\end{lemma}
+
+\begin{proof}
+$\dim(U_1+U_2+U_3)=\dim U_1+\dim(U_2+U_3)-\dim(U_1\cap(U_2+U_3))$, and
+$U_1\cap(U_2+U_3)\supseteq(U_1\cap U_2)+(U_1\cap U_3)$.
+\end{proof}
+
+\begin{proposition}\label{prop:lattice}
+In a symmetric fitting:
+\begin{align}
+&r-d\le u\le 3q-3\alpha+\tau, \tag{T1}\\
+&2\tau-\rho\le\alpha, \tag{T2}\\
+&r-u\le q-\alpha, \tag{R}\\
+&e\ge\alpha-\tau, \tag{E}\\
+&2\alpha-\rho\le w\le 3\alpha-2\rho, \tag{W}\\
+&\beta\ge r-3q+2\alpha,\qquad b\le w,\qquad b\le\beta. \tag{B}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+(T1) combines Theorem~\ref{thm:affinetri} with Lemma~\ref{lem:three}; affine lines meeting in
+an affine point have intersection of dimension $\alpha$.
+(T2) Let $x,y,z$ be an affine triangle and $u'$ the third point of $yz$. The spaces
+$\Theta=P_{xy}\cap P_{xz}\cap P_{yz}$ and $\Theta'=P_{xy}\cap P_{xu'}\cap P_{yz}$ both
+have dimension $\tau$ and lie in $P_{xy}\cap P_{yz}$, of dimension $\alpha$. Their
+intersection lies in $P_{xy}\cap P_{xz}\cap P_{xu'}$, three concurrent lines, so it has
+dimension at most $\rho$. Hence $2\tau-\rho\le\alpha$.
+(R) is Corollary~\ref{cor:R}.
+(E) Take $z\notin xy$. Both $P_{xy}$ and $P_{xz}\cap P_{yz}$ lie in $U_x\cap U_y$, and
+their intersection is a triangle intersection. Hence $q+e\ge q+\alpha-\tau$.
+(W) Put $E_{1j}=P_1\cap P_j$. Then $E_{12}\cap E_{13}=P_1\cap P_2\cap P_3$, which gives the
+lower bound. Lemma~\ref{lem:three} gives
+$w\le 3\alpha-3\rho+\dim(P_1\cap P_2\cap P_3\cap P_4)\le3\alpha-2\rho$.
+(B) is Corollary~\ref{cor:b}.
+\end{proof}
+
+\begin{proposition}\label{prop:G}
+In a symmetric fitting, $T\le 2s-q-e+\tfrac52 g$, equivalently
+\begin{equation}\tag{G}
+2T\le 9s-12q+5\alpha-2e .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For three lines through an affine point put
+$g_3:=\dim(P_{R_1}+P_{R_2}+P_{R_3})-\dim(P_{R_1}+P_{R_2})$ and $g_4:=s-\dim(P_{R_1}+P_{R_2}+P_{R_3})$.
+By symmetry ($S_4$ on the directions) these do not depend on the choices, and
+$g_3+g_4=g$. By submodularity of $\dim$ (adding a space to a larger space costs
+less), $g_4\le g_3$, hence $g_4\le g/2$. Fix affine points $x\ne y$. Then
+$U_x+U_y$ has dimension $2s-q-e$ and contains the seven $P_R$ with $R$ through $x$ or
+$y$. The remaining five lines can be added in an order such that the first passes
+through a point $z$ two of whose lines ($zx,zy$) are present, and each later one through a
+point three of whose lines are present (\texttt{verify.py}, \S6.5). By submodularity the
+first costs at most $g_3$ and each later one at most $g_4$, so
+\[
+T\le 2s-q-e+g_3+4g_4=2s-q-e+g+3g_4\le 2s-q-e+\tfrac52g. \qedhere
+\]
+\end{proof}
+
+\section{Block size three}\label{sec:three}
+
+Throughout this section $r=3$ and $n=10$ (so $d=1$), and $\F$ has characteristic two;
+we may assume $\F$ algebraically closed. For a point $x$ and a line $N\ni x$ with further
+points $y,y',y''$, the \emph{star} at $(x,N)$ is the span in $W_N^*$ of the three
+normals of the hyperplanes $A_x+A_y$, $A_x+A_{y'}$, $A_x+A_{y''}$ of $W_N$. Each normal
+is $1$-dimensional, because $\dim(A_x+A_y)=6$ and $\dim W_N=7$. A star is
+\emph{deficient} if its dimension is at most two.
+
+\subsection{The star lemma}
+
+\begin{lemma}[Star lemma]\label{lem:star}
+In every fitting with $r=3$ and $n=10$ over a field of characteristic two, every point
+has at most two deficient stars.
+\end{lemma}
+
+\begin{proof}
+Fix $x$ and work in $V^*$ with $W:=A_x^\perp=W'_x$, so $\dim W=7$. The four lines $N_i\ni x$ are
+the directions. For $y\in N_i\setminus\{x\}$ put $R_y:=W\cap W'_y=(A_x+A_y)^\perp$, of
+dimension $4$. All three contain $Z_i:=W_{N_i}^\perp$, of dimension $3$. Restriction to
+$W_{N_i}$ identifies $R_y/Z_i$ with the normal of $A_x+A_y$ in $W_{N_i}^*$. Hence
+$C_i:=\sum_{y\in N_i\setminus x}R_y$ has dimension $3+\dim(\text{star at }(x,N_i))$.
+
+The lines $L\not\ni x$ give subspaces $A'_L$ complementary to $W$. Fix a complement and
+write $A'_L$ as the graph of $F_L$. For distinct $y,y'\in N_i\setminus\{x\}$ put
+\[
+\Delta:=\sum_{L\ni y,\,L\not\ni x}F_L+\sum_{L'\ni y',\,L'\not\ni x}F_{L'} .
+\]
+Let $j\ne i$. Every $z\in N_j\setminus\{x\}$ lies on exactly one line $zy$ through $y$ and one
+line $zy'$ through $y'$, and neither passes through $x$. Grouping the six terms as
+$F_{zy}+F_{zy'}$ and applying Lemma~\ref{lem:graph}(b) to the dual chart gives
+$\im(F_{zy}+F_{zy'})\subseteq R_z\subseteq C_j$. Hence
+$\im\Delta\subseteq B_i:=\bigcap_{j\ne i}C_j$.
+
+Modulo $R_y$, the three maps $F_L$ with $L\ni y$ agree (Lemma~\ref{lem:graph}(b)), so their sum
+is congruent to any one of them ($3=1$). Therefore $\Delta\equiv F_a+F_b$ modulo
+$R_y+R_{y'}$ for any $a\ni y$, $b\ni y'$ avoiding $x$. Since $b\not\ni y$,
+Lemma~\ref{lem:graph}(c) in the dual chart shows that $F_a+F_b$ is onto $W/R_y$. As
+$R_y\cap R_{y'}\supseteq Z_i$, we get $\dim(R_y+R_{y'})\le5$. Hence $\dim B_i\ge 2$ and
+$B_i+C_i=W$.
+
+The four annihilators $C_i^\perp\subseteq W^*$ are independent. Indeed, restrict a
+relation $\sum_i\phi_i=0$ to $B_i$: every $\phi_j$ with $j\ne i$ vanishes there, so
+$\phi_i$ vanishes on $B_i+C_i=W$. A deficient star gives $\dim C_i^\perp\ge2$. If
+three stars were deficient, the remaining direction $l$ would have
+$\dim B_l=7-\dim\sum_{j\ne l}C_j^\perp\le1$, a contradiction.
+\end{proof}
+
+\subsection{The local hypothesis}
+
+For a point $x$, a line $N\ni x$ and a point $w\in N\setminus\{x\}$, let $\{y,z\}=N\setminus\{x,w\}$
+and define the \emph{label} $\lambda_{x,N,w}\subseteq A_x^*$ as the annihilator of
+$A_x\cap(A_y+A_z)$. Each point has twelve labels. Fix once and for all reference
+bijections $\varepsilon_x$ from the four lines through $x$ to $\{1,2,3,4\}$, and
+$\varepsilon_L$ from the four points of $L$ to $\{1,2,3,4\}$. For an opposite pair
+$(x,L)$ let $p_{x,L}$ be the perspectivity $N\mapsto N\cap L$ from the lines through $x$ to
+the points of $L$.
+
+\begin{hypothesis}[Local structure at size three]\label{hyp:local3}
+For every fitting with $r=3$, $n=10$ in characteristic two, and for its dual:
+\begin{enumerate}[label=\textup{(F\arabic*)}]
+\item Every collinear triple of point spaces spans its $7$-dimensional $W_L$. At every chart
+$(x,L)$ the four spaces $P_1,\dots,P_4\subseteq A_x$ are distinct lines spanning a plane $\Pi$, and
+$K:=H_1\cap\dots\cap H_4$ is a line of $\Pi$ different from every $P_i$.
+\item Every point is of exactly one of two types. Type~D: the twelve labels span a
+plane of $A_x^*$, and its annihilator $k_x$ equals $K$ at every chart $(x,L)$. Type~H:
+for every line $N\ni x$ the three labels $\lambda_{x,N,w}$ are independent. The same holds
+dually for lines. There is a function $o$ from the type-H sites to
+$\mathbb{Z}/2$ such that for every opposite pair $(x,L)$ of type-H sites, the parity of
+$\varepsilon_L\circ p_{x,L}\circ\varepsilon_x^{-1}\in S_4$ equals $o(x)+o(L)+1$.
+That is, perspectivity reverses orientation.
+\end{enumerate}
+\end{hypothesis}
+
+\begin{lemma}\label{lem:Kmeet}
+Assume \textup{(F1)}. At every chart $(x,L)$ and for $0\ne z\in K$, at most one of the
+four vectors $T_iz$ lies in $K$.
+\end{lemma}
+
+\begin{proof}
+If $T_jz,T_kz\in K$ with $j\ne k$, then by Lemma~\ref{lem:edge}, $T_jz+T_kz\in K\cap P_m=0$ and
+$T_jz+T_kz+z\in K\cap P_{m'}=0$, so $z=0$.
+\end{proof}
+
+\begin{lemma}[Parity of perspectivity cycles]\label{lem:parity}
+Let $x\ne y$ be points and $L\ne M$ lines with all four pairs opposite. Consider the permutation
+$p_{x,M}^{-1}\circ p_{y,M}\circ p_{y,L}^{-1}\circ p_{x,L}$ of the lines through $x$. It is odd
+iff $L\cap M\notin xy$, iff $\chi(x\cdot L)\chi(x\cdot M)\chi(y\cdot L)\chi(y\cdot M)=-1$.
+\end{lemma}
+
+\begin{proof}
+Exhaustive check over all $4680$ ordered configurations (\texttt{verify.py}, \S7.3); the
+second equivalence is Proposition~\ref{prop:cycle}.
+\end{proof}
+
+\subsection{Global combinatorics}\label{sec:global}
+
+\begin{lemma}\label{lem:comb}
+\textup{(a)} $h(13-h)\le39$ iff $h\le4$ or $h\ge9$.
+\textup{(b)} A set of at most four points meeting no line in exactly two points is collinear.
+\textup{(c)} Let $I$ be a line and $\mathcal{H}$ a set of at least nine lines. Then there are
+$L,M\in\mathcal{H}\setminus\{I\}$, with $o:=L\cap M\notin I$, and points $x,y\notin I$ on the two other
+lines through $o$, such that all four pairs among $x,y,L,M$ are opposite and $L\cap M\notin xy$.
+\end{lemma}
+
+\begin{proof}
+Finite checks (\texttt{verify.py}, \S7.4). For (c): at least eight lines of $\mathcal{H}$ differ
+from $I$, and only three lines other than $I$ pass through a point of $I$, so two of them
+meet $I$ in distinct points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Assume Hypothesis~\ref{hyp:local3}. Let $N$ be a line and $\Sigma_N\subseteq W_N^*$ the span of the six
+pair normals, i.e.\ of the normals of the hyperplanes $A_y+A_{y'}$ with $\{y,y'\}\subseteq N$.
+
+\emph{Step 1: no line has exactly two H points.} If $x\in N$ is of type D, then $k_x$ is
+annihilated by $\Sigma_N$. For pairs containing $x$ this is clear, and for the others it follows from
+the definition of the labels. Two D points on $N$ give $\dim \Sigma_N\le5$, since $k_x\cap k_{x'}=0$.
+Restricting $\Sigma_N$ to $A_p$ for an H point $p\in N$ yields the three labels of $p$ on $N$, so the
+restriction has rank $3$ and its kernel contains the star at $(p,N)$. That star is therefore
+deficient. Conversely, if the star at $(p,N)$ is deficient, take a dependency
+$a\,n_{py}+b\,n_{py'}+c\,n_{py''}=0$. Any two star normals are independent by (F1), so
+$b,c\ne0$. Restricted to $A_y$ the dependency makes two labels of $y$ on $N$ proportional,
+so $y$ is of type D. Thus a line with exactly two H points would contain an H point
+with a deficient star whose other three points are all D, which is a contradiction.
+
+\emph{Step 2: there is an H point.} Otherwise, take a line $N$ with two non-deficient
+stars at $p,p'$. These stars meet exactly in the normal of $A_p+A_{p'}$, so $\dim \Sigma_N\ge5$, and
+the four lines $k_x$ ($x\in N$) span the plane $\Sigma_N^\perp$. Suppose two such lines
+$N_1,N_2$ met at $x$. Take any chart $(x,L)$ and $0\ne z\in k_x$. On $N_1$, $z=\kappa+\kappa'$ with
+$\kappa,\kappa'$ in the $k$'s of the two affine points. This shows $z\in H_{N_1}$, and
+$T_{N_1}z\in\pi(\Sigma_{N_1}^\perp)=\pi(k_x+k_w)=k_x=K$, where $w=N_1\cap L$ and $k_w\subseteq W_L$. The same holds on $N_2$,
+contradicting Lemma~\ref{lem:Kmeet}. Hence at most one line carries two or more
+non-deficient stars. That gives at most $4+12=16$ non-deficient stars, whereas
+Lemma~\ref{lem:star} gives at least $2\cdot13=26$.
+
+\emph{Step 3: at least nine H points and nine H lines.} By Step~1 each line contains $0$, $1$,
+$3$ or $4$ H points, so each mixed line contains exactly three unlike pairs. Hence
+$h(13-h)\le39$ and $h\le4$ or $h\ge9$ (Lemma~\ref{lem:comb}(a)). If $1\le h\le4$, the H points are
+collinear (Lemma~\ref{lem:comb}(b)). Then at an H point the three other lines through it have
+three D points each, and by Step~1 they give three deficient stars, contradicting
+Lemma~\ref{lem:star}. The same argument applies to the dual fitting.
+
+\emph{Step 4: the forbidden cycle.} The at most four D points meet no line in exactly
+two points (Step~1), so they lie on a line $I$ (Lemma~\ref{lem:comb}(b)). Lemma~\ref{lem:comb}(c) yields H points
+$x,y$ and H lines $L,M$, all four pairs opposite, with $L\cap M\notin xy$. By (F2) the
+parity of the cycle in Lemma~\ref{lem:parity} relative to the reference bijections is
+$\sum(o(\cdot)+o(\cdot)+1)\equiv0$. By Lemma~\ref{lem:parity} it is odd, a contradiction.
+
+Rank $11$ is attained by Corollary~\ref{cor:rank11}.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:parity} and Proposition~\ref{prop:cycle} show that the orientation obstruction
+in Step~4 and the sign law of the weighing matrix of Section~\ref{sec:W139} are the
+same invariant: the perspectivity parity of an opposite $4$-cycle is
+$\chi(x\cdot L)\chi(x\cdot M)\chi(y\cdot L)\chi(y\cdot M)$.
+\end{remark}
+
+\section{Arbitrary block size: certificates and barriers}\label{sec:cert}
+
+\subsection{The local hypotheses}\label{sec:hyp}
+The following inequalities on the statistics of \S\ref{sec:stats} are not proved in this paper.
+\begin{align}
+& b\ge r-3q+2\alpha, \tag{L1}\\
+& 2b+2\rho\le5\alpha, \tag{L2}\\
+& 8\tau\le6\alpha+3\rho-w, \tag{C}\\
+& 26(r-T)\le 3r+d+117(8q-2r-s). \tag{Pair}
+\end{align}
+By Corollary~\ref{cor:b}, \textup{(L1)} holds with $\beta$ in place of $b$, and $b\le\beta$, $b\le w$ are proved.
+
+\subsection{\texorpdfstring{The bound $63/19$ from (L1) and (L2)}{The bound 63/19 from (L1) and (L2)}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(a)]
+Combining (T1) and (T2) gives $r-d\le 3q-3\alpha+\tau$ and $2\tau-\rho\le\alpha$. Writing each inequality as
+$\text{expression}\le0$,
+\[
+2\,[\text{T1}]+[\text{T2}]+10\,[\text{L1}]+5\,[\text{L2}]+36\,[q\le d]
+\;=\;12r+9\rho-38d\le0 .
+\]
+This is checked as an exact polynomial identity in \texttt{verify.py}, \S8.1. Hence
+$r/d\le 38/12$ when $\rho\ge0$, i.e.\ $\rk M/r\ge3+6/19=63/19=13/4+5/76$.
+\end{proof}
+
+\begin{proposition}[Optimality and barrier at $63/19$]\label{prop:barrier63}
+\textup{(i)} At $(r,d,q,\alpha,\rho,\tau,b)=(19,6,6,2,0,1,5)$ all five rows of the certificate are
+tight, so no nonnegative combination of them proves more than $63/19$.
+\textup{(ii)} Consider the following $\AGL_2(\F_3)$-invariant polymatroid \cite{Fujishige} $f$ on the
+$2^{12}$ sets of affine lines. Its $51$ orbit values, in the order of the
+smallest bitmask in each orbit with lines ordered lexicographically, are
+\[
+\begin{aligned}
+&0,6,10,12,12,13,13,7,11,13,13,13,13,11,13,13,13,13,13,13,13,13,13,13,7,11,\\
+&13,13,13,11,13,13,13,13,13,13,13,11,13,13,13,13,13,13,13,13,13,13,13,13,13 .
+\end{aligned}
+\]
+Together with $r=19$, $d=6$, $\rho=0$, $\tau=1$ and $b=w=5$, it satisfies all $67{,}596$
+elemental Shannon inequalities. It also satisfies $459{,}236$ checked instances of Ingleton's
+inequality \cite{Ingleton}. Of these, $259{,}236$ are structured: all base-extended singleton
+instances and all line-pair/line-set instances, for both orbit types of line pairs. The other
+$200{,}000$ are pseudo-random block instances generated by a fixed deterministic rule. This
+is a large sample of Ingleton instances, not the complete family. The vector also satisfies the
+local rows: $q=6$, $\alpha=2$, $f(\text{triangle})=13=r-d$, \textup{(T1)}, \textup{(T2)},
+\textup{(L1)}, \textup{(L2)}, $b\le w\le3\alpha-2\rho$, $r\le4q-2\alpha$ and $q\le d$. Thus
+the Shannon inequalities, the checked Ingleton instances and these local rows cannot prove
+more than $63/19$.
+\textup{(iii)} The value $\tau=1$ is forced: $\tau=2$ violates \textup{(T2)}.
+\end{proposition}
+
+\begin{proof}
+Exact verification (\texttt{verify.py}, \S\S8.1, 8.4).
+\end{proof}
+
+\subsection{\texorpdfstring{The bound $10738/3231$}{The bound 10738/3231}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(b)]
+First combine $13\,[\text{G}]+26\,[\text{E}]+[\text{Pair}]$. The $T$-, $s$- and $e$-terms cancel,
+leaving the master inequality
+\[
+257r\le780q+d+39\alpha+26\tau .
+\]
+Then
+\[
+53[\text{master}]+910[\text{R}]+910[\text{T1}']+286[\text{C}]+286[b\le w]+1144[\text{L1}]+429[\text{L2}]
+\]
+gives $15675r\le48412q+53d$, where (T1$'$) is $u\le3q-3\alpha+\tau$ and the variables
+$u,\tau,w,b,\rho,\alpha$ cancel identically. With $q\le d$ this becomes $15675r\le48465d$. Dividing
+by $15$ gives $1045r\le3231d$, i.e.\ $\rk M/r\ge 10738/3231$ (\texttt{verify.py}, \S8.2).
+\end{proof}
+
+\begin{proposition}[LP barrier at $10738/3231$]\label{prop:barrier107}
+The point
+$r=3231$, $q=d=1045$, $\alpha=272$, $\rho=40$, $\tau=139$, $w=b=640$, $u=2458$, $s=1898$, $e=133$,
+$T=2818$ makes all ten rows of the certificate tight, and it satisfies \textup{(T1)},
+\textup{(T2)}, \textup{(W)} and \eqref{eq:t}. Hence $10738/3231$ is the exact optimum of
+the inequalities used, and this statement is scoped to exactly those inequalities.
+\end{proposition}
+
+\section{\texorpdfstring{The weighing matrix $W(13,9)$ of the Hesse charts}{The weighing matrix W(13,9) of the Hesse charts}}\label{sec:W139}
+
+\subsection{\texorpdfstring{Hesse charts over $\F_4$}{Hesse charts over F4}}
+Let $t\in\{\omega,\omega^2\}$ be a root of $t^2+t+1$. In $\F_4^5$ with basis $e_0,\dots,e_4$ put
+\[
+d_1=(t,0,1,t^2,t),\quad d_2=(0,t,0,t^2,1),\quad d_3=t(d_1+d_2),\quad d_4=d_1+t\,d_2 .
+\]
+For a line $L$ and a centre $o\in\F_3^2$, coordinatise $\PG(2,3)\setminus L$ as
+follows. Let $c_0,c_1$ be the first two points of $L$ and $c_2$ the first point off $L$ in the
+lexicographic order. The affine point $(u,v)$ is $\langle uc_0+vc_1+c_2\rangle$, and the
+direction $(a,b)$ is $\langle ac_0+bc_1\rangle$. The chart labels are
+\[
+a_o=e_0,\qquad a_{o+v_j}=e_j,\qquad a_{o-v_j}=e_j+e_0,\qquad a_{\text{dir}\,v_j}=d_j\qquad(1\le j\le4).
+\]
+Since incidence is symmetric under the polarity, the same recipe applied to lines
+gives dual chart labels $b_M$ attached to a point $x$ at infinity. The \emph{Hesse label} of an
+affine point is the image of its label in $\F_4^5/\langle d_1,d_2\rangle\cong\F_4^3$.
+
+\begin{proposition}[Hesse charts]\label{prop:hesse}
+For each of the $13\cdot2\cdot9=234$ charts, three of the nine Hesse labels are linearly
+dependent iff the three points are collinear, so they form a Hesse configuration
+\cite{ArtebaniDolgachev}. For each $(L,t)$ the labelled Hesse configurations at the nine
+centres are $\PGL_3(\F_4)$-equivalent to the one at the base centre ($234/234$).
+\end{proposition}
+
+\begin{proof}
+Exact linear algebra over $\F_4$ (\texttt{verify.py}, \S9.6). Equivalence is tested by solving
+$g\,h_p=\lambda_p h'_p$ for $g\in\GL_3(\F_4)$ and $\lambda_p\ne0$. In every case the solution
+space is one-dimensional, with all $\lambda_p\ne0$ and $g$ invertible.
+\end{proof}
+
+\subsection{The pairing and the signed opposite matrix}
+For an opposite pair $(x,L)$ and roots $t,s$, let $a_p$ be the labels of the chart of
+$L$ (root $t$, base centre) and $b_N$ the dual labels of the chart of $x$ (root $s$,
+base centre). Put
+\[
+\Pi_{t,s}(x,L):=\{C\in\F_4^{5\times5}: a_p^{T}Cb_N=0\ \text{for all }52\text{ incident pairs }p\in N\}.
+\]
+Call $(x,L)$ \emph{$(t,s)$-frustrated} if $\dim\Pi_{t,s}(x,L)=1$ and its generator vanishes at
+$(x,L)$, i.e.\ $a_x^TCb_L=0$.
+
+\begin{proposition}\label{prop:S}
+For each of the $117$ opposite pairs, exactly one of the relations $s=t^2$ (opposite roots) and
+$s=t$ (equal roots) is frustrated. The answer is invariant under the Frobenius
+$(t,s)\mapsto(t^2,s^2)$ and under change of the centres (sampled). Define $S_{xL}=+1$ in the
+first case, $S_{xL}=-1$ in the second, and $S_{xL}=0$ for incident pairs. Then
+$S=D\,Q\,D$, where $Q_{xL}=\chi(x\cdot L)$, $\chi$ is the quadratic character of $\F_3$, and
+\[
+D=\operatorname{diag}(1,-1,1,-1,1,1,-1,-1,1,-1,1,1,-1)
+\]
+in lexicographic order.
+\end{proposition}
+
+\begin{proof}
+Exact computation over $\F_4$ (\texttt{verify.py}, \S\S9.1--9.2).
+\end{proof}
+
+\begin{proposition}[$W(13,9)$]\label{prop:W}
+$QQ^T=Q^TQ=9I$ and $SS^T=S^TS=9I$. Thus $Q$ and $S$ are weighing matrices $W(13,9)$
+\cite{GeramitaSeberry,Craigen}.
+\end{proposition}
+
+\begin{proof}
+$Q$ is symmetric. For $x=y$, $(QQ^T)_{xx}$ counts the $9$ lines missing $x$. For $x\ne y$ the
+six lines missing both meet $xy$ in one of the two points $z\in xy\setminus\{x,y\}$, three
+through each. If $z=\langle ax+by\rangle$ and $z\in L$, then $(x\cdot L)/(y\cdot L)=-b/a$. Taking the
+representatives $x+y$ and $x-y$, the ratio is $-1$ (a non-square) for three lines and $+1$ for
+the other three. Hence $\sum_L\chi(x\cdot L)\chi(y\cdot L)=0$. Finally
+$SS^T=DQD^2Q^TD=9D^2=9I$.
+\end{proof}
+
+\begin{proposition}[$4$-cycle sign law]\label{prop:cycle}
+For distinct points $x,y$ and distinct lines $L,M$ with all four pairs opposite,
+\[
+S_{xL}S_{xM}S_{yL}S_{yM}=\chi(x\cdot L)\chi(x\cdot M)\chi(y\cdot L)\chi(y\cdot M)=+1
+\iff L\cap M\in xy .
+\]
+Of the $1170$ such unordered configurations, $468$ have sign $+1$ and $702$ have sign $-1$.
+\end{proposition}
+
+\begin{proof}
+The diagonal factors cancel. The product equals $\chi(\kappa)$ with
+$\kappa=(x\cdot L)(y\cdot M)/((x\cdot M)(y\cdot L))$, so it is $+1$ iff
+$\det\begin{psmallmatrix}x\cdot L&x\cdot M\\ y\cdot L&y\cdot M\end{psmallmatrix}=0$. That happens
+iff some nonzero $ax+by$ is orthogonal to both $L$ and $M$, i.e.\ iff $L\cap M\in xy$. The
+counts are enumerated in \texttt{verify.py}, \S9.3.
+\end{proof}
+
+\begin{proposition}[Minimum frustration]\label{prop:F}
+For $\xi,\lambda\in\{\pm1\}^{13}$ let $F=\{(x,L)\text{ opposite}:\xi_x\lambda_LS_{xL}=-1\}$. Then
+$|F|=(117-\xi^TS\lambda)/2\ge39$. Equality requires $|(S\lambda)_x|=3$ for all $x$, and it holds for exactly
+$288$ vectors $\lambda$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:W}, $\|S\lambda\|^2=\lambda^TS^TS\lambda=117$. Hence, by the
+Cauchy--Schwarz inequality,
+\[
+\xi^TS\lambda\le\sum_x|(S\lambda)_x|\le\sqrt{13\cdot117}=39 .
+\]
+The count is an enumeration (\texttt{verify.py}, \S9.4).
+\end{proof}
+
+\begin{proposition}[Total variation]\label{prop:TV}
+Let $d_F(x)$ be the number of $L$ with $(x,L)\in F$, let $\bar d=|F|/13\in[3,6]$, and let
+$\mathrm{TV}=\frac12\sum_x|d_F(x)/|F|-1/13|$. Then $\sum_x(d_F(x)-\tfrac92)^2=\tfrac{117}4$ and
+\[
+\mathrm{TV}^2\le\frac{(\bar d-3)(6-\bar d)}{4\bar d^2}=\frac1{32}-\frac92\Big(\frac1{\bar d}-\frac14\Big)^2\le\frac1{32}<\Big(\frac{8}{45}\Big)^2,
+\]
+the last inequality being $2025<2048$.
+\end{proposition}
+
+\begin{proof}
+$d_F(x)=(9-\xi_x(S\lambda)_x)/2$, so $\sum_x(d_F(x)-\frac92)^2=\frac14\|S\lambda\|^2$. By Cauchy--Schwarz,
+$\mathrm{TV}^2\le\frac{13}{4|F|^2}\sum_x(d_F(x)-\bar d)^2$, and
+$\sum_x(d_F(x)-\bar d)^2=\frac{117}4-13(\bar d-\frac92)^2$. Simplify, using
+$\frac94-(\bar d-\frac92)^2=(\bar d-3)(6-\bar d)$; the rational identity is checked in
+\texttt{verify.py}, \S9.5. Finally $|F|\in[39,78]$ by Proposition~\ref{prop:F} applied to $\pm\xi$.
+\end{proof}
+
+\begin{proposition}[Pointed $4$-caps]\label{prop:caps}
+There are $234$ sets of four lines with no three concurrent ($4$-caps). For each opposite
+pair $(x,L_4)$ there are exactly $24$ triples $\{L_1,L_2,L_3\}$ with $\{L_1,\dots,L_4\}$ a
+$4$-cap avoiding $x$. Count the lines of such a triple in the pencil of a fixed point. The
+maxima over the triples sum over the $117$ pairs to $180$, and the minima to $0$. Put
+$\mathrm{cap}_+=(\frac{180}{351}-\frac4{13})\frac{13}9=\frac8{27}$ and
+$\mathrm{cap}_-=(\frac4{13}-0)\frac{13}9=\frac49$. Then
+$\mathrm{cap}_+\mathrm{cap}_-/(\mathrm{cap}_++\mathrm{cap}_-)=\frac8{45}$. The extreme pencil marginals
+are $5/39$ versus $19/351$ (maximisers) and $0$ versus $1/9$ (minimisers).
+\end{proposition}
+
+\begin{proof}
+Enumeration (\texttt{verify.py}, \S9.7).
+\end{proof}
+
+\section{\texorpdfstring{Records at $m=0$}{Records at m=0}}\label{sec:m0}
+
+\subsection{Chart hypotheses}
+The finer chart analysis attaches four further nonnegative statistics to a symmetric
+fitting: $h_D$ (tetrahedron space), $h_1$ (selected cleaned chart spaces), $m$ (discarded eigenspace)
+and $f_1$ (Hesse kernel). We use them only through the following inequalities, which are
+\emph{hypotheses} here:
+\begin{align}
+& h_D\ge 3r-8q, \tag{Ch1}\\
+& h_1+m\ge h_D-4(d-q), \tag{Ch2}\\
+& 36h_1\le17r-18q+6\rho+18f_1, \tag{Ch3}\\
+& 76h_1\le37r-36q+18\alpha . \tag{Ch4}
+\end{align}
+
+Row (Ch3) is the average of a \emph{multi-centre} evaluation bound, applied to an
+evaluation space $B_{p,L}\subseteq A_p$, a selected chart dimension $h_{p,L}$ and a Hesse
+dimension $f(L)$:
+\begin{equation}\label{eq:mc6}
+\dim B_{p,L}\ \ge\ 3h_{p,L}+\frac38\sum_{y\notin L,\ y\ne p}h_{y,L}-2r+3q-\rho-3f(L).
+\end{equation}
+The companion multi-centre form behind (Ch4) is
+\begin{equation}\label{eq:mc4}
+\dim B_{p,L}\ \ge\ 2h_{p,L}+\frac28\sum_{y\notin L,\ y\ne p}h_{y,L}-r+2q-\alpha-2f(L).
+\end{equation}
+The per-edge shorthand ($6h_{p,L}$, respectively $4h_{p,L}$, with no multi-centre term) is
+\emph{not} used. Only sums over all $117$ opposite pairs with equal weights enter, and
+for those the two forms agree:
+\[
+\sum_{(p,L)}\Big(3h_{p,L}+\frac38\sum_{y\ne p}h_{y,L}\Big)=6\sum_{(p,L)}h_{p,L},\qquad
+\sum_{(p,L)}\Big(2h_{p,L}+\frac28\sum_{y\ne p}h_{y,L}\Big)=4\sum_{(p,L)}h_{p,L} .
+\]
+These identities hold because each line has exactly nine opposite points
+(\texttt{verify.py}, \S10.1).
+
+\begin{proposition}\label{prop:ch3}
+Assume \eqref{eq:mc6} for all opposite pairs and for the dual fitting. Assume also
+$\dim B_{p,L}+\dim B'_{L,p}\le r$ on frustrated pairs and $\dim B\le r$ always. Then
+\textup{(Ch3)} holds.
+\end{proposition}
+
+\begin{proof}
+Summing over all $117$ pairs, the left sides of \eqref{eq:mc6} and of its dual add up to at
+most $|F|r+(117-|F|)2r\le195r$, by Proposition~\ref{prop:F}. The right sides add up to
+$2\cdot117(6h_1-2r+3q-\rho-3f_1)$, by the averaging identities above, where $h_1$ and $f_1$ are the
+mean values of $h_{p,L}$ and $f(L)$ over the opposite pairs. The inequality
+$117(12h_1-4r+6q-2\rho-6f_1)\le195r$ is equivalent to (Ch3).
+\end{proof}
+
+Row (Ch4) is obtained in the chart analysis from \eqref{eq:mc4}, the pointed-$4$-cap
+averaging of Proposition~\ref{prop:caps}, and the total-variation estimate of
+Proposition~\ref{prop:TV}, which covers all $2^{26}$ sign assignments. We do not reproduce
+that derivation, so (Ch4) remains a hypothesis.
+
+\subsection{The certificates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(c)]
+The nonnegative integer combination
+\[
+\begin{aligned}
+&7392[q\le d]+174[\text{L1}]+174[b\le w]+168[\text{W}^{+}]+48[\text{R}]+48[\text{T1}']\\
+&\quad+6[\text{C}]+1908[\text{Ch1}]+1908[\text{Ch2}]+53[\text{Ch3}]
+\end{aligned}
+\]
+of ten rows, where $[\text{W}^+]$ is $w\le3\alpha-2\rho$, equals
+$5045r-15024d-1908m-954f_1\le0$ identically (\texttt{verify.py}, \S10.2). At $m=f_1=0$ this gives
+$\rk M/r\ge3+5045/15024=50117/15024>10/3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(d)]
+The ten-row combination
+\[
+\begin{aligned}
+&15626[q\le d]+90[\text{L1}]+90[b\le w]+54[\text{W}^{+}]+288[\text{R}]+288[\text{T1}']\\
+&\quad+36[\text{C}]+4028[\text{Ch1}]+4028[\text{Ch2}]+53[\text{Ch4}]
+\end{aligned}
+\]
+equals $10501r-31738d-4028m\le0$ (\texttt{verify.py}, \S10.3). At $m=0$ this gives
+$\rk M/r\ge 105715/31738$.
+\end{proof}
+
+\begin{remark}
+$105715/31738$ exceeds $10738/3231$. It closes $4084884/5728709\approx71.31\%$ of the gap from
+$46513/13990$ to $10/3$. For general $m$, the bound $10501r\le31738d+4028m$ beats
+$1045r\le3231d$ exactly when $m/r<762521/13014468\approx5.86\%$.
+\end{remark}
+
+\section{Status summary}\label{sec:status}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.58\textwidth}ll@{}}
+\toprule
+statement & status & where\\
+\midrule
+$\rk M\ge13r/4$; $c_2\le 7/2$ (explicit fitting, $r=2$, rank $7$, $\F_{16}$) & proved & Thm.~\ref{thm:A}, Prop.~\ref{prop:size2}\\
+explicit fitting with $r=3$ and rank $11$ over $\F_{16}$ & proved & Cor.~\ref{cor:rank11}\\
+Edge Lemma, face relations, $\beta\ge r-3q+2\alpha$, $b\le w$ & proved & \S\ref{sec:edge}\\
+triangle injection, census $72/72$, Ceva refinement & proved & \S\ref{sec:triangle}\\
+(T1), (T2), (R), (E), (W), (G) & proved & \S\ref{sec:lattice}\\
+star lemma; global counting; perspectivity parity & proved & \S\ref{sec:three}\\
+$W(13,9)$, sign law $468/702$, $|F|\ge39$, TV $<8/45$, Hesse facts & proved & \S\ref{sec:W139}\\
+barriers at $63/19$ and $10738/3231$ & proved & Props.~\ref{prop:barrier63}, \ref{prop:barrier107}\\
+(L1), (L2), (C), (Pair), (Ch1)--(Ch4), Hypothesis~\ref{hyp:local3} & hypotheses & \S\S\ref{sec:hyp}, \ref{sec:m0}, \ref{sec:three}\\
+$63/19$, $10738/3231$, $50117/15024$, $105715/31738$; size three & conditional & Thms.~\ref{thm:D}, \ref{thm:E}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Acknowledgments and Provenance}
+This paper grew out of a collaborative workflow with AI models. GPT-6.3-Astra produced the initial
+size-three rank-ten impossibility argument and the affine triangle-injection duality. Gemini~4~Neon
+lifted the analysis to arbitrary block sizes ($63/19$ and $10738/3231$), found the weighing-matrix
+structure $W(13,9)$, and gave the $2^{26}$ pointed-$4$-cap total-variation bound. Claude Opus~5.5
+carried out cold-start adversarial verification. It caught a sign flip in an earlier
+chart inequality and a direct-sum gap in an earlier Grassmann triangle bound, both of which led to
+claims that are not made here. It also repaired the barrier vector ($\tau:=1$) and certified the
+$50117/15024$ and $105715/31738$ Farkas combinations. The explicit size-two fitting over $\F_{16}$
+(and with it the size-three fitting of rank eleven) was recomputed for this paper by an exact
+satisfiability search and is certified by direct verification. The present text was prepared from that material.
+Every result proved here is proved completely within this paper, with no reliance on external
+preprints. Inequalities whose proofs were not available in self-contained form are stated as
+explicit hypotheses, and every statement depending on them is labelled conditional. All finite
+facts and certificates are checked by the accompanying exact, zero-float script \texttt{verify.py}.
+
+\begin{thebibliography}{99}
+\bibitem{ArtebaniDolgachev} M.~Artebani and I.~Dolgachev, The Hesse pencil of plane cubic curves,
+\emph{L'Enseignement Math\'ematique} \textbf{55} (2009), 235--273.
+\bibitem{Craigen} R.~Craigen, Weighing matrices and conference matrices, in: C.~J.~Colbourn and
+J.~H.~Dinitz (eds.), \emph{Handbook of Combinatorial Designs}, 2nd ed., Chapman \& Hall/CRC, 2007.
+\bibitem{Fujishige} S.~Fujishige, Polymatroidal dependence structure of a set of random variables,
+\emph{Information and Control} \textbf{39} (1978), 55--72.
+\bibitem{GeramitaSeberry} A.~V.~Geramita and J.~Seberry, \emph{Orthogonal Designs: Quadratic Forms and
+Hadamard Matrices}, Marcel Dekker, 1979.
+\bibitem{Haemers} W.~H.~Haemers, On some problems of Lov\'asz concerning the Shannon capacity of a graph,
+\emph{IEEE Trans.\ Inform.\ Theory} \textbf{25} (1979), 231--232.
+\bibitem{Hirschfeld} J.~W.~P.~Hirschfeld, \emph{Projective Geometries over Finite Fields}, 2nd ed.,
+Oxford University Press, 1998.
+\bibitem{Ingleton} A.~W.~Ingleton, Representation of matroids, in: D.~J.~A.~Welsh (ed.),
+\emph{Combinatorial Mathematics and its Applications}, Academic Press, 1971, 149--167.
+\bibitem{Oxley} J.~G.~Oxley, \emph{Matroid Theory}, 2nd ed., Oxford University Press, 2011.
+\end{thebibliography}
+
+\end{document}
