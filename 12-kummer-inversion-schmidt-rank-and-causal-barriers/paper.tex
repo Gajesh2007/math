@@ -1,0 +1,1699 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\ybar}{\bar{y}}
+\newcommand{\Mbar}{\overline{M}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Sch}{Sch}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PAR}{PAR}
+\DeclareMathOperator{\IP}{IP}
+\DeclareMathOperator{\GIP}{GIP}
+\DeclareMathOperator{\price}{price}
+\DeclareMathOperator{\sep}{sep}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\depth}{depth}
+
+\title{Kummer Cubic-Tower Field Inversion,\\
+Exponential Operator-Schmidt Rank,\\
+Level-2 Super-Logarithmic Bounds, and\\
+Four Barriers to White-Box Causal Compilation}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the Boolean circuit complexity of field inversion in $K_j=\F_2[U]/(\Phi_j)$, where
+$\Phi_j=U^{2\cdot 3^j}+U^{3^j}+1$, and of the single-bit inversion function
+$B_N(x,z)=\ell(z\,x^{-1})$ on $N=2n$ input bits ($n=2\cdot 3^j$), together with
+structural barriers to proving lower bounds of the form $N\sqrt{\log N}\,(\log\log N)^{r}$, $r>0$, for
+such functions in the full binary basis $B_2$.
+\emph{(i) Upper bounds.} A cubic Kummer norm/adjoint self-reduction $K_j\to K_{j-1}$ that needs no
+basis-change gates, together with Frobenius maps costing at most $n/2$ XOR gates in depth one, gives
+$I(n)\le \tfrac92 M(n)+O(n)$ for every regular multiplication bound $M$, hence inversion circuits of
+size $O(N\log N\log\log N)$ and depth $O(\log^2 N)$, with the convention $J(0)=0$ handled by the
+algebra itself. Any $O(n\log n)$ multiplication circuit transfers to $O(N\log N)$.
+\emph{(ii) Equivalence.} The characteristic-$2$ Hua identity
+$xy=((x^{1/2}+y^{-1})^{-1}+x^{-1/2})^{-1}+x^{1/2}$ reduces multiplication to four inversions, so
+inversion and multiplication in $K_j$ have the same circuit complexity up to constant factors, and
+by transposition every circuit for $B_N$ that is linear in $z$ has size at least
+$\tfrac18 M_{K}(n)-O(n)\ge \tfrac1{12}M_K(n)-O(n)$. We also treat iterated M\"obius maps, batch
+inversion and multi-point Cauchy sums.
+\emph{(iii) Schmidt rank versus fast convolution.} For every $n$ and every direct sum
+$\F_{2^n}=V_A\oplus V_B$ with $\dim V_A\ge\dim V_B=b$, the map $(u_A,u_B)\mapsto J(u_A+u_B)$ has
+full column rank $2^b$. On $\F_{64}$ the multiplicative kernel $\ell((xy+1)^{-1})$ has operator-Schmidt
+rank between $60$ and $63$ (out of $64$) on all ten balanced bit cuts, against $3$ for the Hamming
+twist $I+B_2$ (a factor of $20$) and $4$ for a second degree-$2$ tensor twist (a factor of $15$), yet it
+is a cyclic convolution with $O(P\log P\log\log P)$ circuits; the
+additive kernel is an XOR-convolution computed exactly by an integer Walsh--Hadamard transform. We
+give the corrected stage-network accounting: at label length $\ell=\Theta(J/T^2)$ with
+$T=\Theta(\log J)$ stages the convolution bound is $\Theta(NJ)$, $J=\log N$.
+\emph{(iv) Level-2 bounds.} In a subspace-flow model, a three-line radial integration argument shows
+that every full-rank operator forces multi-scale overheads at least $\sqrt{\log\log N}$ (square-root
+charges) and $\log\log N$ (linear charges).
+\emph{(v) Refutations.} Explicit read-once and read-twice $B_2$ formulas refute XOR-invariant and
+$\GL_n(\F_2)$-invariant formula potentials (second-order influences, Gowers $U^2$/$U^3$ norms, polar
+rank, Hessian and derivative spans, AND-gate shrinkage, balanced cut rank).
+\emph{(vi) Four walls.} We prove four barriers to compiling unrestricted circuits, gate by gate, into
+such multi-scale certificates: a linearity ceiling for convex multi-scale rank potentials (one AND gate
+raises the cut rank of every cut simultaneously), separator saturation, cut-rank and exterior-price
+spoofing, and a unit-cost versus subtransform chasm. Every finite claim is certified by an exact,
+float-free verification script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Proving super-linear lower bounds for explicit functions against unrestricted Boolean circuits of
+fan-in two is a central open problem; no bound of the form $\omega(N)$ is known for any explicit
+function in $\mathsf{NP}$, and even for linear maps computed by linear circuits the problem has been
+open since Valiant's graph-theoretic programme~\cite{Valiant75,Valiant77}. This paper studies a
+concrete and algebraically rich candidate family---inversion in finite fields of characteristic two---and
+establishes, with complete proofs, both sharp \emph{upper bounds} and a collection of
+\emph{barriers} that explain why natural multi-scale lower-bound strategies stall at linear size.
+
+\paragraph{The functions.}
+For $j\ge 0$ let $m=3^j$, $n=2m$ and
+\[
+K_j=\F_2[U]/(U^{2m}+U^{m}+1),
+\]
+a field with $2^n$ elements (Lemma~\ref{lem:tower}). Elements are stored in the polynomial basis
+$1,U,\dots,U^{n-1}$. Let $J=J_{K_j}\colon K_j\to K_j$ be inversion with the convention
+$J(0)=0$, and let $\ell\colon K_j\to\F_2$ be the coordinate functional of $U^0$
+(``$\ell=\mathrm{bit}_0$''). The \emph{single-bit inversion function} on $N=2n$ input bits is
+\[
+B_N(x,z)=\ell\bigl(z\cdot J(x)\bigr)\qquad(x,z\in K_j).
+\]
+Throughout, $M(n)$ denotes a bound on the $B_2$ circuit size of multiplication in $K_j$, and $I(n)$
+the circuit size of $J_{K_j}$.
+
+\paragraph{Exponent conventions.}
+Lower bounds of the shape $N(\log N)^{q}$ are called \emph{$q$-bounds}, and bounds of the shape
+$N\sqrt{\log N}\,(\log\log N)^{r}$ are called \emph{$r$-bounds}. In the multi-scale models of
+Section~\ref{sec:level2} the quantity of interest is the multiplicative \emph{overhead} $R$ of a
+multi-stage scheme; overheads $R\ge \sqrt{\log\log N}$ and $R\ge\log\log N$ correspond to the
+exponents $r=1/2$ and $r=1$.
+
+\subsection{Results}
+
+\begin{enumerate}[label=\textbf{(\Alph*)},leftmargin=2.2em]
+\item \textbf{Kummer cubic-tower inversion} (Section~\ref{sec:kummer}). The subfield
+$K_{j-1}=\F_2[U^3]\subset K_j$ is obtained by pure wire striding, the generator $\sigma$ of
+$\mathrm{Gal}(K_j/K_{j-1})$ acts by $U\mapsto \omega U$ with $\omega=U^{m}$, and the adjugate
+$\ybar=\sigma(x)\sigma^2(x)=y_0+Uy_1+U^2y_2$ has the explicit coordinates
+\[
+y_0=a^2+V\,bc,\qquad y_1=V c^2+ab,\qquad y_2=b^2+ac,\qquad w=a y_0+V(b y_2+c y_1)
+\]
+for $x=a+Ub+U^2c$ and $V=U^3$. Hence $J_{K_j}(x)=J_{K_{j-1}}(w)\,\ybar$ and
+$B_{K_j}(x,z)=B_{K_{j-1}}\bigl(w,\,z_0y_0+V(z_1y_2+z_2y_1)\bigr)$ for \emph{all} $x,z$, including
+$x=0$ (Theorem~\ref{thm:selfred}). This yields $I(n)\le\frac92\Mbar(n)+4n$ (Theorem~\ref{thm:cost}),
+circuits of size $O(N\log N\log\log N)$ and depth $O(\log^2N)$ via Sch\"onhage's ternary FFT, and
+$O(N\log N)$ whenever multiplication has $O(n\log n)$ circuits.
+
+\item \textbf{Hua equivalence and transposition} (Section~\ref{sec:hua}). Multiplication reduces to
+four inversions (Theorem~\ref{thm:hua}), so
+$\frac14 M_{K}(n)-O(n)\le I(n)\le \frac92\Mbar(n)+O(n)$, and $I(n)=\Theta(M_{\F_2}(n))$ whenever
+$M_K(n)/n$ is nondecreasing. Every $z$-linear circuit for $B_N$ has size
+at least $\frac18M_K(n)-O(n)$ (Theorem~\ref{thm:zlinear}).
+
+\item \textbf{Batched and iterated inversion} (Section~\ref{sec:batch}). Iterated M\"obius maps,
+Montgomery batch inversion and multi-point Cauchy sums, with exact operation counts.
+
+\item \textbf{Operator-Schmidt rank and fast convolutions} (Sections~\ref{sec:schmidt}
+and~\ref{sec:conv}). Full column rank $2^b$ of $(u_A,u_B)\mapsto J(u_A+u_B)$ for every direct sum
+(Theorem~\ref{thm:fullrank}); a complete census on $\F_{64}$ (Theorem~\ref{thm:census}); exact
+fast-convolution circuits for the multiplicative and additive kernels and the corrected cost
+accounting (Corollary~\ref{cor:accounting}).
+
+\item \textbf{Level-2 subspace-flow bounds} (Section~\ref{sec:level2}). Single-stage prices
+$\ge P\max(2,\sqrt D)$ and $\ge PD$, and multi-stage overheads $\ge\sqrt{t}$ and $\ge t$ with
+$t=\log_2\log_3N$ (Theorems~\ref{thm:single} and~\ref{thm:multi}).
+
+\item \textbf{Refutation of invariant formula potentials} (Section~\ref{sec:xor}) and
+\textbf{four barriers to white-box causal compilation} (Section~\ref{sec:walls}).
+\end{enumerate}
+
+\subsection{Conventions that matter}\label{sec:conventions}
+Several finite statements depend on conventions, and we fix them once and for all.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Basis.} Field elements are coordinate vectors in the polynomial basis
+$1,U,\dots,U^{n-1}$; for $\F_{64}=K_1$ the modulus is $U^6+U^3+1$, and an element is identified
+with the integer $\sum_i c_i2^i$.
+\item \emph{Zero.} $0^{-1}:=0$, i.e.\ $J(0)=0$. Under the alternative convention $0^{-1}:=1$ the
+additive kernel $T$ of Section~\ref{sec:conv} satisfies $T^2=I$ instead of $T^2=0$
+(Proposition~\ref{prop:Tsquare}).
+\item \emph{Output functional.} $\ell=\mathrm{bit}_0$, the coefficient of $U^0$. Since
+$\ell(1)=1$, the multiplicative kernel has an all-ones border row and column; for the absolute
+trace (which satisfies $\Tr(1)=0$ in $\F_{64}$) the border vanishes and the Schmidt ranks change
+(Remark~\ref{rem:conventions}).
+\end{enumerate}
+
+\subsection{Organization and verification}
+Section~\ref{sec:prelim} collects preliminaries on circuits and on the tower $(K_j)$.
+Sections~\ref{sec:kummer}--\ref{sec:batch} prove the upper bounds and the equivalence results.
+Sections~\ref{sec:schmidt}--\ref{sec:conv} treat Schmidt rank and fast convolutions,
+Section~\ref{sec:level2} the Level-2 model, Section~\ref{sec:xor} the refutation of invariant
+potentials, and Section~\ref{sec:walls} the four walls. Section~\ref{sec:verify} describes the
+accompanying script \texttt{verify.py}, which re-derives every finite number quoted in this paper
+using only exact integer, rational and finite-field arithmetic.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Circuits and formulas}
+A \emph{$B_2$ circuit} on input variables $x_1,\dots,x_n$ is a directed acyclic graph whose
+non-input nodes (\emph{gates}) have in-degree two and are labelled by one of the sixteen Boolean
+functions $\{0,1\}^2\to\{0,1\}$; constants are available as gates. Its \emph{size} is the number of
+gates and its \emph{depth} the length of a longest input--output path. $C(f)$ denotes the minimum
+size of a $B_2$ circuit computing $f$ (possibly multi-output). A \emph{linear} gate is an XOR gate.
+A \emph{$B_2$ formula} is a circuit whose underlying graph is a tree; its \emph{leaf size} $L$ is the
+number of leaves (variable occurrences), and it is \emph{read-$r$} if every variable labels at most
+$r$ leaves. For $f\colon\F_2^n\to\F_2$ and $e_i$ the $i$-th unit vector we write
+$\partial_i f(x)=f(x)\oplus f(x\oplus e_i)$ and, more generally,
+$D_a f(x)=f(x)\oplus f(x\oplus a)$.
+
+\subsection{The cyclotomic cubic tower}
+Fix $j\ge0$, $m=3^j$, $n=2m$ and $\Phi_j(U)=U^{2m}+U^{m}+1$.
+
+\begin{lemma}[Lifting the exponent]\label{lem:lte}
+For every $j\ge1$, $2^{2\cdot 3^{j-1}}\equiv 1+3^j \pmod{3^{j+1}}$. Consequently the
+multiplicative order of $2$ modulo $3^{j+1}$ equals $2\cdot 3^j$ for every $j\ge0$.
+\end{lemma}
+
+\begin{proof}
+For $j=1$: $2^2=4=1+3$. Suppose $A=2^{2\cdot3^{j-1}}=1+3^ju$ with $u\equiv1\pmod 3$. Then
+$A^3=1+3^{j+1}u+3^{2j+1}u^2+3^{3j}u^3\equiv 1+3^{j+1}u\equiv 1+3^{j+1}\pmod{3^{j+2}}$, because
+$2j+1\ge j+2$ and $3j\ge j+2$ for $j\ge1$; writing $A^3=1+3^{j+1}u'$ we again have $u'\equiv1\pmod3$.
+For the order: it divides $\varphi(3^{j+1})=2\cdot3^j$, it is even because $2\equiv-1\pmod 3$ has
+order $2$ modulo $3$, and it does not divide $2\cdot 3^{j-1}$ by the congruence just proved (for
+$j\ge1$). The only even divisor of $2\cdot3^j$ not dividing $2\cdot3^{j-1}$ is $2\cdot3^j$. For $j=0$
+the order of $2$ modulo $3$ is $2$.
+\end{proof}
+
+\begin{lemma}[The tower]\label{lem:tower}
+$\Phi_j$ is irreducible over $\F_2$, so $K_j=\F_2[U]/(\Phi_j)$ is a field with $2^n$ elements in
+which $U$ has multiplicative order $3^{j+1}$. For $j\ge1$ the assignment $V\mapsto U^3$ induces an
+injective ring homomorphism $\iota\colon K_{j-1}\to K_j$, and every $x\in K_j$ has a unique
+representation $x=a+Ub+U^2c$ with $a,b,c\in\iota(K_{j-1})$. In coordinates,
+$x_{3i}=a_i$, $x_{3i+1}=b_i$, $x_{3i+2}=c_i$ for $0\le i<n/3$, where $a_i,b_i,c_i$ are the
+coordinates of $a,b,c$ in the basis $1,V,\dots,V^{n/3-1}$ of $K_{j-1}$. In particular, splitting $x$
+into $(a,b,c)$ and joining $(a,b,c)$ into $x$ are pure re-wirings and cost no gates.
+\end{lemma}
+
+\begin{proof}
+Since $(X^{m}-1)\Phi_j(X)=X^{3m}-1$ and $3m$ is odd, $X^{3m}-1$ is separable over $\F_2$ and the roots
+of $\Phi_j$ in an algebraic closure are exactly the elements of multiplicative order $3m=3^{j+1}$.
+For such a root $\zeta$, $[\F_2(\zeta):\F_2]$ is the least $d$ with $\zeta^{2^d}=\zeta$, i.e.\ with
+$3^{j+1}\mid 2^d-1$; by Lemma~\ref{lem:lte} this is $2\cdot3^j=\deg\Phi_j$, so $\Phi_j$ is the minimal
+polynomial of $\zeta$ and is irreducible. The class of $U$ is a root, hence has order $3^{j+1}$.
+For $j\ge1$, $\Phi_{j-1}(U^3)=\Phi_j(U)=0$, so $V\mapsto U^3$ is a well-defined ring homomorphism from
+the field $K_{j-1}$, hence injective. For $0\le e<n$ write $e=3i+r$ with $r\in\{0,1,2\}$; then
+$U^e=U^r(U^3)^i$ with $i<n/3$, and $V^i$ ($i<n/3$) are exactly the basis monomials of $K_{j-1}$, so
+no reduction occurs and $x=\sum_e x_eU^e=\sum_i x_{3i}V^i+U\sum_i x_{3i+1}V^i+U^2\sum_ix_{3i+2}V^i$.
+Uniqueness follows because $(a,b,c)\mapsto a+Ub+U^2c$ is the coordinate interleaving, a bijection.
+\end{proof}
+
+We identify $K_{j-1}$ with $\iota(K_{j-1})$ and write $V=U^3$.
+
+\begin{lemma}[Galois action]\label{lem:galois}
+Let $j\ge1$, $q=2^{n/3}=|K_{j-1}|$ and $\omega=U^{m}$. Then $\omega=V^{m/3}\in K_{j-1}$,
+$\omega^2+\omega+1=0$, and $\sigma(x)=x^{q}$ is a field automorphism of $K_j$ fixing $K_{j-1}$
+pointwise, with $\sigma(U)=\omega U$. Hence for $x=a+Ub+U^2c$,
+\[
+\sigma(x)=a+\omega bU+\omega^2cU^2,\qquad \sigma^2(x)=a+\omega^2bU+\omega cU^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+$\omega=(U^3)^{3^{j-1}}$ and $\omega^2+\omega+1=\Phi_j(U)=0$. Every power of the Frobenius map is a
+field automorphism, and every $t\in K_{j-1}$ satisfies $t^q=t$ because $K_{j-1}^\times$ has order
+$q-1$. By Lemma~\ref{lem:lte}, $q=2^{2\cdot3^{j-1}}\equiv1+3^j\pmod{3^{j+1}}$, and $U^{3^{j+1}}=1$,
+so $\sigma(U)=U^{1+m}=\omega U$; since $\sigma(\omega)=\omega$, also $\sigma(U^2)=\omega^2U^2$,
+$\sigma^2(U)=\omega^2U$ and $\sigma^2(U^2)=\omega^4U^2=\omega U^2$.
+\end{proof}
+
+\begin{lemma}[Frobenius maps are cheap]\label{lem:frob}
+For every $j\ge0$ and $k\ge0$ the map $x\mapsto x^{2^k}$ on $K_j$ is computed by a circuit of at most
+$n/2$ XOR gates and depth at most $1$: every output coordinate is an input coordinate or the XOR of
+two input coordinates. In particular squaring and the square root $x\mapsto x^{1/2}=x^{2^{n-1}}$ cost
+at most $n/2$ XOR gates.
+\end{lemma}
+
+\begin{proof}
+The map is $\F_2$-linear and $U^e\mapsto U^{t_e}$ with $t_e=e\,2^k\bmod 3m$, because $U^{3m}=1$. As
+$3m$ is odd, $e\mapsto t_e$ is injective on $\{0,\dots,n-1\}$. If $t_e<2m$ then $U^{t_e}$ is a basis
+vector; if $t_e\ge2m$ then $U^{t_e}=U^{t_e-m}+U^{t_e-2m}$ since $U^{2m}=U^m+1$. Hence output
+coordinate $s<m$ can receive input $e$ only if $t_e\in\{s,s+2m\}$, and output $s\in[m,2m)$ only if
+$t_e\in\{s,s+m\}$; by injectivity every output is the XOR of at most two inputs. No two
+contributions cancel, and the map is invertible, so every output receives at least one input. The
+number of XOR gates is therefore the number of incidences minus $n$, i.e.\
+$\#\{e<n: t_e\ge 2m\}\le |[2m,3m)|=m=n/2$.
+\end{proof}
+
+The bound $n/2$ is attained: for $j=1,\dots,5$ (i.e.\ $n=6,18,54,162,486$) the maximum over
+$0\le k<n$ of the exact XOR count equals $n/2$ (checked by \texttt{verify.py}).
+
+\begin{lemma}[The output functional]\label{lem:ell}
+For every integer $t$, $\ell(U^t)=1$ if and only if $t\bmod 3m\in\{0,2m\}$. The linear map
+$L\colon K_j\to\F_2^n$, $L(y)_e=\ell(U^ey)$, is given by $L(y)_0=y_0$, $L(y)_e=y_{2m-e}$ for
+$1\le e\le m$, and $L(y)_e=y_{3m-e}+y_{2m-e}$ for $m<e<2m$. It is bijective, and $L^{-1}(v)$ is
+computed by $m-1$ XOR gates: $y_0=v_0$, $y_i=v_{2m-i}$ for $m\le i<2m$, and $y_i=v_{2m-i}+v_{m-i}$ for
+$0<i<m$. Consequently $B_N(x,z)=\sum_{e<n}z_e\,L(J(x))_e$ and $C(B_N)\le I(n)+3n$.
+\end{lemma}
+
+\begin{proof}
+Reduce $t$ modulo $3m$. For $t<2m$, $U^t$ is a basis vector, so $\ell(U^t)=[t=0]$. For
+$2m\le t<3m$, $U^t=U^{t-m}+U^{t-2m}$ and $t-m\ge m>0$, so $\ell(U^t)=[t=2m]$. For $e,i<2m$ we have
+$e+i<4m$, and $(e+i)\bmod 3m\in\{0,2m\}$ iff $e+i\in\{0,2m,3m\}$; this gives the formula for
+$L(y)_e=\sum_i y_i\,\ell(U^{e+i})$. The inverse formulas follow by substitution: for $0<i<m$,
+$L(y)_{2m-i}=y_{m+i}+y_i$ and $y_{m+i}=L(y)_{m-i}$. Finally
+$\ell(zJ(x))=\sum_e z_e\ell(U^eJ(x))$; computing $L(J(x))$ from $J(x)$ uses at most $m-1$ XOR gates
+(the formulas for $L$ are as cheap as those for $L^{-1}$), and the inner product with $z$ uses $n$
+AND and $n-1$ XOR gates.
+\end{proof}
+
+\subsection{Multiplication complexity}\label{sec:mult}
+Let $n_j=2\cdot3^j$, let $M_j$ be the $B_2$ circuit complexity of multiplication
+$K_j\times K_j\to K_j$, and let $M_{\F_2}(d)$ be the circuit complexity of multiplying two
+polynomials of degree $<d$ over $\F_2$. We call $M\colon\mathbb{N}\to\mathbb{N}$ \emph{regular} if
+$M(n)/n$ is nondecreasing. The \emph{regular majorant}
+\[
+\Mbar_j=n_j\cdot\max_{0\le i\le j}\frac{M_i}{n_i}
+\]
+satisfies $\Mbar_j\ge M_j$ and $\Mbar_{j-1}\le\Mbar_j/3$, and $\Mbar_j\le M(n_j)$ for every regular
+$M$ with $M(n_i)\ge M_i$ for all $i$. Moreover
+\begin{equation}\label{eq:MKvsMF2}
+M_{\F_2}(n_j/2)\le M_j\le M_{\F_2}(n_j)+2n_j ,
+\end{equation}
+because polynomials of degree $<n_j/2$ multiply in $K_j$ without reduction, and a product of degree
+$\le 2n_j-2$ is reduced using $U^t=U^{t-m}+U^{t-2m}$ for $2m\le t<3m$ and $U^t=U^{t-3m}$ for
+$t\ge3m$, i.e.\ with fewer than $3m<2n_j$ XOR gates.
+
+Sch\"onhage's ternary FFT~\cite{Schonhage77} gives bilinear circuits of size
+$M_{\F_2}(d)=O(d\log d\log\log d)$ and depth $O(\log d)$, and Cantor and
+Kaltofen~\cite{CantorKaltofen91} extend this to arbitrary algebras; hence
+$\Mbar_j=O(n_j\log n_j\log\log n_j)$. Harvey and van der Hoeven obtain bit
+complexity $O(d\log d\,4^{\log^*d})$~\cite{HvdH19} and $O(d\log d)$~\cite{HvdH22} for multiplication
+in $\F_q[x]$ on multitape Turing machines, the latter assuming a standard hypothesis on primes in
+arithmetic progressions; since the generic simulation of time-$T$
+machines by circuits costs $O(T\log T)$~\cite{PippengerFischer79}, this does not by itself give
+$O(d\log d)$ circuits, and we state all consequences of an $O(d\log d)$ multiplication bound
+conditionally on its availability in the circuit model.
+
+\section{Kummer cubic-tower inversion}\label{sec:kummer}
+
+Let $j\ge1$ and write $x=a+Ub+U^2c$ and $z=z_0+Uz_1+U^2z_2$ with $a,b,c,z_0,z_1,z_2\in K_{j-1}$
+(Lemma~\ref{lem:tower}). Define, in $K_{j-1}$,
+\begin{equation}\label{eq:adj}
+y_0=a^2+V\,bc,\qquad y_1=V\,c^2+ab,\qquad y_2=b^2+ac,\qquad
+w=a\,y_0+V\,(b\,y_2+c\,y_1),
+\end{equation}
+and put $\ybar=y_0+Uy_1+U^2y_2\in K_j$ and $z'=z_0y_0+V(z_1y_2+z_2y_1)\in K_{j-1}$.
+
+\begin{theorem}[Norm and adjugate]\label{thm:norm}
+For every $x\in K_j$: (i) $\ybar=\sigma(x)\,\sigma^2(x)$; (ii) $x\,\ybar=w$, so that
+$w=a^3+Vb^3+V^2c^3+V\,abc\in K_{j-1}$ is the norm $N_{K_j/K_{j-1}}(x)$; (iii) $w=0$ if and only if
+$x=0$.
+\end{theorem}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:galois}, using $\omega^3=1$, $\omega^4=\omega$, $\omega+\omega^2=1$ and $U^3=V$,
+\begin{align*}
+\sigma(x)\sigma^2(x)&=(a+\omega bU+\omega^2cU^2)(a+\omega^2bU+\omega cU^2)\\
+&=a^2+(\omega^2+\omega)abU+(\omega+\omega^2)acU^2+\omega^3b^2U^2+(\omega^2+\omega^4)bcU^3
++\omega^3c^2U^4\\
+&=(a^2+Vbc)+U(ab+Vc^2)+U^2(ac+b^2)=\ybar .
+\end{align*}
+(ii) Expanding and using $U^3=V$,
+\[
+x\,\ybar=\bigl[ay_0+V(by_2+cy_1)\bigr]+U\bigl[ay_1+by_0+Vcy_2\bigr]+U^2\bigl[ay_2+by_1+cy_0\bigr].
+\]
+Substituting~\eqref{eq:adj}, the coefficient of $U$ is
+$aVc^2+a^2b+a^2b+Vb^2c+Vb^2c+Vac^2=0$ and the coefficient of $U^2$ is
+$ab^2+a^2c+Vbc^2+ab^2+a^2c+Vbc^2=0$ (characteristic $2$), while the constant term is $w$; expanding
+it gives $a^3+Vb^3+V^2c^3+3Vabc=a^3+Vb^3+V^2c^3+Vabc$. (iii) If $x\ne0$ then $\sigma(x),\sigma^2(x)\ne0$,
+so $\ybar\ne0$ and $w=x\ybar\ne0$; if $x=0$ then $a=b=c=0$ and $w=0$.
+\end{proof}
+
+\begin{theorem}[Exact self-reduction]\label{thm:selfred}
+For $j=0$, $J_{K_0}(a+bU)=(a+b)+bU$ (one XOR gate). For every $j\ge1$ and all $x,z\in K_j$,
+including $x=0$,
+\[
+J_{K_j}(x)=J_{K_{j-1}}(w)\cdot\ybar\qquad\text{and}\qquad
+B_{K_j}(x,z)=B_{K_{j-1}}(w,z'),
+\]
+where $B_K(x,z)=\ell_K(z\,J_K(x))$ and $\ell_K$ is the coefficient of the constant monomial.
+\end{theorem}
+
+\begin{proof}
+In $K_0=\F_4$ one has $x^{-1}=x^2$ for $x\ne0$, and $(a+bU)^2=a+bU^2=(a+b)+bU$; the formula also maps
+$0\mapsto0$. Let $j\ge1$. If $x\ne0$, Theorem~\ref{thm:norm} gives $w\ne0$ and
+$x^{-1}=\ybar\,w^{-1}=J_{K_{j-1}}(w)\,\ybar$. If $x=0$, then $\ybar=0$ and $w=0$, so both sides
+vanish. For the scalar version, write $z\ybar=s_0+Us_1+U^2s_2$ with $s_i\in K_{j-1}$; the
+computation in the proof of Theorem~\ref{thm:norm}(ii), with $x$ replaced by $z$, shows
+$s_0=z_0y_0+V(z_1y_2+z_2y_1)=z'$. If $x\ne0$ then
+$zx^{-1}=s_0w^{-1}+U\,s_1w^{-1}+U^2s_2w^{-1}$ with all $s_iw^{-1}\in K_{j-1}$. By the coordinate
+interleaving of Lemma~\ref{lem:tower}, the coefficient of $U^0$ of an element $t_0+Ut_1+U^2t_2$
+($t_i\in K_{j-1}$) is the coefficient of $V^0$ of $t_0$; hence
+$\ell_{K_j}(zx^{-1})=\ell_{K_{j-1}}(z'w^{-1})=B_{K_{j-1}}(w,z')$. If $x=0$, both sides are $0$
+because $w=0$ and $J(0)=0$.
+\end{proof}
+
+No zero test is ever performed: the value $J(0)=0$ propagates through the recursion to the base
+case, whose one-gate formula maps $0$ to $0$.
+
+\begin{theorem}[Cost of Kummer inversion]\label{thm:cost}
+For every $j\ge0$,
+\[
+I(n_j)\le\tfrac92\,\Mbar_j+\tfrac{13}{4}\,n_j+3j+1\le\tfrac92\,\Mbar_j+4n_j,\qquad
+C(B_{K_j})\le\tfrac92\,\Mbar_j+\tfrac{17}{4}\,n_j+4j+4\le\tfrac92\,\Mbar_j+6n_j .
+\]
+If the multiplication circuits in $K_i$ have depth $d_i$, the inversion circuit has depth at most
+$1+\sum_{i=0}^{j-1}(3d_i+5)$.
+\end{theorem}
+
+\begin{proof}
+One level of the recursion $K_j\to K_{j-1}$ (dimension $n'=n_j/3$) for $J$ uses: three squarings
+($\le n'/2$ XOR gates each, Lemma~\ref{lem:frob}); the nine general multiplications
+$ab$, $bc$, $ac$, $ay_0$, $by_2$, $cy_1$, $J(w)y_0$, $J(w)y_1$, $J(w)y_2$; three multiplications by $V$ (one XOR gate each,
+since $V\cdot\sum_ic_iV^i$ only folds the top coefficient into positions $0$ and $n'/2$); and five
+additions of $n'$-bit vectors (for $y_0,y_1,y_2$, for $by_2+cy_1$ and for $w$). This is
+$9M_{j-1}+\frac{13}{6}n_j+3$ gates plus the recursive call. With $I(n_0)=1$, $M_{i}\le\Mbar_i\le
+3^{i-j}\Mbar_j$ and $\sum_{i=1}^{j}3^{\,i-1-j}<\frac12$,
+\[
+I(n_j)\le 1+\sum_{i=1}^{j}\Bigl(9M_{i-1}+\tfrac{13}{6}n_i+3\Bigr)
+<1+\tfrac92\Mbar_j+\tfrac{13}{6}\cdot\tfrac32\,n_j+3j .
+\]
+Finally $3j+1\le\frac34 n_j=\frac32 3^j$ for all $j\ge0$. For $B$, one level computes $y_0,y_1,y_2$
+and $w$ (six multiplications) and $z'$ (three multiplications $z_0y_0,z_1y_2,z_2y_1$), with three
+squarings, four multiplications by $V$ and seven additions of $n'$-bit vectors, i.e.\ at most
+$9M_{j-1}+\frac{17}{6}n_j+4$ gates; the base case $B_{K_0}(x,z)=z_0y_0+z_1y_1$ with $y=J_{K_0}(x)$
+costs $4$ gates. Summing as before gives the bound, and $\frac{17}{4}n_j+4j+4\le 6n_j$ for $j\ge1$
+(for $j=0$ the cost is $4\le 6n_0$). For the depth, at one level the vectors $y_0,y_1,y_2$ are
+available at depth $d+2$, $w$ at depth $2d+5$, and the outputs at depth $2d+5+D_{j-1}+d$, where
+$d=d_{j-1}$ and $D_{j-1}$ is the depth of $J_{K_{j-1}}$; and $D_0=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:kummer}
+Let $N=2n$ with $n=n_j$.
+\begin{enumerate}[label=(\roman*)]
+\item With Sch\"onhage's multiplication, both $J_{K_j}$ and $B_N$ have circuits of size
+$O(N\log N\log\log N)$ and depth $O(\log^2N)$.
+\item If multiplication in the fields $K_j$ has circuits of size $O(n\log n)$ (with $M(n)/n$
+nondecreasing), then $J_{K_j}$ and $B_N$ have circuits of size $O(N\log N)$.
+\item Inversion via the extended Euclidean algorithm with the half-gcd technique costs
+$O(M(n)\log n)$; Theorem~\ref{thm:cost} removes the factor $\log n=\Theta(\log N)$ for the fields
+$K_j$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) Sch\"onhage's circuits have size $O(d\log d\log\log d)$ and depth $O(\log d)$, and the trinomial
+reduction~\eqref{eq:MKvsMF2} adds $O(n)$ gates and constant depth, so $\Mbar_j=O(n\log n\log\log n)$
+and $d_i=O(\log n_i)$; Theorem~\ref{thm:cost} gives size $O(n\log n\log\log n)$ and depth
+$O(j\log n)=O(\log^2n)$. (ii) is immediate from Theorem~\ref{thm:cost}, and (iii) is the classical
+bound for the half-gcd method~\cite{vzGG13}.
+\end{proof}
+
+\section{Hua equivalence and the transposition bound}\label{sec:hua}
+
+\begin{lemma}[Hua identity in characteristic $2$]\label{lem:hua}
+Let $F$ be a finite field of characteristic $2$, $x,y\in F^\times$, $a=x^{1/2}$, $b=y^{-1}$, and
+suppose $a\ne b$. Then $(a+b)^{-1}+a^{-1}\ne0$ and
+\[
+x\cdot y=\Bigl(\bigl(x^{1/2}+y^{-1}\bigr)^{-1}+x^{-1/2}\Bigr)^{-1}+x^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+$(a+b)^{-1}+a^{-1}=\frac{a+(a+b)}{a(a+b)}=\frac{b}{a(a+b)}\ne0$; its inverse is
+$\frac{a(a+b)}{b}=\frac{a^2}{b}+a$, and adding $a$ gives $a^2/b=xy$.
+\end{proof}
+
+Let $H(x,y)=J\bigl(J(a+J(y))+J(a)\bigr)+a$ with $a=x^{1/2}$, which is the right-hand side evaluated
+with $J(0)=0$ (note $x^{-1/2}=J(a)$). A direct check of the three exceptional families gives:
+$H(0,y)=J(y)$; $H(x,0)=a$ for $x\ne0$; and $H(x,y)=0$ when $x,y\ne0$ and $a=y^{-1}$. Hence the
+exceptional set $\{x=0\}\cup\{y=0\}\cup\{a=y^{-1}\}$ has $3\cdot2^n-2$ elements, $H(x,y)\ne xy$ on
+exactly $3(2^n-1)$ of them (all but $(0,0)$), and $H(x,y)=xy$ elsewhere. For $K_1=\F_{64}$ these
+numbers are $190$ and $189$, and the identity holds on all remaining $3906$ pairs (checked
+exhaustively by \texttt{verify.py}).
+
+\begin{theorem}[Multiplication from four inversions]\label{thm:hua}
+For every $j\ge0$, $M_j\le 4\,I(n_j)+11\,n_j$, and $I(n_j)\ge n_j$ for $j\ge1$. Consequently
+\[
+\tfrac14 M_j-\tfrac{11}{4}n_j\;\le\; I(n_j)\;\le\;\tfrac92\Mbar_j+4n_j
+\qquad\text{and}\qquad M_j\le15\,I(n_j)\quad(j\ge1),
+\]
+so inversion and multiplication in $K_j$ have the same circuit complexity up to constant factors
+whenever $M_j/n_j$ is nondecreasing. Moreover $M_{\F_2}(n_j)\le 3M_j+4n_j\le11M_j$ and
+$M_j\le3M_{\F_2}(n_j)$, so in that case $I(n_j)=\Theta(M_{\F_2}(n_j))$.
+\end{theorem}
+
+\begin{proof}
+On input $(x,y)$ compute $a=x^{1/2}$ ($\le n/2$ XOR gates), $b=J(y)$, $J(a)$, $c=J(a+b)$ and
+$H=J(c+J(a))+a$: four copies of an inversion circuit and $3n$ further XOR gates. Compute the flags
+$\zeta_x=[x=0]$, $\zeta_y=[y=0]$ and $\zeta_e=[a+b=0]$ with $3(n-1)$ OR gates (and negations
+absorbed into the next gates), and output
+$\bigl[\neg\zeta_x\wedge\neg\zeta_y\bigr]\wedge\bigl(\zeta_e\,?\,b:H\bigr)$ coordinate-wise with
+$4n+1$ gates. By Lemma~\ref{lem:hua} and the case analysis above the output equals $xy$ in all cases:
+if $x=0$ or $y=0$ it is $0$; if $x,y\ne0$ and $a=b$ then $x=y^{-2}$ and $xy=y^{-1}=b$. The total
+number of gates outside the four inversion circuits is at most $n/2+3n+3n+4n+1\le 11n$.
+
+Let $j\ge1$, $K=K_j$, and let $\lambda\ne0$ be an $\F_2$-linear functional on $K$. Choose
+$t\in K\setminus\{0,1\}$ with $t^2+t+1\ne0$ (at most four elements are excluded, and $|K|\ge64$) and
+put $s_t=(t^2+t+1)/(t^2+t)\ne0$. Since $1+t^{-1}+(1+t)^{-1}=s_t$ and $J(0)=0$, for every $a\ne0$
+\[
+D_aD_{ta}(\lambda\circ J)(0)=\lambda\bigl(J(a)+J(ta)+J((1+t)a)\bigr)=\lambda\bigl(s_t\,a^{-1}\bigr).
+\]
+As $a$ runs over $K^\times$ so does $s_ta^{-1}$, and $\lambda$ does not vanish on $K^\times$; hence
+$\lambda\circ J$ has a nonzero second derivative and is not affine. Applied to the coordinate
+functionals and to their pairwise sums, this shows that the $n_j$ output bits of $J$ are pairwise
+distinct non-affine functions. Inputs and constants are affine, so the outputs sit at $n_j$ distinct
+gates: $I(n_j)\ge n_j$, and therefore $M_j\le4I(n_j)+11n_j\le15I(n_j)$.
+
+For the comparison with $M_{\F_2}$, note first that $M_{\F_2}(d)\ge 2d-1$: the $2d-1$ coefficients of
+the product are pairwise distinct non-constant quadratic forms, none of which is an input, so each is
+computed at its own gate. Karatsuba's identity
+$(A_0+X^dA_1)(B_0+X^dB_1)=P_0+X^d(P_2+P_0+P_1)+X^{2d}P_1$ with $P_0=A_0B_0$, $P_1=A_1B_1$ and
+$P_2=(A_0+A_1)(B_0+B_1)$ uses three products of degree $<d$ and
+$2d+2(2d-1)+2(d-1)=8d-4$ XOR gates, so $M_{\F_2}(2d)\le 3M_{\F_2}(d)+8d\le 11M_{\F_2}(d)$. With
+$d=n_j/2$ and~\eqref{eq:MKvsMF2} this gives $M_{\F_2}(n_j)\le 3M_{\F_2}(n_j/2)+4n_j\le3M_j+4n_j$,
+which is at most $11M_j$ because $M_j\ge M_{\F_2}(n_j/2)\ge n_j-1\ge n_j/2$; and
+$M_j\le M_{\F_2}(n_j)+2n_j\le 3M_{\F_2}(n_j)$.
+\end{proof}
+
+\begin{definition}[$z$-linear circuits]\label{def:zlinear}
+Let the inputs be $x\in\F_2^n$ and $z\in\F_2^n$. A $B_2$ circuit is \emph{$z$-linear} if its nodes
+are partitioned into \emph{$X$-nodes} and \emph{$Z$-nodes} such that: the inputs $x_i$ are $X$-nodes
+and the inputs $z_i$ are $Z$-nodes; every $X$-gate has two $X$-node inputs (arbitrary operation);
+every $Z$-gate is either an XOR of two $Z$-nodes or an AND of one $X$-node and one $Z$-node; and the
+output is a $Z$-node.
+\end{definition}
+
+By induction every $Z$-node computes a function $\langle\beta_v(x),z\rangle$ with
+$\beta_v\colon\F_2^n\to\F_2^n$; in particular the output has the form $\langle\beta(x),z\rangle$.
+Every circuit that first computes a vector $v(x)$ and then outputs $\langle v(x),z\rangle$ is
+$z$-linear, and so is the circuit of Lemma~\ref{lem:ell} for $B_N$.
+
+\begin{lemma}[Transposition]\label{lem:transpose}
+If a $z$-linear circuit $\Gamma$ with $S$ gates computes $\langle\beta(x),z\rangle$, then the map
+$x\mapsto\beta(x)\in\F_2^n$ has a $B_2$ circuit with at most $2S+2$ gates.
+\end{lemma}
+
+\begin{proof}
+Consider the graph $G_Z$ formed by the $Z$-nodes and the wires between them. Give a wire into an
+XOR gate weight $1$, and give the unique $Z$-wire into an AND gate $u=\alpha\wedge v$ the weight
+$\alpha(x)$, where $\alpha$ is the $X$-node input of $u$. Every $Z$-node computes the sum of its
+weighted $Z$-predecessors, so unrolling gives $\langle\beta(x),z\rangle=\sum_iz_i\,\delta_{z_i}(x)$,
+where for a $Z$-node $v$ we let $\delta_v(x)$ be the sum, over all directed paths from $v$ to the
+output in $G_Z$, of the product of the weights along the path (parallel wires count as distinct
+paths). Hence $\beta_i=\delta_{z_i}$. The adjoints satisfy $\delta_{\mathrm{out}}=1$ and
+$\delta_v=\sum_{v\to u}w(v\to u)\,\delta_u$, and we evaluate them in reverse topological order. A
+$Z$-node with $d_v\ge1$ out-going $Z$-wires needs $d_v-1$ XOR gates, and each AND gate $u$ of $\Gamma$
+contributes exactly one AND gate $\alpha\wedge\delta_u$. With $S_X,S_\oplus,S_\wedge$ the numbers of
+$X$-gates, XOR $Z$-gates and AND $Z$-gates, the number of $Z$-wires is $2S_\oplus+S_\wedge$, so
+the transposed part has at most $2S_\oplus+2S_\wedge$ gates; we keep the $S_X$ gates of the
+$X$-part and add two constant gates (for $\delta_{\mathrm{out}}=1$ and for unused inputs $z_i$, whose
+adjoint is $0$). The total is at most $S_X+2S_\oplus+2S_\wedge+2\le 2S+2$.
+\end{proof}
+
+\begin{theorem}[Lower bound for $z$-linear circuits]\label{thm:zlinear}
+Every $z$-linear $B_2$ circuit computing $B_N$ on $K_j$ ($N=2n_j$) has at least
+\[
+\tfrac18M_j-\tfrac{13}{8}n_j-1\;\ge\;\tfrac1{12}M_j-O(n_j)
+\]
+gates; in terms of polynomial multiplication, at least $\frac1{24}M_{\F_2}(n_j)-O(n_j)$ gates.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:ell}, $B_N(x,z)=\langle L(J(x)),z\rangle$, so $\beta=L\circ J$. A $z$-linear
+circuit of size $S$ yields, by Lemma~\ref{lem:transpose}, a circuit for $L\circ J$ of size $2S+2$,
+hence $I(n_j)\le 2S+2+n_j/2$ by Lemma~\ref{lem:ell}. Theorem~\ref{thm:hua} gives
+$M_j\le 4I(n_j)+11n_j\le 8S+8+13n_j$. The last form follows from $M_{\F_2}(n_j)\le3M_j+4n_j$
+(Theorem~\ref{thm:hua}), which gives $\frac18M_j\ge\frac1{24}M_{\F_2}(n_j)-\frac16n_j$.
+\end{proof}
+
+\begin{remark}[Why the argument stops at $z$-linear circuits]\label{rem:baurstrassen}
+For unrestricted circuits the transposition principle and the Baur--Strassen derivative
+lemma~\cite{BaurStrassen83} are not available over $\F_2$: a Boolean circuit may use $z_1\wedge z_1=z_1$,
+and the formal derivative of $z_1^2$ is $2z_1\equiv0$, so the polynomial computed by a gate is not
+determined by its Boolean function. Theorem~\ref{thm:zlinear} is therefore not a lower bound on
+$C(B_N)$, for which the upper bound proved here is $C(B_N)\le I(n)+3n=O(N\log N\log\log N)$.
+\end{remark}
+
+\section{Iterated, batched and multi-point inversion}\label{sec:batch}
+
+Throughout this section $K=K_j$, $n=n_j$, $M=M_j$ and $I=I(n_j)$.
+
+\begin{proposition}[Iterated M\"obius maps]\label{prop:mobius}
+For $A=\left(\begin{smallmatrix}\alpha&\beta\\ \gamma&\delta\end{smallmatrix}\right)\in\GL_2(K)$ let
+$\mu_A(p:q)=(\alpha p+\beta q:\gamma p+\delta q)$ on $\mathbb{P}^1(K)$. Given $x_0\in K$ and
+$A_1,\dots,A_t\in\GL_2(K)$ (input length $N=(4t+1)n$), let
+$(p,q)^{\mathsf T}=A_t\cdots A_1(x_0,1)^{\mathsf T}$ and output $f=[q=0]$ and $y=p\,J(q)$. Then
+$(y,f)$ encodes $\mu_{A_t}\circ\cdots\circ\mu_{A_1}(x_0:1)$ (with $f=1$ for the point at infinity), and
+it is computed by a circuit with $(7(t-1)+3)M+I+O(tn)$ gates. With Sch\"onhage's multiplication this
+is $O(N\log(N/t)\log\log(N/t))$.
+\end{proposition}
+
+\begin{proof}
+$\mu_A\circ\mu_B=\mu_{AB}$, and $y,f$ do not depend on the choice of projective representative.
+Multiply the matrices along a balanced binary tree with Strassen's scheme ($7$ multiplications and
+$18$ additions per $2\times2$ product, valid over every ring~\cite{Strassen69}), then compute $p$ and
+$q$ with $2$ multiplications, $y$ with one multiplication and one inversion, and $f$ with an OR tree.
+Finally $n<N/(4t)$.
+\end{proof}
+
+\begin{proposition}[Montgomery batch inversion~\cite{Montgomery87}]\label{prop:montgomery}
+For $x_1,\dots,x_k\in K$ ($N=kn$), the vector $(J(x_1),\dots,J(x_k))$ is computed, for all inputs
+including zeros, with $3k-3$ multiplications, one inversion and $O(kn)$ further gates; with
+Sch\"onhage's multiplication this is $O(N\log(N/k)\log\log(N/k))$.
+\end{proposition}
+
+\begin{proof}
+Replace each $x_i$ by $s_i=x_i$ if $x_i\ne0$ and $s_i=1$ otherwise ($O(n)$ gates each). Form the
+prefix products $P_i=s_1\cdots s_i$ ($k-1$ multiplications) and $Q=J(P_k)$, where $P_k\ne0$. For
+$i=k,\dots,2$ output $P_{i-1}Q$ as the inverse of $s_i$ and replace $Q$ by $Qs_i$ ($2(k-1)$
+multiplications); the invariant $Q=P_i^{-1}$ shows correctness, and the last value of $Q$ is
+$s_1^{-1}$. Finally mask the outputs with the flags $[x_i\ne0]$.
+\end{proof}
+
+\begin{proposition}[Multi-point Cauchy sums]\label{prop:cauchy}
+Let $k\ge1$ and $N=3kn$. On inputs $(x_i,y_l,z_i)_{i,l\le k}$ with $x_i\ne y_l$ for all $i,l$, the
+vector $w_l=\sum_{i=1}^kz_i(y_l+x_i)^{-1}$, $l=1,\dots,k$, is computed by a circuit of size
+$O(M_{\F_2}(kn)\log k+k(I+M))$. With Sch\"onhage's multiplication this is $O(N\log^2N\log\log N)$, for
+every field size; in particular for $n=\Theta(\log N)$, where there are $k=\Theta(N/\log N)$ outputs.
+\end{proposition}
+
+\begin{proof}
+Let $Q(Y)=\prod_i(Y+x_i)$ and $P(Y)=\sum_iz_i\prod_{i'\ne i}(Y+x_{i'})$ in $K[Y]$. Both are produced by
+a subproduct tree whose internal node combines $(P_L,Q_L)$ and $(P_R,Q_R)$ into
+$(P_LQ_R+P_RQ_L,\;Q_LQ_R)$. Then $P$ and $Q$ are evaluated at $y_1,\dots,y_k$ by the remainder tree;
+all divisors are monic, so division with remainder uses Newton iteration without field
+inversions. Polynomial products in $K[Y]$ of degree $<d$ are performed by Kronecker substitution as
+one product in $\F_2[X]$ of degree $<2d(2n-1)$ followed by $O(dn)$ reduction gates, and every level
+of either tree costs $O(M_{\F_2}(kn))$ by regularity of $M_{\F_2}$; see~\cite[Ch.~8--10]{vzGG13}.
+Finally $w_l=P(y_l)\,J(Q(y_l))$, and $Q(y_l)\ne0$ with $P(y_l)/Q(y_l)=\sum_iz_i/(y_l+x_i)$ on the
+stated domain.
+\end{proof}
+
+\begin{remark}[Room for $r$-bounds]\label{rem:headroom}
+If multiplication has circuits of size $O(n\log n)$, Propositions~\ref{prop:mobius}
+and~\ref{prop:montgomery} give circuits of size $O(N\log n)$, which is $O(N\sqrt{\log N})$ whenever
+$n=2^{O(\sqrt{\log N})}$; for such field sizes no $r$-bound with $r>0$ can hold for these functions.
+By contrast, the best upper bounds known to us for $J_{K_j}$, $B_N$ (Corollary~\ref{cor:kummer}) and
+multi-point Cauchy sums (Proposition~\ref{prop:cauchy}, at every field size) exceed
+$N\sqrt{\log N}$, so they do not exclude $r$-bounds.
+\end{remark}
+
+\section{Operator-Schmidt rank}\label{sec:schmidt}
+
+\begin{definition}\label{def:schmidt}
+Let $M$ be a $2^s\times2^s$ matrix over $\F_2$ whose rows and columns are indexed by $\F_2^S$,
+$|S|=s$. For a bipartition $S=A\sqcup B$ the \emph{realignment} $R_{A|B}(M)$ is the
+$4^{|A|}\times4^{|B|}$ matrix with entries $R[(x_A,y_A),(x_B,y_B)]=M[x,y]$, and the
+\emph{operator-Schmidt rank} is $\Sch_{A|B}(M)=\rk_{\F_2}R_{A|B}(M)$, the least $r$ with
+$M=\sum_{k=1}^rP_k\otimes Q_k$ across $A|B$. It is at most $\min(4^{|A|},4^{|B|})$, and
+$\Sch_{A|B}(M^{\mathsf T})=\Sch_{A|B}(M)$ because realigning $M^{\mathsf T}$ permutes the rows and
+columns of $R_{A|B}(M)$.
+\end{definition}
+
+\begin{proposition}[Tensor twists]\label{prop:twist}
+Let $q=2^s$, identify $[q]^L$ with $\F_2^{sL}$ (coordinate $i$ occupying $s$ bits), let
+$M_1,\dots,M_L\in\F_2^{q\times q}$ and $0\le b\le L$, and put
+$T_b=[z^b]\bigotimes_{i=1}^L(I_q+zM_i)=\sum_{|F|=b}\bigotimes_i\bigl(M_i\text{ if }i\in F\text{ else }I_q\bigr)$.
+\begin{enumerate}[label=(\alph*)]
+\item $\Sch_{A|B}(T_b)\le b+1$ for every bipartition $A|B$ that does not split a coordinate.
+\item If every $M_i$ is a tensor product of $s$ matrices of size $2\times2$, then
+$\Sch_{A|B}(T_b)\le\binom Lb$ for every bipartition of the $sL$ bits.
+\end{enumerate}
+In particular the Hamming operator $I+B_2$ on $[4]^3$, with entries $[d_H(w,v)\in\{0,2\}]$, equals
+$T_2$ with $M_i=J_4=J_2\otimes J_2$ (all-ones), and has Schmidt rank at most $3$ across every bit
+bipartition of $\F_2^6$.
+\end{proposition}
+
+\begin{proof}
+(a) If $S_A,S_B$ are the coordinates on the two sides,
+$T_b=\sum_{s'=0}^{b}\bigl([z^{s'}]\bigotimes_{i\in S_A}(I+zM_i)\bigr)\otimes
+\bigl([z^{b-s'}]\bigotimes_{i\in S_B}(I+zM_i)\bigr)$, a sum of $b+1$ product operators.
+(b) Each of the $\binom Lb$ summands is a tensor product over all $sL$ bits, because
+$I_q=I_2^{\otimes s}$. For the last claim, the $(w,v)$ entry of
+$\sum_{|F|=2}\bigotimes_{i\in F}J_4\otimes\bigotimes_{i\notin F}I_4$ counts the $2$-sets
+$F\supseteq\Delta(w,v)$, i.e.\ equals $\binom{3-d}{2-d}$ for $d=d_H(w,v)\le2$ and $0$ for $d=3$; modulo
+$2$ this is $[d\in\{0,2\}]$.
+\end{proof}
+
+\begin{proposition}[Additive kernels]\label{prop:additive}
+If $M[x,y]=f(x\oplus y)$ then $\Sch_{A|B}(M)\le2^{\min(|A|,|B|)}$.
+\end{proposition}
+
+\begin{proof}
+The row of $R_{A|B}(M)$ indexed by $(x_A,y_A)$ depends only on $x_A\oplus y_A$, and the column
+indexed by $(x_B,y_B)$ only on $x_B\oplus y_B$.
+\end{proof}
+
+On $K_1=\F_{64}$, with the conventions of Section~\ref{sec:conventions}, consider the $64\times64$
+matrices
+\[
+T_{x,y}=\ell\bigl((x+y)^{-1}\bigr),\quad K_{x,y}=\ell\bigl((xy+1)^{-1}\bigr),\quad
+(P_J)_{x,y}=[y=J(x)],
+\]
+the Hamming operator $I+B_2$ of Proposition~\ref{prop:twist} (coordinate $c\in\{0,1,2\}$ of $[4]^3$
+being the bit pair $\{2c,2c+1\}$), the twist $B^{\mathrm{tw}}=T_2$ with $M_i=J_4+I_4$, and the
+products $TK\ne KT$. A balanced cut is a bipartition $\{0,\dots,5\}=A\sqcup B$ with $|A|=|B|=3$ (ten
+cuts, up to swapping sides); a $2|4$ cut has $|A|=2$ (fifteen cuts). The \emph{standard cut} is
+$\{0,1,2\}\,|\,\{3,4,5\}$.
+
+\begin{theorem}[Schmidt-rank census on $\F_{64}$]\label{thm:census}
+The $\F_2$-ranks and operator-Schmidt ranks are as follows (range over all cuts of the given type).
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+operator & $\rk_{\F_2}$ & standard cut & balanced cuts & $2|4$ cuts & maximum \\
+\midrule
+$I+B_2$ (twist, $M_i=J_4$) & $8$ & $3$ & $3$ & $2$--$3$ & $64\;/\;16$\\
+$B^{\mathrm{tw}}$ ($M_i=J_4+I_4$) & $64$ & $4$ & $4$ & $2$--$4$ & $64\;/\;16$\\
+$T$ (additive inversion) & $32$ & $8$ & $6$--$8$ & $3$--$4$ & $64\;/\;16$\\
+$P_J$ (inversion permutation) & $64$ & $37$ & $29$--$39$ & $14$--$16$ & $64\;/\;16$\\
+$K$ (multiplicative inversion) & $48$ & $62$ & $60$--$63$ & $16$ & $64\;/\;16$\\
+$TK$ and $KT$ & $28$ & $63$ & $60$--$64$ & $16$ & $64\;/\;16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moreover $T^2=0$, $TK\ne KT$, and the three coordinate-aligned $2|4$ cuts give Schmidt rank $2\le
+b+1$ for both twists. In particular, on every balanced cut,
+$\Sch(K)\ge60=20\cdot\max\Sch(I+B_2)=15\cdot\max\Sch(B^{\mathrm{tw}})$.
+\end{theorem}
+
+\begin{proof}
+Exact Gaussian elimination over $\F_2$ of every realignment matrix, performed by \texttt{verify.py}.
+The equalities $\Sch(TK)=\Sch(KT)$ hold because $T$ and $K$ are symmetric, so $KT=(TK)^{\mathsf T}$.
+The identity $T^2=0$ is proved for all fields in Proposition~\ref{prop:Tsquare}.
+\end{proof}
+
+\begin{remark}[Dependence on conventions]\label{rem:conventions}
+With $\ell=\Tr$ instead of $\mathrm{bit}_0$, both $T$ and $K$ have $\F_2$-rank $32$, and at the
+standard cut $\Sch(T)=6$ and $\Sch(K)=60$; with $0^{-1}:=1$ one gets $T^2=I$. The numbers in
+Theorem~\ref{thm:census} refer to the conventions of Section~\ref{sec:conventions}.
+\end{remark}
+
+The multiplicative kernel is thus far from every tensor-structured operator. The next theorem shows
+that, for the full vector-valued inversion, high cut rank is a theorem for every field and every
+direct-sum cut.
+
+\begin{lemma}[Subspace polynomials]\label{lem:subspace}
+Let $V$ be an $\F_2$-subspace of $\F_{2^n}$ and $P_V(Z)=\prod_{u\in V}(Z+u)$. Then
+$P_V(Z)=\sum_{i=0}^{\dim V}c_iZ^{2^i}$ with $c_0\ne0$; hence $P_V'(Z)=c_0$ and $P_V$ is additive.
+\end{lemma}
+
+\begin{proof}
+Induction on $\dim V$; for $V=\{0\}$, $P_V=Z$. If $V=V'\oplus\langle v\rangle$, then by additivity of
+$P_{V'}$, $P_V(Z)=P_{V'}(Z)P_{V'}(Z+v)=P_{V'}(Z)^2+P_{V'}(v)P_{V'}(Z)$. The square of an additive
+($2$-linearized) polynomial is additive in characteristic $2$, and the coefficient of $Z$ is
+$P_{V'}(v)\,c_0(V')\ne0$ since $v\notin V'$.
+\end{proof}
+
+\begin{theorem}[Full column rank of vector inversion]\label{thm:fullrank}
+Let $n\ge1$, $\F_{2^n}=V_A\oplus V_B$ as $\F_2$-spaces with $\dim V_A=a\ge b=\dim V_B$, and let
+$\mathcal{M}$ be the binary matrix with rows indexed by $(u_A,e)\in V_A\times\{0,\dots,n-1\}$, columns
+indexed by $u_B\in V_B$, and entries the $e$-th coordinate of $J(u_A+u_B)$. Then
+$\rk_{\F_2}\mathcal{M}=2^b$, i.e.\ the $2^b$ columns are linearly independent. In particular the
+cut rank is $2^{n/2}$ at balanced cuts.
+\end{theorem}
+
+\begin{proof}
+Suppose a nonempty set $D\subseteq V_B$ of columns sums to zero, i.e.\
+$\sum_{u\in D}J(u_A+u)=0$ for every $u_A\in V_A$. Note $a\ge1$. For $u_A\in V_A\setminus\{0\}$ and
+$u\in V_B$ we have $u_A+u\ne0$ because $V_A\cap V_B=\{0\}$, so the sum equals
+$R_D(u_A)=\sum_{u\in D}(u_A+u)^{-1}$. Write $R_D=N_D/\prod_{u\in D}(Z+u)$ with
+$N_D(Z)=\sum_{u\in D}\prod_{u'\in D\setminus\{u\}}(Z+u')$; then $N_D(u_0)=\prod_{u'\ne u_0}(u_0+u')\ne0$
+for $u_0\in D$, so $N_D\ne0$ and $\deg N_D\le|D|-1$.
+If $D\ne V_B$, then $\deg N_D\le2^b-2\le2^a-2<|V_A\setminus\{0\}|$, so some $u_A\in V_A\setminus\{0\}$
+has $N_D(u_A)\ne0$, a contradiction. If $D=V_B$, then $R_D=P_{V_B}'/P_{V_B}=c_0/P_{V_B}$ by
+Lemma~\ref{lem:subspace}, and $P_{V_B}(u_A)\ne0$ for $u_A\notin V_B$; so $R_D(u_A)\ne0$ for every
+$u_A\in V_A\setminus\{0\}$, again a contradiction.
+\end{proof}
+
+On $\F_{64}$ the theorem was also confirmed by direct elimination for all $25$ coordinate cuts with
+$b\in\{2,3\}$ (ranks $4$ and $8$) and for random non-coordinate complements. For comparison, Cauchy
+matrices are totally nonsingular~\cite{Cauchy1841}: for the $6\times6$ matrix
+$\bigl((y_l+x_i)^{-1}\bigr)$ over $\F_{16}=\F_2[U]/(U^4+U+1)$ with $x_i=i$ ($0\le i\le5$) and
+$y_l=6+l$, all $923$ square minors are nonzero.
+
+\section{Fast group convolutions for single stages}\label{sec:conv}
+
+High operator-Schmidt rank is \emph{not} a circuit lower bound measure: both $\F_{64}$ kernels of
+Theorem~\ref{thm:census} are group convolutions with fast circuits. Let $P=2^n$ and regard matrices
+indexed by $\F_{2^n}$ as operators on $v\in\F_2^{\F_{2^n}}$.
+
+\begin{proposition}[Squares of XOR-convolution kernels]\label{prop:Tsquare}
+If $T[x,y]=f(x\oplus y)$ for some $f\colon\F_2^n\to\F_2$, then $T^2=(|\supp f|\bmod2)\cdot I$. For
+$f=\ell\circ J$ with $J(0)=0$ and $\ell$ a nonzero linear functional, $|\supp f|=2^{n-1}$, so
+$T^2=0$ for $n\ge2$; under the convention $0^{-1}:=1$ the support has size $2^{n-1}+\ell(1)$, so
+$T^2=I$ when $\ell(1)=1$.
+\end{proposition}
+
+\begin{proof}
+$(T^2)[x,y]=\sum_vf(v)f(v\oplus x\oplus y)$. If $x\ne y$, the fixed-point-free involution
+$v\mapsto v\oplus x\oplus y$ pairs equal terms, so the sum vanishes; if $x=y$ it equals
+$\sum_vf(v)=|\supp f|$. Since $J$ is a bijection fixing $0$, $|\supp(\ell\circ J)|=|\supp\ell|=2^{n-1}$;
+changing $J(0)$ to $1$ adds $\ell(1)$.
+\end{proof}
+
+\begin{proposition}[Multiplicative kernel as a cyclic convolution]\label{prop:Kconv}
+Let $g$ be a primitive element of $\F_{2^n}$, $h(c)=\ell\bigl(J(g^c+1)\bigr)$ for $c\in\Z/(P-1)$, and
+$\tilde v(b)=v(g^{-b})$. Then for every $v$,
+\[
+(Kv)(0)=\ell(1)\sum_yv(y),\qquad (Kv)(g^a)=\ell(1)\,v(0)+\sum_{b\in\Z/(P-1)}h(a-b)\,\tilde v(b).
+\]
+With $\ell=\mathrm{bit}_0$ (so $\ell(1)=1$) the map $v\mapsto Kv$ is a cyclic convolution in
+$\F_2[X]/(X^{P-1}-1)$ preceded and followed by re-wirings, plus $O(P)$ border XOR gates; it has
+circuits of size $O(P\log P\log\log P)$. For $\F_{64}=K_1$ one may take $g=U+1$, of order $63$.
+\end{proposition}
+
+\begin{proof}
+For $x=g^a$ and $y=g^b$ we have $K_{x,y}=\ell(J(g^{a+b}+1))=h(a+b)$, and $K_{x,0}=K_{0,y}=\ell(J(1))=
+\ell(1)$. Substituting $b\mapsto-b$ turns $\sum_bh(a+b)v(g^b)$ into the cyclic convolution of $h$
+and $\tilde v$. Multiplication by the fixed polynomial $\sum_ch(c)X^c$ modulo $X^{P-1}-1$ costs one
+product of degree $<P$ (Sch\"onhage) and $O(P)$ XOR gates for the cyclic folding.
+\end{proof}
+
+\begin{proposition}[Additive kernel via an integer Walsh--Hadamard transform]\label{prop:Tconv}
+For $u\colon\F_2^n\to\Z$ let $\mathcal{H}u(s)=\sum_x(-1)^{s\cdot x}u(x)$. For
+$f=\ell\circ J$ and $v\in\{0,1\}^{\F_2^n}$, the integer
+$\mathcal{H}(\mathcal{H}f\cdot\mathcal{H}v)(x)$ is divisible by $2^n$ and
+\[
+(Tv)(x)=\Bigl(2^{-n}\,\mathcal{H}(\mathcal{H}f\cdot\mathcal{H}v)(x)\Bigr)\bmod 2 ,
+\]
+i.e.\ $(Tv)(x)$ is bit $n$ of $\mathcal{H}(\mathcal{H}f\cdot\mathcal{H}v)(x)$. Each transform is a
+butterfly network of $n2^n$ integer additions and subtractions ($384$ for $n=6$) on $O(n)$-bit
+integers, so $v\mapsto Tv$ has circuits of size $O(P\log^2P)$.
+\end{proposition}
+
+\begin{proof}
+With $(f\star v)(x)=\sum_yf(x\oplus y)v(y)\in\Z$ one has $\mathcal{H}(f\star v)=\mathcal{H}f\cdot\mathcal{H}v$ and
+$\mathcal{H}\mathcal{H}u=2^nu$, so $\mathcal{H}(\mathcal{H}f\cdot\mathcal{H}v)=2^n(f\star v)$, and
+$(Tv)(x)=(f\star v)(x)\bmod2$. All intermediate values are bounded by $8^n$ in absolute value, so every
+addition and every product (by the constants $\mathcal{H}f(s)$) is a schoolbook circuit with $O(n)$
+respectively $O(n^2)$ gates.
+\end{proof}
+
+Both identities were confirmed on $\F_{64}$ for all $64$ unit vectors $v$ (hence, by linearity, for
+all $v$) and for additional random vectors.
+
+\begin{corollary}[Stage networks: corrected accounting]\label{cor:accounting}
+Let $P=2^\ell$ divide $N$ and $J=\log_2N$. A \emph{$T_{\mathrm{st}}$-stage network} applies, in each
+of $T_{\mathrm{st}}$ stages, $K$ (respectively $T$) over $\F_{2^\ell}$ to each of $N/P$ disjoint
+blocks of $P$ wires, with arbitrary re-wirings between stages. By
+Propositions~\ref{prop:Kconv} and~\ref{prop:Tconv} it has circuits of size
+$O(NT_{\mathrm{st}}\,\ell\log\ell)$ (respectively $O(NT_{\mathrm{st}}\,\ell^2)$). Moreover:
+\begin{enumerate}[label=(\alph*)]
+\item At $\ell=J/T_{\mathrm{st}}^2$ with $T_{\mathrm{st}}=\log_2J$,
+\[
+T_{\mathrm{st}}\,\ell\log_2\ell=J\Bigl(1-\frac{2\log_2\log_2J}{\log_2J}\Bigr),\qquad
+T_{\mathrm{st}}\,\ell^2=\frac{J^2}{(\log_2J)^3}.
+\]
+Thus the convolution bound for $K$ is $\Theta(NJ)=\Theta(N\log N)$; it is \emph{not}
+$O(NJ/\log J)$, since its ratio to $NJ/\log_2 J$ is $\log_2J-2\log_2\log_2J\to\infty$. The bound for
+$T$ is $\Theta(NJ^2/(\log J)^3)$.
+\item If $\ell\le\sqrt J/(T_{\mathrm{st}}\log_2J)$, the bound for $K$ is $O(N\sqrt J)$; if
+$\ell\le J^{1/4}/\sqrt{T_{\mathrm{st}}}$, the bound for $T$ is $O(N\sqrt J)$.
+\end{enumerate}
+These statements concern upper bounds only; they locate the label lengths at which single-stage
+convolution circuits fall to size $O(N\sqrt{\log N})$, and say nothing about lower bounds for $K$ or
+$T$.
+\end{corollary}
+
+\begin{proof}
+Each stage costs $(N/P)\cdot O(P\ell\log\ell)$, respectively $(N/P)\cdot O(P\ell^2)$. In (a),
+$\log_2\ell=\log_2J-2\log_2\log_2J$ and the identities follow by substitution. In (b),
+$T_{\mathrm{st}}\ell\log_2\ell\le T_{\mathrm{st}}\ell\log_2J\le\sqrt J$ and
+$T_{\mathrm{st}}\ell^2\le\sqrt J$.
+\end{proof}
+
+\begin{remark}[Tensor twists are cheap as well]
+For the twist $I+B_2=\sum_{|F|=2}R_F$ on $[4]^3$ the marginal sums over one coordinate ($144$ XOR
+gates), over two coordinates ($36$) and the accumulation of the three level-two marginals ($128$)
+compute $(I+B_2)v$ with $308\le 2PL=384$ XOR gates ($P=64$, $L=3$), confirmed on all unit vectors.
+Low Schmidt rank thus explains cheap circuits for tensor twists, but high Schmidt rank does not
+prevent cheap circuits for $K$ and $T$.
+\end{remark}
+
+\section{Level-2 subspace-flow lower bounds}\label{sec:level2}
+
+We now formalize a restricted multi-scale model, called \emph{Level~2}, in which operators are
+routed through subspaces of an ambient address space and charged by the dimension jumps they
+perform. All results of this section are theorems \emph{about the model}; their relation to
+unrestricted circuits is the subject of Section~\ref{sec:walls}.
+
+\begin{definition}[Subspace-flow networks]\label{def:network}
+Let $W$ be a vector space of dimension $D\ge2$. For subspaces $E,F\le W$ put
+$\delta(E,F)=\dim(E+F)-\dim(E\cap F)$. A \emph{subspace-flow network} in $W$ is a finite directed
+acyclic graph $G$ with a source $s$ and a sink $t$, a labelling $\lambda$ of its vertices by subspaces
+of $W$ with $\lambda(s)=\{0\}$ and $\lambda(t)=W$, and capacities $u_e\ge0$ on the edges. For a
+\emph{charge} $\varphi\colon\Z_{\ge0}\to\R_{\ge0}$ its price is
+\[
+\price_\varphi(G)=\sum_{e=(v,v')}u_e\,\varphi\bigl(\delta(\lambda(v),\lambda(v'))\bigr);
+\]
+we use the square-root charge $\varphi_{\mathrm{sq}}(\delta)=\sqrt\delta$ and the linear charge
+$\varphi_{\mathrm{lin}}(\delta)=\delta$. A \emph{Level-2 network for} a matrix $C$ (over any field) is a
+subspace-flow network whose minimum $s$--$t$ cut capacity is at least $\rk C$; its per-unit price is
+$C_\varphi(G)=\price_\varphi(G)/\rk C$. It satisfies the \emph{pivot condition} if every $s$--$t$ path
+visits a vertex labelled by a proper nonzero subspace.
+\end{definition}
+
+The cut condition is the Level-2 form of the min-cut bound for linear networks: if every edge
+transmits $u_e$ field elements and vertices act linearly, the operator from source to sink factors
+through every $s$--$t$ cut, so its rank is at most the cut capacity. The pivot condition expresses a
+decomposition $C=\sum_UM_U$ into pieces routed through proper subspaces $U$.
+
+\begin{lemma}[Radial Lipschitz bounds]\label{lem:radial}
+For subspaces $E,F\le W$: $|\dim E-\dim F|\le\delta(E,F)$, and both radial functions
+$E\mapsto\sqrt{\dim E}$ and $E\mapsto\sqrt{D-\dim E}$ are $1$-Lipschitz for the charge
+$\sqrt{\delta}$.
+\end{lemma}
+
+\begin{proof}
+$\delta(E,F)=(\dim E-\dim E\cap F)+(\dim F-\dim E\cap F)\ge|\dim E-\dim F|$, and for $a,b\ge0$,
+$(\sqrt a-\sqrt b)^2=a+b-2\sqrt{ab}\le a+b-2\min(a,b)=|a-b|$.
+\end{proof}
+
+\begin{theorem}[Single-stage prices]\label{thm:single}
+Let $G$ be a Level-2 network in $W$ ($\dim W=D\ge2$) for a matrix $C$ of rank $P$. Then
+\[
+\price_{\mathrm{sq}}(G)\ge P\sqrt D,\qquad \price_{\mathrm{lin}}(G)\ge PD .
+\]
+If $G$ satisfies the pivot condition, then $\price_{\mathrm{sq}}(G)\ge P\max(2,\sqrt D)$. In
+particular $C_{\mathrm{sq}}(G)\ge\sqrt{\lceil D/2\rceil}$ and $C_{\mathrm{lin}}(G)\ge\lceil D/2\rceil$.
+\end{theorem}
+
+\begin{proof}
+By the max-flow/min-cut theorem there is an $s$--$t$ flow of value $P$ within the capacities; since
+$G$ is acyclic it decomposes into $s$--$t$ paths $\pi$ with weights $w_\pi\ge0$, $\sum_\pi w_\pi=P$.
+Hence $\price_\varphi(G)\ge\sum_\pi w_\pi\sum_{e\in\pi}\varphi(\delta_e)$, and it suffices to bound the
+charge of a single path. \emph{Radial integration:} along a path from $\{0\}$ to $W$ the radius
+$\sqrt{\dim}$ increases from $0$ to $\sqrt D$, and by Lemma~\ref{lem:radial} each edge pays at least
+the radial distance it covers; so the path pays at least $\sqrt D$ under $\varphi_{\mathrm{sq}}$ and at
+least $D$ under $\varphi_{\mathrm{lin}}$. Under the pivot condition, split the path at a vertex with
+label $U$, $1\le a=\dim U\le D-1$: the first part pays at least $\sqrt a$ (radius $\sqrt{\dim}$ from
+$0$ to $\sqrt a$) and the second part at least $\sqrt{D-a}$ (co-radius $\sqrt{D-\dim}$ from
+$\sqrt{D-a}$ to $0$). Since $a(D-a)\ge D-1\ge1$,
+$(\sqrt a+\sqrt{D-a})^2=D+2\sqrt{a(D-a)}\ge\max(4,D)$. The last statement only uses that
+$\max(\dim U,D-\dim U)\ge\lceil D/2\rceil$ for every proper $U$, together with radial integration on
+the source side (radius $\sqrt{\dim}$) or on the transpose side (radius $\sqrt{D-\dim}$).
+\end{proof}
+
+\begin{lemma}[Products dominate sums]\label{lem:prodsum}
+For all real $x_1,\dots,x_s\ge0$, $\prod_{j=1}^s\max(2,x_j)\ge\sum_{j=1}^sx_j$.
+\end{lemma}
+
+\begin{proof}
+Put $a_j=\max(2,x_j)\ge2$; it suffices to show $\prod a_j\ge\sum a_j$. For $s=1$ this is equality.
+If $A=\prod_{j\le s}a_j\ge\sum_{j\le s}a_j$, then $A\ge2$, and $Aa_{s+1}\ge A+a_{s+1}$ because
+$(A-1)(a_{s+1}-1)\ge1$.
+\end{proof}
+
+\begin{definition}[Multi-stage schemes]\label{def:multistage}
+Let $t\ge1$ and $c>0$. An \emph{$s$-stage Level-2 scheme with digit budget $t$} consists of positive
+integers $y_1,\dots,y_s$ with $\sum_jy_j=t$ (stage $j$ performs a $2^{y_j}$-fold subdivision) and
+Level-2 networks $G_1,\dots,G_s$, where $G_j$ lives in an ambient space of dimension
+$D_j\ge\max(2,c\,y_j)$. Nested composition multiplies per-unit prices, so the \emph{overhead} of the
+scheme under the charge $\varphi$ is $R_\varphi=\prod_{j=1}^sC_\varphi(G_j)$.
+\end{definition}
+
+\begin{theorem}[Multi-stage overheads: $r=1/2$ and $r=1$]\label{thm:multi}
+Every $s$-stage Level-2 scheme with digit budget $t$ satisfies
+\[
+R_{\mathrm{sq}}\ge\sqrt{c\,t}\qquad\text{and}\qquad R_{\mathrm{lin}}\ge c\,t .
+\]
+For $c=1$ these recursions are tight: over all compositions $(y_1,\dots,y_s)$ of $t$,
+$\min\prod_j\max(4,y_j)=t$ for every $t\ge4$ and $\min\prod_j\max(2,y_j)=t$ for every $t\ge2$, and
+under the pivot condition $R_{\mathrm{sq}}^2\ge\prod_j\max(4,y_j)\ge t$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:single}, $C_{\mathrm{sq}}(G_j)^2\ge D_j\ge\max(2,cy_j)$ and
+$C_{\mathrm{lin}}(G_j)\ge D_j\ge\max(2,cy_j)$; apply Lemma~\ref{lem:prodsum} with $x_j=cy_j$. With the
+pivot condition and $c=1$, $C_{\mathrm{sq}}(G_j)^2\ge\max(4,D_j)\ge\max(4,y_j)$. The minima are at
+least $t$ by Lemma~\ref{lem:prodsum} (as $\max(4,y)\ge\max(2,y)$) and are attained by the single
+part $y_1=t$.
+\end{proof}
+
+\begin{corollary}[Super-logarithmic Level-2 overheads]\label{cor:level2}
+Let $N=3^k$ and $t=\lfloor\log_2k\rfloor$. Every multi-stage Level-2 scheme with digit budget $t$
+has overhead $R_{\mathrm{sq}}\ge\sqrt{c\log_2\log_3N}-O(1)=\Omega(\sqrt{\log\log N})$ (exponent
+$r=1/2$) and $R_{\mathrm{lin}}=\Omega(\log\log N)$ (exponent $r=1$). This applies to every full-rank
+operator, in particular to Cauchy matrices (which are totally nonsingular), to the inversion
+permutation $P_J$, and to $I+T$, which is invertible because $(I+T)^2=I+T^2=I$
+(Proposition~\ref{prop:Tsquare}).
+\end{corollary}
+
+\begin{remark}[Fused queries]\label{rem:fused}
+The proof uses only the dimension condition $D_j\ge\max(2,c\,y_j)$ of
+Definition~\ref{def:multistage}, for some constant $c>0$. If, as in the variant in which all queries
+of a stage are fused into a single addressed rank, one only knows $D_j\ge\max(2,y_j/(2\log_23))$,
+then Theorem~\ref{thm:multi} applies with $c=1/(2\log_23)$ and gives
+$R_{\mathrm{sq}}\ge\sqrt{t/(2\log_23)}=\Omega(\sqrt{\log\log N})$.
+\end{remark}
+
+\begin{remark}[Scope]\label{rem:scope}
+The bounds of this section depend on $C$ only through $\rk C$. They hold verbatim for the identity
+matrix, which is computed by a circuit with no gates. This is not a defect of the proofs but the
+precise content of the fourth barrier (Section~\ref{sec:wall4}): transferring Level-2 bounds to
+unit-cost circuits requires a compilation hypothesis that charges circuits for dimension jumps.
+\end{remark}
+
+\section{XOR-invariant and \texorpdfstring{$\GL_n(\F_2)$}{GL(n,F2)}-invariant formula
+potentials}\label{sec:xor}
+
+Influence-based and Khrapchenko-type arguments~\cite{Khrapchenko71} bound the formula size of
+parity from below; in the full basis $B_2$, where parity has read-once formulas, any useful
+potential must be \emph{XOR-invariant}, i.e.\ unchanged when an affine function is added. This
+section shows that every natural XOR-invariant potential in a long list is already (nearly) maximal on
+read-once formulas (multiplicity $r=1$), or jumps to a large value after a single root XOR gate of two
+read-once formulas ($r=2$).
+
+\begin{definition}[Potentials]\label{def:potentials}
+Let $f\colon\F_2^n\to\F_2$. For $T\subseteq[n]$ put $D_T=\prod_{i\in T}\partial_i$ and
+$I_T(f)=\Pr_x[D_Tf(x)=1]$; for $k\ge2$ and $\gamma>0$ let
+$\Psi^{(\gamma)}_k(f)=\sum_{|T|=k}I_T(f)^\gamma$. The \emph{Boolean Hessian} $H_f(x)$ is the
+symmetric $n\times n$ matrix with zero diagonal and entries $\partial_i\partial_jf(x)$ ($i\ne j$). For
+$k\ge1$ the Gowers norm~\cite{Gowers01} of $F=(-1)^f$ is given by
+$\|F\|_{U^k}^{2^k}=\mathbb{E}_{x,h_1,\dots,h_k}(-1)^{D_{h_1}\cdots D_{h_k}f(x)}$. If $\deg f\le2$, its
+\emph{polar form} $\beta_f(a,b)=f(a+b)+f(a)+f(b)+f(0)$ is bilinear and alternating, $H_f(x)$ is its
+Gram matrix for every $x$, and $\rk\beta_f$ is the \emph{polar rank}. For a bipartition
+$[n]=A\sqcup B$ the \emph{cut matrix} of $f$ has rows indexed by $x_A$, columns by $x_B$ and entries
+$f(x_A,x_B)$; $\rk_{A|B}(f)$ denotes its $\F_2$-rank and $\nu_{A|B}(f)$ its number of distinct rows
+(subfunctions). The \emph{multiplicative complexity} $\mathrm{MC}(f)$ is the least number of non-affine
+gates in a $B_2$ circuit computing $f$.
+\end{definition}
+
+Since $D_aD_b\lambda=0$ for affine $\lambda$, the quantities $\Psi^{(\gamma)}_k$ ($k\ge2$), $H_f$,
+$\|(-1)^f\|_{U^k}$ ($k\ge2$) and the polar rank are XOR-invariant, and they take their trivial values
+($0$, $0$, $1$ and $0$) on affine functions; $\rk_{A|B}$ changes by at most $2$ when an affine function
+is added. We use the read-once functions (variables $x_0,\dots,x_{n-1}$)
+\[
+\IP_n=\bigoplus_{i<n/2}x_{2i}x_{2i+1},\qquad \GIP_n=\bigoplus_{i<n/3}x_{3i}x_{3i+1}x_{3i+2},\qquad
+M_{n,k}=\bigwedge_{r<k}\IP_{n/k}\bigl(x^{(r)}\bigr),
+\]
+where $x^{(r)}$ is the $r$-th block of $n/k$ consecutive variables. Each has a read-once $B_2$ formula
+with $n$ leaves.
+
+\begin{lemma}[Hessian product rule]\label{lem:hessprod}
+For all $f,g\colon\F_2^n\to\F_2$, $a,b\in\F_2^n$ and $x$ (all functions evaluated at $x$),
+\[
+D_aD_b(fg)=(g+D_ag+D_bg)\,D_aD_bf+(f+D_af+D_bf)\,D_aD_bg+D_aD_bf\cdot D_aD_bg+D_af\,D_bg+D_bf\,D_ag .
+\]
+In particular, if $f$ and $g$ depend on disjoint sets of variables, then $H_{fg}(x)$ has the
+blocks $g\,H_f$ and $f\,H_g$ on the diagonal and the outer products
+$\nabla f\,(\nabla g)^{\mathsf T}$, $\nabla g\,(\nabla f)^{\mathsf T}$ off the diagonal, where
+$\nabla f=(\partial_if)_i$.
+\end{lemma}
+
+\begin{proof}
+For all $u,v$, $D_b(uv)=u\,D_bv+v\,D_bu+D_bu\,D_bv$. Apply this to
+$D_a(fg)=f\,D_ag+g\,D_af+D_af\,D_ag$ term by term and collect terms. For disjoint variable sets,
+$\partial_i\partial_jf=\partial_ig=0$ whenever $i$ is a variable of $g$, and the formula reduces to the
+stated blocks.
+\end{proof}
+
+\begin{remark}[Context propagation survives XOR]\label{rem:context}
+Let $F$ be a formula, $g$ the subformula at a node $v$, and $C_b$ the formula obtained by replacing $v$
+by the constant $b$. Then $F=C_0+(C_0+C_1)\,g$ identically, for every choice of gates (including XOR).
+If $x_i$ occurs only inside $g$, then $\partial_iC_0=\partial_iC_1=0$ and therefore
+$\partial_iF=(C_0+C_1)\,\partial_ig$. Thus inductive arguments that propagate derivatives through the
+upper context are not obstructed by XOR gates; the obstructions below all occur at the base of the
+induction, i.e.\ on read-once and read-twice formulas.
+\end{remark}
+
+\begin{proposition}[Higher-order influences]\label{prop:psi}
+Let $k\ge2$, $n=ks$, and $f=\bigwedge_{a<k}\PAR(x^{(a)})$ with blocks of size $s$ (a read-once formula
+with $n$ leaves and $k-1$ AND gates). For $|T|=k$, $D_Tf\equiv1$ if $T$ meets every block in exactly
+one element and $D_Tf\equiv0$ otherwise. Hence, for every $\gamma>0$,
+\[
+\Psi^{(\gamma)}_k(f)=s^k=(n/k)^k,\qquad\text{while}\qquad\Psi^{(\gamma)}_k(\PAR_n)=0\quad\text{and}\quad
+\Psi^{(\gamma)}_k\le\tbinom nk\ \text{always}.
+\]
+For $k=2$: $\Psi^{(\gamma)}_2(\PAR(x)\wedge\PAR(y))=n^2/4>\frac12\binom n2$ with a single AND gate.
+\end{proposition}
+
+\begin{proof}
+For functions on disjoint blocks, $D_T\prod_ag_a=\prod_aD_{T_a}g_a$ with $T_a=T\cap\text{block}_a$
+and $D_\emptyset g=g$, because $\sum_{S\subseteq T}$ factorizes over the blocks. For the parity $P_a$ of
+block $a$, $D_\emptyset P_a=P_a$, $D_{\{i\}}P_a=1$ and $D_{T_a}P_a=0$ if $|T_a|\ge2$. If $|T|=k$, either
+all $|T_a|=1$ (then $D_Tf\equiv1$) or some $|T_a|\ge2$ (then $D_Tf\equiv0$). There are $s^k$ sets of the
+first kind. Finally $D_T\PAR_n=0$ for $|T|\ge2$ and $I_T\le1$.
+\end{proof}
+
+\begin{lemma}[Multiplicative complexity of quadratic forms]\label{lem:mc}
+If $\deg f\le 2$ and $f$ has polar rank $2s$, then $\mathrm{MC}(f)\ge s$ (see
+also~\cite{MirwaldSchnorr92}).
+\end{lemma}
+
+\begin{proof}
+Every non-affine $B_2$ gate computes $(u+c_1)(v+c_2)+c_3$ from its inputs $u,v$ for constants $c_i$.
+Given a circuit with non-affine gates $g_1,\dots,g_k$ in topological order, we construct affine
+subspaces $\F_2^n=S_0\supseteq S_1\supseteq\dots\supseteq S_k$ with $\operatorname{codim}S_t\le t$ on
+which all gates up to $g_t$ compute affine functions. Given $S_{t-1}$, the inputs $u,v$ of $g_t$ are
+affine on $S_{t-1}$; if $u+c_1$ is constant on $S_{t-1}$, then $g_t$ is affine there and
+$S_t=S_{t-1}$; otherwise let $S_t=S_{t-1}\cap\{u=c_1\}$, on which $g_t\equiv c_3$. Affine gates
+preserve affinity. Hence $f$ is affine on $S_k=x_0+V$ with $\operatorname{codim}V\le k$, so the polar
+form of $f$ vanishes on $V\times V$. Restricting an alternating form to a subspace of codimension $k$
+lowers its rank by at most $2k$; thus $2s-2k\le0$.
+\end{proof}
+
+\begin{proposition}[AND-only shrinkage fails: the XOR shield]\label{prop:shrink}
+Let $m,R\ge1$, $n=2mR$ and
+$F_{m,R}=\bigoplus_{r=1}^R\bigl(\bigoplus_{i=1}^mx_{r,i}\bigr)\wedge\bigl(\bigoplus_{j=1}^my_{r,j}\bigr)$,
+a read-once formula with $L=n$ leaves and $R$ AND gates. Let $\rho$ be the $p$-random restriction
+(each variable independently stays free with probability $p$ and is otherwise fixed to a uniform
+bit). Then $\mathrm{MC}(F_{m,R}|_\rho)$ equals the number of blocks $r$ both of whose halves contain a
+free variable, so $\mathbb{E}\,\mathrm{MC}(F_{m,R}|_\rho)=R\bigl(1-(1-p)^m\bigr)^2$. At $p=1/m$,
+\[
+\frac{\mathbb{E}\,\mathrm{MC}(F_{m,R}|_\rho)}{p\,L}=\frac12\Bigl(1-\bigl(1-\tfrac1m\bigr)^m\Bigr)^2
+>\frac{289}{1458}>\frac16 .
+\]
+This ratio decreases in $m$; it exceeds $\frac15$ exactly for $1\le m\le549$. Consequently no bound
+$\mathbb{E}\,\mathrm{MC}(F|_\rho)\le C\,p^{\Gamma}L(F)+C'$ with $\Gamma>1$ holds for all read-once
+formulas $F$: the AND-count shrinkage exponent of $B_2$ formulas is at most $1$, in contrast to the
+leaf-size shrinkage exponent $2$ of De Morgan formulas~\cite{Hastad98}.
+\end{proposition}
+
+\begin{proof}
+Under $\rho$, each half becomes a constant or an affine function of its free variables. Let $Z$ be
+the set of blocks both of whose halves keep a free variable. Then
+$F|_\rho=\sum_{r\in Z}(P_r+c_r)(Q_r+d_r)+\lambda$ with $\lambda$ affine and $P_r,Q_r$ nonzero linear
+forms on pairwise disjoint sets of variables; its polar form
+$\sum_{r\in Z}(P_r\otimes Q_r+Q_r\otimes P_r)$ has rank $2|Z|$, so $\mathrm{MC}(F|_\rho)=|Z|$ by
+Lemma~\ref{lem:mc} and the formula itself. Each block lies in $Z$ with probability
+$(1-(1-p)^m)^2$, and at $p=1/m$, $pL=2R$. By the AM--GM inequality applied to $m$ copies of $1-1/m$
+and one copy of $1$, $(1-\frac1m)^m\le(1-\frac1{m+1})^{m+1}$, so the ratio decreases; moreover
+$(1-\frac1m)^m<e^{-1}<\frac{10}{27}$ because $e>\sum_{k\le6}\frac1{k!}=\frac{1957}{720}>\frac{27}{10}$,
+which gives the bound $\frac12(\frac{17}{27})^2=\frac{289}{1458}$. The threshold $549$ is verified by
+exact rational arithmetic at $m=549$ and $m=550$. For the last claim, given $C,C',\Gamma>1$ choose $m$
+with $C m^{1-\Gamma}<\frac1{12}$ and then $R>6C'$.
+\end{proof}
+
+\begin{proposition}[$U^2$, polar rank and the $\GL_n$-orbit of inner product]\label{prop:u2}
+Let $n=2k$ be even.
+\begin{enumerate}[label=(\alph*)]
+\item $\IP_n$ is bent: $\sum_x(-1)^{\IP_n(x)+s\cdot x}=\pm2^{n/2}$ for every $s$. Hence
+$\|(-1)^{\IP_n}\|_{U^2}^4=2^{-n}$, the minimum over all $f\colon\F_2^n\to\F_2$, and the polar rank of
+$\IP_n$ is $n$, the maximum.
+\item (Dickson; see~\cite{LidlNiederreiter97}) For every $f$ with $\deg f\le2$ and polar rank $n$ there are $A\in\GL_n(\F_2)$ and an
+affine $\lambda$ with $f=\IP_n\circ A+\lambda$. For $n=6$ and the invertible map $A$ given by
+\begin{gather*}
+(Ax)_0=x_0+x_2+x_3+x_4+x_5,\quad (Ax)_1=x_1+x_2+x_3+x_4+x_5,\quad (Ax)_2=x_2+x_4+x_5,\\
+(Ax)_3=x_3+x_4+x_5,\quad (Ax)_4=x_4,\quad (Ax)_5=x_5,
+\end{gather*}
+one has $\IP_6(Ax)=\sum_{i<j}x_ix_j+x_2+x_3$: all $15$ quadratic monomials occur.
+\item Some $f$ with $\deg f\le2$ and polar rank $n$ requires $B_2$ formulas with at least
+$\bigl(\frac{n(n-2)}{8}-1\bigr)/\log_2\bigl(64(n+2)\bigr)=\Omega(n^2/\log n)$ leaves.
+\item Consequently, every potential that is invariant under $f\mapsto f\circ A$ ($A\in\GL_n(\F_2)$) and
+under addition of affine functions takes the same value on $\IP_n$ (a read-once formula with $n$
+leaves) and on functions of formula size $\Omega(n^2/\log n)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The sum factorizes into $k$ factors $\sum_{a,b\in\F_2}(-1)^{ab+\alpha a+\beta b}=2(-1)^{\alpha\beta}$.
+With $\hat F(s)=2^{-n}\sum_x(-1)^{f(x)+s\cdot x}$, expanding $F=\sum_s\hat F(s)(-1)^{s\cdot x}$ in
+$\mathbb{E}_{x,h_1,h_2}F(x)F(x+h_1)F(x+h_2)F(x+h_1+h_2)$ gives
+$\|F\|_{U^2}^4=\sum_s\hat F(s)^4$; by Parseval $\sum_s\hat F(s)^2=1$, so Cauchy--Schwarz gives
+$\sum_s\hat F(s)^4\ge2^{-n}$, with equality for $\IP_n$. The polar form of $\IP_n$ is block diagonal
+with $k$ blocks $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+(b) The polar form $\beta$ of $f$ is a nondegenerate alternating form. Choose $u_1\ne0$ and $v_1$ with
+$\beta(u_1,v_1)=1$; the $\beta$-orthogonal complement of $\langle u_1,v_1\rangle$ is a complement on
+which $\beta$ is again nondegenerate, and induction yields a basis $u_1,v_1,\dots,u_k,v_k$ with
+$\beta(u_i,v_i)=1$ and all other pairings $0$. If $Q$ is the matrix with columns
+$u_1,v_1,\dots,u_k,v_k$, then $f(Qz)+\IP_n(z)$ has zero polar form; a function $g$ with zero polar form
+satisfies $g(a+b)+g(0)=(g(a)+g(0))+(g(b)+g(0))$, i.e.\ it is affine. Take $A=Q^{-1}$. The explicit
+instance is a finite computation.
+(c) Consider the $2^{\binom k2}$ functions $q_B(x,y)=\sum_{i<j}B_{ij}x_ix_j+\sum_ix_iy_i$ on
+$\F_2^k\times\F_2^k$. Their polar forms have Gram matrices
+$\left(\begin{smallmatrix}B+B^{\mathsf T}&I\\I&0\end{smallmatrix}\right)$, which are invertible, so all
+have polar rank $n$; they are pairwise distinct. A $B_2$ formula with $\ell$ leaves is determined by a
+binary tree with $\ell$ leaves (fewer than $4^{\ell}$ shapes), $\ell-1$ gate labels ($16^{\ell-1}$
+choices) and $\ell$ leaf labels from the $n$ variables and two constants; so there are fewer than
+$(64(n+2))^\ell$ of them, and fewer than $2(64(n+2))^\ell$ with at most $\ell$ leaves. If all $q_B$ had
+formulas with at most $\ell$ leaves, then $\binom k2\le1+\ell\log_2(64(n+2))$, and $\binom k2=n(n-2)/8$.
+(d) follows from (b) and (c), since $\IP_n\circ A+\lambda$ ranges over all quadratic forms of polar
+rank $n$.
+\end{proof}
+
+\begin{remark}
+The complete quadratic $e_2=\sum_{i<j}x_ix_j$ itself is easy:
+$e_2(x_L,x_R)=e_2(x_L)+e_2(x_R)+\PAR(x_L)\PAR(x_R)$ gives formulas with $n\log_2n$ leaves for $n$ a power
+of $2$. The hard members of the orbit in (c) come from counting, not from an explicit function.
+\end{remark}
+
+\begin{proposition}[$U^3$ and quadratic approximation]\label{prop:u3}
+Let $3\mid n$. Then $\|(-1)^{\GIP_n}\|_{U^3}^8=(11/32)^{n/3}$, and every $q$ with $\deg q\le2$ satisfies
+$\bigl|\mathbb{E}_x(-1)^{\GIP_n(x)+q(x)}\bigr|\le(11/32)^{n/24}$. For $n=6$,
+$\|(-1)^{\GIP_6}\|_{U^3}^8=121/1024$, and the maximum of
+$\bigl|\mathbb{E}_x(-1)^{\GIP_6(x)+q(x)}\bigr|$ over all $2^{22}$ functions $q$ of degree at most $2$
+equals $9/16$, attained at $q=0$.
+\end{proposition}
+
+\begin{proof}
+Third derivatives are additive over blocks of variables, and $x,h_1,h_2,h_3$ restricted to different
+blocks are independent, so the $U^3$ norm is multiplicative over the $n/3$ blocks. For one block,
+expanding $(x_0+h_0)(x_1+h_1)(x_2+h_2)$ shows that
+$D_{h_1}D_{h_2}D_{h_3}(x_0x_1x_2)=\sum_{\pi\in S_3}\prod_{i=0}^2h_{\pi(i)}[i]=\det(h_1\,h_2\,h_3)$ over
+$\F_2$, and a uniformly random $3\times3$ matrix over $\F_2$ is invertible with probability
+$|\GL_3(\F_2)|/2^9=168/512$; hence the block value is $1-2\cdot\frac{168}{512}=\frac{11}{32}$. For the
+correlation bound let $G=(-1)^{\GIP_n+q}$; since third derivatives of $q$ vanish,
+$\|G\|_{U^3}=\|(-1)^{\GIP_n}\|_{U^3}$. Using $(\mathbb{E}_xY(x))^2=\mathbb{E}_{x,h}Y(x)Y(x+h)$ and
+$(\mathbb{E}Z)^2\le\mathbb{E}Z^2$ twice,
+$(\mathbb{E}G)^8\le\|G\|_{U^2}^8\le\|G\|_{U^3}^8$. The value $9/16=(3/4)^2$ at $q=0$ is the square of
+$\mathbb{E}(-1)^{x_0x_1x_2}$; maximality is an exhaustive computation over the $2^{15}$ homogeneous
+quadratic parts, each combined with all $2^7$ affine parts through a Walsh transform.
+\end{proof}
+
+\begin{proposition}[Hessian and derivative spans]\label{prop:spans}
+\begin{enumerate}[label=(\alph*)]
+\item Let $s\ge2$ be even, $n=2s$ and $f=M_{n,2}=\IP_s(x)\wedge\IP_s(y)$. Then
+\[
+\dim\spn\{H_f(z):z\in\F_2^n\}=s^2+2=\tfrac{n^2}4+2,\qquad
+\dim\spn\{D_af:a\in\F_2^n\}=(s+1)(s+3).
+\]
+For $n=8$ these are $18>2n$ and $35>4n$.
+\item Let $k\ge1$ and $f=M_{4k,k}$. Then $\spn\{D_af\}$ contains all $4^k$ monomials
+$\prod_{r<k}x^{(r)}_{c_r}$ with one variable from each block; hence
+$\dim\spn\{D_af\}\ge4^k=2^{n/2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $g=\IP_s(x)$, $h=\IP_s(y)$, with polar forms $\beta_g,\beta_h$ (nondegenerate), and
+$\lambda_a(x)=\beta_g(a,x)$, $\mu_b(y)=\beta_h(b,y)$, so that $g(x+a)=g(x)+\lambda_a(x)+g(a)$.
+(a) By Lemma~\ref{lem:hessprod}, $H_f(x,y)$ has diagonal blocks $h(y)\,G$ and $g(x)\,G'$ ($G,G'$ the
+Gram matrices of $\beta_g,\beta_h$) and off-diagonal blocks $(Gx)(G'y)^{\mathsf T}$ and its transpose.
+Hence the span has dimension at most $2+s^2$. Conversely $x=0$ and $h(y)=1$ give the first diagonal
+block alone, $y=0$ and $g(x)=1$ the second, and the outer products $(Gx)(G'y)^{\mathsf T}$, where $Gx$ and
+$G'y$ range over all vectors, span all $s\times s$ matrices. For the derivatives,
+\[
+D_{(a,b)}f=g\,(\mu_b+h(b))+h\,(\lambda_a+g(a))+(\lambda_a+g(a))(\mu_b+h(b)).
+\]
+The functions $g,1,x_1,\dots,x_s$ and $h,1,y_1,\dots,y_s$ are linearly independent, so the products of
+these two families are linearly independent, and all $D_{(a,b)}f$ lie in the span of the
+$(s+1)+(s+1)+(s+1)^2=(s+1)(s+3)$ products $g\cdot\{1,y_j\}$, $\{1,x_i\}\cdot h$ and
+$\{1,x_i\}\cdot\{1,y_j\}$. Conversely, $b=0$ gives $h(\lambda_a+g(a))$; the affine functions
+$\lambda_a+g(a)$ span all affine functions of $x$, because $a\mapsto\lambda_a$ is bijective and
+$(\lambda_a+g(a))+(\lambda_{a'}+g(a'))+(\lambda_{a+a'}+g(a+a'))=\beta_g(a,a')$, which equals $1$ for
+suitable $a,a'$. The same holds with $x$ and $y$ exchanged, and subtracting these two kinds of terms
+leaves all products $(\lambda_a+g(a))(\mu_b+h(b))$, which span all products of affine functions.
+(b) In each block $g_r=\IP_4(x^{(r)})$ and $D_{e_c}g_r=x^{(r)}_{c'}$, where $c'=c\oplus1$ is the partner
+of $c$, and $g_r(e_c)=0$. Fix unit vectors $u_r=e_{c_r}$ in block $r$, let $m_r=x^{(r)}_{c_r'}$ and
+$u_R=\sum_{r\in R}u_r$. Then $f(z+u_R)=\prod_{r\in R}(g_r+m_r)\prod_{r\notin R}g_r$ and
+\[
+\sum_{\emptyset\ne R\subseteq[k]}D_{u_R}f=\sum_{R\subseteq[k]}f(z+u_R)=\prod_{r<k}\bigl(g_r+(g_r+m_r)\bigr)
+=\prod_{r<k}m_r ,
+\]
+using that $2^k-1$ is odd. Distinct monomials are linearly independent.
+\end{proof}
+
+\begin{lemma}[Cut rank of polynomials]\label{lem:cutpoly}
+Let $f=\sum_{S\in\mathcal{S}}x_S$ (multilinear, over $\F_2$) and $[n]=A\sqcup B$. Let $C$ be the
+$0/1$ matrix with rows indexed by the sets $S\cap A$, columns by the sets $S\cap B$ ($S\in\mathcal{S}$),
+and $C[\alpha,\beta]=1$ iff $\alpha\cup\beta\in\mathcal{S}$. Then $\rk_{A|B}(f)=\rk C$, and
+$\nu_{A|B}(f)$ is the number of distinct vectors $\sum_\alpha x_\alpha(x_A)\,C[\alpha,\cdot]$,
+$x_A\in\F_2^A$.
+\end{lemma}
+
+\begin{proof}
+The cut matrix equals $E_ACE_B^{\mathsf T}$, where $E_A$ has rows $(x_\alpha(x_A))_\alpha$ and $E_B$ rows
+$(x_\beta(x_B))_\beta$. Distinct monomials are linearly independent functions, so $E_A$ and $E_B$ have
+full column rank. The row of $x_A$ is the polynomial in $x_B$ with coefficient vector
+$\sum_\alpha x_\alpha(x_A)C[\alpha,\cdot]$, and polynomials are determined by their coefficients.
+\end{proof}
+
+\begin{proposition}[Read-once versus read-twice cut rank]\label{prop:read2}
+\begin{enumerate}[label=(\alph*)]
+\item Every read-once $B_2$ formula on $n\ge2$ variables has a cut with $n/3\le|A|\le2n/3$ and
+$\nu_{A|B}\le2$, hence $\rk_{A|B}\le2$.
+\item Let $n=12$ and $T_i=\bigoplus_{e\in\mathcal{M}_i}\prod_{v\in e}x_v$ for the two partitions
+\begin{gather*}
+\mathcal{M}_1=\bigl\{\{0,1,2\},\{3,4,5\},\{6,7,8\},\{9,10,11\}\bigr\},\\
+\mathcal{M}_2=\bigl\{\{0,3,6\},\{1,4,9\},\{2,7,10\},\{5,8,11\}\bigr\}
+\end{gather*}
+of $\{0,\dots,11\}$ into triples, and let $F=T_1\oplus T_2$, a read-twice formula with $24$
+leaves. Then $\rk_{A|B}(F)\ge4$ for every cut with $4\le|A|\le8$, $\rk_{A|B}(F)\ge6$ when
+$5\le|A|\le7$, and $\nu_{A|B}(F)\ge23$ for all $462$ balanced cuts.
+\item $T_1$ and $T_2$ are read-once and each has a balanced cut of rank $2$ (namely
+$\{0,\dots,5\}$ for $T_1$). Hence the minimum balanced cut rank is not subadditive under XOR:
+$6>2+2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) In a binary tree with $n\ge2$ leaves, walk from the root towards the child with more leaves while
+the current subtree has more than $2n/3$ leaves; the walk stops at a node whose subtree has between
+$n/3$ and $2n/3$ leaves, since a child of a node with more than $2n/3$ leaves that has at least half of
+them has more than $n/3$. In a read-once formula these leaves are distinct variables forming $A$, and
+$F(x)=F'(G(x_A),x_B)$, so each row is one of two functions of $x_B$. (b) Exhaustive computation
+with Lemma~\ref{lem:cutpoly}: the minima of $(\nu,\rk)$ over the cuts with $|A|=4,5,6,7,8$ are
+$(10,4)$, $(17,6)$, $(23,6)$, $(29,6)$ and $(16,4)$. (c) $T_1=x_0x_1x_2+x_3x_4x_5+(\text{function of }
+x_6,\dots,x_{11})$, so its cut matrix at $\{0,\dots,5\}$ has two distinct rows; similarly for $T_2$ at
+$\{0,3,6,1,4,9\}$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+potential (XOR-invariant) & witness & $r$, leaves & value \\
+\midrule
+$\Psi^{(\gamma)}_2$, $\Psi^{(\gamma)}_k$ & $\bigwedge_a\PAR(x^{(a)})$ & $1$, $n$ & $n^2/4$, $(n/k)^k$\\
+AND-count shrinkage & XOR shield $F_{m,R}$ & $1$, $n$ & $\mathbb{E}\,\mathrm{MC}>pn/6$\\
+$U^2$, polar rank, $\GL_n$-invariants & $\IP_n$ & $1$, $n$ & $2^{-n}$, $n$; orbit $\ni\Omega(n^2/\log n)$\\
+$U^3$, quadratic correlation & $\GIP_n$ & $1$, $n$ & $(11/32)^{n/3}$; $9/16$ at $n=6$\\
+Hessian / derivative span & $M_{8,2}$, $M_{4k,k}$ & $1$, $n$ & $18$, $35$; $\ge2^{n/2}$\\
+balanced cut rank & $T_1\oplus T_2$ & $2$, $2n$ & $\rk\ge6$, $\nu\ge23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Four barriers to white-box causal compilation}\label{sec:walls}
+
+A \emph{white-box causal compiler} reads a circuit gate by gate in a topological (causal) order and
+maintains a certificate---a potential, a separator structure or a Level-2 network---whose growth per
+gate is bounded; the final certificate then bounds the circuit size from below. Section~\ref{sec:level2}
+shows that Level-2 certificates for full-rank operators carry super-logarithmic overheads. This section
+proves four barriers to compiling \emph{unrestricted} $B_2$ circuits into such certificates.
+
+\begin{definition}[Cut rank of a set of functions]\label{def:cutrank}
+For a bipartition $[n]=A\sqcup B$ let $V_{A,B}$ be the space of functions $g(x_A)+h(x_B)$; it is spanned
+by the monomials $x_S$ with $S\subseteq A$ or $S\subseteq B$. For a finite set $W$ of functions
+$\F_2^n\to\F_2$ put $\rho_{A,B}(W)=\dim\bigl((\spn W+V_{A,B})/V_{A,B}\bigr)$, i.e.\ the rank of the
+\emph{cross parts} of the members of $W$ (the sums of their monomials that meet both $A$ and $B$).
+\end{definition}
+
+Clearly $\rho_{A,B}$ is monotone, vanishes on sets of affine functions, and satisfies
+$\rho_{A,B}(W\cup\{g\})\le\rho_{A,B}(W)+1$ (\emph{unit increments}). For a circuit $\Gamma$ with gates
+$g_1,\dots,g_S$ in topological order let $\cW_\tau=\{x_1,\dots,x_n,g_1,\dots,g_\tau\}$; then
+$\rho_{A,B}(\cW_S)\le S$.
+
+\subsection{Wall 1: the linearity ceiling for convex multi-scale potentials}\label{sec:wall1}
+
+\begin{definition}[Multi-scale rank potentials]\label{def:potential}
+A \emph{scale} is a function $\rho$ from finite sets of Boolean functions to $\Z_{\ge0}$ that is monotone,
+has unit increments and vanishes on the set of input variables. A \emph{multi-scale potential} is
+$\Phi=\sum_{m=1}^L\alpha_m\rho_m$ with scales $\rho_m$ and weights $\alpha_m\ge0$. It is
+\emph{gate-sound} if $\Phi(\cW\cup\{g\})\le\Phi(\cW)+1$ whenever $\cW=\cW_\tau$ is the set of nodes of
+some circuit prefix and $g$ is computed by one $B_2$ gate from two members of $\cW$. A family of scales
+admits a \emph{simultaneous increment} if for some circuit prefix $\cW_\tau$ and some gate $g$,
+$\rho_m(\cW_\tau\cup\{g\})=\rho_m(\cW_\tau)+1$ for all $m$.
+\end{definition}
+
+Gate-soundness yields the certificate $|\Gamma|\ge\Phi(\cW_S)$ for every circuit $\Gamma$, and a
+potential summing $L$ scales would hope to certify about $L$ times the largest single-scale rank.
+
+\begin{theorem}[Wall 1: linearity ceiling]\label{thm:wall1}
+If a family of scales admits a simultaneous increment, then every gate-sound multi-scale potential
+built from it satisfies $\sum_m\alpha_m\le1$; hence $\Phi(\cW)\le\max_m\rho_m(\cW)$ for every $\cW$,
+i.e.\ $\Phi$ is a sub-convex combination of its scales. In particular, if every scale is bounded by
+$2N$, every certificate obtainable from $\Phi$ is at most $2N$.
+\end{theorem}
+
+\begin{proof}
+Apply gate-soundness to the simultaneous increment:
+$1\ge\Phi(\cW_\tau\cup\{g\})-\Phi(\cW_\tau)=\sum_m\alpha_m$. Then
+$\Phi(\cW)=\sum_m\alpha_m\rho_m(\cW)\le(\sum_m\alpha_m)\max_m\rho_m(\cW)$.
+\end{proof}
+
+\begin{proposition}[Single gates that raise every cut]\label{prop:simul}
+\begin{enumerate}[label=(\alph*)]
+\item On $\F_2^6$ let $u=x_0+\dots+x_5$ (five XOR gates) and $v=x_0x_1+x_2x_3+x_4x_5$ (three AND and two
+XOR gates), and let $\cW$ consist of the inputs and these ten gates. The single gate $g=u\wedge v$
+satisfies $\rho_{A,B}(\cW\cup\{g\})=\rho_{A,B}(\cW)+1$ for all ten balanced cuts $(A,B)$.
+\item For every $n\ge3$ let $p_k=x_1+\dots+x_k$ and $q_k=e_2(x_1,\dots,x_k)$, computed by $q_2=x_1\wedge x_2$
+and $q_k=q_{k-1}+(x_k\wedge p_{k-1})$, and let $\cW$ be the inputs and all these gates. Then the single
+gate $g=p_n\wedge q_n=e_3(x)$ raises $\rho_{A,B}$ by exactly $1$ for \emph{every} one of the $2^{n-1}-1$
+bipartitions with $A,B\ne\emptyset$.
+\end{enumerate}
+Consequently, multi-scale potentials whose scales are cut ranks (over all balanced cuts, or over all
+cuts) are subject to Theorem~\ref{thm:wall1}.
+\end{proposition}
+
+\begin{proof}
+In both cases every member of $\cW$ has degree at most $2$, so its cross part has degree at most $2$,
+whereas $g$ has a cubic cross monomial for every cut considered: in (a), $g=uv$ has degree $3$, and its
+cubic part is $\sum_{P}\sum_{i\notin P}x_ix_P$ over the three pairs $P$ (distinct terms give distinct
+triples); since $|A|=3$ is odd, some pair $P$ is split by the cut, and then $x_ix_P$ is a cross
+monomial for every $i\notin P$. In (b), $e_1e_2=e_3$ over $\F_2$ (each pair is counted
+twice and each triple three times), and for $i\in A$, $j\in B$ and any third index $k$, $x_ix_jx_k$ is
+a cross monomial of $e_3$. Hence the cross part of $g$ is not in the span of the cross parts of $\cW$,
+and by unit increments the rank grows by exactly one.
+\end{proof}
+
+\subsection{Wall 2: expanders and depth-one saturation}\label{sec:wall2}
+
+For a circuit $\Gamma$ on $x_1,\dots,x_n$ and a bipartition $(A,B)$ of the inputs, a gate is
+\emph{$(A,B)$-mixed} if its input cone meets both $A$ and $B$. Let $\sep(\Gamma)$ be the minimum
+number of $(A,B)$-mixed gates over all bipartitions with $|A|,|B|\ge n/3$. Pruning arguments need
+balanced cuts with few mixed gates.
+
+\begin{lemma}[Sparse expanders]\label{lem:expander}
+For every $n\ge7$ there is a simple graph $G$ on $[n]$ with $3n$ edges such that $e_G(A,B)\ge3n/16$
+for every bipartition $[n]=A\sqcup B$ with $|A|,|B|\ge n/3$.
+\end{lemma}
+
+\begin{proof}
+Let $m=3n\le\binom n2$ and let $G$ consist of $m$ distinct pairs drawn uniformly without replacement.
+Fix $(A,B)$ with $|A|=a$. The crossing pairs number $a(n-a)\ge2n^2/9>\frac49\binom n2$, so the
+fraction of non-crossing pairs is below $5/9$. Let $k$ be the largest integer below $3n/16=m/16$
+(so $k\ge1$, as $n\ge7$). If at most $k$ drawn edges cross, then some set of $m-k$ draws is
+non-crossing. The draws at a fixed set of positions form a uniform sample without replacement, in
+which the $i$-th draw ($i\ge0$) is non-crossing, given that the earlier ones are, with probability
+$(c-i)/(\binom n2-i)\le c/\binom n2<5/9$, where $c$ is the number of non-crossing pairs; hence a fixed
+set of $m-k$ draws is non-crossing with probability at most $(5/9)^{m-k}$. Since $k\mapsto(em/k)^k$
+is increasing on $(0,m]$,
+$\binom mk\le(em/k)^k\le(16e)^{m/16}$, and therefore
+\[
+\Pr[e_G(A,B)\le k]\le\tbinom mk\bigl(\tfrac59\bigr)^{m-k}\le(16e)^{m/16}\bigl(\tfrac59\bigr)^{15m/16}.
+\]
+A union bound over at most $2^n$ bipartitions gives failure probability at most
+\[
+\bigl[2^{16}(16e)^3(5/9)^{45}\bigr]^{n/16}<\bigl[2^{16}\cdot48^3\cdot5^{45}/9^{45}\bigr]^{n/16}<1,
+\]
+using $e<3$ and the exact integer inequality $2^{16}\cdot48^3\cdot5^{45}<9^{45}$.
+\end{proof}
+
+\begin{theorem}[Wall 2: separator padding and saturation]\label{thm:wall2}
+Let $n\ge7$ and let $G$ be as in Lemma~\ref{lem:expander}.
+\begin{enumerate}[label=(\alph*)]
+\item The depth-one circuit with the $3n$ XOR gates $x_u\oplus x_v$ ($uv\in E(G)$) has $\sep\ge3n/16$.
+\item Every circuit $\Gamma$ can be converted into a circuit $\Gamma'$ computing the same function with
+$|\Gamma'|\le|\Gamma|+7n$ and $\sep(\Gamma')\ge3n/16$, in which all added gates lie on paths to the
+output.
+Hence no function-independent statement of the form ``every circuit with fewer than $s$ gates has a
+balanced cut with fewer than $3n/16$ mixed gates'' holds for $s>7n$.
+\item (Depth-one saturation.) On inputs $(x,z)\in\F_2^n\times\F_2^n$, the $n$ gates
+$g_i=x_i\wedge\neg z_i$ satisfy $\rho_{x|z}(\{g_1,\dots,g_n\})=n$, the maximum for $n$ gates, and the map
+$(x,z)\mapsto(g_i)_i$ is onto $\F_2^n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Every crossing edge yields a mixed gate. (b) Add the gates of (a), an XOR tree $c$ over them
+($3n-1$ gates), an XOR tree $c''$ over the inputs of odd degree in $G$ (at most $n-1$ gates), the gate
+$d=c\oplus c''$ and the new output $\mathrm{out}\oplus d$. Since
+$\bigoplus_{uv\in E}(x_u\oplus x_v)=\bigoplus_i\deg_G(i)\,x_i$, we have $d\equiv0$. (If no vertex has odd
+degree, then $c\equiv0$ and we take $d=c$.) (c) $g_i=x_i+x_iz_i$, and the cross parts $x_iz_i$ are
+distinct monomials; for $z=0$ the map is the identity.
+\end{proof}
+
+\begin{remark}[Number-on-forehead limits]\label{rem:nof}
+Pruning arguments that iterate $t$ rounds of restrictions and must beat a loss of $2^t$ are closely
+tied to $t$-party number-on-forehead communication bounds. The known explicit bounds, of order
+$n/4^t$ for the generalized inner product~\cite{BNS92}, become trivial once $t$ is of order $\log n$,
+so such arguments cannot reach $t\ge\log_2n$ rounds with current techniques.
+\end{remark}
+
+\subsection{Wall 3: cut-rank spoofing, control spoofing and the exterior-price ceiling}\label{sec:wall3}
+
+\begin{theorem}[Wall 3: cut-rank spoofing]\label{thm:wall3}
+Let $n\ge7$ and let $G$ be as in Lemma~\ref{lem:expander}. Every circuit $\Gamma$ on $n$ inputs can be
+converted into a circuit $\Gamma'$ computing the same function with
+\[
+|\Gamma'|\le|\Gamma|+12n,\qquad \depth(\Gamma')\le\max\bigl(\depth(\Gamma),\lceil\log_2(3n)\rceil+2\bigr)+1,
+\]
+such that its node set $\cW(\Gamma')$ satisfies $\rho_{A,B}(\cW(\Gamma'))\ge e_G(A,B)\ge3n/16$ for every
+bipartition with $|A|,|B|\ge n/3$. Since $\rho_{A,B}(\cW(\Gamma))\le|\Gamma|$ always, linear-size
+circuits of depth $\log_2n+O(1)$ (in particular within $2\log_2n+O(\log\log n)$) thus reach cut rank of
+the largest possible order on all balanced cuts simultaneously, whatever function they compute.
+\end{theorem}
+
+\begin{proof}
+Add two copies of the layer of AND gates $x_u\wedge x_v$ ($uv\in E(G)$), an XOR tree over each copy
+(outputs $c$ and $c'$, $3n-1$ gates each), the gate $d=c\oplus c'\equiv0$ and the new output
+$\mathrm{out}\oplus d$: $12n$ gates in total. For a bipartition $(A,B)$ the monomials $x_ux_v$ of the
+crossing edges are distinct cross monomials, hence their cross parts are linearly independent.
+\end{proof}
+
+Lower-bound strategies also inspect the \emph{control projection} of a function: the part of its
+multilinear expansion that is linear in each block of control variables. Let $q,k\ge1$, let
+$Y=(Y_0,\dots,Y_{k-1})$ with $Y_r\in\F_2^q$ be control inputs, $X$ data inputs, and
+\[
+G(X,Y)=\sum_{a\in[q]^k}\Bigl(\prod_{r<k}Y_r[a_r]\Bigr)\Phi_a(X)
+\]
+for arbitrary functions $\Phi_a$. For a function $K(X,Y)$ and a set $S$ of control variables, the
+coefficient of $Y^S$ in the multilinear expansion of $K$ in $Y$ is
+$\kappa_S(X)=\sum_{T\subseteq S}K(X,\mathbf 1_T)$; the control projection is
+$\pi K=(\kappa_{S_a})_{a\in[q]^k}$ with $S_a=\{Y_r[a_r]:r<k\}$.
+
+\begin{proposition}[Control-projection spoofing]\label{prop:control}
+Let $\alpha\colon\F_2^q\to\F_2^d$ be linear with $\alpha(e_0),\dots,\alpha(e_{q-1})$ distinct and nonzero.
+Define $C(X,Y)=\Phi_a(X)$ if $\alpha(Y_r)=\alpha(e_{a_r})$ for all $r$, and $C(X,Y)=0$ if some
+$\alpha(Y_r)$ is not of this form. Then $\pi C=\pi G$, and $C=G$ whenever every control block has
+weight exactly one.
+\end{proposition}
+
+\begin{proof}
+If every block of $Y$ has weight one, both sides equal $\Phi_a(X)$. For $T\subsetneq S_a$ some block of
+$\mathbf 1_T$ is zero; then $G(X,\mathbf 1_T)=0$, and $C(X,\mathbf 1_T)=0$ because $\alpha(0)=0$ differs
+from every $\alpha(e_c)$. Hence $\kappa_{S_a}(C)=C(X,\mathbf1_{S_a})=\Phi_a(X)=\kappa_{S_a}(G)$.
+\end{proof}
+
+\begin{example}[One final AND]\label{ex:control}
+Take $q=4$, $k=2$, $\alpha(Y)=\sum_{c<4}(c+1)_2\,Y[c]\in\F_2^3$ (binary digits of $c+1$) and
+$\Phi_{(a_0,a_1)}(X)=\prod_{i=1}^4X_i[a_0+i\,a_1]$ with the data banks (index $0$ first)
+$X_1=\texttt{11011101}$, $X_2=\texttt{101111101101}$, $X_3=\texttt{1110110111101011}$ and
+$X_4=\texttt{11110111011110111011}$. The circuit for $C$ decodes the two addresses linearly, reads the
+four bank entries through multiplexers and ends with a single AND of the partial products
+$X_1[\cdot]X_2[\cdot]$ and $X_3[\cdot]X_4[\cdot]$. It agrees with $G$ on all $16$ pairs of weight-one
+controls, and hence has the same control projection, but it disagrees with $G$ on exactly $108$ of the
+$256$ control pairs $(Y_0,Y_1)$.
+\end{example}
+
+\begin{proposition}[Exterior-price ceiling]\label{prop:hub}
+Let $\mathcal X$ be a set with an arbitrary cost function $d\colon\mathcal X\times\mathcal X\to\R_{\ge0}$
+(no metric axioms are needed), let $p_1,\dots,p_N$ and $q_1,\dots,q_N$ be input and output terminals
+in $\mathcal X$, and $z\in\mathcal X$. Routing every input to the hub $z$ and the hub to every output
+costs
+\[
+\sum_id(p_i,z)+\sum_jd(z,q_j)\le2N\sqrt v,\qquad
+v=\frac1{2N}\Bigl(\sum_id(p_i,z)^2+\sum_jd(z,q_j)^2\Bigr).
+\]
+Hence every single-stage exterior price that is at most the cost of hub routing is at most $2N\sqrt v$
+for \emph{every} function $f$ with $N$ inputs and $N$ outputs.
+\end{proposition}
+
+\begin{proof}
+Cauchy--Schwarz over the $2N$ terms: $(\sum_t d_t)^2\le2N\sum_td_t^2=(2N)^2v$.
+\end{proof}
+
+\begin{example}
+For the inversion permutation of $\F_{16}$ with terminals at the vertices of $\{0,1\}^4\subset\R^4$
+(Euclidean distance) and hub $(\frac12,\frac12,\frac12,\frac12)$, all $32$ distances equal $1$, so the
+hub cost is $32=2N\sqrt v$ with $N=16$, $v=1$, half of the diameter bound $2N\cdot2=64$.
+\end{example}
+
+\subsection{Wall 4: unit-cost wires versus subtransform charges}\label{sec:wall4}
+
+\begin{proposition}[Wall 4]\label{prop:wall4}
+Let $D\ge2$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $P\ge1$, the identity matrix $I_P$ (of full rank $P$) is computed by a circuit with no
+gates, while every Level-2 network for $I_P$ in an ambient space of dimension $D$ has square-root price
+at least $P\sqrt D$ and linear price at least $PD$.
+\item Consequently, a compiler that turns every circuit $\Gamma$ computing a linear map $C$ into a
+Level-2 network for $C$ in dimension $D$ with square-root price at most $\alpha|\Gamma|+\beta\rk C$ must
+have $\beta\ge\sqrt D$; for linear charges, $\beta\ge D$. In particular no compiler can charge only for
+gates, and Level-2 bounds that depend on $C$ only through its rank never transfer to circuits.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) is Theorem~\ref{thm:single} with $C=I_P$. (b) Apply the compiler to the empty circuit for $I_P$:
+$\beta P\ge P\sqrt D$, respectively $\beta P\ge PD$.
+\end{proof}
+
+\begin{remark}[The chasm]\label{rem:chasm}
+In multi-stage schemes an edge of capacity $u$ and dimension jump $\delta$ stands for a recursive
+subtransform on $k\delta$ digits and is charged $u\sqrt{k\delta}$, whereas a unit-cost circuit moves a
+bit across an arbitrary dimension jump along one wire. The ratio $\sqrt{k\delta}$ is unbounded (it is
+at least $8$ as soon as $k\delta\ge64$). Bridging it for an explicit full-rank operator such as a Cauchy
+or inversion matrix would in particular yield a super-linear lower bound for linear circuits computing
+an explicit matrix, a problem open since~\cite{Valiant77}.
+\end{remark}
+
+\begin{remark}[What a compiler would need]\label{rem:synthesis}
+The four walls locate the missing ingredient. Wall~1 excludes additive combinations of scales: a
+single gate can advance every scale at once. Walls~2 and~3 exclude separator, cut-rank, control and
+exterior certificates, which linear-size padding or decoding fools. Wall~4 shows that rank alone
+cannot be charged to gates. A successful compiler therefore needs a genuinely non-additive gate
+invariant that is sensitive to more than rank, in the spirit of Morgenstern's multiplicative
+$\log|\det|$ invariant for bounded-coefficient linear circuits over $\mathbb{C}$~\cite{Morgenstern73};
+no analogue over $\F_2$ is known.
+\end{remark}
+
+\section{Exact verification}\label{sec:verify}
+
+The accompanying script \texttt{verify.py} (Python~3 standard library only) re-derives every finite
+number in this paper. It uses exclusively integer, rational (\texttt{fractions.Fraction}), Boolean and
+finite-field arithmetic; before running, it parses its own source and asserts that there are no
+floating-point literals, no calls to \texttt{float} or \texttt{complex}, no true-division operator and
+no imports beyond the standard modules it needs. All sampling uses a fixed linear congruential
+generator, so runs are reproducible. The suites are:
+\begin{enumerate}[label={[S\arabic*]},leftmargin=3em]
+\setcounter{enumi}{-1}
+\item self-audit (zero floats);
+\item the tower: the congruence of Lemma~\ref{lem:lte} for $j\le25$, orders of $2$ and of $U$,
+irreducibility of $\Phi_j$ for $j\le3$ (Rabin's test), the functional $\ell$ and the maps $L,L^{-1}$
+for $j\le3$, and the Frobenius matrices, their depth and their exact maximal costs $n/2$ for
+$n=6,18,54,162,486$;
+\item Theorems~\ref{thm:norm}--\ref{thm:selfred} on all of $K_1$ ($64$ elements, $4096$ pairs) and on
+samples in $K_2,K_3$, and the cost recurrences of Theorem~\ref{thm:cost} for $j\le30$ under several
+multiplication models;
+\item the Hua identity with its exceptional set ($190$, $189$, $3906$), the corrected circuit of
+Theorem~\ref{thm:hua} on all $4096$ pairs, the non-affinity of all $63$ nonzero component functions
+of $J$ on $\F_{64}$ (each of degree $5$) and the second-derivative identity of the proof of
+Theorem~\ref{thm:hua}, Karatsuba's identity and its XOR count $8d-4$, and the transposition
+construction of Lemma~\ref{lem:transpose} on random $z$-linear circuits;
+\item Strassen products and M\"obius composition on all $65$ points of $\mathbb{P}^1(\F_{64})$,
+Montgomery batch inversion with $45$ and $27$ multiplications, a Cauchy subproduct tree over
+$\F_{16}$, and the $923$ minors;
+\item the census of Theorem~\ref{thm:census} on all cuts, the conventions of
+Remark~\ref{rem:conventions}, full column rank on the $25$ coordinate cuts and on random
+complements, and subspace polynomials;
+\item Propositions~\ref{prop:Tsquare}--\ref{prop:Tconv} on all unit vectors, the identities of
+Corollary~\ref{cor:accounting}, and the $308$-gate evaluation of the tensor twist;
+\item the integer inequalities behind Lemma~\ref{lem:radial} and Theorem~\ref{thm:single}, all
+partitions of $t\le30$ for Lemma~\ref{lem:prodsum}, and the exact minima of
+Theorem~\ref{thm:multi} for $t\le64$;
+\item Section~\ref{sec:xor}: the Hessian product rule, $\Psi_2$ and $\Psi_3$, exact shrinkage
+expectations and the threshold $549/550$, bentness and the Dickson witness, the functions $q_B$,
+$121/1024$ and the exhaustive correlation $9/16$, the spans $18$, $35$ and the $64$ monomials, random
+read-once separators, and the read-twice minima;
+\item Section~\ref{sec:walls}: the simultaneous increments of Proposition~\ref{prop:simul} (all ten
+balanced cuts of $\F_2^6$, and all cuts for $3\le n\le9$), the certificate of
+Lemma~\ref{lem:expander} and an explicit instance for $n=12$, the padding and spoofing
+constructions, Example~\ref{ex:control} ($16/16$ and $108/256$), and the hub example.
+\end{enumerate}
+The command \texttt{python3 -B -W error verify.py} exits with status $0$ and no warnings; on a current
+laptop it finishes in about one second.
+
+\section{Discussion and open problems}\label{sec:discussion}
+
+\begin{enumerate}[label=(\arabic*)]
+\item The upper bound proved here for the single-bit function $B_N$ is
+$O(N\log N\log\log N)$ (and $O(N\log N)$ given multiplication circuits of size $O(n\log n)$), and the
+only lower bound we prove, $\frac18M_K(n)-O(n)$, is restricted to
+$z$-linear circuits. Is $C(B_N)=\Omega(M_K(n))$ for unrestricted $B_2$ circuits, or does
+nonlinearity in $z$ help?
+\item Is there a gate invariant over $\F_2$ that is non-additive across scales in the sense of
+Theorem~\ref{thm:wall1}, sensitive to more than rank (Proposition~\ref{prop:wall4}), and not fooled by
+the padding of Theorems~\ref{thm:wall2} and~\ref{thm:wall3}?
+\item The census of Theorem~\ref{thm:census} is for $\F_{64}$; Theorem~\ref{thm:fullrank} proves
+exponential cut rank for the vector-valued inversion in every field. Does the scalar multiplicative
+kernel $\ell((xy+1)^{-1})$ have operator-Schmidt rank $(1-o(1))\,4^{n/2}$ on balanced cuts for all $n$?
+\item Can Level-2 certificates be extracted from restricted circuit classes, for example
+$z$-linear or bounded-depth circuits, where Walls~1--4 do not obviously apply?
+\end{enumerate}
+
+\section*{Acknowledgments and Provenance}
+\addcontentsline{toc}{section}{Acknowledgments and Provenance}
+
+This work was carried out in a collaborative workflow of discovery, formalization and independent
+cold-start adversarial verification involving several AI models. \textbf{Gemini~4 Neon} discovered
+and developed the Kummer cubic-tower self-reduction, the characteristic-$2$ Hua equivalence, the
+all-$n$ exponential Schmidt-rank theorem, the Level-2 $r=1/2$ and $r=1$ bounds, the refutations of
+XOR-invariant potentials, the fast group-convolution circuits, and the four-wall barrier to white-box
+causal compilation. \textbf{GPT-6.3-Astra} developed the upstream framework for field inversion and
+causal flows on which these results build. \textbf{Claude Opus~5.5} performed the cold-start hostile
+verification, which caught the corrected Cantor--Kaltofen rate (the stage-network bound is
+$\Theta(NJ)$, not $O(NJ/\log J)$, Corollary~\ref{cor:accounting}) and the dependence of the finite
+census on the basis, zero and output-functional conventions (Section~\ref{sec:conventions} and
+Remark~\ref{rem:conventions}). In preparing the final text every statement was re-derived, and
+several were restricted to exactly what is proved here: the $O(N\log N)$ bound is stated conditionally
+on circuit-model multiplication, the shrinkage ratio exceeds $\frac15$ only for $m\le549$, hard members
+of the $\GL_n$-orbit of $\IP_n$ are obtained by counting, and the barrier constructions of
+Section~\ref{sec:walls} are given with complete proofs. All proofs in this paper are complete and
+self-contained; no result relies on external 2026 preprints. Every finite claim is backed by the
+accompanying exact, zero-float verification script \texttt{verify.py}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BNS92} L.~Babai, N.~Nisan and M.~Szegedy. Multiparty protocols, pseudorandom generators for
+logspace, and time-space trade-offs. \emph{J. Comput. System Sci.}, 45(2):204--232, 1992.
+
+\bibitem{BaurStrassen83} W.~Baur and V.~Strassen. The complexity of partial derivatives.
+\emph{Theoret. Comput. Sci.}, 22(3):317--330, 1983.
+
+\bibitem{CantorKaltofen91} D.~G. Cantor and E.~Kaltofen. On fast multiplication of polynomials over
+arbitrary algebras. \emph{Acta Inform.}, 28(7):693--701, 1991.
+
+\bibitem{Cauchy1841} A.-L. Cauchy. M\'emoire sur les fonctions altern\'ees et sur les sommes
+altern\'ees. \emph{Exercices d'analyse et de physique math\'ematique}, 2:151--159, 1841.
+
+\bibitem{Gowers01} W.~T. Gowers. A new proof of Szemer\'edi's theorem. \emph{Geom. Funct. Anal.},
+11(3):465--588, 2001.
+
+\bibitem{HvdH19} D.~Harvey and J.~van der Hoeven. Faster polynomial multiplication over finite fields
+using cyclotomic coefficient rings. \emph{J. Complexity}, 54:101404, 2019.
+
+\bibitem{HvdH22} D.~Harvey and J.~van der Hoeven. Polynomial multiplication over finite fields in time
+$O(n\log n)$. \emph{J. ACM}, 69(2):Article~12, 2022.
+
+\bibitem{Hastad98} J.~H{\aa}stad. The shrinkage exponent of de Morgan formulas is $2$. \emph{SIAM J.
+Comput.}, 27(1):48--64, 1998.
+
+\bibitem{Khrapchenko71} V.~M. Khrapchenko. Complexity of the realization of a linear function in the
+class of $\Pi$-circuits. \emph{Math. Notes}, 9(1):21--23, 1971.
+
+\bibitem{LidlNiederreiter97} R.~Lidl and H.~Niederreiter. \emph{Finite Fields}. 2nd edition, Cambridge
+University Press, 1997.
+
+\bibitem{MirwaldSchnorr92} R.~Mirwald and C.~P. Schnorr. The multiplicative complexity of quadratic
+Boolean forms. \emph{Theoret. Comput. Sci.}, 102(2):307--328, 1992.
+
+\bibitem{Montgomery87} P.~L. Montgomery. Speeding the Pollard and elliptic curve methods of
+factorization. \emph{Math. Comp.}, 48(177):243--264, 1987.
+
+\bibitem{Morgenstern73} J.~Morgenstern. Note on a lower bound on the linear complexity of the fast
+Fourier transform. \emph{J. ACM}, 20(2):305--306, 1973.
+
+\bibitem{PippengerFischer79} N.~Pippenger and M.~J. Fischer. Relations among complexity measures.
+\emph{J. ACM}, 26(2):361--381, 1979.
+
+\bibitem{Schonhage77} A.~Sch\"onhage. Schnelle Multiplikation von Polynomen \"uber K\"orpern der
+Charakteristik~2. \emph{Acta Inform.}, 7(4):395--398, 1977.
+
+\bibitem{Strassen69} V.~Strassen. Gaussian elimination is not optimal. \emph{Numer. Math.},
+13(4):354--356, 1969.
+
+\bibitem{Valiant75} L.~G. Valiant. On non-linear lower bounds in computational complexity. In
+\emph{Proc. 7th Annual ACM Symposium on Theory of Computing}, pages 45--53, 1975.
+
+\bibitem{Valiant77} L.~G. Valiant. Graph-theoretic arguments in low-level complexity. In
+\emph{Mathematical Foundations of Computer Science 1977}, LNCS 53, pages 162--176. Springer, 1977.
+
+\bibitem{vzGG13} J.~von~zur~Gathen and J.~Gerhard. \emph{Modern Computer Algebra}. 3rd edition,
+Cambridge University Press, 2013.
+
+\end{thebibliography}
+
+\end{document}

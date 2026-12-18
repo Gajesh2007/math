@@ -17,6 +17,7 @@ PAPERS = [
     "09-gaussian-crossing-readers-and-partition-closures",
     "10-free-determinants-and-finite-flag-dimension",
     "11-signed-sparse-matrices-and-2torsion-rigidity",
+    "12-kummer-inversion-schmidt-rank-and-causal-barriers",
 ]
 
 
