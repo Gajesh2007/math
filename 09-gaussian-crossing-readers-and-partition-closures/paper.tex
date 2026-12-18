@@ -1,0 +1,2012 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cl}{\mathcal{F}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\Wev}{W_{\mathrm{ev}}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\AGL}{AGL}
+
+\title{Exact \texorpdfstring{$3\dim X$}{3 dim X} Lower Bounds, 6-Matching Orbit Classification,
+and Binary Fano Refutation for 3-Bit Gaussian Crossing Readers}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the partition-closure model of three-bit crossing readers, a rank-based
+(``Gaussian'') cost model. A reader maintains a subspace $P$ of $W\otimes X$, where
+$W$ is the seven-dimensional space of Boolean functions of three hidden bits modulo
+constants and $X=\F_2^N$ is a record space. Payments add arbitrary vectors at the price
+of their rank increment. A free closure turns an available premise $B\otimes U$ into
+all functions of the joint partition of $B$, tensored with the mask $U$. The reader
+law asserts that the linear demand never exceeds the total charge; equivalently, full
+recovery of the three bits costs at least $3\dim X$. Seven line masks (the binary Fano
+configuration) violate the law at cost $\tfrac83\dim X$.
+
+We prove the following. (A) The reader law holds whenever all closure masks are sums
+of at most five arbitrary subspaces. (B) With completely arbitrary masks, full recovery
+costs at least $\tfrac{1120}{437}\dim X>\tfrac52\dim X$; on $n\ge 243$ hidden states
+the analogous coefficient exceeds $3$, and on $n\ge 255$ states it exceeds $3.0003$.
+(C) Every six-generator reader whose generators have at least half the dimension of
+their sum pays at least $\tfrac{11}{4}\dim X>\tfrac83\dim X$, so the binary Fano value
+is out of reach. (D) A three-closure triple potential gives $C\ge 2N+\dim(A+B+U_*)$ for
+all but $24$ of the $1{,}701$ possible third partitions. (E) Configurations of six
+perfect-matching anchors fall into exactly $898$ relevant orbits. Of these, $892$ obey
+the reader law for arbitrary masks, and all but one obey it in the half-mass
+six-generator setting; the last two cases yield to a new restricted anchor-fiber
+potential. (F) The sole surviving orbit has a three-dimensional endomorphism algebra.
+Its radical singles out a hidden seventh matching of King slope $\tfrac{11}{3}$, and an
+explicit $\F_{16}$ projection is exact on five of its six anchors. Every finite
+computation is certified by an exact, float-free verification script.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{Three-bit crossing readers}
+
+Let $\Omega=\F_2^3$ be a set of eight hidden states. Let $W$ be the seven-dimensional
+binary space of functions $\Omega\to\F_2$ modulo constants, and let $L\le W$ be the
+span of the three coordinate bits. A \emph{reader} works in $W\otimes X$, where
+$X=\F_2^N$ is a record space whose subspaces we call \emph{masks}. It maintains an
+available subspace $P\le W\otimes X$, initially zero, and may repeatedly
+\begin{itemize}[leftmargin=2em]
+\item \emph{pay} for an arbitrary subspace $V\le W\otimes X$, at a charge of at least
+  $\dim(P+V)-\dim P$; or
+\item \emph{close for free}: whenever $B\otimes U\subseteq P$ for some $B\le W$ and some
+  mask $U$ from an allowed family, add $\cl(B)\otimes U$, where $\cl(B)$ is the space
+  of all functions of the partition of $\Omega$ into the common level sets of $B$.
+\end{itemize}
+At the end, the \emph{demand} is $D=P\cap(L\otimes X)$ and $C$ is the total charge. The
+\emph{reader law} is the inequality
+\[
+  \dim D\ \le\ C .
+\]
+Equivalently, \emph{full recovery} ($L\otimes X\subseteq P$) costs at least
+$3\dim X$. This is attained by simply paying for $L\otimes X$. The law thus says that
+free closures, which create nonlinear functions of rows already held on a common mask,
+never help a reader learn linear information. We call the model \emph{Gaussian}
+because every cost is a rank computed by Gaussian elimination, and the closure rule is
+its only nonlinear ingredient. The half-mass hypothesis below abstracts the property
+of the motivating Gaussian-cut instances that each mask carries at least half of the
+total dimension. No proof in this paper uses anything beyond the abstract model of
+Section~\ref{sec:model}.
+
+The law is false for unrestricted masks. In the \emph{binary Fano configuration} the
+seven lines of $X=\F_2^3$ serve as masks. On each line the reader pays for the two
+linear functions constant along it and closes them. Full recovery is then reached at
+cost $8=\tfrac83\dim X$ (Proposition~\ref{prop:fano}). Any positive result must
+therefore restrict the masks. This paper studies three natural restrictions: the
+number of generators of the mask family, the dimension of the generators relative to
+their sum, and the combinatorial type of the four-cell partitions (\emph{anchors})
+that every proper closure must contain.
+
+\subsection{Main results}
+
+\begin{mainthm}[Five arbitrary generators; Theorem~\ref{thm:five}]\label{thmA}
+Let $U_1,\dots,U_5\le X$ be arbitrary subspaces. Every history whose closure masks are
+sums of the $U_i$ satisfies $\dim D\le C$. In particular full recovery costs at least
+$3\dim X$. More generally, the reader law holds for every history in which each
+proper closure premise contains one of at most five fixed anchors.
+\end{mainthm}
+
+\begin{mainthm}[Universal bounds; Theorems~\ref{thm:affine} and~\ref{thm:recursion}]\label{thmB}
+With arbitrary masks and arbitrary payments, full recovery costs at least
+$\tfrac{1120}{437}\dim X>\tfrac52\dim X$, and every history satisfies
+$\dim D-C\le\tfrac{191}{437}\dim X_D$, where $X_D$ is the least mask carrying $D$. On
+$n$ hidden states, recovering all functions costs at least $q(n)\dim X$ for explicit
+rationals $q(n)$ with
+\[
+q(16)=\tfrac{4804800}{1698173},\qquad q(n)>3\ \ (n\ge 243),\qquad
+q(n)>\tfrac{30003}{10000}\ \ (n\ge 255).
+\]
+In particular every reader with at least eight hidden bits pays more than
+$3.0003\dim X$ for complete recovery. These statements are not three-bit results.
+\end{mainthm}
+
+\begin{mainthm}[Breaking the binary Fano value; Theorem~\ref{thm:elevenquarters}]\label{thmC}
+Let $U_1,\dots,U_6\le X$ satisfy $\dim U_i\ge\tfrac12\dim(U_1+\dots+U_6)$ for all $i$.
+Every full-recovery history whose closure masks are sums of the $U_i$ costs at least
+\[
+  C\ \ge\ \tfrac{11}{4}\dim X\ >\ \tfrac83\dim X .
+\]
+No single joint projection can certify a constant above $\tfrac83$, even on the seven
+linear plane closures alone (Proposition~\ref{prop:ceiling}).
+\end{mainthm}
+
+\begin{mainthm}[Three-closure triple potential; Theorem~\ref{thm:triple}]\label{thmD}
+In a six-generator history, let $A,B$ be the masks of the first two proper closures,
+under the extremal conditions $d_0=1$, $\epsilon=0$ of Section~\ref{sec:six}. Let $U_*$
+be the mask of the first later proper closure leaving $A+B$, and suppose some triple
+of states meets at most two cells of each of the three anchor partitions. Then, with
+arbitrary intermediate payments,
+\[
+  C\ \ge\ 2N+\dim(A+B+U_*).
+\]
+The triple hypothesis holds for all $1{,}701$ third partitions when the first two
+anchors form the second extremal shape. For the first shape it holds for $1{,}677$ of
+them, and the $24$ exceptions are exactly the bijections between the two components.
+\end{mainthm}
+
+\begin{mainthm}[Six matching anchors; Theorems~\ref{thm:orbits},~\ref{thm:psi}
+and Corollary~\ref{cor:897}]\label{thmE}
+Configurations of six distinct perfect matchings of $\Omega$ whose covers leave no
+elementary certificate fall into exactly $898$ orbits under relabeling of the states.
+For $892$ of them, every history in which each proper premise contains one of the six
+anchors satisfies the reader law, with arbitrary masks and payments. In the half-mass
+six-generator setting of Theorem~\ref{thmC} with matching anchors, full recovery costs
+at least $3\dim X$ for all orbits except one, \emph{Case~6}. The two orbits that resist
+both certificates and the first-pair test, Cases~12 and~14, are handled by the
+anchor-fiber potential
+$\Psi_{F_0}(P)=\dim P|_{F_0}-\dim\bigl(J_{F_0}(P)\cap(A+B)\bigr)$.
+\end{mainthm}
+
+\begin{mainthm}[Anatomy of Case 6; Section~\ref{sec:case6}]\label{thmF}
+The surviving orbit consists of the six matchings
+\[
+01|23|45|67,\quad 01|24|36|57,\quad 01|27|34|56,\quad 02|17|36|45,\quad
+03|16|24|57,\quad 05|14|27|36 .
+\]
+The algebra of endomorphisms of the even-weight space $\Wev$ preserving their six
+algebras is $\F_2 I\oplus R$, with $R^2=0$ and $\dim R=2$. The radical $R$ singles out
+the algebra $T_3$ of the seventh matching $01|27|36|45$ as its common kernel and
+image. This $T_3$ is the unique subspace of maximal King slope $\tfrac{11}{3}$. Among
+the $21$ orbits lacking one-copy certificates, the maximal slope separates the four
+orbits with three-dimensional endomorphism algebra (slope at least $\tfrac72$) from the
+orbits closed by two-copy certificates (slope at most $\tfrac{10}{3}$) and from Cases~12
+and~14 (slope $3$). An explicit map $J_0:W\to\F_{16}^3$ meets the one-copy certificate
+conditions exactly on five of the six anchors. On the sixth, the failure is confined to
+the eight-vector coset $45+M_4$.
+\end{mainthm}
+
+\subsection{Methods, scope and verification}
+
+Theorems~\ref{thmA} and~\ref{thmE} rest on \emph{projection certificates}: surjections
+$J:W^m_K\to K^{3m}$ ($m\in\{1,2\}$) over a rational function field $K$ over $\F_2$ or
+$\F_{16}$, under which every closure of a premise containing an anchor preserves the
+projected rank. Lemma~\ref{lem:criterion} reduces their existence to finitely many
+exact tests. Theorem~\ref{thmB} uses a single joint projection after mixing
+auxiliary copies (an \emph{admissible block}). The block is built from the affine
+planes of $\F_2^3$ and amplified by a random compression lemma.
+Theorems~\ref{thmC} and~\ref{thmD} combine three potentials: the restricted rank on a
+triple, and projections modulo the first and second closure masks. The anchor-fiber
+potential of Theorem~\ref{thmE} is restricted to a four-state fiber and charged only
+inside $A+B$. It is proved in the six-generator pooled-record anchor model, for full
+recovery, and its validity depends on the anchor structure of the six generators;
+Example~\ref{ex:boundary} shows that it fails for an arbitrary mask outside $A+B$.
+
+The following problems remain open: Case~6 under the half-mass hypothesis, six
+generators with non-matching anchors beyond Theorem~\ref{thmC}, and the exact
+three-bit coefficient for arbitrary masks, which lies in
+$[\tfrac{1120}{437},\tfrac83]$. Remark~\ref{rem:telescoping} records why a naive
+telescoping argument cannot settle Case~6.
+
+Every finite statement is checked by the accompanying script \texttt{verify.py}. It
+uses only the Python standard library and exact integer, rational and finite-field
+arithmetic. An abstract-syntax-tree self-check at startup rejects floating-point
+literals, \texttt{float} calls and true division. Appendix~\ref{app:verify} lists its
+check groups.
+
+%======================================================================
+\section{The partition-closure model}\label{sec:model}
+%======================================================================
+
+\subsection{Functions, partitions and anchors}
+
+Let $\Omega$ be a finite set of states, and let $W_\Omega=\F_2^\Omega/\F_2\mathbf 1$ be
+the space of functions modulo constants. Its elements are called \emph{rows}. For a
+partition $\pi$ of $\Omega$, the \emph{partition algebra} $A(\pi)\le W_\Omega$ consists
+of the functions constant on every cell; it has dimension $|\pi|-1$. For $B\le
+W_\Omega$, the \emph{joint partition} $\pi(B)$ is the partition into common level
+sets of all members of $B$. This is well defined modulo constants. Its
+\emph{closure} is $\cl(B)=A(\pi(B))$, and $B$ is \emph{closed} if $\cl(B)=B$.
+
+\begin{lemma}\label{lem:closure-basics}
+Let $B\le W_\Omega$.
+\begin{enumerate}[label=(\alph*)]
+\item $B\subseteq\cl(B)$. The closure $\cl(B)$ is the smallest partition algebra
+  containing $B$, and it is spanned by the products of representatives of members of
+  $B$, the empty product included.
+\item For $S\subseteq\Omega$, let $\res_S:W_\Omega\to W_S$ be restriction. Then
+  $\res_S\cl(B)=\cl(\res_S B)$.
+\item Suppose $\dim B=2$. Then $\pi(B)$ has four cells if and only if the two members of
+  a basis take all four joint values. In that case
+  $B=E_{\pi(B)}$ and $\cl(B)=A(\pi(B))$. Here, for a four-cell partition $\pi$,
+  \[
+    E_\pi=\{f\in A(\pi): f\ \text{takes the value $1$ on an even number of cells}\}
+  \]
+  is the \emph{even plane} of $\pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Every partition algebra containing $B$ consists of functions constant on the
+cells of a partition refining $\pi(B)$, so it contains $A(\pi(B))$. Let $b_1,\dots,b_r$
+represent a basis of $B$. The functions of the tuple $(b_1,\dots,b_r)$ are exactly
+the polynomials in the $b_i$, that is, the span of the products
+$\prod_{i\in I}b_i$.
+(b) Restriction is a ring homomorphism on functions, so it maps the span of products
+of $B$ onto the span of products of $\res_S B$; now apply (a) on $S$.
+(c) If $(f,g)$ takes all four values, label the four cells by $(f,g)\in\F_2^2$. Each of
+$f$, $g$ and $f+g$ is a nonzero affine function of the label. It therefore equals $1$
+on exactly two cells, so $B\subseteq E_{\pi(B)}$. Both spaces have dimension $2$,
+because the even functions on four cells form a three-dimensional space containing the
+constants. If $(f,g)$ takes at most three values, $\pi(B)$ has at most three cells.
+\end{proof}
+
+An \emph{anchor} is the even plane $E_\pi$ of a four-cell partition $\pi$; we write
+$M_\pi=A(\pi)$, of dimension $3$. A four-cell partition all of whose cells have size two is a
+\emph{perfect matching}.
+
+\paragraph{Three bits.} From now on, unless another state set is named,
+$\Omega=\F_2^3$, $W=W_\Omega$ and $\dim W=7$. The state $s\in\{0,\dots,7\}$ is the
+vector $(s_0,s_1,s_2)$ with $s=s_0+2s_1+4s_2$. A row is encoded by the integer
+$\sum_{s<7}f(s)2^s$ of its representative $f$ with $f(7)=0$. For example, the indicator
+$\mathbf 1_{\{0,1,2,4\}}$ is $23$ and $\mathbf 1_{\{0,2,3,5\}}$ is $45$. The coordinate
+bits span $L=\ip{15,51,85}$. Since $|\Omega|$ is even, the parity of the weight of a
+row is well defined. The even-weight rows form a hyperplane $\Wev$, and $M_\pi\le\Wev$
+for every perfect matching $\pi$. There are $S(8,4)=1{,}701$ four-cell partitions and
+$105$ perfect matchings~\cite{stanley}. Every partition is encoded by its \emph{restricted growth
+string} $(\pi(0),\dots,\pi(7))$: the cells are named $0,1,2,\dots$ in order of first
+appearance. \emph{Matching $i$} is the $i$-th perfect matching ($i=0,\dots,104$) in
+lexicographic order of these strings. For instance, matchings $0,4,8$ are
+$01|23|45|67$, $01|24|36|57$ and $01|27|34|56$. We always print pair partitions next to
+indices; the pair partitions, not the indices, are authoritative.
+
+\subsection{Histories, costs and the reader law}
+
+\begin{definition}\label{def:history}
+Let $X$ be a finite-dimensional binary space, $N=\dim X$, and let $\cU$ be a family of
+subspaces of $X$ (the \emph{allowed masks}). A \emph{$\cU$-history} on $\Omega$ is a
+sequence $0=P_0\le P_1\le\dots\le P_T\le W_\Omega\otimes X$ in which each step is
+either
+\begin{enumerate}[label=(\roman*)]
+\item a \emph{payment} $P_t=P_{t-1}+V_t$ for an arbitrary subspace $V_t$, with
+  \emph{charge} $c_t\ge\dim P_t-\dim P_{t-1}$; or
+\item a \emph{closure} at a mask $U\in\cU$ with \emph{premise} $B\le W_\Omega$, allowed
+  when $B\otimes U\subseteq P_{t-1}$, with $P_t=P_{t-1}+\cl(B)\otimes U$.
+\end{enumerate}
+The \emph{cost} is $C=\sum_t c_t$. A closure is \emph{proper} if $\cl(B)\neq B$;
+improper closures do not change $P$. The family $\cU$ is \emph{generated} by
+$U_1,\dots,U_m$ if it consists of all sums of the $U_i$; then the $U_i$ are the
+\emph{generators}. For $\Omega=\F_2^3$, the \emph{demand} is $D=P_T\cap(L\otimes X)$, and
+the history achieves \emph{full recovery} if $L\otimes X\subseteq P_T$. For a general
+$\Omega$, \emph{complete recovery} means $W_\Omega\otimes X\subseteq P_T$.
+\end{definition}
+
+The charge convention covers sequential readers that are charged for each new reading
+by its rank increment over everything previously available. Lower bounds for the
+present model therefore apply to them. We may and do assume $c_t=\dim P_t-\dim P_{t-1}$.
+
+\begin{lemma}[Basic operations]\label{lem:basic}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item (Law versus recovery.) If every full-recovery $\cU$-history on $X$ costs at least
+  $3N$, then every $\cU$-history on $X$ satisfies $\dim D\le C$.
+\item (Splitting.) A closure at $U_1+U_2$ with premise $B$ has the same effect as the two
+  closures at $U_1$ and at $U_2$ with the same premise, both of which are allowed.
+\item (Monotonicity.) Enlarging $P_t$ at some time never increases later charges and
+  keeps every later closure allowed.
+\item (Projection of masks.) For a linear map $\varphi:X\to X'$, applying
+  $1\otimes\varphi$ to every $P_t$ gives a $\varphi(\cU)$-history on $X'$ whose charges
+  do not exceed the original ones. If $\varphi$ is onto and the original history
+  achieves full or complete recovery, so does the image.
+\item (Restriction of states.) For $S\subseteq\Omega$, applying $\res_S\otimes 1$ gives a
+  history on the state set $S$ with no larger charges, and complete recovery maps to
+  complete recovery.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Append a payment of $L\otimes X$. Its charge is
+$\dim(P_T+L\otimes X)-\dim P_T=3N-\dim D$, and the result is a full recovery, so
+$C+3N-\dim D\ge 3N$.
+(b) $B\otimes(U_1+U_2)\subseteq P$ implies $B\otimes U_j\subseteq P$, and
+$\cl(B)\otimes U_1+\cl(B)\otimes U_2=\cl(B)\otimes(U_1+U_2)$.
+(c) $\dim(P'+V)-\dim P'\le\dim(P+V)-\dim P$ whenever $P\subseteq P'$.
+(d) and (e): Linear maps do not increase rank increments. The images of premises are
+premises: $(1\otimes\varphi)(B\otimes U)=B\otimes\varphi(U)$, and
+$(\res_S\otimes1)(\cl(B)\otimes U)=\cl(\res_SB)\otimes U$ by
+Lemma~\ref{lem:closure-basics}(b).
+\end{proof}
+
+\begin{remark}[Relabeling]\label{rem:relabel}
+A permutation $\sigma$ of $\Omega$ acts on $W$, commutes with $\cl$, and carries
+histories to histories with the same masks and costs, mapping $L$ to $\sigma L$. Every
+proof below uses only two properties of $L$. First, $L$ is three-dimensional and
+separates the eight states, so $\cl(L+E)=W$ for every $E$. Second, for every triple
+$T$ of states, $\res_T L=W_T$. Both properties hold for $\sigma L$. Hence every result
+stated for a configuration of partitions holds verbatim for every relabeled
+configuration, and it suffices to treat one representative per orbit of the
+symmetric group $\mathfrak S_8$.
+\end{remark}
+
+\begin{lemma}[Few points]\label{lem:fewpoints}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $|S|=3$, every subspace of $W_S$ is closed.
+\item If $|S|=4$, the only non-closed subspace of $W_S$ is the even plane
+  $\{0\}\cup\{$the three splits of $S$ into two pairs$\}$.
+\item (Odd rows.) Let $\pi$ be a four-cell partition and $|S|=4$. Suppose the nonzero
+  intersection sizes of $S$ with the cells of $\pi$ are $(1,1,2)$ or $(1,3)$
+  (the \emph{profile} of $\pi$ on $S$). Then $\res_S E_\pi$ contains a row of odd weight,
+  and $\res_S B$ is closed for every $B\supseteq E_\pi$. For the profiles $(2,2)$,
+  $(1,1,1,1)$ and $(4)$, every row of $\res_SE_\pi$ has even weight.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\dim W_S=2$, and a single nonconstant function on three points has two level
+sets.
+(b) Subspaces of dimension $0$, $1$ or $3$ are closed. A plane $\ip{f,g}$ is closed
+exactly when $(f,g)$ takes three values on $S$. If it takes all four, then $f$, $g$ and
+$f+g$ are balanced on $S$, so the plane consists of the even-weight rows. These form
+the even plane, the unique plane of even rows.
+(c) Let $c$ be a cell meeting $S$ in one point, and let $c'$ be a cell meeting $S$ in
+an even number of points ($0$ or $2$). Such a $c'$ exists for the profiles $(1,1,2)$
+and $(1,3)$, because a four-cell partition has a cell missing $S$ in these cases. The
+row $\mathbf 1_{c\cup c'}$ lies in $E_\pi$ and has odd weight $1+|c'\cap S|$ on $S$.
+If $\res_SB$ contains an odd row, it is not the even plane, so it is closed by (b).
+For the other three profiles, every union of two cells meets $S$ in an even number of
+points.
+\end{proof}
+
+\subsection{Deferral, spanning and pooled records}
+
+\begin{lemma}[Deferral]\label{lem:deferral}
+Let $(P_t)$ be a history of cost $C$, and let $\mathcal C$ be a set of its closure
+steps containing every proper closure. Consider the history $(S_t)$ that, for each step
+of $\mathcal C$ in order, first pays for the premise $B\otimes U$ (at its rank increment
+over the current $S$) and then performs the same closure; finally it pays for
+$P_T$. Then $S_t\subseteq P_t$ at corresponding times, and the final span is $P_T$.
+Its cost is at most $C$. Moreover, before the final payment the total amount paid
+plus the gap $\dim P_T-\dim S_T$ is at most $C$.
+\end{lemma}
+
+\begin{proof}
+Track the gap $\gamma=\dim P-\dim S$ with $S\subseteq P$. An original payment raises
+$\gamma$ by at most its charge. An improper closure changes neither span. For a step of
+$\mathcal C$, the purchase of $B\otimes U\subseteq P$ lowers $\gamma$ by exactly its
+cost. The closure then adds $Y=\cl(B)\otimes U$ to both spans and does not raise
+$\gamma$, since
+$\dim(P+Y)-\dim P=\dim Y-\dim(P\cap Y)\le\dim Y-\dim(S\cap Y)$. By induction, the
+amount paid plus $\gamma$ never exceeds the original charges so far. The final payment
+costs $\gamma_T$.
+\end{proof}
+
+\begin{lemma}[Spanning reduction]\label{lem:spanning}
+Let $\cU$ be generated by $U_1,\dots,U_m$, and set $X_1=\sum_iU_i$. From every
+full-recovery $\cU$-history on $X$ of cost $C$ one obtains a full-recovery
+$\cU$-history on $X_1$ of cost at most $C-3\dim(X/X_1)$. Its closures are closures of
+the original history.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:deferral} with $\mathcal C$ the set of all closures. Every premise
+and every closure lies in $W\otimes X_1$, so $S_T\le W\otimes X_1$. Let
+$q:X\to X/X_1$ be the quotient map. The gap splits as
+\[
+  \gamma_T=\bigl[\dim P_T-\dim(P_T\cap W\otimes X_1)\bigr]+
+  \bigl[\dim(P_T\cap W\otimes X_1)-\dim S_T\bigr].
+\]
+The first bracket equals $\dim(1\otimes q)P_T\ge\dim(1\otimes q)(L\otimes X)=3\dim(X/X_1)$.
+Ending the deferred history with a payment for $P_T\cap(W\otimes X_1)\supseteq L\otimes X_1$
+costs the second bracket and gives the required history on $X_1$.
+\end{proof}
+
+\begin{lemma}[Pooled records and anchors]\label{lem:pooled}
+Let $\cU$ be generated by $U_1,\dots,U_m$. Every $\cU$-history can be replaced by a
+\emph{pooled} $\cU$-history of no larger cost whose spans contain the original spans at
+corresponding times. In the pooled history, each generator $i$ carries a \emph{record}
+$A_i$, a closed subspace of $W$ that is initially $0$, with $A_i\otimes U_i\subseteq P$
+at all times. Every closure has the form: for some $g\in W$ with
+$(A_i+\ip g)\otimes U_i\subseteq P$, close $A_i+\ip g$ at $U_i$, then set
+$A_i:=\cl(A_i+\ip g)$. Furthermore:
+\begin{enumerate}[label=(\alph*)]
+\item if such a closure is proper, then $g$ splits at least two cells of $\pi(A_i)$;
+\item at the first proper closure at generator $i$ there is a plane
+  $E_i\subseteq A_i+\ip g$ that is an anchor, and every later premise at generator $i$
+  contains $E_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Replace a closure at $U=\sum_{i\in I}U_i$ with premise $B$ as follows. For each $i\in I$
+and each $g$ in a basis of $B$, close $A_i+\ip g$ at $U_i$ and update $A_i$. Each step is
+allowed, because $A_i\otimes U_i\subseteq P$ and $g\otimes U_i\subseteq B\otimes U\subseteq P$.
+Afterwards $A_i$ is a partition algebra containing $B$, so $A_i\supseteq\cl(B)$ by
+Lemma~\ref{lem:closure-basics}(a). Hence $\cl(B)\otimes U\subseteq P$. By
+Lemma~\ref{lem:basic}(c), the original payments cost no more.
+(a) If $g$ splits no cell of $\pi(A_i)$ then $g\in A_i$. If it splits exactly one,
+then $\cl(A_i+\ip g)$ has one more cell than $\pi(A_i)$ and equals $A_i+\ip g$.
+(b) Choose $h\in A_i$ taking different values on two cells split by $g$. Then $(h,g)$
+takes all four joint values, and $E_i=\ip{h,g}$ is an anchor by
+Lemma~\ref{lem:closure-basics}(c). Afterwards $A_i\supseteq\cl(A_i+\ip g)\supseteq E_i$
+forever, and every later premise at $i$ contains $A_i$.
+\end{proof}
+
+\begin{definition}[Pooled-record anchor model]\label{def:anchormodel}
+A generator is \emph{proper} if it carries a proper closure. Its \emph{anchor} is the
+plane $E_i$ of Lemma~\ref{lem:pooled}(b). Its \emph{anchor partition} $p_i$ is the
+four-cell partition $\pi(E_i)$, with algebra $M_i=A(p_i)$. A history in pooled form
+together with these anchors is said to lie in the \emph{pooled-record anchor model}: every
+closure takes place at a single generator, and every proper premise at a proper
+generator contains that generator's anchor.
+\end{definition}
+
+By Lemma~\ref{lem:pooled}, every lower bound proved for pooled histories applies to
+arbitrary $\cU$-histories. A pooled history may also be deferred
+(Lemma~\ref{lem:deferral}): the deferred history performs the same closures, so it
+again lies in the pooled-record anchor model with the same anchors.
+
+%======================================================================
+\section{Projection certificates}\label{sec:cert}
+%======================================================================
+
+Throughout this section $K$ is a field of characteristic two. For a binary subspace
+$B\le W$ we write $B_K=B\otimes K$ and $B_K^m=(B_K)^{\oplus m}\le W_K^m$.
+
+\begin{lemma}[Projection principle]\label{lem:principle}
+Let $E_1,\dots,E_r$ be anchors and $m\ge1$, and let $J:W_K^m\to K^{3m}$ be a $K$-linear
+surjection such that
+\begin{equation}\label{eq:principle}
+  J\bigl(\cl(B)_K^m\bigr)=J\bigl(B_K^m\bigr)\qquad
+  \text{for every binary } B\le W \text{ containing some } E_i .
+\end{equation}
+Then every history in which each proper closure premise contains some $E_i$ satisfies
+$\dim D\le C$. Masks and payments are arbitrary.
+\end{lemma}
+
+\begin{proof}
+Let $X_0$ be the sum of the masks of all proper closures, and fix a complement
+$X=X_0\oplus Z$. Then $W^m\otimes X=(W^m\otimes X_0)\oplus(W^m\otimes Z)$. Define
+\begin{gather*}
+  \Theta=(J\otimes 1_{X_0})\oplus 1_{W^m\otimes Z}\ :\ W_K^m\otimes X_K\longrightarrow
+  (K^{3m}\otimes X_{0,K})\oplus(W_K^m\otimes Z_K),\\
+  \Phi(P)=\dim_K\Theta\bigl((P_K)^{\oplus m}\bigr),
+\end{gather*}
+where $(P_K)^{\oplus m}\le(W\otimes X)_K^{\oplus m}=W_K^m\otimes X_K$.
+A payment of charge $c$ raises $\dim (P_K)^{\oplus m}$ by $mc$, hence raises $\Phi$ by at
+most $mc$. An improper closure changes nothing. A proper closure at $U\subseteq X_0$
+with premise $B\supseteq E_i$ adds a space whose image is
+$J(\cl(B)_K^m)\otimes U_K=J(B_K^m)\otimes U_K$, which is already the image of
+$(B\otimes U)_K^{\oplus m}\subseteq(P_K)^{\oplus m}$. So $\Phi$ is unchanged.
+
+After the history, pay for $L\otimes X$ at charge $3N-\dim D$. Then, at every mask $U$
+of a proper closure, close $L+E_i$, where $E_i$ is an anchor contained in the premise
+of that closure. These closures are allowed, satisfy the hypothesis, and by
+Remark~\ref{rem:relabel} add $\cl(L+E_i)\otimes U=W\otimes U$. The final span contains
+$W\otimes X_0+L\otimes Z$. Its image contains $K^{3m}\otimes X_{0,K}$ (as $J$ is onto)
+and $L_K^m\otimes Z_K$, so $\Phi\ge 3m\dim X_0+3m\dim Z=3mN$. Since $\Phi$ started at
+$0$, we get $m(C+3N-\dim D)\ge 3mN$.
+\end{proof}
+
+\begin{lemma}[Certificate criterion]\label{lem:criterion}
+Let $k\in\{\F_2,\F_{16}\}$, where $\F_{16}=\F_2[t]/(t^4+t+1)$~\cite{lidl}, and
+$m\in\{1,2\}$. Let $E_1,\dots,E_r$ be anchors and
+$N_i\in k^{m\times 3m}$ matrices of rank $m$. Let $\cJ\le k^{3m\times 7}$ be a subspace
+with basis $J_1,\dots,J_d$, acting on $W=\F_2^7$ through the encoding of rows. Put
+\[
+  H_i=\{x\in W:\ N_iJ_sx=0\ \text{for all } s\}\qquad(\text{a binary subspace}),
+\]
+and assume:
+\begin{enumerate}[label=(C\arabic*),start=0]
+\item $E_i\subseteq H_i$ for all $i$;
+\item $\rank\binom{N_i}{N_j}=2m$ for some $i\neq j$;
+\item for each $i$ there are $A_1,\dots,A_m\in\cJ$ such that the map
+  $E_i^m\to k^{3m}$, $(w_1,\dots,w_m)\mapsto\sum_rA_rw_r$, has rank $2m$;
+\item for each $i$ and each $x\in W$, $\dim_k\spn\{N_iJ_sx: 1\le s\le d\}\in\{0,m\}$;
+\item every $H_i$ is closed, i.e.\ a partition algebra.
+\end{enumerate}
+Let $K=k(z_{rs})$ be the rational function field in independent indeterminates
+($1\le r\le m$, $1\le s\le d$), and let
+$J(w_1,\dots,w_m)=\sum_{r,s}z_{rs}J_sw_r$. Then $J$ is surjective and satisfies
+\eqref{eq:principle}.
+\end{lemma}
+
+\begin{proof}
+By (C0), $N_iJ(E_{i,K}^m)=0$, so $J(E_{i,K}^m)\subseteq\ker N_i$, which has dimension
+$2m$. The rank of $J$ on $E_{i,K}^m$ is the rank of a matrix over the polynomial ring
+$k[z]$. Specializing the $z_{r\cdot}$ to the coefficients of $A_r$ gives rank $2m$
+by (C2), so some $2m$-minor is a nonzero polynomial. Hence $J(E_{i,K}^m)=\ker N_i$.
+By (C1), $\ker N_i+\ker N_j=K^{3m}$, and therefore $J$ is onto.
+
+Let $x\in W\setminus H_i$. By (C3), the vectors $N_iJ_sx$ span $k^m$. For
+$r=1,\dots,m$ put $v_r=\sum_sz_{rs}N_iJ_sx$. Specializing the $r$-th group of
+indeterminates so that $v_r$ becomes the $r$-th unit vector shows that
+$\det(v_1,\dots,v_m)\neq0$. Hence $N_iJ(\ip x_K^m)=K^m$.
+
+Now let $B\supseteq E_i$ be binary. If $B$ contains some $x\notin H_i$, then $J(B_K^m)$
+contains $\ker N_i$ and also maps onto $K^m$ under $N_i$, so $J(B_K^m)=K^{3m}$ and
+\eqref{eq:principle} holds trivially. Otherwise $B\subseteq H_i$, and by (C4)
+$\cl(B)\subseteq\cl(H_i)=H_i$. Then
+$J(\cl(B)_K^m)\subseteq\ker N_i=J(E_{i,K}^m)\subseteq J(B_K^m)$. The reverse inclusion
+is clear.
+\end{proof}
+
+For $m=1$, condition (C3) is automatic. A certificate with $m=1$ and $k=\F_2$ is called
+\emph{binary}. Certificates are found by the following \emph{enlargement procedure}.
+Given normals $N_i$, start with $Q_i=M_i$ and let $\cJ$ be the space of all $J$ with
+$N_iJQ_i=0$ for every $i$. If some $H_i$ is not closed, replace $Q_i$ by $\cl(H_i)$ and
+repeat; fail if some $Q_i$ becomes $W$. Since $Q_i\subseteq H_i$, every replacement
+strictly enlarges $Q_i$, so the procedure terminates. On success (C0) and (C4) hold,
+and (C1)--(C3) are then tested directly. The tests (C2) use basis matrices and sums of
+two of them as candidates $A_r$. Whenever a certificate is claimed below,
+\texttt{verify.py} runs this procedure from the stored normals and checks
+(C0)--(C4) exactly.
+
+\begin{lemma}[Elementary certificates]\label{lem:elementary}
+Let $p_1,\dots,p_r$ be four-cell partitions with anchors $E_i$.
+\begin{enumerate}[label=(T\arabic*)]
+\item Suppose some triple $T$ meets at most two cells of every $p_i$. Let
+  $J(f)=(f(t_1)-f(t_0),\,f(t_2)-f(t_0),\,\lambda(f))$, where $T=\{t_0,t_1,t_2\}$ and
+  $\lambda$ is a linear form with independent indeterminate coefficients. Then $J$
+  satisfies Lemma~\ref{lem:principle} with $m=1$.
+\item Suppose some four-set $S$ has profile $(1,1,2)$ or $(1,3)$ under every $p_i$.
+  Then $J=\res_S:W\to W_S\cong\F_2^3$ satisfies Lemma~\ref{lem:principle} with $m=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(T1) The first two coordinates of $J$ compute $\res_T$. A generic $\lambda$ does not
+vanish on any nonzero binary subspace, so
+$\rank J(B)=\dim\res_TB+\min(1,\dim(B\cap\ker\res_T))=\min(\dim B,1+\dim\res_TB)$. In
+particular $J$ is onto. If $B\supseteq E_i$, then $\dim\res_TE_i\le1<2$, so
+$B\cap\ker\res_T\neq0$ and $\rank J(B)=1+\dim\res_TB$. By
+Lemma~\ref{lem:closure-basics}(b) and Lemma~\ref{lem:fewpoints}(a),
+$\res_T\cl(B)=\res_TB$, so $\rank J(\cl(B))\le 1+\dim\res_TB=\rank J(B)$. Since
+$J(B)\subseteq J(\cl(B))$, the images coincide.
+(T2) By Lemma~\ref{lem:fewpoints}(c), $\res_SB$ is closed whenever $B\supseteq E_i$.
+Hence $\res_S\cl(B)=\cl(\res_SB)=\res_SB$, and restriction is onto.
+\end{proof}
+
+\begin{definition}[Covers]\label{def:cover}
+The $126$ \emph{tests} are the $56$ triples and the $70$ four-sets of states. The
+\emph{cover} $\operatorname{cov}(\pi)$ of a four-cell partition consists of the triples
+meeting three of its cells and the four-sets on which its profile is neither
+$(1,1,2)$ nor $(1,3)$. The \emph{weight} $w(\pi)$ is the number of four-sets in
+$\operatorname{cov}(\pi)$.
+\end{definition}
+
+\begin{corollary}\label{cor:cover}
+If $\bigcup_i\operatorname{cov}(p_i)$ misses some test, then a map $J$ as in
+Lemma~\ref{lem:principle} exists for $p_1,\dots,p_r$.
+\end{corollary}
+
+%======================================================================
+\section{Five arbitrary generators}\label{sec:five}
+%======================================================================
+
+\begin{theorem}[Five anchors]\label{thm:fiveanchors}
+Let $E_1,\dots,E_r$ be anchors with $r\le5$. Every history, with arbitrary masks and
+payments, in which every proper closure premise contains some $E_i$ satisfies
+$\dim D\le C$.
+\end{theorem}
+
+\begin{theorem}[Theorem~\ref{thmA}]\label{thm:five}
+If the allowed masks are the sums of at most five arbitrary subspaces $U_1,\dots,U_5$
+of $X$, then every history satisfies $\dim D\le C$. In particular full recovery costs
+at least $3\dim X$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:five} from Theorem~\ref{thm:fiveanchors}]
+By Lemma~\ref{lem:pooled}, pass to a pooled history of no larger cost. Its demand
+contains the original demand, and it lies in the pooled-record anchor model with at most five
+anchors.
+\end{proof}
+
+The proof of Theorem~\ref{thm:fiveanchors} reduces to a finite computation. Remove
+repeated partitions and pad with further four-cell partitions to exactly five distinct
+partitions $p_1,\dots,p_5$. The hypothesis survives, since it only requires
+containment of \emph{some} listed anchor. By Remark~\ref{rem:relabel} and
+Lemma~\ref{lem:principle}, it suffices to produce a map $J$ satisfying
+\eqref{eq:principle} for one representative of every $\mathfrak S_8$-orbit of five-sets
+of distinct four-cell partitions. If the covers miss a test, Corollary~\ref{cor:cover}
+applies. The remaining orbits are handled by the following proposition, which
+completes the proof.
+
+\begin{proposition}\label{prop:fivesearch}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item The weight of a four-cell partition depends only on its cell sizes:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+cell sizes & $(2,2,2,2)$ & $(1,2,2,3)$ & $(1,1,3,3)$ & $(1,1,2,4)$ & $(1,1,1,5)$\\
+\midrule
+weight $w$ & $22$ & $19$ & $18$ & $15$ & $10$\\
+number of partitions & $105$ & $840$ & $280$ & $420$ & $56$\\
+order of a stabilizer in $\mathfrak S_8$ & $384$ & $48$ & $144$ & $96$ & $720$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item Order the $1{,}701$ partitions by decreasing weight, breaking ties
+  lexicographically by restricted growth strings, and identify each partition with its
+  position. The first positions of the five weight classes are
+  $0,105,945,1225,1645$. No three partitions cover all $126$ tests. Exactly $533$
+  sorted position tuples $f<j<k<l<r$ satisfy conditions (i)--(vii) below and have full
+  cover union: $471$ with $w(f)=22$, $42$ with $w(f)=19$ and $20$ with $w(f)=18$.
+\item Each of these $533$ five-sets has a certificate in the sense of
+  Lemma~\ref{lem:criterion} with $m=1$: $529$ binary ones and $4$ over $\F_{16}$.
+\end{enumerate}
+The conditions are:
+(i) $f$ is the first position of its weight class, and $w(f)\neq10$;
+(ii) $j$ is the least element of its orbit under $\Stab(f)$;
+(iii) every $p\in\{k,l,r\}$ has all its $\Stab(f)$-images $\ge j$;
+(iv) $k$ is the least element of its orbit under $\Stab(f,j)=\Stab(f)\cap\Stab(j)$;
+(v) $l$ and $r$ have all their $\Stab(f,j)$-images $\ge k$;
+(vi) the number $b$ of four-sets covered by none of $f,j,k$ satisfies $b\le 2w(k)$;
+(vii) for the uncovered test $t^\ast$ fixed by the search (any fixed choice works), one
+of $l,r$ covers $t^\ast$ together with at least $b-w(k)$ of the $b$ uncovered
+four-sets.
+\end{proposition}
+
+\begin{proof}
+Parts (a), (b) and the certificates in (c) are verified exhaustively by
+\texttt{verify.py}. The stabilizers are generated by trying all permutations of the
+states against each class representative. It remains to show that every orbit of
+five-sets with full cover union contains a tuple satisfying (i)--(vii). Covers and
+weights are $\mathfrak S_8$-invariant, and the weight determines the cell sizes, hence
+the orbit, of a single partition.
+
+Let $(f,j,k,l,r)$ be the lexicographically least sorted position tuple in an orbit
+with full union.
+(i) Five partitions of weight $10$ cover at most $50<70$ four-sets, so $w(f)\neq10$. A
+permutation carrying $f$ to the first position $f_0$ of its class produces a tuple
+whose other members have weight at most $w(f)$, hence positions above $f_0$.
+Minimality gives $f=f_0$.
+(ii) If $a\in\Stab(f)$ maps $j$ to $j'<j$, then $j'\neq f$. As in (i), $j'>f$, and the
+sorted image tuple $(f,\le j',\dots)$ is smaller.
+(iii) The same argument applies to every later member.
+(iv), (v) Apply the argument to $\Stab(f,j)$. By (iii), images of $k,l,r$ under
+$\Stab(f,j)$ are larger than $j$.
+(vi) The members $l,r$ come after $k$, so each covers at most $w(k)$ four-sets.
+(vii) One of $l,r$ must cover $t^\ast$, and the other covers at most $w(k)$ of the
+uncovered four-sets.
+The search in \texttt{verify.py} enumerates exactly the tuples allowed by (i)--(vii)
+and keeps those with full union.
+\end{proof}
+
+\begin{remark}
+In the search, the test $t^\ast$ is chosen to minimize the number of remaining
+candidates covering it. For the last member, all candidates are intersected over the
+still-uncovered tests. The output may contain several tuples from one orbit; this is
+harmless.
+\end{remark}
+
+%======================================================================
+\section{Universal lower bounds for arbitrary masks}\label{sec:universal}
+%======================================================================
+
+In this section masks are arbitrary, so we may always close at $X$ itself. For
+$\Omega=\F_2^3$, full recovery therefore implies complete recovery after one more free
+closure of $L$ at $X$.
+
+\subsection{Admissible blocks and the projection potential}
+
+Let $\Omega$ be a finite set with $n=|\Omega|\ge4$. Let $V_\Omega\le\F_2^\Omega$ be the
+even-weight vectors, identified with the dual of $W_\Omega$ through
+$\ip{f,v}=\sum_sf(s)v(s)$. For a field $F\supseteq\F_2$ and a map
+$\pi:\Omega\to\{1,2,3,4\}$ (empty cells allowed), let $\rho_\pi:V_F\to F^4$ sum the
+coordinates over each cell. Its image lies in the sum-zero space $G\le F^4$, which
+contains $j=(1,1,1,1)$.
+
+\begin{definition}\label{def:block}
+A \emph{block} is a subspace $K\le V_F\otimes Y$, where $Y$ is a finite-dimensional
+$F$-space. It is \emph{admissible} if
+$(\rho_\pi\otimes1)K\cap(j\otimes Y)=0$ for every $\pi$. Write
+$r_\pi=\dim(\rho_\pi\otimes 1)K$. For a two-cell map (a \emph{split}) $f$, $r_f$ is the
+rank of summing over one side.
+\end{definition}
+
+If $\pi$ misses a cell, the corresponding coordinate vanishes on $\rho_\pi V_F$, so
+admissibility is automatic. Only surjective four-cell maps matter.
+
+\begin{lemma}[Projection potential]\label{lem:potential}
+Let $K\le V_F\otimes Y$ be an admissible block. Every history on $\Omega$ with complete
+recovery satisfies $C\ge(\dim K/\dim Y)\dim X$. For $\Omega=\F_2^3$ every history
+satisfies
+\[
+  \dim D-C\ \le\ \Bigl(3-\frac{\dim K}{\dim Y}\Bigr)\dim X_D ,
+\]
+where $X_D$ is the least subspace with $D\subseteq L\otimes X_D$.
+\end{lemma}
+
+\begin{proof}
+Let $J:W_F\otimes Y^*\to K^*$ be the surjection dual to the inclusion
+$K\hookrightarrow V_F\otimes Y=(W_F\otimes Y^*)^*$. Put
+$\Phi(P)=\dim_F(J\otimes1_X)(P_F\otimes Y^*)$. A payment of charge $c$ raises $\Phi$ by
+at most $c\dim Y$.
+
+We claim that $J(fg\otimes Y^*)\subseteq J(\ip{f,g}\otimes Y^*)$ for all rows $f,g$
+and all choices of representatives. By duality it suffices to show that every
+$\kappa\in K$ annihilating $f\otimes Y^*$ and $g\otimes Y^*$ also annihilates
+$fg\otimes Y^*$. If $(f,g)$ takes at most three joint values, then $fg$ agrees with an
+affine function of $(f,g)$ and there is nothing to prove. Otherwise let $\pi$ be the
+joint partition, with cells labeled by $(f,g)\in\F_2^2$, and let $\sigma_c\in Y$ be the
+cell sums of $\kappa$. Then $\sum_c\sigma_c=0$, $\sigma_{10}+\sigma_{11}=0$ and
+$\sigma_{01}+\sigma_{11}=0$, so all four $\sigma_c$ are equal. Thus
+$(\rho_\pi\otimes1)\kappa\in j\otimes Y$, which forces $\sigma_c=0$ by admissibility.
+In particular $\kappa$ annihilates $fg\otimes Y^*$, since that pairing is
+$\sigma_{11}$.
+
+By Lemma~\ref{lem:closure-basics}(a) and induction on products,
+$J(\cl(B)\otimes Y^*)=J(B\otimes Y^*)$, so closures do not change $\Phi$. At complete
+recovery $\Phi=\dim K\cdot\dim X$, which proves the first claim. For the second,
+project $X$ onto $X_D$ along a complement (Lemma~\ref{lem:basic}(d)); this fixes $D$.
+Pay for $L\otimes X_D$ at charge at most $3\dim X_D-\dim D$, close at $X_D$, and apply
+the first claim on $X_D$.
+\end{proof}
+
+\subsection{The affine-plane block}
+
+Let $\Omega=\F_2^3$. Let $\mathcal M$ be the set of $210$ two-edge matchings
+$\{e,e'\}$, i.e.\ pairs of disjoint edges of the complete graph on $\Omega$. A
+\emph{position} is a pair $(M,l)$ with $M\in\mathcal M$ and $l\in\{0,1,2\}$; there
+are $630$ positions. The $14$ \emph{affine planes} are the four-sets with zero vector
+sum. Every triple lies in exactly one plane, and exactly one plane is disjoint from it.
+Let $F$ be the rational function field over $\F_2$ in independent indeterminates, one
+for each permitted entry of the following $261\times630$ matrix $H$:
+\begin{itemize}[leftmargin=2em]
+\item for each triple $A$, four rows supported on the positions $(M,l)$ with both edges
+  of $M$ disjoint from $A$;
+\item for each affine plane $B$, two rows supported on the positions with at least one
+  edge of $M$ inside $B$;
+\item nine rows with full support.
+\end{itemize}
+Each permitted entry is its own indeterminate; all other entries are $0$. Put
+$T=F^{630}/\mathrm{rowspan}(H)$, and let $z_{M,l}\in T$ be the image of the unit vector
+at $(M,l)$. For a triple $S$, let $L_S\le T$ be spanned by the $z_{M,l}$ such that
+some edge of $M$ is disjoint from $S$, and let $Z_S=T/L_S$. Define
+\[
+  \Delta:T\to Z=\textstyle\bigoplus_SZ_S,\quad t\mapsto(t\bmod L_S)_S,\qquad
+  Y=Z/\Delta T .
+\]
+Let $K\le V_F\otimes Y$ be the image of $\bigoplus_SE_S\otimes Z_S$, where
+$E_S\le V_F$ is the plane of even vectors supported on $S$.
+
+\begin{proposition}\label{prop:affine}
+Over $F$:
+\begin{enumerate}[label=(\alph*)]
+\item $\rank H=261$, so $\dim T=369$;
+\item $\dim Z_S=30$ for all $56$ triples $S$;
+\item $\bigcap_{S\not\ni i}L_S=0$ for every state $i$;
+\item $\Delta$ is injective, $\dim Y=56\cdot30-369=1311$ and $\dim K=56\cdot60=3360$;
+\item for every map $\pi$ with at most four nonempty cells, $r_\pi$ depends only on
+  the cell sizes and is given by Table~\ref{tab:affine}. The block $K$ is admissible.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr@{\qquad}lrrr}
+\toprule
+sizes & raw & loss & $r_\pi$ & sizes & raw & loss & $r_\pi$\\
+\midrule
+$(8)$       & $0$    & $0$   & $0$    & $(2,2,4)$   & $2040$ & $39$ & $2001$\\
+$(1,7)$     & $630$  & $0$   & $630$  & $(2,3,3)$   & $2160$ & $45$ & $2115$\\
+$(2,6)$     & $1080$ & $45$  & $1035$ & $(1,1,1,5)$ & $1860$ & $0$  & $1860$\\
+$(3,5)$     & $1350$ & $105$ & $1245$ & $(1,1,2,4)$ & $2220$ & $18$ & $2202$\\
+$(4,4)$     & $1440$ & $129$ & $1311$ & $(1,1,3,3)$ & $2340$ & $27$ & $2313$\\
+$(1,1,6)$   & $1260$ & $0$   & $1260$ & $(1,2,2,3)$ & $2490$ & $21$ & $2469$\\
+$(1,2,5)$   & $1680$ & $30$  & $1650$ & $(2,2,2,2)$ & $2640$ & $18$ & $2622$\\
+$(1,3,4)$   & $1890$ & $54$  & $1836$ &             &        &      &       \\
+\bottomrule
+\end{tabular}
+\caption{Ranks of the affine-plane block. Here raw $=30\sum_S(|\pi(S)|-1)$, the loss is
+defined in \eqref{eq:loss}, and $r_\pi=$ raw $-$ loss.}\label{tab:affine}
+\end{table}
+
+\begin{theorem}[Theorem~\ref{thmB}, three bits]\label{thm:affine}
+With arbitrary masks and payments, full recovery on three bits costs at least
+$\tfrac{1120}{437}\dim X>\tfrac52\dim X$, and every history satisfies
+$\dim D-C\le\tfrac{191}{437}\dim X_D$.
+\end{theorem}
+
+\begin{proof}
+Combine Proposition~\ref{prop:affine} with Lemma~\ref{lem:potential}:
+$3360/1311=1120/437$ and $3-1120/437=191/437$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:affine}]
+\emph{Structural upper bounds.} Trivially $\rank H\le261$. Let $\mathrm{Ret}_S$ be the
+$225$ positions whose two edges both meet $S$, and let $H_S$ be the restriction of $H$
+to these columns. Then $Z_S\cong F^{\mathrm{Ret}_S}/\mathrm{rowspan}(H_S)$. The four
+rows of each of the $16$ triples $A$ with $|A\cap S|\ge2$ vanish on $\mathrm{Ret}_S$,
+since two disjoint edges avoiding $A$ cannot both meet the at most one point of
+$S\setminus A$. So do the two rows of the plane disjoint from $S$. Hence
+$\rank H_S\le261-66=195$ and $\dim Z_S\ge30$. By duality,
+$T^*=\ker H\le F^{630}$, and $L_S^\perp=\ker H_S$ (padded with zeros). Thus (c) at $i$
+says that the spaces $\ker H_S$ with $i\notin S$ span $\ker H$.
+
+\emph{Specialization principle.} Let $\phi$ be a homomorphism from the polynomial ring
+to a field $k$. A matrix with entries in the localization at $\ker\phi$ has rank over
+$F$ at least the rank of its image under $\phi$. Every space used below has a basis
+computed by elimination at a $k$-point, and that basis is the image of a basis computed
+over $F$ by Cramer's rule using the same pivot minors, which are then nonzero. Hence
+every rank computed at a point is a lower bound for the generic rank.
+
+\emph{Computation at a point.} The script \texttt{verify.py} evaluates all quantities at
+the point $\phi$ described below, over $k=\mathrm{GF}(256)$. It finds $\rank H=261$,
+$\rank H_S=195$ for all $S$, and $\dim\sum_{S\not\ni0}\ker H_S=369$. With the upper
+bounds this proves (a), (b) and (c) at $i=0$ over $F$. For the other states, note that
+every affine permutation $\sigma\in\AGL(3,2)$ permutes triples, planes and matchings.
+It therefore permutes the rows and columns of $H$ preserving the support pattern, and
+renaming indeterminates turns the construction into itself with $\sigma$ applied. All
+generic ranks are therefore $\AGL(3,2)$-invariant, and the group is transitive on
+states.
+
+(d) If $\Delta t=0$, then $t\in\bigcap_SL_S=0$. If $w=\sum_ie_i\otimes w_i\in V_F\otimes T$
+satisfies $(1\otimes\Delta)w\in\bigoplus_SE_S\otimes Z_S$, then $w_i\in L_S$ whenever
+$i\notin S$, so $w=0$ by (c). Hence $\bigoplus_SE_S\otimes Z_S$ embeds in
+$V_F\otimes Y$.
+
+(e) For $\pi$ with at most four cells, let $\rho=\rho_\pi$ and let $\bar\rho$ be its
+composite with $G\to\bar G=G/Fj$. Every triple misses a cell, so
+$\dim\rho(E_S)=\dim\bar\rho(E_S)=|\pi(S)|-1$. Both
+$(\rho\otimes1)K$ and $(\bar\rho\otimes1)K$ are quotients of the raw space
+$\bigoplus_S\rho(E_S)\otimes Z_S$, of dimension $30\sum_S(|\pi(S)|-1)$. Since
+$1\otimes\Delta$ is injective, the loss at $R\in\{\rho,\bar\rho\}$ is
+\begin{equation}\label{eq:loss}
+  \lambda_R=\dim\{w\in R(V_F)\otimes T:\ (1\otimes(T\to Z_S))w\in R(E_S)\otimes Z_S
+  \ \text{for all } S\}.
+\end{equation}
+Clearly $\lambda_\rho\le\lambda_{\bar\rho}$, and admissibility at $\pi$ means
+$\lambda_\rho=\lambda_{\bar\rho}$.
+
+\emph{Lower bound on $\lambda_\rho$.} Let the cells have sizes $d_1,\dots,d_4$ and put
+$m_\pi=3\sum_{a<b}\binom{d_a}2\binom{d_b}2$. Every position $(M,l)$ whose two edges lie
+inside two different cells $a,b$ gives $w=(e_a+e_b)\otimes z_{M,l}$ in \eqref{eq:loss}.
+For a triple $S$, either some edge of $M$ misses $S$, so $z_{M,l}\in L_S$, or $S$
+meets both cells and $e_a+e_b\in\rho(E_S)$. The script verifies that the selected
+$z_{M,l}$ are independent: adjoining their unit vectors to $H$ raises the rank by
+exactly $m_\pi$. Hence $\lambda_\rho\ge m_\pi$. For the splits $(4,4)$ and $(3,5)$ we
+use better bounds. For a split, \eqref{eq:loss} contains
+$(e_1+e_2)\otimes\bigcap_{S\text{ monochromatic}}L_S$. At $(4,4)$ there are eight
+monochromatic triples, so $\lambda_\rho\ge369-8\cdot30=129$. At $(3,5)$, consider the
+$135$ positions with one edge inside the small cell. Their $z_{M,l}$ are independent
+(verified) and lie in $L_S$ for the ten triples $S$ of the large cell, so
+$\lambda_\rho\ge135-30=105$.
+
+\emph{Upper bound on $\lambda_{\bar\rho}$.} Label the cells by distinct
+$\lambda(c)\in\F_2^2$, namely $c\mapsto(c\bmod2,\lfloor c/2\rfloor)$, and identify
+$\bar G\cong F^2$ by $\sigma\mapsto\sum_c\sigma_c\lambda(c)$. This kills exactly $Fj$.
+Write $w=(a,b)\in T^2$. A monochromatic triple imposes $a,b\in L_S$. A triple meeting
+two cells whose labels differ by $(d_0,d_1)$ imposes $d_1a+d_0b\in L_S$. A triple
+meeting three cells imposes nothing. The script computes the rank of these linear
+conditions on the $738$ unknowns at $\phi$, using the bases of $L_S^\perp$. It equals
+$738$ minus the lower bound above, for one representative of each $\AGL(3,2)$-orbit of
+partitions with two, three or four cells ($5$, $8$ and $10$ orbits on $127$, $966$ and
+$1{,}701$ partitions). By the specialization principle, the same holds generically. So
+$\lambda_\rho=\lambda_{\bar\rho}$ equals the stated loss for every partition, by
+invariance; the resulting ranks depend only on the cell sizes as listed.
+\end{proof}
+
+\paragraph{The specialization point.} The verification works in
+$\mathrm{GF}(256)=\F_2[u]/(u^8+u^4+u^3+u+1)$, a byte encoding the polynomial whose
+$u^i$-coefficient is bit $i$. Edges are listed lexicographically. The matchings
+$\{e,e'\}$ ($e<e'$) are listed lexicographically by $(e,e')$, and the position of
+$(M,l)$ is $3\cdot\mathrm{index}(M)+l$. Triples and four-sets are listed
+lexicographically, and planes in four-set order. The rows are:
+for the $t$-th triple and $0\le r<4$, tag \texttt{T} and index $4t+r$;
+for the $b$-th plane and $0\le r<2$, tag \texttt{P} and index $2b+r$;
+for $0\le r<9$, tag \texttt{U} and index $r$. The entry in column $c$ is byte $c$ of
+$\mathrm{SHAKE256}(\text{tag}\,\|\,\text{index as two big-endian bytes})$
+(output length $630$, see \cite{fips202}) if $c$ is in the row's support, and $0$
+otherwise.
+
+\subsection{Compression and many hidden states}
+
+For the recursion we need binary blocks and limits of their normalized profiles.
+
+\begin{definition}\label{def:profile}
+A \emph{profile} at $n$ states is a triple $(y,t,r)$ of positive reals $y,t$ and a
+function $r$ on sorted size vectors $s$ (positive parts summing to $n$, at most four
+parts), with $r((n))=0$. It is \emph{achievable} if there are admissible binary blocks
+$K_\nu\le V_\Omega\otimes Y_\nu$ and scales $\lambda_\nu>0$ with
+$\dim Y_\nu/\lambda_\nu\to y$, $\dim K_\nu/\lambda_\nu\to t$ and
+$\max_\pi|r_\pi(K_\nu)/\lambda_\nu-r(\text{sizes of }\pi)|\to0$.
+\end{definition}
+
+\begin{lemma}[Random kernels]\label{lem:kernels}
+Let $G$ be a finite-dimensional binary space, $U\le G\otimes\F_2^M$, and let
+$R:\F_2^M\to\F_2^b$ have independent uniform entries. Then
+$\mathbb E\,|\ker(1\otimes R)\cap U|\le\sum_{Q\le G}2^{\dim(U\cap Q\otimes\F_2^M)-b\dim Q}$,
+where the term $Q=0$ equals $1$.
+\end{lemma}
+
+\begin{proof}
+For $u\in U$ let $Q(u)$ be the least $Q$ with $u\in Q\otimes\F_2^M$. In a basis
+$g_1,\dots,g_q$ of $Q(u)$ write $u=\sum g_l\otimes w_l$; the $w_l$ are independent.
+Then $(1\otimes R)u=0$ exactly when all $Rw_l=0$, which has probability $2^{-bq}$.
+Group the $u$ by $Q(u)$.
+\end{proof}
+
+\begin{lemma}[Finite compression]\label{lem:compress}
+Let $K\le V_\Omega\otimes Y$ be an admissible binary block, $n\ge4$, and let $k>0$
+satisfy
+\begin{equation}\label{eq:capacity}
+  r_{\{i\}}\le k,\qquad r_\pi\le 2k,\qquad r_\pi-r_f\le k
+\end{equation}
+for all singleton splits $\{i\}$, all surjective four-cell maps $\pi$, and the three
+splits $f$ grouping the cells of $\pi$ two against two. For $m\ge1$ let
+$b=\lceil mk\rceil+\lceil\sqrt m\rceil$, let $R:Y^{\oplus m}\to\F_2^b$ be uniformly
+random, and let $K'=(1\otimes R)K^{\oplus m}$. With probability tending to $1$ as
+$m\to\infty$:
+$K'$ is admissible; $\dim K'=m\dim K$; $r_\pi(K')=mr_\pi$ for surjective four-cell
+$\pi$; and $r_\pi(K')=mr'_\pi+O(\sqrt m)$ for maps with two or three nonempty cells,
+where
+\[
+  r'_f=\min(k,r_f),\qquad r'_{\{A,B,C\}}=\min\bigl(2k,\ r_{\{A,B,C\}},\ k+\min(r_A,r_B,r_C)\bigr),
+\]
+and $r_A$ is the rank of the split isolating the cell $A$.
+\end{lemma}
+
+\begin{proof}
+There are finitely many events, so it suffices to show that each fails with probability
+$O(2^{-\sqrt m})$.
+\emph{Injectivity.} For a state $s$, the coordinate image $I_s$ of $K^{\oplus m}$ has
+dimension $mr_{\{s\}}\le mk$, so $R$ fails to be injective on $I_s$ with probability
+less than $2^{mk-b}\le2^{-\sqrt m}$. If $R$ is injective on every $I_s$, then
+$1\otimes R$ is injective on $K^{\oplus m}$.
+\emph{Four cells.} Let $U=(\bar\rho_\pi\otimes1)K^{\oplus m}\le\bar G\otimes Y^{\oplus m}$.
+It has dimension $mr_\pi$, since $K$ is admissible. The nonzero functionals on the
+plane $\bar G$ are the three two-against-two splits, so the three lines $\ell$ of
+$\bar G$ satisfy $\dim(U\cap\ell\otimes Y^{\oplus m})=m(r_\pi-r_f)\le mk$, and
+$\dim U\le2mk$. By Lemma~\ref{lem:kernels},
+$\Pr[\ker(1\otimes R)\cap U\ne0]\le3\cdot2^{-\sqrt m}+2^{-2\sqrt m}$. On the
+complement, $(\bar\rho_\pi\otimes1)K'$ has dimension $mr_\pi\ge\dim(\rho_\pi\otimes1)K'$.
+Thus both equal $mr_\pi$, and the quotient by $j$ is injective on
+$(\rho_\pi\otimes1)K'$, which is admissibility at $\pi$.
+\emph{Two cells.} Here $U\cong(\rho_f\otimes1)K^{\oplus m}\le Y^{\oplus m}$ has
+dimension $mr_f$ and $\mathbb E|\ker R\cap U|\le1+2^{mr_f-b}$. By Markov's inequality,
+with probability at least $1-2^{-\sqrt m}$ we have
+$\dim(\ker R\cap U)\le\sqrt m+1+\max(0,mr_f-b)$, hence
+$\dim RU\ge\min(mr_f,b)-\sqrt m-1$. Trivially $\dim RU\le\min(mr_f,b)$.
+\emph{Three cells.} Now $\bar G$ is replaced by the sum-zero plane $G_3$ on three cells.
+Its lines correspond to the splits isolating one cell, with
+$\dim(U\cap\ell_A\otimes Y^{\oplus m})=m(r-r_A)$. Lemma~\ref{lem:kernels} and Markov's
+inequality give, with probability at least $1-2^{-\sqrt m}$,
+$\dim(1\otimes R)U\ge\min(mr,\,m\min_Ar_A+b,\,2b)-\sqrt m-3$. Conversely,
+$\dim(1\otimes R)U$ is at most $mr$ and at most $2b$. It is also at most $mr_A+b$,
+because projecting along the isolating functional of $A$ has image of dimension at most
+$mr_A$ and kernel inside $\ell_A\otimes\F_2^b$. Finally, $b=mk+O(\sqrt m)$.
+\end{proof}
+
+\begin{lemma}[Profiles]\label{lem:profiles}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $(y,t,r)$ is achievable at $n$ states, complete recovery on $n$ states costs at
+  least $(t/y)\dim X$.
+\item (Scaling.) If $(y,t,r)$ is achievable, so is $(cy,ct,cr)$ for every $c>0$.
+\item (Extension.) If $(y,t,r)$ is achievable at $n$ states, then
+  $((n+1)y,(n+1)t,\tilde r)$ is achievable at $n+1$ states, where
+  $\tilde r(s)=\sum_is_i\,r(s-e_i)$ (zero parts dropped).
+\item (Compression.) Let $(y,t,r)$ be achievable at $n\ge4$ states, and let $k>0$
+  satisfy \eqref{eq:capacity} for $r$. Then $(k,t,r')$ is achievable. Here $r'=r$ on
+  four-part vectors, and $r'$ on two- and three-part vectors is given by the formulas
+  of Lemma~\ref{lem:compress}.
+\item (Seed.) The profile $(1311,3360,r)$ with $r$ from Table~\ref{tab:affine} is
+  achievable at eight states.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Apply Lemma~\ref{lem:potential} to each $K_\nu$ and pass to the limit.
+(b) Rescale $\lambda_\nu$.
+(c) For each state $x$ of an $(n+1)$-set, place a copy of $K_\nu$ on the complement of
+$x$, extended by zero, with its own auxiliary space; take the direct sum. Admissibility
+and ranks decompose over the direct sum. The restriction of a map $\pi$ to the
+complement of a state in cell $i$ has sizes $s-e_i$.
+(d) Let $k_\nu$ be the least number $\ge k\lambda_\nu$ for which \eqref{eq:capacity}
+holds for $K_\nu$; then $k_\nu/\lambda_\nu\to k$. Apply Lemma~\ref{lem:compress} to
+$K_\nu$ with $k_\nu$ and $m_\nu$ so large that it succeeds and that the $O(\sqrt{m_\nu})$
+errors are below $m_\nu\lambda_\nu/\nu$. Use the scales $m_\nu\lambda_\nu$; the formulas
+are continuous in $(k,r)$.
+(e) By Proposition~\ref{prop:affine} and $\AGL(3,2)$-invariance, all ranks required for
+the $2{,}794$ maps with two to four cells are witnessed by nonzero minors and pivot
+determinants. Their product is a nonzero polynomial over $\F_2$. Hence it is nonzero at
+some point over a finite field $\mathrm{GF}(2^e)$ with $2^e$ larger than its degree in
+each variable \cite{schwartz,zippel}. At that point every rank equals its generic
+value, since the structural upper bounds hold at every point, and the block is
+admissible. Restricting scalars to $\F_2$ multiplies every dimension by $e$.
+\end{proof}
+
+\begin{theorem}[Theorem~\ref{thmB}, many states]\label{thm:recursion}
+Start from the seed at $n=8$ and, for $8\le n<256$, pass from $n$ to $n+1$ by an
+extension followed by a compression with the least $k$ satisfying
+\eqref{eq:capacity}. Let $q(n)=t_n/k_n$ ($q(8)=3360/1311$). Then complete recovery on
+$n$ states costs at least $q(n)\dim X$, and exact computation gives
+\[
+\begin{gathered}
+  q(8)=\tfrac{1120}{437},\qquad q(16)=\tfrac{4804800}{1698173},\\
+  \lfloor10^4q(32)\rfloor=29487,\quad \lfloor10^4q(64)\rfloor=29805,\quad
+  \lfloor10^4q(128)\rfloor=29941,\quad \lfloor10^4q(256)\rfloor=30003,\\
+  q(242)\le3<q(243),\qquad q(254)\le\tfrac{30003}{10000}<q(255).
+\end{gathered}
+\]
+Moreover $q$ is nondecreasing on $[8,256]$. Consequently complete recovery on any
+$n\ge243$ states costs more than $3\dim X$, and on any $n\ge255$ states more than
+$\tfrac{30003}{10000}\dim X$. In particular this holds for every reader with at least
+eight hidden bits.
+\end{theorem}
+
+\begin{proof}
+Each step is valid by Lemma~\ref{lem:profiles}, and the ranks remain functions of cell
+sizes. For $n'\ge n$, restricting to $n$ states (Lemma~\ref{lem:basic}(e)) shows
+that the bound for $n$ applies to $n'$. The numbers are computed by \texttt{verify.py}
+in exact integer arithmetic. It doubles all ranks when $2k$ is odd and cancels common
+divisors after each step (Lemma~\ref{lem:profiles}(b)). Two-cell ranks are indexed by
+the size of one part, and the three-cell formula uses the raw two-cell ranks before
+clipping.
+\end{proof}
+
+\begin{remark}
+These are bounds for complete recovery on $n$ states, not three-bit statements. On
+three bits the method gives $\tfrac{1120}{437}$, below the Fano value $\tfrac83$ of
+Proposition~\ref{prop:fano}. By that proposition the coefficient $3$ is impossible for
+three bits with arbitrary masks; the exact three-bit coefficient lies in
+$[\tfrac{1120}{437},\tfrac83]$.
+\end{remark}
+
+%======================================================================
+\section{Six generators: three potentials and the binary Fano barrier}\label{sec:six}
+%======================================================================
+
+Throughout this section $U_1,\dots,U_6\le X$ are the generators of the allowed masks.
+If two of them coincide, there are at most five generators and
+Theorem~\ref{thm:five} applies, so we assume they are distinct. By
+Lemma~\ref{lem:spanning} it suffices to bound histories on $X=\sum_iU_i$, because any
+bound $C\ge cN$ with $c\le3$ on the sum gives $C\ge c\dim X$ in general. We therefore
+assume $X=\sum_iU_i$ and $N=\dim X$.
+
+\subsection{Reductions and the three bounds}
+
+\begin{lemma}[Reductions]\label{lem:reductions}
+Let a full-recovery history with six generators, $X=\sum_iU_i$, be in pooled form
+(Lemma~\ref{lem:pooled}), and suppose $C<3N$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item all six generators are proper, and their anchor partitions are pairwise distinct;
+\item the first two proper closures take place at two different generators, denoted
+  $A$ and $B$, with premises exactly their anchors $E_A$ and $E_B$;
+\item $d_0:=\dim(E_B\cap M_A)\le1$.
+\end{enumerate}
+Write $a=\dim A$, $b=\dim B$, $k=\dim(A\cap B)$. The deferral of the history with
+respect to its proper closures (Lemma~\ref{lem:deferral}) begins as follows: pay for
+$E_A\otimes A$ (charge $2a$), close, pay for $E_B\otimes B$ (charge $2b-d_0k$), close.
+At that point
+\[
+  S_2=M_A\otimes A+M_B\otimes B ,
+\]
+and the rest of the deferred history costs at most $C-(2a+2b-d_0k)$.
+\end{lemma}
+
+\begin{proof}
+(a) Otherwise at most five distinct anchors occur, and every proper premise contains
+one of them. Theorem~\ref{thm:fiveanchors} then gives $\dim D\le C$, i.e.\ $C\ge3N$.
+
+Consider the deferred history. Its first step buys the premise of the first proper
+closure, say at the generator $A$, with dimension $h_1$; the charge is $h_1a$. By
+Lemma~\ref{lem:pooled}(a) we have $h_1\ge2$. Project modulo $A$
+(Lemma~\ref{lem:basic}(d)). This kills the first purchase and leaves a full-recovery
+history on $X/A$ whose masks are sums of the images of the five other generators. By
+Theorem~\ref{thm:five} it costs at least $3(N-a)$, so $C\ge h_1a+3(N-a)$. Hence
+$h_1=2$, and the premise is the anchor $E_A$ by Lemma~\ref{lem:pooled}(b).
+
+Let the second proper closure have mask $B$ and premise $E'$ with $h=\dim E'$ and
+$d_0=\dim(E'\cap M_A)$. Its purchase over $M_A\otimes A$ costs
+$hb-\dim\bigl((E'\cap M_A)\otimes(A\cap B)\bigr)=hb-d_0k$. Projecting modulo $B$ keeps
+$E_A\otimes(A/A\cap B)$, of dimension $2(a-k)$, and kills the second purchase. As
+before, this gives
+\begin{equation}\label{eq:modB-general}
+  C\ \ge\ 3(N-b)+hb+(2-d_0)k .
+\end{equation}
+If $h\ge3$ and $d_0\le2$, this is at least $3N$. If $d_0=3$, then $E'\supseteq M_A$, and
+$E'\neq M_A$ because $M_A$ is closed and the closure is proper. So $h\ge4$ and
+\eqref{eq:modB-general} is at least $3N+b-k\ge3N$. Hence $h=2$. A premise at the
+generator of the first closure would contain $M_A$, so $B$ is another generator, and its
+two-dimensional proper premise is its anchor $E_B$. Finally, if $d_0=2$ then
+$E_B\subseteq M_A$, so $M_B=\cl(E_B)\subseteq M_A$, and equal dimensions give
+$p_A=p_B$, contradicting (a).
+\end{proof}
+
+\begin{lemma}[Three bounds]\label{lem:threebounds}
+In the situation of Lemma~\ref{lem:reductions}, let $\epsilon=1$ if two distinct states
+lie in a common cell of both $p_A$ and $p_B$, and $\epsilon=0$ otherwise. Then
+\begin{align}
+  C&\ \ge\ 2N+a+b-(d_0-\epsilon)k, \label{eq:nine}\\
+  C&\ \ge\ 3N-a+(2-d_0)k, \label{eq:modA}\\
+  C&\ \ge\ 3N-b+(2-d_0)k. \label{eq:modB}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\eqref{eq:modB} is \eqref{eq:modB-general} with $h=2$. For \eqref{eq:modA}, project
+modulo $A$: the image of $E_B\otimes B$ has dimension $2(b-k)$, and the five-generator
+bound on $X/A$ gives $C\ge3(N-a)+2a+2b-d_0k-2(b-k)$.
+
+For \eqref{eq:nine}, choose a triple $T$ meeting at most two cells of each of $p_A$ and
+$p_B$. A four-cell partition of eight states has at most three singleton cells, hence at
+least five states in non-singleton cells, so some state $x$ lies in non-singleton cells
+of both. Take a partner $y$ of $x$ in $p_A$ and a partner $z$ in $p_B$, and let
+$T=\{x,y,z\}$, adding an arbitrary third state if $y=z$. If $\epsilon=1$, let instead $T$
+consist of two states identified by both partitions and any third state. Put
+$\varphi(P)=\dim(\res_T\otimes1)P$. Payments raise $\varphi$ by at most their charge.
+Closures leave it unchanged, because $\res_T\cl(B)=\cl(\res_TB)=\res_TB$
+(Lemmas~\ref{lem:closure-basics}(b) and~\ref{lem:fewpoints}(a)). At the end
+$\varphi=2N$, because $\res_TL=W_T$. The restricted algebras $\res_TM_A$ and $\res_TM_B$
+are at most one-dimensional. If $\epsilon=1$, both lie in the line of functions on $T$
+that are constant on the identified pair. Hence
+$\varphi(S_2)\le a+b-\epsilon k$. The rest of the deferred history therefore costs at
+least $2N-a-b+\epsilon k$, and adding the initial $2a+2b-d_0k$ gives \eqref{eq:nine}.
+\end{proof}
+
+\begin{corollary}\label{cor:necessary}
+A full-recovery six-generator history with $C<3N$ satisfies
+\[
+  (2-d_0)k<\min(a,b)\qquad\text{and}\qquad N-a-b+(d_0-\epsilon)k>0 .
+\]
+If moreover $a,b\ge N/2$, then $d_0=1$, $\epsilon=0$ and $k\ge1$.
+\end{corollary}
+
+\begin{proof}
+The first two conditions restate \eqref{eq:modA}, \eqref{eq:modB} and \eqref{eq:nine}
+under $C<3N$. If $a+b\ge N$, the second forces $(d_0-\epsilon)k>0$.
+\end{proof}
+
+\subsection{Breaking the binary Fano value}
+
+\begin{theorem}[Theorem~\ref{thmC}]\label{thm:elevenquarters}
+Let $U_1,\dots,U_6\le X$ satisfy $\dim U_i\ge\tfrac12\dim(U_1+\dots+U_6)$. Every
+full-recovery history whose closure masks are sums of the $U_i$ costs at least
+$\tfrac{11}{4}\dim X$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:spanning} we may assume $X=\sum U_i$. If $C\ge3N$ there is nothing
+to prove. Otherwise Lemmas~\ref{lem:reductions} and~\ref{lem:threebounds} apply, and
+\[
+  \tfrac12\eqref{eq:nine}+\tfrac14\eqref{eq:modA}+\tfrac14\eqref{eq:modB}:\qquad
+  C\ \ge\ \tfrac52N+\tfrac{a+b}4+\bigl(1-d_0+\tfrac{\epsilon}2\bigr)k
+  \ \ge\ \tfrac52N+\tfrac N4=\tfrac{11}4N ,
+\]
+using $d_0\le1$, $\epsilon\ge0$ and $a,b\ge N/2$.
+\end{proof}
+
+\begin{remark}\label{rem:lp}
+The weights $(\tfrac12,\tfrac14,\tfrac14)$ are optimal for these three inequalities.
+With $d_0=1$ and $\epsilon=0$, the point $a=b=\tfrac N2$, $k=\tfrac N4$ makes all three
+right-hand sides equal to $\tfrac{11}4N$. Without the mass condition the point
+$a=b=\tfrac N3$, $k=0$ makes them all equal to $\tfrac83N$. An exhaustive integer check
+at $N=12$ confirms that the least value of the maximum of the three right-hand sides,
+subject to $0\le k\le\min(a,b)$ and $a+b-k\le N$, is $33=\tfrac{11}4N$ when
+$a,b\ge6$ and $32=\tfrac83N$ in general.
+\end{remark}
+
+The value $\tfrac83$ is a genuine barrier in two senses, recorded in the next two
+propositions. For $u\in\F_2^3\setminus\{0\}$, let
+$L_u=\{x\mapsto w\cdot x:\ w\cdot u=0\}\le L$. It is the plane of linear rows constant
+on the pairs $\{x,x+u\}$, so $\cl(L_u)$ is the algebra of the perfect matching
+$\{\{x,x+u\}\}$.
+
+\begin{proposition}[Fano and dual Fano histories~\cite{oxley}]\label{prop:fano}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $X=\F_2^3$, with the seven lines $\ip u$ as masks. Pay for
+  $\sum_uL_u\otimes u$ and then close $L_u$ at $\ip u$ for every $u$. The paid rank is
+  $8$, and the final span has dimension $15$ and contains $L\otimes X$. Thus full
+  recovery costs $8=\tfrac83\dim X$, violating the reader law. By direct sums, cost
+  $\tfrac83N$ is achieved whenever $3\mid N$.
+\item Let $X=\F_2^4$, with the seven lines spanned by $(u,1)$ as masks. Pay for
+  $\sum_uL_u\otimes(u,1)$ and close each $L_u$ at $\ip{(u,1)}$. The paid rank is $11$,
+  and the final span has dimension $18$ and contains $L\otimes X$. Thus full recovery
+  costs $11=\tfrac{11}4\dim X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Exact rank computations in \texttt{verify.py}.
+\end{proof}
+
+Both histories use seven generators of dimension one. Theorems~\ref{thmA}
+and~\ref{thmC} show that five arbitrary generators, or six half-mass generators, can
+reach neither value $\tfrac83$ nor anything below $\tfrac{11}{4}$.
+
+\begin{proposition}[Single-projection ceiling]\label{prop:ceiling}
+Let $F\supseteq\F_2$ be a field, $Y$ an $F$-space of dimension $k$, and
+$J:W_F\otimes Y\to V$ a linear map. Suppose that for every pair of distinct nonzero
+$u,v\in\F_2^3$ (the linear rows $u\cdot x$, $v\cdot x$),
+\[
+  J(uv\otimes Y)\subseteq J(\ip{u,v}\otimes Y).
+\]
+Then $\dim J(L\otimes Y)\le\tfrac83k$. Consequently, no potential of the form of
+Lemma~\ref{lem:potential} that is invariant under the seven closures of linear planes
+certifies a full-recovery coefficient above $\tfrac83$.
+\end{proposition}
+
+\begin{proof}
+Identify $L\otimes Y$ with $Y^3$ using the basis $x_1,x_2,x_3$, and let $R$ be the
+kernel of $J$ on it, so that $\dim J(L\otimes Y)=3k-\dim R$. For distinct nonzero
+$u,v$ let $n=u\times v$ be their cross product over $\F_2$, and let
+$u\odot v$ be their coordinatewise product. Put
+$q=(x_2x_3,\,x_3x_1,\,x_1x_2)$. The following identities hold for all $42$ ordered
+pairs (verified exhaustively, and also by direct expansion):
+\[
+  n\neq0,\qquad n\cdot u=n\cdot v=0,\qquad (u\cdot x)(v\cdot x)=\sum_in_iq_i+(u\odot v)\cdot x,
+  \qquad n\cdot(u\odot v)=n_1n_2n_3 .
+\]
+Moreover every nonzero $n$ arises as $u\times v$ for any two distinct nonzero $u,v$ in
+$n^\perp$. For all $i,j$ (including $i=j$),
+\[
+  \sum_{n\in\F_2^3\setminus\{0\}}n_in_j\equiv0\pmod 2 .
+\]
+Note that the sum runs over all seven nonzero $n$; it is not a statement about a single
+$n$. Indeed there are exactly two nonzero $n$ with $n_i=n_j=1$ for $i\neq j$, and four
+with $n_i=1$.
+
+By hypothesis with $(u,v)=(e_j,e_k)$, we have $J(q_i\otimes Y)\subseteq J(L\otimes Y)$,
+so there are linear maps $Q_i:Y\to Y^3$ with $J(q_i\otimes y)=J(Q_iy)$. Fix a nonzero
+$n$ and a basis $u,v$ of $n^\perp$. The hypothesis and the product formula give, for
+every $y\in Y$,
+\[
+  \sum_in_iQ_i(y)+(u\odot v)\otimes y\ \in\ \ip{u,v}\otimes Y+R .
+\]
+Apply the contraction $c_n:Y^3\to Y$, $(y_1,y_2,y_3)\mapsto\sum_in_iy_i$, which kills
+$\ip{u,v}\otimes Y$:
+\[
+  \sum_in_i\,c_n(Q_iy)+n_1n_2n_3\,y\ \in\ c_n(R).
+\]
+Now sum over the seven nonzero $n$. The first terms add up to
+\[
+  \sum_{i,j}\Bigl(\sum_nn_in_j\Bigr)(Q_iy)_j=0,
+\]
+and $\sum_nn_1n_2n_3=1$. Hence $y\in\sum_nc_n(R)\subseteq\sum_i\pi_i(R)$, where the
+$\pi_i$ are the coordinate projections. So $k\le3\dim R$ and $\dim J(L\otimes Y)\le3k-k/3$. For the
+last statement, a closure-invariant potential has
+$J(W\otimes Y)=J(L\otimes Y)$, because $W=\cl(L)$.
+\end{proof}
+
+Theorem~\ref{thmC} beats this ceiling. No single projection is involved: the bound
+combines three different potentials, namely the triple restriction and two quotients,
+each valid on a different part of the history.
+
+%======================================================================
+\section{The extremal shapes and the three-closure triple potential}\label{sec:triple}
+%======================================================================
+
+\begin{lemma}[Shape lemma]\label{lem:shape}
+Let $p_A\neq p_B$ be four-cell partitions with $d_0=\dim(E_B\cap M_A)=1$ and
+$\epsilon=0$. In the bipartite \emph{cell graph}, the vertices are the cells of $p_A$ and
+of $p_B$, and each state is an edge joining its two cells. This graph is
+\begin{itemize}[leftmargin=2em]
+\item \emph{Shape 1}: $K_{2,2}\sqcup K_{2,2}$, and both partitions are perfect matchings;
+  or
+\item \emph{Shape 2}: $K_{1,2}\sqcup K_{3,2}$, with $p_A$ a perfect matching and $p_B$
+  of cell sizes $(1,1,3,3)$.
+\end{itemize}
+Up to relabeling, $p_A$ is matching $0$, and there are exactly $28$ partitions $p_B$:
+$12$ of Shape 1 and $16$ of Shape 2. For the other four cell types of $p_A$ there are
+none.
+\end{lemma}
+
+\begin{proof}
+Let $r\in E_B\cap M_A$ be nonzero. Since $r\in E_B$, it equals $1$ on exactly two
+$p_B$-cells. Since $r\in M_A$ is nonconstant, it equals $1$ on $j$ cells of $p_A$ with
+$1\le j\le3$. Every state joins two cells with the same $r$-value. Because
+$\epsilon=0$ there are no parallel edges, so
+$8\le2j+2(4-j)=8$. Equality forces both sides to be complete bipartite, $K_{j,2}$ and
+$K_{4-j,2}$. Reading off degrees gives the cell sizes. The count is verified
+exhaustively over the five cell-type representatives for $p_A$ and all $1{,}701$
+partitions $p_B$.
+\end{proof}
+
+For the rest of this section we work in the situation of Lemma~\ref{lem:reductions}
+with $d_0=1$ and $\epsilon=0$. This is forced under half-mass by
+Corollary~\ref{cor:necessary}. In the deferred history, let $t_*$ be the first proper
+closure whose mask $U_*$ is not contained in $A+B$, if there is one. In the pooled
+model $U_*$ is a generator, and the premise at $t_*$ contains that generator's anchor
+$E_*$, with partition $p_*$. Put $z_*=\dim(A+B+U_*)-\dim(A+B)\ge1$.
+
+\begin{theorem}[Three-closure triple potential; Theorem~\ref{thmD}]\label{thm:triple}
+Suppose some triple $T$ of states meets at most two cells of each of $p_A$, $p_B$ and
+$p_*$. Then
+\[
+  C\ \ge\ 2N+\dim(A+B+U_*) .
+\]
+If no proper closure has its mask outside $A+B$, then $C\ge3N$. Payments are
+arbitrary throughout; in particular the vectors paid between the first two closures
+and $t_*$ need not lie in $W\otimes(A+B)$.
+\end{theorem}
+
+\begin{proof}
+Let $\bar u$ be the image of $u\in X$ in $X/(A+B)$, and define
+\[
+  J_T:W\otimes X\to(W_T\otimes X)\oplus\bigl(W\otimes X/(A+B)\bigr),\qquad
+  f\otimes u\mapsto(\res_Tf\otimes u,\ f\otimes\bar u),
+\]
+with $\Lambda(P)=\dim J_T(P)$ and $\varphi(P)=\dim(\res_T\otimes1)P$.
+
+\emph{Invariance.} Payments raise $\Lambda$ and $\varphi$ by at most their charge.
+Consider a closure at a mask $U\subseteq A+B$ with premise $B'$. The second component
+of $J_T(\cl(B')\otimes U)$ vanishes, and the first is
+$\res_T\cl(B')\otimes U=\res_TB'\otimes U$ by Lemma~\ref{lem:fewpoints}(a). Hence
+$J_T(\cl(B')\otimes U)=J_T(B'\otimes U)\subseteq J_T(P)$, so $\Lambda$ is unchanged.
+For the same reason $\varphi$ is unchanged by every closure, whatever its mask.
+
+\emph{Start.} $S_2\le W\otimes(A+B)$, so $\Lambda(S_2)=\dim\res_TS_2\le a+b$, because
+$\res_TM_A$ and $\res_TM_B$ are at most one-dimensional.
+
+\emph{At $t_*$.} Before $t_*$ every proper closure has its mask in $A+B$, so from
+$S_2$ until just before the closure $t_*$ (its premise purchase included) the charges
+total at least $\Lambda(P_{t_*}^-)-\Lambda(S_2)$. At that moment
+$E_*\otimes U_*\subseteq P$. Let $K_*=E_*\cap\ker\res_T$. Since
+$\dim\res_TE_*\le\dim\res_TM_*\le1$, we have $\dim K_*\ge1$. The image
+$J_T(K_*\otimes U_*)=0\oplus(K_*\otimes\bar U_*)$ has dimension at least $z_*$ and lies
+in the kernel of the first-component projection of $J_T(P)$. Hence
+$\Lambda(P^-_{t_*})\ge\varphi(P^-_{t_*})+z_*$.
+
+\emph{After $t_*$.} Since $\varphi$ is invariant under all closures and ends at $2N$
+(full recovery, $\res_TL=W_T$), the remaining charges are at least
+$2N-\varphi(P^-_{t_*})$.
+
+\emph{Sum.} With the initial $2a+2b-k$ from Lemma~\ref{lem:reductions}:
+\[
+  C\ \ge\ (2a+2b-k)+\bigl(\varphi(P^-_{t_*})+z_*-a-b\bigr)+\bigl(2N-\varphi(P^-_{t_*})\bigr)
+  =2N+(a+b-k)+z_* ,
+\]
+which is $2N+\dim(A+B+U_*)$. If there is no $t_*$, then $\Lambda$ is invariant under
+all closures. The final span contains $L\otimes X$, and the kernel of $J_T$ on
+$L\otimes X$ is $(L\cap\ker\res_T)\otimes(A+B)$, of dimension $a+b-k$. So the final
+value is at least $3N-(a+b-k)$, and
+$C\ge2a+2b-k+3N-(a+b-k)-(a+b)=3N$.
+\end{proof}
+
+\begin{proposition}[Coverage of the triple hypothesis]\label{prop:coverage}
+Let $(p_A,p_B)$ be one of the $28$ extremal pairs of Lemma~\ref{lem:shape}, and let
+$\mathcal T$ be the set of triples meeting at most two cells of each of $p_A$ and $p_B$.
+\begin{enumerate}[label=(\alph*)]
+\item In Shape 1, $|\mathcal T|=8$. Let $F_0$ and $F_1$ be the state sets of the two
+  components of the cell graph. A four-cell partition $p_*$ admits some $T\in\mathcal T$
+  meeting at most two of its cells unless $p_*$ is one of the $4!=24$ perfect matchings
+  pairing $F_0$ bijectively with $F_1$. Thus Theorem~\ref{thm:triple} applies to
+  $1{,}677$ of the $1{,}701$ possible third partitions. Requiring $T$ to meet exactly two
+  cells of $p_*$ would leave $32$ exceptions.
+\item In Shape 2, $|\mathcal T|=12$, and every one of the $1{,}701$ partitions $p_*$ is
+  covered.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Exhaustive check over all $28$ pairs and all $1{,}701$ partitions in
+\texttt{verify.py}. By relabeling, this covers all extremal pairs.
+\end{proof}
+
+\begin{remark}
+The condition in Theorem~\ref{thm:triple} is $\dim\res_TM_*\le1$, i.e.\ $T$ meets at
+most two cells of $p_*$. It is not ``exactly two''; the weaker condition is what the
+proof uses ($\dim K_*\ge1$) and is what gives $1{,}677$ rather than $1{,}669$. For every
+four-cell partition and every triple one has $\res_TE_*=\res_TM_*$.
+\end{remark}
+
+%======================================================================
+\section{Six perfect-matching anchors}\label{sec:matchings}
+%======================================================================
+
+\subsection{The orbit classification}
+
+Consider six pairwise distinct perfect matchings $p_1,\dots,p_6$ and the property
+\begin{equation}\label{eq:anchorhyp}
+  \text{every proper closure premise contains one of }E_{p_1},\dots,E_{p_6}.
+\end{equation}
+If their covers miss a test, Corollary~\ref{cor:cover} and Lemma~\ref{lem:principle}
+give the reader law under \eqref{eq:anchorhyp}. The following theorem treats the
+rest.
+
+\begin{theorem}[Six matchings]\label{thm:orbits}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item The six-sets of distinct perfect matchings whose covers contain all $126$ tests
+  form exactly $898$ orbits under $\mathfrak S_8$.
+\item Exactly $877$ of these orbits have one-copy certificates
+  (Lemma~\ref{lem:criterion} with $m=1$): $849$ binary and $28$ over $\F_{16}$. The
+  remaining $21$ orbits are the named families of Table~\ref{tab:families}.
+\item Fifteen named families have two-copy certificates (Lemma~\ref{lem:criterion} with
+  $m=2$, $k=\F_{16}$; Appendix~\ref{app:twocopy}): all except Cases 5, 6, 7, 8, 12
+  and~14. These are the nine numbered Cases 0--4, 10, 13, 15 and~17 and the six
+  families D1, D2 and O1--O4. In each of them, none of the $128$ binary inputs
+  $x\in W$ is a rank-one vector for any $N_i$, so (C3) holds, and every $H_i$ is
+  exactly a partition algebra, so (C4) holds.
+\end{enumerate}
+Consequently, for $892$ of the $898$ orbits, every history satisfying
+\eqref{eq:anchorhyp} satisfies the reader law, with arbitrary masks and payments.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+name & matchings & pair partitions\\
+\midrule
+Case 0 & $0,1,18,28,58,66$ & \texttt{01|23|45|67 01|23|46|57 02|14|35|67 02|16|37|45 04|13|26|57 07|13|25|46}\\
+Case 1 & $0,1,18,28,62,63$ & \texttt{01|23|45|67 01|23|46|57 02|14|35|67 02|16|37|45 07|13|24|56 05|13|26|47}\\
+Case 2 & $0,1,18,68,84,93$ & \texttt{01|23|45|67 01|23|46|57 02|14|35|67 07|13|26|45 04|17|25|36 05|16|24|37}\\
+Case 3 & $0,1,19,25,59,63$ & \texttt{01|23|45|67 01|23|46|57 02|14|36|57 02|15|37|46 04|13|27|56 05|13|26|47}\\
+Case 4 & $0,1,19,25,59,65$ & \texttt{01|23|45|67 01|23|46|57 02|14|36|57 02|15|37|46 04|13|27|56 06|13|25|47}\\
+Case 5 & $0,1,19,40,52,61$ & \texttt{01|23|45|67 01|23|46|57 02|14|36|57 05|12|37|46 03|15|27|46 06|13|24|57}\\
+Case 6 & $0,4,8,29,49,88$ & \texttt{01|23|45|67 01|24|36|57 01|27|34|56 02|17|36|45 03|16|24|57 05|14|27|36}\\
+Case 7 & $0,4,12,27,64,85$ & \texttt{01|23|45|67 01|24|36|57 01|27|35|46 02|17|35|46 05|13|27|46 04|16|27|35}\\
+Case 8 & $0,4,12,27,64,91$ & \texttt{01|23|45|67 01|24|36|57 01|27|35|46 02|17|35|46 05|13|27|46 06|14|27|35}\\
+Case 10 & $0,4,16,39,78,83$ & \texttt{01|23|45|67 01|24|36|57 02|13|46|57 05|12|36|47 07|15|23|46 04|16|25|37}\\
+Case 12 & $0,4,20,26,60,92$ & \texttt{01|23|45|67 01|24|36|57 02|14|37|56 02|16|35|47 05|13|24|67 07|14|26|35}\\
+Case 13 & $0,4,20,29,64,73$ & \texttt{01|23|45|67 01|24|36|57 02|14|37|56 02|17|36|45 05|13|27|46 06|14|23|57}\\
+Case 14 & $0,4,20,42,60,85$ & \texttt{01|23|45|67 01|24|36|57 02|14|37|56 07|12|35|46 05|13|24|67 04|16|27|35}\\
+Case 15 & $0,4,22,25,60,92$ & \texttt{01|23|45|67 01|24|36|57 02|16|34|57 02|15|37|46 05|13|24|67 07|14|26|35}\\
+Case 17 & $0,4,22,42,47,51$ & \texttt{01|23|45|67 01|24|36|57 02|16|34|57 07|12|35|46 03|14|27|56 03|15|26|47}\\
+D1 & $0,16,35,51,88,97$ & \texttt{01|23|45|67 02|13|46|57 04|12|37|56 03|15|26|47 05|14|27|36 06|17|24|35}\\
+D2 & $0,16,35,51,91,94$ & \texttt{01|23|45|67 02|13|46|57 04|12|37|56 03|15|26|47 06|14|27|35 05|17|24|36}\\
+O1 & $0,16,35,39,50,51$ & \texttt{01|23|45|67 02|13|46|57 04|12|37|56 05|12|36|47 03|17|24|56 03|15|26|47}\\
+O2 & $0,16,35,41,51,97$ & \texttt{01|23|45|67 02|13|46|57 04|12|37|56 06|12|35|47 03|15|26|47 06|17|24|35}\\
+O3 & $0,16,35,81,91,94$ & \texttt{01|23|45|67 02|13|46|57 04|12|37|56 04|15|26|37 06|14|27|35 05|17|24|36}\\
+O4 & $0,19,25,41,58,94$ & \texttt{01|23|45|67 02|14|36|57 02|15|37|46 06|12|35|47 04|13|26|57 05|17|24|36}\\
+\bottomrule
+\end{tabular}
+\caption{The $21$ orbits without one-copy certificates. Matching indices follow the
+lexicographic order of restricted growth strings (Section~\ref{sec:model}), and pair
+partitions are listed in the same order. D1 and D2 consist of pairwise edge-disjoint
+matchings. The labels are names only; the gaps in the case numbers are immaterial.}
+\label{tab:families}
+\end{table}
+
+\begin{proof}
+(a) Every orbit contains six-sets through matching $0$. The search of
+Proposition~\ref{prop:fivesearch} is adapted with first member fixed to matching $0$
+($\Stab$ of order $384$). Conditions (ii)--(v) restrict the second and third members and
+all later ones, exactly as there. The last three members are chosen by covering: one of
+them covers a fixed uncovered test, then one covers a fixed test that is still
+uncovered, and the last one covers the rest. Every lexicographically least six-set of an
+orbit satisfies these conditions. The search yields $31{,}450$ candidate six-sets, all
+with full cover union. Then process the candidates in increasing order. An unmarked
+candidate becomes a representative, and we mark all of its images that contain
+matching $0$. These are obtained, for each member $m$, from a fixed permutation carrying
+$m$ to matching $0$ followed by the $384$ permutations fixing matching $0$. The script
+checks that no image is marked twice and that every candidate ends up marked. Hence the
+$898$ representatives are pairwise inequivalent and exhaust all orbits.
+(b), (c) The certificates are checked by \texttt{verify.py} as described after
+Lemma~\ref{lem:criterion}. For the two-copy certificates it also verifies that no
+binary $x$ has $\dim\spn\{N_iJ_sx\}=1$ (condition (C3)), together with the dimensions of
+the matrix spaces and of the $H_i$. The last statement follows from
+Lemmas~\ref{lem:principle} and~\ref{lem:criterion} and Remark~\ref{rem:relabel}.
+\end{proof}
+
+\subsection{The half-mass setting and admissible first pairs}
+
+From now on we consider six generators with $\dim U_i\ge\tfrac12N$, $X=\sum U_i$, and a
+full-recovery history in pooled form whose six anchors are perfect matchings. If
+$C<3N$, Lemma~\ref{lem:reductions} and Corollary~\ref{cor:necessary} show the following.
+The anchors are six distinct matchings. The first two proper closures are at generators
+$A,B$ whose matchings are edge-disjoint ($\epsilon=0$) and satisfy $d_0=1$. For
+edge-disjoint matchings $E_B\cap M_A=M_A\cap M_B$, since a single cell of $p_A$ is not a
+union of cells of $p_B$. Call an unordered pair of matchings \emph{admissible} if it is
+edge-disjoint and $\dim(M_A\cap M_B)=1$.
+
+\begin{proposition}[Admissible first pairs]\label{prop:firstpairs}
+Among the fifteen Cases of Table~\ref{tab:families}, the admissible pairs are exactly
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Case & admissible pairs & as pair partitions\\
+\midrule
+2  & $\{18,68\},\ \{84,93\}$ & $\{02|14|35|67,\ 07|13|26|45\}$, $\{04|17|25|36,\ 05|16|24|37\}$\\
+6  & $\{0,88\},\ \{8,29\}$   & $\{01|23|45|67,\ 05|14|27|36\}$, $\{01|27|34|56,\ 02|17|36|45\}$\\
+10 & $\{0,16\},\ \{4,78\}$   & $\{01|23|45|67,\ 02|13|46|57\}$, $\{01|24|36|57,\ 07|15|23|46\}$\\
+12 & $\{4,20\}$             & $\{01|24|36|57,\ 02|14|37|56\}$\\
+13 & $\{4,20\},\ \{29,73\}$  & $\{01|24|36|57,\ 02|14|37|56\}$, $\{02|17|36|45,\ 06|14|23|57\}$\\
+14 & $\{4,20\}$             & $\{01|24|36|57,\ 02|14|37|56\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cases 0, 1, 3, 4, 5, 7, 8, 15 and~17 have no admissible pair.
+\end{proposition}
+
+\begin{proof}
+Exhaustive check in \texttt{verify.py}, which also confirms $E_B\cap M_A=M_A\cap M_B$
+for every edge-disjoint pair.
+\end{proof}
+
+In particular, under half-mass, Cases 5, 7 and 8 force $C\ge3N$. Cases 2, 10 and 13
+are covered by Theorem~\ref{thm:orbits}. For Cases 12 and 14, the first pair is forced
+to be $\{4,20\}$.
+
+\subsection{The restricted anchor-fiber potential}
+
+For the pair $\{4,20\}$ we have $M_4\cap M_{20}=\ip{b_0}$ with
+$b_0=23=\mathbf 1_{\{0,1,2,4\}}$. Let $F_0=\{3,5,6,7\}$ be the level set of $b_0$
+containing state $7$. The set $F_0$ is not an affine plane. On $F_0$, matchings $4$
+($01|24|36|57$) and $20$ ($02|14|37|56$) have profile $(2,2)$, while the other four
+matchings of Case~12 and of Case~14 have profile $(1,1,2)$. The restrictions
+$\res_{F_0}M_4=\ip{\mathbf 1_{\{3,6\}}}$ and $\res_{F_0}M_{20}=\ip{\mathbf 1_{\{3,7\}}}$
+are distinct lines. In the notation $(d_a,d_b,d_{ab})$ for the dimensions of the two
+restricted algebras and of their sum, this is $(1,1,2)$. For $P\le W\otimes X$, write
+$P|_{F_0}=(\res_{F_0}\otimes1)P\le W_{F_0}\otimes X$ and define
+\[
+  J_{F_0}(P):=\{x\in X:\ W|_{F_0}\otimes x\subseteq P|_{F_0}\},\qquad
+  \Psi_{F_0}(P):=\dim P|_{F_0}-\dim\bigl(J_{F_0}(P)\cap(A+B)\bigr).
+\]
+Here $W|_{F_0}=W_{F_0}$ is three-dimensional, and $J_{F_0}(P)$ is a subspace of $X$.
+
+\begin{theorem}[Anchor-fiber potential]\label{thm:psi}
+Assume:
+\begin{enumerate}[label=(H\arabic*)]
+\item (Six-generator pooled-record anchor model,
+  Definition~\ref{def:anchormodel}.) The allowed masks are generated by six
+  subspaces $U_1,\dots,U_6$ with $X=\sum_iU_i$. The history is in pooled form, so every
+  closure takes place at a single generator, and every proper premise at a generator
+  contains that generator's anchor.
+\item All six generators are proper, and after a relabeling of the states their anchor
+  partitions are the six matchings of Case~12, or of Case~14.
+\item The first two proper closures take place at the generators with anchors
+  $01|24|36|57$ and $02|14|37|56$ (in either order); call their masks $A$ and $B$.
+\item (Full recovery.) $L\otimes X\subseteq P_T$.
+\end{enumerate}
+Then $C\ge3N$. No mass condition is needed.
+\end{theorem}
+
+\begin{proof}
+Suppose $C<3N$. By Remark~\ref{rem:relabel} we may assume the anchors are literally the
+listed matchings, at the price of replacing $L$ by a separating three-space; the proof
+uses only (H4) for that space.
+
+\emph{Step 1 (deferral).} By Lemma~\ref{lem:reductions} and (H3), the deferred history
+begins with the purchases $E_A\otimes A$ and $E_B\otimes B$ and their closures. Here
+$d_0=\dim(M_4\cap M_{20})=1$, so this initial segment costs $2a+2b-k$ and produces
+$S_2=M_A\otimes A+M_B\otimes B$. The deferred history performs the same closures as the
+original, so it still satisfies (H1). The rest costs at most $C-(2a+2b-k)$.
+
+\emph{Step 2 (start).} We have $S_2|_{F_0}=\ell_A\otimes A+\ell_B\otimes B$ with distinct
+lines $\ell_A,\ell_B$. Since
+$(\ell_A\otimes A)\cap(\ell_B\otimes B)=(\ell_A\cap\ell_B)\otimes(A\cap B)=0$, its
+dimension is $a+b$. Since $\dim(\ell_A+\ell_B)=2<3$, $J_{F_0}(S_2)=0$. Thus
+$\Psi_{F_0}(S_2)=a+b$.
+
+\emph{Step 3 (payments).} A payment raises $\dim P|_{F_0}$ by at most its charge, and
+$J_{F_0}$ can only grow. So $\Delta\Psi_{F_0}\le$ charge.
+
+\emph{Step 4 ($\Delta\Psi_{F_0}\le0$ at closures with mask $U\subseteq A+B$, in
+particular at $A$ and $B$).} Let the premise be $B'$ and put $J=J_{F_0}(P)$. If
+$\res_{F_0}B'$ is closed, then $P|_{F_0}$ does not change. Otherwise, by
+Lemma~\ref{lem:fewpoints}(b), $\res_{F_0}B'$ is the even plane of $F_0$, and the closure
+adds $W_{F_0}\otimes U$. The old $P|_{F_0}$ already contains
+$\res_{F_0}B'\otimes U+W_{F_0}\otimes(U\cap J)$, of dimension $2\dim U+\dim(U\cap J)$.
+Hence
+\[
+  \Delta\dim P|_{F_0}\ \le\ \dim U-\dim(U\cap J).
+\]
+Afterwards $J_{F_0}\supseteq J+U$. Since $U\subseteq A+B$, the modular law gives
+$(J+U)\cap(A+B)=(J\cap(A+B))+U$, whose dimension is
+$\dim(J\cap(A+B))+\dim U-\dim(U\cap J)$. So the subtracted term grows by at least
+$\Delta\dim P|_{F_0}$, and $\Delta\Psi_{F_0}\le0$.
+
+\emph{Step 5 ($\Delta\Psi_{F_0}=0$ at the other four generators).} By (H1), a proper
+closure at another generator has a premise $B'$ containing its anchor, whose profile on
+$F_0$ is $(1,1,2)$. By Lemma~\ref{lem:fewpoints}(c), $\res_{F_0}B'$ contains an odd row
+and is closed. Hence $\res_{F_0}\cl(B')\otimes U=\res_{F_0}B'\otimes U\subseteq P|_{F_0}$,
+and neither $P|_{F_0}$ nor $J_{F_0}$ changes. Improper closures change nothing.
+
+\emph{Step 6 (completion and the endpoint).} After the deferred history, close
+$L+E_i$ at $U_i$ for each of the six generators. These closures are allowed, since
+$E_i\otimes U_i$ lay in the first proper premise at $U_i$ and $L\otimes U_i\subseteq P$
+by (H4). They are anchor-model closures, so Steps 4 and 5 give
+$\Delta\Psi_{F_0}\le0$. Now $P=W\otimes X$, so $P|_{F_0}=W_{F_0}\otimes X$ and
+$J_{F_0}=X$. The final value is
+\[
+  \Psi_{F_0}^{\rm end}=3N-\dim(A+B)=3N-(a+b-k).
+\]
+This step is where the state relabeling matters. In the original labeling $b_0\notin L$,
+and $\res_{F_0}L=W_{F_0}$ because $F_0$ is not an affine plane. After a relabeling,
+however, the separating space may contain $b_0$, in which case $\res_{F_0}L$ is only
+two-dimensional. The completion closures make the endpoint independent of where $b_0$
+lies relative to $L$.
+
+\emph{Step 7 (sum).} By Steps 3--6 the charges after $S_2$ total at least
+$\Psi^{\rm end}_{F_0}-\Psi_{F_0}(S_2)$. Hence
+\[
+  C\ \ge\ (2a+2b-k)+\bigl(3N-(a+b-k)\bigr)-(a+b)=3N,
+\]
+a contradiction.
+\end{proof}
+
+\begin{example}[The anchor model is necessary]\label{ex:boundary}
+Let $N=4$ with basis $e_0,\dots,e_3$, $A=\ip{e_0,e_1}$ and $B=\ip{e_1,e_2}$, so that
+$a=b=2\ge N/2$, $k=1$ and $e_3\notin A+B$. Start from $S_2=M_4\otimes A+M_{20}\otimes B$,
+where $\Psi_{F_0}=4$. Let $g=75=\mathbf 1_{\{0,1,3,6\}}\in E_4$ and
+$h=101=\mathbf 1_{\{0,2,5,6\}}\in E_{20}$. The premise $B'=\ip{g,h}$ restricts to the
+even plane of $F_0$, but it contains neither the anchor of $01|24|36|57$ nor that of
+$02|14|37|56$. Paying for $B'\otimes\ip{e_0}$ and closing $B'$ at $\ip{e_0}\subseteq A+B$
+changes $\Psi_{F_0}$ by $0$ at the closure. Paying for $B'\otimes\ip{e_3}$ and closing
+$B'$ at $\ip{e_3}\not\subseteq A+B$ changes $\Psi_{F_0}$ by $+1$ at the closure. Thus
+for arbitrary masks outside $A+B$ the potential is not monotone. Theorem~\ref{thm:psi}
+genuinely uses that every closure outside $A+B$ is an anchor-model closure at one of
+the four other generators. Charging the possible gains outside $A+B$ instead, at most
+$N-\dim(A+B)$ in total, only recovers the bound \eqref{eq:nine}. Both computations are
+reproduced exactly by \texttt{verify.py}.
+\end{example}
+
+\begin{corollary}[$897$ of $898$]\label{cor:897}
+Consider six generators with $\dim U_i\ge\tfrac12\dim\sum_jU_j$, and a history whose
+pooled form has six perfect-matching anchors. Unless the anchor configuration lies in
+the orbit of Case~6, full recovery costs at least $3\dim X$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:spanning}, take $X=\sum U_i$, and suppose $C<3N$. By
+Lemma~\ref{lem:reductions} the six anchors are distinct. If their covers miss a test,
+Corollary~\ref{cor:cover} gives the law. Otherwise the configuration lies in one of the
+$898$ orbits. Theorem~\ref{thm:orbits} settles $892$ of them. Cases 5, 7 and 8 have no
+admissible first pair (Proposition~\ref{prop:firstpairs} and
+Corollary~\ref{cor:necessary}). In Cases 12 and 14 the first pair must be $\{4,20\}$,
+and Theorem~\ref{thm:psi} applies.
+\end{proof}
+
+%======================================================================
+\section{Anatomy of the surviving orbit}\label{sec:case6}
+%======================================================================
+
+Case~6 consists of the six matchings
+\begin{center}
+\begin{tabular}{cccccc}
+$0$ & $4$ & $8$ & $29$ & $49$ & $88$\\
+\texttt{01|23|45|67} & \texttt{01|24|36|57} & \texttt{01|27|34|56} &
+\texttt{02|17|36|45} & \texttt{03|16|24|57} & \texttt{05|14|27|36}
+\end{tabular}
+\end{center}
+Its admissible first pairs are $\{0,88\}$ and $\{8,29\}$. In both, the two
+matchings form two disjoint $4$-cycles in the cell graph (Shape 1).
+
+\subsection{The endomorphism algebra and the hidden seventh matching}
+
+All matching algebras lie in $\Wev$, and the six algebras of Case~6 span $\Wev$. For a
+configuration $(M_1,\dots,M_6)$ let
+\[
+  \mathfrak E=\{\phi\in\End_{\F_2}(\Wev):\ \phi(M_i)\subseteq M_i\ \text{for all } i\}.
+\]
+
+\begin{proposition}\label{prop:end}
+For Case~6, $\mathfrak E=\F_2I\oplus R$ with $R^2=0$ and $\dim R=2$. Every nonzero
+$r\in R$ has rank $2$ and a four-dimensional kernel. Moreover
+\[
+  \bigcap_{r\in R}\ker r\ =\ \sum_{r\in R}\operatorname{im}r\ =\ T_3=\ip{3,48,72},
+\]
+the algebra of the matching $01|27|36|45$ (matching $14$), which is not one of the six.
+The intersection dimensions $\dim(T_3\cap M_i)$ are $2,2,2,2,1,2$ in the order above.
+For the fifteen Cases, $\dim\mathfrak E$ is $3$ exactly for Cases 5--8, $2$ for Cases
+0--4, 12 and 14, and $1$ for Cases 10, 13, 15 and 17.
+\end{proposition}
+
+\begin{proof}
+$\mathfrak E$ is the solution space of a linear system in the $36$ entries of $\phi$,
+solved exactly in \texttt{verify.py}, which also checks every stated property.
+\end{proof}
+
+\subsection{King slopes}
+
+For a nonzero subspace $T\le\Wev$ define the slope
+\[
+  \mu(T)=\frac{\sum_{i=1}^6\dim(T\cap M_i)}{\dim T},
+\]
+so that $\mu(\Wev)=18/6=3$. This is the slope of the subrepresentation $T$ of the
+six-subspace representation $(\Wev;M_1,\dots,M_6)$ for the King stability
+condition~\cite{king} with equal weights. A subspace with $\mu(T)>3$ destabilizes it. Let
+$\mu_{\max}$ be the maximum of $\mu$ over the $2{,}823$ proper nonzero subspaces of
+$\Wev$.
+
+\begin{proposition}[Slopes of the named orbits]\label{prop:slopes}
+The values of $\mu_{\max}$ are:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$\mu_{\max}$ & orbits\\
+\midrule
+$\tfrac{11}{3}$ & Cases 6, 7, 8\\
+$\tfrac{7}{2}$ & Case 5\\
+$\tfrac{10}{3}$ & D1, O1\\
+$3$ & Cases 0, 1, 2, 3, 4, 10, 12, 13, 14; D2, O2, O3\\
+$\tfrac{14}{5}$ & Cases 15, 17; O4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The maximizer is unique in the following cases. For Case~6 it is $T_3$, the algebra of
+the hidden seventh matching $01|27|36|45$. For Cases 7 and 8 it is the algebra of their
+own matching $12$, $01|27|35|46$. For Case~5 it is $\ip{15,80}$, the algebra of the
+partition $0123|46|57$. For D1 it is the span $L=\ip{15,51,85}$ of the three linear
+bits.
+\end{proposition}
+
+\begin{proof}
+Exhaustive enumeration of the $2{,}823$ subspaces, as reduced echelon bases, in
+\texttt{verify.py}.
+\end{proof}
+
+\begin{corollary}[Slope dichotomy among the $21$ named orbits]\label{cor:dichotomy}
+The four orbits with $\dim\mathfrak E=3$ (Cases 5--8) have $\mu_{\max}\ge\tfrac72$. The
+fifteen orbits closed by two-copy certificates have $\mu_{\max}\le\tfrac{10}3$. Cases
+12 and 14, closed by Theorem~\ref{thm:psi}, have $\mu_{\max}=3$.
+\end{corollary}
+
+This is an observation about the $21$ named orbits. We do not claim that slopes
+predict certificates in general. In Case~6 the destabilizing subspace is not one of the
+six algebras but a seventh matching algebra; in Cases 7 and 8 it is one of their own
+matchings.
+
+\subsection{A one-copy projection exact on five anchors}
+
+Work in $\F_{16}=\F_2[t]/(t^4+t+1)$, writing field elements as integers whose bit $i$
+is the coefficient of $t^i$. Let $J_0$ be the $3\times7$ matrix whose column $s$ is the
+image of state $s$ ($s=0,\dots,6$), so that $J_0x=\sum_{s:\,x_s=1}(\text{column }s)$:
+\[
+J_0=\begin{pmatrix}
+12&5&12&13&6&6&13\\
+7&13&15&2&6&15&11\\
+13&4&14&5&4&13&5
+\end{pmatrix}.
+\]
+Take the normals, in the order of the matchings above,
+\[
+  n_0=(6,1,1),\quad n_4=(1,0,1),\quad n_8=(7,1,0),\quad n_{29}=(1,0,0),\quad
+  n_{49}=(0,7,1),\quad n_{88}=(0,0,1),
+\]
+and put $H_i=\{x\in W:\ n_iJ_0x=0\}$.
+
+\begin{proposition}\label{prop:J0}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\rank J_0=3$, and $J_0x\neq0$ for every nonzero binary $x$.
+\item $n_iJ_0(M_i)=0$ and $\rank J_0(E_i)=2$ for all six matchings.
+\item $H_i=M_i$ for the five matchings other than $01|24|36|57$.
+\item $H_4=M_4\cup(45+M_4)$ is a four-dimensional binary space with $16$ elements. Its
+  joint partition is discrete, so $H_4$ is not closed. Here $45=\mathbf 1_{\{0,2,3,5\}}$
+  is a transversal of $01|24|36|57$.
+\item For $x\in W$, $\rank J_0\bigl(\cl(E_4+\ip x)\bigr)>\rank J_0(E_4+\ip x)$ holds
+  exactly for the eight vectors $x\in45+M_4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Exact computation in \texttt{verify.py}.
+\end{proof}
+
+Thus $J_0$, with $\cJ=\F_{16}J_0$, satisfies (C0)--(C3) of Lemma~\ref{lem:criterion}
+and satisfies (C4) on five of the six anchors. The failure at the sixth anchor is
+confined to the coset $45+M_4$. We do not claim any further property of $J_0$, and no
+certificate for Case~6 is known.
+
+\begin{remark}[Why naive telescoping fails on Case 6]\label{rem:telescoping}
+Theorem~\ref{thm:psi} uses a fiber on which only the first two anchors can gain. A
+natural attempt for Case~6 telescopes such potentials chronologically. One picks a
+four-set $S$ on which all but one anchor have the safe profile $(1,1,2)$, and charges
+the restricted rank on $S$ only to masks outside the span of earlier safe closures. On
+$S=\{0,2,3,7\}$, matchings $8$ ($01|27|34|56$) and $49$ ($03|16|24|57$) have profile
+$(1,1,2)$, and matching $4$ ($01|24|36|57$) has profile $(1,1,1,1)$. Take $N=2$ with
+basis $u_1,u_2$. Pay for $E_8\otimes u_1$ and close; pay for $E_{49}\otimes u_2$ and
+close; pay for $E_4\otimes(u_1+u_2)$. The free closure of matching $4$ at $u_1+u_2$ then
+raises $\dim P|_S$ from $5$ to $6=3N$. The gain occurs at a mask in the span of two masks
+closed only at safe anchors (verified exactly, including that no other closure is
+available). Hence a telescoping potential of this kind is not monotone, and we claim
+nothing for Case~6 beyond Theorems~\ref{thmC} and~\ref{thmD}.
+\end{remark}
+
+\subsection{Open problem}
+
+Prove or refute: in the half-mass six-generator setting with the matching anchors of
+Case~6, full recovery costs at least $3\dim X$. By Corollary~\ref{cor:897}, an
+affirmative answer would settle all six-matching configurations under half-mass.
+
+\appendix
+
+%======================================================================
+\section{Two-copy certificates}\label{app:twocopy}
+%======================================================================
+
+Each certificate consists of six normal matrices $N_i\in\F_{16}^{2\times6}$, listed in
+the order of the matchings in Table~\ref{tab:families}. A matrix is written
+\texttt{r1/r2}, where \texttt{r1} and \texttt{r2} are its rows and each field element
+is one hexadecimal digit (bit $i$ is the coefficient of $t^i$ in
+$\F_2[t]/(t^4+t+1)$). From these normals, the enlargement procedure of
+Section~\ref{sec:cert}, started at $Q_i=M_i$, produces the matrix space $\cJ$ of
+$6\times7$ matrices. Conditions (C0)--(C4) of Lemma~\ref{lem:criterion} with $m=2$ are
+verified exactly. For (C3) the script computes, for every $i$ and each of the $128$
+binary inputs $x\in W$, the rank of the $2\times d$ matrix $(N_iJ_sx)_s$ over $\F_{16}$.
+A \emph{rank-one vector} is an input for which this rank is $1$. There are none, in all
+fifteen certificates: the nine for the numbered Cases 0--4, 10, 13, 15 and~17, and the
+six for the families D1, D2 and O1--O4. The inputs of rank $0$ form $H_i$, and for (C4)
+the script checks that each $H_i$ is exactly the algebra of its own partition.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+family & normals $N_1,\dots,N_6$\\
+\midrule
+Case 0 & \texttt{100000/010000 100000/010000 000010/000001 101F10/014101 1010A7/0101E3 001000/000100}\\
+Case 1 & \texttt{101061/010171 101061/010171 001010/000101 001000/000100 100011/010017 100000/010000}\\
+Case 2 & \texttt{1010D4/01015E 1010D4/01015E 100000/010000 001000/000100 10008D/010073 001010/000101}\\
+Case 3 & \texttt{100000/010000 100000/010000 001000/000100 000010/000001 105310/017101 10104A/0101FD}\\
+Case 4 & \texttt{101067/010160 101067/010160 100076/010070 001000/000100 100000/010000 001010/000101}\\
+Case 10 & \texttt{022BBA/055FF4 0ECECC/0373B7 303D5D/303B9B AA3203/CCA30A D88FDF/633C6C 64D046/D4904D}\\
+Case 13 & \texttt{044005/000AAA 0AFAEF/0D8DE8 900944/30B3EE 408668/50E44E 343404/D4DC0C CFFCD0/ACCA30}\\
+Case 15 & \texttt{1010D5/010143 1010D5/010143 001010/000101 100000/010000 1000CF/01000F 001000/000100}\\
+Case 17 & \texttt{100000/010000 100000/010000 000010/000001 1010BC/0101E5 10BF10/013901 001000/000100}\\
+D1 & \texttt{000010/000001 100000/010000 021002/300130 031003/200120 001010/000101 101000/010100}\\
+D2 & \texttt{001000/000100 001010/000101 100000/010000 1000B5/01005B 101000/010101 101009/010191}\\
+O1 & \texttt{E510E5/BF01BF D310D3/6C016C 000010/000001 001010/000101 101000/010100 100000/010000}\\
+O2 & \texttt{101000/010100 B50010/160001 0010D5/000170 381000/DB0100 100010/010001 381000/DB0100}\\
+O3 & \texttt{101000/010100 AAFE21/2EBC41 10107A/0101BB 10107A/0101BB 431300/5D8300 001026/00015D}\\
+O4 & \texttt{B2CB10/E3F001 BE1046/8001D1 BE1046/8001D1 101010/010101 DF1010/BD0101 AE5222/07810E}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The resulting dimensions of $\cJ$ and of the $H_i$ are as follows. For Cases 0--4,
+$\dim\cJ=8$ and $(\dim H_i)=(5,5,3,3,3,3)$. For Cases 10 and 13, $\dim\cJ=8$ and all
+$H_i=M_i$. For Cases 15 and 17, $\dim\cJ=6$ and $(\dim H_i)=(6,6,3,3,3,3)$. For D1, D2
+and O1, $\dim\cJ=12$ and all $H_i=M_i$. For O2, $\dim\cJ=8$ and $(3,3,3,5,3,5)$. For
+O3, $\dim\cJ=8$ and $(3,3,5,5,3,3)$. For O4, $\dim\cJ=6$ and $(3,6,6,3,3,3)$. In no case
+does a binary row have $N_iJ$-rank exactly $1$.
+
+The normals of D1 and D2 come from $2\times2$ blocks. Write $I$ and $O$ for the identity
+and zero blocks, and
+\[
+ S=\begin{pmatrix}0&t\\1+t&0\end{pmatrix},\quad
+ T=\begin{pmatrix}0&1+t\\t&0\end{pmatrix},\quad
+ B=\begin{pmatrix}0&t\\t&0\end{pmatrix},\quad
+ V=\begin{pmatrix}0&0\\0&1\end{pmatrix},
+\]
+so that $ST\neq TS$ and $VB+BV=B$. Each normal is written as three consecutive
+blocks. The normals of D1 and D2 are
+\begin{gather*}
+  \text{D1:}\quad (O,O,I),\ (I,O,O),\ (S,I,S),\ (T,I,T),\ (O,I,I),\ (I,I,O);\\
+  \text{D2:}\quad (O,I,O),\ (O,I,I),\ (I,O,O),\ \bigl(I,O,(I+B)^{-1}\bigr),\
+  (I,I,V),\ \bigl(I,I,V+B^{-1}\bigr).
+\end{gather*}
+
+%======================================================================
+\section{The verification script}\label{app:verify}
+%======================================================================
+
+The script \texttt{verify.py} requires Python~3.10 or later and uses only the
+standard library. Run it as
+\begin{center}
+\texttt{python3 -B -W error verify.py}
+\end{center}
+By default it distributes its five jobs over worker processes; the option
+\texttt{--serial} runs them in one process. On a current laptop the parallel run takes
+about $8$ seconds and the serial run about $20$ seconds. At startup it parses its own
+source and asserts the following: no floating-point or complex literals, no references
+to \texttt{float} or \texttt{complex}, no true division, no powers with non-literal or
+negative exponents, and no imports of \texttt{math}, \texttt{cmath}, \texttt{decimal},
+\texttt{random}, \texttt{statistics} or \texttt{numpy}. All arithmetic is over $\mathbb Z$, $\mathbb Q$
+(\texttt{fractions.Fraction}), $\F_2$ (bit masks), $\F_{16}$ and $\mathrm{GF}(256)$
+(multiplication tables). Its $25$ check groups cover:
+\begin{enumerate}[leftmargin=2em,label=(\arabic*)]
+\item the AST self-check;
+\item the fields $\F_{16}$ and $\mathrm{GF}(256)$;
+\item Lemma~\ref{lem:fewpoints}, and the commutation of restriction with closure for all
+  $1{,}701$ partitions and $126$ test sets;
+\item Theorem~\ref{thm:elevenquarters} and Remark~\ref{rem:lp};
+\item the identities of Proposition~\ref{prop:ceiling};
+\item Proposition~\ref{prop:fano};
+\item Lemma~\ref{lem:shape};
+\item Proposition~\ref{prop:coverage};
+\item the fiber data of Section~\ref{sec:matchings};
+\item Example~\ref{ex:boundary};
+\item Proposition~\ref{prop:end} and the pair partitions of all named families;
+\item the endomorphism dimensions;
+\item Proposition~\ref{prop:slopes} and Corollary~\ref{cor:dichotomy};
+\item Proposition~\ref{prop:J0};
+\item Remark~\ref{rem:telescoping};
+\item Proposition~\ref{prop:fivesearch}(a),(b), and
+\item its certificates (c);
+\item Theorem~\ref{thm:orbits}(a),
+\item its one-copy certificates (b),
+\item its two-copy certificates (c), and
+\item Proposition~\ref{prop:firstpairs};
+\item Proposition~\ref{prop:affine}(a)--(d), including the support bound and the
+  $\AGL(3,2)$ orbit counts,
+\item its losses and ranks (Table~\ref{tab:affine}), and
+\item the dimensions and the coefficient $\tfrac{1120}{437}$;
+\item Theorem~\ref{thm:recursion}.
+\end{enumerate}
+The script contains the certificate data for the $533$ residual five-sets and for the
+$877$ one-copy six-matching orbits as compact strings, together with the literal data
+of Appendix~\ref{app:twocopy} and Section~\ref{sec:case6}.
+
+\section*{Acknowledgments and Provenance}
+
+The results of this paper were obtained in a collaborative workflow that combined
+discovery and formalization by AI models with independent cold-start adversarial
+verification. GPT-6.3-Astra contributed the five-generator exact $3\dim X$ theorem
+(Theorem~\ref{thmA}) and the universal crossing bounds (Theorem~\ref{thmB}): the
+projection potential, the affine-plane block with coefficient $\tfrac{1120}{437}$, and the
+compression recursion. Gemini 4 Neon contributed the classification of the $898$
+six-matching orbits and their closure to $897/898$, the restricted anchor-fiber
+potential $\Psi_{F_0}$, the $\tfrac{11}{4}N$ bound breaking the binary Fano value
+$\tfrac83$, the three-closure triple potential across all $1{,}701$ four-cell
+partitions, and the discovery of the hidden seventh matching $T_3$ of Case~6. Claude
+Opus 5.5 carried out cold-start hostile audits of these results. It supplied the exact
+anchor-model boundary example (Example~\ref{ex:boundary}), fixed the Shape~1 condition
+of the triple potential to $\dim(H_*|_T)\le1$, which gives $1{,}677$ of $1{,}701$, and
+caught the safe-fiber telescoping obstruction on Case~6
+(Remark~\ref{rem:telescoping}). Claims that did not survive these audits are not
+included. All proofs in this paper are complete and self-contained, and they do not
+rely on any external 2026 preprints. Every finite computation is backed by the
+accompanying exact, zero-float verification script \texttt{verify.py}.
+
+\begin{thebibliography}{99}
+
+\bibitem{fips202}
+National Institute of Standards and Technology,
+\emph{SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions},
+FIPS PUB 202, 2015.
+
+\bibitem{king}
+A.~D. King,
+Moduli of representations of finite dimensional algebras,
+\emph{Quart.\ J. Math.\ Oxford Ser.\ (2)} \textbf{45} (1994), 515--530.
+
+\bibitem{lidl}
+R.~Lidl and H.~Niederreiter,
+\emph{Finite Fields}, 2nd ed.,
+Encyclopedia of Mathematics and its Applications~20,
+Cambridge University Press, 1997.
+
+\bibitem{oxley}
+J.~Oxley,
+\emph{Matroid Theory}, 2nd ed.,
+Oxford Graduate Texts in Mathematics~21, Oxford University Press, 2011.
+
+\bibitem{schwartz}
+J.~T. Schwartz,
+Fast probabilistic algorithms for verification of polynomial identities,
+\emph{J. ACM} \textbf{27} (1980), 701--717.
+
+\bibitem{stanley}
+R.~P. Stanley,
+\emph{Enumerative Combinatorics, Volume~1}, 2nd ed.,
+Cambridge Studies in Advanced Mathematics~49, Cambridge University Press, 2012.
+
+\bibitem{zippel}
+R.~Zippel,
+Probabilistic algorithms for sparse polynomials,
+in: \emph{Symbolic and Algebraic Computation (EUROSAM '79)},
+Lecture Notes in Computer Science~72, Springer, 1979, 216--226.
+
+\end{thebibliography}
+
+\end{document}

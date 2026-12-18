@@ -12,6 +12,7 @@ PAPERS = [
     "04-depth4-mixed-circuits",
     "05-demorgan-xor-formulas",
     "08-square-zero-polynomials-and-cubics",
+    "09-gaussian-crossing-readers-and-partition-closures",
 ]
 
 
