@@ -1,0 +1,2208 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Signed Sparse Matrix Rank Asymmetry, Pure 2-Torsion Rigidity, Amenable Collapse, and Local-Ring 2-Group Covers},
+  pdfauthor={Gajesh Naik}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\gs}{g_{\mathrm{sign}}}
+\newcommand{\Dih}{\operatorname{Dih}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ch}{\operatorname{char}}
+\newcommand{\Kloc}{K_{\mathrm{loc}}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\title{Signed Sparse Matrix Rank Asymmetry, Pure \texorpdfstring{$2$}{2}-Torsion Rigidity,\\
+Amenable Collapse, and Local-Ring \texorpdfstring{$2$}{2}-Group Covers}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A signed sparse matrix is a pair $(A_0,A_1)$ of sparse matrices with disjoint supports.
+Its doubled matrix $L_B=\left(\begin{smallmatrix}A_0&A_1\\A_1&A_0\end{smallmatrix}\right)$ is the
+coefficient matrix of the associated signed double cover, and we study the \emph{rank asymmetry}
+$\Delta_K=\rk_K L_B-2\rk_K(A_0+A_1)$. When $\ch K\neq2$ this equals
+$\rk_K(A_0-A_1)-\rk_K(A_0+A_1)$; over $\F_2$ it is nonnegative, and over a finite field
+it measures how far the solution space on the double cover is from the square of the base
+solution space.
+In characteristic zero no group structure is needed: if every row and column of
+$|A_0|+|A_1|$ has $\ell_1$-norm at most $D$ and the odd-sign girth is $\gs$, then
+$|\Delta_\Q|\le 32\,n\ln(D+1)/\ln\gs$. Via a unimodular identity, linear asymmetry over
+$\F_2$ at growing odd-sign girth is therefore equivalent to linear \emph{pure $2$-torsion}
+asymmetry $2\tau_2(A_0+A_1)-\tau_2(L_B)=\Omega(n)$. In every characteristic, hyperfinite
+families with disjoint supports (planar, minor-free, separator classes, bounded-load
+realizations over amenable Cayley graphs) satisfy $\Delta_K/n\to0$ as $\gs\to\infty$, by a
+four-line gauge argument. For group hosts we prove: an $n^{1-1/(d-1)}$ bound for
+location-dependent systems on odd abelian reflection hosts with generating shift
+differences; the bounds $\min(m_0,b)$ and $2\min(m_0,b)h(P)$ for equivariant odd abelian
+systems in non-modular and modular characteristic; the Parseval bound
+$\min(m_0,b)\,n/\sqrt{|\cl(t)|}$ for involution hosts with $\ch K\nmid|G|$; the sharp
+ceiling $\min(m_0,b)2^r$ for $S_3^r$ in characteristic $2$; and an explicit system on
+$\Dih(\Z_3^m)$ over $\F_3$ with asymmetry $1+T_m\ge3^m/(2m+1)$, showing that modular
+non-abelian hosts escape the $n^{1-\beta/2}$ rate. We prove a binary local-kernel ceiling
+and a frustration--rank chain, and show that the Fano incidence matrix with three odd
+entries (the Heawood graph) has $\det A_+=24$, $\det A_-=8$, $\tau_2(A_+)=\tau_2(L_B)=3$
+and $\Delta_{\F_2}=3$: a rigid pair whose asymmetry is pure $2$-torsion. A
+$\Z_2$-homology--cohomology pairing shows that $\Delta_{\F_2}$ depends only on the
+cohomology class of the signing and yields an exact random-signing formula. For covers by
+finite $2$-groups we prove an exact master identity over the local ring $\F_2[G]$, and
+we establish cycle-parity and Smith--Gysin obstructions for involutive lifts. All finite
+claims are checked by an accompanying exact, floating-point-free verification script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Signed double covers and the rank asymmetry}
+
+Let $K$ be a field and let $A_+\in K^{m\times n}$ be a sparse coefficient matrix. Its
+support is a bipartite graph between the $m$ constraints (rows) and the $n$ variables
+(columns). Label every nonzero coefficient \emph{even} or \emph{odd}; this splits
+$A_+=A_0+A_1$ into two matrices with disjoint supports. The \emph{signed double cover} has
+two copies (sheets) of every variable and every constraint; an even coefficient joins equal
+sheets and an odd coefficient joins opposite sheets. Its coefficient matrix is the
+\emph{doubled matrix}
+\[
+  L_B=\begin{pmatrix}A_0&A_1\\A_1&A_0\end{pmatrix}\in K^{2m\times2n}.
+\]
+Over a finite field $K=\F_q$ the homogeneous system $A_+x=0$ has $q^{\dim\ker A_+}$
+solutions and the system on the double cover has $q^{\dim\ker L_B}$ solutions, so
+\begin{equation}\label{eq:entropy}
+  2\log_q\#\{\text{base solutions}\}-\log_q\#\{\text{cover solutions}\}
+  =2\dim\ker A_+-\dim\ker L_B=\Delta_K(A_0,A_1),
+\end{equation}
+where
+\[
+  \Delta_K(A_0,A_1):=\rk_K L_B-2\rk_K(A_0+A_1)
+\]
+is the \emph{rank asymmetry} studied in this paper. If $\ch K\neq2$ then
+$\Delta_K=\rk_K(A_0-A_1)-\rk_K(A_0+A_1)$ (Lemma~\ref{lem:basic}). If $\ch K=2$ then
+$A_0+A_1=A_0-A_1$, and the doubled matrix is the correct object: $\Delta_{\F_2}\ge0$, and
+$\Delta_{\F_2}=\dim\ker A_+$ exactly when every solution on the double cover consists of two
+identical copies of a base solution. We call such pairs \emph{rigid}.
+
+Comparisons of this kind between a constraint system and its signed double cover arise
+when bounded-alphabet constraint problems, for instance list $3$-colouring of subcubic
+graphs, are compiled into rank problems for signed matrices with at most three nonzero
+entries in every row and column. In that setting the relevant combinatorial parameter is the
+\emph{odd-sign girth} $\gs$, the length of a shortest cycle with an odd number of odd edges.
+The question motivating this paper is the following.
+
+\begin{question}\label{q:main}
+Is there a field $K$, an integer $D$, and a family of signed sparse matrices with at most
+$D$ nonzero entries in every row and column, with $\gs\to\infty$ and $|\Delta_K|=\Omega(n)$?
+\end{question}
+
+We do not settle Question~\ref{q:main}. We show that in characteristic $0$ the answer is
+negative for every bounded-degree family, that over $\F_2$ the question is equivalent to a
+question about pure $2$-torsion, and that the answer is negative in every characteristic for
+large structured classes. We also develop exact tools for characteristic $2$: a
+local-kernel ceiling, a homology--cohomology pairing, a local-ring identity for $2$-group
+covers, and two involution obstructions.
+
+\subsection{Main results}
+
+Here $\tau_p(M):=\rk_\Q M-\rk_{\F_p}M$ is the number of invariant factors of an integer
+matrix $M$ that are divisible by $p$, and logarithms $\ln$ are natural.
+
+\begin{mainthm}[Characteristic-zero collapse and pure $2$-torsion equivalence;
+Theorem~\ref{thm:charzero}, Corollary~\ref{cor:torsion}]\label{mt:A}
+Let $A_0,A_1\in\Z^{m\times n}$ have disjoint supports, let every row and every column of
+$|A_0|+|A_1|$ have $\ell_1$-norm at most $D\ge1$, and let $3\le\gs<\infty$. Then, with no
+group or equivariance assumption,
+\[
+  |\Delta_\Q(A_0,A_1)|\le\frac{32\,n\ln(D+1)}{\ln\gs},
+  \qquad
+  \bigl|\Delta_{\F_2}-\bigl(2\tau_2(A_0+A_1)-\tau_2(L_B)\bigr)\bigr|
+  \le\frac{32\,n\ln(D+1)}{\ln\gs}.
+\]
+Hence for bounded $D$ and $\gs\to\infty$, $\Delta_{\F_2}=\Omega(n)$ if and only if
+$2\tau_2(A_0+A_1)-\tau_2(L_B)=\Omega(n)$.
+\end{mainthm}
+
+\begin{mainthm}[Hyperfinite collapse in every characteristic;
+Theorem~\ref{thm:hyperfinite}, Corollary~\ref{cor:hyperfinite-examples}]\label{mt:B}
+Let $K$ be any field and let $(A_0,A_1)$ have disjoint supports. If deleting a set $F$ of
+edges from the signed incidence graph leaves a balanced graph (for instance, only components
+with fewer than $\gs$ vertices), then $|\Delta_K|\le|F|$. Consequently $|\Delta_K|/(m+n)\to0$ along every
+hyperfinite family with $\gs\to\infty$. This covers planar and minor-free incidence graphs,
+hereditary classes with $O(h^{1-\alpha})$ separators, and bounded-load, bounded-range
+realizations over Cayley graphs of finite quotients of a finitely generated amenable group,
+or of groups of uniformly polynomial growth. The disjoint-support hypothesis cannot be
+dropped.
+\end{mainthm}
+
+\begin{mainthm}[Host classification; Section~\ref{sec:hosts}]\label{mt:C}
+Consider host systems with $m_0$ rows and $b$ columns per element of a finite group of
+order $n$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item Odd abelian reflection hosts with location-dependent coefficients, $d$ reflections
+whose shift differences generate the group, and range $L$, over any field:
+$|\Delta|\le2(4L+1)\min(m_0,b)\,n^{1-1/(d-1)}$ for $n\ge2^{d-1}$. Generation of the
+shift differences is necessary for the underlying band estimate.
+\item Equivariant systems on odd abelian groups: $|\Delta_K|\le\min(m_0,b)$, which is sharp,
+if $\ch K\nmid n$; and, if $\ch K=p\mid n$,
+\[
+  |\Delta_K|\le2\min(m_0,b)\,h(P)\le2\min(m_0,b)\,|P|\sqrt{3/(2(m+1))},
+\]
+where $P$ is the Sylow $p$-subgroup, $m$ its number of cyclic factors, and $h(P)$ the width of
+its exponent box.
+\item Involution hosts $x\mapsto hxt$ with $\ch K\nmid|G|$ satisfy
+$|\Delta_K|\le\min(m_0,b)\,n/\sqrt{|\cl(t)|}$, hence $|\Delta_K|\le\min(m_0,b)\,n^{1-\beta/2}$
+when $|\cl(t)|\ge n^\beta$; the system $(I,L_tR_t)$ has $\Delta_K=-|C_G(t)|$.
+\item $G=S_3^r$ with $t$ a product of transpositions, $\ch K=2$:
+$0\le\Delta_K\le\min(m_0,b)\,2^r=\min(m_0,b)\,n^{\log_62}$, with equality attained.
+\item $G=\Dih(\Z_3^m)$, $\ch K=3$: $|\Delta_K|\le4\min(m_0,b)\,T_m$, where $T_m$ is the
+central trinomial coefficient; and an explicit system with $b=1$ has $|\Delta_K|=1+T_m\ge
+3^m/(2m+1)$ for even $m$. For even $m\ge4$ this exceeds $n/\sqrt{|\cl(t)|}=2\cdot3^{m/2}$,
+so modular non-abelian hosts escape the rate in~(iii).
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Local kernels, frustration, and Heawood rigidity]\label{mt:D}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item (Theorem~\ref{thm:localkernel}.) If $\ch K=2$ and the supports are disjoint, then
+\[
+  \Delta_K\le\min\{\dim\ker A-\dim\Kloc^R,\ \dim\ker A^{T}-\dim\Kloc^L\},
+\]
+where $\Kloc^R$ and $\Kloc^L$ are spanned by the kernel vectors of $A$ and $A^T$ whose support
+graphs are balanced.
+\item (Proposition~\ref{prop:frustration}.) For disjoint supports, over every field,
+$|\Delta_K|\le\min_{\mathrm{gauge}}\rk A_1\le\mu_{\mathrm{vc}}\le
+\min(\mu_{\mathrm{oct}},\mu_{\mathrm{edge}})$.
+\item (Proposition~\ref{prop:4x6}.) There is no local-kernel ceiling in odd characteristic:
+for an explicit $4\times6$ pair, $\ker A_+$ is spanned over $\F_3$ by vectors whose support
+graphs contain no odd cycle, so $\Kloc^R=\ker A_+$, and yet $\Delta_{\F_3}=1$. Over $\F_2$
+the ceiling is attained.
+\item (Theorem~\ref{thm:heawood}.) The Fano incidence matrix with three odd entries has $\det A_+=24$, $\det A_-=8$,
+$\tau_2(A_+)=\tau_2(L_B)=3$, $\Delta_\Q=0$, $\Delta_{\F_3}=1$ and
+$\Delta_{\F_2}=3=\dim\ker A$: it is rigid and its asymmetry is pure $2$-torsion.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Homology--cohomology pairing and random signings;
+Theorem~\ref{thm:pairing}, Lemma~\ref{lem:random}]\label{mt:E}
+For a binary matrix $A$ with bipartite graph $\Gamma$, kernel vectors $v\in\ker A$ and
+$w\in\ker A^T$ define a cycle $E(w,v)\in Z_1(\Gamma;\F_2)$ by $E(w,v)_{ij}=w_iv_j$, and a
+signing $S$ (the set of odd edges) satisfies $w^TA_1v=\langle S,E(w,v)\rangle$. Hence
+$\Delta_{\F_2}$ depends only on $[S]\in H^1(\Gamma;\F_2)$, and for a uniformly random signing
+\[
+  \mathbb{E}_S\bigl[2^{k-\Delta_{\F_2}}-1\bigr]=\sum_{0\neq v\in\ker A}2^{-(k'-t(v))},
+\]
+with $k=\dim\ker A$, $k'=\dim\ker A^T$ and $t(v)=\dim\{w\in\ker A^T:E(w,v)=0\}$. A random signing
+of the Heawood graph is rigid with probability exactly $5/16$, and one of the Tutte--Coxeter
+graph with probability exactly $459/2048$.
+\end{mainthm}
+
+\begin{mainthm}[Master identity for $2$-group covers; Theorem~\ref{thm:master}]\label{mt:F}
+Let $G$ be a finite $2$-group, and let $(\tilde A_0,\tilde A_1)$ be a $G$-voltage lift of a
+rigid binary base pair with $k=\dim\ker A$. Unit-pivot elimination over the local ring
+$\F_2[G]$ brings $\tilde A_0+\tilde A_1$ to $\diag(I,E)$ with $E\in M_k(I_G)$; the
+corresponding $k\times k$ block $\tilde B_{22}$ of the transformed $\tilde A_1$ is invertible, and
+\[
+  \Delta_{\F_2}=k|G|-2\rk_{\F_2}E+\rk_{\F_2}\bigl(E\tilde B_{22}^{-1}E\bigr),
+\]
+ranks being taken in the regular representation.
+\end{mainthm}
+
+\begin{mainthm}[Involution obstructions; Theorems~\ref{thm:cycleparity}
+and~\ref{thm:smithgysin}]\label{mt:G}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item Let a binary $N\times N$ base pair have invertible even part $A_0$ and odd entries
+$(i_b,j_b)$ in distinct columns with $A_0^{-1}[j_a,i_b]=[a=b]$. Lift the even edges trivially
+and the $b$-th odd edge by a permutation $\pi_b$ of $[q]$. Then
+\[
+  \Delta_{\F_2}=\sum_b\#\{\text{odd cycles of }\pi_b\}\le\frac{q}{\gs}\sum_b(h_b+1),
+\]
+where $h_b<\infty$ is the even distance from $c_{j_b}$ to $r_{i_b}$. For a fixed base this
+is $O(\tilde N/\gs)$, with $\tilde N=Nq$ the size of the lift. For the signed Heawood base it
+gives $\Delta_{\F_2}\le18q/\gs$.
+\item If $\phi$ is an involution of a finite connected graph that fixes no vertex and maps no
+edge to itself (so no edge is fixed or inverted), then on $H_1(\,\cdot\,;\F_2)$ we have
+$\Delta_{\F_2}(I,\phi_*)=1$, although $\dim\ker(I+\phi_*)=(b_1+1)/2$ grows linearly
+with $b_1$.
+\end{enumerate}
+\end{mainthm}
+
+\subsection{Context}
+
+Our argument in characteristic zero adapts the integrality method of L\"uck for
+approximating $L^2$-invariants~\cite{Luck94}. The integrality enters through the Cauchy--Binet
+formula, and no group action is needed: the only input is equality of a bounded number of
+spectral moments, which follows from the odd-sign girth. Signed graphs, balance, and
+switching go back to Harary~\cite{Harary53} and Zaslavsky~\cite{Zaslavsky82}, and signed
+$2$-lifts are central in the work of Bilu and Linial~\cite{BiluLinial06}. Hyperfiniteness
+of graph families and its relation to amenability are developed
+in~\cite{Schramm08,BSS10}. The separator theorems we use are those of Lipton and
+Tarjan~\cite{LiptonTarjan79} and of Alon, Seymour and Thomas~\cite{AST90}. Symmetric chain
+decompositions of divisor lattices are due to de~Bruijn, van~Ebbenhorst Tengbergen and
+Kruyswijk~\cite{dBTK51}. The approximation of $L^2$-type invariants by finite quotients and by
+sofic approximations, including the case of positive characteristic, is surveyed
+in~\cite{JaikinZapirain19}; see also~\cite{ElekSzabo05}. For standard representation theory we
+refer to~\cite{Serre77,CurtisReiner62}.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} collects definitions and basic identities. Section~\ref{sec:charzero}
+proves Theorem~\ref{mt:A}, and Section~\ref{sec:hyperfinite} proves the frustration chain and
+Theorem~\ref{mt:B}. Section~\ref{sec:hosts} treats the host classes of Theorem~\ref{mt:C}.
+Section~\ref{sec:local} contains the local-kernel ceiling and the Heawood computation, and
+Section~\ref{sec:pairing} the homology--cohomology pairing. Section~\ref{sec:master} proves
+the master identity and Section~\ref{sec:involution} the involution obstructions.
+Section~\ref{sec:verification} describes the verification script, and
+Section~\ref{sec:conclusion} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The rank asymmetry}
+
+Throughout, $K$ is a field, $A_0,A_1\in K^{m\times n}$, $A_\pm:=A_0\pm A_1$, and $L_B$ is the
+doubled matrix. When $\ch K=2$ we write $A:=A_+=A_-$. For integer matrices and a prime $p$,
+$\rk_{\F_p}$ refers to the reduction modulo $p$.
+
+\begin{definition}\label{def:delta}
+The \emph{rank asymmetry} of $(A_0,A_1)$ over $K$ is
+$\Delta_K(A_0,A_1):=\rk_KL_B-2\rk_KA_+$. If $\ch K=2$, the pair is \emph{rigid} when
+$\Delta_K=\dim\ker A$.
+\end{definition}
+
+\begin{lemma}\label{lem:basic}
+Let $\pi\colon K^n\times K^n\to K^n$, $\pi(x,y)=x+y$.
+\begin{enumerate}[label=(\alph*)]
+\item $\Delta_K=2\dim\ker A_+-\dim\ker L_B$ in every characteristic.
+\item If $\ch K\neq2$, then $\rk L_B=\rk A_++\rk A_-$ and
+$\Delta_K=\rk A_--\rk A_+=\dim\ker A_+-\dim\ker A_-$.
+\item Let $\ch K=2$. Choose bases $v_1,\dots,v_k$ of $\ker A$ and $w_1,\dots,w_{k'}$ of
+$\ker A^T$, and put $M:=(w_a^TA_1v_b)_{a,b}\in K^{k'\times k}$. Then
+\[
+  \Delta_K=\rk M=\dim\ker A-\dim\pi(\ker L_B).
+\]
+In particular $0\le\Delta_K\le\min(\dim\ker A,\dim\ker A^T)$, and the pair is rigid if and
+only if every $(x,y)\in\ker L_B$ satisfies $x=y$.
+\item In every characteristic $|\Delta_K|\le\rk_KA_1$.
+\item $\Delta_K$ is unchanged under $(A_0,A_1)\mapsto(GA_0H,GA_1H)$ with $G,H$ invertible,
+under transposition, and under extension of the field. It is additive over block-diagonal
+sums.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) holds because $\rk L_B=2n-\dim\ker L_B$ and $\rk A_+=n-\dim\ker A_+$.
+
+(b) Put $T=\left(\begin{smallmatrix}I&I\\I&-I\end{smallmatrix}\right)$, of the appropriate
+sizes. Then $T^2=2I$ is invertible and $T L_B T=\diag(2A_+,2A_-)$.
+
+(c) Substitute $y=x+z$. In characteristic $2$ we get
+$L_B(x,x+z)=(Ax+A_1z,\,Ax+A_0z)$, and the sum of the two components is $Az$. Hence
+$(x,x+z)\in\ker L_B$ if and only if $Az=0$ and $Ax=A_1z$. Therefore
+$\pi(\ker L_B)=\{z\in\ker A:A_1z\in\im A\}$, and the fibres of $\pi$ on $\ker L_B$ are the
+translates of $\{(x,x):x\in\ker A\}$. This gives
+$\dim\ker L_B=\dim\ker A+\dim\pi(\ker L_B)$, and by~(a)
+$\Delta_K=\dim\ker A-\dim\pi(\ker L_B)$. Since $\im A=(\ker A^T)^\perp$, we have $A_1z\in\im A$
+if and only if $w^TA_1z=0$ for all $w\in\ker A^T$. So $\pi(\ker L_B)$ is the right kernel of
+the pairing $(w,v)\mapsto w^TA_1v$ on $\ker A^T\times\ker A$, and $\Delta_K=\rk M$. The bounds
+follow, and $\Delta_K=\dim\ker A$ holds if and only if $\pi(\ker L_B)=0$.
+
+(d) If $\ch K\neq2$, then $A_-=A_+-2A_1$, so $|\rk A_--\rk A_+|\le\rk(2A_1)=\rk A_1$. If
+$\ch K=2$, then $M=W^TA_1V$ with $V=(v_b)$ and $W=(w_a)$, so $\rk M\le\rk A_1$.
+
+(e) We have $\diag(G,G)L_B\diag(H,H)$ equal to the doubled matrix of $(GA_0H,GA_1H)$, and
+$L_B^T$ equal to the doubled matrix of $(A_0^T,A_1^T)$. Ranks are invariant under field
+extension, and all three ranks involved are additive over block-diagonal sums.
+\end{proof}
+
+\begin{remark}[Orientation]\label{rem:orientation}
+For $\ch K\neq2$ the quantity $\rk_K(A_0+A_1)-\rk_K(A_0-A_1)$, which one might also call
+the rank asymmetry, equals $-\Delta_K$. We use the orientation of the doubled matrix because
+it is meaningful in characteristic $2$ and makes $\Delta_{\F_2}\ge0$. Every bound in odd
+characteristic below is stated for $|\Delta_K|$ or with an explicit sign, so nothing depends
+on this choice. By~\eqref{eq:entropy}, $\Delta_{\F_q}\log q$ is the entropy defect of the
+double cover.
+\end{remark}
+
+\subsection{Signed incidence graphs, gauges, and block swaps}
+
+\begin{definition}\label{def:graph}
+Let $(A_0,A_1)$ have disjoint supports. Its \emph{signed incidence graph} $\Gamma(A_0,A_1)$ is
+the bipartite graph on the rows $r_1,\dots,r_m$ and columns $c_1,\dots,c_n$ with an edge
+$r_ic_j$ for every $(i,j)\in\supp A_0\cup\supp A_1$. The edge is \emph{even}, with sign $0$,
+if $(i,j)\in\supp A_0$, and \emph{odd}, with sign $1$, if $(i,j)\in\supp A_1$. The sign of a
+cycle or closed walk is the sum of the signs of its edges modulo $2$. The \emph{odd-sign
+girth} $\gs$ is the minimum length of an odd cycle ($\gs=\infty$ if there is none, in which
+case the graph is \emph{balanced}). The plain girth $g$ satisfies $g\le\gs$.
+\end{definition}
+
+\begin{remark}[Overlapping supports]\label{rem:overlap}
+If the supports overlap, one may regard a common position as two parallel edges of
+opposite signs, that is, as an odd $2$-cycle. With this convention $\gs\ge3$ forces
+disjoint supports. Without it, several statements below fail
+(Remarks~\ref{rem:disjoint-hyperfinite} and~\ref{rem:gap}). We therefore state
+disjointness of supports explicitly wherever it is used.
+\end{remark}
+
+\begin{lemma}[Odd closed walks]\label{lem:oddwalk}
+In a signed graph without parallel edges, every closed walk of odd sign and length $\ell$
+contains an odd cycle of length at most $\ell$.
+\end{lemma}
+
+\begin{proof}
+Induct on $\ell$. If the walk repeats a vertex other than at its two ends, it splits into
+two shorter closed walks whose signs add up to an odd number, and one of them is odd.
+Otherwise the walk is a cycle, or it traverses a single edge back and forth; the latter
+walk has even sign.
+\end{proof}
+
+The next lemma is the basic invariance used throughout. Let $V=X\oplus Y$ and
+$W=X'\oplus Y'$ be direct sum decompositions of the domain $K^n$ and the codomain $K^m$.
+Write every map $V\to W$ in block form, with rows indexed by $(X',Y')$ and columns by
+$(X,Y)$.
+
+\begin{lemma}[Block swap]\label{lem:blockswap}
+For $A_s=\left(\begin{smallmatrix}A_s^{XX}&A_s^{XY}\\A_s^{YX}&A_s^{YY}\end{smallmatrix}\right)$,
+$s=0,1$, define the \emph{swapped pair}
+\[
+  A_0'=\begin{pmatrix}A_0^{XX}&A_1^{XY}\\A_1^{YX}&A_0^{YY}\end{pmatrix},\qquad
+  A_1'=\begin{pmatrix}A_1^{XX}&A_0^{XY}\\A_0^{YX}&A_1^{YY}\end{pmatrix}.
+\]
+Then $A_0'+A_1'=A_0+A_1$ and $\Delta_K(A_0',A_1')=\Delta_K(A_0,A_1)$. In particular:
+\begin{enumerate}[label=(\alph*)]
+\item if $A_0$ maps $X\to X'$ and $Y\to Y'$ while $A_1$ maps $X\to Y'$ and $Y\to X'$, then
+$\Delta_K(A_0,A_1)=0$;
+\item (coordinate gauges) for $\sigma\in\{0,1\}^m$ and $\tau\in\{0,1\}^n$, exchanging the
+entries $A_0[i,j]$ and $A_1[i,j]$ whenever $\sigma_i+\tau_j=1$ preserves $\Delta_K$; for
+disjoint supports this switches the signed incidence graph at the vertices with label $1$
+and preserves the signs of all cycles;
+\item if $\Gamma(A_0,A_1)$ is balanced, then some coordinate gauge makes $A_1=0$, and
+$\Delta_K=0$;
+\item $|\Delta_K|\le\min\rk_K A_1'$, the minimum over all coordinate gauges.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $S_V$ be the involution of $V\oplus V$ that exchanges the two sheets on $Y$ and fixes
+them on $X$, so $(x_1+y_1,x_2+y_2)\mapsto(x_1+y_2,x_2+y_1)$; define $S_W$ similarly. Expanding
+$S_WL_BS_V(u_1,u_2)$ in blocks, the coefficient of $u_1$ in the first component is
+\[
+  \pi_{X'}A_0\iota_X+\pi_{X'}A_1\iota_Y+\pi_{Y'}A_1\iota_X+\pi_{Y'}A_0\iota_Y=A_0',
+\]
+and the coefficient of $u_2$ is $A_1'$; the second component is symmetric. Hence
+$S_WL_BS_V$ is the doubled matrix of $(A_0',A_1')$. Since $S_V$ and $S_W$ are invertible
+and $A_0'+A_1'=A_0+A_1$, the asymmetry is unchanged.
+
+(a) Here $A_1'=0$, so $L_B'=\diag(A_0',A_0')$ and $\Delta_K=2\rk A_0'-2\rk A_0'=0$.
+
+(b) This is the case where $X,Y$ and $X',Y'$ are spanned by coordinate vectors. An edge
+changes sign exactly when $\sigma_i+\tau_j=1$, so every cycle changes sign by an even amount.
+
+(c) By Harary's theorem~\cite{Harary53}, a balanced signed graph admits a vertex labelling
+$(\sigma,\tau)$ with $\mathrm{sign}(r_ic_j)=\sigma_i+\tau_j$: label a spanning forest and
+use that every cycle is even. The corresponding gauge makes every edge even, and~(a)
+applies.
+
+(d) follows from Lemma~\ref{lem:basic}(d) and~(b).
+\end{proof}
+
+\subsection{Torsion and the unimodular identity}
+
+For an integer matrix $M$ and a prime $p$, let $\tau_p(M):=\rk_\Q M-\rk_{\F_p}M\ge0$. This
+is the number of invariant factors of the Smith normal form of $M$ that are divisible by $p$.
+
+\begin{proposition}[Unimodular identity]\label{prop:unimodular}
+For integer matrices $A_0,A_1$,
+\[
+  \begin{pmatrix}I&0\\-I&I\end{pmatrix}L_B\begin{pmatrix}I&0\\I&I\end{pmatrix}
+  =\begin{pmatrix}A_+&A_1\\0&A_-\end{pmatrix}
+\]
+over $\Z$. Consequently
+\begin{align}
+  \Delta_{\F_2}&=\Delta_\Q+2\tau_2(A_+)-\tau_2(L_B),\label{eq:tor2}\\
+  \Delta_{\F_p}&=\Delta_\Q+\tau_p(A_+)-\tau_p(A_-),\qquad
+  \tau_p(L_B)=\tau_p(A_+)+\tau_p(A_-)\quad(p\text{ odd}).\label{eq:torp}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+First, $L_B\left(\begin{smallmatrix}I&0\\I&I\end{smallmatrix}\right)=
+\left(\begin{smallmatrix}A_+&A_1\\A_+&A_0\end{smallmatrix}\right)$; subtracting the first
+block row from the second gives the identity. For~\eqref{eq:tor2},
+\[
+  \Delta_{\F_2}-\Delta_\Q=(\rk_{\F_2}L_B-\rk_\Q L_B)-2(\rk_{\F_2}A_+-\rk_\Q A_+)
+  =-\tau_2(L_B)+2\tau_2(A_+).
+\]
+For odd $p$, Lemma~\ref{lem:basic}(b) applies over $\Q$ and over $\F_p$. This gives the
+relation for $\tau_p(L_B)$, and~\eqref{eq:torp} follows by subtraction.
+\end{proof}
+
+In characteristic $2$ the off-diagonal block $A_1$ in the unimodular identity can lower
+$\tau_2(L_B)$ below $\tau_2(A_+)+\tau_2(A_-)$. By~\eqref{eq:tor2}, this is exactly the source
+of asymmetry that is invisible in characteristic $0$ (Section~\ref{subsec:heawood}).
+
+\subsection{Characteristic two}
+
+\begin{proposition}\label{prop:char2}
+Let $\ch K=2$, let $A_0,A_1\in K^{N\times N}$, and let $k=\dim\ker A$.
+\begin{enumerate}[label=(\alph*)]
+\item (Determinant criterion.) In $K[z]$, the coefficients of $z^j$ in $\det(A+zA_1)$ vanish
+for $j<k$, and the coefficient of $z^k$ is a nonzero multiple of $\det M$, with $M$ as in
+Lemma~\ref{lem:basic}(c) for square bases. Hence $(A_0,A_1)$ is rigid if and only if
+$[z^k]\det(A+zA_1)\neq0$.
+\item If $A_0$ is invertible and $X:=I+A_0^{-1}A_1$, then $\Delta_K=N-2\rk X+\rk X^2$. This is
+the number of Jordan blocks of size one for the eigenvalue $1$ of $A_0^{-1}A_1$.
+\item For a permutation matrix $P_\pi$, $\Delta_K(I,P_\pi)$ is the number of cycles of odd
+length of $\pi$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Choose invertible $P,Q$ with $PAQ=\diag(I_{N-k},0)$. The last $k$ columns of $Q$ form a
+basis $V$ of $\ker A$, and the last $k$ rows of $P$ form a basis $W^T$ of the left kernel.
+With $B=PA_1Q$ and $B_{22}=W^TA_1V=M$,
+\[
+  \det(P)\det(Q)\det(A+zA_1)=\det\begin{pmatrix}I+zB_{11}&zB_{12}\\zB_{21}&zB_{22}\end{pmatrix}
+  =z^k\det\begin{pmatrix}I+zB_{11}&B_{12}\\zB_{21}&B_{22}\end{pmatrix},
+\]
+and the last determinant has constant term $\det M$. Combine with
+Lemma~\ref{lem:basic}(c).
+
+(b) By Lemma~\ref{lem:basic}(e), $\Delta_K(A_0,A_1)=\Delta_K(I,T)$ with $T=A_0^{-1}A_1$. In
+characteristic $2$, the matrix $\left(\begin{smallmatrix}I&T\\T&I\end{smallmatrix}\right)$
+is block-row equivalent to $\left(\begin{smallmatrix}I&T\\0&I+T^2\end{smallmatrix}\right)$,
+and $I+T^2=X^2$. Hence $\Delta_K=N+\rk X^2-2\rk X$. Moreover $N-\rk X$ is the number of
+Jordan blocks for the eigenvalue $1$, and $\rk X-\rk X^2$ is the number of those of size at
+least two.
+
+(c) A cycle of length $\ell=2^au$ with $u$ odd acts on $K[x]/(x^\ell-1)$, and
+$x^\ell-1=(x^u-1)^{2^a}$ with $x-1$ a simple factor of $x^u-1$. So the generalized
+$1$-eigenspace is a single Jordan block of size $2^a$, which has size one exactly when $\ell$
+is odd. Apply~(b).
+\end{proof}
+
+\section{Characteristic zero: unconditional collapse}\label{sec:charzero}
+
+\begin{theorem}\label{thm:charzero}
+Let $A_0,A_1\in\Z^{m\times n}$ have disjoint supports, and suppose every row and every column
+of $|A_0|+|A_1|$ has $\ell_1$-norm at most $D\ge1$. Suppose $\gs\ge2\ell+1$ for an integer
+$\ell\ge1$. Then for every integer $t\ge1$,
+\begin{equation}\label{eq:charzero-main}
+  |\Delta_\Q(A_0,A_1)|\le n\Bigl[\frac1t+\bigl(1-(D+1)^{-2t}\bigr)^{\ell}\Bigr]
+  \le n\Bigl[\frac1t+\frac{1}{1+\ell(D+1)^{-2t}}\Bigr].
+\end{equation}
+Consequently $|\Delta_\Q|\le16\,n\ln(D+1)/\ln\ell$ for $\ell\ge2$, and
+\begin{equation}\label{eq:charzero-explicit}
+  |\Delta_\Q(A_0,A_1)|\le\frac{32\,n\ln(D+1)}{\ln\gs}\qquad\text{whenever }3\le\gs<\infty,
+\end{equation}
+while $\Delta_\Q=0$ if $\gs=\infty$. No group action, equivariance, or other structure is
+assumed.
+\end{theorem}
+
+We use $\ln(D+1)$ rather than $\ln D$ so that the statement is uniform in $D\ge1$; for $D=1$
+the graph is a matching and $\Delta_\Q=0$ anyway. The proof combines three ingredients.
+
+\begin{lemma}[Moment matching]\label{lem:moments}
+If $(A_0,A_1)$ have disjoint supports and $\gs>2k$, then
+\[
+  \tr\bigl((A_+^TA_+)^k\bigr)=\tr\bigl((A_-^TA_-)^k\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding the trace,
+\[
+  \tr\bigl((A_\pm^TA_\pm)^k\bigr)=\sum_{j_0,i_1,j_1,\dots,i_k}\ \prod_{s=1}^{k}
+  A_\pm[i_s,j_{s-1}]\,A_\pm[i_s,j_s],\qquad j_k=j_0.
+\]
+The nonzero terms correspond to closed walks
+$c_{j_0}r_{i_1}c_{j_1}\cdots r_{i_k}c_{j_k}$ of length $2k$ in $\Gamma(A_0,A_1)$. Since
+the supports are disjoint, $A_\pm[i,j]$ equals $A_0[i,j]$ on even edges and $\pm A_1[i,j]$ on
+odd edges. So a walk $W$ contributes $(\pm1)^{o(W)}w(W)$, where $o(W)$ is the number of odd
+edges traversed and $w(W)$ is the product of the entries of $A_0+A_1$ along $W$. The
+difference of the two traces is $2\sum_{o(W)\text{ odd}}w(W)$. A closed walk with $o(W)$ odd
+has odd sign, so by Lemma~\ref{lem:oddwalk} it contains an odd cycle of length at most $2k$.
+None exists, because $\gs>2k$.
+\end{proof}
+
+\begin{lemma}[Integrality~\cite{Luck94}]\label{lem:luck}
+Let $M\in\Z^{m\times n}$ have rank $r\ge1$, and let $\lambda_1,\dots,\lambda_r>0$ be the
+nonzero eigenvalues of $M^TM$, with multiplicity. Then
+\[
+  \prod_{i=1}^r\lambda_i=\sum_{|I|=|J|=r}\det(M[I,J])^2\ge1.
+\]
+If moreover all $\lambda_i\le\kappa$ for some $\kappa>1$, then for every integer $t\ge1$ at
+most $r/t$ of the $\lambda_i$ satisfy $\lambda_i\le\kappa^{-(t-1)}$.
+\end{lemma}
+
+\begin{proof}
+The product of the nonzero eigenvalues of the positive semidefinite matrix $M^TM$ is the
+elementary symmetric function $e_r$ of its eigenvalues, which is the sum of its principal
+$r\times r$ minors. By the Cauchy--Binet formula,
+$\det\bigl((M^TM)[J,J]\bigr)=\sum_{|I|=r}\det(M[I,J])^2$. The sum is a nonnegative integer,
+and it is positive because $M$ has a nonzero $r\times r$ minor. If $s$ eigenvalues are at most
+$\kappa^{-(t-1)}$, then $1\le\kappa^{-(t-1)s}\kappa^{r-s}=\kappa^{r-ts}$, so $ts\le r$.
+\end{proof}
+
+\begin{lemma}[Bernoulli bump]\label{lem:bernoulli}
+For $0\le x\le1$ and integers $\ell\ge0$, $(1-x)^\ell\le1/(1+\ell x)$.
+\end{lemma}
+
+\begin{proof}
+$(1-x)^\ell(1+\ell x)\le(1-x)^\ell(1+x)^\ell=(1-x^2)^\ell\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:charzero}]
+Let $B_\pm:=A_\pm^TA_\pm\in\Z^{n\times n}$. These are positive semidefinite, and
+$k_\pm:=\dim\ker A_\pm$ is the multiplicity of the eigenvalue $0$ of $B_\pm$. By
+disjointness, the absolute values of the entries of $A_\pm$ are those of $|A_0|+|A_1|$. Hence
+$\|A_\pm\|_2^2\le\|A_\pm\|_{1\to1}\|A_\pm\|_{\infty\to\infty}\le D^2$ (maximum column sum
+times maximum row sum), and all eigenvalues of $B_\pm$ lie in $[0,D^2]\subset[0,\kappa)$
+with $\kappa:=(D+1)^2$.
+
+Let $P(x):=(1-x/\kappa)^\ell$. It has degree $\ell$, $P(0)=1$, and $0\le P\le1$ on
+$[0,\kappa]$. By Lemma~\ref{lem:moments} (applied with $k\le\ell<\gs/2$),
+$\tr P(B_+)=\tr P(B_-)$. Fix $t\ge1$ and put $\eta:=\kappa^{-(t-1)}$. Then
+\[
+  k_+\le\tr P(B_+)=\tr P(B_-)\le k_-+\#\{\lambda\in\mathrm{spec}(B_-):0<\lambda\le\eta\}
+  +n\Bigl(1-\frac{\eta}{\kappa}\Bigr)^{\ell}.
+\]
+By Lemma~\ref{lem:luck} the middle term is at most $\rk A_-/t\le n/t$, and $\eta/\kappa=\kappa^{-t}$.
+By symmetry the same bound holds with $+$ and $-$ exchanged. Since
+$\Delta_\Q=k_+-k_-$ (Lemma~\ref{lem:basic}(b)), the first inequality
+in~\eqref{eq:charzero-main} follows, and Lemma~\ref{lem:bernoulli} gives the second.
+
+Now let $\ell\ge2$, and put $x:=\ln\ell/(2\ln\kappa)=\ln\ell/(4\ln(D+1))$. If $x<1$, then
+$16\ln(D+1)/\ln\ell=4/x>1\ge|\Delta_\Q|/n$, since $|\Delta_\Q|\le n$. If $x\ge1$, let
+$t:=\lfloor x\rfloor\ge1$, so that $\kappa^{2t}\le\ell$. Then
+$1/(1+\ell\kappa^{-t})<\kappa^t/\ell\le\kappa^{-t}<1/t$, because $\kappa^t\ge4^t>t$. Hence
+$|\Delta_\Q|<2n/t$, and $t\ge x/2$ gives $|\Delta_\Q|\le4n/x=16n\ln(D+1)/\ln\ell$.
+
+For~\eqref{eq:charzero-explicit}, let $3\le\gs<\infty$ and $\ell:=\lfloor(\gs-1)/2\rfloor$,
+so $\gs\ge2\ell+1$. If $\gs\ge8$, then $\ell\ge(\gs-2)/2\ge\sqrt{\gs}$, since
+$(\gs-2)^2\ge4\gs$ for $\gs\ge8$. Thus $\ell\ge2$, $\ln\ell\ge\frac12\ln\gs$, and the previous
+bound gives~\eqref{eq:charzero-explicit}. If $3\le\gs\le7$, the right-hand side
+of~\eqref{eq:charzero-explicit} is at least $32n\ln2/\ln7>n$, since $2^{32}>7$, so the bound
+holds trivially. Finally, if $\gs=\infty$ the graph is balanced and
+Lemma~\ref{lem:blockswap}(c) gives $\Delta_\Q=0$.
+\end{proof}
+
+\begin{corollary}[Pure $p$-torsion equivalence]\label{cor:torsion}
+Under the hypotheses of Theorem~\ref{thm:charzero}, with $3\le\gs<\infty$,
+\[
+  \Bigl|\Delta_{\F_2}-\bigl(2\tau_2(A_+)-\tau_2(L_B)\bigr)\Bigr|\le\frac{32\,n\ln(D+1)}{\ln\gs},
+  \qquad
+  \Bigl|\Delta_{\F_p}-\bigl(\tau_p(A_+)-\tau_p(A_-)\bigr)\Bigr|\le\frac{32\,n\ln(D+1)}{\ln\gs}
+\]
+for every odd prime $p$. Consequently, along a family with bounded $D$ and $\gs\to\infty$,
+\[
+  \liminf\frac{\Delta_{\F_2}}{n}>0\iff\liminf\frac{2\tau_2(A_+)-\tau_2(L_B)}{n}>0,
+\]
+and likewise $\liminf|\Delta_{\F_p}|/n>0$ if and only if $\liminf|\tau_p(A_+)-\tau_p(A_-)|/n>0$.
+Thus Question~\ref{q:main} over $\F_p$ is a question about pure $p$-torsion of the integer
+matrices $A_\pm$ and $L_B$.
+\end{corollary}
+
+\begin{proof}
+Combine Proposition~\ref{prop:unimodular} with~\eqref{eq:charzero-explicit}.
+\end{proof}
+
+\begin{example}[The moment threshold is exact]\label{ex:cycle}
+Let $\Gamma$ be a $2N$-cycle with one odd edge. Concretely, $A_0$ has ones at $(i,i)$ for
+$0\le i<N$ and at $(i,i+1)$ for $0\le i<N-1$, and $A_1=E_{N-1,0}$. Then $\gs=2N$. The moments
+$\tr((A_\pm^TA_\pm)^k)$ agree for $k<N$ and differ for $k=N$, and $|\Delta_\Q|=1$. Indeed
+$A_+$ is the circulant $I+P$ and $A_-$ is the twisted circulant with $(-1)$ in the corner, so
+exactly one of them is singular, according to the parity of $N$. For the cyclic
+$\Z_M$-lifts of the signed Heawood pair of Section~\ref{subsec:heawood}, the first moment
+discrepancy appears exactly at $2k=\gs$: $\gs=8$ for $M=3$ and $\gs=14$ for $M=5$, with trace
+differences $48$ and $560$. These values are verified by the script.
+\end{example}
+
+\section{Frustration and the hyperfinite collapse}\label{sec:hyperfinite}
+
+\subsection{The frustration--rank chain}
+
+For a signed graph $\Gamma$, let $\mu_{\mathrm{edge}}$ be the frustration index (the minimum,
+over gauges, of the number of odd edges); let $\mu_{\mathrm{vc}}$ be the minimum, over gauges,
+of the vertex cover number of the subgraph of odd edges; and let $\mu_{\mathrm{oct}}$ be the
+minimum number of vertices whose deletion leaves a balanced signed graph.
+
+\begin{proposition}[Frustration--rank chain]\label{prop:frustration}
+For $(A_0,A_1)$ with disjoint supports, over every field $K$,
+\[
+  |\Delta_K|\le\min_{\text{gauges}}\rk_KA_1\le\mu_{\mathrm{vc}}\le
+  \min(\mu_{\mathrm{oct}},\mu_{\mathrm{edge}}).
+\]
+\end{proposition}
+
+\begin{proof}
+The first inequality is Lemma~\ref{lem:blockswap}(d). If a set of $\alpha$ rows and $\beta$
+columns covers the support of $A_1$, then $A_1$ is the sum of a matrix supported on $\alpha$
+rows and one supported on $\beta$ columns, so $\rk A_1\le\alpha+\beta$; this gives the second
+inequality. Next, $\mu_{\mathrm{vc}}\le\mu_{\mathrm{edge}}$ because one endpoint per odd edge
+is a vertex cover. For $\mu_{\mathrm{vc}}\le\mu_{\mathrm{oct}}$, let $\Gamma-X$ be balanced;
+gauge it to be all even (Lemma~\ref{lem:blockswap}(c)) and extend the gauge arbitrarily to
+$X$. Then every odd edge meets $X$.
+\end{proof}
+
+\subsection{The four-line collapse}
+
+A family $\mathcal G$ of finite graphs is \emph{hyperfinite} if for every $\varepsilon>0$
+there is $R=R(\varepsilon)$ such that every $\Gamma\in\mathcal G$ has an edge set $F$ with
+$|F|\le\varepsilon|V(\Gamma)|$ for which every component of $\Gamma-F$ has at most $R$ vertices.
+
+\begin{theorem}[Hyperfinite collapse in every characteristic]\label{thm:hyperfinite}
+Let $K$ be any field and let $(A_0,A_1)\in K^{m\times n}$ have \emph{disjoint supports}.
+Suppose a set $F$ of edges of $\Gamma(A_0,A_1)$ is such that $\Gamma(A_0,A_1)-F$ is balanced;
+this holds in particular if every component of $\Gamma(A_0,A_1)-F$ has fewer than $\gs$
+vertices. Then $|\Delta_K|\le|F|$. Consequently, if
+a sequence of such pairs, over arbitrary fields, has hyperfinite signed incidence graphs and
+$\gs\to\infty$, then $|\Delta_K|/(m+n)\to0$.
+\end{theorem}
+
+\begin{proof}
+In the second case, every cycle of $\Gamma-F$ lies in a component with fewer than $\gs$
+vertices, so it has length less than $\gs$ and is even; hence $\Gamma-F$ is balanced. Gauge
+$\Gamma-F$ to be all even
+(Lemma~\ref{lem:blockswap}(c)); the odd edges of the gauged pair then lie in $F$. Therefore
+$|\Delta_K|\le\rk A_1^{\mathrm{gauge}}\le|F|$ by Lemma~\ref{lem:blockswap}(d). For the
+consequence, given $\varepsilon$, take $F$ with $|F|\le\varepsilon(m+n)$ and components of
+size at most $R(\varepsilon)$, and use $\gs>R(\varepsilon)$ for all late members of the
+sequence.
+\end{proof}
+
+\begin{remark}[Disjoint supports are essential]\label{rem:disjoint-hyperfinite}
+Let $A_0=A_1=I_N$. If overlapping positions are not counted as odd $2$-cycles, the graph is a
+perfect matching: it has no cycles and components of size $2$. Yet $\Delta_{\F_2}=\rk_{\F_2}
+\left(\begin{smallmatrix}I&I\\I&I\end{smallmatrix}\right)-0=N$, and
+$\Delta_{\F_3}=\rk(0)-\rk(2I)=-N$. Under the convention of Remark~\ref{rem:overlap}, $\gs=2$
+here.
+\end{remark}
+
+\begin{example}[Honeycomb tori]\label{ex:honeycomb}
+For $L\ge2$ index rows and columns by $\Z_L^2$, join row $(x,y)$ to the columns $(x,y)$,
+$(x+1,y)$ and $(x,y+1)$, and make odd exactly the $L$ edges from the rows $(L-1,y)$ to the columns
+$(0,y)$. This is the honeycomb lattice on a torus, with $N=L^2$ rows and columns. Along a
+cycle, the $x$-coordinate changes by $L$ times the winding number around the $x$-direction,
+and the sign of the cycle is the parity of that winding number. Two edges that change $x$ in
+the same direction cannot be consecutive, so a cycle with nonzero winding number has length at
+least $2L$; the cycle through the rows $(x,0)$ and columns $(x,0)$ attains this. Hence $\gs=2L$. Deleting the $L$ odd edges leaves a balanced graph, so
+$|\Delta_K|\le L$ over every field, although $N=L^2$. The script computes
+$\Delta_{\F_2}=4,2,8$ for $L=6,9,12$ and $\Delta_{\F_3}=3,9$ for $L=6,9$; in particular the
+bound $|\Delta_K|\le L$ is attained for $L=9$ over $\F_3$. It also checks that a uniformly random
+coordinate gauge, which spreads the odd edges over the whole torus and destroys all
+translation symmetry, does not change $\Delta_{\F_2}$ for $L=8$ with both seams odd.
+\end{example}
+
+\subsection{Hyperfinite families}
+
+\begin{lemma}[Separators]\label{lem:separator}
+Let $\mathcal C$ be a class of graphs closed under induced subgraphs, and let $C>0$ and
+$0<\alpha\le1$. Suppose every graph $H\in\mathcal C$ on $h$ vertices has a set $S$ with
+$|S|\le Ch^{1-\alpha}$ such that every component of $H-S$ has at most $2h/3$ vertices. Then
+for every $R\ge1$ and every $H\in\mathcal C$ on $h$ vertices there is a set $X\subseteq V(H)$ with
+\[
+  |X|\le\frac{(3/2)\,C\,h\,R^{-\alpha}}{(3/2)^\alpha-1}
+\]
+such that every component of $H-X$ has at most $R$ vertices.
+\end{lemma}
+
+\begin{proof}
+Start with the single piece $V(H)$. While some piece $Y$ has $|Y|>R$, replace it by the
+vertex sets of the components of $H[Y]-S_Y$, where $S_Y$ is a separator of $H[Y]\in\mathcal C$,
+and add $S_Y$ to $X$. The pieces that are ever processed form a laminar family. A processed
+piece strictly inside a processed piece $Y$ has at most $\frac23|Y|$ vertices. Put a
+processed piece $Y$ in class $j\ge0$ if $(3/2)^jR<|Y|\le(3/2)^{j+1}R$. Two processed pieces in
+the same class cannot be nested, so they are disjoint, and class $j$ contains fewer than
+$h/((3/2)^jR)$ pieces. Summing the separator sizes,
+\[
+  |X|\le\sum_{j\ge0}\frac{h}{(3/2)^jR}\,C\bigl((3/2)^{j+1}R\bigr)^{1-\alpha}
+  =C\,h\,R^{-\alpha}(3/2)^{1-\alpha}\sum_{j\ge0}(3/2)^{-j\alpha},
+\]
+and the geometric series gives the claim.
+\end{proof}
+
+\begin{lemma}[F\o lner carving]\label{lem:folner}
+Let $G$ be a finite group, $S\subseteq G$, and let $\Gamma$ be the graph on $G$ with edges
+$\{x,sx\}$ ($s\in S$). Suppose $F\subseteq G$ is nonempty with $|sF\setminus F|\le\varepsilon|F|$
+for all $s\in S$. Then one can delete at most $2\varepsilon|S||G|$ edges of $\Gamma$ so that
+every remaining component lies in a right translate $Fg$; in particular it has at most $|F|$
+vertices.
+\end{lemma}
+
+\begin{proof}
+Order $G$ uniformly at random, and assign each $x\in G$ to the first $g$ in the order with
+$x\in Fg$, that is, with $g\in F^{-1}x$. Delete the edges whose endpoints are assigned to
+different elements. Each remaining component lies in some $Fg$. Consider an edge $\{x,sx\}$.
+If the first element of $F^{-1}x\cup F^{-1}sx$ lies in the intersection, both endpoints are
+assigned to it. Hence the edge is deleted with probability at most
+\[
+  \frac{|F^{-1}x\,\triangle\,F^{-1}sx|}{|F^{-1}x|}=\frac{|F^{-1}\triangle F^{-1}s|}{|F|}
+  =\frac{|F\triangle s^{-1}F|}{|F|}=\frac{2|sF\setminus F|}{|F|}\le2\varepsilon.
+\]
+Here we used inversion and the bijections $s^{-1}F\setminus F\to F\setminus sF$ and
+$|F\setminus sF|=|sF\setminus F|$. The expected number of deleted edges is therefore at most
+$2\varepsilon|S||G|$, and some ordering achieves this.
+\end{proof}
+
+A finitely generated group $\Gamma_0$ is \emph{amenable} if for every finite $S\subseteq\Gamma_0$
+and every $\varepsilon>0$ there is a finite nonempty $F\subseteq\Gamma_0$ with
+$|sF\setminus F|\le\varepsilon|F|$ for all $s\in S$ (F\o lner's criterion~\cite{Folner55}).
+
+\begin{lemma}[Hyperfinite Cayley families]\label{lem:cayley}
+The graphs $\Gamma(G_k,S_k)$ of Lemma~\ref{lem:folner} form a hyperfinite family in each of
+the following cases.
+\begin{enumerate}[label=(\alph*)]
+\item (Amenable quotients.) $G_k=\Gamma_0/N_k$ for a fixed group $\Gamma_0$ generated by a
+finite symmetric set $S$, $S_k$ is the image of $S$, and every $1\neq x\in N_k$ has word length
+at least $r_k\to\infty$.
+\item (Uniformly polynomial growth.) $S_k$ is symmetric, $|S_k|\le s_0$, and the balls of the word
+metric satisfy $|B_k(r)|\le C(2r+1)^d$ for all $r$ and $k$. This holds with $C=1$ for all
+finite abelian groups with at most $d$ generators.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Given $\varepsilon$, choose a F\o lner set $F\subseteq\Gamma_0$ for $S$, and let $\rho_F$
+be the maximal word length of an element of $F\cup SF$. If $r_k>2\rho_F$, the quotient map is
+injective on $F\cup SF$, so the image $F_k$ of $F$ satisfies $|sF_k\setminus F_k|\le\varepsilon|F_k|$,
+and Lemma~\ref{lem:folner} applies with pieces of size $|F|$. The finitely many remaining
+$k$ give graphs of bounded size.
+
+(b) Fix $\varepsilon$ and choose $R'$ with $(1+\varepsilon)^{R'}>C(2R'+1)^d$. If
+$|B_k(r+1)|>(1+\varepsilon)|B_k(r)|$ for all $0\le r<R'$, then
+$|B_k(R')|>(1+\varepsilon)^{R'}$, a contradiction. So some $r<R'$ has
+$|B_k(r+1)|\le(1+\varepsilon)|B_k(r)|$. Since $sB_k(r)\subseteq B_k(r+1)$, the set
+$F=B_k(r)$ satisfies $|sF\setminus F|\le\varepsilon|F|$ and $|F|\le C(2R'+1)^d$. Apply
+Lemma~\ref{lem:folner}. For abelian groups the ball of radius $r$ is the image of the integer
+points of $[-r,r]^d$.
+\end{proof}
+
+A \emph{realization} of $(A_0,A_1)\in K^{m\times n}$ over a graph $H$ with \emph{load}
+$\lambda$ and \emph{range} $L$ consists of maps $\pi_r\colon[m]\to V(H)$ and
+$\pi_c\colon[n]\to V(H)$ with fibres of size at most $\lambda$, such that
+$\dist_H(\pi_r(i),\pi_c(j))\le L$ for all $(i,j)\in\supp A_0\cup\supp A_1$.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Let $H$ have maximum degree at most $d_H\ge2$, and let $(A_0,A_1)$ have at most $D$ nonzero
+entries in each row of $A_0+A_1$ and a realization over $H$ with load $\lambda$ and range $L$.
+If every component of $H-F$ has at most $R$ vertices, then there is a set $F'$ of edges of
+$\Gamma(A_0,A_1)$ with $|F'|\le2\lambda Dd_H^{L}|F|$ such that every component of
+$\Gamma(A_0,A_1)-F'$ has at most $2\lambda R$ vertices.
+\end{lemma}
+
+\begin{proof}
+Let $F'$ consist of the edges $r_ic_j$ for which $\pi_r(i)$ and $\pi_c(j)$ lie in different
+components of $H-F$. For each such edge fix a shortest path in $H$; it has length at most $L$
+and uses an edge $e=\{u,w\}\in F$, so $\pi_r(i)$ lies within distance $L-1$ of $u$ or of $w$.
+There are at most $2\sum_{\ell<L}d_H^\ell\le2d_H^L$ such host vertices, hosting at most
+$2\lambda d_H^L$ rows, each with at most $D$ edges. After deleting $F'$, every component of
+$\Gamma(A_0,A_1)$ maps into a single component of $H-F$, so it has at most $\lambda R$ rows and
+at most $\lambda R$ columns.
+\end{proof}
+
+\begin{corollary}[Hyperfinite collapse: examples]\label{cor:hyperfinite-examples}
+Fix $D$, and let $(A_0,A_1)$ range over pairs, over arbitrary fields, with disjoint supports,
+at most $D$ nonzero entries in every row and column, and $\gs\to\infty$. Then
+$|\Delta_K|/(m+n)\to0$ in each of the following situations.
+\begin{enumerate}[label=(\alph*)]
+\item The signed incidence graphs are planar~\cite{LiptonTarjan79}, or all exclude a fixed
+minor $K_h$~\cite{AST90}, or more generally lie in a class satisfying the hypothesis of
+Lemma~\ref{lem:separator}.
+\item The pairs have realizations with load at most $\lambda$ and range at most $L$ (both
+fixed) over host graphs from a hyperfinite family of bounded degree, in which every host
+vertex carries at least one row or column. Examples are the Cayley families of
+Lemma~\ref{lem:cayley}. In particular, this covers left-translation systems
+$A_s=\sum_{|g|_S\le L}L_g\otimes C^{(s)}_g$ with $m_0\times b$ coefficient matrices
+$C^{(s)}_g$, together with arbitrary location-dependent changes of the coefficients that keep
+the same locality, on Cayley graphs of amenable quotients or of groups of uniformly polynomial
+growth.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Planar graphs have separators of size at most $2\sqrt2\,h^{1/2}$ with components of size
+at most $2h/3$~\cite{LiptonTarjan79}. $K_h$-minor-free graphs have separators of size at most
+$h^{3/2}v^{1/2}$ (for $v$ vertices) with components of size at most $v/2$~\cite{AST90}. Both
+classes are closed under subgraphs. Delete the at most $D|X|$ edges at the set $X$ of
+Lemma~\ref{lem:separator} and apply Theorem~\ref{thm:hyperfinite}.
+
+(b) Combine Lemma~\ref{lem:transfer} with Theorem~\ref{thm:hyperfinite}. Use
+$|V(H)|\le m+n$ and the fact that $\gs$ eventually exceeds $2\lambda R$. For left-translation
+systems, the realization maps row $(x,i)$ and column $(y,j)$ to $x$ and $y$; an entry of
+$L_g\otimes C_g$ joins $y$ to $gy$, at distance at most $|g|_S\le L$ in the graph with edges
+$\{x,sx\}$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:hyperfinite} needs no group structure and no equivariance: it holds for
+arbitrary location-dependent coefficients, in every characteristic, including $\F_2$. In
+Section~\ref{sec:hosts}, by contrast, we obtain explicit rates for specific hosts without any
+assumption on $\gs$.
+\end{remark}
+
+\section{Group hosts}\label{sec:hosts}
+
+\subsection{Host systems}
+
+Let $G$ be a finite group of order $n$ and let $m_0,b\ge1$. Rows are indexed by $G\times[m_0]$
+and columns by $G\times[b]$, and we say the system has \emph{load} $(m_0,b)$. For a permutation
+$\varphi$ of $G$ let $P_\varphi$ be the permutation matrix with $P_\varphi e_y=e_{\varphi(y)}$.
+For $C\in K^{m_0\times b}$ the matrix $P_\varphi\otimes C$ has the entry $C[i,j]$ in row
+$(\varphi(y),i)$ and column $(y,j)$.
+
+\begin{definition}[Host systems]\label{def:hosts}
+\begin{enumerate}[label=(\alph*)]
+\item Let $G$ be abelian of odd order, written additively, and put $T_g:=P_{x\mapsto g+x}$ and
+$R_s:=P_{x\mapsto s-x}$. A \emph{reflection system} is a pair
+$A_0=\sum_gT_g\otimes C_g$, $A_1=\sum_sR_s\otimes D_s$.
+\item Let $t\in G$ satisfy $t^2=1\neq t$, and put $L_g:=P_{x\mapsto gx}$ and
+$R_t:=P_{x\mapsto xt}$. An \emph{involution system} is a pair $A_0=\sum_gL_g\otimes C_g$,
+$A_1=\sum_hL_hR_t\otimes D_h$.
+\item Let $G$ be abelian of odd order, $S\subseteq G$, $L\ge0$, and $\rho_s(x):=s-x$. A pair
+with rows $G\times[m_0]$ and columns $G\times[b]$ is a \emph{location-dependent reflection
+system} of range $L$ if every nonzero entry of $A_0$ at $((x,i),(y,j))$ satisfies
+$y=\rho_{s_\ell}\cdots\rho_{s_1}(x)$ for some even $\ell\le L$ and $s_1,\dots,s_\ell\in S$, and
+every nonzero entry of $A_1$ satisfies the same with $\ell$ odd. The coefficients are arbitrary
+and may depend on the location.
+\end{enumerate}
+\end{definition}
+
+The supports in~(a) and~(b) may overlap. None of the results of this section uses
+disjointness. Identifying $K^G\otimes K^b$ with $K[G]^b$ via $e_y\otimes e_j\mapsto[y]e_j$, a
+reflection system acts by $f\mapsto M_0f$ and $f\mapsto M_1J(f)$. Here
+$M_0=\bigl(\sum_gC_g[i,j]\,[g]\bigr)_{i,j}$ and $M_1=\bigl(\sum_sD_s[i,j]\,[s]\bigr)_{i,j}$ lie in
+$M_{m_0\times b}(K[G])$, and $J$ is the antipode $[x]\mapsto[-x]$, applied coordinatewise.
+An involution system acts by $f\mapsto M_0f$ and $f\mapsto M_1ft$, with $M_0=\sum_g[g]C_g$ and
+$M_1=\sum_h[h]D_h$. The transpose of a reflection system of load $(m_0,b)$ is a reflection
+system of load $(b,m_0)$, because $T_g^T=T_{-g}$ and $R_s^T=R_s$.
+
+\subsection{Location-dependent systems on odd abelian reflection hosts}
+
+For $u\in\R/\Z$ let $\|u\|$ be its distance to $0$. Characters are homomorphisms
+$\chi\colon G\to\R/\Z$; they form a group $\widehat G$ of order $n$.
+
+\begin{theorem}\label{thm:band}
+Let $G$ be finite abelian of odd order $n$, and let $S=\{s_1,\dots,s_d\}\subseteq G$, $d\ge2$, be
+such that the shift differences $s_j-s_1$ generate $G$. Let $(A_0,A_1)$ be a location-dependent
+reflection system with respect to $S$, of range $L$ and load $(m_0,b)$, over any field $K$.
+Then for every nontrivial character $\chi$,
+\[
+  |\Delta_K|\le\min(m_0,b)\,(4L+1)\,\delta_\chi\,n,\qquad
+  \delta_\chi:=\max_j\|\chi(s_j-s_1)\|.
+\]
+Consequently, if $n\ge2^{d-1}$, then
+$|\Delta_K|\le2(4L+1)\min(m_0,b)\,n^{1-1/(d-1)}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Normalization.} Since $n$ is odd, $c:=s_1/2$ is defined. Relabel rows and columns by
+$x\mapsto x-c$. Since $(s-x)-c=(s-2c)-(x-c)$, this turns $\rho_s$ into $\rho_{s-s_1}$. It
+permutes rows and columns, so $\Delta_K$ is unchanged, and $\delta_\chi$ is unchanged. We may
+therefore assume $s_1=0$, so that $S$ generates $G$.
+
+\emph{Walks.} By induction, a word of length $\ell$ sends $x$ to
+$y=(-1)^\ell x+\sum_{k=1}^\ell(-1)^{\ell-k}s_{j_k}$. Hence
+$\chi(y)=(-1)^\ell\chi(x)+e$ with $\|e\|\le\ell\delta_\chi$.
+
+\emph{Half-circle gauge.} Identify $\R/\Z$ with $[0,1)$ and put $\sigma(x):=0$ if
+$\chi(x)\in[0,\frac12)$ and $\sigma(x):=1$ otherwise. Let $\delta:=\delta_\chi$ and define the
+\emph{band} $B:=\{x:\|2\chi(x)\|\le2L\delta\}$. Since $\|2u\|$ is twice the distance from $u$ to
+$\{0,\frac12\}$, for $x\notin B$ both $\chi(x)$ and $-\chi(x)$ lie at distance more than $L\delta$
+from $\{0,\frac12\}$. The map $u\mapsto-u$ exchanges the two open half-circles. So if $y$ is
+reached from $x\notin B$ by a word of length $\ell\le L$, then $\chi(y)$ lies in the same open
+half-circle as $(-1)^\ell\chi(x)$, that is, $\sigma(y)\equiv\sigma(x)+\ell\pmod2$. Reflections
+are involutions, so $x$ is reached from $y$ by the reversed word of the same length; hence the
+same congruence holds when $y\notin B$. In particular, if $x\notin B$ or $y\notin B$, then all
+words of length at most $L$ from $x$ to $y$ have the same parity.
+
+\emph{Gauge.} Apply the coordinate gauge of Lemma~\ref{lem:blockswap}(b) that swaps sheets at
+the rows $(x,i)$ and columns $(y,j)$ with $\sigma=1$. A nonzero entry at $((x,i),(y,j))$ with
+$x\notin B$ or $y\notin B$ lies in sheet $\ell\bmod2$ for the common parity $\ell$, and it moves
+to sheet $\ell+\sigma(x)+\sigma(y)\equiv0$. So the gauged $A_1'$ is supported on rows and
+columns over $B$, and $\rk A_1'\le\min(m_0,b)|B|$. By Lemma~\ref{lem:blockswap}(d),
+$|\Delta_K|\le\min(m_0,b)|B|$.
+
+\emph{Band count.} Let $q$ be the order of $\chi$. Then $\chi(G)=\frac1q\Z/\Z$ with fibres of
+size $n/q$. Since $q$ is odd, doubling permutes $\frac1q\Z/\Z$, so $x\mapsto2\chi(x)$ also has
+fibres of size $n/q$. At most $1+4L\delta q$ points $u\in\frac1q\Z/\Z$ satisfy $\|u\|\le2L\delta$,
+hence $|B|\le n/q+4L\delta n$. Because $\chi\neq0$ and $S$ generates $G$, some $\chi(s_j)$ is a
+nonzero element of $\frac1q\Z/\Z$, so $\delta\ge1/q$ and $|B|\le(4L+1)\delta n$.
+
+\emph{Pigeonhole.} Let $d'=d-1$ and $M:=\lceil n^{1/d'}\rceil-1$. Then $M^{d'}<n$, and
+$M\ge n^{1/d'}/2$ because $n^{1/d'}\ge2$. Partition $(\R/\Z)^{d'}$ into $M^{d'}$ half-open
+boxes of side $1/M$. Two distinct characters $\chi',\chi''$ have
+$(\chi'(s_j))_{j\ge2}$ and $(\chi''(s_j))_{j\ge2}$ in the same box. Then $\chi:=\chi'-\chi''\neq0$
+satisfies $\delta_\chi<1/M\le2n^{-1/d'}$.
+\end{proof}
+
+\begin{example}[Generation is necessary for the band count]\label{ex:generation}
+Let $G=\Z_3^3$ and $S=\{0,e_1\}$, so that the shift differences generate only $\langle e_1\rangle$.
+The nontrivial character $\chi(x)=x_2/3$ has $\delta_\chi=0$, but its band
+$\{x:2\chi(x)=0\}=\{x_2=0\}$ has $9=n/3$ elements. So $|B|\le(4L+1)\delta_\chi n$ fails.
+\end{example}
+
+\begin{remark}[Disconnected hosts]\label{rem:disconnected}
+In general let $H:=\langle s_j-s_1\rangle$ and $c:=s_1/2$. Even words translate by elements of
+$H$ and odd words map $x$ into $s_1-x+H$. The host component of $x$ is therefore
+$(x+H)\cup(s_1-x+H)$, and the matrix is block diagonal along host components. If
+$x\notin c+H$, the two cosets are distinct, even words preserve them and odd words exchange
+them; the gauge marking the second coset makes all entries even, so this block contributes
+$0$. On $c+H$, the substitution $x=c+h$ turns $\rho_s$ into $h\mapsto(s-s_1)-h$, giving a
+location-dependent system on $H$ whose shift differences generate $H$. Hence
+$|\Delta_K|\le2(4L+1)\min(m_0,b)\,|H|^{1-1/(d-1)}$ whenever $|H|\ge2^{d-1}$. In
+Example~\ref{ex:generation}, only the component $\langle e_1\rangle$ of size $3$ survives.
+\end{remark}
+
+For $d=2$ the bound of Theorem~\ref{thm:band} is the constant $(4L+1)\min(m_0,b)$. No
+assumption on $\gs$ is needed.
+
+\subsection{Equivariant systems on odd abelian groups}
+
+For a finite abelian $p$-group $P\cong\prod_{i=1}^m\Z_{q_i}$, let
+$Q_P:=\prod_{i=1}^m[0,q_i-1]$ be its \emph{exponent box}, ordered coordinatewise, with
+$|a|=\sum_ia_i$. Let $N_j:=\#\{a\in Q_P:|a|=j\}$ and $h(P):=\max_jN_j$. For $P=\Z_3^m$, $h(P)=T_m$
+is the central trinomial coefficient, the coefficient of $x^m$ in $(1+x+x^2)^m$.
+
+\begin{theorem}\label{thm:abelian}
+Let $G$ be abelian of odd order $n$, and let $(A_0,A_1)$ be a reflection system of load
+$(m_0,b)$ over $K$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\ch K\nmid n$, then $|\Delta_K|\le\min(m_0,b)$, and $0\le\Delta_K\le\min(m_0,b)$ if
+$\ch K=2$. For $C_0=D_0=M$ and all other coefficients zero, $|\Delta_K|=\rk M$.
+\item If $\ch K=p$ divides $n$, write $G=P\times H$ with $P$ the Sylow $p$-subgroup and
+$P\cong\prod_{i=1}^m\Z_{q_i}$. Then
+\[
+  |\Delta_K|\le2\min(m_0,b)\,h(P),\qquad
+  \frac{h(P)}{|P|}\le\min\Bigl\{\frac1{\max_iq_i},\ \sqrt{\frac{3}{2(m+1)}}\Bigr\}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of~(a)]
+Extend $K$ to an algebraic closure $\bar K$ (Lemma~\ref{lem:basic}(e)). Since $\ch K\nmid n$,
+there are $n$ characters $\psi\colon G\to\bar K^\times$, and the elements
+$e_\psi=n^{-1}\sum_x\psi(x)^{-1}[x]$ are orthogonal idempotents with $\sum_\psi e_\psi=1$ and
+$[g]e_\psi=\psi(g)e_\psi$. Moreover $J(e_\psi)=e_{\psi^{-1}}$, and $\psi=\psi^{-1}$ only for
+$\psi=1$ because $n$ is odd. Thus $M_0$ maps $(\bar Ke_\psi)^b$ into $(\bar Ke_\psi)^{m_0}$, and
+$M_1J$ maps $(\bar Ke_\psi)^b$ into $(\bar Ke_{\psi^{-1}})^{m_0}$. Consequently both $A_0$ and
+$A_1$ preserve the decompositions $\bar K[G]^b=(\bar Ke_1)^b\oplus U$ and
+$\bar K[G]^{m_0}=(\bar Ke_1)^{m_0}\oplus U'$, where $U$ and $U'$ are spanned by the $e_\psi$ with
+$\psi\neq1$, and $\Delta_K$ is the sum of the asymmetries of the two diagonal blocks
+(Lemma~\ref{lem:basic}(e)). Choose one character from each pair $\{\psi,\psi^{-1}\}$ with
+$\psi\neq1$, call this set $\Psi$, and split $U=X\oplus Y$ with
+$X=\bigoplus_{\psi\in\Psi}(\bar Ke_\psi)^b$ and $Y=\bigoplus_{\psi\in\Psi}(\bar Ke_{\psi^{-1}})^b$, and
+$U'=X'\oplus Y'$ likewise. On $U$, $A_0$ maps $X\to X'$ and $Y\to Y'$, while $A_1$ maps $X\to Y'$
+and $Y\to X'$, so the second block contributes $0$ by Lemma~\ref{lem:blockswap}(a). The first
+block is an $m_0\times b$ pair, so $|\Delta_K|\le\min(m_0,b)$ by Lemma~\ref{lem:basic}(d), and
+$\Delta_K\ge0$ in characteristic $2$ by Lemma~\ref{lem:basic}(c). For the sharpness statement,
+the doubled matrix of $(P\otimes M,Q\otimes M)$ is the doubled matrix of $(P,Q)$ tensored with
+$M$, so $\Delta_K(I\otimes M,R_0\otimes M)=\rk M\cdot\Delta_K(I,R_0)$. The permutation
+$x\mapsto-x$ has one fixed point and $(n-1)/2$ transpositions, so $\Delta_K(I,R_0)=-1$ for
+$\ch K\neq2$ and $\Delta_K(I,R_0)=1$ for $\ch K=2$ (Proposition~\ref{prop:char2}(c)).
+\end{proof}
+
+The proof of~(b) occupies the rest of this subsection.
+
+\emph{Reduction to $P$.} Over $\bar K$, $\bar K[G]=\bar K[P]\otimes\bar K[H]$, and since
+$p\nmid|H|$ the characters $\psi$ of $H$ give idempotents $e_\psi\in\bar K[H]$ as above. On
+$\bar K[P]\otimes e_\psi$, $T_{(a,h)}$ acts as $\psi(h)T_a$, and $J$ maps
+$\bar K[P]\otimes e_\psi$ to $\bar K[P]\otimes e_{\psi^{-1}}$. Exactly as in~(a), the system is
+block diagonal with respect to $\bar K[P]\otimes e_1$ and the span of the
+$\bar K[P]\otimes e_\psi$ with $\psi\neq1$, and the second block contributes $0$ by
+Lemma~\ref{lem:blockswap}(a). On $\bar K[P]\otimes e_1$ the system is the reflection system
+on $P$ with coefficients $C'_a=\sum_hC_{(a,h)}$ and $D'_a=\sum_hD_{(a,h)}$. So it suffices to
+treat $G=P$. We do so over an arbitrary field $K$ of characteristic $p$, with $R:=K[P]$.
+
+\begin{lemma}\label{lem:monomial}
+Let $\ch K=p$ be odd and $P=\prod_{i=1}^m\Z_{q_i}$ with $q_i=p^{a_i}$, and let $e_i$ be the
+generators. Put $v_i:=[e_i]-[-e_i]\in R$. Then the monomials
+$v^a=\prod_iv_i^{a_i}$, $a\in Q_P$, form a $K$-basis of $R$. Moreover $v_i^{q_i}=0$, and
+$J(v^a)=(-1)^{|a|}v^a$ for the algebra automorphism $J([x])=[-x]$.
+\end{lemma}
+
+\begin{proof}
+For one factor, $K[\Z_q]\cong K[T]/(T^q-1)=K[T]/((T-1)^q)$, and
+$v=T-T^{-1}=T^{-1}(T+1)(T-1)$. Here $T^{-1}$ is a unit, and so is $T+1=2+(T-1)$, because $2\neq0$
+and $T-1$ is nilpotent. Hence $v^q=0$ and $v^{q-1}\neq0$. If $\sum_{k\ge j}c_kv^k=0$ with
+$c_j\neq0$, multiplying by $v^{q-1-j}$ gives $c_jv^{q-1}=0$, a contradiction; so
+$1,v,\dots,v^{q-1}$ is a basis. Tensor over the factors. Finally $J(T)=T^{-1}$ gives
+$J(v_i)=-v_i$.
+\end{proof}
+
+For $x\in R^b$ let $x^\pm:=\frac12(x\pm Jx)$ be its $J$-even and $J$-odd parts. By
+Lemma~\ref{lem:monomial} these are the parts of even and odd total degree in the monomial
+basis. Let $A_\pm=M_0\pm M_1J\colon R^b\to R^{m_0}$ and $K_\pm:=\ker A_\pm$, so that
+$\Delta_K=\dim K_+-\dim K_-$ (Lemma~\ref{lem:basic}(b)).
+
+\begin{lemma}\label{lem:psi}
+The image $U$ of the $K$-linear bijection
+\[
+  \Psi\colon R^b\times R^b\to R^{2b},\qquad\Psi(x,y)=(x^++y^-,\ y^++x^-),
+\]
+restricted to $K_+\times K_-$, is an $R$-submodule of $R^{2b}$ with
+$\dim_KU=\dim K_++\dim K_-$.
+\end{lemma}
+
+\begin{proof}
+$\Psi$ is bijective, with inverse $(u,w)\mapsto(u^++w^-,w^++u^-)$. Since $R$ is generated as a
+$K$-algebra by $v_1,\dots,v_m$, it suffices to check $v_iU\subseteq U$. From
+$J(v_iz)=-v_iJ(z)$ we get $(v_iz)^\pm=v_iz^\mp$. Since $R$ is commutative, for $x\in K_+$
+\[
+  A_-(v_ix)=v_iM_0x-M_1J(v_ix)=v_i\bigl(M_0x+M_1Jx\bigr)=v_iA_+(x)=0,
+\]
+so $v_ix\in K_-$; likewise $v_iy\in K_+$ for $y\in K_-$. Then
+$v_i\Psi(x,y)=\bigl((v_iy)^++(v_ix)^-,\,(v_ix)^++(v_iy)^-\bigr)=\Psi(v_iy,v_ix)\in U$.
+\end{proof}
+
+Give the monomial basis $\{v^ae_B:a\in Q_P,\ 1\le B\le2b\}$ of $R^{2b}$ the \emph{parity}
+$|a|\bmod2$ if $B\le b$ and $|a|+1\bmod2$ if $B>b$. Then $U_0:=\Psi(K_+\times0)$ consists of the
+elements $(x^+,x^-)$ and has parity $0$, while $U_1:=\Psi(0\times K_-)$ consists of the elements
+$(y^-,y^+)$ and has parity $1$. Order the monomials by $v^ae_B\succ v^{a'}e_{B'}$ if
+$(B,|a|,a)>(B',|a'|,a')$, where the first two coordinates are compared as integers and the last
+lexicographically. For $f\neq0$ let $\mathrm{LM}(f)$ be the largest monomial in its support.
+
+\begin{lemma}\label{lem:lm}
+Let $U=U_0\oplus U_1\subseteq R^{2b}$ be an $R$-submodule with $U_\varepsilon$ of parity
+$\varepsilon$. Then $\mathrm{LM}(U)=\mathrm{LM}(U_0)\sqcup\mathrm{LM}(U_1)$ and
+$|\mathrm{LM}(U_\varepsilon)|=\dim U_\varepsilon$. For each $B$, the set
+$S_B:=\{a:v^ae_B\in\mathrm{LM}(U)\}$ is an upper set of $Q_P$.
+\end{lemma}
+
+\begin{proof}
+For every subspace, the number of distinct leading monomials equals the dimension: take a
+reduced echelon basis with respect to $\succ$. If $f=f_0+f_1$ with $f_\varepsilon\in U_\varepsilon$, the
+supports of $f_0$ and $f_1$ are disjoint, so $\mathrm{LM}(f)$ is the larger of
+$\mathrm{LM}(f_0)$ and $\mathrm{LM}(f_1)$. This gives the decomposition, and the two parts are
+disjoint by parity. Multiplication by $v_i$ maps $v^ae_B$ to $v^{a+e_i}e_B$, or to $0$ if
+$a_i=q_i-1$, and it preserves $\succ$ among monomials it does not kill. Hence
+$\mathrm{LM}(v_if)=v_i\,\mathrm{LM}(f)$ whenever the latter is nonzero. Since $v_if\in U$,
+each $S_B$ is closed upwards.
+\end{proof}
+
+\begin{lemma}[Products of chains]\label{lem:scd}
+Let $Q=\prod_{i=1}^m[0,q_i-1]$ and $\mathcal R:=\sum_i(q_i-1)$.
+\begin{enumerate}[label=(\roman*)]
+\item $Q$ is partitioned into \emph{symmetric chains}: saturated chains $a^{(0)}<\dots<a^{(k)}$
+with $|a^{(0)}|+|a^{(k)}|=\mathcal R$. The number of chains is
+$h(Q):=\max_jN_j$~\cite{dBTK51}.
+\item Every upper set $S\subseteq Q$ satisfies $|e(S)-o(S)|\le h(Q)$, where $e(S)$ and $o(S)$
+count the elements of $S$ with even and odd $|a|$.
+\item $h(Q)/|Q|\le1/\max_iq_i$. If $p\ge3$ and all $q_i$ are odd with $q_i\ge p$, then
+$(h(Q)/|Q|)^2\le p/((p-1)(m+1))\le3/(2(m+1))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Induct on $m$. If $c_0<\dots<c_k$ is a symmetric chain of a product $X$ with rank sum
+$\mathcal R_X$, then $\{c_0,\dots,c_k\}\times[0,q-1]$ is partitioned into the hooks
+\[
+  \{(c_x,j):0\le x\le k-j\}\cup\{(c_{k-j},y):j<y\le q-1\},\qquad0\le j\le\min(k,q-1).
+\]
+These are saturated chains whose end ranks sum to $2|c_0|+k+q-1=\mathcal R_X+q-1$. Each
+symmetric chain meets the rank $\lfloor\mathcal R/2\rfloor$ exactly once and every other rank at
+most once, so the number of chains is $N_{\lfloor\mathcal R/2\rfloor}=\max_jN_j$.
+
+(ii) An upper set meets a saturated chain in a final segment. Consecutive elements alternate
+in parity, so each chain contributes $-1$, $0$ or $1$ to $e(S)-o(S)$.
+
+(iii) The $|Q|/q_{\max}$ lines parallel to the longest axis each meet every rank level at most
+once. For the second bound, let $X$ be uniform on $Q$, so that $h(Q)/|Q|=\max_j\Pr(|X|=j)$.
+Split each odd $[0,q_i-1]$ as $\{0\}\cup\bigcup_{l=1}^{(q_i-1)/2}\{2l-1,2l\}$. Sample $X_i$ by first
+choosing the block (the singleton with probability $1/q_i$, each pair with probability $2/q_i$) and
+then a fair coin inside a pair. Conditioned on the blocks, $|X|$ is a constant plus a
+$\mathrm{Bin}(k,\frac12)$ variable, where $k$ is the number of pair blocks. Hence
+$\Pr(|X|=j)\le\mathbb E[\beta_k]$ with $\beta_k:=\binom{k}{\lfloor k/2\rfloor}2^{-k}$. The
+sequence $\beta_k$ is non-increasing, since $\beta_{2j+1}=\beta_{2j}\frac{2j+1}{2j+2}$ and
+$\beta_{2j+2}=\beta_{2j+1}$. Also $k$ stochastically dominates $k'\sim\mathrm{Bin}(m,\theta)$
+with $\theta=(p-1)/p$. So $\mathbb E[\beta_k]\le\mathbb E[\beta_{k'}]$, and by Jensen's
+inequality and the Wallis bound $\beta_k^2(k+1)\le1$,
+\[
+  \mathbb E[\beta_{k'}]^2\le\mathbb E\Bigl[\frac1{k'+1}\Bigr]
+  =\frac{1-(1-\theta)^{m+1}}{(m+1)\theta}\le\frac{p}{(p-1)(m+1)}.
+\]
+The Wallis bound holds since $\beta_{2j}^2(2j+1)=\prod_{i=1}^j(1-\frac1{4i^2})\le1$ and
+$\beta_{2j+1}^2(2j+2)=\beta_{2j}^2(2j+1)\frac{2j+1}{2j+2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:abelian}(b)]
+By the reduction we may take $G=P$. By Lemmas~\ref{lem:psi} and~\ref{lem:lm},
+\[
+  \Delta_K=\dim U_0-\dim U_1=\sum_{B\le b}\bigl(e(S_B)-o(S_B)\bigr)-\sum_{B>b}\bigl(e(S_B)-o(S_B)\bigr),
+\]
+and by Lemma~\ref{lem:scd}(ii) each of the $2b$ terms has absolute value at most $h(P)$. Hence
+$|\Delta_K|\le2b\,h(P)$. Applying this to the transposed system gives
+$|\Delta_K|\le2m_0h(P)$. The width bounds are Lemma~\ref{lem:scd}(iii).
+\end{proof}
+
+\begin{example}[The modular breakout]\label{ex:breakout}
+Let $P=\Z_3^3$, $K=\F_3$, $m_0=b=1$ and $M:=v_1^2+v_2^2+v_3^2=\sum_i([e_i]+[-e_i])\in\F_3[P]$.
+The reflection system $(A_0,A_1)=(M,-MJ)$ has $\Delta_{\F_3}=2>1=\min(m_0,b)$, so the bound of
+Theorem~\ref{thm:abelian}(a) fails in modular characteristic. This is a direct finite
+computation, checked by the script.
+\end{example}
+
+\begin{example}[The ideal system]\label{ex:ideal}
+Let $P=\Z_3^m$, $K=\F_3$ and $b=1$, and let $N\colon R\to R^{T_m}$ be $x\mapsto(v^ax)_{|a|=m}$;
+this is a reflection system with $m_0=T_m$. Then
+\[
+  \Delta_{\F_3}(N,NJ)=\frac{-1-(-1)^mT_m}{2},
+\]
+that is, $|\Delta|=(1+T_m)/2$ for even $m$ and $(T_m-1)/2$ for odd $m$. These values are
+$2,3,10,71$ for $m=2,3,4,6$. Here $\min(m_0,b)=1$ and $h(P)=T_m\ge3^m/(2m+1)$. So for even $m$
+the ceiling $2T_m$ of Theorem~\ref{thm:abelian}(b) is attained up to a factor less than $4$,
+and $|\Delta|\ge n/(2(2m+1))$ in terms of $n=3^m$.
+\end{example}
+
+\begin{proof}
+Write $\mathfrak m^{j}$ for the span of the monomials of degree at least $j$. First,
+$\ker N=\mathfrak m^{m+1}$. Indeed, $v^ax\in\mathfrak m^{2m+1}=0$ for $x\in\mathfrak m^{m+1}$.
+Conversely, if $v^c$ is a monomial of $x$ with $|c|\le m$ and $|c|$ minimal, choose $a\le(2,\dots,2)-c$
+with $|a|=m$; this is possible because $\sum_i(2-c_i)\ge m$. Then $v^{a+c}$ occurs in $v^ax$ with
+nonzero coefficient. Next, $A_\pm=N(1\pm J)$, so $x\in\ker A_+$ if and only if
+$x^+\in\mathfrak m^{m+1}$, and $x\in\ker A_-$ if and only if $x^-\in\mathfrak m^{m+1}$. Hence
+$\Delta=\dim\ker A_+-\dim\ker A_-$ equals the number of odd-degree monomials of degree at most
+$m$ minus the number of even-degree ones, namely $-\sum_{j\le m}(-1)^jN_j$, where $N_j$ is the
+number of monomials of degree $j$, the coefficient of $x^j$ in $(1+x+x^2)^m$. Finally
+$\sum_{j=0}^{2m}(-1)^jN_j=(1-1+1)^m=1$ and $N_j=N_{2m-j}$, so
+$2\sum_{j\le m}(-1)^jN_j-(-1)^mN_m=1$, and $N_m=T_m$. The bound $T_m\ge3^m/(2m+1)$ holds
+because $T_m=h(P)$ is the largest of the $2m+1$ numbers $N_j$, which sum to $3^m$.
+\end{proof}
+
+\subsection{Involution hosts in non-modular characteristic}
+
+\begin{theorem}\label{thm:parseval}
+Let $G$ be a finite group of order $n$, let $t\in G$ satisfy $t^2=1\neq t$, and let $K$ be a field
+with $\ch K\nmid n$ (so $\ch K\neq2$). For an involution system of load $(m_0,b)$ and an
+irreducible representation $\rho$ of $G$ over $\bar K$ of degree $d_\rho$, put
+\[
+  \varepsilon_\rho:=\dim\ker(\rho(t)-1)-\dim\ker(\rho(t)+1)\in\Z,\qquad
+  r_\pm(\rho):=\rk\sum_g\rho(g)\otimes(C_g\pm D_g).
+\]
+Then
+\[
+  \Delta_K=\sum_\rho\varepsilon_\rho\bigl(r_-(\rho)-r_+(\rho)\bigr),\qquad
+  \sum_\rho\varepsilon_\rho^2=|C_G(t)|,
+\]
+and
+\[
+  |\Delta_K|\le\min(m_0,b)\sum_\rho|\varepsilon_\rho|d_\rho\le\min(m_0,b)\,\frac{n}{\sqrt{|\cl(t)|}}.
+\]
+In particular, if $|\cl(t)|\ge n^\beta$ then $|\Delta_K|\le\min(m_0,b)\,n^{1-\beta/2}$. The
+system $(A_0,A_1)=(I,L_tR_t)$ has $\Delta_K=-|C_G(t)|$.
+\end{theorem}
+
+\begin{proof}
+Work over $\bar K$. Let $e_\pm:=\frac12(1\pm t)$ and $V_\pm:=\bar K[G]e_\pm=\{x:xt=\pm x\}$, so that
+$\bar K[G]=V_+\oplus V_-$ as left modules. Left multiplications preserve $V_\varepsilon$, and on
+$V_\varepsilon$ we have $L_hR_tx=hxt=\varepsilon hx$. Hence on $V_\varepsilon^b$,
+\[
+  A_\pm\big|_{V_\varepsilon^b}=\sum_gL_g\otimes(C_g\pm\varepsilon D_g).
+\]
+By Maschke's theorem and splitting over $\bar K$,
+$V_\varepsilon\cong\bigoplus_\rho\rho^{m_\varepsilon(\rho)}$ with $m_\varepsilon(\rho)=\rk\rho(e_\varepsilon)$,
+the dimension of the $\varepsilon$-eigenspace of $\rho(t)$. An operator $\sum_gL_g\otimes E_g$
+acts on each copy of $\rho$ as $\sum_g\rho(g)\otimes E_g$. Therefore
+\[
+  \rk A_+=\sum_\rho\bigl(m_+r_++m_-r_-\bigr),\qquad\rk A_-=\sum_\rho\bigl(m_+r_-+m_-r_+\bigr),
+\]
+and $\Delta_K=\rk A_--\rk A_+=\sum_\rho(m_+-m_-)(r_--r_+)$.
+
+For the identity $\sum_\rho\varepsilon_\rho^2=c:=|C_G(t)|$ we compute $\dim e_\varepsilon\bar K[G]e_\delta$
+in two ways. On the one hand,
+$e_\varepsilon\bar K[G]e_\delta\cong\Hom_G(\bar K[G]e_\varepsilon,\bar K[G]e_\delta)$, which by Schur's
+lemma has dimension $\sum_\rho m_\varepsilon(\rho)m_\delta(\rho)$. On the other hand, the space is
+spanned by the elements $e_\varepsilon ge_\delta=\frac14(g+\varepsilon tg+\delta gt+\varepsilon\delta tgt)$, which
+up to sign depend only on the double coset $\langle t\rangle g\langle t\rangle$; elements
+coming from different double cosets have disjoint supports. A double coset has size $4$
+unless $g\in C_G(t)$, in which case it is $\{g,tg\}$ and $e_\varepsilon ge_\delta=[\varepsilon=\delta]\,ge_\varepsilon$.
+There are $(n-c)/4$ double cosets of size $4$ and $c/2$ of size $2$, so
+$\dim e_\varepsilon\bar K[G]e_\delta=(n-c)/4+[\varepsilon=\delta]\,c/2$. Hence
+\[
+  \sum_\rho(m_+-m_-)^2=2\Bigl(\frac{n-c}4+\frac c2\Bigr)-2\cdot\frac{n-c}4=c.
+\]
+Since $|r_--r_+|\le\min(m_0,b)d_\rho$, the Cauchy--Schwarz inequality and $\sum_\rho d_\rho^2=n$ give
+$|\Delta_K|\le\min(m_0,b)\sqrt{cn}=\min(m_0,b)\,n/\sqrt{|\cl(t)|}$. Finally, conjugation by $t$
+permutes $G$ with fixed-point set $C_G(t)$ and $2$-cycles elsewhere. A fixed point contributes
+$\rk(0)-\rk(2)=-1$ to $\rk(I-P)-\rk(I+P)$ and a $2$-cycle contributes $1-1=0$.
+\end{proof}
+
+\subsection{Characteristic two: the groups \texorpdfstring{$S_3^r$}{S3r}}
+
+\begin{theorem}\label{thm:s3r}
+Let $G=S_3^r$ (so $n=6^r$), let $t=(\tau,\dots,\tau)$ with $\tau$ a transposition, and let
+$\ch K=2$. Every involution system of load $(m_0,b)$ satisfies
+\[
+  0\le\Delta_K\le\min(m_0,b)\,2^r=\min(m_0,b)\,|C_G(t)|=\min(m_0,b)\,n^{\log_62}.
+\]
+The system $(I\otimes M,L_tR_t\otimes M)$ attains $\Delta_K=2^r\rk M$.
+\end{theorem}
+
+\begin{proof}
+Let $c$ be a $3$-cycle, $e_0:=1+c+c^2$ and $f_0:=c+c^2=1+e_0$ in $K[S_3]$. Then $e_0$ and $f_0$
+are orthogonal central idempotents ($e_0^2=3e_0=e_0$, and $e_0$ is the sum of the normal
+subgroup $\langle c\rangle$). The isomorphism $S_3\cong\GL_2(\F_2)$ extends to an algebra map
+$\rho\colon K[S_3]\to M_2(K)$. It is surjective, since the six invertible $2\times2$ matrices
+over $\F_2$ span $M_2(\F_2)$, and it kills $e_0$, since $\rho(c)$ satisfies $x^2+x+1=0$. By
+dimension count, $\rho$ restricts to an isomorphism $K[S_3]f_0\cong M_2(K)$, under which right
+multiplication by $\tau$ becomes right multiplication by $\rho(\tau)$, an involution fixing exactly
+one line of $K^2$. Choose a line $\ell_0$ with $\rho(\tau)\ell_0\neq\ell_0$ and let
+$W:=\{Z:Z\ell_0=0\}$, a $2$-dimensional left ideal of $M_2(K)$. Then
+$W\rho(\tau)=\{Z:Z\rho(\tau)\ell_0=0\}$ meets $W$ only in $0$, so $M_2(K)=W\oplus W\rho(\tau)$.
+Let $W'\subseteq K[S_3]f_0$ be the preimage of $W$ under the isomorphism
+$K[S_3]f_0\cong M_2(K)$; it is a left ideal of $K[S_3]$, and $K[S_3]f_0=W'\oplus W'\tau$.
+
+Now $K[G]=K[S_3]^{\otimes r}=\bigoplus_{\Lambda\subseteq[r]}K[G]f_\Lambda$, where
+$f_\Lambda=\bigotimes_i(f_0\text{ if }i\in\Lambda,\ e_0\text{ otherwise})$ are orthogonal central
+idempotents with sum $1$. Each summand is a two-sided ideal, preserved by all $L_g$ and by
+$R_t$, and has the induced decomposition $K[G]^b=\bigoplus_\Lambda(K[G]f_\Lambda)^b$. So the system
+is block diagonal and $\Delta_K=\sum_\Lambda\Delta_\Lambda$ by Lemma~\ref{lem:basic}(e). If
+$\Lambda\neq\emptyset$, pick $i\in\Lambda$ and let $X$ be the left ideal obtained by replacing the
+$i$-th tensor factor $K[S_3]f_0$ of $K[G]f_\Lambda$ by $W'$. Since each $K[S_3]e_0$ and
+$K[S_3]f_0$ is invariant under right multiplication by $\tau$, we have
+$K[G]f_\Lambda=X\oplus Xt$. The maps $L_g$ preserve $X$ and $Xt$, while $L_hR_t$ exchanges them.
+By Lemma~\ref{lem:blockswap}(a), applied to $X^b\oplus(Xt)^b$ and $X^{m_0}\oplus(Xt)^{m_0}$,
+$\Delta_\Lambda=0$. Finally $K[G]f_\emptyset$ has dimension $2^r$, so the restricted pair has size
+$2^rm_0\times2^rb$, and $0\le\Delta_\emptyset\le\min(m_0,b)2^r$ by Lemma~\ref{lem:basic}(c).
+
+For the example, $\Delta_K(I\otimes M,P\otimes M)=\rk M\cdot\Delta_K(I,P)$ as in the proof of
+Theorem~\ref{thm:abelian}(a). Here $P$ is conjugation by $t$, whose odd cycles are exactly its
+$|C_G(t)|=2^r$ fixed points (Proposition~\ref{prop:char2}(c)).
+\end{proof}
+
+By comparison, the non-modular bound of Theorem~\ref{thm:parseval} would be
+$\min(m_0,b)\,n/\sqrt{|\cl(t)|}=\min(m_0,b)(2\sqrt3)^r$, larger than $2^r$. Thus $S_3^r$ in
+characteristic $2$ is more rigid than its Parseval bound suggests.
+
+\subsection{The modular non-abelian separation: \texorpdfstring{$\Dih(\Z_3^m)$}{Dih(Z3m)} over \texorpdfstring{$\F_3$}{F3}}
+
+Let $A=\Z_3^m$ and $G=\Dih(A)=A\rtimes\langle t\rangle$, with elements $(a,u)$, $u\in\{0,1\}$,
+multiplication $(a,u)(a',u')=(a+(-1)^ua',u+u')$, and $t=(0,1)$. Then $n=2\cdot3^m$, all
+reflections $(a,1)$ are conjugate (because $2$ is invertible modulo $3$), so
+$|\cl(t)|=3^m$, and $C_G(t)=\{1,t\}$. For $E\colon G\to K^{m_0\times b}$ define the reflection
+system on $A$
+\[
+  \mathcal P_E:=\sum_{a\in A}T_a\otimes E_{(a,0)},\qquad\mathcal Q_E:=\sum_{a\in A}R_a\otimes E_{(a,1)}.
+\]
+
+\begin{theorem}\label{thm:dihedral}
+Let $\ch K=3$. For every involution system $(A_0,A_1)$ on $\Dih(\Z_3^m)$ of load $(m_0,b)$,
+\[
+  \Delta_K(A_0,A_1)=\Delta_K(\mathcal P_{C+D},\mathcal Q_{C+D})-\Delta_K(\mathcal P_{C-D},\mathcal Q_{C-D}),
+  \qquad|\Delta_K|\le4\min(m_0,b)\,T_m.
+\]
+For every $m$ there is a system with $b=1$ and $m_0=T_m$ for which
+$\Delta_K=-1-(-1)^mT_m$. For even $m\ge4$,
+\[
+  |\Delta_K|=1+T_m>2\cdot3^{m/2}=\frac{n}{\sqrt{|\cl(t)|}},\qquad
+  |\Delta_K|\ge\frac{3^m}{2m+1}=\frac{n}{2(2m+1)}.
+\]
+So the bound $\min(m_0,b)\,n^{1-\beta/2}$ of Theorem~\ref{thm:parseval}, which for this
+family would be $O(\sqrt n)$ with $\beta\to1$, fails for modular non-abelian hosts. Indeed no
+bound of the form $\min(m_0,b)\,n^{1-\gamma}$ with $\gamma>0$ holds.
+\end{theorem}
+
+\begin{proof}
+As in the proof of Theorem~\ref{thm:parseval} (which used only $\ch K\neq2$ at this
+point), let $V_\varepsilon=K[G]e_\varepsilon$. On $V_\varepsilon^b$, $A_\pm$ acts as
+$\sum_gL_g\otimes(C_g\pm\varepsilon D_g)$. The map $f\mapsto fe_\varepsilon$ identifies $K[A]$
+with $V_\varepsilon$, since $K[G]=K[A]\oplus K[A]t$. Under this identification $(a,0)$ acts as
+$T_a$. Since $(a,1)=(a,0)t$, $tft^{-1}=J(f)$ and $te_\varepsilon=\varepsilon e_\varepsilon$, the element $(a,1)$ acts
+as $\varepsilon T_aJ=\varepsilon R_a$. Therefore $\sum_gL_g\otimes E_g$ acts on $V_\varepsilon^b$ as
+$\mathcal P_E+\varepsilon\mathcal Q_E$, and
+\begin{align*}
+  \rk A_+&=\rk(\mathcal P_{C+D}+\mathcal Q_{C+D})+\rk(\mathcal P_{C-D}-\mathcal Q_{C-D}),\\
+  \rk A_-&=\rk(\mathcal P_{C-D}+\mathcal Q_{C-D})+\rk(\mathcal P_{C+D}-\mathcal Q_{C+D}).
+\end{align*}
+Subtracting gives the decomposition, since $\Delta_K(\mathcal P,\mathcal Q)=\rk(\mathcal P-\mathcal Q)-\rk(\mathcal P+\mathcal Q)$
+in characteristic $3$. The bound follows from Theorem~\ref{thm:abelian}(b) applied twice with
+$h(\Z_3^m)=T_m$.
+
+For the construction, let $N_a\in K^{T_m\times1}$ be the column of coefficients of $[a]$ in
+$(v^c)_{|c|=m}$, and put $C_{(a,0)}:=N_a$, $D_{(a,1)}:=N_a$, all other coefficients being zero.
+Then $\mathcal P_{C\pm D}=N$ and $\mathcal Q_{C\pm D}=\pm NJ$, in the notation of
+Example~\ref{ex:ideal}. Since $\Delta_K(\mathcal P,-\mathcal Q)=-\Delta_K(\mathcal P,\mathcal Q)$,
+we get $\Delta_K=2\Delta_K(N,NJ)=-1-(-1)^mT_m$ by Example~\ref{ex:ideal}. For even $m$,
+$|\Delta_K|=1+T_m$. For $m=4,6$ we have $1+T_m=20>18$ and $142>54$. For even $m\ge8$,
+$T_m\ge3^m/(2m+1)>2\cdot3^{m/2}$, because $3^{m/2}>2(2m+1)$: this holds at $m=8$ ($81>34$), and
+when $m$ increases by $2$ the left side triples while the right side grows by $8$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Host & Characteristic & Bound on $|\Delta_K|$ & Example \\
+\midrule
+odd abelian, location-dependent & any & $2(4L+1)\min(m_0,b)\,n^{1-1/(d-1)}$ & --- \\
+odd abelian, equivariant & $\nmid n$ & $\min(m_0,b)$ & $\rk M$ \\
+odd abelian, equivariant & $p\mid n$ & $2\min(m_0,b)\,h(P)$ & $(1+T_m)/2$ \\
+involution host & $\nmid n$ & $\min(m_0,b)\,n/\sqrt{|\cl(t)|}$ & $|C_G(t)|$ \\
+$S_3^r$, $t=(\tau,\dots,\tau)$ & $2$ & $\min(m_0,b)\,2^r$ & $2^r\rk M$ \\
+$\Dih(\Z_3^m)$, reflection $t$ & $3$ & $4\min(m_0,b)\,T_m$ & $1+T_m$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the host classification (Theorems~\ref{thm:band}, \ref{thm:abelian},
+\ref{thm:parseval}, \ref{thm:s3r} and~\ref{thm:dihedral}); $n=|G|$.}
+\label{tab:hosts}
+\end{table}
+
+\section{Local kernels and Heawood rigidity}\label{sec:local}
+
+\subsection{The binary local-kernel ceiling}
+
+Let $(A_0,A_1)$ have disjoint supports. For $v\in K^n$ let $\Gamma_v$ be the subgraph of
+$\Gamma(A_0,A_1)$ formed by all edges $r_ic_j$ with $j\in\supp v$. For $w\in K^m$ let $\Gamma^w$ be
+the subgraph formed by all edges $r_ic_j$ with $i\in\supp w$. The right and left \emph{local
+kernels} are
+\[
+  \Kloc^R:=\operatorname{span}\{v\in\ker A_+:\Gamma_v\text{ is balanced}\},\qquad
+  \Kloc^L:=\operatorname{span}\{w\in\ker A_+^T:\Gamma^w\text{ is balanced}\}.
+\]
+
+\begin{theorem}[Local-kernel ceiling]\label{thm:localkernel}
+Let $(A_0,A_1)$ have disjoint supports. Over every field, $\Kloc^R\subseteq\pi(\ker L_B)$.
+Consequently, if $\ch K=2$, then
+\[
+  \Delta_K\le\min\bigl\{\dim\ker A-\dim\Kloc^R,\ \dim\ker A^T-\dim\Kloc^L\bigr\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $v\in\ker A_+$ with $\Gamma_v$ balanced. By Harary's theorem there are labels $\sigma_i$ on
+the rows and $\tau_j$ on the columns of $\Gamma_v$ with $\mathrm{sign}(r_ic_j)=\sigma_i+\tau_j$
+for every edge of $\Gamma_v$. Put $x_j:=v_j$ if $j\in\supp v$ and $\tau_j=0$, put $y_j:=v_j$ if
+$j\in\supp v$ and $\tau_j=1$, and let all other coordinates be $0$; thus $x+y=v$. Fix a row $i$.
+All terms of $(A_0x+A_1y)_i$ and of $(A_1x+A_0y)_i$ come from edges $r_ic_j$ of $\Gamma_v$. If
+$\sigma_i=0$, the even edges of $\Gamma_v$ at $r_i$ go to columns with $\tau_j=0$ and the odd
+edges to columns with $\tau_j=1$. Hence $(A_0x+A_1y)_i=(A_+v)_i=0$ and $(A_1x+A_0y)_i=0$. If
+$\sigma_i=1$ the roles of $x$ and $y$ are exchanged, and again both entries vanish. Thus
+$(x,y)\in\ker L_B$ and $v=\pi(x,y)$. In characteristic $2$, Lemma~\ref{lem:basic}(c) gives
+$\Delta_K=\dim\ker A-\dim\pi(\ker L_B)\le\dim\ker A-\dim\Kloc^R$. The bound with $\Kloc^L$
+follows by transposition (Lemma~\ref{lem:basic}(e)), because the signed incidence graph of
+$(A_0^T,A_1^T)$ is $\Gamma(A_0,A_1)$ with rows and columns exchanged.
+\end{proof}
+
+In odd characteristic the inclusion carries no information: if $v\in\ker A_+$, then
+$L_B(v/2,v/2)=0$, so $\pi(\ker L_B)=\ker A_+$. Proposition~\ref{prop:4x6} shows that the
+ceiling itself fails in odd characteristic, even when $\ker A_+$ is spanned by local vectors.
+
+\begin{remark}[Disjoint supports are essential]\label{rem:gap}
+Let $A_0=A_1=(1)$, a $1\times1$ pair with overlapping supports. Over $\F_2$ we have $A=0$, so the
+support graph of $A$ has no edges and the vector $v=1$ spanning $\ker A$ would be local in any
+naive sense. Nevertheless $\Delta_{\F_2}=\rk\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)-0=1$,
+so the ceiling $\dim\ker A-\dim\Kloc^R=0$ would fail. Under the convention of
+Remark~\ref{rem:overlap}, the common position is an odd $2$-cycle, $\Gamma_v$ is not balanced,
+and there is no contradiction.
+\end{remark}
+
+\begin{corollary}\label{cor:lowweight}
+Let $(A_0,A_1)$ have disjoint supports and $\ch K=2$.
+\begin{enumerate}[label=(\alph*)]
+\item Every $v\in\ker A$ with $2|\supp v|<\gs$ lies in $\Kloc^R$, and every $w\in\ker A^T$ with
+$2|\supp w|<\gs$ lies in $\Kloc^L$.
+\item If $\ker A$ or $\ker A^T$ is spanned by vectors with fewer than $\gs/2$ nonzero entries,
+then $\Delta_K=0$. For instance, if $AA^T=0$, $\rk A=n/2$, and every row of $A$ has fewer than
+$\gs/2$ nonzero entries, then $\Delta_K=0$.
+\item If $A$ is square and the pair is rigid, then every nonzero vector of $\ker A$ and of
+$\ker A^T$ has at least $\gs/2$ nonzero entries.
+\item If $K=\F_2$, every column of $A$ has exactly three nonzero entries and every row at most
+three, then every $v\in\ker A$ has $|\supp v|\le2m/3$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) A cycle in $\Gamma_v$ alternates between rows and columns, and its columns are distinct
+elements of $\supp v$. So it has length at most $2|\supp v|<\gs$ and is even. The left case is
+symmetric.
+
+(b) By~(a), $\Kloc^R=\ker A$ (or $\Kloc^L=\ker A^T$), and Theorem~\ref{thm:localkernel} gives
+$\Delta_K\le0$. In the example, the rows of $A$ lie in $\ker A$ because $AA^T=0$. They span a
+space of dimension $\rk A=n/2=\dim\ker A$, hence all of $\ker A$.
+
+(c) Rigidity means $\Delta_K=\dim\ker A=\dim\ker A^T$, so Theorem~\ref{thm:localkernel} forces
+$\Kloc^R=\Kloc^L=0$; apply~(a).
+
+(d) Each row meets $\supp v$ in an even number of positions, hence in at most two. Counting
+the incidences between $\supp v$ and the rows gives $3|\supp v|\le2m$.
+\end{proof}
+
+\subsection{No local-kernel ceiling in odd characteristic}
+
+\begin{proposition}\label{prop:4x6}
+Let
+\[
+  A_0=\begin{pmatrix}1&0&0&1&0&0\\0&1&0&0&1&0\\0&0&1&0&0&1\\0&0&0&1&1&1\end{pmatrix},\qquad
+  A_1=-\begin{pmatrix}0&1&0&0&0&0\\0&0&1&0&0&0\\1&0&0&0&0&0\\0&0&0&0&0&0\end{pmatrix}.
+\]
+Then $\Gamma(A_0,A_1)$ has plain girth and odd-sign girth $6$, and:
+\begin{enumerate}[label=(\alph*)]
+\item The vectors $v^{(1)}=(1,1,0,0,-1,1)$, $v^{(2)}=(0,1,1,1,0,-1)$ and $v^{(3)}=(1,0,1,-1,1,0)$
+lie in $\ker A_+$. Each $\Gamma_{v^{(s)}}$ is a single cycle of length $8$ with two odd edges,
+hence balanced.
+\item Over $\Q$ and over $\F_3$, $\rk A_+=3$ and $\rk A_-=4$. So
+$\Kloc^R=\ker A_+=\operatorname{span}\{v^{(1)},v^{(2)},v^{(3)}\}$, and yet $\Delta=1$.
+\item Over $\F_2$, $\dim\ker A=3$, $\dim\Kloc^R=2$ and $\Delta_{\F_2}=1$, so the ceiling of
+Theorem~\ref{thm:localkernel} is attained.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every column has exactly two nonzero entries, so $\Gamma(A_0,A_1)$ is the subdivision of the
+complete graph $K_4$ on the rows $r_0,\dots,r_3$: columns $c_0,c_1,c_2$ subdivide
+$r_0r_2,r_0r_1,r_1r_2$, and columns $c_3,c_4,c_5$ subdivide $r_0r_3,r_1r_3,r_2r_3$. The three
+subdivided edges of the triangle $r_0r_1r_2$ have sign $1$ and the other three have sign $0$.
+Cycles of $\Gamma$ are subdivided cycles of $K_4$. The four triangles have length $6$, and each
+contains an odd number of edges of the triangle $r_0r_1r_2$, so all are odd. The three
+$4$-cycles have length $8$, and each contains exactly two edges of the triangle $r_0r_1r_2$, so
+all are even. Hence $g=\gs=6$.
+
+(a) The rows of $A_+$ are $(1,-1,0,1,0,0)$, $(0,1,-1,0,1,0)$, $(-1,0,1,0,0,1)$ and
+$(0,0,0,1,1,1)$, and the three products with each $v^{(s)}$ vanish by inspection. The support
+$\{0,1,4,5\}$ of $v^{(1)}$ consists of the subdivision vertices of the $4$-cycle
+$r_0r_1r_3r_2$; similarly $v^{(2)}$ and $v^{(3)}$ correspond to the other two $4$-cycles. These
+cycles are even.
+
+(b) The last row of $A_+$ is the sum of the first three, and columns $3,4,5$ of the first three
+rows form an identity matrix. So $\rk A_+=3$ over every field. The rows of $A_-$ are
+$(1,1,0,1,0,0)$, $(0,1,1,0,1,0)$, $(1,0,1,0,0,1)$ and $(0,0,0,1,1,1)$. The first three again
+have rank $3$, and the last row minus the sum of the first three is $(-2,-2,-2,0,0,0)$, which
+is nonzero over $\Q$ and $\F_3$. So $\rk A_-=4$ there, and $\Delta=\rk A_--\rk A_+=1$. The
+vectors $v^{(s)}$ restricted to the coordinates $0,2,3$ form the matrix
+$\left(\begin{smallmatrix}1&0&0\\0&1&1\\1&1&-1\end{smallmatrix}\right)$ of determinant $-2$, which is
+a unit in $\Q$ and $\F_3$. So they form a basis of $\ker A_+$, and they are local by~(a).
+
+(c) Over $\F_2$, $\ker A=\{(x_0,x_1,x_2,x_0+x_1,x_1+x_2,x_0+x_2)\}$ has dimension $3$, and
+$\ker A^T$ is spanned by $w=(1,1,1,1)$, because $\rk A=3$ and the rows sum to $0$. Since
+$w^TA_1=(1,1,1,0,0,0)$, the pairing matrix of Lemma~\ref{lem:basic}(c) is the functional
+$x\mapsto x_0+x_1+x_2$, which is nonzero. Hence $\Delta_{\F_2}=1$. The reductions of
+$v^{(1)},v^{(2)},v^{(3)}$ modulo $2$ lie in $\Kloc^R$ and span a space of dimension $2$
+(their sum is $0$). Thus $\dim\Kloc^R\ge2$, while Theorem~\ref{thm:localkernel} gives
+$\dim\Kloc^R\le\dim\ker A-\Delta_{\F_2}=2$.
+\end{proof}
+
+\subsection{The Heawood pair}\label{subsec:heawood}
+
+Index rows and columns by $\Z_7$. The \emph{Fano incidence matrix} $A_+\in\{0,1\}^{7\times7}$ has
+$A_+[i,j]=1$ if and only if $j-i\in\{0,1,3\}$. Its rows are the indicator vectors of the seven
+lines $L_i=\{i,i+1,i+3\}$ of the Fano plane $\mathrm{PG}(2,2)$ on the point set $\Z_7$, and its
+bipartite graph is the Heawood graph. We make the three entries $(0,0),(1,1),(2,2)$ odd:
+\[
+  A_1:=E_{00}+E_{11}+E_{22},\qquad A_0:=A_+-A_1.
+\]
+The \emph{pencil} of a point $j$ is the set of three lines through $j$.
+
+\begin{theorem}[Heawood pure $2$-torsion rigidity]\label{thm:heawood}
+For this pair:
+\begin{enumerate}[label=(\alph*)]
+\item $\det A_+=24$ and $\det A_-=8$, so $\Delta_\Q=0$. The Smith normal forms of $A_+$ and $A_-$
+are $\diag(1,1,1,1,2,2,6)$ and $\diag(1,1,1,1,2,2,2)$.
+\item Over $\F_2$, $\rk A=4$. The kernel $\ker A$ consists of $0$ and the indicator vectors of
+the seven complements of lines, and $\ker A^T$ consists of $0$ and the indicator vectors of the
+seven complements of pencils. All these vectors have weight $4$.
+\item The pair is rigid: $\Delta_{\F_2}=3=\dim\ker A$. Moreover $\rk_{\F_2}L_B=11$ and
+$\tau_2(A_+)=\tau_2(L_B)=3$, so $\Delta_{\F_2}=2\tau_2(A_+)-\tau_2(L_B)$ is pure $2$-torsion.
+\item $\Delta_{\F_3}=1$, and $\Delta_{\F_p}=0$ for every prime $p\ge5$.
+\item $g=\gs=6$ and $\Kloc^R=\Kloc^L=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Two distinct lines meet in exactly one point, since the differences of $\{0,1,3\}$ are the
+six nonzero residues modulo $7$, each once. Hence $A_+A_+^T=2I+J$, where $J$ is the all-ones
+matrix, and $\det(A_+)^2=\det(2I+J)=2^6\cdot9$. Since $A_+$ is a circulant,
+$\det A_+=\prod_{\omega^7=1}(1+\omega+\omega^3)$. The factor for $\omega=1$ is $3$, and the
+other factors come in complex-conjugate pairs, so $\det A_+>0$ and $\det A_+=24$. From
+$A_+(3A_+^T-J)=3(2I+J)-3J=6I$ we get $A_+^{-1}=(3A_+^T-J)/6$. Let $U=(e_0,e_1,e_2)\in\Z^{7\times3}$.
+Then $A_-=A_+-2UU^T$, and by the matrix determinant lemma
+\[
+  \det A_-=\det A_+\cdot\det\bigl(I_3-2U^TA_+^{-1}U\bigr)
+  =24\det\Bigl(I_3-\frac13\begin{pmatrix}2&-1&-1\\2&2&-1\\-1&2&2\end{pmatrix}\Bigr)
+  =24\cdot\frac{9}{27}=8.
+\]
+By~(b), $\tau_2(A_+)=\tau_2(A_-)=7-4=3$, since $A_+\equiv A_-\pmod2$. So exactly three
+invariant factors are even. Their product divides $24$ or $8$, so each contains exactly one
+factor $2$. For $A_+$ the remaining factor $3$ divides only the last invariant factor. This
+determines both normal forms.
+
+(b) In rows $0,1,2,3$ and columns $0,1,2,3$, the matrix $A$ is upper unitriangular, so
+$\rk A\ge4$. If $c$ is the complement of a line $L$, then
+$(Ac)_i=|L_i\setminus L|=3-|L_i\cap L|\in\{0,2\}$; so the seven complements of lines are
+distinct nonzero vectors of $\ker A$. Hence $|\ker A|\ge8$, $\rk A\le4$, and so $\rk A=4$ and
+$\ker A$ consists of exactly these eight vectors. The same argument applies to $A^T$, whose
+rows are the pencils: for the complement $c'$ of the pencil of a point $p$, the entry of $A^Tc'$
+at a point $j$ counts the lines through $j$ but not through $p$, which is $0$ or $2$.
+
+(c) By Lemma~\ref{lem:basic}(c), $\Delta_{\F_2}=\rk M$ with $M=W^TA_1V$, where the columns of
+$V$ and $W$ are bases of $\ker A$ and $\ker A^T$. Since $A_1=E_{00}+E_{11}+E_{22}$, we have
+$M=W_3^TV_3$, where $V_3$ and $W_3$ consist of the first three rows of $V$ and $W$. The map
+$v\mapsto(v_0,v_1,v_2)$ is injective on $\ker A$, because the complement of a line vanishes on
+$\{0,1,2\}$ only if $\{0,1,2\}$ is contained in that line, and $\{0,1,2\}$ is not a line. So
+$V_3$ is invertible. Likewise $W_3$ is invertible, because a complement of a pencil vanishes on
+the lines $L_0,L_1,L_2$ only if these three lines are concurrent, and they are not
+($L_0\cap L_1=\{1\}\not\subseteq L_2$). Hence $\rk M=3$. Then
+$\rk_{\F_2}L_B=2\rk A+\Delta_{\F_2}=11$, while $\rk_\Q L_B=\rk_\Q A_++\rk_\Q A_-=14$ by
+Lemma~\ref{lem:basic}(b). So $\tau_2(L_B)=3$ and $\tau_2(A_+)=7-4=3$, in agreement
+with~\eqref{eq:tor2}.
+
+(d) Since $3$ divides $24$ exactly once, exactly one invariant factor of $A_+$ is divisible
+by $3$, so $\tau_3(A_+)=1$, while $\tau_3(A_-)=0$. For $p\ge5$ both $\tau_p$ vanish. Apply
+\eqref{eq:torp} with $\Delta_\Q=0$.
+
+(e) The Heawood graph has no $4$-cycles, because two lines share only one point. The closed
+walk $r_0c_0r_6c_6r_3c_3r_0$ is a hexagon whose only odd edge is $r_0c_0$. So $g=\gs=6$.
+Finally, rigidity and Theorem~\ref{thm:localkernel} give $\Kloc^R=\Kloc^L=0$, in accordance
+with Corollary~\ref{cor:lowweight}: all kernel weights equal $4$, which lies between $\gs/2=3$
+and $2\cdot7/3$.
+\end{proof}
+
+By Corollary~\ref{cor:torsion}, any family answering Question~\ref{q:main} over $\F_2$ must
+consist of pairs whose asymmetry is, up to $o(n)$, pure $2$-torsion. The Heawood pair is a
+finite instance in which this holds exactly.
+
+\section{The homology--cohomology pairing and random signings}\label{sec:pairing}
+
+Let $A\in\F_2^{m\times n}$, and let $\Gamma$ be its bipartite graph, with an edge $r_ic_j$ for
+every $A[i,j]=1$. A \emph{signing} is a set $S\subseteq E(\Gamma)$ of odd edges. It defines
+$A_1:=\sum_{r_ic_j\in S}E_{ij}$ and $A_0:=A-A_1$, with disjoint supports. We write
+$\Delta(S):=\Delta_{\F_2}(A_0,A_1)$, $k:=\dim\ker A$ and $k':=\dim\ker A^T$. Let
+$\partial\colon\F_2^{E(\Gamma)}\to\F_2^{V(\Gamma)}$ be the boundary map and $\delta=\partial^T$
+the coboundary map, so that $H^1(\Gamma;\F_2)=\F_2^{E(\Gamma)}/\im\delta$, and write
+$\langle x,y\rangle=\sum_ex_ey_e$.
+
+\begin{theorem}[Homology--cohomology pairing]\label{thm:pairing}
+For $v\in\ker A$ and $w\in\ker A^T$ define $E(w,v)\in\F_2^{E(\Gamma)}$ by
+$E(w,v)_{r_ic_j}:=w_iv_j$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\partial E(w,v)=0$, so $E(w,v)\in Z_1(\Gamma;\F_2)=H_1(\Gamma;\F_2)$;
+\item $w^TA_1v=\langle\mathbf 1_S,E(w,v)\rangle$;
+\item if $S'=S+\delta f$ for some $f\in\F_2^{V(\Gamma)}$, then the pairings of $S$ and $S'$
+agree. Hence, for fixed bases $(v_b)$ of $\ker A$ and $(w_a)$ of $\ker A^T$, the matrix
+$M(S):=(w_a^TA_1v_b)_{a,b}$, and with it $\Delta(S)=\rk M(S)$, depends only on the class
+$[S]\in H^1(\Gamma;\F_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) At a row vertex, $(\partial E)_{r_i}=w_i\sum_{j:A[i,j]=1}v_j=w_i(Av)_i=0$; at a column
+vertex, $(\partial E)_{c_j}=v_j(A^Tw)_j=0$. (b) We have
+$w^TA_1v=\sum_{r_ic_j\in S}w_iv_j$. (c) $\langle\delta f,E\rangle=\langle f,\partial E\rangle=0$.
+The last statement follows from Lemma~\ref{lem:basic}(c).
+\end{proof}
+
+Adding $\delta f$ to $S$ is exactly a coordinate gauge (Lemma~\ref{lem:blockswap}(b)).
+Theorem~\ref{thm:pairing} refines gauge invariance: the pairing matrix itself is invariant,
+and $\Delta$ is a function on $H^1(\Gamma;\F_2)$. The odd-sign girth is the length of a shortest
+cycle $C$ with $\langle\mathbf 1_S,C\rangle=1$.
+
+\begin{lemma}[Random signings]\label{lem:random}
+For $v\in\ker A$ let $t(v):=\dim\{w\in\ker A^T:E(w,v)=0\}$. If $S$ is a uniformly random subset of
+$E(\Gamma)$, then
+\[
+  \mathbb E_S\bigl[2^{k-\Delta(S)}-1\bigr]=\sum_{0\neq v\in\ker A}2^{-(k'-t(v))}=:Z(A).
+\]
+\end{lemma}
+
+\begin{proof}
+The right kernel of the $k'\times k$ matrix $M(S)$ has $2^{k-\rk M(S)}$ elements, and it
+corresponds to $\{v\in\ker A:\langle\mathbf 1_S,E(w,v)\rangle=0\text{ for all }w\in\ker A^T\}$.
+Therefore $\mathbb E[2^{k-\Delta(S)}-1]=\sum_{v\neq0}\Pr_S[\langle\mathbf 1_S,e\rangle=0\text{ for
+all }e\in\mathcal E_v]$, where $\mathcal E_v:=\{E(w,v):w\in\ker A^T\}$ is a subspace of dimension
+$k'-t(v)$. For a uniformly random $\mathbf 1_S$, the values of linearly independent functionals
+$\langle\cdot,e_1\rangle,\dots,\langle\cdot,e_d\rangle$ are independent and uniform. So the
+probability is $2^{-(k'-t(v))}$.
+\end{proof}
+
+\begin{corollary}\label{cor:random}
+For every $j\ge0$, $\Pr_S[\Delta(S)\le k-j-1]\le Z(A)/(2^{j+1}-1)$. In particular
+$\Pr[\Delta(S)<k]\le Z(A)$, and some signing has $\Delta(S)\ge k-\lfloor\log_2(Z(A)+1)\rfloor$.
+Consequently, if bipartite graphs of maximum degree at most $D$ have plain girth tending to
+infinity, $\dim\ker A=\Omega(n)$ and $\log_2(1+Z(A))=o(n)$, then suitable signings answer
+Question~\ref{q:main} affirmatively over $\F_2$.
+\end{corollary}
+
+\begin{proof}
+Apply Markov's inequality to $X:=2^{k-\Delta}-1\ge0$, noting that $\Delta\le k-j-1$ if and only
+if $X\ge2^{j+1}-1$. For $j=\lfloor\log_2(Z+1)\rfloor$ we have $2^{j+1}-1>Z$, so the probability
+is less than $1$. Every odd cycle is a cycle, so $\gs\ge g\to\infty$ for every signing.
+\end{proof}
+
+\begin{example}[Heawood]\label{ex:heawood-random}
+For the Fano incidence matrix, $k=k'=3$. Every nonzero $v\in\ker A$ is the complement of a line
+$L$, and the only line not meeting $\supp v$ is $L$ itself. Hence $E(w,v)=0$ forces
+$\supp w\subseteq\{L\}$, which is impossible for $w\neq0$ (all weights are $4$). So $t(v)=0$ and
+$Z=7/8$, and a random signing is rigid with probability at least $1/8$. The exact value is
+larger. The matrix $J-A$ has its rows in $\ker A$, its columns in $\ker A^T$, and it vanishes on
+the edges. So it gives a linear relation among the nine cycles $E(w_a,v_b)$, and the script
+confirms that they span a space of dimension exactly $8$. Hence $M(S)$ is uniformly
+distributed on an $8$-dimensional subspace of $M_3(\F_2)$. Counting ranks in this subspace gives
+\[
+  \Pr[\Delta=0,1,2,3]=\tfrac{1}{256}(1,21,154,80),\qquad\Pr[\text{rigid}]=\tfrac{5}{16},\qquad
+  \mathbb E\bigl[2^{3-\Delta}\bigr]=\tfrac{15}{8}=1+Z.
+\]
+\end{example}
+
+\begin{example}[Tutte--Coxeter]\label{ex:tutte-coxeter}
+Equip $\F_2^4$ with the symplectic form $B(x,y)=x_1y_2+x_2y_1+x_3y_4+x_4y_3$. The $15$ nonzero
+vectors and the $15$ totally isotropic $2$-dimensional subspaces (each with three nonzero
+vectors) form the generalized quadrangle $W(2)$. Its incidence graph is the Tutte--Coxeter
+graph, which is cubic of girth $8$~\cite{Tutte47,Coxeter50}. For its $15\times15$ incidence
+matrix the script finds $k=k'=5$. Of the $31$ nonzero kernel vectors, $21$ have $t(v)=0$, and
+the $10$ vectors of weight $6$ have $t(v)=1$. So $Z=21/32+10/16=41/32>1$, and
+Corollary~\ref{cor:random} says nothing about rigidity. Nevertheless, $M(S)$ is uniform on a
+$16$-dimensional subspace of $M_5(\F_2)$, and an exhaustive count gives
+\begin{gather*}
+  \Pr[\Delta=0,\dots,5]=2^{-16}(1,45,1110,12900,36792,14688),\\
+  \Pr[\text{rigid}]=\tfrac{459}{2048},\qquad\mathbb E\bigl[2^{5-\Delta}\bigr]=\tfrac{73}{32}=1+Z.
+\end{gather*}
+Every signing has $\gs\ge g=8$. The nonzero vectors of $\ker A$ and $\ker A^T$ have weights in
+$\{6,8,10\}$. So the upper bound $2m/3=10$ of Corollary~\ref{cor:lowweight}(d) is attained, and
+Corollary~\ref{cor:lowweight}(c) shows that every rigid signing has $\gs\le12$.
+\end{example}
+
+\begin{remark}[Plain girth and approximation in characteristic $2$]\label{rem:sofic}
+Over $\F_2$, the matrices $A$ and $L_B$ are the biadjacency matrices of $\Gamma$ and of its
+signed double cover $\tilde\Gamma$. If the plain girth $g$ of $\Gamma$ is large, the covering map
+is injective on balls of radius less than $g/2$. So along any sequence with $g\to\infty$ and
+bounded degree, $\Gamma$ and $\tilde\Gamma$ have the same local (Benjamini--Schramm) limits along
+convergent subsequences. Consequently, if the normalized $\F_2$-nullity of biadjacency matrices
+were continuous under local convergence along sequences of growing girth, then
+$\dim\ker A/(m+n)$ and $\dim\ker L_B/(2(m+n))$ would have the same limit, and
+$\Delta_{\F_2}/(m+n)\to0$ for every signing. Continuity statements of this kind are
+characteristic-$2$ analogues of L\"uck's approximation theorem for sofic approximations of free
+groups~\cite{Luck94,ElekSzabo05}. To our knowledge they are open in positive characteristic;
+see the survey~\cite{JaikinZapirain19}. By Corollary~\ref{cor:random}, a bounded-degree family
+with $g\to\infty$, linear kernel dimension and $\log_2(1+Z(A))=o(n)$ would refute such a
+statement. Conversely, such a statement would force $\log_2(1+Z(A))\ge\dim\ker A-o(n)$ along
+every family with $g\to\infty$, because $1+Z(A)=\mathbb E_S[2^{k-\Delta(S)}]$.
+\end{remark}
+
+\section{Covers by \texorpdfstring{$2$}{2}-groups: the local-ring master identity}\label{sec:master}
+
+Let $G$ be a finite group, $R:=\F_2[G]$, $\varepsilon\colon R\to\F_2$ the augmentation
+$\sum_ga_gg\mapsto\sum_ga_g$, and $I_G:=\ker\varepsilon$. For $X\in M_{a\times b}(R)$ let
+$\rho(X)\in\F_2^{a|G|\times b|G|}$ be the matrix of $R^b\to R^a$, $f\mapsto Xf$, in the basis of
+group elements. Thus $\rho(XY)=\rho(X)\rho(Y)$, and $\rho(g)$ is the permutation matrix of left
+multiplication by $g$. For matrices over $R$ we write $\rk X:=\rk_{\F_2}\rho(X)$.
+
+Let $(A_0,A_1)$ be a binary $N\times N$ pair with disjoint supports. A \emph{$G$-voltage lift}
+assigns an element $g_{ij}\in G$ to every $(i,j)\in\supp A_0\cup\supp A_1$ and puts
+$\tilde A_s[i,j]:=g_{ij}$ for $(i,j)\in\supp A_s$ and $\tilde A_s[i,j]:=0$ otherwise. The lifted
+pair $(\rho(\tilde A_0),\rho(\tilde A_1))$ is a binary pair of size $N|G|$ with disjoint
+supports. Its signed incidence graph is the $|G|$-fold cover of $\Gamma(A_0,A_1)$ defined by the
+voltages, and we write $\Delta_{\F_2}(\tilde A_0,\tilde A_1)$ for its asymmetry. Below we only use
+that $\varepsilon(\tilde A_s)=A_s$.
+
+\begin{lemma}\label{lem:localring}
+If $G$ is a finite $2$-group, then $I_G$ is nilpotent. Hence $R$ is a local ring with maximal
+ideal $I_G$, an element of $R$ is a unit if and only if its augmentation is $1$, and a square
+matrix over $R$ is invertible if and only if its augmentation is invertible over $\F_2$.
+\end{lemma}
+
+\begin{proof}
+Induct on $|G|$, the case $G=1$ being trivial. Otherwise the centre of $G$ is nontrivial and
+contains an element $z$ of order $2$. The kernel of $R\to\F_2[G/\langle z\rangle]$ is $(1+z)R$,
+spanned by the elements $g+gz$. The ideal $I_G$ maps onto $I_{G/\langle z\rangle}$, which satisfies
+$I_{G/\langle z\rangle}^r=0$ for some $r$ by induction. Hence $I_G^r\subseteq(1+z)R$. Since $1+z$
+is central and $(1+z)^2=1+z^2=0$, we get $I_G^{2r}=0$. If $\varepsilon(u)=1$, then $u=1+x$ with
+$x$ nilpotent, and $u^{-1}=\sum_{i\ge0}x^i$. Finally, let $X\in M_k(R)$ with $\varepsilon(X)$
+invertible. Choose $Y\in M_k(\F_2)\subseteq M_k(R)$ with $\varepsilon(X)Y=Y\varepsilon(X)=I$. Then
+$XY=I+N$ and $YX=I+N'$ with $N,N'\in M_k(I_G)$, which is a nilpotent ideal of $M_k(R)$. So $XY$
+and $YX$ are invertible, and $X$ has both a right and a left inverse.
+\end{proof}
+
+\begin{lemma}[Unit-pivot elimination]\label{lem:unitpivot}
+Let $G$ be a finite $2$-group and $X\in M_N(R)$ with $\rk_{\F_2}\varepsilon(X)=r$. Then there
+are $P,Q\in\GL_N(R)$ with $PXQ=\diag(I_r,E)$ and $E\in M_{N-r}(I_G)$.
+\end{lemma}
+
+\begin{proof}
+If $r\ge1$, some entry of $X$ has augmentation $1$ and is therefore a unit. Move it to position
+$(1,1)$ by permutations and multiply the first row on the left by its inverse. Then clear the
+rest of the first column by adding left multiples of the first row to the other rows, and the
+rest of the first row by adding right multiples of the first column to the other columns. The
+remaining block $X'$ satisfies $\rk\varepsilon(X')=r-1$, because $\varepsilon$ is a ring
+homomorphism and the operations reduce to Gaussian elimination over $\F_2$. After $r$ steps the
+remaining block has augmentation $0$, that is, entries in $I_G$.
+\end{proof}
+
+Now let $(\tilde A_0,\tilde A_1)$ lift $(A_0,A_1)$, put $\tilde A:=\tilde A_0+\tilde A_1$,
+$k:=\dim\ker A$ and $r:=N-k$, and choose $P,Q$ as in Lemma~\ref{lem:unitpivot} for $X=\tilde A$.
+Write
+\[
+  P\tilde AQ=\begin{pmatrix}I_r&0\\0&E\end{pmatrix},\qquad
+  P\tilde A_1Q=\begin{pmatrix}\tilde B_{11}&\tilde B_{12}\\\tilde B_{21}&\tilde B_{22}\end{pmatrix},
+  \qquad E,\tilde B_{22}\in M_k(R).
+\]
+
+\begin{theorem}[Master identity]\label{thm:master}
+Let $G$ be a finite $2$-group. In this situation,
+\[
+  \Delta_{\F_2}(\tilde A_0,\tilde A_1)=\rk\begin{pmatrix}E&\tilde B_{22}\\0&E\end{pmatrix}-2\rk E,
+  \qquad\dim\ker\rho(\tilde A)=k|G|-\rk E.
+\]
+The matrix $\tilde B_{22}$ is invertible if and only if the base pair is rigid. In that case
+\[
+  \Delta_{\F_2}(\tilde A_0,\tilde A_1)=k|G|-2\rk E+\rk\bigl(E\tilde B_{22}^{-1}E\bigr)
+  =\dim\ker\rho(E)-\dim\bigl(\im\rho(E)\cap\rho(\tilde B_{22})\ker\rho(E)\bigr),
+\]
+and the lift is rigid if and only if $\im\rho(E)\cap\rho(\tilde B_{22})\ker\rho(E)=0$.
+\end{theorem}
+
+\begin{proof}
+Over $R$, which has characteristic $2$,
+\[
+  \begin{pmatrix}I&0\\I&I\end{pmatrix}
+  \begin{pmatrix}\tilde A_0&\tilde A_1\\\tilde A_1&\tilde A_0\end{pmatrix}
+  \begin{pmatrix}I&0\\I&I\end{pmatrix}
+  =\begin{pmatrix}\tilde A&\tilde A_1\\0&\tilde A\end{pmatrix}.
+\]
+Multiplying by $\diag(P,P)$ on the left and by $\diag(Q,Q)$ on the right gives
+\[
+  \mathcal L:=\begin{pmatrix}I_r&0&\tilde B_{11}&\tilde B_{12}\\0&E&\tilde B_{21}&\tilde B_{22}\\
+  0&0&I_r&0\\0&0&0&E\end{pmatrix}.
+\]
+Since $\rho$ is a ring homomorphism, these invertible factors do not change ranks, so
+$\Delta_{\F_2}=\rk\mathcal L-2\rk\diag(I_r,E)$. In $\mathcal L$, the identity block in the
+first block row clears $\tilde B_{11}$ and $\tilde B_{12}$ by column operations, and the identity
+block in the third block row clears $\tilde B_{21}$ by row operations. Hence
+$\rk\mathcal L=2r|G|+\rk\left(\begin{smallmatrix}E&\tilde B_{22}\\0&E\end{smallmatrix}\right)$,
+while $\rk\diag(I_r,E)=r|G|+\rk E$. This proves the first formula, and also
+$\dim\ker\rho(\tilde A)=N|G|-r|G|-\rk E$.
+
+Reducing $P\tilde AQ$ modulo $I_G$ shows that the last $k$ columns of $\varepsilon(Q)$ form a
+basis of $\ker A$ and the last $k$ rows of $\varepsilon(P)$ form a basis of $\ker A^T$. Hence
+$\varepsilon(\tilde B_{22})$ is the pairing matrix $M$ of Lemma~\ref{lem:basic}(c) in these bases.
+By Lemma~\ref{lem:localring}, $\tilde B_{22}$ is invertible if and only if $\rk M=k$, that is, if
+and only if the base pair is rigid. In that case
+\[
+  \begin{pmatrix}I&0\\-E\tilde B_{22}^{-1}&I\end{pmatrix}
+  \begin{pmatrix}E&\tilde B_{22}\\0&E\end{pmatrix}
+  \begin{pmatrix}I&0\\-\tilde B_{22}^{-1}E&I\end{pmatrix}
+  =\begin{pmatrix}0&\tilde B_{22}\\-E\tilde B_{22}^{-1}E&0\end{pmatrix},
+\]
+whose rank is $k|G|+\rk(E\tilde B_{22}^{-1}E)$. For the last form write $e:=\rho(E)$ and
+$\beta:=\rho(\tilde B_{22})$, acting on $V:=\F_2^{k|G|}$. Then
+\[
+  \rk(e\beta^{-1}e)=\dim\beta^{-1}e(V)-\dim\bigl(\beta^{-1}e(V)\cap\ker e\bigr)
+  =\rk e-\dim\bigl(e(V)\cap\beta\ker e\bigr),
+\]
+and $k|G|-\rk e=\dim\ker e$. The rigidity criterion follows because
+$\dim\ker\rho(\tilde A)=\dim\ker e$.
+\end{proof}
+
+\begin{corollary}[Cyclic covers]\label{cor:cyclic}
+Let $G=\Z_q$ with $q=2^a$ and generator $g$, and put $u:=1+g$. Then $R=\F_2[u]/(u^q)$ and
+$\rk u^d=q-d$ for $0\le d\le q$. If, in Theorem~\ref{thm:master}, $E=\diag(u^{d_1},\dots,u^{d_k})$
+with $1\le d_i\le q$ and $\tilde B_{22}=I_k$, then $\Delta_{\F_2}=\sum_{i=1}^k\max(0,2d_i-q)$.
+\end{corollary}
+
+\begin{proof}
+We have $u^q=1+g^q=0$, and $1,u,\dots,u^{q-1}$ is a basis of $R$, being related to
+$1,g,\dots,g^{q-1}$ by a unitriangular change of basis. Multiplication by $u^d$ sends $u^j$ to
+$u^{j+d}$, so its kernel is spanned by $u^{q-d},\dots,u^{q-1}$. The identity gives
+$\sum_i\bigl(q-2(q-d_i)+\max(0,q-2d_i)\bigr)=\sum_i\max(0,2d_i-q)$.
+\end{proof}
+
+Since $\F_2[\Z_q]$ is a principal ideal ring whose ideals form a chain, further unit
+operations on the last $k$ rows and columns bring any $E$ to the diagonal form of
+Corollary~\ref{cor:cyclic}. These operations replace $(E,\tilde B_{22})$ by
+$(P'EQ',P'\tilde B_{22}Q')$, so in general $\tilde B_{22}$ cannot also be normalized. An entry
+$u^d$ of $E$ with $d\le q/2$ contributes no asymmetry when $\tilde B_{22}=I$.
+
+\begin{example}\label{ex:master-groups}
+The script verifies both forms of Theorem~\ref{thm:master} for random voltage lifts of the
+rigid Heawood pair (Theorem~\ref{thm:heawood}, $k=3$), comparing them with a direct computation
+of $\Delta_{\F_2}$ for the lifted binary pair of size $7|G|$. It does this for
+$G=\Z_4,\Z_8,\Z_{16},\Z_2^3,\Z_2^4$, the dihedral group $D_8$ of order $8$, and the group
+\[
+  K_8:=\{X\in\SL_2(\Z/8\Z):X\equiv I\pmod2\}
+\]
+of order $64$. In each case the elimination of Lemma~\ref{lem:unitpivot} takes exactly $4$
+pivots, $E\in M_3(I_G)$ and $\tilde B_{22}\in\GL_3(\F_2[G])$. The group $K_8$ is the image of the
+principal congruence subgroup $\Gamma(2)\le\SL_2(\Z)$ under reduction modulo $8$, and hence
+$K_8\cong\Gamma(2)/\Gamma(8)$. Indeed, the images of $\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)$,
+$\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)$ and $-I$, all in $\Gamma(2)$, generate a
+subgroup of order $64=|K_8|$ (checked by the script), and the kernel of
+$\Gamma(2)\to\SL_2(\Z/8\Z)$ is $\Gamma(8)$.
+\end{example}
+
+\section{Involution obstructions}\label{sec:involution}
+
+\subsection{Cycle parity for permutation lifts}
+
+Let $(A_0,A_1)$ be a binary $N\times N$ pair with disjoint supports such that $A_0$ is
+invertible over $\F_2$. Let the odd entries be at the positions $(i_b,j_b)$, $1\le b\le\ell$,
+with distinct columns $j_1,\dots,j_\ell$, and define $C\in\F_2^{\ell\times\ell}$ by
+$C[a,b]:=A_0^{-1}[j_a,i_b]$. For $q\ge1$ and permutations $\pi_1,\dots,\pi_\ell$ of $[q]$, the
+\emph{permutation lift} is the binary pair of size $Nq$
+\[
+  \tilde A_0:=A_0\otimes I_q,\qquad\tilde A_1:=\sum_{b=1}^\ell E_{i_bj_b}\otimes P_{\pi_b},
+\]
+in which even edges are lifted trivially and the $b$-th odd edge is lifted by $\pi_b$. Let $h_b$
+be the length of a shortest path from $c_{j_b}$ to $r_{i_b}$ that uses only even edges.
+
+\begin{theorem}[Cycle parity]\label{thm:cycleparity}
+In this situation:
+\begin{enumerate}[label=(\alph*)]
+\item $\Delta_{\F_2}(\tilde A_0,\tilde A_1)=\Delta_{\F_2}(I_{\ell q},\mathcal D)$, where $\mathcal D$
+is the $\ell\times\ell$ block matrix with blocks $\mathcal D_{ab}=C[a,b]P_{\pi_b}$.
+\item If $C=I_\ell$, then $\Delta_{\F_2}(\tilde A_0,\tilde A_1)=\sum_{b=1}^\ell
+\#\{\text{cycles of odd length of }\pi_b\}$.
+\item If $\pi_b$ has a cycle of odd length $\lambda$ and $h_b<\infty$, then the lifted pair has
+$\gs\le\lambda(h_b+1)$. Consequently, if $C=I_\ell$ and all $h_b$ are finite, then
+\[
+  \Delta_{\F_2}(\tilde A_0,\tilde A_1)\,\gs\le q\sum_{b=1}^\ell(h_b+1),
+\]
+where $\gs$ is the odd-sign girth of the lifted pair (and $\Delta_{\F_2}=0$ if $\gs=\infty$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:basic}(e), $\Delta_{\F_2}(\tilde A_0,\tilde A_1)=\Delta_{\F_2}(I,T)$ with
+$T:=\tilde A_0^{-1}\tilde A_1=\sum_b(A_0^{-1}e_{i_b}e_{j_b}^T)\otimes P_{\pi_b}$. The only nonzero
+column blocks of $T$ are those indexed by $j_1,\dots,j_\ell$, and the block in position
+$(j_a,j_b)$ is $C[a,b]P_{\pi_b}$. A simultaneous permutation of rows and columns does not change
+$\Delta_{\F_2}(I,T)$, so we may list these blocks first and write
+$T=\left(\begin{smallmatrix}\mathcal D&0\\Y&0\end{smallmatrix}\right)$. Then
+\[
+  X:=I+T=\begin{pmatrix}I+\mathcal D&0\\Y&I\end{pmatrix},\qquad
+  X^2=\begin{pmatrix}(I+\mathcal D)^2&0\\Y\mathcal D&I\end{pmatrix}.
+\]
+The identity block in the lower right clears the lower left block by column operations, so
+$\rk X=(N-\ell)q+\rk(I+\mathcal D)$ and $\rk X^2=(N-\ell)q+\rk(I+\mathcal D)^2$. By
+Proposition~\ref{prop:char2}(b),
+$\Delta_{\F_2}=Nq-2\rk X+\rk X^2=\ell q-2\rk(I+\mathcal D)+\rk(I+\mathcal D)^2=\Delta_{\F_2}(I,\mathcal D)$.
+
+(b) Now $\mathcal D=\diag(P_{\pi_1},\dots,P_{\pi_\ell})$. Use additivity
+(Lemma~\ref{lem:basic}(e)) and Proposition~\ref{prop:char2}(c).
+
+(c) The block $E_{i_bj_b}\otimes P_{\pi_b}$ joins the row $(i_b,\pi_b(y))$ to the column $(j_b,y)$.
+Let $y$ lie on a cycle of $\pi_b$ of odd length $\lambda$. Starting at the column $(j_b,y)$, follow
+the lift of a shortest even path to the row $(i_b,y)$, and then the odd edge to the column
+$(j_b,\pi_b^{-1}(y))$. After $\lambda$ rounds we are back at $(j_b,y)$, having traversed a closed
+walk of length $\lambda(h_b+1)$ with $\lambda$ odd edges. By Lemma~\ref{lem:oddwalk} it contains
+an odd cycle of length at most $\lambda(h_b+1)$. Thus every cycle of odd length of $\pi_b$ has
+length at least $\gs/(h_b+1)$, and since these cycles are disjoint there are at most
+$q(h_b+1)/\gs$ of them. Sum over $b$ and use~(b). If $\gs=\infty$, the lifted graph is balanced
+and $\Delta_{\F_2}=0$ by Lemma~\ref{lem:blockswap}(c).
+\end{proof}
+
+\begin{corollary}[Heawood lifts]\label{cor:heawood-lifts}
+For the signed Heawood pair of Section~\ref{subsec:heawood}, $A_0$ is invertible over $\F_2$ with
+\[
+  A_0^{-1}=\begin{pmatrix}
+  1&0&0&1&1&1&0\\0&1&0&0&1&1&1\\0&0&1&1&1&0&1\\1&1&0&0&1&1&1\\
+  0&1&1&1&1&0&1\\1&1&1&0&1&1&1\\1&0&1&0&0&1&0\end{pmatrix},
+\]
+$C=I_3$, and $h_0=h_1=h_2=5$. Hence every permutation lift of degree $q$ satisfies
+\[
+  \Delta_{\F_2}=\sum_{b=0}^{2}\#\{\text{cycles of odd length of }\pi_b\}\le\frac{18q}{\gs}.
+\]
+For the cyclic lift $\pi_b(y)=y+1$ on $\Z_q$, $\Delta_{\F_2}=3$ if $q$ is odd and $0$ if $q$ is even.
+\end{corollary}
+
+\begin{proof}
+The product $A_0A_0^{-1}=I$ over $\F_2$ is a direct computation, also performed by the
+script. The odd positions are $(0,0),(1,1),(2,2)$, so $C$ is the leading $3\times3$ block of
+$A_0^{-1}$, which is $I_3$. The paths $c_0r_6c_6r_3c_3r_0$, $c_1r_5c_6r_6c_2r_1$ and
+$c_2r_1c_4r_3c_3r_2$ use only even edges. No shorter even path exists, because together with the
+odd edge $r_bc_b$ it would close a cycle of length at most $4$ in the Heawood graph. Apply
+Theorem~\ref{thm:cycleparity} with $\sum_b(h_b+1)=18$. In the cyclic lift each $\pi_b$ is a
+single cycle of length $q$.
+\end{proof}
+
+The script also confirms Theorem~\ref{thm:cycleparity}(b) for the two-sided translation lifts
+$\pi_b(x)=s_bxt$ of the Heawood pair, with $t$ an involution, over $S_4$ ($q=24$) and $A_5$
+($q=60$), together with the girth inequality of part~(c).
+
+\subsection{Free involutions of graphs: Smith--Gysin collapse}
+
+Let $\Lambda:=\F_2[\langle\phi\rangle]$ with $\phi^2=1$, and put $u:=1+\phi$, so that
+$\Lambda=\F_2[u]/(u^2)$. For a finite-dimensional $\Lambda$-module $V$ define
+\[
+  a(V):=\dim\ker(u|_V)-\dim\im(u|_V)=\dim V-2\rk(u|_V).
+\]
+Since $(I+\phi)^2=0$, Proposition~\ref{prop:char2}(b) gives
+$\Delta_{\F_2}(I,\phi|_V)=\dim V-2\rk(I+\phi|_V)=a(V)$.
+
+\begin{lemma}\label{lem:uhomology}
+\begin{enumerate}[label=(\alph*)]
+\item $a(\Lambda^s)=0$ for all $s\ge0$; in fact $\ker u=\im u$ on free modules.
+\item If $0\to V'\to F\to V''\to0$ is an exact sequence of $\Lambda$-modules with $F$ free, then
+$a(V')=a(V'')$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) On $\Lambda$, $\ker u=\im u=u\Lambda$.
+
+(b) Let $H(V):=\ker u/\im u$; since $u^2=0$, $\dim H(V)=a(V)$. Regard $V'$ as a submodule of $F$
+and let $\pi\colon F\to V''$ be the quotient map. For $x''\in V''$ with $ux''=0$, choose $x\in F$
+with $\pi(x)=x''$. Then $ux\in V'$ and $u(ux)=0$, and we put $\partial[x'']:=[ux]\in H(V')$.
+Changing $x$ by $y\in V'$ changes $ux$ by $uy\in\im u$. If $x''=uz''$, we may take $x=uz$ with
+$\pi(z)=z''$, and then $ux=0$. So $\partial\colon H(V'')\to H(V')$ is well defined and linear. It is
+injective: if $ux=uy$ with $y\in V'$, then $u(x-y)=0$ in $F$, so $x-y=uz$ with $z\in F$ by~(a),
+and $x''=\pi(x)=u\pi(z)\in\im u$. It is surjective: if $y\in V'$ and $uy=0$, then $y=ux$ for
+some $x\in F$ by~(a), $u\pi(x)=\pi(y)=0$, and $\partial[\pi(x)]=[y]$.
+\end{proof}
+
+\begin{theorem}[Smith--Gysin collapse]\label{thm:smithgysin}
+Let $\Gamma$ be a finite \emph{connected} graph and $\phi$ an involutive automorphism of
+$\Gamma$ that fixes no vertex and maps no edge to itself; thus no edge is fixed or inverted.
+Let $\phi_*$ be the induced involution of $H_1(\Gamma;\F_2)$ and $b_1:=\dim H_1(\Gamma;\F_2)$. Then
+\[
+  \Delta_{\F_2}(I,\phi_*)=1,\qquad\dim\ker(I+\phi_*)=\frac{b_1+1}{2}.
+\]
+Thus $\phi_*$ has exactly one Jordan block of size $1$, and its other $(b_1-1)/2$ Jordan blocks
+have size $2$.
+\end{theorem}
+
+\begin{proof}
+Since $\phi$ acts freely on vertices and on edges, $C_0:=\F_2^{V(\Gamma)}$ and
+$C_1:=\F_2^{E(\Gamma)}$ are free $\Lambda$-modules. The boundary map $\partial\colon C_1\to C_0$
+and the augmentation $C_0\to\F_2$ are $\Lambda$-linear, with $\phi$ acting trivially on $\F_2$.
+As $\Gamma$ is connected and has no $2$-cells, the sequences
+\[
+  0\to H_1(\Gamma;\F_2)\to C_1\xrightarrow{\ \partial\ }B_0\to0,\qquad
+  0\to B_0\to C_0\to\F_2\to0,\qquad B_0:=\im\partial,
+\]
+are exact. By Lemma~\ref{lem:uhomology}(b), $a(H_1)=a(B_0)=a(\F_2)=1$, because $u$ acts as $0$
+on $\F_2$. So $\Delta_{\F_2}(I,\phi_*)=1$. From $\dim\ker u+\rk u=b_1$ and $\dim\ker u-\rk u=1$
+we get $\dim\ker u=(b_1+1)/2$. The Jordan form follows from Proposition~\ref{prop:char2}(b):
+$\dim\ker(I+\phi_*)$ counts all Jordan blocks, $\Delta_{\F_2}$ counts those of size $1$, and
+there are no larger blocks because $(I+\phi_*)^2=0$.
+\end{proof}
+
+\begin{example}\label{ex:smithgysin}
+\begin{enumerate}[label=(\alph*)]
+\item The connected double covers of $K_4$ correspond to the $2^6-2^3=56$ signings of $K_4$
+that are not balanced. Each has $8$ vertices and $12$ edges, so $b_1=5$, and its deck involution
+satisfies the hypotheses. Hence $\Delta_{\F_2}(I,\phi_*)=1$ and $\dim\ker(I+\phi_*)=3$.
+\item For even $m\ge4$, let $\Gamma_m$ have vertex set $\Z_{2m}$, the edges $\{x,x+1\}$, and the
+chords $\{2k,2k+3\}$ and $\{2k+m,2k+m+3\}$ for $0\le k<m/2$. Every vertex lies on exactly one
+chord, so $\Gamma_m$ is a connected cubic graph with $b_1=3m-2m+1=m+1$. The involution
+$\phi(x)=x+m$ maps cycle edges to cycle edges and chords to chords. It fixes no vertex, and it
+fixes no edge, since an edge $\{x,y\}$ with $\phi\{x,y\}=\{x,y\}$ would have $y-x\equiv m$, while
+edges have $y-x\equiv\pm1,\pm3\pmod{2m}$. Hence $\Delta_{\F_2}(I,\phi_*)=1$, while
+$\dim\ker(I+\phi_*)=m/2+1$ grows linearly in the number of vertices.
+\end{enumerate}
+The script checks~(a) for all $56$ covers and~(b) for $m=4,6,8,14,20$.
+\end{example}
+
+\begin{remark}\label{rem:smithgysin-hyp}
+Both hypotheses are needed. If $\Gamma=\Gamma_0\sqcup\Gamma_0$ and $\phi$ exchanges the two
+copies, then $H_1(\Gamma;\F_2)\cong H_1(\Gamma_0;\F_2)\otimes\Lambda$ is a free $\Lambda$-module and
+$\Delta_{\F_2}(I,\phi_*)=0$. If $\Gamma$ is the ladder with rungs $x_iy_i$ ($i=1,2,3$) and rails
+$x_1x_2x_3$ and $y_1y_2y_3$, and $\phi$ exchanges $x_i$ and $y_i$, then $\phi$ fixes no vertex but
+inverts the three rungs. It maps each of the two squares to itself, so $\phi_*$ is the identity
+on $H_1(\Gamma;\F_2)\cong\F_2^2$ and $\Delta_{\F_2}(I,\phi_*)=2$; here $b_1=2$ is even. Theorem~\ref{thm:smithgysin} is an instance of Smith theory for
+$\Z_2$-actions (see~\cite{Bredon72}), here in an elementary form that requires no topology.
+\end{remark}
+
+Theorems~\ref{thm:cycleparity} and~\ref{thm:smithgysin} express the same obstruction. In
+characteristic $2$, an involutive twist creates asymmetry only through Jordan blocks of size
+$1$, and the free part of the twist creates none. A large eigenspace of the twist does not
+produce a large asymmetry.
+
+\section{Verification}\label{sec:verification}
+
+Every finite claim of this paper is checked by the accompanying script \texttt{verify.py}. It
+uses only the Python~3 standard library and exact arithmetic: integers,
+\texttt{fractions.Fraction}, modular arithmetic, and bit-vector linear algebra over $\F_2$. At
+start-up the script parses its own source and aborts if it finds a floating-point or complex
+literal, a reference to \texttt{float} or \texttt{complex}, the true-division operator, a
+negative exponent, or an import other than \texttt{ast}, \texttt{sys}, \texttt{fractions} and
+\texttt{itertools}. It then runs $80$ checks, grouped as follows.
+\begin{itemize}[leftmargin=1.5em]
+\item Section~\ref{sec:prelim}: the definition and basic properties of $\Delta_K$, the
+unimodular and torsion identities, gauge and block-swap invariance, the bound
+$|\Delta_K|\le\rk A_1$, the characteristic-$2$ pairing formula, the determinant and
+Jordan-block criteria of Proposition~\ref{prop:char2}, and the frustration chain. These are
+tested on random pairs over $\Q,\F_2,\F_3,\F_5,\F_7$.
+\item Section~\ref{sec:charzero}: the Cauchy--Binet integrality, the exact moment threshold
+(Example~\ref{ex:cycle}), the Bernoulli inequality, and the integer facts behind the explicit
+constants.
+\item Section~\ref{sec:hyperfinite}: the honeycomb tori (Example~\ref{ex:honeycomb}),
+Remark~\ref{rem:disjoint-hyperfinite}, and the F\o lner carving probabilities on $\Z_{12}^2$
+and on the Heisenberg group over $\Z/17\Z$.
+\item Section~\ref{sec:hosts}: Theorem~\ref{thm:band} on cyclic hosts and random
+location-dependent systems, Example~\ref{ex:generation} and Remark~\ref{rem:disconnected}; the
+semisimple and modular abelian theorems with all ingredients of the proof (monomial bases, the
+module $U$, upper sets of leading monomials, symmetric chain decompositions, the width bounds)
+and Examples~\ref{ex:breakout} and~\ref{ex:ideal}; the double-coset count, the exact
+decomposition and the sharp example of Theorem~\ref{thm:parseval} for $S_3$, $S_4$ and $S_3^2$;
+all $4096$ systems on $S_3$ over $\F_2$ and the extremal systems on $S_3^r$; and the decomposition
+and explicit systems of Theorem~\ref{thm:dihedral}.
+\item Sections~\ref{sec:local} and~\ref{sec:pairing}: the local-kernel ceiling on random pairs,
+Remark~\ref{rem:gap}, Proposition~\ref{prop:4x6}, Corollary~\ref{cor:lowweight},
+Theorem~\ref{thm:heawood}, Theorem~\ref{thm:pairing}, Lemma~\ref{lem:random} on all signings of
+small graphs, and Examples~\ref{ex:heawood-random} and~\ref{ex:tutte-coxeter}.
+\item Sections~\ref{sec:master} and~\ref{sec:involution}: Example~\ref{ex:master-groups},
+Corollaries~\ref{cor:cyclic} and~\ref{cor:heawood-lifts}, permutation lifts by $S_4$ and $A_5$,
+Example~\ref{ex:smithgysin} and Remark~\ref{rem:smithgysin-hyp}.
+\end{itemize}
+The script is run as \texttt{python3 -B -W error verify.py}. It finishes in a few seconds and
+exits with status $0$ exactly when all checks pass. The asymptotic statements are proved in the
+text; the script checks their finite ingredients and instances.
+
+\section{Conclusion and open problems}\label{sec:conclusion}
+
+The rank asymmetry of a signed sparse matrix is $o(n)$ in characteristic $0$ as soon as
+$\gs\to\infty$ (Theorem~\ref{thm:charzero}), and in every characteristic on hyperfinite
+families (Theorem~\ref{thm:hyperfinite}). On group hosts we obtained explicit bounds that need
+no assumption on $\gs$. Over $\F_3$ the systems on $\Z_3^m$ and on $\Dih(\Z_3^m)$
+(Example~\ref{ex:ideal} and Theorem~\ref{thm:dihedral}) escape every power-saving rate, while
+$S_3^r$ over $\F_2$ keeps the rate $n^{\log_62}$ (Theorem~\ref{thm:s3r}). What survives over
+$\F_2$ is pure $2$-torsion (Corollary~\ref{cor:torsion}), and the Heawood pair shows that this
+torsion can be extremal on a finite scale. We list some questions.
+
+\begin{enumerate}[label=(\arabic*)]
+\item Question~\ref{q:main} over $\F_2$: is there a bounded-degree family with $\gs\to\infty$ and
+$2\tau_2(A_+)-\tau_2(L_B)=\Omega(n)$? By Theorem~\ref{thm:hyperfinite} such a family cannot be
+hyperfinite, and by Remark~\ref{rem:sofic} it would be related to approximation questions in
+positive characteristic.
+\item For bipartite graphs of bounded degree and large plain girth, is $\log_2(1+Z(A))\ge
+\dim\ker A-o(n)$ (Corollary~\ref{cor:random})? A negative answer would give linear asymmetry
+for random signings.
+\item Modular hosts: the systems of Example~\ref{ex:ideal} and Theorem~\ref{thm:dihedral}
+attain the bounds $2T_m$ and $4T_m$ up to a factor less than $4$, but they use $m_0=T_m$ rows
+per group element. What are the optimal bounds on $\Z_3^m$ and on $\Dih(\Z_3^m)$ over $\F_3$
+when the load $(m_0,b)$ is bounded?
+\item Which $2$-group covers of a rigid base are rigid? By Theorem~\ref{thm:master} this is the
+condition $\im\rho(E)\cap\rho(\tilde B_{22})\ker\rho(E)=0$. Can it hold for an infinite
+family of covers with $\gs\to\infty$?
+\end{enumerate}
+
+\section*{Acknowledgments and Provenance}
+
+This paper is the outcome of a collaborative workflow between the author and several AI
+models, and we record their roles. The compilation of bounded-alphabet constraint problems,
+specifically list $3$-colouring of subcubic graphs, into rank problems for signed $3$-sparse
+matrices, which motivates Question~\ref{q:main}, was first carried out with GPT-6.3-Astra.
+Gemini~4 Neon contributed the central discoveries and their first formalizations: the
+equivariant and non-equivariant collapse theorems (Theorems~\ref{thm:charzero},
+\ref{thm:band}, \ref{thm:abelian}, \ref{thm:parseval} and~\ref{thm:s3r}), the hyperfinite collapse
+in every characteristic (Theorem~\ref{thm:hyperfinite}), the Heawood pure $2$-torsion rigidity
+(Theorem~\ref{thm:heawood}), the $\Z_2$-homology--cohomology pairing (Theorem~\ref{thm:pairing}
+and Lemma~\ref{lem:random}), and the $\F_2[G]$ master identity for $2$-group covers
+(Theorem~\ref{thm:master}). Claude Opus~5.5 carried out an independent cold-start adversarial
+verification of these results. In the course of it, it discovered the modular non-abelian
+separation on $\Dih(\Z_3^m)$ over $\F_3$ (Theorem~\ref{thm:dihedral}) and tightened the
+disjoint-support hypotheses (Theorems~\ref{thm:hyperfinite} and~\ref{thm:localkernel},
+Remarks~\ref{rem:disjoint-hyperfinite} and~\ref{rem:gap}) and the shift-difference generation
+hypothesis (Theorem~\ref{thm:band}, Example~\ref{ex:generation}). Claude Opus~5.5 also assisted in
+preparing the final manuscript and the verification script. The author is responsible for the
+selection, synthesis and presentation of the results.
+
+All proofs in this paper are complete and self-contained, and none relies on any external 2026
+preprint. Every finite computation, exact identity and instance stated in the paper is backed by
+the accompanying exact, floating-point-free verification script \texttt{verify.py}
+(Section~\ref{sec:verification}).
+
+\begin{thebibliography}{99}
+
+\bibitem{AST90}
+N.~Alon, P.~Seymour, and R.~Thomas, A separator theorem for nonplanar graphs,
+\emph{J. Amer. Math. Soc.} \textbf{3} (1990), 801--808.
+
+\bibitem{BSS10}
+I.~Benjamini, O.~Schramm, and A.~Shapira, Every minor-closed property of sparse graphs is
+testable, \emph{Adv. Math.} \textbf{223} (2010), 2200--2218.
+
+\bibitem{BiluLinial06}
+Y.~Bilu and N.~Linial, Lifts, discrepancy and nearly optimal spectral gap,
+\emph{Combinatorica} \textbf{26} (2006), 495--519.
+
+\bibitem{Bredon72}
+G.~E.~Bredon, \emph{Introduction to Compact Transformation Groups}, Academic Press, New York,
+1972.
+
+\bibitem{Coxeter50}
+H.~S.~M.~Coxeter, Self-dual configurations and regular graphs, \emph{Bull. Amer. Math. Soc.}
+\textbf{56} (1950), 413--455.
+
+\bibitem{CurtisReiner62}
+C.~W.~Curtis and I.~Reiner, \emph{Representation Theory of Finite Groups and Associative
+Algebras}, Interscience, New York, 1962.
+
+\bibitem{dBTK51}
+N.~G.~de Bruijn, C.~van Ebbenhorst Tengbergen, and D.~Kruyswijk, On the set of divisors of a
+number, \emph{Nieuw Arch. Wiskunde (2)} \textbf{23} (1951), 191--193.
+
+\bibitem{ElekSzabo05}
+G.~Elek and E.~Szab\'o, Hyperlinearity, essentially free actions and $L^2$-invariants. The
+sofic property, \emph{Math. Ann.} \textbf{332} (2005), 421--441.
+
+\bibitem{Folner55}
+E.~F\o lner, On groups with full Banach mean value, \emph{Math. Scand.} \textbf{3} (1955),
+243--254.
+
+\bibitem{Harary53}
+F.~Harary, On the notion of balance of a signed graph, \emph{Michigan Math. J.} \textbf{2}
+(1953), 143--146.
+
+\bibitem{JaikinZapirain19}
+A.~Jaikin-Zapirain, $L^2$-Betti numbers and their analogues in positive characteristic, in
+\emph{Groups St Andrews 2017 in Birmingham}, London Math. Soc. Lecture Note Ser. \textbf{455},
+Cambridge Univ. Press, 2019, 346--406.
+
+\bibitem{LiptonTarjan79}
+R.~J.~Lipton and R.~E.~Tarjan, A separator theorem for planar graphs, \emph{SIAM J. Appl.
+Math.} \textbf{36} (1979), 177--189.
+
+\bibitem{Luck94}
+W.~L\"uck, Approximating $L^2$-invariants by their finite-dimensional analogues,
+\emph{Geom. Funct. Anal.} \textbf{4} (1994), 455--481.
+
+\bibitem{Schramm08}
+O.~Schramm, Hyperfinite graph limits, \emph{Electron. Res. Announc. Math. Sci.} \textbf{15}
+(2008), 17--23.
+
+\bibitem{Serre77}
+J.-P.~Serre, \emph{Linear Representations of Finite Groups}, Graduate Texts in Mathematics
+\textbf{42}, Springer, New York, 1977.
+
+\bibitem{Tutte47}
+W.~T.~Tutte, A family of cubical graphs, \emph{Proc. Cambridge Philos. Soc.} \textbf{43}
+(1947), 459--474.
+
+\bibitem{Zaslavsky82}
+T.~Zaslavsky, Signed graphs, \emph{Discrete Appl. Math.} \textbf{4} (1982), 47--74.
+
+\end{thebibliography}
+
+\end{document}
