@@ -1,0 +1,2629 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,hyperref}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{2em}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\Wmin}{W_{\min}}
+\newcommand{\T}{\mathsf{T}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Mid}{mid}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\PAV}{PAV}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\charac}{char}
+\DeclareMathOperator{\bitlen}{bitlength}
+
+\title{Characteristic-2 Weighted Flag Spectral Gaps on $M_3(\mathbb{F}_3)$,\\
+Exact Minimum Binary Left-Inverse Weight $W_{\min}(B_3 \bmod 2) = 21$,\\
+and Pool-Adjacent-Violators Rigidity}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assign to every matrix $x\in M_3(\F_q)$ a real-weighted flag $X_x$ in a fixed
+finite-dimensional vector space over a field $K$, and measure flags by the
+Euclidean building distance. Let $M_j$ be the mean squared distance over ordered
+pairs $(x,y)$ with $\rk(x-y)=j$. The quadrangle inequality gives $M_3\le 3M_1$
+for every such placement, and equality is exactly what an isometric copy of the
+metric $\sqrt{\rk(x-y)}$ would require. We prove the following.
+(i)~For every prime power $q\ge 3$ the Gram matrix $B_q^{\T}B_q$ of the incidence
+matrix between frames and rank-one idempotents of $M_3(\F_q)$ has exactly the six
+eigenvalues $q(\sqrt q\mp1)^2/2$, $q(q-1)/2$, $(q^2+q+2)/2$, $q(q+3)/2$ and
+$3q(q+1)/2$ (five for $q=2$), so $B_q$ has full column rank over $\Q$.
+(ii)~A frame-rigidity theorem: $M_3<3M_1$ for every nonconstant placement as soon
+as $B_q$ has full column rank over the prime field of $K$. This holds for all $q$
+in characteristic $0$, and for $q\in\{2,3,4\}$ the strict inequality holds for all
+nonconstant placements if and only if $\charac K\nmid q$. In particular it holds
+for every characteristic-two placement on $M_3(\F_3)$, with any number of levels,
+any dimensions and any cross-level weights.
+(iii)~The minimum weight of a row of a binary left inverse of $B_3$ is exactly~$21$.
+(iv)~Explicit gaps $3M_1-M_3\ge e\,M_1$ in characteristic two: $e>10^{-15}$ for
+weights in $\{0,\tfrac12,1\}$, $e>2.61\cdot 10^{-44}$ uniformly over all three-level
+weight sets $\{0,a,1\}$, and $e>10^{-11}(2k-1)^{-1}(k-1)^{-16}$ for $k$ equally
+spaced levels. The last bound is polynomial in $k$.
+We also give an exact Hermitian-unital model in $\mathrm{PG}(2,4)$ with a
+hitting-set lower bound, the chart ratio $702/253$, a pool-adjacent-violators
+single-site rigidity theorem, two characteristic separations for tensor powers
+over $\F_3$, and three exact barriers for atomless extensions. Every finite
+computation is checked by an accompanying exact verification script that uses no
+floating-point arithmetic.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Setting}
+
+Throughout, $K$ is a field and $V$ is a finite-dimensional $K$-vector space. A
+\emph{weighted flag} on $V$ is a chain of subspaces carrying real weights; we
+write it as the non-increasing family of threshold subspaces $X_{\ge a}$
+($a\in\R$), see Definition~\ref{def:flag}. Two weighted flags always admit a common
+adapted basis (Lemma~\ref{lem:common-basis}), and the distance $d(X,Y)$ is the
+Euclidean distance between their weight vectors in such a basis. For weights in
+a fixed simplex this is the metric of the Euclidean building of $\mathrm{GL}(V)$;
+we allow arbitrary real weights throughout \cite{AB,BH}.
+
+A \emph{placement} of $M_3(\F_q)$ over $K$ is a map $x\mapsto X_x$ from
+$M_3(\F_q)$ to the weighted flags on a common space $V$. Its \emph{moments} are
+\[
+  M_j=\operatorname*{mean}\bigl\{d(X_x,X_y)^2 : (x,y)\in M_3(\F_q)^2,\ \rk(x-y)=j\bigr\},
+  \qquad j=1,2,3 .
+\]
+The quadrangle inequality for weighted flags implies $M_2\le 2M_1$ and $M_3\le
+M_1+M_2\le 3M_1$ (Corollary~\ref{cor:basic}). Equality $M_3=3M_1$ is what an
+isometric realization of the metric $\sqrt{\rk(x-y)}$ (up to scale) would force,
+and it does occur when $\charac K$ divides $q$ (Example~\ref{ex:graph}). This
+paper studies when the inequality is strict and how large the gap $3M_1-M_3$ is
+relative to $M_1$, uniformly in the dimension of $V$ and in the shape of the
+flags. Our main interest is characteristic two and $q=3$.
+
+The key combinatorial object is the frame-incidence matrix. A \emph{frame} is an
+unordered triple of rank-one idempotents of $M_3(\F_q)$ with pairwise products
+zero; its members sum to the identity. Let $B_q$ be the $0/1$ matrix whose rows
+are indexed by frames and whose columns are indexed by rank-one idempotents.
+For $q=3$ it has size $234\times 117$.
+
+\subsection{Main results}
+
+\begin{maintheorem}[Spectrum; Theorem~\ref{thm:spectrum}]\label{mt:spectrum}
+For every prime power $q\ge 3$ the matrix $G_q=B_q^{\T}B_q$ has exactly the six
+distinct eigenvalues
+\[
+ \tfrac{q(\sqrt q-1)^2}{2},\quad \tfrac{q(q-1)}{2},\quad
+ \tfrac{q^2+q+2}{2},\quad \tfrac{q(q+3)}{2},\quad
+ \tfrac{q(\sqrt q+1)^2}{2},\quad \tfrac{3q(q+1)}{2},
+\]
+and $G_2$ has exactly the five eigenvalues $3-2\sqrt2,1,4,9,3+2\sqrt2$. In
+particular $\lambda_{\min}(G_q)=q(\sqrt q-1)^2/2>0$ and $B_q$ has full column rank
+over $\Q$ for every $q$.
+\end{maintheorem}
+
+\begin{maintheorem}[Frame rigidity; Theorem~\ref{thm:rigidity}]\label{mt:rigidity}
+Let $q$ be a prime power and $K$ a field such that $B_q$ has full column rank over
+the prime field of $K$. Then every nonconstant placement of $M_3(\F_q)$ by
+weighted flags over $K$ satisfies $M_3<3M_1$. There is no restriction on the
+dimension, on the number of levels, or on the weights, which may differ from
+site to site. Consequently:
+\begin{enumerate}[label=(\alph*),nosep]
+\item if $\charac K=0$, then $M_3<3M_1$ for all $q$ and all nonconstant placements;
+\item for $q\in\{2,3,4\}$, $M_3<3M_1$ holds for all nonconstant placements over $K$
+if and only if $\charac K\nmid q$;
+\item in particular every nonconstant characteristic-two placement of $M_3(\F_3)$
+satisfies $M_3<3M_1$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Exact minimum weight; Theorem~\ref{thm:wmin}]\label{mt:wmin}
+Over $\F_2$ the matrix $B_3$ has full column rank $117$. For every rank-one
+idempotent $P$, the minimum Hamming weight of a vector $y\in\F_2^{234}$ with
+$B_3^{\T}y=e_P$ is exactly $21$. Hence $B_3$ has a $117\times 234$ binary left
+inverse all of whose rows have weight $21$, and no binary left inverse has a row
+of weight below $21$: $\Wmin(B_3\bmod 2)=21$.
+\end{maintheorem}
+
+\begin{maintheorem}[Quantitative gaps; Section~\ref{sec:quant}]\label{mt:quant}
+Let $K$ have characteristic two and consider placements of $M_3(\F_3)$ by weighted
+flags over $K$ whose weights all lie in a set $L$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $L=\{0,\tfrac12,1\}$ then $3M_1-M_3\ge q_{1/2}M_1$ with
+$q_{1/2}>6.74\cdot 10^{-15}>10^{-15}$.
+\item If $L=\{0,a,1\}$ with $0<a<1$ arbitrary, then $3M_1-M_3\ge e_3M_1$ with a
+constant $e_3>2.61\cdot10^{-44}$ that does not depend on $a$.
+\item If $L=L_k=\{0,\frac1{k-1},\frac2{k-1},\dots,1\}$ with $k\ge2$, then
+$3M_1-M_3\ge e^{\mathrm{eq}}_kM_1$ with
+\[
+  e^{\mathrm{eq}}_k>\frac{1}{10^{11}\,(2k-1)\,(k-1)^{16}},
+  \qquad\text{so } e^{\mathrm{eq}}_k=\Omega(k^{-17}).
+\]
+\end{enumerate}
+The bounds do not depend on $K$, on $\dim V$, on the number of levels actually
+used at each site, or on the dimensions of the steps. Since a common affine change
+of all weights rescales all squared distances by the same factor, the statements
+apply verbatim to any weight set affinely equivalent to $L$.
+\end{maintheorem}
+
+The bound in~(c) is polynomial in $k$. It comes from the weight-$21$ inverse of
+Theorem~\ref{mt:wmin} together with an elimination schedule that removes one
+binary digit of the labels per round. A direct implementation that removes one
+label class per round and uses the trivial weight bound $234$ gives only bounds of
+the form $27379^{-k^3}$. The schedule needs $s(k)=\bitlen(3(k-1))$ rounds. A
+cruder version with $s(k)+1$ rounds still gives $\Omega(k^{-17})$, with the constant
+divided by $64$ (Remark~\ref{rem:s-plus-one}). Part~(b) needs a split of the
+middle weight $a$ into four ranges; the split is spelled out in
+Theorem~\ref{thm:three-level}.
+
+The remaining results are of a more structural nature.
+\begin{itemize}[nosep]
+\item \emph{A one-step ceiling} (Theorem~\ref{thm:levels}): for subspace
+placements in characteristic two on $M_3(\F_q)$, $q$ odd,
+$16M_1-4M_2-3M_3\ge0$ and $7M_3\le 20M_1$.
+\item \emph{Additive frame characters} (Section~\ref{sec:characters}): on a label
+window $[-M,M]$, the characteristic-two maps that are additive on zero-sum triples
+form a one-dimensional space spanned by parity. The second binary digit
+$\binom n2\bmod 2$ fails on exactly the triples with two odd entries.
+\item \emph{The Hermitian unital} (Section~\ref{sec:unital}): the unital
+$U(2)\cong\mathrm{AG}(2,3)$ of $\mathrm{PG}(2,4)$ gives a model of $\mathrm{PG}(2,3)$
+with $48$ of $52$ incidences. A hitting-set argument shows $270b+6f\ge702$ for
+every injective model with $b$ broken and $f$ false incidences. The model yields
+the rational test value $324112/349167$ and a $236$-site chart with ratio
+$702/253<20/7$.
+\item \emph{Pool-adjacent-violators rigidity} (Section~\ref{sec:pav}): in this
+model no single site can improve the natural quadratic test functional by
+passing to a multi-step flag. Among the $130$ two-step refinements none has
+strictly decreasing gains, and across all $2{,}730$ (site, complete flag) pairs
+no site beats its one-step flag.
+\item \emph{Tensor powers over $\F_3$} (Section~\ref{sec:tensor}): the Veronese
+matroid $M(V_{13})\subset\operatorname{Sym}^2(\F_3^3)$ has a non-Fano minor
+$F_7^-$. The inclusion $S_3\subseteq S_1+S_2$, which holds in characteristic two,
+fails on $\frac{15}{81}\approx18.52\%$ ($m=4$) and $\frac{88}{729}\approx12.07\%$ ($m=6$) of
+the ambient dimension.
+\item \emph{Three barriers} (Section~\ref{sec:barriers}) for atomless versions:
+a Steinhaus-type rigidity of measurable frame characters, an oblique-sum
+explosion in characteristic zero, and a quotient washout governed by the
+Brownian-bridge kernel $\min(u,v)-uv$.
+\end{itemize}
+
+\subsection{Conventions and verification}
+
+All proofs are given in full. Some statements are finite computations over
+explicitly described finite objects, such as ranks of explicit matrices over
+finite fields or exhaustive searches. Each of them is marked in the text and is
+re-derived from scratch by the accompanying script \texttt{verify.py}, which
+uses only the Python standard library. The script uses exact integer, rational
+and finite-field arithmetic, never uses floating point, and checks its own syntax
+tree for floating-point literals and operations before running. Section~\ref{sec:verify}
+lists what it checks. Every decimal number in this paper is a bound that the
+script checks exactly, an exact truncation, or a rounding marked by $\approx$, of a
+rational number that the script computes exactly.
+
+\section{Weighted flags and the quadrangle inequality}\label{sec:flags}
+
+\subsection{Weighted flags, pairings and distance}
+
+\begin{definition}\label{def:flag}
+A \emph{weighted flag} $X$ on $V$ is a family of subspaces $X_{\ge a}\subseteq V$,
+$a\in\R$, such that $X_{\ge a}\supseteq X_{\ge b}$ for $a\le b$, the family takes
+finitely many values, $X_{\ge a}=V$ for $a$ small and $X_{\ge a}=0$ for $a$ large,
+and $X_{\ge a}=\bigcap_{b<a}X_{\ge b}$. Its \emph{jumps} are the $a$ with
+$X_{\ge a}\ne X_{>a}:=\bigcup_{b>a}X_{\ge b}$. A basis $(e_i)$ of $V$ with real
+numbers $(x_i)$ is \emph{adapted} to $X$ if $X_{\ge a}=\operatorname{span}\{e_i :
+x_i\ge a\}$ for all $a$; then $(x_i)$ is the multiset of weights of $X$. For a
+subspace $U$ we write $1_U$ for the flag with weight $1$ on $U$ and $0$ on a
+complement ($(1_U)_{\ge a}=U$ for $0<a\le1$).
+\end{definition}
+
+\begin{lemma}[Common adapted basis]\label{lem:common-basis}
+Any two weighted flags $X,Y$ on $V$ have a common adapted basis.
+\end{lemma}
+
+\begin{proof}
+Let $b_1>\dots>b_s$ be the jumps of $Y$ and put $W_j=Y_{\ge b_j}$, so
+$0=W_0\subset W_1\subset\dots\subset W_s=V$. We construct inductively a basis of
+$W_j$ adapted to the flag $X\cap W_j$ (thresholds $X_{\ge a}\cap W_j$). Suppose
+this is done for $W_{j-1}$. The images $(X_{\ge a}\cap W_j+W_{j-1})/W_{j-1}$ form
+a flag on $W_j/W_{j-1}$. Choose a basis of $W_j/W_{j-1}$ adapted to it. Lift each
+basis vector whose weight is $a$ to a vector of $X_{\ge a}\cap W_j$. The old basis
+together with the lifts is a basis of $W_j$. For every $a$ the vectors of weight
+$\ge a$ lie in $X_{\ge a}\cap W_j$, and their number is
+$\dim(X_{\ge a}\cap W_{j-1})+\dim\bigl((X_{\ge a}\cap W_j+W_{j-1})/W_{j-1}\bigr)
+=\dim(X_{\ge a}\cap W_j)$. Being independent, they span $X_{\ge a}\cap W_j$. At
+the end the basis of $V$ is adapted to $X$. Each $W_j$ is spanned by the vectors
+added at stages $\le j$, which receive $Y$-weight $b_j$ at stage $j$; so the basis
+is adapted to $Y$ as well.
+\end{proof}
+
+\begin{definition}
+In a common adapted basis with weights $(x_i)$ for $X$ and $(y_i)$ for $Y$ put
+\[
+ [X,Y]=\sum_i x_iy_i,\qquad \|X\|^2=[X,X],\qquad
+ d(X,Y)^2=\sum_i(x_i-y_i)^2=\|X\|^2+\|Y\|^2-2[X,Y].
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:intrinsic}
+These quantities do not depend on the common basis. If all weights lie in $[0,1]$
+then
+\begin{equation}\label{eq:integral}
+ [X,Y]=\int_0^1\!\!\int_0^1\dim(X_{\ge s}\cap Y_{\ge t})\,ds\,dt,\qquad
+ \|X\|^2=\int_0^1 2s\,\dim X_{\ge s}\,ds .
+\end{equation}
+More generally, if $X$ has jumps $a_1<\dots<a_r$ and $Y$ has jumps $b_1<\dots<b_s$,
+put $\alpha_j=a_j-a_{j-1}>0$ and $\beta_l=b_l-b_{l-1}>0$. Then
+\begin{multline}\label{eq:increments}
+ [X,Y]=a_1b_1\dim V+a_1\sum_{l\ge2}\beta_l\dim Y_{\ge b_l}
+ +b_1\sum_{j\ge2}\alpha_j\dim X_{\ge a_j}\\
+ +\sum_{j,l\ge2}\alpha_j\beta_l\dim(X_{\ge a_j}\cap Y_{\ge b_l}).
+\end{multline}
+Moreover $d(X,Y)=0$ implies $X=Y$.
+\end{lemma}
+
+\begin{proof}
+In an adapted basis $X_{\ge a}\cap Y_{\ge b}$ is spanned by the basis vectors with
+$x_i\ge a$ and $y_i\ge b$, because both subspaces are coordinate subspaces. Hence
+$\#\{i:x_i=a,\,y_i=b\}$ equals the dimension of
+$(X_{\ge a}\cap Y_{\ge b})/\bigl((X_{>a}\cap Y_{\ge b})+(X_{\ge a}\cap Y_{>b})\bigr)$,
+which is intrinsic. All three quantities are functions of these multiplicities.
+Formula~\eqref{eq:increments} follows from $x_i=a_1+\sum_{j\ge2}\alpha_j[x_i\ge a_j]$
+and the analogous expansion of $y_i$. Formula~\eqref{eq:integral} follows from
+$x_iy_i=\int_0^1\int_0^1[x_i\ge s][y_i\ge t]\,ds\,dt$ and $x_i^2=\int_0^1 2s[x_i\ge s]\,ds$
+for $x_i,y_i\in[0,1]$. If $d(X,Y)=0$ then $x_i=y_i$ for all $i$, so all
+threshold subspaces coincide.
+\end{proof}
+
+Direct sums of flags on $V\oplus V'$ are defined thresholdwise, and squared
+distances add. Adding the same constant to all weights of two flags does not
+change their distance.
+
+\begin{lemma}[Duality]\label{lem:duality}
+For a weighted flag $X$ on $V$ with weights in $[0,1]$ define $X^\vee$ on $V^*$ by
+$(X^\vee)_{\ge t}=(X_{>1-t})^{\perp}$. In the dual basis of an adapted basis, $X^\vee$
+has weights $1-x_i$. Consequently $d(X^\vee,Y^\vee)=d(X,Y)$, and $X\mapsto X^\vee$
+maps flags with weights in $L$ to flags with weights in $1-L$. Moreover
+$s(A^\perp,B^\perp)=s(A,B)$ for subspaces, where
+$s(A,B)=\tfrac12(\dim A+\dim B)-\dim(A\cap B)$.
+\end{lemma}
+
+\begin{proof}
+$(X_{>1-t})^\perp$ is spanned by the dual vectors $e_i^*$ with $x_i\le1-t$, that is,
+with $1-x_i\ge t$. A common adapted basis of $X,Y$ gives a common adapted dual basis
+of $X^\vee,Y^\vee$ with weight pairs $(1-x_i,1-y_i)$. Finally
+$\dim(A^\perp\cap B^\perp)=n-\dim(A+B)$ gives
+$s(A^\perp,B^\perp)=\dim(A+B)-\tfrac12(\dim A+\dim B)=s(A,B)$.
+\end{proof}
+
+\subsection{Projection to an associated graded space}
+
+Let $H$ be a weighted flag on $V$. For each jump $h$ of $H$ let $V_h=H_{\ge h}/H_{>h}$,
+and for a flag $X$ let $(\pi_HX)_h$ be the flag on $V_h$ whose threshold at $a$ is the
+image of $X_{\ge a}\cap H_{\ge h}$. Let $\pi_HX=\bigoplus_h(\pi_HX)_h$ on
+$\gr_HV=\bigoplus_hV_h$.
+
+\begin{lemma}[Projection]\label{lem:projection}
+The map $\pi_H$ preserves the multiset of weights. In particular
+$\|\pi_HX\|=\|X\|$. Moreover $d(\pi_HX,\pi_HY)\le d(X,Y)$ for all $X,Y$. Equality
+holds if $H,X,Y$ have a common adapted basis. It also holds if every threshold subspace of $X$ is a
+threshold subspace of $H$ (we say that $X$ is a \emph{coarsening} of $H$), for
+every $Y$.
+\end{lemma}
+
+\begin{proof}
+For a subspace $W$ let $\gr_hW=(W\cap H_{\ge h}+H_{>h})/H_{>h}$. Then
+$\sum_h\dim\gr_hW=\dim W$. For $W=X_{\ge a}$ this shows that the threshold dimensions
+are preserved, hence the multiset of weights. For $W=X_{\ge a}\cap Y_{\ge b}$ we have
+$\gr_hW\subseteq(\pi_HX)_{h,\ge a}\cap(\pi_HY)_{h,\ge b}$, so
+$\sum_h\dim\bigl((\pi_HX)_{h,\ge a}\cap(\pi_HY)_{h,\ge b}\bigr)\ge\dim(X_{\ge a}\cap Y_{\ge b})$.
+In~\eqref{eq:increments} applied to $\pi_HX,\pi_HY$ (which have the same jumps as
+$X,Y$), the terms with at most one threshold subspace are unchanged, and each term
+with two has a positive coefficient and a dimension that can only increase. Hence
+$[\pi_HX,\pi_HY]\ge[X,Y]$ and $d(\pi_HX,\pi_HY)\le d(X,Y)$. If $H,X,Y$ share an
+adapted basis, all subspaces involved are coordinate subspaces and the inclusions
+are equalities. If $X$ is a coarsening of $H$, any common adapted basis of $H$ and
+$Y$ is adapted to $X$, and we are in the first case.
+\end{proof}
+
+\subsection{Midpoints and the quadrangle inequality}
+
+For $X,W$ with a common adapted basis $(e_i;x_i,w_i)$, the \emph{midpoint}
+$\Mid(X,W)$ is the flag with weights $(x_i+w_i)/2$ in that basis. It is intrinsic,
+since $\Mid(X,W)_{\ge t}=\sum_{(a+b)/2\ge t}X_{\ge a}\cap W_{\ge b}$.
+
+\begin{lemma}[Midpoint inequality]\label{lem:midpoint}
+For $D=\Mid(X,W)$ and every weighted flag $Y$,
+\[
+ d(D,Y)^2\le\tfrac12d(X,Y)^2+\tfrac12d(W,Y)^2-\tfrac14d(X,W)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Order a common adapted basis of $X,W$ by non-increasing $(x_i+w_i)/2$ and let $H$ be
+the complete flag of its initial segments. Then $X,W,H$ share an adapted basis, and
+$D$ is a coarsening of $H$. By Lemma~\ref{lem:projection}, $\pi_H$ preserves
+$d(X,W)$ and $d(D,Y)$, and does not increase $d(X,Y)$ or $d(W,Y)$. All blocks of
+$\gr_HV$ are one-dimensional, so flags on $\gr_HV$ are vectors in $\R^n$ with the
+Euclidean distance, and $\pi_HD=\frac12(\pi_HX+\pi_HW)$. The Euclidean identity
+$|m-y|^2=\frac12|x-y|^2+\frac12|w-y|^2-\frac14|x-w|^2$ for $m=\frac12(x+w)$ finishes
+the proof.
+\end{proof}
+
+\begin{corollary}[Quadrangle inequality]\label{cor:quadrangle}
+For weighted flags $X,W,Y,Z$ let
+\[
+\cQ(X,W;Y,Z)=d(X,Y)^2+d(X,Z)^2+d(W,Y)^2+d(W,Z)^2-d(X,W)^2-d(Y,Z)^2 .
+\]
+Then $\cQ(X,W;Y,Z)\ge 4\,d(\Mid(X,W),\Mid(Y,Z))^2\ge0$. The metric $d$ satisfies the
+triangle inequality.
+\end{corollary}
+
+\begin{proof}
+Let $D=\Mid(X,W)$ and $D'=\Mid(Y,Z)$. Lemma~\ref{lem:midpoint} applied to the pair
+$(Y,Z)$ and the flag $D$ gives
+$d(D',D)^2\le\frac12d(Y,D)^2+\frac12d(Z,D)^2-\frac14d(Y,Z)^2$. Apply the lemma to
+$d(Y,D)^2$ and $d(Z,D)^2$ and add; this gives $4d(D,D')^2\le\cQ$. For the triangle
+inequality take a complete flag $H$ from a common adapted basis of $X,Z$. Then
+$d(X,Z)=d(\pi_HX,\pi_HZ)\le d(\pi_HX,\pi_HY)+d(\pi_HY,\pi_HZ)\le d(X,Y)+d(Y,Z)$ by
+the Euclidean triangle inequality and Lemma~\ref{lem:projection}.
+\end{proof}
+
+The inequality $\cQ\ge0$ is the quadrilateral inequality. It holds in every CAT(0)
+space and characterizes CAT(0) spaces among geodesic metric spaces~\cite{BN}. The
+proof above is direct and gives the stronger bound $4d(\Mid,\Mid)^2$.
+
+\subsection{Placements, symmetrization and frame cubes}
+
+Let $\cA$ be the group of maps $x\mapsto UxV+C$ of $M_3(\F_q)$ with
+$U,V\in\mathrm{GL}_3(\F_q)$ and $C\in M_3(\F_q)$. It preserves $\rk(x-y)$, and row
+and column reduction show that it acts transitively on the ordered pairs of each
+rank.
+
+\begin{lemma}[Symmetrization]\label{lem:symmetrize}
+For a placement $X$ over $K$ on $V$, the placement $X^{\cA}:x\mapsto\bigoplus_{g\in\cA}
+X_{g(x)}$ on $V^{\oplus\cA}$ satisfies $d(X^{\cA}_x,X^{\cA}_y)^2=|\cA|\,M_{\rk(x-y)}$. It
+uses the same field and the same weights, and its moments are $|\cA|$ times those
+of $X$.
+\end{lemma}
+
+\begin{proof}
+$d(X^{\cA}_x,X^{\cA}_y)^2=\sum_gd(X_{gx},X_{gy})^2$. As $g$ runs over $\cA$, the pair
+$(gx,gy)$ runs over the ordered pairs of rank $j=\rk(x-y)$, each equally often.
+\end{proof}
+
+A placement is \emph{rank-homogeneous} if $d(X_x,X_y)^2=M_{\rk(x-y)}$ for all $x,y$.
+After rescaling by $|\cA|^{-1}$ the symmetrized placement is rank-homogeneous. All
+ratios between moments are unchanged.
+
+A \emph{frame} is an unordered triple $\{P,Q,R\}$ of rank-one idempotents of
+$M_3(\F_q)$ with all six products $PQ,QP,\dots$ equal to zero. Then $P+Q+R$ is an
+idempotent of rank three, so $P+Q+R=I$. In a basis of the images of $P,Q,R$ the three
+are the diagonal matrix units. The \emph{frame cube} at $T\in M_3(\F_q)$ consists of
+the eight points $v_S=T+\sum_{X\in S}X$, $S\subseteq\{P,Q,R\}$. Then
+$v_S-v_{S'}$ is diagonal in that basis with $|S\triangle S'|$ entries $\pm1$, so
+\begin{equation}\label{eq:hamming}
+ \rk(v_S-v_{S'})=|S\triangle S'| .
+\end{equation}
+The cube has $12$ edges (rank $1$), $12$ face diagonals (rank $2$) and $4$ body
+diagonals (rank $3$). Its \emph{face quadrangles} are the six faces, with the face
+diagonals as diagonals. Its \emph{body quadrangles} are the six quadrangles
+$(A,A';B,B')$ formed by two of the four antipodal pairs, with the body diagonals
+$AA',BB'$ as diagonals. The four sides of a body quadrangle are two edges and two
+face diagonals.
+
+\begin{corollary}\label{cor:basic}
+Every placement satisfies $M_2\le2M_1$ and $M_3\le M_1+M_2\le3M_1$. For a
+rank-homogeneous placement, every face quadrangle has defect $\delta_F=4M_1-2M_2$
+and every body quadrangle has defect $\delta_B=2M_1+2M_2-2M_3$, and
+\begin{equation}\label{eq:defects}
+ \delta_F+\delta_B=2\delta,\qquad \delta:=3M_1-M_3,\qquad 0\le\delta_F,\delta_B\le2\delta .
+\end{equation}
+For any frame cube the sum of the defects of its twelve quadrangles equals
+\[
+ 3\sum_{\text{edges}}d^2-3\sum_{\text{body diagonals}}d^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:symmetrize} we may assume rank-homogeneity, and then the defect
+values follow from~\eqref{eq:hamming}. They are nonnegative by
+Corollary~\ref{cor:quadrangle}, which gives the inequalities. For the last
+identity, each edge is a side of two faces and of one body quadrangle. Each face
+diagonal is a diagonal of one face and a side of one body quadrangle. Each body
+diagonal is a diagonal of three body quadrangles.
+\end{proof}
+
+Finally, the graph on $M_3(\F_q)$ with rank-one edges is connected: one can change
+one entry at a time. Hence a placement with $M_1=0$ is constant.
+
+\begin{example}[Equality when $\charac K\mid q$]\label{ex:graph}
+Let $\charac K=p$ with $q=p^e$. For $x\in M_3(\F_q)$ let $U_x=\{(v,xv):v\in\F_q^3\}
+\subseteq\F_q^6$, regarded as an $\F_p$-subspace of dimension $3e$, and extend
+scalars to $K$. Then $U_x\cap U_y\cong\ker(x-y)$, so
+$d(1_{U_x},1_{U_y})^2=\dim U_x+\dim U_y-2\dim(U_x\cap U_y)=2e\,\rk(x-y)$. Hence
+$M_j=2ej$ and $M_3=3M_1$ for a nonconstant placement by one-step flags.
+\end{example}
+
+\section{Frame incidence matrices and the spectrum of \texorpdfstring{$B_q^{\T}B_q$}{BqT Bq}}\label{sec:spectrum}
+
+\subsection{Rank-one idempotents and frames}
+
+Points of $\mathrm{PG}(2,q)$ are the lines $\langle v\rangle\subseteq\F_q^3$; a line
+$\ell$ of $\mathrm{PG}(2,q)$ is described by a normal vector $w$, $\ell=\{u:w^{\T}u=0\}$.
+A rank-one idempotent $P$ is determined by its image $\langle v\rangle$ and its kernel
+$\ell$, with $v\notin\ell$, and then $P=vw^{\T}/(w^{\T}v)$. Thus the rank-one idempotents
+correspond to the \emph{anti-flags} $(v,\ell)$, $v\notin\ell$; there are
+$n_q=(q^2+q+1)q^2$ of them. For $P=(v,\ell)$ and $P'=(v',\ell')$ we have $PP'=0$ iff
+$v'\in\ell$, and $P'P=0$ iff $v\in\ell'$. We write $P\perp P'$ if both hold.
+
+\begin{lemma}\label{lem:frames}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Each rank-one idempotent is orthogonal to exactly $q(q+1)$ others.
+\item If $P\perp P'$, there is exactly one $R$ such that $\{P,P',R\}$ is a frame.
+\item Each $P$ lies in exactly $d:=q(q+1)/2$ frames, and two different frames
+through $P$ have only $P$ in common. There are $n_qd/3=(q^2+q+1)q^3(q+1)/6$ frames.
+\item $G_q:=B_q^{\T}B_q=dI+A_q$, where $A_q$ is the adjacency matrix of the
+orthogonality graph.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $P=(v,\ell)$ choose $v'\in\ell$ ($q+1$ ways) and then a line $\ell'\ni v$ with
+$v'\notin\ell'$, i.e.\ a line through $v$ other than $vv'$ ($q$ ways).
+(b) A third member $R=(v'',\ell'')$ must satisfy $v''\in\ell\cap\ell'$ and
+$v,v'\in\ell''$. Here $\ell\ne\ell'$ (as $v\in\ell'\setminus\ell$) and $v\ne v'$, so
+$v''$ and $\ell''=vv'$ are unique. If $v''\in vv'$, then $v''\ne v'$ (as $v'\notin\ell'$)
+and $v',v''\in\ell$ would force $vv'=\ell\ni v$, which is impossible. So $R$ is an
+idempotent, and it is orthogonal to $P$ and $P'$.
+(c) A frame through $P$ consists of $P$ and two orthogonal neighbours of $P$, and
+by~(b) each neighbour determines the frame.
+(d) The entry $(P,P')$ of $B^{\T}B$ counts the frames containing $P$ and $P'$.
+\end{proof}
+
+\subsection{Six classes relative to a base point}
+
+Write vectors of $\F_q^3$ as $(t,x)$ with $t\in\F_q$ and $x\in\F_q^2$, and fix
+$P_0=(v_0,\ell_0)$ with $v_0=(1,0)$ and normal $(1,0)$, so $P_0=E_{11}$. A point
+$v\notin\ell_0$ has a unique representative $(1,x)$, and a line $\ell\not\ni v_0$
+has a unique normal $(1,y)$. Points on $\ell_0$ are $(0,\bar x)$ and lines through
+$v_0$ have normals $(0,\bar y)$, both up to scalars. Let
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. Then $x^{\T}Jx=0$,
+$(Ja)^{\T}(Jb)=a^{\T}b$, and $\{u:u^{\T}x=0\}=\F_q\,Jx$ for $x\ne0$.
+
+\begin{definition}\label{def:classes}
+For an anti-flag $P=(v,\ell)$ let $\alpha=[v\in\ell_0]$ and $\beta=[v_0\in\ell]$. The
+classes relative to $P_0$ are: $C_0=\{P_0\}$; $C_1$, where exactly one of
+$v=v_0$, $\ell=\ell_0$ holds; and, when $v\ne v_0$ and $\ell\ne\ell_0$: $C_2$ if
+$\alpha=\beta=1$, and $C_3$ if exactly one of $\alpha,\beta$ is $1$. If
+$\alpha=\beta=0$ then $v=(1,x)$, $\ell=(1,y)^\perp$ with $x,y\ne0$, and
+$c(P):=y^{\T}x\ne-1$ because $v\notin\ell$. In that case $P\in C_4$ if $c(P)=0$, and
+$P\in C_5$ otherwise. For $\gamma\in\F_q\setminus\{0,-1\}$ let
+$O_\gamma=\{P\in C_5:c(P)=\gamma\}$.
+\end{definition}
+
+Geometrically, $C_4$ consists of the anti-flags with $\alpha=\beta=0$ for which the
+three lines $vv_0$, $\ell$, $\ell_0$ are concurrent; indeed $vv_0\cap\ell_0=(0,x)$
+lies on $\ell$ exactly when $y^{\T}x=0$.
+
+\begin{lemma}\label{lem:orbits}
+Let $H$ be the group generated by conjugation by the matrices
+$\operatorname{diag}(a,A)$ ($a\in\F_q^\times$, $A\in\mathrm{GL}_2(\F_q)$) and by the
+transpose $P\mapsto P^{\T}$. Then $H$ fixes $P_0$, preserves orthogonality, frames,
+each class and each $O_\gamma$, and acts transitively on $C_1,C_2,C_3,C_4$ and on
+each $O_\gamma$. The sizes are
+\begin{gather*}
+|C_1|=2(q^2-1),\quad |C_2|=q(q+1),\quad |C_3|=2q(q^2-1),\\
+|C_4|=(q-1)(q^2-1),\quad |O_\gamma|=q(q^2-1),\quad |C_5|=q(q-2)(q^2-1).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Conjugation by $g$ maps $(v,w)\mapsto(gv,g^{-\T}w)$ and preserves orthogonality.
+For $g=\operatorname{diag}(a,A)$ this is $(1,x)\mapsto(1,a^{-1}Ax)$ and
+$(1,y)\mapsto(1,aA^{-\T}y)$ up to scalars, so $c$ is invariant. Points
+$(0,\bar x)$ go to $(0,A\bar x)$ and normals $(0,\bar y)$ go to $(0,A^{-\T}\bar y)$.
+The transpose maps $vw^{\T}/(w^{\T}v)$ to $wv^{\T}/(v^{\T}w)$, that is $(v,w)\mapsto(w,v)$.
+It swaps $\alpha$ and $\beta$, preserves $c$ and orthogonality, and fixes $P_0$.
+
+Transitivity on $O_\gamma$ for every $\gamma\ne-1$ (including $\gamma=0$, i.e.\
+$C_4$): given $x,y,x',y'\ne0$ with $y^{\T}x=y'^{\T}x'=\gamma$, we find
+$A\in\mathrm{GL}_2(\F_q)$ with $Ax=x'$ and $y'^{\T}A=y^{\T}$. If $\gamma\ne0$, pick
+$u\ne0$ with $y^{\T}u=0$ (then $u\notin\langle x\rangle$) and similarly $u'$ for $y'$,
+and let $A$ map $x\mapsto x'$, $u\mapsto u'$. If $\gamma=0$, pick $u,u'$ with
+$y^{\T}u=y'^{\T}u'=1$ instead. In both cases $y'^{\T}A$ and $y^{\T}$ agree on the basis
+$x,u$. For $C_2=\{((0,\bar x),(0,\bar y)):\bar y^{\T}\bar x\ne0\}$, rescale to
+$\bar y^{\T}\bar x=1$ and argue as for $\gamma=1$. The half
+$\{((0,\bar x),(1,y))\}$ of $C_3$ is handled in the same way after rescaling
+$y^{\T}\bar x=1$, and the other half is its image under the transpose. The half
+$\{(v_0,(1,y)^\perp):y\ne0\}$ of $C_1$ is an orbit of $A\mapsto A^{-\T}$, and the
+other half is its transpose. The sizes follow by counting the parameters $x,y$
+($q^2-1$ choices for a nonzero vector, $q$ solutions of a nonzero linear equation,
+$q+1$ projective points).
+\end{proof}
+
+\begin{lemma}[Neighbour counts]\label{lem:counts}
+For $P\in C_a$ let $N_b(P)$ be the number of $P'\in C_b$ with $P'\perp P$. Then
+$N_b(P)$ depends only on $a$, and the matrix $Q(q)=dI+(N_b)_{a,b}$ is
+\[
+Q(q)=\begin{pmatrix}
+d&0&q(q+1)&0&0&0\\
+0&d&q&q^2&0&0\\
+1&2(q-1)&d+1&2(q-1)&0&(q-1)(q-2)\\
+0&q&1&d+2q-2&q-1&(q-1)(q-2)\\
+0&0&0&2q&d+q&q(q-2)\\
+0&0&1&2(q-1)&q-1&d+q^2-2q+2
+\end{pmatrix}.
+\]
+Moreover, the number $N_\gamma(P)$ of neighbours in $O_\gamma$ equals $0,0,q-1,q-1,q$ for
+$P$ in $C_0,\dots,C_4$, independently of $\gamma$, and equals $(q-1)+q[\gamma=1/c]$
+for $P\in O_c$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:orbits} we may count for one representative of each class. Write
+the unknown neighbour as $P'=(v',w')$ with $v'=(s,x')$ and $w'=(t,y')$, where
+$s,t\in\{0,1\}$ after normalization. Orthogonality is $w^{\T}v'=0=w'^{\T}v$.
+
+\emph{$C_0$}, $P=P_0$. The conditions are $s=t=0$, which describe exactly $C_2$.
+
+\emph{$C_1$}, $P=(v_0,(1,y)^\perp)$ with $y\ne0$. The conditions are $s+y^{\T}x'=0$ and
+$t=0$. If $s=0$, then $\bar x'\in\langle Jy\rangle$ is unique and $\bar y'$ is any of the $q$
+projective normals with $\bar y'^{\T}\bar x'\ne0$; these $q$ anti-flags lie in $C_2$.
+If $s=1$, then $x'$ runs over the $q$ solutions of $y^{\T}x'=-1$ and $\bar y'$ over the $q$
+normals with $\bar y'^{\T}x'\ne0$; these $q^2$ anti-flags have $\alpha=0,\beta=1$ and lie in $C_3$.
+
+\emph{$C_2$}, $P=((0,\bar x),(0,\bar y))$ with $\bar y^{\T}\bar x=1$. The conditions are
+$x'\in\langle J\bar y\rangle$ and $y'\in\langle J\bar x\rangle$. For $s=t=0$ we get the
+single anti-flag $((0,J\bar y),(0,J\bar x))\in C_2$, since $(J\bar x)^{\T}J\bar y=1$.
+For $(s,t)=(0,1)$ we get $y'=\theta J\bar x$ with $\theta\ne0$ (anti-flag condition),
+giving $q-1$ elements of $C_3$; the case $(1,0)$ is symmetric. For $s=t=1$ write
+$x'=\sigma J\bar y$ and $y'=\theta J\bar x$, so $c(P')=\sigma\theta$. The pair
+$\sigma=\theta=0$ gives $P_0$. Pairs with exactly one of $\sigma,\theta$ zero give the
+$2(q-1)$ elements of $C_1$. Pairs with $\sigma\theta=\gamma\notin\{0,-1\}$ give $q-1$
+elements of each $O_\gamma$, and $\sigma\theta=-1$ is excluded.
+
+\emph{$C_3$}, $P=((0,\bar x),(1,y))$ with $y^{\T}\bar x=1$. The conditions are
+$s+y^{\T}x'=0$ and $y'\in\langle J\bar x\rangle$. If $s=0$ then $\bar x'\propto Jy$; with
+$t=0$ this gives one element of $C_2$, and with $t=1$, $y'=\theta J\bar x$,
+$\theta\ne0$, it gives $q-1$ elements of $C_3$. If $s=1$ then
+$x'=-\bar x+\rho Jy$ with $\rho\in\F_q$. With $t=0$ the anti-flag condition reads
+$\rho\ne0$, giving $q-1$ elements of $C_3$. With $t=1$ and $y'=\theta J\bar x$:
+$\theta=0$ gives $q$ elements of $C_1$, and for $\theta\ne0$ we get
+$c(P')=\theta\rho$. So $\rho=0$ gives $q-1$ elements of $C_4$, and
+$\theta\rho=\gamma\notin\{0,-1\}$ gives $q-1$ elements of $O_\gamma$. Finally $P_0$ is
+not a neighbour.
+
+\emph{$C_4$}, $P=((1,f_1),(1,f_2))$ with $f_1=(1,0)$, $f_2=(0,1)$. The conditions are
+$s+x'_2=0$ and $t+y'_1=0$. For $s=t=0$, $\bar x'\propto f_1$ and $\bar y'\propto f_2$
+violate the anti-flag condition. For $(s,t)=(0,1)$, $\bar x'\propto f_1$ and
+$y'=(-1,\theta)$ give $q$ elements of $C_3$; similarly for $(1,0)$. For $s=t=1$,
+$x'=(\rho,-1)$ and $y'=(-1,\theta)$ give $c(P')=-\rho-\theta$. That is $q$ elements
+of $C_4$ and $q$ elements of each $O_\gamma$.
+
+\emph{$O_c$}, $P=((1,f_1),(1,cf_1))$. The conditions are $s+cx'_1=0$ and $t+y'_1=0$.
+For $s=t=0$ we get the single element $((0,f_2),(0,f_2))\in C_2$. For $(s,t)=(0,1)$,
+$\bar x'\propto f_2$ and $y'=(-1,\theta)$ with $\theta\ne0$ give $q-1$ elements of
+$C_3$; similarly for $(1,0)$. For $s=t=1$, $x'=(-1/c,\rho)$ and $y'=(-1,\theta)$ give
+$c(P')=1/c+\rho\theta$. Hence $\rho\theta=-1/c$ gives $q-1$ elements of $C_4$. The
+equation $\rho\theta=\gamma-1/c$ has $2q-1$ solutions if $\gamma=1/c$ and $q-1$
+otherwise. Here $1/c\notin\{0,-1\}$. Neither $C_0$ nor $C_1$ is reached.
+\end{proof}
+
+\subsection{The spectrum}
+
+\begin{theorem}\label{thm:spectrum}
+For every prime power $q$,
+\begin{multline}\label{eq:charpoly}
+ \det\bigl(xI-Q(q)\bigr)=\Bigl(x-\tfrac{q(q-1)}2\Bigr)\Bigl(x-\tfrac{q^2+q+2}2\Bigr)
+ \Bigl(x-\tfrac{q(q+3)}2\Bigr)\Bigl(x-\tfrac{3q(q+1)}2\Bigr)\\
+ \cdot\Bigl(x^2-q(q+1)x+\bigl(\tfrac{q(q-1)}2\bigr)^2\Bigr).
+\end{multline}
+For $q\ge3$ the spectrum of $G_q$ is exactly the set of the six distinct roots
+\[
+\tfrac{q(\sqrt q-1)^2}2<\tfrac{q(q-1)}2<\tfrac{q^2+q+2}2<\tfrac{q(q+3)}2
+<\tfrac{q(\sqrt q+1)^2}2<\tfrac{3q(q+1)}2 .
+\]
+For $q=2$ the spectrum is $\{3-2\sqrt2,1,4,9,3+2\sqrt2\}$. In particular $G_q$ is
+positive definite and $B_q$ has full column rank over $\Q$ for every $q$.
+Equivalently, the orthogonality graph has eigenvalues $q(q+1)$, $\pm q\sqrt q$, $q$,
+$1$ and $-q$ (without $q$ when $q=2$).
+\end{theorem}
+
+\begin{proof}
+\emph{Reduction to invariant functions.} Let $\mathfrak G$ be the group generated by
+all conjugations and the transpose; it acts transitively on anti-flags and commutes
+with $G_q$. Let $f$ be an eigenvector of $G_q$. Choose $\sigma\in\mathfrak G$ with
+$(\sigma f)(P_0)\ne0$ and put $\bar f=\sum_{h\in H}h\cdot(\sigma f)$. Then $\bar f$
+is an $H$-invariant eigenvector with the same eigenvalue, and
+$\bar f(P_0)=|H|(\sigma f)(P_0)\ne0$. Hence every eigenvalue of $G_q$ is an
+eigenvalue of its restriction to the space $\mathcal W$ of $H$-invariant
+functions. By Lemma~\ref{lem:orbits}, $\mathcal W$ is spanned by the indicators of
+$C_0,\dots,C_4$ and of the $O_\gamma$.
+
+\emph{Decomposition.} Let $\mathcal W_6$ be spanned by $1_{C_0},\dots,1_{C_5}$, and
+let $\mathcal W'=\{\sum_\gamma f_\gamma1_{O_\gamma}:\sum_\gamma f_\gamma=0\}$, so
+$\mathcal W=\mathcal W_6\oplus\mathcal W'$. By Lemma~\ref{lem:counts},
+$G_q\sum_bu_b1_{C_b}=\sum_a(Q(q)u)_a1_{C_a}$. In other words, $C_0,\dots,C_5$ is an
+equitable partition for $G_q$ with quotient matrix $Q(q)$~\cite{GR,BrHa}. So
+$\mathcal W_6$ is invariant, $G_q$ acts on it by $Q(q)$, and every root of
+$\det(xI-Q(q))$ is an eigenvalue of $G_q$.
+For $f\in\mathcal W'$ and $P\in C_a$ with $a\le4$, we get
+$(G_qf)(P)=N_\gamma(P)\sum_\gamma f_\gamma=0$. For $P\in O_c$ we get
+$(G_qf)(P)=df_c+(q-1)\sum_\gamma f_\gamma+qf_{1/c}=df_c+qf_{1/c}$. Thus $G_q$ acts
+on $\mathcal W'$ as $d+q\iota$, where $\iota$ is the involution induced by
+$c\mapsto1/c$. Its eigenvalues lie in $\{d+q,d-q\}=\{q(q+3)/2,\,q(q-1)/2\}$, which
+are roots of~\eqref{eq:charpoly}. Hence the spectrum is the set of roots of
+$\det(xI-Q(q))$. For $q=2$ the class $C_5$ is empty and the same argument applies
+to the principal $5\times5$ submatrix.
+
+\emph{The identity~\eqref{eq:charpoly}.} After multiplying by $2^6$, both sides are
+polynomials in $(q,x)$, monic of degree $6$ in $x$, whose coefficients are
+polynomials in $q$ of degree at most $12$. The script checks the identity for all
+$q\in\{0,\dots,20\}$ and $x\in\{0,\dots,6\}$. For fixed $q$, two monic sextics
+agreeing at $7$ points are equal; then each coefficient, a polynomial in $q$ of
+degree at most $12$, agrees at $21$ points. This proves~\eqref{eq:charpoly}. The
+quadratic factor has discriminant $q^2(q+1)^2-q^2(q-1)^2=4q^3$, so its roots are
+$q(\sqrt q\pm1)^2/2$. The stated order is elementary for $q\ge3$; for instance
+$(\sqrt q-1)^2<q-1$ iff $\sqrt q>1$, and $q+3<(\sqrt q+1)^2$ iff $\sqrt q>1$. The script
+checks the five-factor identity
+$\det(xI-Q_5)=(x-1)(x-4)(x-9)(x^2-6x+1)$ for $q=2$ on $13$ values of $x$.
+\end{proof}
+
+\begin{remark}
+The script also enumerates the anti-flags and orthogonality graphs for
+$q=2$, $3$, $4$, $5$, $7$, $8$ and $9$. It confirms the class sizes, the equitability with the
+stated counts including the refined counts $N_\gamma$, and that the product of
+$G_q-\lambda$ over the listed eigenvalues annihilates $G_q$. Since $\mathfrak G$
+is transitive, it suffices to check the last point on the vector $e_{P_0}$.
+\end{remark}
+
+\subsection{Integral certificates and modular ranks}
+
+\begin{proposition}\label{prop:certificates}
+For $q=2,3,4$ there are integer vectors $y_q$ indexed by frames with
+\[
+ B_2^{\T}y_2=6\,e_{P_0},\qquad B_3^{\T}y_3=27\,e_{P_0},\qquad B_4^{\T}y_4=36\,e_{P_0}.
+\]
+Moreover $\rk_{\F_2}B_2=20$, $\rk_{\F_3}B_2=27$, $\rk_{\F_2}B_3=117$,
+$\rk_{\F_2}B_4=320$ and $\rk_{\F_3}B_4=335$. For $q\in\{2,4\}$ the kernel of $B_q$ over
+$\F_3$ is spanned by the all-ones vector $\mathbf 1$, and there is
+$z\in\F_3^{\text{frames}}$ with $B_q^{\T}z=0$ and $\sum_fz_f=1$.
+\end{proposition}
+
+\begin{proof}
+This is a finite computation, done by the script. The construction is as follows.
+Solve $Q(q)u=e_{C_0}$ over $\Q$, and let $x_0$ be the function equal to $u_b$ on
+$C_b$. By the proof of Theorem~\ref{thm:spectrum}, $G_qx_0=e_{P_0}$, so $y=Bx_0$
+satisfies $B^{\T}y=e_{P_0}$. Clearing denominators gives $B^{\T}(Dy)=De_{P_0}$ with
+$D=6,378,13860$ for $q=2,3,4$. Let $p$ be a prime that divides $D$ exactly once and
+is not $2$ or $3$ (for $q=3$ also $p=2$ is removed). Solve $B^{\T}v\equiv e_{P_0}
+\pmod p$ by elimination and write $B^{\T}v=e_{P_0}+pw$. For each $t\ne P_0$ let
+$x_t$ be the transport of $x_0$ by a conjugation sending $P_0$ to $t$, so that
+$G_qx_t=e_t$ and $DBx_t$ is integral. Then
+$y'=(D/p)v-\sum_{t\ne P_0}w_t\,DBx_t$ satisfies $B^{\T}y'=(D/p)(1+pw_{P_0})e_{P_0}$, and
+this multiple is prime to $p$. Combining such vectors by B\'ezout's identity
+reaches $6$, $27$ and $36$. Ranks and kernels are computed by exact elimination.
+For $q\in\{2,4\}$, $B_q\mathbf 1=3\cdot\mathbf 1\equiv0\pmod3$, so $\mathbf1$ spans the
+one-dimensional kernel over $\F_3$.
+\end{proof}
+
+\begin{corollary}\label{cor:fullrank}
+$B_q$ has full column rank over $\F_p$ in the following cases: $q=3$ and $p\ne3$;
+$q\in\{2,4\}$ and $p\ge5$. It does not have full column rank over $\F_2$ or $\F_3$
+when $q\in\{2,4\}$.
+\end{corollary}
+
+\begin{proof}
+Conjugation acts transitively on rank-one idempotents and permutes frames.
+Transporting $y_q$ gives $B_q^{\T}y_{q,t}=c_qe_t$ for every $t$. If $p\nmid c_q$, then
+$B_q^{\T}$ is surjective over $\F_p$, so $B_q$ is injective. The last claim is part
+of Proposition~\ref{prop:certificates}.
+\end{proof}
+
+\section{Frame rigidity: the strict inequality \texorpdfstring{$M_3<3M_1$}{M3 < 3M1}}\label{sec:rigidity}
+
+\subsection{Opposite pairs}
+
+\begin{definition}
+An \emph{opposite pair} on a space $W$ is a pair of flags $(Z,Z^*)$ with a common
+adapted basis in which the weights are $z_i$ and $-z_i$. Its \emph{canonical
+decomposition} is $W=\bigoplus_sE_s$ with $E_s=Z_{\ge s}\cap Z^*_{\ge-s}$, the span of
+the basis vectors with $z_i=s$; it depends only on the pair. If
+$s_1<\dots<s_b$ are the distinct weights of $Z$, the \emph{cuts} are
+$E_{\ge s_j}=\bigoplus_{s\ge s_j}E_s$ and $E_{<s_j}=\bigoplus_{s<s_j}E_s$ for
+$2\le j\le b$, with \emph{gaps} $g_j=s_j-s_{j-1}$. For a subspace $U\subseteq W$
+the \emph{splitting defect} at cut $j$ is
+$\delta_j(U)=\dim U-\dim(U\cap E_{\ge s_j})-\dim(U\cap E_{<s_j})\ge0$.
+\end{definition}
+
+\begin{lemma}\label{lem:opposite}
+Let $(Z,Z^*)$ be an opposite pair on $W$ with decomposition $(E_s)$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For every flag $Y$ on $W$ with jumps $b_1<\dots<b_c$ and $\beta_l=b_l-b_{l-1}$,
+\[
+ [Z,Y]+[Z^*,Y]=-\sum_{l\ge2}\beta_l\sum_{j\ge2}g_j\,\delta_j(Y_{\ge b_l})\ \le\ 0 .
+\]
+\item $\delta_j(U)=\dim(U+\pi_jU)-\dim U$, where $\pi_j$ is the projection onto
+$E_{\ge s_j}$ along $E_{<s_j}$. Moreover $\delta_j(U_1\cap U_2)\le\delta_j(U_1)+\delta_j(U_2)$.
+\item $\dim U-\sum_s\dim(U\cap E_s)\le\sum_j\delta_j(U)$. In particular $U$ is the
+direct sum of its intersections with the $E_s$ if and only if all $\delta_j(U)$
+vanish.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In a common adapted basis of $Z$ and $1_U$ we have
+$z_i=s_1+\sum_jg_j[z_i\ge s_j]$, so $[Z,1_U]=s_1\dim U+\sum_jg_j\dim(U\cap E_{\ge s_j})$.
+Likewise $[Z^*,1_U]=-s_b\dim U+\sum_jg_j\dim(U\cap E_{<s_j})$, because $Z^*$ has
+weight $-s$ on $E_s$ and its threshold at $-s_{j-1}$ is $E_{<s_j}$. Adding and using
+$s_b-s_1=\sum_jg_j$ gives $[Z,1_U]+[Z^*,1_U]=-\sum_jg_j\delta_j(U)$. By
+\eqref{eq:increments} the pairing $[Z,Y]$ is linear in the increment decomposition
+$Y=b_1 1_W+\sum_l\beta_l1_{Y_{\ge b_l}}$. Finally
+$[Z,1_W]+[Z^*,1_W]=\sum_iz_i-\sum_iz_i=0$.
+(b) The map $U\to W/U$, $u\mapsto\pi_ju+U$, has kernel
+$\{u:\pi_ju\in U\}=(U\cap E_{\ge s_j})\oplus(U\cap E_{<s_j})$ and image $(U+\pi_jU)/U$.
+For $U_1\cap U_2$, the map $u\mapsto\pi_ju+U_1\cap U_2$ composed with the injection
+$W/(U_1\cap U_2)\hookrightarrow W/U_1\oplus W/U_2$ has rank at most
+$\delta_j(U_1)+\delta_j(U_2)$.
+(c) Induct on $b$. Put $U'=U\cap E_{\ge s_2}$ and $U''=U\cap E_{<s_2}=U\cap E_{s_1}$.
+Then $\dim U=\delta_2(U)+\dim U'+\dim U''$. Apply the induction hypothesis to
+$U'\subseteq E_{\ge s_2}$ with the decomposition $(E_s)_{s\ge s_2}$. For $j\ge3$,
+part~(b) gives $\delta_j(U')\le\delta_j(U)+\delta_j(E_{\ge s_2})=\delta_j(U)$, and
+$U'\cap E_s=U\cap E_s$ for $s\ge s_2$. Finally, if all $\delta_j(U)=0$, the inequality
+gives $\dim U\le\sum_s\dim(U\cap E_s)$, so $U=\bigoplus_s(U\cap E_s)$; the converse is
+clear.
+\end{proof}
+
+\begin{lemma}[Two opposite pairs]\label{lem:two-pairs}
+Let $(x,x^*)$ and $(z,z^*)$ be opposite pairs on $W$ with decompositions
+$(E^x_u)$ and $(E^z_v)$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\cQ(x,x^*;z,z^*)=-2\bigl([x,z]+[x^*,z]+[x,z^*]+[x^*,z^*]\bigr)$.
+\item If all gaps of $x$ and of $z$ are at least $\gamma>0$, then
+$\codim_W\bigoplus_{u,v}(E^x_u\cap E^z_v)\le\cQ(x,x^*;z,z^*)/(2\gamma^2)$.
+\item $\cQ(x,x^*;z,z^*)=0$ if and only if $W=\bigoplus_{u,v}E^x_u\cap E^z_v$; we then
+call the two decompositions \emph{compatible}.
+\item If finitely many direct sum decompositions $W=\bigoplus_sE^{(k)}_s$,
+$k=1,\dots,N$, are pairwise compatible, then
+$W=\bigoplus_{s_1,\dots,s_N}\bigcap_kE^{(k)}_{s_k}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\|x^*\|=\|x\|$ and $[x,x^*]=-\|x\|^2$, so $d(x,x^*)^2=4\|x\|^2$. Expand the four
+sides. (b) By Lemma~\ref{lem:opposite}(a) applied to $Y=z$ and to $Y=z^*$, and since
+$z^*$ has jumps at $-v_{l-1}$ with thresholds $z^*_{\ge-v_{l-1}}$ and the same gaps,
+\[
+ \tfrac12\cQ\ \ge\ \gamma^2\sum_j\Bigl(\sum_{l\ge2}\delta_j(z_{\ge v_l})
+ +\sum_{l\le c-1}\delta_j(z^*_{\ge-v_l})\Bigr)
+ \ \ge\ \gamma^2\sum_j\sum_v\delta_j(E^z_v),
+\]
+using $E^z_v=z_{\ge v}\cap z^*_{\ge-v}$, Lemma~\ref{lem:opposite}(b), and
+$z_{\ge v_1}=z^*_{\ge-v_c}=W$. By Lemma~\ref{lem:opposite}(c) the right side bounds
+$\gamma^2\sum_v\bigl(\dim E^z_v-\sum_u\dim(E^z_v\cap E^x_u)\bigr)$, which is $\gamma^2$
+times the codimension. (c) If $\cQ=0$, apply (b) with $\gamma$ below all gaps. Conversely,
+in a basis adapted to a common refinement, $\cQ=\sum_i\bigl[2(x_i-z_i)^2+2(x_i+z_i)^2
+-4x_i^2-4z_i^2\bigr]=0$.
+(d) Let $\pi^{(k)}_s$ be the projections of the $k$-th decomposition. If two
+decompositions are compatible, their projections are simultaneously diagonal in the
+refined decomposition and hence commute. So all $\pi^{(k)}_s$ commute, and the
+products $\pi^{(1)}_{s_1}\cdots\pi^{(N)}_{s_N}$ are pairwise orthogonal idempotents
+with sum $\mathrm{id}_W$. The image of such a product lies in
+$\bigcap_kE^{(k)}_{s_k}$, and the product fixes every vector of this intersection.
+\end{proof}
+
+\subsection{The rigidity theorem}
+
+\begin{theorem}\label{thm:rigidity}
+Let $q$ be a prime power and $K$ a field with prime field $\F$ ($\F=\Q$ or $\F_p$).
+Suppose $B_q$ has full column rank over $\F$. Then every placement of $M_3(\F_q)$
+by weighted flags over $K$ with $M_3=3M_1$ is constant. Equivalently, $M_3<3M_1$
+for all nonconstant placements.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a placement with $M_3=3M_1$ on a space $V$.
+
+\emph{Step 1: all frame quadrangles are flat.} Since $M_3\le M_1+M_2\le3M_1$, we
+have $M_2=2M_1$ and $M_3=M_1+M_2$. Fix a face quadrangle of a frame cube. For
+uniform $g\in\cA$, each of its sides becomes a uniform ordered pair of rank one,
+and each diagonal a uniform pair of rank two. Hence the mean over $g$ of the defect
+of the image quadrangle is $4M_1-2M_2=0$. All defects are nonnegative, so all
+vanish, including $g=\mathrm{id}$. The same argument with mean
+$2M_1+2M_2-2M_3=0$ applies to body quadrangles. Thus every face and body quadrangle
+of every frame cube has zero defect.
+
+\emph{Step 2: a common midpoint.} Let $D=\Mid(X_0,X_I)$. For every rank-one
+idempotent $P$, the body quadrangle $(0,I;P,I-P)$ is flat, so
+Corollary~\ref{cor:quadrangle} gives $\Mid(X_P,X_{I-P})=D$.
+
+\emph{Step 3: projection.} Apply $\pi_D$ and subtract $h$ from all weights in the
+block $V_h$; write $Z_x$ for the image of $X_x$, $x\in\{0,I,P,I-P\}$. For each of
+these antipodal pairs, a common adapted basis of the pair is adapted to $D$, so
+its distance is preserved (Lemma~\ref{lem:projection}). In each block its weights
+become $h'-h$ and $h''-h$ with $h'+h''=2h$. Thus $(Z_x,Z_{I-x})$ is an opposite
+pair in every block. In a body quadrangle the diagonals are preserved and the
+sides cannot grow, while the defect stays nonnegative. Since the defect was $0$,
+all four sides are preserved. Every pair of vertices of a cube is antipodal or a
+side of a body quadrangle, so all $28$ distances of every frame cube with base
+point $0$ are preserved, and all its quadrangles remain flat.
+
+\emph{Step 4: simultaneous splitting.} Fix a cube with frame $\{P,Q,R\}$. Its four
+antipodal pairs give canonical decompositions of each block. All six body
+quadrangles of the cube are flat, so by Lemma~\ref{lem:two-pairs}(c) these
+decompositions are pairwise compatible in each block. By
+Lemma~\ref{lem:two-pairs}(d) they have a common refinement, and some basis of
+$\gr_DV$ is adapted to all eight flags. Write $z_S$
+for the weight vector of the vertex $S$ in this basis. Then $z_{I-S}=-z_S$, and the
+flat face $(0,P,P+Q,Q)$ gives $|z_0-z_P+z_{P+Q}-z_Q|^2=0$. With $z_{P+Q}=-z_R$ this
+gives
+\begin{equation}\label{eq:affine}
+ z_P+z_Q+z_R=z_0 .
+\end{equation}
+
+\emph{Step 5: labels.} For each $P$, the decompositions of the pairs $(Z_0,Z_I)$
+and $(Z_P,Z_{I-P})$ are compatible (Step~4). On the joint summand where $Z_0$ has
+weight $u$ and $Z_P$ has weight $v$, put $r_P=3v-u$. Let $\Gamma\subset\R$ be the
+group generated by the finitely many labels occurring on nonzero summands. For an
+additive map $f:\Gamma\to\F$ define $H_P\in\End_K(\gr_DV)$ to act by $f(r_P)$ on
+each joint summand. In the basis of Step~4, each basis vector lies in a joint
+summand for $P$, $Q$ and $R$, with $r_X=3z_X-z_0$ there. By~\eqref{eq:affine},
+$r_P+r_Q+r_R=0$, hence
+\begin{equation}\label{eq:frame-relation}
+ H_P+H_Q+H_R=0\qquad\text{for every frame }\{P,Q,R\}.
+\end{equation}
+
+\emph{Step 6: rank.} Let $L$ be a left inverse of $B_q$ over $\F$. Since $\End_K(\gr_DV)$
+is an $\F$-vector space,~\eqref{eq:frame-relation} gives
+$H_P=\sum_fL_{P,f}\sum_{P'\in f}H_{P'}=0$ for every $P$.
+
+\emph{Step 7: all labels vanish.} Suppose some label $r\ne0$ occurs. If $\F=\Q$,
+choose $f$ additive with $f(r)\ne0$; this is possible since $\Gamma\otimes\Q$ is a
+finite-dimensional $\Q$-vector space. If $\F=\F_p$, choose an additive
+$\varphi:\Gamma\to\Z$ with $\varphi(r)\ne0$. This exists because $\Gamma$ is free
+abelian. Divide $\varphi$ by the positive generator of $\varphi(\Gamma)$; then some
+generating label has value prime to $p$, and $f=\varphi\bmod p$ is nonzero on it. In
+both cases some $H_P$ is nonzero, contradicting Step~6. Hence all labels vanish,
+that is, $Z_P=Z_0/3$ on every joint summand.
+
+\emph{Step 8: conclusion.} By Step~3,
+$d(X_0,X_P)^2=d(Z_0,Z_P)^2=\frac49\|Z_0\|^2$ and $d(X_0,X_I)^2=4\|Z_0\|^2$. So
+$9d(X_0,X_P)^2=d(X_0,X_I)^2$ for every rank-one idempotent $P$. The placement
+$x\mapsto X_{g(x)}$ has the same moments for every $g\in\cA$, so the same identity
+holds for $(g(0),g(P),g(I))$. Averaging over $g$ gives $9M_1=M_3=3M_1$. Hence
+$M_1=0$, and the placement is constant.
+\end{proof}
+
+\begin{proposition}[Characteristic three for $q\in\{2,4\}$]\label{prop:char3}
+Let $q\in\{2,4\}$ and $\charac K=3$. Then every placement of $M_3(\F_q)$ over $K$
+with $M_3=3M_1$ is constant.
+\end{proposition}
+
+\begin{proof}
+Steps 1--5 of the previous proof apply verbatim. Suppose some label is nonzero.
+Choose $\varphi:\Gamma\to\Z$ such that some occurring label has
+$\varphi$-value $\not\equiv0\pmod3$, as in Step~7. Let $H_P$ act by
+$\varphi(r_P)\bmod 3$. By~\eqref{eq:frame-relation} the family $(H_P)$ is
+annihilated by $B_q\otimes\End_K(\gr_DV)$. The kernel of $B_q$ over $\F_3$ is spanned
+by $\mathbf 1$ (Proposition~\ref{prop:certificates}), so $H_P=C$ for all $P$, and
+$C\ne0$. Each $H_P$ is diagonalizable with eigenvalues in $\F_3$, so $C$ has an
+eigenspace $V_c\ne0$ with $c\in\{1,2\}$. For each $P$, the space $V_c$ is the sum of
+the joint summands of $P$ on which $\varphi(r_P)\equiv c$. Define $H'_P$ on $V_c$ to act
+by $(\varphi(r_P)-c)/3\bmod3$ on these summands. In the basis of Step~4 restricted
+to $V_c$ (which it spans, being adapted to $C=H_P$),
+$\varphi(r_P)+\varphi(r_Q)+\varphi(r_R)=0$ gives $H'_P+H'_Q+H'_R=-c\cdot\mathrm{id}_{V_c}$
+for every frame. Take $z$ with $B_q^{\T}z=0$ and $\sum_fz_f=1$
+(Proposition~\ref{prop:certificates}). Then
+$0=\sum_P(B_q^{\T}z)_PH'_P=\sum_fz_f\sum_{P\in f}H'_P=-c\cdot\mathrm{id}_{V_c}\ne0$,
+a contradiction. Hence all labels vanish, and Step~8 applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mt:rigidity}]
+The main statement is Theorem~\ref{thm:rigidity}. Part (a) follows from
+Theorem~\ref{thm:spectrum}. For (b), if $\charac K\nmid q$, then
+Corollary~\ref{cor:fullrank} and Theorem~\ref{thm:rigidity} cover $q=3$ and
+$q\in\{2,4\}$ with $\charac K\ge5$, and Proposition~\ref{prop:char3} covers
+$q\in\{2,4\}$ with $\charac K=3$. If $\charac K\mid q$, Example~\ref{ex:graph} is a
+nonconstant placement with $M_3=3M_1$. Part (c) is the case $q=3$, $\charac K=2$.
+\end{proof}
+
+\begin{remark}[The role of the affine averaging]\label{rem:chart}
+Steps 2--7 only use the frame cubes with base point $0$, that is, the
+$2n_q+2$ sites $0$, $I$, $P$ and $I-P$. For flags assigned to these sites alone
+the analogue of Theorem~\ref{thm:rigidity} is false. Take $V=K$ and give the sites
+$0,P,I-P,I$ the flags with the single weights $1,\frac13,-\frac13,-1$, so that
+$x_S=1-\frac23|S|$ on every cube. Then all quadrangles of all cubes with base
+point $0$ are flat, and summing Corollary~\ref{cor:basic} over these cubes gives
+$3M^{\mathrm{ch}}_1=M^{\mathrm{ch}}_3$. Here $M^{\mathrm{ch}}_j$ is the mean of $d^2$ over
+the pairs at Hamming distance $j$ in these cubes, counted with multiplicity. When
+$B_q$ has full column rank over the prime field, Steps 2--7 show that every such
+equality configuration has this shape after projection: $Z_P=Z_0/3$ and
+$Z_{I-P}=-Z_0/3$ for every $P$. Step~8, which uses the averaging over $\cA$, is what
+excludes it for placements of all of $M_3(\F_q)$.
+\end{remark}
+
+\section{The exact minimum weight \texorpdfstring{$W_{\min}(B_3\bmod2)=21$}{Wmin(B3 mod 2)=21}}\label{sec:wmin}
+
+\subsection{Conventions}\label{sec:conventions}
+
+List the $13$ points of $\mathrm{PG}(2,3)$ as the vectors of $\F_3^3$ whose first
+nonzero entry is $1$, in lexicographic order:
+\begin{gather*}
+(0,0,1),(0,1,0),(0,1,1),(0,1,2),(1,0,0),(1,0,1),(1,0,2),\\
+(1,1,0),(1,1,1),(1,1,2),(1,2,0),(1,2,1),(1,2,2).
+\end{gather*}
+List the $117$ rank-one idempotents as the pairs $(v,w)$ of such vectors with
+$w^{\T}v\ne0$, lexicographically, numbered from $0$; the pair $(v,w)$ stands for
+$vw^{\T}/(w^{\T}v)$. List the $234$ frames as increasing triples of idempotent
+indices, lexicographically, numbered from $0$. Idempotent $0$ is
+$P_0=((0,0,1),(0,0,1))=E_{33}$. In this section $B=B_3$ is the $234\times117$ binary
+incidence matrix, and a \emph{solution} is a $y\in\F_2^{234}$ (a set of frames) with
+$B^{\T}y=e_{P_0}$. The minimum weight of a solution does not depend on the target
+idempotent, by transitivity.
+
+\subsection{The upper bound}
+
+\begin{proposition}\label{prop:cert21}
+The following $21$ frames, given as triples of idempotent indices, form a solution:
+\begin{center}\small
+\begin{tabular}{lllllll}
+(0,12,93)&(1,28,36)&(1,86,106)&(2,25,75)&(2,39,109)&(4,52,73)&(4,77,106)\\
+(6,25,84)&(6,52,82)&(12,103,112)&(20,29,36)&(20,33,84)&(24,29,75)&(24,33,93)\\
+(28,40,55)&(37,55,82)&(37,56,109)&(39,101,110)&(40,56,73)&(77,101,112)&(86,103,110)
+\end{tabular}
+\end{center}
+Their frame indices are $1$, $6$, $11$, $14$, $15$, $28$, $29$, $38$, $40$, $71$, $105$, $106$, $120$, $121$, $138$, $162$, $163$, $170$, $172$, $229$ and $233$. Consequently $B_3$ has a binary left inverse all of whose $117$
+rows have weight~$21$.
+\end{proposition}
+
+\begin{proof}
+In the list, index $0$ occurs once and every other index occurs an even number of
+times, which can be checked by inspection; hence $B^{\T}y=e_{P_0}$ over $\F_2$. The
+script also checks that these are frames and confirms their indices. Conjugation by
+$\mathrm{GL}_3(\F_3)$ acts transitively on rank-one idempotents and permutes frames.
+Transporting $y$ gives, for every $P$, a solution of $B^{\T}y_P=e_P$ of weight $21$.
+These are the rows of a left inverse.
+\end{proof}
+
+\subsection{Structure of solutions}
+
+\begin{lemma}[Parity]\label{lem:parity}
+Every solution has odd weight, and the number $c_0$ of its frames through $P_0$ is
+odd; in particular $c_0\in\{1,3,5\}$.
+\end{lemma}
+
+\begin{proof}
+Summing the coordinates of $B^{\T}y=e_{P_0}$ gives $3|y|\equiv1$, so $|y|$ is odd. The
+$P_0$-coordinate is $c_0\equiv1$. There are only $d=6$ frames through $P_0$.
+\end{proof}
+
+\begin{lemma}[The stabilizer]\label{lem:stab}
+Let $G_0$ be the group of permutations of the idempotents generated by conjugation
+by $\operatorname{diag}(A,1)$, $A\in\mathrm{GL}_2(\F_3)$, and by the transpose. Then
+$|G_0|=96$, $G_0$ fixes $P_0$ and permutes frames, and its orbits on frames have
+sizes $6,12,24,48,48,48,48$, with least frame indices $0,56,110,6,7,58,62$
+respectively. The orbit of size $6$ consists of the six frames through $P_0$. The
+solution of Proposition~\ref{prop:cert21} meets the seven orbits in $1,4,0,2,6,4,4$
+frames. No solution is $G_0$-invariant.
+\end{lemma}
+
+\begin{proof}
+The orbit statements are a finite computation done by the script. A $G_0$-invariant
+solution would be a union of orbits, and so would contain $0$ or $6$ frames through
+$P_0$, contradicting Lemma~\ref{lem:parity}.
+\end{proof}
+
+\begin{lemma}[Five frames through $P_0$]\label{lem:c05}
+Every solution with $c_0=5$ has weight at least $15$.
+\end{lemma}
+
+\begin{proof}
+The six frames through $P_0$ contain twelve distinct other idempotents, the
+\emph{neighbours} of $P_0$, by Lemma~\ref{lem:frames}(c). A frame not through
+$P_0$ contains at most one neighbour. Indeed, two neighbours $P_1,P_2$ in a common
+frame are orthogonal to each other and to $P_0$, so $\{P_0,P_1,P_2\}$ is a frame, and
+by Lemma~\ref{lem:frames}(b) it is the given one. If $c_0=5$, then ten neighbours lie
+in exactly one chosen frame through $P_0$. Each of them must be covered an odd number
+of times in total, so at least ten further frames are needed.
+\end{proof}
+
+\begin{remark}[Hulls]\label{rem:hull}
+The solutions form the coset $y+C^\perp$, where $C=\operatorname{im}B\subseteq\F_2^{234}$
+is the column code. The sum of all columns is the all-ones vector $\mathbf 1$, since
+each frame has three members. Each column has weight $6$, so $\mathbf1\in C\cap C^\perp$.
+The script computes $\rk_{\F_2}(B^{\T}B)=116$, so
+$\dim(C\cap C^\perp)=117-116=1$ and the hull of the column code is exactly
+$\langle\mathbf 1\rangle$. By contrast, the row code (the span of the rows in
+$\F_2^{117}$) is all of $\F_2^{117}$, since $\rk_{\F_2}B=117$, and its hull is $0$. The
+statement $\dim(C\cap C^\perp)=1$ therefore refers to the column code in
+$\F_2^{234}$, not to the row code.
+\end{remark}
+
+\subsection{The lower bound}
+
+Consider the following recursive procedure $\mathrm{Search}(s,E,R)$, where
+$s\in\F_2^{117}$ is a residual (a set of \emph{odd points}), $E$ is a set of
+excluded frames and $R\ge1$. It decides whether at most $R$ frames outside $E$ have
+sum $s$.
+\begin{enumerate}[nosep]
+\item If $s=0$, answer yes. If $R=1$, answer yes iff $s$ is the indicator of a frame
+not in $E$.
+\item For each odd point $x$ let $A(x)$ be the set of frames outside $E$ containing
+$x$. If some $A(x)$ is empty, answer no.
+\item Lower bound: greedily select odd points $x_1,x_2,\dots$ (in index order) such
+that no frame of $A(x_i)$ contains a later selected point; let $m$ be their number.
+Let $n=|s|$ and $\lambda=\max(m,\lceil n/3\rceil)$, increased by one if
+$\lambda\not\equiv n\pmod2$. If $\lambda>R$, answer no.
+\item Let $x$ be an odd point with $|A(x)|$ minimal and list $A(x)=(f_1,\dots,f_r)$.
+For $i=1,\dots,r$: if $\mathrm{Search}(s+f_i,\;E\cup\{f_1,\dots,f_i\},\;R-1)$ answers
+yes, answer yes. Answer no otherwise.
+\end{enumerate}
+
+\begin{lemma}[Soundness]\label{lem:bb}
+$\mathrm{Search}(s,E,R)$ answers yes if and only if $s$ is the sum of at most $R$
+distinct frames outside $E$.
+\end{lemma}
+
+\begin{proof}
+Only the pruning steps need justification. A solution must contain a frame
+through every odd point, which justifies step~2. In step~3, the selected points
+need pairwise distinct frames: a frame containing $x_i$ and a later $x_j$ would lie
+in $A(x_i)$ and contain $x_j$. Each frame changes at most three points, which gives
+$\lceil n/3\rceil$. Each frame has three points, so it changes the parity of $|s|$,
+and the number of frames used is $\equiv n\pmod2$. In step~4, let $S$ be a solution
+and $f_i$ the first frame of the list that belongs to $S$; it exists because $x$ is
+odd. Then $S\setminus\{f_i\}$ is a solution of the $i$-th subproblem, since
+$f_1,\dots,f_{i-1}\notin S$. Using a frame twice is useless over $\F_2$.
+\end{proof}
+
+\begin{theorem}\label{thm:wmin}
+The minimum weight of a solution of $B_3^{\T}y=e_{P_0}$ over $\F_2$ is $21$, so
+$\Wmin(B_3\bmod2)=21$.
+\end{theorem}
+
+\begin{proof}
+The upper bound is Proposition~\ref{prop:cert21}. By Lemma~\ref{lem:parity} it
+suffices to exclude solutions of weight $\le19$. Every solution contains a frame
+through $P_0$ (Lemma~\ref{lem:parity}). The group $G_0$ fixes $e_{P_0}$, maps
+solutions to solutions of the same weight, and is transitive on the six frames
+through $P_0$ (Lemma~\ref{lem:stab}). We may therefore assume that the solution
+contains the frame $f_0$ with index $0$. Then it is $f_0$ together with at most
+$W-1$ frames other than $f_0$ summing to $e_{P_0}+f_0$, which is decided by
+$\mathrm{Search}(e_{P_0}+f_0,\{f_0\},W-1)$. By Lemma~\ref{lem:bb} the following runs of
+the script prove the claim.
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+search & nodes & conclusion\\
+\midrule
+rooted, $W\le15$ (default run, a few seconds) & $1{,}158{,}514$ & $\Wmin\ge17$\\
+rooted, $W\le17$ (option \texttt{--deep}) & $11{,}187{,}711$ & $\Wmin\ge19$\\
+rooted, $W\le19$ (option \texttt{--deep}) & $114{,}191{,}948$ & $\Wmin\ge21$\\
+\midrule
+symmetry-free, $W\le13$ (option \texttt{--deep}) & $669{,}440$ & $\Wmin\ge15$\\
+symmetry-free, $W\le19$ (option \texttt{--deeper}) & $612{,}755{,}437$ & $\Wmin\ge21$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The symmetry-free searches call $\mathrm{Search}(e_{P_0},\emptyset,W)$. They do not use
+the reduction by $G_0$ and give an independent confirmation. The node counts are
+reproduced exactly by the script. The rooted search for $W\le19$ takes about ten
+minutes and the symmetry-free one about an hour on a laptop.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:c05} gives a computer-free bound $W\ge15$ for solutions with
+$c_0=5$. It is subsumed by the search, which treats $c_0\in\{1,3,5\}$ uniformly.
+\end{remark}
+
+\section{A one-step ceiling in characteristic two}\label{sec:levels}
+
+In this section a placement is \emph{one-step}: $X_x=1_{U_x}$ for subspaces $U_x$ of
+a finite-dimensional space $V$ over a field $K$ with $\charac K=2$. We write
+\[
+ s(x,y)=\tfrac12d(1_{U_x},1_{U_y})^2=\tfrac12(\dim U_x+\dim U_y)-\dim(U_x\cap U_y)
+\]
+and let $M_j$ be the mean of $s$ over ordered pairs of rank $j$.
+
+\begin{theorem}\label{thm:levels}
+Let $q$ be odd and let $\charac K=2$. Every one-step placement of $M_3(\F_q)$ over $K$
+satisfies
+\[
+ 16M_1-4M_2-3M_3\ \ge\ 0\qquad\text{and}\qquad 7M_3\ \le\ 20M_1 .
+\]
+Both inequalities also hold for every nonnegative linear combination
+$\sum_iw_is^{(i)}$ of the functions $s^{(i)}$ of finitely many one-step placements
+over fields of characteristic two.
+\end{theorem}
+
+The second statement follows from the first, since the inequalities are linear in
+the moments. The proof occupies the rest of this section.
+
+\subsection{Fifteen sites}
+
+Consider the seven vectors and seven line normals
+\begin{center}
+\begin{tabular}{l*{7}{c}}
+\toprule
+points & $A$ & $B$ & $C$ & $D$ & $d$ & $e$ & $f$\\
+ & $(1,0,0)$ & $(0,1,0)$ & $(0,0,1)$ & $(1,1,1)$ & $(1,1,0)$ & $(1,0,1)$ & $(0,1,1)$\\
+\midrule
+lines & $U$ & $V$ & $W$ & $X$ & $Y$ & $Z$ & $T$\\
+ & $(0,0,1)$ & $(0,1,0)$ & $(1,0,0)$ & $(0,1,-1)$ & $(1,0,-1)$ & $(1,-1,0)$ & $(1,-1,-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Over $\Z$ the point sets of the lines (the $v$ with $\ell^{\T}v=0$) are
+\[
+ U\colon ABd,\quad V\colon ACe,\quad W\colon BCf,\quad X\colon ADf,\quad Y\colon BDe,
+ \quad Z\colon CDd,\quad T\colon de,
+\]
+and all other values $\ell^{\T}v$ lie in $\{\pm1,\pm2\}$. Hence the same incidences hold
+in $\mathrm{PG}(2,q)$ for every odd $q$; there are $20$ of them. This is the complete
+quadrangle $A,B,C,D$ with diagonal points $d,e,f$, the six side lines, and the line
+$T$ through two diagonal points, which misses the third because $q$ is odd.
+
+Let $M=I$ if $3\nmid q$ and $M=I-E_{32}$ if $3\mid q$, and put
+\[
+ P_v=\frac{v\,(Mv)^{\T}}{v^{\T}Mv},\qquad
+ Q_\ell=I-\frac{(M^{-\T}\ell)\,\ell^{\T}}{\ell^{\T}M^{-\T}\ell}.
+\]
+The denominators are nonzero. For $M=I$ they lie in $\{1,2,3\}$. For
+$M=I-E_{32}$ the values $v^{\T}Mv=v^{\T}v-v_2v_3$ on $A,\dots,f$ are $1,1,1,2,2,2,1$, and the
+values $\ell^{\T}M^{-\T}\ell=\ell^{\T}\ell+\ell_2\ell_3$ on $U,\dots,T$ are $1,1,1,1,2,2,4$.
+Thus $P_v$ is a rank-one idempotent with image $\langle v\rangle$. Also $I-Q_\ell$ is a
+rank-one idempotent with kernel $\ell^\perp$, so $Q_\ell$ is a rank-two idempotent.
+
+\begin{lemma}\label{lem:fifteen}
+On the fifteen sites $0$, $P_v$ and $Q_\ell$ the rank of differences is: $\rk P_v=1$,
+$\rk Q_\ell=2$, $\rk(P_v-P_w)=2$ and $\rk(Q_\ell-Q_m)=2$ for $v\ne w$ and $\ell\ne m$, and
+$\rk(Q_\ell-P_v)$ is $1$ if $v\in\ell$ and $3$ otherwise.
+\end{lemma}
+
+\begin{proof}
+$P_v-P_w$ is a difference of two rank-one matrices with independent column vectors
+$v,w$ and independent row vectors $Mv,Mw$, hence has rank two. The same applies to
+$Q_\ell-Q_m=(I-Q_m)-(I-Q_\ell)$. Put $E=I-Q_\ell$. Then
+$(Mv)^{\T}M^{-\T}\ell=v^{\T}\ell$, so $P_vE=0=EP_v$ when $v^{\T}\ell=0$. In that case $P_v+E$ is an
+idempotent of rank two, and $Q_\ell-P_v=I-(P_v+E)$ has rank one. If $v^{\T}\ell\ne0$, write
+$P_v+E=LR$ with $L=(v\ \ M^{-\T}\ell)$ and with the rows of $R$ the corresponding
+normalized row vectors. Then $I_2-RL$ has zero diagonal and off-diagonal entries
+$-v^{\T}\ell/(v^{\T}Mv)$ and $-\ell^{\T}v/(\ell^{\T}M^{-\T}\ell)$, both nonzero. Since
+$\det(I_3-LR)=\det(I_2-RL)\ne0$, $Q_\ell-P_v$ is invertible.
+\end{proof}
+
+\subsection{Subspace calculus}
+
+For subspaces put $|A|=\dim A$, $F(A,B)=|A|-|A\cap B|$ and $J(A,B)=|A\cap B|$. Then:
+\begin{enumerate}[label=(F\arabic*),nosep]
+\item $F(A,C)\le F(A,B)+F(B,C)$, since $A\cap B\cap C=(A\cap B)\cap(B\cap C)$ has
+codimension at most $F(A,B)+F(B,C)$ in $A$;
+\item $F(A,B\cap C)\le F(A,B)+F(A,C)$;
+\item $F(A+B,C)=\dim(A+B+C)/C\le F(A,C)+F(B,C)$;
+\item if $A\subseteq A'$ then $F(A,C)\le F(A',C)$.
+\end{enumerate}
+In particular $s(A,C)\le s(A,B)+s(B,C)$, by adding (F1) and its mirror image.
+
+\begin{lemma}\label{lem:char2-lattice}
+Let $A,B,C,D$ be subspaces of a vector space over a field of characteristic two,
+and put $S_1=(A+B)\cap(C+D)$, $S_2=(A+C)\cap(B+D)$ and $S_3=(B+C)\cap(A+D)$. Then
+$S_3\subseteq S_1+S_2$.
+\end{lemma}
+
+\begin{proof}
+Let $w=b+c=a+d'$ with $a\in A$, $b\in B$, $c\in C$, $d'\in D$. In characteristic two,
+$a+b=c+d'\in S_1$ and $a+c=b+d'\in S_2$, and their sum is $b+c=w$.
+\end{proof}
+
+\begin{lemma}\label{lem:ineq2}
+For any fifteen subspaces of a vector space over a field of characteristic two,
+indexed by $A,\dots,f$ and $U,\dots,T$, let $\mathcal I$ be the set of the $20$ incident
+pairs listed above. Then
+\begin{multline}\label{eq:ineq2}
+ |f|\le\sum_{(p,L)\in\mathcal I}F(p,L)+J(B,C)+J(A,D)+J(C,U)+J(B,V)+J(f,T)\\
+ +|W|+|X|+|Y|+|Z|-|A|-2|B|-2|C|-|D|-|d|-|e| .
+\end{multline}
+\end{lemma}
+
+\begin{proof}
+Write $S_1,S_2,S_3$ for the spaces of Lemma~\ref{lem:char2-lattice} built from
+$A,B,C,D$. By (F1), Lemma~\ref{lem:char2-lattice}, (F4) and (F3),
+\[
+ |f|=J(f,T)+F(f,T)\le J(f,T)+F(f,S_3)+F(S_1,T)+F(S_2,T).
+\]
+By (F2), $F(f,S_3)\le F(f,B+C)+F(f,A+D)$. For $(L,p,p')=(W,B,C)$ and $(X,A,D)$, (F1) gives
+$F(f,p+p')\le F(f,L)+F(L,p+p')$. Moreover
+$|L\cap(p+p')|\ge|p+p'|-F(p,L)-F(p',L)$ by (F3), and $|p+p'|=|p|+|p'|-J(p,p')$, so
+\[
+ F(L,p+p')\le|L|-|p|-|p'|+J(p,p')+F(p,L)+F(p',L).
+\]
+For $S_1$ let $H=U\cap(Z+C)$. By (F2), (F4) and (F3),
+$F(S_1,H)\le F(A+B,U)+F(C+D,Z+C)\le F(A,U)+F(B,U)+F(D,Z)$, since $F(C,Z+C)=0$ and
+$F(D,Z+C)\le F(D,Z)$. From $H+C\subseteq Z+C$ and
+$H\cap C\subseteq U\cap C$ we get $|H|\le|Z|+F(C,Z)-|C|+J(C,U)$. Finally
+$|H\cap T|\ge|H\cap T\cap d|\ge|d|-F(d,H)-F(d,T)$ and $F(d,H)\le F(d,U)+F(d,Z)$, so
+$F(H,T)\le|H|-|d|+F(d,U)+F(d,Z)+F(d,T)$. Combining these with
+$F(S_1,T)\le F(S_1,H)+F(H,T)$ gives
+\begin{multline*}
+ F(S_1,T)\le F(A,U)+F(B,U)+F(D,Z)+|Z|+F(C,Z)-|C|\\
+ +J(C,U)-|d|+F(d,U)+F(d,Z)+F(d,T).
+\end{multline*}
+The same argument with $B\leftrightarrow C$, $U\leftrightarrow V$, $Z\leftrightarrow Y$
+and $d\leftrightarrow e$ bounds $F(S_2,T)$, using $H'=V\cap(Y+B)$. Adding everything, the
+twenty terms $F(p,L)$ that occur are exactly those with $(p,L)\in\mathcal I$, each
+once; this bookkeeping is also checked by the script.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:levels}}
+
+\emph{Symmetrization with annihilators.} Replace the placement by
+\[
+ x\mapsto\bigoplus_{g\in\cA}\bigl(U_{g(x)}\oplus U_{g(x)}^\perp\bigr)\subseteq
+ \bigoplus_{g\in\cA}(V\oplus V^*),
+\]
+and divide all dimensions by $2|\cA|$. By
+Lemma~\ref{lem:duality}, $s(A^\perp,B^\perp)=s(A,B)$, so the new function $s$ equals
+$M_{\rk(x-y)}$ (Lemma~\ref{lem:symmetrize}). Every site now has the same normalized
+dimension $r=\frac12\dim V$, and for any finite set $S$ of sites
+\begin{equation}\label{eq:selfdual}
+ \dim\sum_{x\in S}U_x-r=r-\dim\bigcap_{x\in S}U_x ,
+\end{equation}
+because $\dim(\sum_xU_x^\perp)=\dim V-\dim\bigcap_xU_x$ blockwise. Moreover every
+dimension of sums and intersections of finitely many sites is invariant under $\cA$.
+All the statements of the previous subsection are linear in dimensions and
+therefore remain valid for normalized dimensions. It suffices to prove the theorem
+for this placement. Write $a=M_1$, $b=M_2$, $c=M_3$, and
+$D_2=2a-b\ge0$, $D_3=a+b-c\ge0$ (Corollary~\ref{cor:basic}).
+
+\emph{Quotients.} For each of the fifteen sites $x$ let $H_x=(U_x+U_0)/U_0$. Then
+$|H_x|=\dim(U_x+U_0)-r=s(0,x)$, so $|H_P|=a$ for the seven points and $|H_L|=b$ for
+the seven lines. Apply Lemma~\ref{lem:ineq2} to the spaces $H_x$.
+
+\emph{Triangles.} Call a triple of sites $(x,y,z)$ a \emph{$(1,1,2)$-triangle} if
+$\rk(x-y)=\rk(y-z)=1$ and $\rk(x-z)=2$. The group $\cA$ acts transitively on these
+triples. Indeed, after translating $y$ to $0$, $x=u_1w_1^{\T}$ and $z=u_2w_2^{\T}$ with $u_1,u_2$
+independent and $w_1,w_2$ independent (since $\rk(x-z)=2$), and a suitable
+$g:t\mapsto GtH$ sends them to $E_{11},E_{22}$. Hence $t:=\dim(U_x+U_y+U_z)-r$ is the
+same for all $(1,1,2)$-triangles. For an incident point-line pair $(p,L)$, the
+triple $(0,p,L)$ is a $(1,1,2)$-triangle by Lemma~\ref{lem:fifteen}, and for two
+points $p\ne p'$ so is $(p,0,p')$. Therefore
+\[
+ u:=F(H_p,H_L)=|H_p+H_L|-|H_L|=t-b,\qquad v:=J(H_p,H_{p'})=2a-t ,
+\]
+so $u+v=D_2$. The space $H_p\cap H_{p'}$ contains the image of $U_p\cap U_{p'}$,
+whose dimension is
+$\dim(U_p\cap U_{p'})-\dim(U_0\cap U_p\cap U_{p'})=(r-b)-(r-t)=t-b$ by~\eqref{eq:selfdual}.
+Hence $v\ge u$. For a non-incident pair $(p,L)$, $\rk(L-p)=3$ and
+$\dim(U_0+U_p+U_L)\ge\dim(U_p+U_L)=r+c$, so $J(H_p,H_L)=a+b-|H_p+H_L|\le a+b-c=D_3$.
+
+\emph{Conclusion.} In~\eqref{eq:ineq2} the twenty terms $F(p,L)$ equal $u$. The pairs
+$(B,C)$ and $(A,D)$ are pairs of points, and $(C,U)$, $(B,V)$ and $(f,T)$ are
+non-incident. The dimension terms give $4b-8a=-4D_2$. Hence
+\[
+ a\le20u+2v+3D_3-4D_2=7D_2+3D_3-9(v-u)\le7D_2+3D_3 ,
+\]
+using $u+v=D_2$. Expanding, $7D_2+3D_3-a=16a-4b-3c\ge0$. Finally
+$16a-4b-3c\le16a-4(c-a)-3c=20a-7c$ because $b\ge c-a$. \qed
+
+\begin{remark}
+The functional in~\eqref{eq:ineq2} is a statement about fifteen subspaces in
+characteristic two. The theorem needs the averaging: it uses the symmetrized
+placement through the identities $|H_x|=s(0,x)$, $u=t-b$ and $v=2a-t$. These are
+false for individual placements.
+\end{remark}
+
+\section{Quantitative gaps in characteristic two}\label{sec:quant}
+
+Throughout this section $\charac K=2$ and $q=3$, and $L\subset\R$ is a finite set with
+$\min L=0$ and $\max L=1$. This normalization is achieved by a common affine change of
+all weights, which multiplies all squared distances by the same factor. We consider
+placements of $M_3(\F_3)$ all of whose weights lie in $L$.
+
+\subsection{Parameters and the master theorem}
+
+\begin{definition}\label{def:params}
+Let $c=|L+L|-1$ and let $\tau$ be the least positive difference of two elements of
+$L+L$. For $m\in\frac12(L+L)$ put $L_m=L\cap(2m-L)$, and let $\gamma$ be the minimum,
+over all $m$ with $|L_m|\ge2$, of the least nonzero value of
+$|\lambda_1+\lambda_2-\lambda_3-\lambda_4|$ with $\lambda_i\in L_m$. The \emph{labels} are the
+elements of $\Lambda=\{3\lambda-2\lambda'-\lambda'':\lambda,\lambda',\lambda''\in L\}$. An
+\emph{elimination schedule} is a chain of subgroups
+$\Gamma_0\supseteq\Gamma_1\supseteq\dots\supseteq\Gamma_s$ of $\R$ with $\Lambda\subseteq\Gamma_0$,
+$2\Gamma_{t-1}\subseteq\Gamma_t$, $\dim_{\F_2}\Gamma_{t-1}/\Gamma_t\le p_t$ and
+$\Lambda\cap\Gamma_s=\{0\}$. Its \emph{multiplier} is $R=r_s$, where $r_0=0$ and
+\[
+ r_t=r_{t-1}+21\,p_t\,(3r_{t-1}+1).
+\]
+\end{definition}
+
+Since $0,1,2\in L+L$ we have $c\ge2$ and $\tau\le1$. Define successively
+\begin{gather*}
+ h=\frac2{\tau^2},\quad J=(3+4c)h,\quad b_1=\frac{5J}{2\gamma^2},\quad
+ D^{\mathrm b}_1=9J+28b_1,\quad D^{\mathrm f}_1=28J+27b_1,\quad b_2=\frac{D^{\mathrm b}_1}{2\gamma^2},\\
+ D^{\mathrm b}_2=D^{\mathrm b}_1+28b_2,\quad D^{\mathrm f}_2=D^{\mathrm f}_1+18b_2,\quad
+ b_3=\frac{D^{\mathrm b}_2}{2\gamma^2},\quad D^{\mathrm f}_3=D^{\mathrm f}_2+9b_3,\quad
+ T=\frac{6D^{\mathrm f}_3}{\gamma^2},\\
+ E=2(2b_2+b_3)+T,\qquad \Theta=6J+3b_1+RE-\tfrac19,\qquad
+ \mathcal E(c,\tau,\gamma,R)=\frac{2}{3\Theta}.
+\end{gather*}
+All these quantities are increasing in $c$, $R$, $1/\tau$ and $1/\gamma$, so
+$\mathcal E$ is decreasing in $c$ and $R$ and increasing in $\tau$ and $\gamma$.
+
+\begin{theorem}[Master gap]\label{thm:master}
+Let $\charac K=2$, let $L$ be as above, and suppose $\Lambda$ admits an elimination
+schedule with multiplier $R$. Then every placement of $M_3(\F_3)$ by weighted flags
+over $K$ with all weights in $L$ satisfies
+\[
+ 3M_1-M_3\ \ge\ \mathcal E(c,\tau,\gamma,R)\,M_1 .
+\]
+\end{theorem}
+
+The proof is a quantitative version of the proof of Theorem~\ref{thm:rigidity}. It
+needs two lemmas.
+
+\subsection{The shift lemma and the alignment lemma}
+
+We say that two flags $X,X'$ on $W$ \emph{agree on} a subspace $S$ if
+$X_{\ge a}\cap S=X'_{\ge a}\cap S$ for all $a$. Agreement on $S$ and on $S'$ implies
+agreement on $S\cap S'$. If $g\in\mathrm{GL}(W)$ fixes $S$ pointwise, then $gX$ and $X$
+agree on $S$, because $g^{-1}$ also fixes $S$ pointwise.
+
+\begin{lemma}[Shift lemma]\label{lem:shift}
+Let $X,X'$ be weighted flags on $W$ that agree on a subspace $S$ of codimension at most
+$b$, and let $Y$ be a weighted flag on $W$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If all weights of $X,X',Y$ lie in $[0,1]$, then $|[X',Y]-[X,Y]|\le b$ and
+$\bigl|\|X'\|^2-\|X\|^2\bigr|\le b$, so $|d(X',Y)^2-d(X,Y)^2|\le3b$.
+\item If all weights of $X,X',Y$ lie in an interval of length one, then
+$|d(X',Y)^2-d(X,Y)^2|\le3b$.
+\item If all weights of $X,X'$ lie in $[-\frac12,\frac12]$, then
+$\bigl|\|X'\|^2-\|X\|^2\bigr|\le\frac b2$. Hence, if $(X,X^*)$ and $(X',X'^*)$ are opposite
+pairs, then $|d(X',X'^*)^2-d(X,X^*)^2|\le2b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For all $s,t$ the spaces $X_{\ge s}\cap Y_{\ge t}$ and $X'_{\ge s}\cap Y_{\ge t}$ both
+contain $X_{\ge s}\cap Y_{\ge t}\cap S=X'_{\ge s}\cap Y_{\ge t}\cap S$ with codimension at most
+$b$, so their dimensions differ by at most $b$. Likewise $\dim X_{\ge s}$ and
+$\dim X'_{\ge s}$ differ by at most $b$. Now integrate as in~\eqref{eq:integral}.
+(b) Subtract the left end of the interval from all weights; this changes neither
+distances nor agreement. (c) For $x\in[-\frac12,\frac12]$ we have
+$x^2=\frac14+\int_{-1/2}^{1/2}2a\,[x\ge a]\,da$, so
+$\|X\|^2=\frac14\dim W+\int_{-1/2}^{1/2}2a\dim X_{\ge a}\,da$. The dimensions differ by at
+most $b$, and $\int_{-1/2}^{1/2}2|a|\,da=\frac12$. Finally $d(X,X^*)^2=4\|X\|^2$.
+\end{proof}
+
+\begin{remark}\label{rem:shift-necessary}
+The metric hypothesis $d(X,X')^2\le b$ cannot replace the codimension
+hypothesis. On $W=K$ take $X=0$, $X'=\sqrt b$ and $Y=1$. Then $d(X,X')^2=b$, but
+$d(X,Y)^2-d(X',Y)^2=2\sqrt b-b$ is not $O(b)$.
+\end{remark}
+
+\begin{lemma}[Alignment]\label{lem:align}
+Let $W=\bigoplus_\alpha F_\alpha$ be a direct sum decomposition. Let $(x,x^*)$ and $(z,z^*)$
+be opposite pairs on $W$ that split over it, i.e.\ every summand of their canonical
+decompositions is the direct sum of its intersections with the $F_\alpha$. Suppose
+the differences between distinct weights of $x$ on each $F_\alpha$, and those of $z$,
+are at least $\gamma>0$. Put $S=\bigoplus_{\alpha,u,v}F_\alpha\cap E^x_u\cap E^z_v$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\codim_WS\le\cQ(x,x^*;z,z^*)/(2\gamma^2)$.
+\item For any choice of a weight $v_\alpha$ of $z$ on each $F_\alpha$ there is an
+opposite pair $(z',z'^*)$ splitting over $(F_\alpha\cap E^x_u)_{\alpha,u}$, whose weights on
+each $F_\alpha$ are weights of $z$ on $F_\alpha$, such that $z'$ agrees with $z$ and $z'^*$
+agrees with $z^*$ on $S$.
+\item Let $(y,y^*)$ be an opposite pair whose canonical decomposition is refined
+by $(F_\alpha)$, and let $\varphi$ be any function of two real variables. Let $O$ act by
+$\varphi(u,v)$ on $E^y_u\cap E^z_v$, and $O'$ by $\varphi(u,v)$ on $E^y_u\cap E^{z'}_v$. Then
+$O$ and $O'$ are well defined and agree on $S$, so $\rk(O-O')\le\codim_WS$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The restrictions of the four flags to each $F_\alpha$ form two opposite pairs.
+Distances, and hence $\cQ$, are additive over the $F_\alpha$. Apply
+Lemma~\ref{lem:two-pairs}(b) on each $F_\alpha$ and add.
+(b) In each $F_\alpha\cap E^x_u$ choose a complement $C_{\alpha,u}$ of
+$\bigoplus_vF_\alpha\cap E^x_u\cap E^z_v$, so that $W=S\oplus\bigoplus_{\alpha,u}C_{\alpha,u}$. Let
+$z'$ have weight $v$ on $F_\alpha\cap E^x_u\cap E^z_v$ and weight $v_\alpha$ on $C_{\alpha,u}$, and let
+$z'^*$ have the opposite weights. Then $S\cap E^{z'}_v=S\cap E^z_v$ for all $v$, and $S$ is
+the direct sum of these spaces. Hence
+$z'_{\ge a}\cap S=\bigoplus_{v\ge a}S\cap E^z_v=z_{\ge a}\cap S$, and similarly for the
+opposites.
+(c) Since $(F_\alpha)$ refines $E^y$ and $z,z'$ split over it, both families of
+intersections are decompositions of $W$. Each piece $F_\alpha\cap E^x_u\cap E^z_v$ of $S$
+lies in a single $E^y_{u'}$ and in $E^z_v\cap E^{z'}_v$, and both operators act on it by
+$\varphi(u',v)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:master}}
+
+\emph{Step 0: normalization.} By Lemma~\ref{lem:symmetrize} we may assume that the
+placement is rank-homogeneous, $d(X_x,X_y)^2=D_{\rk(x-y)}$; the weights are still in
+$L$. Put $\Delta=3D_1-D_3$. By Corollary~\ref{cor:basic}, every face and body
+quadrangle of every frame cube has defect at most $2\Delta$. Below, all the
+constants $h,J,\dots,E,\Theta$ are understood as multiplied by $\Delta$. For instance,
+``codimension at most $h$'' means at most $h\Delta$. We shall prove
+$\frac23D_1\le\Theta\Delta$, which is the claim. We use $c\ge2$ and $h\ge2$, which give
+$J\ge11h\ge2+2h$.
+
+\emph{Step 1: moving the midpoints.} Let $D=\Mid(X_0,X_I)$ and
+$D_P=\Mid(X_P,X_{I-P})$ for each rank-one idempotent $P$. The body quadrangle
+$(0,I;P,I-P)$ has defect at most $2$, so $d(D,D_P)^2\le\frac12$ by
+Corollary~\ref{cor:quadrangle}. The weights of $D$ and $D_P$ lie in $\frac12(L+L)$, whose
+distinct elements differ by at least $\tau/2$. Hence in a common adapted basis
+their weights differ in at most $\frac12\cdot4/\tau^2=h$ coordinates.
+
+We replace the pair $(X_P,X_{I-P})$ by a pair $(X'_P,X'_{I-P})$ with weights in $L$ and
+midpoint exactly $D$, as follows. Let $(e_i)$ be a common adapted basis of
+$X_P,X_{I-P}$ with weights $(x_i,w_i)$. The weight multisets of $D$ and $D_P$ differ in
+at most $h$ elements. So we can change $(x_i,w_i)$ at no more than $h$ indices to new
+pairs in $L^2$ such that the new midpoints $(x''_i+w''_i)/2$ have the weight multiset
+of $D$. Let $X''_P,X''_{I-P}$ be the flags with the new weights in the basis $(e_i)$, and
+$D''$ their midpoint. For each threshold $t$ we have
+$2s(D_{\ge t},D_{P,\ge t})\le h$ and $2s(D_{P,\ge t},D''_{\ge t})\le h$, where
+$s(A,B)=\frac12(\dim A+\dim B)-\dim(A\cap B)$. By the triangle inequality for $s$ this
+gives $2s(D_{\ge t},D''_{\ge t})\le2h$. Let $(f_i)$ be a common adapted basis of $D$ and
+$D''$ with weights $(\mu_i,\mu''_i)$. Every index with $\mu_i\ne\mu''_i$ is counted in
+$\#\{i:[\mu_i\ge t]\ne[\mu''_i\ge t]\}=2s(D_{\ge t},D''_{\ge t})$ for some non-minimal value
+$t\in\frac12(L+L)$. There are $c$ such values, so at most $2ch$ indices are mismatched.
+The multisets $\{\mu_i\}$ and $\{\mu''_i\}$ coincide. So there is a permutation $\pi$ of
+the mismatched indices with $\mu_{\pi(i)}=\mu''_i$. Let $g$ fix the other $f_i$ and send
+$f_i\mapsto f_{\pi(i)}$. Then $gD''=D$, and $g$ fixes pointwise a subspace $S'$ of
+codimension at most $2ch$. Put $X'_P=gX''_P$ and $X'_{I-P}=gX''_{I-P}$. Their midpoint is
+$D$. Moreover $X'_P$ agrees with $X_P$ on $S\cap S'$, where $S$ is the span of the
+unchanged $e_i$, and $\codim(S\cap S')\le(1+2c)h$. The norm satisfies
+$|\|X'_P\|^2-\|X_P\|^2|=|\|X''_P\|^2-\|X_P\|^2|\le h$. With
+Lemma~\ref{lem:shift}(a) for the pairing, we get for every flag $Y$ with weights in
+$[0,1]$
+\[
+ |d(X'_P,Y)^2-d(X_P,Y)^2|\le h+2(1+2c)h=J ,
+\]
+and the same for $I-P$. Also $|d(X'_P,X'_{I-P})^2-d(X_P,X_{I-P})^2|\le h$, since $g$ is linear
+and at most $h$ of the terms $(x_i-w_i)^2\in[0,1]$ changed.
+
+We do this once for every antipodal pair $\{P,I-P\}$ and leave $X_0,X_I$ unchanged.
+Consider a frame cube with base point $0$. A pair of its vertices with one moved
+endpoint changes by at most $J$. A non-antipodal pair with two moved endpoints
+changes by at most $2J$, and a moved antipodal pair by at most $h$. Every face
+contains exactly one vertex of each of the four antipodal pairs, hence exactly one
+of $0,I$ and three moved vertices. Therefore the new defects satisfy:
+\begin{itemize}[nosep]
+\item body quadrangles $(0,I;P,I-P)$: at most $2+4J+h\le5J$;
+\item body quadrangles $(P,I-P;Q,I-Q)$: at most $2+8J+2h\le9J$;
+\item face quadrangles: at most $2+3J+6J=2+9J$.
+\end{itemize}
+
+\emph{Step 2: projection.} Apply $\pi_D$ to all sites $0,I,P,I-P$ and subtract $m$ from
+all weights in the block $V_m=D_{\ge m}/D_{>m}$; call the results $Z_x$. For every pair
+$(X_0,X_I)$ and $(X'_P,X'_{I-P})$, a common adapted basis is adapted to $D$. Its vectors
+with midpoint $m$ carry weights $\lambda,\lambda'\in L$ with $\lambda+\lambda'=2m$. Hence these
+distances are preserved, and on each $V_m$ the pair becomes an opposite pair with
+weights in $L_m-m\subseteq[-\frac12,\frac12]$. Distinct such weights differ by at least $\gamma$.
+All other distances do not increase (Lemma~\ref{lem:projection}). Thus in every body
+quadrangle with base point $0$ the diagonals are preserved. So the defect does not
+increase, and each side decreases by at most the defect before projection.
+Every face diagonal is a side of a body quadrangle: $(0,I-P)$ of $(0,I;P,I-P)$ and
+$(Q,R)$ of $(Q,I-Q;R,I-R)$. Hence every face diagonal decreases by at most $9J$, and
+the projected face defects are at most $2+9J+18J\le28J$. In particular
+\begin{equation}\label{eq:step2}
+ d(X_0,X'_P)^2\le d(Z_0,Z_P)^2+5J .
+\end{equation}
+
+\emph{Step 3: global alignment (round one).} For each $P$ apply
+Lemma~\ref{lem:align} with $(F_\alpha)=(V_m)$, $x=(Z_0,Z_I)$ and $z=(Z_P,Z_{I-P})$. This
+replaces $(Z_P,Z_{I-P})$ by a pair $(Z^1_P,Z^1_{I-P})$ splitting over the decomposition
+$E^0$ of $(Z_0,Z_I)$. The new pair agrees with the old one on a subspace of
+codimension at most $5J/(2\gamma^2)=b_1$ and has weights in $L_m-m$ on $V_m$. By
+Lemma~\ref{lem:shift}(b),(c), distances with one moved endpoint change by at most
+$3b_1$, those with two moved endpoints by at most $6b_1$, and moved antipodal pairs by
+at most $2b_1$. Hence body quadrangles $(P,I-P;Q,I-Q)$ now have defect at most
+$9J+4\cdot6b_1+2\cdot2b_1=D^{\mathrm b}_1$. Faces, with three moved vertices, have defect at
+most $28J+3\cdot6b_1+3\cdot3b_1=D^{\mathrm f}_1$. Moreover
+$d(Z_0,Z_P)^2\le d(Z_0,Z^1_P)^2+3b_1$.
+
+\emph{Labels.} The pair $(Z^1_P,Z^1_{I-P})$ is compatible with $(Z_0,Z_I)$. On each
+nonzero piece $E^0_u\cap E^{P}_v$ inside $V_m$, where $E^P$ is the decomposition of the
+new pair, put $r=3v-u$. With $u=\lambda_0-m$, $v=\lambda-m$ and $\lambda''=2m-\lambda_0\in L$ we get
+$r=3\lambda-2\lambda_0-\lambda''\in\Lambda$. For a function $\varphi$ on $\Lambda$ let $O_P[\varphi]$
+act by $\varphi(r)$ on each piece. These \emph{global} operators are fixed from now on.
+
+\emph{Step 4: local alignment (rounds two and three).} Fix a frame, with its
+members listed as $P,Q,R$ in any order. Apply Lemma~\ref{lem:align} with
+$(F_\alpha)=E^0$, $x=(Z^1_P,Z^1_{I-P})$ and $z=(Z^1_Q,Z^1_{I-Q})$, and then again with
+$z=(Z^1_R,Z^1_{I-R})$. The relevant body quadrangles have defect at most $D^{\mathrm b}_1$,
+so both modifications have codimension at most $b_2$. Every face contains one vertex
+from each of these two pairs, so face defects become at most
+$D^{\mathrm f}_1+6b_2+4\cdot3b_2=D^{\mathrm f}_2$. The body quadrangle $(Q,I-Q;R,I-R)$ has
+defect at most $D^{\mathrm b}_1+28b_2=D^{\mathrm b}_2$. Next apply Lemma~\ref{lem:align}
+with $(F_\alpha)=E^0\wedge E^P$ (the common refinement), $x=(Z^2_Q,Z^2_{I-Q})$ and
+$z=(Z^2_R,Z^2_{I-R})$. This has codimension at most $b_3$, and the face defects become
+at most $D^{\mathrm f}_2+3\cdot3b_3=D^{\mathrm f}_3$. Now $Z^3_R$ splits over
+$E^0\wedge E^P\wedge E^{Q}$, so the four decompositions have a common refinement. Let
+$(e_i)$ be a basis of $\gr_DV$ adapted to it and $z_S$ the weight vectors of the eight
+vertices.
+
+Define \emph{local} operators $O^{\mathrm{loc}}_X[\varphi]$ like $O_X[\varphi]$, using the
+current pairs $Z^1_P$, $Z^2_Q$, $Z^3_R$. By Lemma~\ref{lem:align}(c), applied with $y$ the
+pair at $0$, $O^{\mathrm{loc}}_P=O_P$. Moreover
+$\rk(O^{\mathrm{loc}}_Q-O_Q)\le b_2$ and $\rk(O^{\mathrm{loc}}_R-O_R)\le b_2+b_3$.
+
+In the basis $(e_i)$ each face defect equals
+$\sum_i(z_a-z_b+z_{c'}-z_{d'})_i^2$, where $a,b,c',d'$ are its vertices in cyclic order. On
+$V_m$ each coordinate of each $z_S$ is $\lambda-m$ with $\lambda\in L_m$. So each nonzero term
+is at least $\gamma^2$, and some face identity fails in at most $6D^{\mathrm f}_3/\gamma^2=T$
+coordinates. At every other coordinate the face $(0,P,I-R,Q)$ and $z_{I-R}=-z_R$ give
+$z_P+z_Q+z_R=z_0$. The local labels $r_X=3z_X-z_0$ then satisfy $r_P+r_Q+r_R=0$.
+
+\emph{Step 5: elimination.} For $0\le t\le s$ let $N^t_P=O_P[\mathbf 1_{\Lambda\setminus\Gamma_t}]$.
+This is the projection onto the pieces of $P$ whose label is not in $\Gamma_t$. We show
+$\rk N^t_P\le r_tE$ for all $P$ by induction; $N^0_P=0$. Let $t\ge1$. Choose additive
+maps $\sigma_1,\dots,\sigma_p:\Gamma_{t-1}\to\F_2$, $p\le p_t$, with common kernel $\Gamma_t$. Fix
+$j$, extend $\sigma_j$ by $0$ to $\Lambda\setminus\Gamma_{t-1}$, and put $H_X=O_X[\sigma_j]$. In a
+frame cube, consider a coordinate $e_i$ where the face identity holds and all three
+local labels lie in $\Gamma_{t-1}$. There
+$(H^{\mathrm{loc}}_P+H^{\mathrm{loc}}_Q+H^{\mathrm{loc}}_R)e_i=\sigma_j(r_P+r_Q+r_R)e_i=0$.
+A local label is outside $\Gamma_{t-1}$ at no more than
+$\sum_X\rk N^{t-1,\mathrm{loc}}_X\le3r_{t-1}E+2b_2+b_3$ coordinates. Hence
+\[
+ \rk(H_P+H_Q+H_R)\le T+(3r_{t-1}E+2b_2+b_3)+(2b_2+b_3)=(3r_{t-1}+1)E .
+\]
+Let $Y=(y_{P,f})$ be the binary left inverse of $B_3$ with rows of weight $21$
+(Proposition~\ref{prop:cert21}). Since $\charac K=2$, $\End_K(\gr_DV)$ is an
+$\F_2$-vector space, and $H_P=\sum_fy_{P,f}\sum_{X\in f}H_X$. Hence
+$\rk H_P\le21(3r_{t-1}+1)E$. Every piece of $P$ with label in $\Gamma_{t-1}\setminus\Gamma_t$
+lies in the image of some $H_P=O_P[\sigma_j]$. Therefore
+$\rk N^t_P\le\rk N^{t-1}_P+21p_t(3r_{t-1}+1)E\le r_tE$.
+
+\emph{Step 6: conclusion.} Since $\Lambda\cap\Gamma_s=\{0\}$, the pieces of $P$ with nonzero
+label have total dimension at most $RE$. On a piece with label $0$ we have $v=u/3$,
+so $(u-v)^2=\frac19(u-(-u))^2$. On the others $(u-v)^2\le1$. Hence
+$d(Z_0,Z^1_P)^2\le\frac19d(Z_0,Z_I)^2+RE$. Combining this with Step~1,~\eqref{eq:step2},
+Step~3 and $d(Z_0,Z_I)=d(X_0,X_I)$ gives
+\[
+ D_1=d(X_0,X_P)^2\le d(X_0,X'_P)^2+J\le d(Z_0,Z^1_P)^2+3b_1+6J
+ \le\tfrac19D_3+RE+3b_1+6J .
+\]
+Substituting $D_3=3D_1-\Delta$ gives $\frac23D_1\le\Theta\Delta$. \qed
+
+\begin{remark}\label{rem:tau}
+The minimal sum gap $\tau$ enters only through $h$ in Step~1. After the projection,
+all gaps and all failures of face identities live inside a single block $V_m$ and
+are controlled by $\gamma$. This matters for $L=\{0,a,1\}$ with $a$ close to $\frac12$:
+there $\tau=|1-2a|$ is small, while $\gamma=\min(a,1-a)$ is close to $\frac12$.
+\end{remark}
+
+\subsection{Equally spaced levels}
+
+\begin{corollary}\label{cor:equal}
+Let $k\ge2$, $K=k-1$ and $L_k=\{0,\frac1K,\dots,1\}$. Let $s(k)=\bitlen(3K)$, the least
+$s$ with $2^s>3K$. Then
+\[
+ e^{\mathrm{eq}}_k:=\mathcal E\bigl(2K,\tfrac1K,\tfrac1K,\tfrac{64^{s(k)}-1}3\bigr)
+ \ >\ \frac1{10^{11}(2k-1)(k-1)^{16}},
+\]
+and every placement with weights in $L_k$ satisfies $3M_1-M_3\ge e^{\mathrm{eq}}_kM_1$.
+In particular $e^{\mathrm{eq}}_k=\Omega(k^{-17})$.
+\end{corollary}
+
+\begin{proof}
+Here $L+L=\frac1K\{0,\dots,2K\}$, so $c=2K$ and $\tau=\frac1K$. Each $L_m$ is a set of
+consecutive multiples of $\frac1K$, so $\gamma=\frac1K$. We have
+$\Lambda\subseteq\frac1K\Z\cap[-3,3]$. The groups $\Gamma_t=\frac{2^t}K\Z$, $0\le t\le s(k)$, form an
+elimination schedule with all $p_t=1$, since $2^{s(k)}>3K$. Its multiplier satisfies
+$r_t=64r_{t-1}+21$, so $r_t=(64^t-1)/3$. From $2^{s(k)-1}\le3K$ we get $2^{s(k)}\le6K$ and
+$R<6^6K^6/3=15552K^6$. With $\tau=\gamma=1/K$ and $c=2K$ every constant is a polynomial
+in $K$ with nonnegative coefficients:
+\begin{align*}
+ 6J+3b_1&=36K^2+96K^3+45K^4+120K^5,\\
+ E&=1170K^4+3120K^5+8820K^6+23520K^7+60312K^8+160832K^9\\
+ &\quad+158760K^{10}+423360K^{11}.
+\end{align*}
+These are obtained by substitution; the script checks them at $39$ values of $K$,
+which suffices for polynomials of degree at most $11$. Since $K\ge1$ and all
+coefficients are nonnegative,
+$\Theta<15552K^6E+6J+3b_1\le P(1)K^{17}$ with
+$P(1)=15552\cdot839894+297=13{,}062{,}031{,}785<\frac43\cdot10^{11}$. As
+$\frac43K\le\frac23(2K+1)$, we get $\Theta<\frac23\cdot10^{11}(2K+1)K^{16}$, which is the claim.
+\end{proof}
+
+\begin{remark}[$s(k)$ versus $s(k)+1$ rounds]\label{rem:s-plus-one}
+The schedule above needs only $\Lambda\cap\Gamma_{s(k)}=\{0\}$. It does not need distinct
+labels to be incongruent modulo $\Gamma_{s(k)}$: since $2^{s(k)}\le6K$, two labels at
+distance $2^{s(k)}$ in the window $[-3,3]$ may be congruent. A more conservative
+schedule that separates all labels must resolve the full window of diameter $6K$
+(in units of $\frac1K$), which takes $s(k)+1$ rounds. Then
+$R=r_{s(k)+1}=64r_{s(k)}+21\le995349K^6$ and
+$\Theta<995349K^6E+6J+3b_1\le P'(1)K^{17}$ with
+$P'(1)=835{,}987{,}653{,}303<64\cdot\frac43\cdot10^{11}$. Hence the bound becomes
+$e>1/(64\cdot10^{11}(2k-1)(k-1)^{16})$. It is still $\Omega(k^{-17})$, and only the
+constant is divided by $64$. The script checks both versions for $2\le k\le300$.
+\end{remark}
+
+\begin{remark}\label{rem:table}
+Suppose Step~5 removed only the labels hit by a single character per round,
+which may take up to $|\Lambda|\le k^3$ rounds. Suppose also that it bounded the rows of
+a left inverse only by their length $234$. Then the same argument would give the
+multiplier $27379^{k^3}$, where $27379=1+117\cdot234$, and hence a gap of order
+$27379^{-k^3}$. The binary-digit schedule and the weight-$21$ inverse reduce this to
+the polynomial bound of Corollary~\ref{cor:equal}. The exact values of $e^{\mathrm{eq}}_k$, truncated to three digits, are
+\begin{center}\small
+\begin{tabular}{rrl@{\qquad}rrl}
+\toprule
+$k$ & $s(k)$ & $e^{\mathrm{eq}}_k$ & $k$ & $s(k)$ & $e^{\mathrm{eq}}_k$\\
+\midrule
+$2$ & $2$ & $5.81\cdot10^{-10}$ & $8$ & $5$ & $2.09\cdot10^{-24}$\\
+$3$ & $3$ & $6.74\cdot10^{-15}$ & $10$ & $5$ & $1.33\cdot10^{-25}$\\
+$4$ & $4$ & $1.35\cdot10^{-18}$ & $16$ & $6$ & $7.74\cdot10^{-30}$\\
+$5$ & $4$ & $5.99\cdot10^{-20}$ & $32$ & $7$ & $4.17\cdot10^{-35}$\\
+$6$ & $4$ & $5.28\cdot10^{-21}$ & $100$ & $9$ & $2.91\cdot10^{-44}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{remark}
+
+\begin{corollary}\label{cor:half}
+For $L=\{0,\frac12,1\}$ the gap is $q_{1/2}:=e^{\mathrm{eq}}_3>6.74\cdot10^{-15}>10^{-15}$.
+Here $c=4$, $\tau=\gamma=\frac12$, $R=87381$, and the constants are
+\begin{center}\small
+\begin{tabular}{*{6}{c}}
+\toprule
+$h$ & $J$ & $b_1$ & $D^{\mathrm b}_1$ & $D^{\mathrm f}_1$ & $b_2$\\
+$8$ & $152$ & $1520$ & $43928$ & $45296$ & $87856$\\
+\midrule
+$D^{\mathrm b}_2$ & $D^{\mathrm f}_2$ & $b_3$ & $D^{\mathrm f}_3$ & $T$ & $E$\\
+$2503896$ & $1626704$ & $5007792$ & $46696832$ & $1120723968$ & $1131090976$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $L=L_4$, $10^{-18}<e^{\mathrm{eq}}_4<2\cdot10^{-18}$.
+\end{corollary}
+
+\begin{proof}
+This is Corollary~\ref{cor:equal} with $k=3$ and $k=4$, evaluated exactly by the
+script.
+\end{proof}
+
+\subsection{Three levels with an arbitrary middle weight}
+
+\begin{theorem}\label{thm:three-level}
+Let $\charac K=2$ and $0<a<1$. Every placement of $M_3(\F_3)$ by weighted flags over
+$K$ with weights in $\{0,a,1\}$ satisfies $3M_1-M_3\ge e_3M_1$, where
+$e_3>2.61\cdot10^{-44}$ does not depend on $a$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:duality} the dual placement $x\mapsto X_x^\vee$ has the same distances
+and weights in $\{0,1-a,1\}$. So we may assume $a\le\frac12$. Let $q=q_{1/2}$ and
+$\varepsilon=q/25$. We split $(0,\frac12]$ into four ranges.
+
+\emph{Branch 1: $a<\frac1{200}$.} Write $A_x=X_{x,\ge1}\subseteq B_x=X_{x,\ge a}$. In a common
+adapted basis of $X_x,X_y$, the coordinate difference is
+$(1-a)\alpha_i+a\beta_i$ with $\alpha_i=[x_i\ge1]-[y_i\ge1]$ and $\beta_i=[x_i\ge a]-[y_i\ge a]$. Here
+$\alpha_i,\beta_i\in\{0,\pm1\}$ have the same weak sign. Hence
+\[
+ \mathcal S\le d(X_x,X_y)^2\le\mathcal S+2a(1-a)\sum_i\alpha_i^2\le\rho\,\mathcal S,
+ \qquad \mathcal S=(1-a)^2d(1_{A_x},1_{A_y})^2+a^2d(1_{B_x},1_{B_y})^2,
+\]
+with $\rho=1+\frac{2a}{1-a}<1+\frac2{199}<\frac{91}{90}$. The function $\mathcal S$ is a
+nonnegative combination of squared distances of two one-step placements, so
+Theorem~\ref{thm:levels} gives $7M^{\mathcal S}_3\le20M^{\mathcal S}_1$. Therefore
+$M_3\le\rho M^{\mathcal S}_3\le\frac{91}{90}\cdot\frac{20}7M^{\mathcal S}_1\le\frac{26}9M_1$, i.e.\
+$3M_1-M_3\ge\frac19M_1$.
+
+\emph{Branches 2 and 3 for irrational $a$.} Now $L+L=\{0,a,2a,1,1+a,2\}$, so $c=5$ and
+$\tau=\min(a,1-2a)$. Each $L_m$ has at most two elements, and these differ by $a$, $1$
+or $1-a$, so $\gamma=a$. Every label is $c_1+c_2a$ with $c_1,c_2\in\Z$ and
+$|c_1|,|c_2|\le3$. If $a$ is irrational, $\Gamma_0=\Z+\Z a$ is free on $1,a$, and
+$\Gamma_0\supseteq2\Gamma_0\supseteq4\Gamma_0$ is an elimination schedule with $p_1=p_2=2$. Its
+multiplier is $r_1=42$, $r_2=42+42\cdot127=5376$.
+\begin{itemize}[nosep]
+\item \emph{Branch 2: $\frac1{200}\le a\le\frac{999}{2000}$.} Here $\tau\ge\frac1{1000}$ and
+$\gamma\ge\frac1{200}$, so the gap is at least $\mathcal E(5,\frac1{1000},\frac1{200},5376)$, which
+exceeds $3.97\cdot10^{-35}$.
+\item \emph{Branch 3: $\frac{999}{2000}\le a\le\frac12-\frac\varepsilon2$.} Here
+$\tau=1-2a\ge\varepsilon$ and $\gamma\ge\frac{999}{2000}$, so the gap is at least
+$\mathcal E(5,\varepsilon,\frac{999}{2000},5376)>2.61\cdot10^{-44}$.
+\end{itemize}
+For rational $a$ in these ranges use continuity. For fixed threshold subspaces
+$A_x\subseteq B_x$, every squared distance is a polynomial in $a$ (by the formula of
+Branch~1). The inequality holds for the irrational $a$, which are dense in the
+range, so it holds on the whole closed range.
+
+\emph{Branch 4: $\frac12-\frac\varepsilon2<a\le\frac12$.} Replace the weight $a$ by $\frac12$,
+keeping all threshold subspaces; call the new placement $\tilde X$. In a common adapted
+basis each nonzero coordinate difference changes by a factor in
+$\{2a,2(1-a),1\}\subseteq[1-\varepsilon,1+\varepsilon]$. Hence
+$(1-\varepsilon)^2\tilde d^2\le d^2\le(1+\varepsilon)^2\tilde d^2$ for every pair. By
+Corollary~\ref{cor:half}, $\tilde M_3\le(3-q)\tilde M_1$. Therefore
+\[
+ 3M_1-M_3\ge\bigl(3(1-\varepsilon)^2-(3-q)(1+\varepsilon)^2\bigr)\tilde M_1
+ >\tfrac q2(1+\varepsilon)^2\tilde M_1\ge\tfrac q2M_1 ;
+\]
+the middle inequality is checked by the script.
+
+The four ranges cover $(0,\frac12]$ because $\frac{999}{2000}<\frac12-\frac\varepsilon2$. The
+smallest of the four bounds $\frac19$, $3.97\cdot10^{-35}$, $2.61\cdot10^{-44}$ and $q/2$ is
+the third one.
+\end{proof}
+
+
+\section{Additive frame characters and carries}\label{sec:characters}
+
+Step~5 of the proof of Theorem~\ref{thm:master} uses additive maps from labels to
+$\F_2$. The labels of a frame satisfy $r_P+r_Q+r_R=0$. The next proposition shows
+that on a full window of labels there is essentially only one such map.
+
+\begin{proposition}\label{prop:characters}
+Let $M\ge1$ and let $K$ be a field of characteristic two. Consider the maps
+$\sigma$ from the window $\{-M,\dots,M\}$ to $K$ such that
+$\sigma(a)+\sigma(b)+\sigma(c)=0$ whenever $a+b+c=0$. They form the one-dimensional
+$K$-space spanned by the parity $n\mapsto n\bmod2$.
+\end{proposition}
+
+\begin{proof}
+Parity is a solution: if $a+b+c=0$, an even number of $a,b,c$ are odd. Conversely let
+$\sigma$ be a solution. The triple $(0,0,0)$ gives $3\sigma(0)=\sigma(0)=0$. The triple
+$(n,-n,0)$ gives $\sigma(-n)=\sigma(n)$. For $0\le n<M$ the triple $(n+1,-n,-1)$ gives
+$\sigma(n+1)=\sigma(n)+\sigma(1)$. Hence $\sigma(n)=(n\bmod2)\,\sigma(1)$ for all $|n|\le M$.
+\end{proof}
+
+\begin{remark}\label{rem:rounds-needed}
+For $L=L_k$ the values $Kr$, $r\in\Lambda$, are exactly the integers in $[-3K,3K]$.
+Indeed, every $n=3a-2b-c$ with $0\le a,b,c\le K$ lies in this window. Conversely,
+every integer in $[0,3K]$ has the form $2b+c$ with $0\le b,c\le K$, and for
+$n\in[-3K,3K]$ the choice $a=0$ (if $n<0$) or $a=\lceil n/3\rceil$ (if $n\ge0$) gives
+$3a-n\in[0,3K]$. The script also checks this for $k\le25$. By
+Proposition~\ref{prop:characters}, an $\F_2$-valued function $\sigma$ on this window with
+$\sigma(a)+\sigma(b)+\sigma(c)=0$ for every zero-sum triple $(a,b,c)$ is a multiple of the
+parity. Removing the
+odd labels and halving the even ones returns to the same situation on the window
+$[-\lfloor\frac{3K}2\rfloor,\lfloor\frac{3K}2\rfloor]$. This is why the schedule of
+Corollary~\ref{cor:equal} removes one binary digit per round and uses
+$\bitlen(3K)=s(k)$ rounds.
+\end{remark}
+
+The second binary digit is not a frame character. The next proposition gives its
+exact defect. Put $\beta(n)=\binom n2\bmod2$ for $n\in\Z$.
+
+\begin{proposition}\label{prop:carries}
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\beta(n)=\lfloor n/2\rfloor\bmod2$ for all $n\in\Z$.
+\item If $a+b+c=0$, then $\beta(a)+\beta(b)+\beta(c)\equiv1\pmod2$ if and only if exactly two
+of $a,b,c$ are odd.
+\item The window $[-M,M]$ contains exactly $3M^2+3M+1$ ordered triples $(a,b,c)$ with
+$a+b+c=0$. Additivity of $\beta$ fails on exactly
+$(3M^2+3M+1)-(3M'^2+3M'+1)$ of them, $M'=\lfloor M/2\rfloor$.
+\end{enumerate}
+For $M=3(k-1)$ with $k=3,4,5,8$ this gives $90$ of $127$, $210$ of $271$, $342$ of $469$
+and $1056$ of $1387$ triples.
+\end{proposition}
+
+\begin{proof}
+(a) Both sides depend only on $n\bmod4$, by $\binom{n+4}2=\binom n2+4n+6$, and for
+$n=0,1,2,3$ both are $0,0,1,1$. (b) $\lfloor a/2\rfloor+\lfloor b/2\rfloor+\lfloor c/2\rfloor
+=-\frac12\#\{\text{odd entries}\}$, and the number of odd entries is $0$ or $2$.
+(c) For fixed $a$ there are $2M+1-|a|$ admissible $b$, and
+$\sum_{|a|\le M}(2M+1-|a|)=3M^2+3M+1$. The triples without odd entries are twice the
+triples in $[-M',M']$, and all other triples have exactly two odd entries.
+\end{proof}
+
+\section{The Hermitian unital and a model of \texorpdfstring{$\mathrm{PG}(2,3)$}{PG(2,3)} in \texorpdfstring{$\mathrm{PG}(2,4)$}{PG(2,4)}}\label{sec:unital}
+
+\subsection{The model}
+
+Write $\F_4=\{0,1,\omega,\omega^2\}$ with $\omega^2=\omega+1$. Points of $\mathrm{PG}(2,4)$ are
+written as vectors with first nonzero coordinate $1$, and lines by normal vectors.
+
+\begin{lemma}\label{lem:unital}
+The Hermitian curve $\mathcal U=\{x^3+y^3+z^3=0\}$ consists of the nine points with exactly
+two nonzero coordinates. It has $12$ secants, each meeting $\mathcal U$ in three
+points, and $9$ tangents, each meeting it in one point. Any two points of $\mathcal U$
+lie on exactly one secant, so $(\mathcal U,\text{secants})$ is the affine plane
+$\mathrm{AG}(2,3)$. The secants fall into four parallel classes of three pairwise
+disjoint secants. The three secants of a class are not concurrent, so their
+pairwise intersections form a triangle of points off $\mathcal U$. Of the $3^4=81$
+ways to choose one vertex from each of the four triangles, exactly $9$ give four
+collinear points, and each of the nine lines so obtained is a tangent.
+\end{lemma}
+
+\begin{proof}
+Since $t^3=1$ for $t\in\F_4^\times$, $x^3+y^3+z^3$ is the number of nonzero coordinates
+modulo $2$. This proves the first statement. The rest is a finite check done by the
+script. For the Hermitian curve and its secants and tangents see~\cite{Hirschfeld}.
+\end{proof}
+
+Choose the collinear quadruple $p_9=(1,0,0)$, $p_{10}=(1,\omega,\omega^2)$,
+$p_{11}=(1,\omega^2,1)$, $p_{12}=(1,1,\omega)$ on the tangent $\ell_{12}$ with normal
+$(0,1,\omega^2)$. Number the points of $\mathcal U$ as $p_0,\dots,p_8$ and the secants as
+$\ell_0,\dots,\ell_{11}$:
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+$p_0=(0,1,1)$ & $p_1=(0,1,\omega)$ & $p_2=(0,1,\omega^2)$ & $p_3=(1,0,1)$\\
+$p_4=(1,0,\omega)$ & $p_5=(1,0,\omega^2)$ & $p_6=(1,1,0)$ & $p_7=(1,\omega,0)$\\
+$p_8=(1,\omega^2,0)$ & & &\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lll@{\qquad}lll}
+\toprule
+line & normal & points in $\Pi$ & line & normal & points in $\Pi$\\
+\midrule
+$\ell_0$ & $(0,0,1)$ & $6,7,8,9$ & $\ell_7$ & $(1,\omega,\omega)$ & $0,5,8,12$\\
+$\ell_1$ & $(0,1,0)$ & $3,4,5,9$ & $\ell_8$ & $(1,\omega,\omega^2)$ & $2,4,8,10$\\
+$\ell_2$ & $(1,0,0)$ & $0,1,2,9$ & $\ell_9$ & $(1,\omega^2,1)$ & $2,3,7,12$\\
+$\ell_3$ & $(1,1,1)$ & $0,3,6,10$ & $\ell_{10}$ & $(1,\omega^2,\omega)$ & $1,5,7,10$\\
+$\ell_4$ & $(1,1,\omega)$ & $2,5,6,11$ & $\ell_{11}$ & $(1,\omega^2,\omega^2)$ & $0,4,7,11$\\
+$\ell_5$ & $(1,1,\omega^2)$ & $1,4,6,12$ & $\ell_{12}$ & $(0,1,\omega^2)$ & $9,10,11,12$\\
+$\ell_6$ & $(1,\omega,1)$ & $1,3,8,11$ & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+The parallel classes are $\{\ell_0,\ell_1,\ell_2\}$, $\{\ell_3,\ell_8,\ell_{10}\}$,
+$\{\ell_4,\ell_6,\ell_{11}\}$ and $\{\ell_5,\ell_7,\ell_9\}$. Let $\Pi$ be the incidence structure
+whose incidences are listed in the table. Thus $p_i\in\ell_j$ for $i\le8$, $j\le11$
+exactly when this holds in $\mathrm{PG}(2,4)$, $p_{9+c}$ lies on the three secants of
+the $c$-th class, and $\ell_{12}$ contains exactly $p_9,\dots,p_{12}$. Then $\Pi$ is the
+projective completion of $\mathrm{AG}(2,3)$, i.e.\ a projective plane of order $3$.
+Comparing $\Pi$ with $\mathrm{PG}(2,4)$:
+
+\begin{proposition}\label{prop:model}
+The maps $\pi:p_i\mapsto p_i$ and $\lambda:\ell_j\mapsto\ell_j$ are injective. Of the $52$
+incidences of $\Pi$, exactly $48$ hold in $\mathrm{PG}(2,4)$. The four \emph{broken}
+incidences are $(p_9,\ell_2)$, $(p_{10},\ell_{10})$, $(p_{11},\ell_6)$ and $(p_{12},\ell_5)$:
+each $p_{9+c}$ is a vertex of its triangle and lies on only two of the three secants
+of its class. There is exactly one \emph{false} incidence, $p_1\in\ell_{12}$: the
+tangent $\ell_{12}$ contains one point of $\mathcal U$.
+\end{proposition}
+
+\begin{proof}
+Direct inspection of the table, also done by the script.
+\end{proof}
+
+\subsection{A hitting-set lower bound}
+
+A \emph{model} of $\mathrm{PG}(2,3)$ over a field $K$ is a pair of maps $\pi$ from points
+to points of $\mathrm{PG}(2,K)$ and $\lambda$ from lines to lines of $\mathrm{PG}(2,K)$. An
+incidence $p\in\ell$ of $\mathrm{PG}(2,3)$ is \emph{broken} if $\pi(p)\notin\lambda(\ell)$, and a
+non-incident pair is \emph{false} if $\pi(p)\in\lambda(\ell)$.
+
+Let $A,B,C,D$ be a quadrangle of $\mathrm{PG}(2,3)$, i.e.\ four points with no three
+collinear, with diagonal points $d=AB\cap CD$, $e=AC\cap BD$ and $f=BC\cap AD$. In
+$\mathrm{PG}(2,3)$ the diagonal points are not collinear. Choose two of them, $p_1,p_2$,
+let $T=p_1p_2$, and let $p_3$ be the third. The \emph{obstruction} attached to these
+choices consists of the $20$ incidences
+\[
+ \begin{gathered}
+ A,B,d\in AB,\quad A,C,e\in AC,\quad B,C,f\in BC,\quad A,D,f\in AD,\\
+ B,D,e\in BD,\quad C,D,d\in CD,\quad p_1,p_2\in T
+ \end{gathered}
+\]
+together with the non-incident pair $(p_3,T)$.
+
+\begin{lemma}[Fano]\label{lem:fano}
+Let $\charac K=2$ and let $(\pi,\lambda)$ be a model with $\pi$ injective. If all $20$
+incidences of an obstruction hold in the model, then $\pi(p_3)\in\lambda(T)$.
+\end{lemma}
+
+\begin{proof}
+We identify points with their images. Two distinct points on a line determine it,
+so each of the six lines $\lambda(XY)$ is the line through $X$ and $Y$. Suppose first that
+no three of $A,B,C,D$ are collinear. Choose coordinates with $A=(1,0,0)$, $B=(0,1,0)$,
+$C=(0,0,1)$ and $D=(1,1,1)$. Then $d=(1,1,0)$, $e=(1,0,1)$ and $f=(0,1,1)$, and
+$\det\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}=-2=0$ in $K$. So $d,e,f$ lie on one
+line, which is $\lambda(T)$ because it contains $p_1\ne p_2$. Suppose next that three of
+them, say $X,Y,Z$, lie on a line $m$, and let $W$ be the fourth. Then
+$\lambda(XY)=\lambda(XZ)=\lambda(YZ)=m$, and each diagonal point lies on one of these lines, hence
+on $m$. The diagonal point $g$ on the side $XW$ is different from $X$, so
+$\lambda(XW)=Xg=m$ and $W\in m$. So all named points lie on $m$, and
+$\lambda(T)=p_1p_2=m\ni p_3$.
+\end{proof}
+
+\begin{theorem}\label{thm:hitting}
+Let $\charac K=2$ and let $(\pi,\lambda)$ be a model of $\mathrm{PG}(2,3)$ over $K$ with $\pi$
+injective, having $b$ broken and $f$ false incidences. Then
+\[
+ 270\,b+6\,f\ \ge\ 702 .
+\]
+In particular $f=0$ forces $b\ge3$. The model of Proposition~\ref{prop:model} has
+$(b,f)=(4,1)$, and all $702$ obstructions are violated by it.
+\end{theorem}
+
+\begin{proof}
+$\mathrm{PG}(2,3)$ has $13\cdot12\cdot9\cdot4/24=234$ quadrangles, each giving three
+obstructions, $702$ in total. By Lemma~\ref{lem:fano}, every obstruction contains a
+broken incidence or has a false pair $(p_3,T)$. The $20$ incidences of an obstruction
+are distinct, since $T$ is not a side. The collineation group of $\mathrm{PG}(2,3)$ is
+transitive on incident pairs and on non-incident pairs. So every incident pair
+occurs in exactly $702\cdot20/52=270$ obstructions, and every non-incident pair is the
+excluded pair of exactly $702/117=6$ of them. Counting obstructions gives
+$702\le270b+6f$. The statements about the model are checked by the script.
+\end{proof}
+
+\subsection{Test values}
+
+Let the $26$ sites of $\Pi$ carry weighted flags $F_x$ on a common space, and add an
+origin site $O$ with the flag $0$. Let $E_O$ be the mean of $\|F_x\|^2$ over the $26$
+sites. Let $E_{\mathrm{inc}}$ and $E_{\mathrm{non}}$ be the means of $d(F_p,F_\ell)^2$ over
+the $52$ incident and the $117$ non-incident pairs, and let $E_{\mathrm{inc}}[\,,]$ and
+$E_{\mathrm{non}}[\,,]$ be the means of $[F_p,F_\ell]$. Put
+\[
+ \Psi=5E_O+3E_{\mathrm{inc}}-2E_{\mathrm{non}},\qquad
+ \mathcal R=\frac{2E_{\mathrm{non}}}{5E_O+3E_{\mathrm{inc}}} .
+\]
+Every point lies on $4$ and off $9$ lines, and every line contains $4$ and misses $9$
+points. So both averages of $\|F_p\|^2+\|F_\ell\|^2$ equal $2E_O$, and
+\begin{equation}\label{eq:psi-bilinear}
+ \Psi=7E_O-6E_{\mathrm{inc}}[\,,]+4E_{\mathrm{non}}[\,,].
+\end{equation}
+
+\begin{proposition}\label{prop:scores}
+On $V=\F_4^3$ give each point $p$ the flag with weight $2$ on $\pi(p)$ and $-1$ on a
+complement, and each line $\ell$ the flag with weight $1$ on $\lambda(\ell)$ and $-2$ on a
+complement. Then $\|F_x\|^2=6$, and $d(F_p,F_\ell)^2$ is $6$ if $\pi(p)\in\lambda(\ell)$ and $24$
+otherwise. Hence $E_O=6$, $E_{\mathrm{inc}}=\frac{96}{13}$, $E_{\mathrm{non}}=\frac{310}{13}$,
+$\Psi=\frac{58}{13}$ and $\mathcal R=\frac{310}{339}$. Rescale the flags of $p_1$ and
+$\ell_{12}$ by $\frac{22}{25}$ and those of the eight sites $p_9,\dots,p_{12}$,
+$\ell_2,\ell_5,\ell_6,\ell_{10}$ by $\frac{37}{50}$. Then $\mathcal R=\frac{324112}{349167}$.
+\end{proposition}
+
+\begin{proof}
+In a common adapted basis, an incident pair has weights $(2,-1,-1)$ and $(1,1,-2)$,
+and a non-incident pair $(2,-1,-1)$ and $(-2,1,1)$. Thus $[F_p,F_\ell]=3$ or $-6$. For
+scaled flags $aF_p$ and $bF_\ell$ we get $d^2=6(a^2+b^2-ab)$ or $6(a^2+b^2+2ab)$. The
+model has $48+1$ realized and $4+116$ unrealized pairs among the incident and
+non-incident pairs, which gives the unscaled means; the scaled means are computed
+exactly by the script.
+\end{proof}
+
+We use $\Psi$ and $\mathcal R$ only as explicit test values of this model. No
+inequality for them over general placements is claimed in this paper.
+
+\subsection{The chart of the model}\label{sec:chart}
+
+The chart of $M_3(\F_3)$ consists of the $236$ sites $0$, $I$, $P_x$ and $I-P_x$, where $x$
+runs over the $117$ anti-flags of $\Pi$, together with the $234$ frame cubes with base
+point $0$. A frame of $\Pi$ is a triple of anti-flags $(p_i,\ell_i)$ with $p_i\in\ell_j$
+for $i\ne j$. Realize the chart in $M_3(\F_4)$ by $P_x=v_pw_\ell^{\T}/(w_\ell^{\T}v_p)$ for
+$x=(p,\ell)$, where $v_p$ and $w_\ell$ are the coordinate vectors above. This is defined
+for all anti-flags except the false incidence $(p_1,\ell_{12})$, which lies in $6$
+frames; that site receives a \emph{fill} matrix. Send $I-P_x$ to $I+P_x$ and give
+each matrix $y$ the one-step flag $1_{U_y}$ with
+$U_y=\{(v,yv):v\in\F_4^3\}\subseteq\F_4^6$. As in Example~\ref{ex:graph}, this gives
+$d^2=2\rk(y-y')$. Let $M^{\mathrm{ch}}_j$ be the mean of $\rk(y-y')$ over the
+$234\cdot12$, $234\cdot12$ and $234\cdot4$ pairs at Hamming distance $j=1,2,3$ in the
+cubes.
+
+\begin{proposition}\label{prop:chart}
+With the zero matrix as fill,
+$(M^{\mathrm{ch}}_1,M^{\mathrm{ch}}_2,M^{\mathrm{ch}}_3)=(\frac{253}{234},\frac{467}{234},3)$. Then
+$M^{\mathrm{ch}}_3/M^{\mathrm{ch}}_1=\frac{702}{253}\approx2.774704<\frac{20}7$ and
+$16M^{\mathrm{ch}}_1-4M^{\mathrm{ch}}_2-3M^{\mathrm{ch}}_3=\frac{37}{117}$. Each of the $32$
+rank-one idempotent fills whose image is $\pi(p_1)$ or whose kernel is $\lambda(\ell_{12})$
+gives the moments $(\frac{13}{12},2,3)$, the ratio $\frac{36}{13}$ and
+$16M^{\mathrm{ch}}_1-4M^{\mathrm{ch}}_2-3M^{\mathrm{ch}}_3=\frac13$. Among all $338$ fills by
+$0$, $I$ or one of the $336$ rank-one idempotents of $M_3(\F_4)$, the largest ratio
+$M^{\mathrm{ch}}_3/M^{\mathrm{ch}}_1$ is $\frac{702}{253}$, attained only by the zero fill.
+\end{proposition}
+
+\begin{proof}
+A finite computation of ranks over $\F_4$, done by the script.
+\end{proof}
+
+By Remark~\ref{rem:chart}, placements of the chart alone reach the ratio $3$ once
+four distinct weights are allowed. The value $\frac{702}{253}$ is a property of this one-step characteristic-two
+model. It lies below the one-step ceiling $\frac{20}7$ of Theorem~\ref{thm:levels},
+which holds for placements of the full matrix space.
+
+\section{Pool-adjacent-violators rigidity}\label{sec:pav}
+
+We keep the model $(\pi,\lambda)$ of Proposition~\ref{prop:model} and the unscaled
+flags $F_x$ of Proposition~\ref{prop:scores} on $V=\F_4^3$. For a site $x$ and a
+weighted flag $G$ on $V$, let $\Psi[x\leftarrow G]$ be the value of $\Psi$ after $F_x$
+is replaced by $G$, all other flags being kept. We ask whether a single site can
+lower $\Psi$ by passing to a flag with more steps.
+
+For a site $x$ let $y$ run over the $13$ sites of the other type, and let $W_y$ be
+$\pi(y)$ or $\lambda(y)$, the subspace on which $F_y$ has its larger weight. Put
+$c(x,y)=\frac6{52}$ if $x$ and $y$ are incident in $\Pi$, $c(x,y)=-\frac4{117}$
+otherwise, and for a subspace $U\subseteq V$
+\[
+ L_x(U)=\sum_yc(x,y)\,\ell_y(U),\qquad \ell_y(U)=\dim(U\cap W_y)-\tfrac13\dim U\dim W_y .
+\]
+For a complete flag $\Phi=(U_1\subset U_2)$ of $V$ the \emph{gain vector} is
+\[
+ g_x(\Phi)=\bigl(L_x(U_1),\,L_x(U_2)-L_x(U_1),\,-L_x(U_2)\bigr)\in\Q^3 .
+\]
+Let
+$C=\{w\in\R^3:w_1\ge w_2\ge w_3\}$, and let $\operatorname{pr}_{C'}$ denote the
+nearest-point map onto a closed convex set $C'\subseteq\R^3$.
+
+\begin{lemma}\label{lem:single-site}
+Let $G$ be a weighted flag on $V$, and let $\Phi=(U_1\subset U_2)$ be a complete flag
+such that $G$ has an adapted basis $e_1,e_2,e_3$ with $U_1=\langle e_1\rangle$,
+$U_2=\langle e_1,e_2\rangle$ and weights $w=(w_1,w_2,w_3)\in C$. Then
+\[
+ \Psi[x\leftarrow G]=\Psi[x\leftarrow0]+\tfrac7{26}|w|^2-3\langle w,g_x(\Phi)\rangle .
+\]
+\end{lemma}
+
+\begin{proof}
+Identity~\eqref{eq:psi-bilinear} holds for arbitrary flags at the $26$ sites. Its
+terms involving $x$ are $\frac7{26}\|G\|^2-\sum_yc(x,y)[G,F_y]$, and $\|G\|^2=|w|^2$.
+Fix $y$ and take a common adapted basis $(f_i)$ of $F_y$ and of a flag with threshold
+subspaces $U_1\subset U_2\subset V$. It is adapted to $G$ as well. The vector $f_i$ has
+$G$-weight $w_3+(w_2-w_3)[f_i\in U_2]+(w_1-w_2)[f_i\in U_1]$ and $F_y$-weight
+$3[f_i\in W_y]-\dim W_y$. For each subspace $U\in\{U_1,U_2,V\}$, exactly $\dim U$ of the
+$f_i$ lie in $U$ and exactly $\dim(U\cap W_y)$ lie in $U\cap W_y$. Since $\ell_y(V)=0$,
+this gives $[G,F_y]=3(w_2-w_3)\ell_y(U_2)+3(w_1-w_2)\ell_y(U_1)$. Multiplying by
+$c(x,y)$ and summing over $y$ gives $3\langle w,g_x(\Phi)\rangle$.
+\end{proof}
+
+\begin{lemma}\label{lem:moreau}
+Let $g\in\R^3$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $w\in C$ and $r=g-w$ satisfy $r_1\le0$, $r_1+r_2\le0$, $r_1+r_2+r_3=0$ and
+$\langle r,w\rangle=0$, then $w=\operatorname{pr}_C(g)$.
+\item For every closed convex cone $C'\subseteq\R^3$,
+$\min_{w\in C'}\bigl(\frac7{26}|w|^2-3\langle w,g\rangle\bigr)=-\frac{117}{14}|\operatorname{pr}_{C'}(g)|^2$,
+attained at $w=\frac{39}7\operatorname{pr}_{C'}(g)$.
+\item If $g$ is not strictly decreasing, then $\operatorname{pr}_C(g)$ has at most two
+distinct entries.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Every $c\in C$ equals $c_3(1,1,1)+(c_2-c_3)(1,1,0)+(c_1-c_2)(1,0,0)$ with
+$c_2-c_3,c_1-c_2\ge0$, so $\langle r,c\rangle\le0$. Hence
+$|g-c|^2=|r|^2+2\langle r,w\rangle-2\langle r,c\rangle+|w-c|^2\ge|r|^2=|g-w|^2$.
+(b) Let $p=\operatorname{pr}_{C'}(g)$. Since $tp\in C'$ for all $t\ge0$ and
+$t\mapsto|g-tp|^2$ is minimal at $t=1$, we have $\langle g-p,p\rangle=0$. Hence
+$|g|^2=|p|^2+|g-p|^2$, which is Moreau's decomposition~\cite{Moreau}. With
+$\mu=\frac{39}7$ we have
+$\frac7{26}|w|^2-3\langle w,g\rangle=\frac7{26}\bigl(|w-\mu g|^2-\mu^2|g|^2\bigr)$. As
+$C'$ is a cone, the nearest point of $C'$ to $\mu g$ is $\mu p$. So the minimum is
+$\frac7{26}\mu^2\bigl(|g-p|^2-|g|^2\bigr)=-\frac7{26}\mu^2|p|^2=-\frac{117}{14}|p|^2$.
+(c) If $\operatorname{pr}_C(g)$ had three distinct entries, it would be an interior
+point of $C$. A nearest point in the interior of a convex set equals $g$, so $g$
+would be strictly decreasing.
+\end{proof}
+
+The pool-adjacent-violators algorithm~\cite{Ayer,Barlow} computes
+$\operatorname{pr}_C(g)$. It repeatedly replaces adjacent blocks of entries that
+violate the order by their weighted average. We use it only to produce
+candidates, and every output is certified by Lemma~\ref{lem:moreau}(a).
+
+For a site $x$ put $s_x=L_x(W_x)$, and let $\hat g_x=(s_x,-\frac{s_x}2,-\frac{s_x}2)$
+if $x$ is a point and $\hat g_x=(\frac{s_x}2,\frac{s_x}2,-s_x)$ if $x$ is a line.
+
+\begin{theorem}[One-step rigidity]\label{thm:pav}
+In the model of Proposition~\ref{prop:scores} the following hold.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For every site $x$ and every weighted flag $G$ on $V$,
+\[
+ \Psi[x\leftarrow G]\ \ge\ \Psi[x\leftarrow0]-\tfrac{117}{14}\,|\operatorname{pr}_C(\hat g_x)|^2 ,
+\]
+and the right-hand side is the minimum of $\Psi[x\leftarrow G']$ over the one-step
+flags $G'$ whose threshold subspace is $W_x$. Equivalently,
+$|\operatorname{pr}_C(g_x(\Phi))|^2\le|\operatorname{pr}_C(\hat g_x)|^2$ for all
+$26\cdot105=2{,}730$ pairs of a site $x$ and a complete flag $\Phi$ of $V$. Thus no
+site beats its best one-step flag by passing to more steps or to other subspaces.
+\item For each site $x$ and each of the five complete flags $\Phi$ refining
+$0\subset W_x\subset V$, $130$ pairs in total, the gain vector $g_x(\Phi)$ is not
+strictly decreasing. Hence on each such refinement the optimal weights take at most
+two distinct values.
+\item For $x=p_9$ we have $s_x=\frac{19}{78}$. Three of its five refinements have gain
+vector $\frac1{78}(19,-14,-5)$ and two have $\frac1{78}(19,-23,4)$. In all five cases
+the pool-adjacent-violators algorithm pools the last two entries and returns
+$\hat g_x=\frac1{78}(19,-\frac{19}2,-\frac{19}2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every weighted flag $G$ on $V$ has an adapted basis that is also adapted to some
+complete flag $\Phi$ (refine the chain of threshold subspaces of $G$), and its weight
+vector in this basis lies in $C$. Conversely, every $\Phi$ and $w\in C$ define a
+weighted flag. By Lemma~\ref{lem:single-site} and Lemma~\ref{lem:moreau}(b) with
+$C'=C$,
+\[
+ \min_G\Psi[x\leftarrow G]=\Psi[x\leftarrow0]-\tfrac{117}{14}\max_\Phi|\operatorname{pr}_C(g_x(\Phi))|^2,
+\]
+where $\Phi$ runs over the $105$ complete flags of $V$ ($21$ points, and $5$ lines
+through each). Let $x$ be a point; lines are treated in the same way with
+$w_1=w_2$. The one-step flags with threshold subspace $W_x$ are the flags with
+weights in $C'=\{w\in C:w_2=w_3\}$ on any $\Phi$ with $U_1=W_x$. For them
+$\langle w,g_x(\Phi)\rangle=(w_1-w_2)s_x=\langle w,\hat g_x\rangle$. If $s_x\ge0$ then
+$\hat g_x\in C'$. If $s_x<0$ then $\operatorname{pr}_C(\hat g_x)=0$ by
+Lemma~\ref{lem:moreau}(a), applied with $w=0$ and $r=\hat g_x$. In both cases
+$\operatorname{pr}_C(\hat g_x)\in C'$, hence
+$\operatorname{pr}_{C'}(\hat g_x)=\operatorname{pr}_C(\hat g_x)$. Now
+Lemma~\ref{lem:moreau}(b), applied to $C'$, identifies the right-hand side of~(a)
+with the best one-step value.
+
+The script computes the $2{,}730$ vectors $g_x(\Phi)$ and the $26$ vectors
+$\hat g_x$ exactly. It projects all of them by the pool-adjacent-violators
+algorithm, certifies each of the $2{,}756$ projections by
+Lemma~\ref{lem:moreau}(a), and checks the inequality in~(a) and the statements
+in~(b) and~(c). The last sentence of~(b) follows from Lemma~\ref{lem:moreau}(b),(c).
+\end{proof}
+
+\begin{remark}\label{rem:pav-levels}
+A weighted flag on the three-dimensional space $V$ has at most three distinct
+weights. So Theorem~\ref{thm:pav}(a) covers flags with any number of levels. For
+every $k\ge2$, and in particular for $k=2,\dots,8$, the best value of
+$\Psi[x\leftarrow G]$ over flags $G$ with at most $k$ levels equals the best
+one-step value. In other words, the gain from additional levels is exactly zero.
+The theorem concerns one site at a time, all other sites being fixed. It says
+nothing about simultaneous changes of several sites or about larger ambient spaces.
+\end{remark}
+
+\section{Tensor powers over \texorpdfstring{$\F_3$}{F3}}\label{sec:tensor}
+
+By Theorem~\ref{mt:rigidity}(b), a nonconstant placement of $M_3(\F_3)$ with
+$M_3=3M_1$ requires $\charac K=3$. Example~\ref{ex:graph} realizes it with one-step
+flags. In this section tensor powers give multi-level examples. The resulting
+configurations carry two algebraic invariants that separate characteristic three
+from characteristic two.
+
+\subsection{Tensor products of weighted flags}
+
+For weighted flags $X$ on $V$ and $Y$ on $V'$ let $X\otimes Y$ be the weighted flag
+on $V\otimes V'$ with $(X\otimes Y)_{\ge a}=\sum_{s+t\ge a}X_{\ge s}\otimes Y_{\ge t}$.
+Suppose $(e_i)$ with weights $(x_i)$ is adapted to $X$ and $(f_j)$ with weights
+$(y_j)$ is adapted to $Y$. Then $(e_i\otimes f_j)$ with weights $(x_i+y_j)$ is adapted
+to $X\otimes Y$, since both sides of the definition are spanned by the
+$e_i\otimes f_j$ with $x_i+y_j\ge a$. In particular, common adapted bases of $X,X'$ and
+of $Y,Y'$ give a common adapted basis of $X\otimes Y$ and $X'\otimes Y'$.
+
+\begin{proposition}\label{prop:tensor-eq}
+Let $\charac K=3$, let $m\ge1$, and for $x\in M_3(\F_3)$ let
+$X_x=(1_{U_x})^{\otimes m}$ on $(K^6)^{\otimes m}$, with $U_x$ as in
+Example~\ref{ex:graph}. Then $X_x$ has the $m+1$ weights $0,1,\dots,m$, and
+\[
+ d(X_x,X_y)^2=2m\,6^{m-1}\rk(x-y).
+\]
+In particular $M_3=3M_1$ for these $(m+1)$-level placements.
+\end{proposition}
+
+\begin{proof}
+Let $j=\rk(x-y)$. Since $\dim U_x=\dim U_y=3$ and $\dim(U_x\cap U_y)=3-j$, a common
+adapted basis of $1_{U_x}$ and $1_{U_y}$ consists of $3-j$ vectors with weight pair
+$(1,1)$, $j$ with $(1,0)$, $j$ with $(0,1)$ and $3-j$ with $(0,0)$. Let
+$\delta(i)\in\{0,\pm1\}$ be the difference of the two weights of the $i$-th vector.
+Then $\sum_i\delta(i)=0$ and $\sum_i\delta(i)^2=2j$. The product basis is a common
+adapted basis of $X_x$ and $X_y$. Expanding the square and summing over the
+$6^m$ basis tensors gives
+\[
+ d(X_x,X_y)^2=\sum_{i_1,\dots,i_m}\Bigl(\sum_{t=1}^m\delta(i_t)\Bigr)^2
+ =m\,6^{m-1}\sum_i\delta(i)^2+m(m-1)\,6^{m-2}\Bigl(\sum_i\delta(i)\Bigr)^2=2jm\,6^{m-1}.
+\]
+The weight of a basis tensor is its number of factors from $U_x$, and all values
+$0,\dots,m$ occur.
+\end{proof}
+
+\subsection{A non-Fano minor of the Veronese matroid}
+
+For $p\in\mathrm{PG}(2,3)$ with coordinate vector $v_p=(x,y,z)$ let
+$v^{(2)}_p=(x^2,y^2,z^2,xy,xz,yz)\in\F_3^6$. These are the coordinates of
+$v_p\otimes v_p$ in $\operatorname{Sym}^2(\F_3^3)$, and $\langle v_p\otimes v_p\rangle$ is
+the top threshold subspace of $(1_{\langle v_p\rangle})^{\otimes2}$. Let $M(V_{13})$ be
+the matroid on the $13$ points of $\mathrm{PG}(2,3)$ in which a set is independent if
+its vectors $v^{(2)}_p$ are linearly independent over $\F_3$. Recall that the
+non-Fano matroid $F_7^-$ is the simple rank-$3$ matroid on seven elements
+$q_1,q_2,q_3,q_4,a,b,c$ whose dependent three-element sets are exactly
+$\{a,q_1,q_2\}$, $\{a,q_3,q_4\}$, $\{b,q_1,q_3\}$, $\{b,q_2,q_4\}$, $\{c,q_1,q_4\}$
+and $\{c,q_2,q_3\}$~\cite{Oxley}.
+
+\begin{theorem}\label{thm:veronese}
+\begin{enumerate}[label=(\alph*),nosep]
+\item $M(V_{13})$ has rank $6$, and its dependent four-element sets are exactly the
+$13$ lines of $\mathrm{PG}(2,3)$.
+\item Contract the three coordinate points, and restrict to the four points with
+no zero coordinate and the three points $(1,1,0)$, $(1,0,1)$, $(0,1,1)$. The resulting
+minor is $F_7^-$. The four points with no zero coordinate form the quadrangle
+$q_1,\dots,q_4$, and $(1,1,0)$, $(1,0,1)$, $(0,1,1)$ play the roles of $a,b,c$.
+\item $F_7^-$, and hence $M(V_{13})$, is not representable over any field of
+characteristic two.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) This is a finite rank computation over $\F_3$, done by the script.
+
+(b) The vectors of the coordinate points are the first three unit vectors of
+$\F_3^6$. So the contraction is represented by the images of the other vectors
+modulo these, that is, by the coordinates $(xy,xz,yz)$. The points $(1,1,0)$,
+$(1,0,1)$, $(0,1,1)$ map to $a=(1,0,0)$, $b=(0,1,0)$, $c=(0,0,1)$. The points
+$(1,1,1)$, $(1,1,2)$, $(1,2,1)$, $(1,2,2)$ map to $q_1=(1,1,1)$, $q_2=(1,2,2)$,
+$q_3=(2,1,2)$, $q_4=(2,2,1)$. Over $\F_3$,
+\[
+ q_1+q_2=2a,\quad q_3+q_4=a,\quad q_1+q_3=2b,\quad q_2+q_4=b,\quad q_1+q_4=2c,\quad q_2+q_3=c,
+\]
+so the six triples above are dependent. The vectors $a,b,c$ are independent. A
+direct check, also done by the script, shows that no two of the seven vectors are
+parallel and that no other triple is dependent.
+
+(c) Suppose $u_1,\dots,u_4,u_a,u_b,u_c$ represent $F_7^-$ over a field $K$ of
+characteristic two. The vectors $u_1,u_2,u_3$ are independent and span the rank-$3$
+space. Hence $u_4=\alpha u_1+\beta u_2+\gamma u_3$ with $\alpha\beta\gamma\ne0$, because no
+three of $u_1,\dots,u_4$ are dependent. After replacing $u_1,u_2,u_3$ by $\alpha u_1$,
+$\beta u_2$, $\gamma u_3$ we have $u_4=u_1+u_2+u_3$. The planes $\langle u_1,u_2\rangle$
+and $\langle u_3,u_4\rangle$ are distinct, and their intersection contains
+$u_4-u_3=u_1+u_2$. So $u_a$ is a nonzero multiple of $u_1+u_2$. Likewise $u_b$ and
+$u_c$ are nonzero multiples of $u_4-u_2=u_1+u_3$ and $u_4-u_1=u_2+u_3$. The
+coordinate matrix of $u_1+u_2$, $u_1+u_3$, $u_2+u_3$ has determinant $-2=0$, which
+contradicts the independence of $\{a,b,c\}$. Finally, let vectors $(w_e)$ represent
+a matroid $M$ and let $I$ be independent. Then the images of the $w_e$, $e\notin I$,
+in the quotient by $\langle w_i:i\in I\rangle$ represent the contraction $M/I$, and
+subfamilies represent restrictions. So a characteristic-two representation of
+$M(V_{13})$ would yield one of $F_7^-$.
+\end{proof}
+
+Thus the top threshold subspaces of the tensor square of the characteristic-three
+one-step configuration $p\mapsto1_{\langle v_p\rangle}$ form a configuration of lines
+whose matroid has no characteristic-two representation.
+
+\subsection{Bulk violations of the characteristic-two inclusion}
+
+For a subspace $U\subseteq\F_3^3$ and $1\le k\le m$ let
+\[
+ U^{(m,k)}=\sum_{|S|=k}\ \bigotimes_{t=1}^mU^S_t\ \subseteq(\F_3^3)^{\otimes m},
+ \qquad U^S_t=U\ (t\in S),\quad U^S_t=\F_3^3\ (t\notin S),
+\]
+which is the threshold subspace $(1_U)^{\otimes m}_{\ge k}$. Let $A,B,C,D$ be the
+quadrangle $\langle e_1\rangle$, $\langle e_2\rangle$, $\langle e_3\rangle$,
+$\langle e_1+e_2+e_3\rangle$ of $\mathrm{PG}(2,3)$. Define $S_1,S_2,S_3$ as in
+Lemma~\ref{lem:char2-lattice} for the four subspaces $A^{(m,k)},\dots,D^{(m,k)}$, and
+put $\epsilon_{m,k}=\dim(S_1+S_2+S_3)-\dim(S_1+S_2)$. For $m=1$ the $S_i$ are the three
+diagonal points of the quadrangle, which are not collinear over $\F_3$. Let
+$T=\langle e_1+e_2,e_1+e_3\rangle$ be the line through the first two diagonal points,
+and let $T_s=T^{(m,s)}$. Recall that $F(S,T)=\dim S-\dim(S\cap T)$.
+
+\begin{proposition}\label{prop:bulk}
+Over $\F_3$ the dimensions are as follows, where $A'=A^{(m,k)}$ and $B'=B^{(m,k)}$:
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$(m,k)$ & $3^m$ & $\dim A'$ & $\dim(A'+B')$ & $\dim S_1$ & $\dim(S_1+S_2)$ &
+$\dim(S_1+S_2+S_3)$ & $\epsilon_{m,k}$ & $\epsilon_{m,k}/3^m$\\
+\midrule
+$(1,1)$ & $3$ & $1$ & $2$ & $1$ & $2$ & $3$ & $1$ & $1/3$\\
+$(2,1)$ & $9$ & $5$ & $8$ & $7$ & $9$ & $9$ & $0$ & $0$\\
+$(3,2)$ & $27$ & $7$ & $14$ & $2$ & $4$ & $6$ & $2$ & $2/27$\\
+$(4,2)$ & $81$ & $33$ & $60$ & $39$ & $66$ & $81$ & $15$ & $5/27$\\
+$(5,2)$ & $243$ & $131$ & $212$ & $181$ & $242$ & $243$ & $1$ & $1/243$\\
+$(5,3)$ & $243$ & $51$ & $102$ & $3$ & $6$ & $9$ & $3$ & $1/81$\\
+$(6,3)$ & $729$ & $233$ & $446$ & $168$ & $296$ & $384$ & $88$ & $88/729$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the excess is $\epsilon_{4,2}/3^4=\frac{15}{81}\approx18.52\%$ of the
+ambient dimension for $(m,k)=(4,2)$, and $\epsilon_{6,3}/3^6=\frac{88}{729}\approx12.07\%$
+for $(6,3)$. Over any field of characteristic
+two, $\epsilon=0$ for any four subspaces, by Lemma~\ref{lem:char2-lattice}. The
+quotient gaps are as follows:
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+$(m,k)$ & $F(S_3,T_s)-F(S_1,T_s)-F(S_2,T_s)$ for $s=1,\dots,m$\\
+\midrule
+$(1,1)$ & $1$\\
+$(3,2)$ & $1,\ -1,\ 0$\\
+$(4,2)$ & $-1,\ -7,\ -17,\ -29$\\
+$(6,3)$ & $-1,\ -9,\ -23,\ -61,\ -110,\ -154$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+Exact Gaussian elimination over $\F_3$, done by the script.
+\end{proof}
+
+We make no claim about the behaviour of $\epsilon_{m,k}/3^m$ as $m\to\infty$. The table
+shows that it is not monotone.
+
+\section{Three barriers for atomless extensions}\label{sec:barriers}
+
+The quantitative results of Section~\ref{sec:quant} use the finiteness of the weight
+set in an essential way. The labels lie in a finitely generated group and are
+removed by additive $\F_2$-valued maps, one binary digit per round, and the bound
+decays polynomially in the number of levels. This paper does not settle whether a
+uniform gap $3M_1-M_3\ge c\,M_1$ holds for characteristic-two placements with
+arbitrarily many levels, or for limits with continuous weight distributions.
+Proposition~\ref{prop:tensor-eq} shows that any such argument must fail in
+characteristic three, where multi-level placements attain $M_3=3M_1$. This section
+records three exact facts. They show that three natural strategies do not work as
+they stand.
+
+\subsection{Measurable frame characters}
+
+\begin{theorem}\label{thm:steinhaus}
+Let $A$ be an abelian group, and let $\varphi_1,\varphi_2,\varphi_3:\R\to A$ be functions
+with countably many values whose level sets are Lebesgue measurable. Suppose that
+\[
+ \varphi_1(x)+\varphi_2(y)+\varphi_3(-x-y)=0\qquad\text{for almost every }(x,y)\in\R^2 .
+\]
+Then each $\varphi_i$ is almost everywhere equal to a constant $c_i$, and
+$c_1+c_2+c_3=0$.
+\end{theorem}
+
+\begin{proof}
+All sets below are measurable, because the $\varphi_i$ have countably many values and
+measurable level sets. Let $E\subseteq\R^2$ be the conull set where the identity
+holds. We use the following consequence of Fubini's theorem twice: if $f(x)=h(y)$
+for almost every $(x,y)$, then $f$ and $h$ are almost everywhere equal to one
+constant.
+
+\emph{Step 1.} The maps $(x,y,t)\mapsto(x,y)$ and $(x,y,t)\mapsto(x+t,y-t)$ are linear
+surjections $\R^3\to\R^2$, so preimages of null sets are null. Hence for almost
+every $(x,y,t)$ both $(x,y)$ and $(x+t,y-t)$ lie in $E$. Since $(x+t)+(y-t)=x+y$,
+subtracting the two identities gives
+$\varphi_1(x+t)-\varphi_1(x)=\varphi_2(y)-\varphi_2(y-t)$. By Fubini's theorem, for almost
+every $t$ this holds for almost every $(x,y)$. For such $t$ there is $c(t)\in A$ with
+$\varphi_1(x+t)-\varphi_1(x)=c(t)$ for almost every $x$.
+
+\emph{Step 2.} Some level set $\varphi_1^{-1}(\alpha)$ has positive measure; let $P$ be a
+subset of it with $0<|P|<\infty$. The function
+$t\mapsto|P\cap(P-t)|=\int1_P(x)1_P(x+t)\,dx$ is continuous, by continuity of
+translation in $L^1(\R)$, and equals $|P|>0$ at $t=0$. So it is positive for
+$|t|<\eta$, for some $\eta>0$. This is the argument behind Steinhaus's
+theorem~\cite{Steinhaus}. If $|t|<\eta$ and $t$ is as in Step~1, some
+$x\in P\cap(P-t)$ satisfies $\varphi_1(x+t)-\varphi_1(x)=c(t)$. Since
+$\varphi_1(x)=\varphi_1(x+t)=\alpha$, we get $c(t)=0$.
+
+\emph{Step 3.} Let $N$ be the set of $t\in\R$ with $\varphi_1(x+t)=\varphi_1(x)$ for
+almost every $x$. Null sets are translation invariant, so $N$ is a subgroup of $\R$.
+By Step~2, $N$ contains almost every point of $(-\eta,\eta)$. Let $|s|<\eta$. The sets
+$N\cap(-\eta,\eta)$ and $s-(N\cap(-\eta,\eta))$ both have full measure in the interval
+$(-\eta,\eta)\cap(s-\eta,s+\eta)$, which has positive length. So they meet, and
+$s\in N+N=N$. Hence $N\supseteq(-\eta,\eta)$, and therefore $N=\R$.
+
+\emph{Step 4.} By Step~3 and Fubini's theorem, $\varphi_1(x+t)=\varphi_1(x)$ for almost
+every $(x,t)$. Substituting $u=x+t$ gives $\varphi_1(u)=\varphi_1(x)$ for almost every
+$(x,u)$, so $\varphi_1$ is almost everywhere constant.
+
+\emph{Step 5.} The linear map $(x,y)\mapsto(y,-x-y)$ has determinant $1$. It turns
+the hypothesis into $\varphi_2(x')+\varphi_3(y')+\varphi_1(-x'-y')=0$ for almost every
+$(x',y')$. So Steps~1--4 apply to $\varphi_2$, and likewise to $\varphi_3$. Evaluating the
+identity at a point of $E$ where all three functions take their constant values
+gives $c_1+c_2+c_3=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:steinhaus}
+Let $K$ be a field of characteristic two, and let $\sigma:\R\to K$ have countably many
+values and measurable level sets. If $\sigma(x)+\sigma(y)+\sigma(-x-y)=0$ for almost
+every $(x,y)\in\R^2$, then $\sigma=0$ almost everywhere.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:steinhaus}, $\sigma$ is almost everywhere equal to a constant
+$c$ with $3c=0$. In characteristic two $3c=c$.
+\end{proof}
+
+In Step~5 of the proof of Theorem~\ref{thm:master}, the frame relation
+$r_P+r_Q+r_R=0$ holds exactly. The labels lie in a finitely generated group, and
+nonzero additive maps to $\F_2$, such as the parity of
+Proposition~\ref{prop:characters}, are available. Suppose instead that the weights
+are spread continuously, and that the labels $(r_P,r_Q)$ of a frame have a joint
+distribution with an everywhere positive density, for instance a nondegenerate
+Gaussian. Then the analogue of a frame character is a function for which the frame
+relation holds only almost everywhere. Corollary~\ref{cor:steinhaus} shows that
+every such $\F_2$-valued function vanishes, so the elimination of Step~5 has nothing
+to act on. (Exactly additive maps $\R\to\F_2$ vanish already because $\R=2\R$.)
+
+\subsection{Oblique sums in characteristic zero}
+
+\begin{lemma}\label{lem:oblique}
+Let $\varepsilon\ne0$ be real. The matrices
+$N_1=\bigl(\begin{smallmatrix}\varepsilon&1\\0&0\end{smallmatrix}\bigr)$ and
+$N_2=\bigl(\begin{smallmatrix}0&0\\1&\varepsilon\end{smallmatrix}\bigr)$ are
+diagonalizable with eigenvalues $0$ and $\varepsilon$. Their sum
+$\bigl(\begin{smallmatrix}\varepsilon&1\\1&\varepsilon\end{smallmatrix}\bigr)$ has
+eigenvalues $\varepsilon-1$ and $\varepsilon+1$.
+\end{lemma}
+
+\begin{proof}
+$N_1$ and $N_2$ are triangular with the distinct diagonal entries $\varepsilon$ and $0$.
+The sum has the eigenvectors $(1,1)$ and $(1,-1)$.
+\end{proof}
+
+Over $\Q$, Proposition~\ref{prop:certificates} writes $27e_{P_0}$ as
+$B_3^{\T}y_3$. So $27$ times an operator attached to $P_0$ is an integer combination
+of frame sums. In characteristic zero one might try to replace the rank estimates
+of Step~5 by spectral estimates. One would discretize the label operators to
+operators with eigenvalues on a fine grid of mesh $\eta$, so that every frame sum
+is diagonalizable with eigenvalues in $\{0,\eta,2\eta\}$. Lemma~\ref{lem:oblique}
+shows that small eigenvalues are not inherited by sums of operators that are
+diagonalizable in different, oblique bases. So no bound on the spectrum of the
+combination follows from bounds on the frame sums. Rank is subadditive, and this
+is exactly what Step~5 uses.
+
+\subsection{Quotient washout}
+
+In characteristic two, Lemma~\ref{lem:char2-lattice} gives $S_3\subseteq S_1+S_2$ for
+any four subspaces. Hence, by (F4) and (F3),
+\[
+ F(S_3,T)\le F(S_1+S_2,T)\le F(S_1,T)+F(S_2,T)\qquad\text{for every subspace }T.
+\]
+Over $\F_3$ the inclusion fails for the tensor-power quadrangles of
+Proposition~\ref{prop:bulk}, on a positive fraction of the ambient space. A natural
+way to turn this failure into a metric statement is to compare dimensions modulo
+the threshold subspaces $T_s$ of $(1_T)^{\otimes m}$. Here $T$ is the line through
+two diagonal points, and it avoids the third. Proposition~\ref{prop:bulk} shows
+that for $(m,k)=(4,2)$ and $(6,3)$ the quotient inequality holds with room to spare
+at every threshold $s=1,\dots,m$. The violation of the inclusion is washed out in
+every single-threshold quotient. It is detected only in the small cases $(1,1)$ and
+$(3,2)$, at $s=1$.
+
+\subsection{The Brownian-bridge kernel}
+
+\begin{lemma}\label{lem:bbridge}
+Let $q,r\in\R^n$ with $\sum_iq_i=\sum_ir_i=0$. Put $\Delta q_a=q_a-q_{a+1}$ and
+$\Delta r_b=r_b-r_{b+1}$ for $1\le a,b\le n-1$, and let $\kappa(u,v)=\min(u,v)-uv$.
+Then
+\[
+ \frac1n\sum_{i=1}^nq_ir_i=\sum_{a,b=1}^{n-1}\kappa\bigl(\tfrac an,\tfrac bn\bigr)\Delta q_a\Delta r_b,
+ \qquad
+ \frac1n\sum_{i=1}^nq_ir_{n+1-i}=-\sum_{a,b=1}^{n-1}\kappa\bigl(\tfrac an,1-\tfrac bn\bigr)\Delta q_a\Delta r_b .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\sum_{a=1}^{n-1}a\,\Delta q_a=\sum_iq_i-nq_n=-nq_n$, we have
+$q_i=\sum_a\bigl([a\ge i]-\frac an\bigr)\Delta q_a$, and similarly for $r$. Moreover
+\[
+ \frac1n\sum_{i=1}^n\Bigl([a\ge i]-\frac an\Bigr)\Bigl([b\ge i]-\frac bn\Bigr)
+ =\frac1n\Bigl(\min(a,b)-\frac{ab}n\Bigr)=\kappa\bigl(\tfrac an,\tfrac bn\bigr),
+\]
+which gives the first identity. For the second, $[b\ge n+1-i]=1-[n-b\ge i]$ gives
+$r_{n+1-i}=-\sum_b\bigl([n-b\ge i]-\frac{n-b}n\bigr)\Delta r_b$. Then the same
+computation applies with $b$ replaced by $n-b$.
+\end{proof}
+
+The function $\kappa$ is the covariance kernel of the Brownian bridge on $[0,1]$.
+Let $X$ and $Y$ be flags with weight sum zero on an $n$-dimensional space, with a
+common adapted basis in which both weight sequences are non-increasing. Then the
+first identity expresses $[X,Y]/n$ through the jumps of the weights at the
+quantiles $a/n$. If one of the sequences is reversed, the second identity applies.
+In the model of Proposition~\ref{prop:scores}, the pairs with $\pi(p)\in\lambda(\ell)$ are
+of the first kind and the pairs with $\pi(p)\notin\lambda(\ell)$ are of the second kind. In the limit of many levels the two
+identities become integrals with the kernels $\kappa(u,v)$ and $-\kappa(u,1-v)$. This is
+the natural form of the pairings in atomless limits. The identities are exact for
+every $n$, and we claim no inequality from them.
+
+\paragraph{Scope.} We do not treat placements in CAT(0) spaces other than spaces of
+weighted flags, nor upper bounds of CAT(0) type for ratios of moments. Such
+questions need tools beyond the exact algebraic arguments of this paper.
+
+\section{The verification script}\label{sec:verify}
+
+The script \texttt{verify.py} uses only the Python standard library, with exact
+integer, rational and finite-field arithmetic. Before anything else it parses its
+own source code. It asserts that the source contains no floating-point literals, no
+calls of \texttt{float} or \texttt{complex}, no true division and no import of a
+floating-point module. It then checks, in this order:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item the classes, the matrix $Q(q)$ and identity~\eqref{eq:charpoly} of
+Section~\ref{sec:spectrum}, including enumerations for $q\in\{2,3,4,5,7,8,9\}$;
+\item the integral certificates and modular ranks of
+Proposition~\ref{prop:certificates};
+\item the frames and frame cubes of $M_3(\F_3)$;
+\item Proposition~\ref{prop:cert21}, Lemmas~\ref{lem:parity}, \ref{lem:stab}
+and~\ref{lem:c05}, and Remark~\ref{rem:hull};
+\item the branch-and-bound search of Theorem~\ref{thm:wmin} for rooted solutions of
+weight at most $15$ ($1{,}158{,}514$ nodes);
+\item the fifteen-site configuration and the bookkeeping of
+Section~\ref{sec:levels};
+\item all constants and numerical bounds of Section~\ref{sec:quant};
+\item Propositions~\ref{prop:characters} and~\ref{prop:carries} on small windows;
+\item Lemma~\ref{lem:unital}, Proposition~\ref{prop:model},
+Theorem~\ref{thm:hitting} and Proposition~\ref{prop:scores};
+\item Proposition~\ref{prop:chart};
+\item Theorem~\ref{thm:pav}, with $2{,}756$ projections certified by
+Lemma~\ref{lem:moreau}(a);
+\item Theorem~\ref{thm:veronese};
+\item Proposition~\ref{prop:bulk}, and Proposition~\ref{prop:tensor-eq} for
+$m\le4$;
+\item Lemmas~\ref{lem:oblique} and~\ref{lem:bbridge} on sample inputs.
+\end{enumerate}
+The default run, \texttt{python3 -B -W error verify.py}, takes about ten to fifteen
+seconds. The option \texttt{--deep} adds the rooted searches for weight at most $17$
+and $19$ ($11{,}187{,}711$ and $114{,}191{,}948$ nodes) and a search for weight at most
+$13$ without symmetry reduction ($669{,}440$ nodes); it takes about eleven minutes.
+The option \texttt{--deeper} adds the search for weight at most $19$ without symmetry
+reduction ($612{,}755{,}437$ nodes), which takes about an hour. Each run exits with a
+nonzero status at the first failed check.
+
+\section*{Acknowledgments and Provenance}
+
+This paper is the result of a collaborative workflow combining discovery,
+formalization and independent adversarial verification with AI models.
+GPT-6.3-Astra contributed the initial CAT(0) exclusion arguments and the
+weighted-flag framework on which the paper is built. Gemini 4 Neon contributed the
+six-eigenvalue spectrum of $B_q^{\T}B_q$, the strict inequality $M_3<3M_1$ for
+characteristic-two flags with any number of levels, the $21$-frame binary left
+inverse, the $\Omega(k^{-17})$ equal-weight gap, the pool-adjacent-violators
+one-step rigidity, and the three atomless barriers. Claude Opus 5.5 performed a
+cold-start hostile verification of all claims. It also carried out the exhaustive
+branch-and-bound proof that establishes $\Wmin(B_3\bmod2)=21$ exactly: a
+$114{,}191{,}948$-node rooted search, confirmed by a $612{,}755{,}437$-node search
+without symmetry reduction. All proofs in this paper are complete and
+self-contained, with zero reliance on external 2026 preprints. Every finite
+computation is backed by the accompanying exact, zero-float verification script
+\texttt{verify.py}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AB}
+P.~Abramenko and K.~S. Brown, \emph{Buildings: Theory and Applications}, Graduate
+Texts in Mathematics 248, Springer, New York, 2008.
+
+\bibitem{Ayer}
+M.~Ayer, H.~D. Brunk, G.~M. Ewing, W.~T. Reid and E.~Silverman, An empirical
+distribution function for sampling with incomplete information, \emph{Ann. Math.
+Statist.} 26 (1955), 641--647.
+
+\bibitem{Barlow}
+R.~E. Barlow, D.~J. Bartholomew, J.~M. Bremner and H.~D. Brunk, \emph{Statistical
+Inference under Order Restrictions}, Wiley, London, 1972.
+
+\bibitem{BN}
+I.~D. Berg and I.~G. Nikolaev, Quasilinearization and curvature of Aleksandrov
+spaces, \emph{Geom. Dedicata} 133 (2008), 195--218.
+
+\bibitem{BH}
+M.~R. Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive Curvature},
+Grundlehren der mathematischen Wissenschaften 319, Springer, Berlin, 1999.
+
+\bibitem{BrHa}
+A.~E. Brouwer and W.~H. Haemers, \emph{Spectra of Graphs}, Universitext, Springer,
+New York, 2012.
+
+\bibitem{GR}
+C.~Godsil and G.~Royle, \emph{Algebraic Graph Theory}, Graduate Texts in
+Mathematics 207, Springer, New York, 2001.
+
+\bibitem{Hirschfeld}
+J.~W.~P. Hirschfeld, \emph{Projective Geometries over Finite Fields}, 2nd ed.,
+Oxford University Press, Oxford, 1998.
+
+\bibitem{Moreau}
+J.-J. Moreau, D\'ecomposition orthogonale d'un espace hilbertien selon deux c\^ones
+mutuellement polaires, \emph{C. R. Acad. Sci. Paris} 255 (1962), 238--240.
+
+\bibitem{Oxley}
+J.~Oxley, \emph{Matroid Theory}, 2nd ed., Oxford Graduate Texts in Mathematics 21,
+Oxford University Press, Oxford, 2011.
+
+\bibitem{Steinhaus}
+H.~Steinhaus, Sur les distances des points dans les ensembles de mesure positive,
+\emph{Fund. Math.} 1 (1920), 93--104.
+
+\end{thebibliography}
+
+\end{document}
