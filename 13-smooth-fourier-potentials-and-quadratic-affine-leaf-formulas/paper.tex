@@ -1,0 +1,1184 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\IP}{\mathrm{IP}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\An}[1]{\lVert #1\rVert_{A}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\LX}{L_{\mathrm{DM}\circ\oplus}}
+\newcommand{\Ent}{\mathcal{E}}
+\newcommand{\cb}{\bar c}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Rp}{\operatorname{Re}}
+\DeclareMathOperator{\supp}{supp}
+
+\title{Smooth Signed-Fourier Potentials,\\ Additive Spectral-Norm Formula Bounds,\\ and Exact Quadratic Lower Bounds Over Affine Leaves}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study De Morgan formulas on $\F_2^N$ whose leaves are arbitrary Boolean functions, charged per occurrence, and whose leaf signs $l_i$ have spectral norms (Fourier $\ell_1$ norms) $B_i=\sum_\gamma\abs{\widehat{l_i}(\gamma)}\ge1$.
+For two real functions with normalized Fourier vectors $\alpha,\beta$ we introduce the smooth signed-Fourier potential $F(\alpha,\beta)=\sum_\gamma\alpha_\gamma\beta_\gamma\ln(\alpha_\gamma^2+\beta_\gamma^2)$.
+It is separable, smooth in each argument separately (though not jointly), and splitting either argument into nonnegative parts changes the potential by at most $\Lambda=2+\frac12\sqrt{9+6\sqrt3}<4.202$ times the increase of a product of $L^2$ norms.
+These increases telescope along every fractional routing of Karchmer--Wigderson certificates, with no balancing.
+At the root the potential equals, exactly, a Fourier entropy of the computed function; at a leaf a Hadamard three-lines argument bounds it by $1+\frac2e+e\ln B_i$, and it vanishes exactly at affine leaves.
+Consequently every fractional certificate routing $(q_i)$ of a formula correlating with a target whose Fourier coefficients are at most $2^{-b}$ satisfies $\sum_i\sqrt{q_i}\,(1+\ln B_i)=\Omega(b)$ and hence $\sum_i(1+\ln B_i)^2=\Omega(b^2)$, with explicit constants.
+For inner product on $N=2m$ bits this gives $L_{\mathrm{DM}\circ\oplus}(\IP_m)>m^2/37=N^2/148$, which matches the upper bounds $2m^2-2$ and $\frac43m^2$ (for $m=3\cdot2^t$) up to a constant factor.
+It also gives correlation bounds, a single additive budget for mixed leaves (affine functions, conjunctions of parities, parity decision trees, bent functions and functions of few linear forms, and parity subformulas with few nonlinear gates), and an independent second proof by balanced cluster decompositions.
+As a companion result we prove an unconditional entropy bound for causal equality verification on bipartite supply graphs, giving $9B/4$ bits per arc on $K_{4,4}$.
+All proofs are self-contained, and every finite identity and numerical constant is checked by an accompanying exact, zero-float script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Formulas over spectrally simple leaves}
+Fix $N\ge1$ and equip $\F_2^N$ with the uniform probability measure.
+For $h\colon\F_2^N\to\R$ and a frequency $\gamma\in\F_2^N$ write $\chi_\gamma(x)=(-1)^{\gamma\cdot x}$, $\widehat h(\gamma)=\E_x h(x)\chi_\gamma(x)$ and $\An h=\sum_\gamma\abs{\widehat h(\gamma)}$ (the \emph{spectral norm}).
+A \emph{sign function} takes values in $\{\pm1\}$; the sign of a Boolean function $\ell$ is $(-1)^{\ell}$.
+
+A \emph{De Morgan formula with arbitrary leaves} is a finite rooted tree whose internal nodes are AND and OR gates of arbitrary fan-in and whose leaves, called \emph{leaf occurrences} $i=1,\dots,S$, are labelled by Boolean functions $\ell_i\colon\F_2^N\to\{0,1\}$.
+Negations are absorbed into the leaves, repeated functions and overlapping inputs are allowed, and the \emph{size} is the number $S$ of occurrences.
+We write $l_i=(-1)^{\ell_i}$ and $B_i=\An{l_i}$; always $B_i\ge1$, with equality exactly when $\ell_i$ is affine (Lemma~\ref{lem:Fourier}).
+If every leaf is affine, that is $\ell_i(x)=\eta_i\cdot x+c_i$, we obtain the class $\mathrm{DM}\circ\oplus$ of De Morgan formulas over affine parities, and $\LX(h)$ denotes the least size of such a formula computing $h$.
+Random restrictions, the engine behind the strongest De Morgan formula lower bounds~\cite{Andreev87,Hastad98,Tal14}, do not simplify a parity of many variables, so $\mathrm{DM}\circ\oplus$ is the simplest model in which that obstruction appears.
+
+\subsection{Certificate routings}
+Let a formula compute the sign $f$, so $f(x)=-1$ exactly when the formula outputs $1$ (\emph{accepted} inputs) and $f(y)=1$ on \emph{rejected} inputs.
+On an accepted input, pass a unit mass from the root downwards, copying it to all children of an AND gate and splitting it among the true children of an OR gate.
+On a rejected input do the same with the roles of the gates exchanged: copy at OR, split among false children at AND.
+The splits may be fractional and may depend on the whole respective input.
+Writing $a_i(x)$ and $c_i(y)$ for the masses reaching occurrence $i$, put
+\[
+q_i=\E\bigl[a_i^2\bigm| f=-1\bigr]\;\E\bigl[c_i^2\bigm| f=1\bigr].
+\]
+We always have $\sum_iq_i\le1$ (Lemma~\ref{lem:routing}).
+With deterministic splits this is a Karchmer--Wigderson protocol~\cite{KW90}: the two certificates share exactly one leaf, which separates the two inputs, and $q_i$ is the probability that the shared leaf is $i$ when the inputs are drawn independently from the two labels.
+For affine leaves this is the parity version of the Karchmer--Wigderson game.
+
+\subsection{Main results}
+For a nonconstant sign $f$ let $P=\Pr[f=-1]$, $Q=\Pr[f=1]$ and $s_\gamma=\frac14\widehat f(\gamma)^2$.
+Parseval gives $\sum_{\gamma\ne0}s_\gamma=PQ$ (Lemma~\ref{lem:root}), so $\pi_f(\gamma)=s_\gamma/PQ$ is a probability distribution on the nonzero frequencies.
+We call
+\begin{equation}\label{eq:Ent}
+\Ent(f)=\frac1{\sqrt{PQ}}\sum_{\gamma\ne0}s_\gamma\ln\frac{PQ}{s_\gamma}=\sqrt{PQ}\;H(\pi_f)
+\end{equation}
+the \emph{normalized Fourier entropy} of $f$; here $H$ is the Shannon entropy in nats, and terms with $s_\gamma=0$ are omitted.
+Throughout,
+\[
+\kappa=\tfrac12\sqrt{9+6\sqrt3}\in(2.2018,\,2.2019),\qquad \Lambda=2+\kappa<4.2019 .
+\]
+
+\begin{theorem}[Master inequality]\label{thm:master}
+Let a De Morgan formula with arbitrary leaves compute a nonconstant sign $f$.
+For every fractional certificate routing,
+\begin{equation}\label{eq:master}
+\sum_{i=1}^S\omega_i\sqrt{q_i}\ \ge\ \Lambda+\Ent(f),\qquad
+\omega_i=\begin{cases}\Lambda, & B_i=1\ (\text{affine leaf}),\\[2pt] \Lambda+1+\frac2e+e\ln B_i, & B_i>1.\end{cases}
+\end{equation}
+Consequently $\sum_{i=1}^S\omega_i^2\ge(\Lambda+\Ent(f))^2$, and $\LX(f)\ge(1+\Ent(f)/\Lambda)^2$.
+\end{theorem}
+
+The normalized Fourier entropy is large whenever $f$ correlates with a spectrally flat target, which gives the additive spectral-norm theorem.
+
+\begin{theorem}[Additive spectral-norm bound]\label{thm:additive}
+Let $g$ be a sign function with $\max_\gamma\abs{\widehat g(\gamma)}\le2^{-b}$, let a De Morgan formula with arbitrary leaves compute a sign $f$ with $\abs{\E fg}\ge c$, and suppose $\cb=c-2^{-b}>0$.
+Then every fractional certificate routing satisfies
+\begin{equation}\label{eq:additive}
+\sum_{i=1}^S\sqrt{q_i}\,(1+\ln B_i)\ \ge\ \frac{\Lambda+\Ent(f)}{\Lambda+1+2/e}\ \ge\ \frac{\cb^{\,2}}{24}\Bigl(b\ln2-\ln\frac2{\cb^{\,2}}\Bigr).
+\end{equation}
+If $b\ge4\log_2(4/c)$, the left side is at least $c^2b/124$, and therefore
+\[
+\sum_{i=1}^S(1+\ln B_i)^2\ \ge\ \frac{c^4b^2}{15376}.
+\]
+\end{theorem}
+
+The inner product $\IP_m(a,b)=\sum_{j=1}^ma_jb_j$ on $N=2m$ bits has $\abs{\widehat{(-1)^{\IP_m}}}\equiv2^{-m}$, so $b=m$.
+
+\begin{theorem}[Inner product over affine leaves]\label{thm:IP}
+For every $m\ge1$,
+\[
+\frac{m^2}{37}\ <\ \Bigl(1+\frac{\sqrt{1-4^{-m}}\,\ln(4^m-1)}{2\Lambda}\Bigr)^2\ \le\ \LX(\IP_m).
+\]
+Moreover $\LX(\IP_1)=2$, $\LX(\IP_2)\le6$, $\LX(\IP_3)\le12$, $\LX(\IP_m)\le2m^2-2$ for every $m\ge2$, $\LX(\IP_m)\le\frac43m^2$ for $m=3\cdot2^t$ and $\LX(\IP_m)\le\frac32m^2$ for $m=2^t\ge2$.
+In particular $N^2/148<\LX(\IP_m)<N^2/2$ for all $m\ge2$, so $\LX(\IP_m)=\Theta(N^2)$.
+Finally, every $\mathrm{DM}\circ\oplus$ formula $F$ with $S$ leaves on $\F_2^{2m}$ satisfies
+\[
+\bigl|\E_x(-1)^{F(x)+\IP_m(x)}\bigr|\ \le\ 7\,S^{1/4}m^{-1/2}+2^{1-m/4}.
+\]
+\end{theorem}
+
+The bound of Theorem~\ref{thm:master} is additive over leaves, so leaves of different kinds can be mixed in one budget.
+
+\begin{corollary}[Mixed leaves]\label{cor:mixed}
+Every De Morgan formula computing $\IP_m$ satisfies $\sum_i\omega_i^2\ge(m\ln2)^2$.
+The weights $\omega_i$ of~\eqref{eq:master} are bounded using $B=1$ for affine leaves, $B<3$ for an AND or OR of any number of affine literals, $B\le\lambda$ for a parity decision tree with $\lambda$ leaves, $B\le2^{k/2}$ for any function of $k$ linear forms (with equality for bent functions of $k$ independent forms), and $B\le2^t$ for a parity subformula with $t$ AND/OR gates.
+In particular, let a formula of fan-in two over the full binary basis, with affine leaves, compute $\IP_m$.
+Call a gate an XOR gate if it computes XOR or XNOR of its inputs, and an AND/OR gate if it computes one of the eight functions $(x\oplus\epsilon_1)\wedge(y\oplus\epsilon_2)$ and $(x\oplus\epsilon_1)\vee(y\oplus\epsilon_2)$.
+If every subtree rooted at an XOR gate contains at most $d$ AND/OR gates, then the formula has more than $m^2/(75(1+d))$ leaves.
+\end{corollary}
+
+The smooth potential handles fractional routings and arbitrary splitting trees.
+For deterministic routings we also give an independent second proof, based on the (non-smooth) signed entropy of the Karchmer--Wigderson rectangle partition and on a balanced decomposition of the protocol tree into clusters.
+
+\begin{theorem}[Deterministic routings, by cluster decomposition]\label{thm:cluster}
+For every deterministic certificate routing, with $p_i$ the probability that occurrence $i$ is the common leaf,
+\[
+\sum_{i=1}^S\sqrt{p_i}\,\Bigl(C_{\mathrm{cl}}+[B_i>1]\,(1+e\ln B_i)\Bigr)\ \ge\ \Ent(f),\qquad C_{\mathrm{cl}}=\sqrt2\Bigl(\frac1e+\ln3\Bigr)\Bigl(1+\frac{2}{1-\sqrt{2/3}}\Bigr)<25 ,
+\]
+and hence $\sum_i\sqrt{p_i}\,(1+\ln B_i)\ge\Ent(f)/26$.
+\end{theorem}
+
+As a companion result we prove a lower bound for causal verification of equality demands on a bipartite supply graph (Section~\ref{sec:causal}).
+Its proof combines the rectangle (splicing) property of cut transcripts with a chain-rule argument along the chronological order of messages.
+
+\begin{theorem}[Causal equality verification]\label{thm:causal}
+In the model of Section~\ref{sec:causal}, a sound protocol accepting a $2^{-\delta}$ fraction of the diagonal inputs, with $l,r,t$ demanded bits inside the left shore, inside the right shore and across, and with sampling marginal $p\in(0,\frac12]$, communicates
+\[
+W\ \ge\ t+\frac{3-2p}{2(1-p)}\,d-\frac{2\delta}{1-p}\qquad(d=l+r)
+\]
+bits in total.
+On $K_{n,n}$ with $B$ demanded bits for every ordered pair of distinct processors, full completeness forces $(\frac52-\frac1n)B$ bits per directed arc; for $n=4$ this is $9B/4$.
+\end{theorem}
+
+\subsection{The potential in one paragraph}
+For real functions $u,v$ with $U=\norm u_2$, $V=\norm v_2$, $\alpha=\widehat u/U$ and $\beta=\widehat v/V$, the smooth signed-Fourier potential is $\Psi(u,v)=UV\,F(\alpha,\beta)$ with $F(\alpha,\beta)=\sum_\gamma\alpha_\gamma\beta_\gamma\ln(\alpha_\gamma^2+\beta_\gamma^2)$.
+The non-smooth signed entropy $\Phi(u,v)=\sum_\gamma z_\gamma\ln\abs{z_\gamma}$, $z_\gamma=\widehat u(\gamma)\widehat v(\gamma)$, is a natural measure of how spread out the spectrum of a Karchmer--Wigderson rectangle is, but its defect under splitting is only of first order, which forces balanced decompositions (Section~\ref{sec:cluster}).
+Normalizing each coordinate by $\alpha_\gamma^2+\beta_\gamma^2$ instead of $\abs{\alpha_\gamma\beta_\gamma}$ makes $F(\cdot,\beta)$ real-analytic with Hessian at most $\kappa$, uniformly in $\beta$.
+The defect of a split is then of second order, and the barycentric identity $\sum_i\lambda_i\norm{\alpha^{(i)}-\alpha}^2=2(\sum_i\lambda_i-1)$ turns it into the increase of a product of norms; these increases telescope along any splitting tree (Section~\ref{sec:potential}).
+At the root $\Psi$ coincides with $\Phi$ and equals $\sqrt{PQ}\,\Ent(f)$ exactly.
+At a leaf the leaf sign acts on the Fourier side as a symmetric orthogonal matrix with eigenvectors $\alpha,\beta$, and $\Phi$ is $UV$ times the derivative at $0$ of an exponential sum that is bounded by $B_i^{\abs{\Rp w}}$ on the strip $\abs{\Rp w}\le1$ (Section~\ref{sec:rootleaf}).
+
+\subsection{Related work and novelty}
+Khrapchenko's method gives quadratic De Morgan lower bounds for parity~\cite{Khrapchenko71}, Nechiporuk's method gives $N^2/\log N$ over the full binary basis~\cite{Nechiporuk66}, and shrinkage gives $N^{3-o(1)}$ for Andreev's function~\cite{Andreev87,Hastad98,Tal14}; none of these applies to parity leaves.
+Quantum and span-program evaluation of formulas~\cite{FGG08,ACRSZ10,Reichardt11} shows that a formula of size $s$ has an approximating polynomial of degree $O(\sqrt s)$ in its leaf values.
+Tal used this to prove that bipartite formulas for inner product need size $\tilde\Omega(n^2)$~\cite{Tal16,Tal17}; bipartite formulas, whose leaves are arbitrary functions of one party's input, are incomparable with $\mathrm{DM}\circ\oplus$.
+Kabanets, Koroth, Lu, Myrisiotis and Oliveira~\cite{KKLMO20} studied formulas whose leaves have low communication complexity, including parities, and obtained near-quadratic bounds of order $n^2/\mathrm{polylog}(n)$.
+In an earlier manuscript~\cite{Naik26} the author proved $\LX(\IP_m)\ge N^2\,2^{-O(1+\log^*N)}$ by a reflection walk on the resistor network of a formula, and gave the small formulas for $\IP_2$ and $\IP_3$ used in Section~\ref{sec:upper}.
+The present paper removes the iterated-logarithm loss and does not use that argument.
+
+Wang~\cite{Wang26} recently proved that every De Morgan formula of size $s$ has a $\frac13$-approximating polynomial of degree $O(\sqrt s)$ whose coefficients, in the $\{0,1\}$-monomial basis of the leaf values, have $\ell_1$ norm $2^{O(\sqrt s)}$.
+Substituting affine leaves, whose $\{0,1\}$-valued indicators have spectral norm at most one, yields a polynomial in $x$ of spectral norm $2^{O(\sqrt s)}$ that correlates with $(-1)^{\IP_m}$, so $\sqrt s=\Omega(m)$.
+Thus the qualitative statement $\LX(\IP_m)=\Theta(N^2)$ also follows from~\cite{Wang26}, and we do not claim it as new.
+Our proof is independent and elementary, gives the explicit constant $1/37$, applies to fractional routings, and yields the additive bound of Theorem~\ref{thm:additive}, which the substitution argument does not give directly.
+For general leaves that argument charges each monomial the product of the spectral norms of its leaves, giving only $O(\sqrt s)+\max_{\abs T=O(\sqrt s)}\sum_{i\in T}\log_2B_i\gtrsim b$.
+For example, take $s=k^2$ occurrences, of which $k$ have $\ln B_i=b/k$ and the rest are affine, with $1\ll k\ll b$.
+Theorem~\ref{thm:additive} excludes such formulas (for any fixed correlation $c$ and large $b$), since $\sum_i(1+\ln B_i)^2=k^2+2b+b^2/k=o(b^2)$.
+The substitution argument does not exclude them: a single monomial may contain all $k$ heavy leaves, whose norms multiply to $e^{b}>2^{b}$.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects Fourier facts and the routing invariants.
+Section~\ref{sec:potential} introduces the potential and proves the split and telescoping lemmas.
+Section~\ref{sec:rootleaf} contains the root identity, the Fourier entropy bounds and the leaf estimates.
+Section~\ref{sec:main} proves Theorems~\ref{thm:master} and~\ref{thm:additive}.
+Section~\ref{sec:apps} treats inner product, the upper bounds and mixed leaves.
+Section~\ref{sec:cluster} gives the cluster proof of Theorem~\ref{thm:cluster}, Section~\ref{sec:causal} the causal communication bound, and Section~\ref{sec:verify} describes the verification script.
+Natural logarithms are used throughout, except where $\log_2$ is written.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Fourier analysis on the cube}
+For $h,k\colon\F_2^N\to\R$ write $\E h=2^{-N}\sum_xh(x)$ and $\norm h_2=(\E h^2)^{1/2}$.
+Since $\chi_\gamma\chi_{\gamma'}=\chi_{\gamma+\gamma'}$ and $\E\chi_\eta=[\eta=0]$, the $2^N$ characters are orthonormal, hence an orthonormal basis of $\R^{\F_2^N}$.
+Vectors indexed by $\F_2^N$ (such as $\widehat h$) carry the Euclidean norm $\norm\cdot$ and inner product $\ip\cdot\cdot$.
+
+\begin{lemma}\label{lem:Fourier}
+For all real functions $h,k$ on $\F_2^N$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $h=\sum_\gamma\widehat h(\gamma)\chi_\gamma$, $\E hk=\ip{\widehat h}{\widehat k}$ and $\norm h_2=\norm{\widehat h}$;
+\item $\widehat{hk}(\gamma)=\sum_{\gamma'}\widehat h(\gamma+\gamma')\,\widehat k(\gamma')$; in particular $\widehat{\chi_\eta h}(\gamma)=\widehat h(\gamma+\eta)$;
+\item $\An{h+k}\le\An h+\An k$ and $\An{hk}\le\An h\An k$; moreover $\max_x\abs{h(x)}\le\An h$, and also $\abs{\E hk}\le\An h\cdot\max_\gamma\abs{\widehat k(\gamma)}$;
+\item if $l$ is a sign function, then $\An l\ge1$; equality holds if and only if $l=\pm\chi_\eta$ for some frequency $\eta$, that is, if and only if $l$ is the sign of an affine function;
+\item if $V$ is an affine subspace of codimension $\rho\ge0$, then $\An{\one_V}=1$, and for $\rho\ge1$ also $\An{1-2\one_V}=3-2^{2-\rho}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is orthonormal expansion.
+(b) follows by expanding $hk=\sum_{\gamma_1,\gamma_2}\widehat h(\gamma_1)\widehat k(\gamma_2)\chi_{\gamma_1+\gamma_2}$ and collecting the coefficient of $\chi_\gamma$.
+(c) The first two claims follow from (b) and the triangle inequality, the third from (a), and the fourth from (a).
+(d) We have $\abs{\widehat l(\gamma)}\le\E\abs l=1$, so $1=\E l^2=\sum_\gamma\widehat l(\gamma)^2\le\max_\gamma\abs{\widehat l(\gamma)}\,\An l\le\An l$.
+If $\An l=1$, the same chain forces $\abs{\widehat l(\eta)}=1$ for some $\eta$, and then $\sum_\gamma\widehat l(\gamma)^2=1$ forces $\widehat l(\gamma)=0$ for $\gamma\ne\eta$, so $l=\pm\chi_\eta$.
+Conversely $\An{\pm\chi_\eta}=1$, and $\pm\chi_\eta$ is the sign of $x\mapsto\eta\cdot x+c$.
+(e) Write $V=\{x:\eta_r\cdot x=c_r,\ r=1,\dots,\rho\}$ with linearly independent $\eta_1,\dots,\eta_\rho$.
+Then
+\[
+\one_V=\prod_{r=1}^\rho\frac{1+(-1)^{c_r}\chi_{\eta_r}}2=2^{-\rho}\sum_{T\subseteq\{1,\dots,\rho\}}(-1)^{\sum_{r\in T}c_r}\,\chi_{\sum_{r\in T}\eta_r},
+\]
+and the $2^\rho$ frequencies $\sum_{r\in T}\eta_r$ are distinct.
+So $\widehat{\one_V}$ equals $\pm2^{-\rho}$ on $2^\rho$ frequencies, with $\widehat{\one_V}(0)=2^{-\rho}$, and vanishes elsewhere; hence $\An{\one_V}=1$.
+For $\rho\ge1$, the function $1-2\one_V$ has the coefficient $1-2^{1-\rho}\ge0$ at $0$ and coefficients $\pm2^{1-\rho}$ at the other $2^\rho-1$ frequencies, which sum in absolute value to $3-2^{2-\rho}$.
+\end{proof}
+
+\subsection{Formulas}
+We use the formulas described in the introduction.
+Each node $w$ computes $F_w\colon\F_2^N\to\{0,1\}$: a leaf occurrence $i$ computes $\ell_i$, and AND and OR gates compute the conjunction and disjunction of their children.
+The formula computes $F_{w_0}$, where $w_0$ is the root, and its \emph{sign} is $f=(-1)^{F_{w_0}}$.
+Replacing a gate of fan-in $r\ge3$ by a binary tree of $r-1$ gates of the same type, and deleting gates of fan-in one, changes neither the leaf occurrences nor the computed functions.
+A De Morgan formula with NOT gates can be brought into this form by pushing negations to the leaves and complementing the leaf functions, which preserves the spectral norms $B_i$ and preserves affinity.
+
+\subsection{Certificate routings}
+Let $\mathcal X_1=f^{-1}(-1)$ be the accepted and $\mathcal X_0=f^{-1}(1)$ the rejected inputs, and let $P=\abs{\mathcal X_1}2^{-N}$ and $Q=\abs{\mathcal X_0}2^{-N}$.
+
+\begin{definition}[Fractional certificate routing]\label{def:routing}
+A \emph{fractional certificate routing} assigns to every node $w$ two functions $a_w,c_w\colon\F_2^N\to[0,1]$ as follows.
+At the root, $a_{w_0}=\one_{\mathcal X_1}$ and $c_{w_0}=\one_{\mathcal X_0}$.
+If $w$ is an AND gate with children $w'$, then $a_{w'}=a_w$ and $c_{w'}=\theta_{w\to w'}\,c_w$; if $w$ is an OR gate, then $c_{w'}=c_w$ and $a_{w'}=\theta_{w\to w'}\,a_w$.
+Here the \emph{shares} $\theta_{w\to w'}\colon\F_2^N\to[0,1]$ satisfy $\sum_{w'}\theta_{w\to w'}(x)=1$ for every $x$, and they are \emph{eligible}: at an OR gate, $a_w(x)>0$ and $\theta_{w\to w'}(x)>0$ imply $F_{w'}(x)=1$; at an AND gate, $c_w(y)>0$ and $\theta_{w\to w'}(y)>0$ imply $F_{w'}(y)=0$.
+The routing is \emph{deterministic} if all shares take values in $\{0,1\}$.
+For a leaf occurrence $i$ we write $a_i,c_i$ and set
+\[
+q_i=\E\bigl[a_i^2\bigm|\mathcal X_1\bigr]\,\E\bigl[c_i^2\bigm|\mathcal X_0\bigr],\qquad p_i=\E\bigl[a_i\bigm|\mathcal X_1\bigr]\,\E\bigl[c_i\bigm|\mathcal X_0\bigr],
+\]
+where the conditional expectations refer to the uniform distributions on $\mathcal X_1$ and $\mathcal X_0$.
+\end{definition}
+
+Eligible shares exist whenever they are needed, by part (i) of the next lemma; for instance, the routing that always selects the first eligible child is deterministic.
+
+\begin{lemma}[Routing invariants]\label{lem:routing}
+Let $f$ be nonconstant and fix a fractional certificate routing.
+\begin{enumerate}[label=(\roman*),nosep]
+\item If $a_w(x)>0$ then $x\in\mathcal X_1$ and $F_w(x)=1$; if $c_w(y)>0$ then $y\in\mathcal X_0$ and $F_w(y)=0$.
+\item For all $x\in\mathcal X_1$ and $y\in\mathcal X_0$, $\sum_{i=1}^Sa_i(x)c_i(y)=1$.
+\item $\sum_ip_i=1$, $q_i\le p_i\le\sqrt{q_i}$, $\sum_iq_i\le1$ and $\sum_i\sqrt{q_i}\ge1$.
+\item If the routing is deterministic, then for every $x\in\mathcal X_1$ and $y\in\mathcal X_0$ exactly one occurrence $i$ has $a_i(x)=c_i(y)=1$, and $q_i=p_i$ is the probability that this \emph{common leaf} is $i$ when $x$ and $y$ are independent and uniform on $\mathcal X_1$ and $\mathcal X_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By induction from the root.
+The root is true on $\mathcal X_1$; a true AND gate has only true children; and at a true OR gate positive shares go only to true children, by eligibility.
+The claim for $c$ is symmetric.
+(ii) We show by induction from the leaves that $\sum_ia_i(x)c_i(y)=a_w(x)c_w(y)$, the sum running over the occurrences below $w$.
+At an AND gate $a_{w'}(x)=a_w(x)$ for all children and $\sum_{w'}c_{w'}(y)=c_w(y)\sum_{w'}\theta_{w\to w'}(y)=c_w(y)$; at an OR gate the roles are exchanged.
+At the root $a_{w_0}(x)c_{w_0}(y)=1$.
+(iii) Averaging (ii) over independent uniform $x\in\mathcal X_1$ and $y\in\mathcal X_0$ gives $\sum_ip_i=1$.
+As $0\le a_i,c_i\le1$ we have $a_i^2\le a_i$ and $c_i^2\le c_i$, so $q_i\le p_i$, while $\E a\le(\E a^2)^{1/2}$ gives $p_i\le\sqrt{q_i}$.
+(iv) In the deterministic case all masses lie in $\{0,1\}$, so (ii) says that exactly one product equals one.
+\end{proof}
+
+For deterministic routings the walk from the root along the common path of $x$ and $y$ is a Karchmer--Wigderson protocol~\cite{KW90}: at an OR gate the holder of $x$ announces a true child, at an AND gate the holder of $y$ announces a false child, and the walk ends at a leaf with $\ell_i(x)=1\ne0=\ell_i(y)$.
+
+\section{The smooth signed-Fourier potential}\label{sec:potential}
+
+\subsection{Definition}
+\begin{definition}\label{def:potential}
+Let $\phi\colon\R^2\to\R$ be $\phi(a,b)=ab\ln(a^2+b^2)$ for $(a,b)\ne(0,0)$ and $\phi(0,0)=0$.
+For $\alpha,\beta\in\R^{\F_2^N}$ put
+\[
+F(\alpha,\beta)=\sum_{\gamma\in\F_2^N}\phi(\alpha_\gamma,\beta_\gamma)=\sum_{\gamma}\alpha_\gamma\beta_\gamma\ln(\alpha_\gamma^2+\beta_\gamma^2).
+\]
+For real functions $u,v$ on $\F_2^N$ let $U=\norm u_2$, $V=\norm v_2$ and $D(u,v)=UV$.
+If $UV=0$ put $\Psi(u,v)=0$; otherwise let $\alpha=\widehat u/U$ and $\beta=\widehat v/V$ be the normalized Fourier vectors and
+\[
+\Psi(u,v)=UV\,F(\alpha,\beta)=\sum_{\gamma:\ \widehat u(\gamma)\widehat v(\gamma)\ne0}\widehat u(\gamma)\,\widehat v(\gamma)\,\ln\Bigl(\frac{\widehat u(\gamma)^2}{U^2}+\frac{\widehat v(\gamma)^2}{V^2}\Bigr).
+\]
+\end{definition}
+
+The only convention needed is $\phi(0,0)=0$: a coordinate with exactly one of $\alpha_\gamma,\beta_\gamma$ equal to zero contributes $0$ because the product vanishes while the logarithm is finite.
+The function $\phi$ is continuous on $\R^2$, since $\abs{\phi(a,b)}\le\frac12(a^2+b^2)\abs{\ln(a^2+b^2)}$.
+Clearly $\phi(a,b)=\phi(b,a)$, so $F$ and $\Psi$ are symmetric, and $\Psi(su,tv)=st\,\Psi(u,v)$ for $s,t>0$, because the normalized vectors do not change.
+
+\subsection{One-variable sections}
+For $d\in\R$ let $\varphi_d(t)=\phi(t,d)$, so that $F(\alpha,\beta)=\sum_\gamma\varphi_{\beta_\gamma}(\alpha_\gamma)$.
+
+\begin{lemma}\label{lem:phi}
+Let $d\in\R$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item If $d=0$, then $\varphi_d\equiv0$.
+\item If $d\ne0$, then $\varphi_d(t)=td\ln(t^2+d^2)$ for all $t\in\R$, including $t=0$, and $\varphi_d$ is real-analytic on all of $\R$, with
+\[
+\varphi_d'(t)=d\ln(t^2+d^2)+\frac{2t^2d}{t^2+d^2},\qquad
+\varphi_d''(t)=\frac{2td}{t^2+d^2}+\frac{4td^3}{(t^2+d^2)^2}=\frac{2s(3+s^2)}{(1+s^2)^2},\quad s=\frac td .
+\]
+\item $\abs{\varphi_d''(t)}<3$ for all $d\ne0$ and $t\in\R$, by the sum-of-squares identity
+\begin{equation}\label{eq:sos}
+3(1+\sigma^2)^2-2\sigma(3+\sigma^2)=3\sigma^2\Bigl(\sigma-\frac13\Bigr)^2+\frac{17}3\Bigl(\sigma-\frac9{17}\Bigr)^2+\frac{24}{17}.
+\end{equation}
+\item $\sup_{d\ne0,\,t\in\R}\abs{\varphi_d''(t)}=\kappa=\frac12\sqrt{9+6\sqrt3}$, attained exactly when $t^2=(2\sqrt3-3)d^2$; and $2.2018<\kappa<2.2019$.
+\item $\varphi_d(t)-t\varphi_d'(t)=-\dfrac{2t^3d}{t^2+d^2}$ for $d\ne0$, and in all cases $\abs{\varphi_d(t)-t\varphi_d'(t)}\le2\abs{td}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) holds because $\phi(t,0)=0$.
+(ii) For $d\ne0$ we have $t^2+d^2\ge d^2>0$, so $t\mapsto\ln(t^2+d^2)$ is the composition of a polynomial with values in $[d^2,\infty)$ and the logarithm, which is real-analytic on $(0,\infty)$; crossing $t=0$ is harmless, and $\varphi_d(0)=0$ agrees with the convention.
+Differentiating, $\frac{d}{dt}\frac{2t^2d}{t^2+d^2}=\frac{4td(t^2+d^2)-2t^2d\cdot2t}{(t^2+d^2)^2}=\frac{4td^3}{(t^2+d^2)^2}$, which gives the second derivative.
+Over a common denominator it equals $\frac{2td(t^2+3d^2)}{(t^2+d^2)^2}$, and substituting $t=sd$ gives the expression in $s$.
+(iii) Let $h(s)=\frac{2s(3+s^2)}{(1+s^2)^2}$.
+It is odd and nonnegative for $s\ge0$, so $\abs{h(s)}=h(\abs s)$, and it suffices to show $h(\sigma)<3$ for $\sigma\ge0$.
+Expanding both sides of~\eqref{eq:sos} gives $3\sigma^4-2\sigma^3+6\sigma^2-6\sigma+3$, and the right side is at least $\frac{24}{17}>0$.
+(iv) For $\sigma\ge0$,
+\[
+h'(\sigma)=\frac{2\bigl[(3+3\sigma^2)(1+\sigma^2)-4\sigma(3\sigma+\sigma^3)\bigr]}{(1+\sigma^2)^3}=\frac{2\,(3-6\sigma^2-\sigma^4)}{(1+\sigma^2)^3}=\frac{2\,\bigl(12-(\sigma^2+3)^2\bigr)}{(1+\sigma^2)^3}.
+\]
+Hence $h$ increases on $[0,\sigma_*]$ and decreases on $[\sigma_*,\infty)$, where $\sigma_*^2=2\sqrt3-3$; moreover $h(0)=0$ and $h(\sigma)\to0$ as $\sigma\to\infty$.
+At $\sigma_*$ we have $3+\sigma_*^2=2\sqrt3$ and $1+\sigma_*^2=2(\sqrt3-1)$, so
+\[
+h(\sigma_*)^2=\frac{3\sigma_*^2}{(\sqrt3-1)^4}=\frac{3(2\sqrt3-3)}{4(7-4\sqrt3)}=\frac{3(2\sqrt3-3)(7+4\sqrt3)}4=\frac{9+6\sqrt3}4,
+\]
+using $(7-4\sqrt3)(7+4\sqrt3)=1$.
+Thus $\sup_\sigma h=\kappa$, attained only at $\sigma=\sigma_*$.
+Finally $1.7320508<\sqrt3<1.7320509$ gives $4.84807620<\kappa^2<4.84807636$, while $2.2018^2=4.84792324$ and $2.2019^2=4.84836361$.
+(v) Since $t\varphi_d'(t)=td\ln(t^2+d^2)+\frac{2t^3d}{t^2+d^2}$, the identity follows, and $\abs{2t^3d}/(t^2+d^2)\le2\abs{td}$; for $d=0$ both sides vanish.
+\end{proof}
+
+The value $\kappa$ is also certified independently in the verification script by Sturm sequences: the quartic $c(1+\sigma^2)^2-2\sigma(3+\sigma^2)$ has no real root for $c=2.203$ and has a real root for $c=2.201$; moreover $h(2/3)=372/169>2.201$.
+
+\begin{remark}[$F$ is not jointly $C^2$, and why this is harmless]\label{rem:notC2}
+For $(a,b)\ne(0,0)$,
+\[
+\frac{\partial^2\phi}{\partial a\,\partial b}(a,b)=\ln(a^2+b^2)+\frac{2a^2}{a^2+b^2}+\frac{2b^2(b^2-a^2)}{(a^2+b^2)^2},
+\]
+which equals $\ln(2r^2)+1$ at $a=b=r$ and tends to $-\infty$ as $r\to0$.
+So $\phi$, and hence $F$, is not $C^2$ at points where $\alpha_\gamma=\beta_\gamma=0$, and no joint Hessian bound exists.
+This causes no difficulty, for two reasons.
+First, $F$ is separable: $F(\alpha,\beta)=\sum_\gamma\varphi_{\beta_\gamma}(\alpha_\gamma)$.
+For every fixed $\beta$, Lemma~\ref{lem:phi} shows that $\alpha\mapsto F(\alpha,\beta)$ is real-analytic on all of $\R^{\F_2^N}$, with diagonal Hessian $\mathrm{diag}(\varphi''_{\beta_\gamma}(\alpha_\gamma))$ of operator norm at most $\kappa$, uniformly in $\alpha$ and $\beta$; coordinates with $\beta_\gamma=0$ contribute the zero function.
+Second, every split in a certificate routing moves only one argument while the other is held fixed: the accepted side $u$ at an OR gate, and the rejected side $v$ at an AND gate.
+By symmetry of $F$ the same bound holds for $\beta\mapsto F(\alpha,\beta)$ at fixed $\alpha$.
+\end{remark}
+
+\subsection{The split lemma}
+\begin{lemma}[Split lemma]\label{lem:split}
+Let $v$ be a real function on $\F_2^N$ and let $u_1,\dots,u_k\ge0$ be nonnegative functions with sum $u$.
+Then
+\[
+\Bigl|\sum_{i=1}^k\Psi(u_i,v)-\Psi(u,v)\Bigr|\ \le\ \Lambda\,\norm v_2\Bigl(\sum_{i=1}^k\norm{u_i}_2-\norm u_2\Bigr),\qquad\Lambda=2+\kappa .
+\]
+By symmetry the same holds when $v$ is split into nonnegative parts and $u$ is fixed.
+\end{lemma}
+
+\begin{proof}
+If $V=0$ every term vanishes.
+If $U=0$ then $u\equiv0$; since the $u_i$ are nonnegative with sum $u$, every $u_i$ vanishes identically, and both sides are zero.
+This is the only place where nonnegativity is used: for $U>0$ the argument below applies verbatim to parts of arbitrary sign.
+
+Assume $U,V>0$ and discard the $u_i$ that vanish identically; they contribute zero to both sides.
+Let $\beta=\widehat v/V$, $\alpha=\widehat u/U$, $\lambda_i=\norm{u_i}_2/U>0$, $\alpha^{(i)}=\widehat{u_i}/\norm{u_i}_2$ and $L=\sum_i\lambda_i$.
+By linearity of the Fourier transform,
+\begin{equation}\label{eq:bary}
+\sum_i\lambda_i\alpha^{(i)}=\alpha,\qquad\text{hence}\qquad\sum_i\lambda_i\norm{\alpha^{(i)}-\alpha}^2=\sum_i\lambda_i\bigl(2-2\ip{\alpha^{(i)}}{\alpha}\bigr)=2(L-1),
+\end{equation}
+because all these vectors are unit vectors; in particular $L\ge1$.
+Let $G(\xi)=F(\xi,\beta)$.
+By Remark~\ref{rem:notC2}, $G$ is real-analytic on $\R^{\F_2^N}$ with $\abs{\zeta^{\top}\nabla^2G(\xi)\,\zeta}\le\kappa\norm\zeta^2$ for all $\xi,\zeta$.
+Taylor's formula with integral remainder along the segment from $\alpha$ to $\alpha^{(i)}$ gives
+\[
+G(\alpha^{(i)})=G(\alpha)+\nabla G(\alpha)\cdot(\alpha^{(i)}-\alpha)+R_i,\qquad \abs{R_i}\le\frac\kappa2\norm{\alpha^{(i)}-\alpha}^2 .
+\]
+Multiplying by $\lambda_i$, summing, and using~\eqref{eq:bary},
+\[
+\sum_i\lambda_iG(\alpha^{(i)})-G(\alpha)=(L-1)\bigl[G(\alpha)-\nabla G(\alpha)\cdot\alpha\bigr]+\sum_i\lambda_iR_i .
+\]
+By Lemma~\ref{lem:phi}(v) and Cauchy--Schwarz,
+\[
+\abs{G(\alpha)-\nabla G(\alpha)\cdot\alpha}\le\sum_\gamma\abs{\varphi_{\beta_\gamma}(\alpha_\gamma)-\alpha_\gamma\varphi'_{\beta_\gamma}(\alpha_\gamma)}\le2\sum_\gamma\abs{\alpha_\gamma\beta_\gamma}\le2,
+\]
+and by~\eqref{eq:bary}, $\abs{\sum_i\lambda_iR_i}\le\kappa(L-1)$.
+Hence $\abs{\sum_i\lambda_iG(\alpha^{(i)})-G(\alpha)}\le(2+\kappa)(L-1)$.
+Finally $\Psi(u_i,v)=\norm{u_i}_2V\,G(\alpha^{(i)})=UV\lambda_iG(\alpha^{(i)})$, $\Psi(u,v)=UV\,G(\alpha)$ and $UV(L-1)=V(\sum_i\norm{u_i}_2-U)$.
+\end{proof}
+
+\begin{remark}\label{rem:five}
+With the elementary bound $\abs{\varphi_d''}<3$ of Lemma~\ref{lem:phi}(iii) in place of $\kappa$, the same proof gives the constant $5$; the exact supremum sharpens it to $\Lambda=2+\kappa<4.2019$.
+On $\F_2^1$, write functions as pairs of values at $x=0$ and $x=1$.
+For $v=(396,420)$ and the split of $u=(1482,1424)$ into $u_1=(853,823)$ and $u_2=(629,601)$, the ratio of the left side of the split lemma to $\norm v_2(\norm{u_1}_2+\norm{u_2}_2-\norm u_2)$ lies in $(3.195,3.196)$, as the verification script certifies; so the constant cannot be lowered below $3.195$.
+\end{remark}
+
+\subsection{Telescoping along splitting trees}
+\begin{definition}\label{def:splittree}
+A \emph{splitting tree} is a finite rooted tree whose nodes $w$ carry pairs $(u_w,v_w)$ of nonnegative functions on $\F_2^N$ such that at every internal node either $u_w=\sum_{w'}u_{w'}$ and $v_{w'}=v_w$ for all children $w'$ (a \emph{$u$-split}), or $v_w=\sum_{w'}v_{w'}$ and $u_{w'}=u_w$ for all children (a \emph{$v$-split}).
+Write $\Psi_w=\Psi(u_w,v_w)$ and $D_w=\norm{u_w}_2\norm{v_w}_2$.
+\end{definition}
+
+\begin{lemma}[Telescoping]\label{lem:tele}
+For every splitting tree with root $w_0$ and set of leaves $\mathcal T$,
+\[
+\Bigl|\Psi_{w_0}-\sum_{\lambda\in\mathcal T}\Psi_\lambda\Bigr|\ \le\ \Lambda\Bigl(\sum_{\lambda\in\mathcal T}D_\lambda-D_{w_0}\Bigr).
+\]
+No disjointness of children and no balancing of the tree is required.
+\end{lemma}
+
+\begin{proof}
+At a $u$-split, Lemma~\ref{lem:split} gives $\abs{\sum_{w'}\Psi_{w'}-\Psi_w}\le\Lambda(\sum_{w'}D_{w'}-D_w)$, because $\norm{v_w}_2\norm{u_{w'}}_2=D_{w'}$; the same holds at a $v$-split.
+For every function $X$ on the nodes, $\sum_{w\text{ internal}}(\sum_{w'\text{ child of }w}X_{w'}-X_w)=\sum_{\lambda\in\mathcal T}X_\lambda-X_{w_0}$, since every non-root node is the child of exactly one internal node.
+Applying this to $X=\Psi$ and $X=D$ and using the triangle inequality proves the claim.
+\end{proof}
+
+\section{The root and the leaves}\label{sec:rootleaf}
+
+\subsection{Signed entropy}
+For real $u,v$ let $z_\gamma=\widehat u(\gamma)\widehat v(\gamma)$ and define the \emph{signed entropy}
+\[
+\Phi(u,v)=\sum_{\gamma:\ z_\gamma\ne0}z_\gamma\ln\abs{z_\gamma}.
+\]
+By Lemma~\ref{lem:Fourier}(a), $\sum_\gamma z_\gamma=\E uv$, which vanishes when $uv\equiv0$.
+
+\begin{lemma}[Comparison]\label{lem:compare}
+If $\sum_\gamma z_\gamma=0$, then $\abs{\Psi(u,v)-\Phi(u,v)}\le\frac2e\,UV$.
+\end{lemma}
+
+\begin{proof}
+If $UV=0$ both sides vanish.
+Otherwise write $z_\gamma=UV\alpha_\gamma\beta_\gamma$, so that $\ln\abs{z_\gamma}=\ln\abs{\alpha_\gamma\beta_\gamma}+\ln(UV)$.
+The terms $\ln(UV)$ contribute $\ln(UV)\sum_\gamma z_\gamma=0$, so the logarithm of the normalization cancels and
+\[
+\Psi(u,v)-\Phi(u,v)=UV\sum_{\gamma:\ \alpha_\gamma\beta_\gamma\ne0}\alpha_\gamma\beta_\gamma\ln\frac{\alpha_\gamma^2+\beta_\gamma^2}{\abs{\alpha_\gamma\beta_\gamma}} .
+\]
+Put $m_\gamma=\alpha_\gamma^2+\beta_\gamma^2$ and $t_\gamma=\abs{\alpha_\gamma\beta_\gamma}/m_\gamma$, so that $0<t_\gamma\le\frac12$.
+The $\gamma$-th term has absolute value $UV\,m_\gamma\,t_\gamma\ln(1/t_\gamma)$, which is at most $UV\,m_\gamma/e$.
+Since $\sum_\gamma m_\gamma=\norm\alpha^2+\norm\beta^2=2$, the claim follows.
+\end{proof}
+
+\subsection{The root}
+\begin{lemma}[Root identity]\label{lem:root}
+Let $f$ be a nonconstant sign function, $u=\one_{\{f=-1\}}$, $v=\one_{\{f=1\}}$, $P=\E u$, $Q=\E v$ and $s_\gamma=\frac14\widehat f(\gamma)^2$.
+Then:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\widehat u(0)=P$, $\widehat v(0)=Q$, and $\widehat u(\gamma)=-\frac12\widehat f(\gamma)$, $\widehat v(\gamma)=\frac12\widehat f(\gamma)$ for $\gamma\ne0$; also $U^2=P$ and $V^2=Q$;
+\item $z_0=PQ$, $z_\gamma=-s_\gamma$ for $\gamma\ne0$, and $\sum_{\gamma\ne0}s_\gamma=PQ$;
+\item the logarithm in $\Psi(u,v)$ has argument exactly $1$ at $\gamma=0$ and $s_\gamma/(PQ)$ at $\gamma\ne0$, and
+\[
+\Psi(u,v)=\Phi(u,v)=\sum_{\gamma\ne0}s_\gamma\ln\frac{PQ}{s_\gamma}\ \ge0 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We have $u+v=1$ and $f=v-u$, so $\widehat u(\gamma)+\widehat v(\gamma)=[\gamma=0]$ and $\widehat v(\gamma)-\widehat u(\gamma)=\widehat f(\gamma)$; and $U^2=\E u^2=\E u=P$, $V^2=Q$.
+(ii) The first two claims follow from (i).
+By Parseval $\sum_\gamma\widehat f(\gamma)^2=1$ and $\widehat f(0)=Q-P$, so $\sum_{\gamma\ne0}\widehat f(\gamma)^2=(P+Q)^2-(Q-P)^2=4PQ$.
+(iii) At $\gamma=0$ the argument is $P^2/P+Q^2/Q=P+Q=1$, so that term of $\Psi$ vanishes.
+At $\gamma\ne0$ it is $s_\gamma/P+s_\gamma/Q=s_\gamma/(PQ)$.
+Hence $\Psi(u,v)=\sum_{\gamma\ne0}(-s_\gamma)\ln(s_\gamma/PQ)$, omitting the terms with $s_\gamma=0$.
+On the other hand $\Phi(u,v)=PQ\ln(PQ)-\sum_{\gamma\ne0}s_\gamma\ln s_\gamma$, and by (ii) $PQ\ln(PQ)=\sum_{\gamma\ne0}s_\gamma\ln(PQ)$, so the two agree.
+Each term is nonnegative because $0\le s_\gamma\le PQ$.
+\end{proof}
+
+Thus $\Psi(u,v)=PQ\,H(\pi_f)$ with $\pi_f(\gamma)=s_\gamma/PQ$, and the normalized Fourier entropy of~\eqref{eq:Ent} is $\Ent(f)=\Psi(u,v)/\sqrt{PQ}=\sqrt{PQ}\,H(\pi_f)$.
+Exchanging $u$ and $v$ shows $\Ent(-f)=\Ent(f)$.
+
+\begin{lemma}[Inner product]\label{lem:IPspec}
+Write $x=(a,b)\in\F_2^m\times\F_2^m$ and $f=(-1)^{\IP_m}$.
+Then $\widehat f(\sigma,\tau)=2^{-m}(-1)^{\sigma\cdot\tau}$ for all $(\sigma,\tau)$; in particular $\max\abs{\widehat f}=2^{-m}$.
+Moreover $PQ=\frac{1-4^{-m}}4$,
+\[
+\Psi(u,v)=\frac{1-4^{-m}}{4}\,\ln(4^m-1),\qquad \Ent(f)=\frac12\sqrt{1-4^{-m}}\,\ln(4^m-1)\ \ge\ m\ln2-\frac12 .
+\]
+\end{lemma}
+
+\begin{proof}
+Averaging first over $a$,
+\[
+\widehat f(\sigma,\tau)=\E_b(-1)^{\tau\cdot b}\,\E_a(-1)^{a\cdot(b+\sigma)}=\E_b(-1)^{\tau\cdot b}[b=\sigma]=2^{-m}(-1)^{\sigma\cdot\tau}.
+\]
+So $s_\gamma=4^{-m}/4$ for each of the $4^m-1$ nonzero frequencies, $PQ=\sum_{\gamma\ne0}s_\gamma=\frac{1-4^{-m}}4$ and $PQ/s_\gamma=4^m-1$; Lemma~\ref{lem:root} gives the two formulas.
+For the inequality put $\epsilon=4^{-m}\le\frac14$.
+Then $\sqrt{1-\epsilon}\ge1-\epsilon$ and $\ln(4^m-1)=m\ln4+\ln(1-\epsilon)\ge m\ln4-\frac43\epsilon\ge0$, using $\ln\frac1{1-\epsilon}\le\frac{\epsilon}{1-\epsilon}$.
+Hence $\sqrt{1-\epsilon}\,\ln(4^m-1)\ge m\ln4-\epsilon(m\ln4+\frac43)\ge m\ln4-1$, because $4^{-m}(m\ln4+\frac43)\le\frac14(\ln4+\frac43)<1$ for $m\ge1$.
+\end{proof}
+
+\begin{lemma}[Fourier entropy under correlation]\label{lem:rootlb}
+Let $g$ be a real function with $\norm g_2\le1$ and $\max_\gamma\abs{\widehat g(\gamma)}\le2^{-b}$, and let $f$ be a sign function with $\abs{\E fg}\ge c$, where $\cb=c-2^{-b}>0$.
+Then $f$ is nonconstant, $4PQ\ge\cb^{\,2}$, and
+\[
+\Ent(f)\ \ge\ \frac{\cb^{\,2}}4\Bigl(b\ln2-\ln\frac2{\cb^{\,2}}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+If $f$ were constant, then $\abs{\E fg}=\abs{\widehat g(0)}\le2^{-b}<c$.
+By Lemma~\ref{lem:Fourier}(a), $\E fg=\sum_\gamma\widehat f(\gamma)\widehat g(\gamma)$ and $\abs{\widehat f(0)\widehat g(0)}\le2^{-b}$, so $\sum_{\gamma\ne0}\abs{\widehat f(\gamma)\widehat g(\gamma)}\ge\cb$; by Cauchy--Schwarz and Lemma~\ref{lem:root}(ii), $\cb^{\,2}\le\sum_{\gamma\ne0}\widehat f(\gamma)^2=4PQ$.
+Let $\tau=2^{1-b}/\cb$, $\mathcal H=\{\gamma\ne0:\abs{\widehat f(\gamma)}\ge\tau\}$ and $\mathcal S=\{\gamma\ne0:0<\abs{\widehat f(\gamma)}<\tau\}$.
+Since $\sum_{\gamma\ne0}\widehat f(\gamma)^2\le1$ we have $\abs{\mathcal H}\le\tau^{-2}$, and Cauchy--Schwarz gives
+\[
+\sum_{\gamma\in\mathcal H}\abs{\widehat f(\gamma)\widehat g(\gamma)}\le2^{-b}\abs{\mathcal H}^{1/2}\Bigl(\sum_{\gamma\in\mathcal H}\widehat f(\gamma)^2\Bigr)^{1/2}\le\frac{2^{-b}}\tau=\frac\cb2 .
+\]
+Hence $\sum_{\gamma\in\mathcal S}\abs{\widehat f(\gamma)\widehat g(\gamma)}\ge\cb/2$.
+By Cauchy--Schwarz again, $\sum_{\gamma\in\mathcal S}\widehat f(\gamma)^2\ge\cb^{\,2}/4$, that is, $\sum_{\gamma\in\mathcal S}s_\gamma\ge\cb^{\,2}/16$.
+For $\gamma\in\mathcal S$ we have $s_\gamma<\tau^2/4=4^{-b}/\cb^{\,2}$.
+Hence $PQ/s_\gamma>\cb^{\,2}PQ\,4^b$, which is at least $\cb^{\,4}4^b/4$.
+All terms of Lemma~\ref{lem:root}(iii) are nonnegative, so
+\[
+\sqrt{PQ}\,\Ent(f)\ \ge\ \sum_{\gamma\in\mathcal S}s_\gamma\ln\frac{PQ}{s_\gamma}\ \ge\ \frac{\cb^{\,2}}{16}\max\Bigl(0,\ \ln\frac{\cb^{\,4}4^b}{4}\Bigr).
+\]
+Since $\sqrt{PQ}\le\frac12$ and $\ln\frac{\cb^{4}4^b}4=2(b\ln2-\ln\frac2{\cb^{2}})$, the claim follows.
+\end{proof}
+
+\subsection{Affine leaves}
+\begin{lemma}[Affine cancellation]\label{lem:affine}
+Let $l=\pm\chi_\eta$ and let $u,v$ be real functions with $lu=-u$ and $lv=v$.
+Then $\Psi(u,v)=\Phi(u,v)=0$.
+\end{lemma}
+
+\begin{proof}
+If $\eta=0$ then $l$ is constant, so $u\equiv0$ or $v\equiv0$, and both quantities vanish.
+Let $\eta\ne0$ and $l=\epsilon\chi_\eta$ with $\epsilon=\pm1$.
+By Lemma~\ref{lem:Fourier}(b), $\widehat{lu}(\gamma)=\epsilon\widehat u(\gamma+\eta)$, so $\widehat u(\gamma+\eta)=-\epsilon\widehat u(\gamma)$ and likewise $\widehat v(\gamma+\eta)=\epsilon\widehat v(\gamma)$.
+Hence $z_{\gamma+\eta}=-z_\gamma$, while $\widehat u(\gamma+\eta)^2=\widehat u(\gamma)^2$ and $\widehat v(\gamma+\eta)^2=\widehat v(\gamma)^2$.
+The map $\gamma\mapsto\gamma+\eta$ is a fixed-point-free involution, and in both $\Psi$ and $\Phi$ the terms of each orbit $\{\gamma,\gamma+\eta\}$ have opposite coefficients and equal logarithms.
+\end{proof}
+
+\subsection{General leaves: a three-lines bound}
+\begin{lemma}[Leaf lemma]\label{lem:leaf}
+Let $l$ be a sign function with $B=\An l$, and let $u,v$ be real functions with $lu=-u$ and $lv=v$ (for instance, nonnegative functions supported in $\{l=-1\}$ and in $\{l=1\}$).
+Then $\E uv=0$,
+\[
+\abs{\Phi(u,v)}\le(1+e\ln B)\,UV\qquad\text{and}\qquad\abs{\Psi(u,v)}\le\Bigl(1+\frac2e+e\ln B\Bigr)UV .
+\]
+If $B=1$, both quantities vanish.
+\end{lemma}
+
+\begin{proof}
+The case $B=1$ is Lemma~\ref{lem:affine}, by Lemma~\ref{lem:Fourier}(d); and if $UV=0$ everything vanishes.
+Assume $UV>0$ and let $\alpha=\widehat u/U$ and $\beta=\widehat v/V$.
+
+\emph{The matrix.}
+Let $A_{\gamma\gamma'}=\widehat l(\gamma+\gamma')$.
+By Lemma~\ref{lem:Fourier}(b), $\widehat{lh}=A\widehat h$ for every $h$.
+The matrix $A$ is symmetric, every row and every column has absolute sum $\sum_{\gamma'}\abs{\widehat l(\gamma+\gamma')}=B$, and $A^2=I$ because $l^2=1$; so $A$ is orthogonal.
+From $lu=-u$ and $lv=v$ we get $A\alpha=-\alpha$ and $A\beta=\beta$, hence $\ip\alpha\beta=\ip{A\alpha}\beta=-\ip\alpha{A\beta}=-\ip\alpha\beta$, so $\ip\alpha\beta=0$ and $\E uv=UV\ip\alpha\beta=0$.
+
+\emph{The exponential sum.}
+Let $K=\{\gamma':\alpha_{\gamma'}\ne0\}$ and $J=\{\gamma:\beta_\gamma\ne0\}$, and for $x>0$ and $w\in\C$ write $x^w=e^{w\ln x}$, so $\abs{x^w}=x^{\Rp w}$.
+Define the entire function
+\[
+G(w)=\sum_{\gamma\in J}\sum_{\gamma'\in K}A_{\gamma\gamma'}\,\alpha_{\gamma'}\beta_\gamma\Bigl(\frac{\abs{\alpha_{\gamma'}}}{\abs{\beta_\gamma}}\Bigr)^{w}.
+\]
+Then $G(0)=\sum_{\gamma,\gamma'}A_{\gamma\gamma'}\alpha_{\gamma'}\beta_\gamma=\ip\beta{A\alpha}=-\ip\beta\alpha=0$, and
+\[
+G'(0)=\sum_{\gamma'\in K}\alpha_{\gamma'}\ln\abs{\alpha_{\gamma'}}\Bigl(\sum_{\gamma\in J}A_{\gamma\gamma'}\beta_\gamma\Bigr)-\sum_{\gamma\in J}\beta_\gamma\ln\abs{\beta_\gamma}\Bigl(\sum_{\gamma'\in K}A_{\gamma\gamma'}\alpha_{\gamma'}\Bigr).
+\]
+The inner sums may be extended to all indices, because the added terms have $\beta_\gamma=0$ or $\alpha_{\gamma'}=0$; so they equal $(A^{\top}\beta)_{\gamma'}=(A\beta)_{\gamma'}=\beta_{\gamma'}$ and $(A\alpha)_\gamma=-\alpha_\gamma$.
+Therefore
+\[
+G'(0)=\sum_{\gamma'\in K}\alpha_{\gamma'}\beta_{\gamma'}\ln\abs{\alpha_{\gamma'}}+\sum_{\gamma\in J}\alpha_\gamma\beta_\gamma\ln\abs{\beta_\gamma}.
+\]
+
+\emph{Zero-coordinate cancellation.}
+An index $\gamma'\in K\setminus J$ ($\alpha_{\gamma'}\ne0=\beta_{\gamma'}$) carries in front of the finite number $\ln\abs{\alpha_{\gamma'}}$ the total coefficient $\alpha_{\gamma'}(A^{\top}\beta)_{\gamma'}=\alpha_{\gamma'}\beta_{\gamma'}=0$.
+An index $\gamma\in J\setminus K$ ($\beta_\gamma\ne0=\alpha_\gamma$) carries in front of $\ln\abs{\beta_\gamma}$ the total coefficient $-\beta_\gamma(A\alpha)_\gamma=\beta_\gamma\alpha_\gamma=0$.
+Both vanish identically by the eigenvector identities, although the individual terms $A_{\gamma\gamma'}\alpha_{\gamma'}\beta_\gamma\ln\abs{\alpha_{\gamma'}}$ need not vanish.
+So both sums reduce to $K\cap J$, and
+\begin{equation}\label{eq:Gprime}
+G'(0)=\sum_{\gamma\in K\cap J}\alpha_\gamma\beta_\gamma\ln\abs{\alpha_\gamma\beta_\gamma}.
+\end{equation}
+Since $z_\gamma=UV\alpha_\gamma\beta_\gamma$ and $\sum_\gamma\alpha_\gamma\beta_\gamma=0$, the logarithm of the scale cancels: $\Phi(u,v)=UV\,G'(0)+UV\ln(UV)\ip\alpha\beta=UV\,G'(0)$.
+
+\emph{Bounds on three lines.}
+On the imaginary axis, $G(iy)=\sum_{\gamma,\gamma'}A_{\gamma\gamma'}\mathsf a_{\gamma'}\mathsf b_\gamma$ with $\mathsf a_{\gamma'}=\alpha_{\gamma'}\abs{\alpha_{\gamma'}}^{iy}$ and $\mathsf b_\gamma=\beta_\gamma\abs{\beta_\gamma}^{-iy}$ (zero outside $K$ and $J$), so $\norm{\mathsf a}=\norm{\mathsf b}=1$.
+A real orthogonal matrix preserves the Hermitian norm on $\C^{\F_2^N}$, so Cauchy--Schwarz for the bilinear form gives $\abs{G(iy)}\le\norm{\mathsf b}\,\norm{A\mathsf a}=1$.
+On $\Rp w=1$, using the column sums, $\abs{G(w)}\le\sum_{\gamma\in J,\gamma'\in K}\abs{A_{\gamma\gamma'}}\alpha_{\gamma'}^2\le B\sum_{\gamma'}\alpha_{\gamma'}^2=B$; and on $\Rp w=-1$, using the row sums, $\abs{G(w)}\le\sum\abs{A_{\gamma\gamma'}}\beta_\gamma^2\le B$.
+On the closed strip $\abs{\Rp w}\le1$ the finite sum is bounded, $\abs{G(w)}\le M_0=\sum_{\gamma,\gamma'}\abs{A_{\gamma\gamma'}\alpha_{\gamma'}\beta_\gamma}\max\bigl(\frac{\abs{\alpha_{\gamma'}}}{\abs{\beta_\gamma}},\frac{\abs{\beta_\gamma}}{\abs{\alpha_{\gamma'}}}\bigr)$.
+
+\emph{Three lines with Gaussian damping.}
+We claim $\abs{G(w)}\le B^{\abs{\Rp w}}$ on the strip $\abs{\Rp w}\le1$.
+On $0\le\Rp w\le1$ fix $\epsilon>0$ and put $H_\epsilon(w)=G(w)B^{-w}e^{\epsilon(w^2-1)}$.
+For $w=x+iy$ with $\abs x\le1$ we have $\abs{e^{\epsilon(w^2-1)}}=e^{\epsilon(x^2-y^2-1)}\le e^{-\epsilon y^2}$ and $\abs{B^{-w}}=B^{-x}\le1$.
+So $\abs{H_\epsilon}\le1$ on the lines $x=0$ and $x=1$, and $\abs{H_\epsilon}\le M_0e^{-\epsilon Y^2}\le1$ on the horizontal segments $y=\pm Y$ once $Y$ is large.
+By the maximum modulus principle~\cite{SteinShakarchi03} on the rectangles $[0,1]\times[-Y,Y]$, $\abs{H_\epsilon}\le1$ on the whole half-strip, so $\abs{G(w)}\le B^xe^{-\epsilon(x^2-y^2-1)}$; letting $\epsilon\downarrow0$ gives $\abs{G(w)}\le B^x$.
+The half-strip $-1\le\Rp w\le0$ is treated in the same way with $G(w)B^{w}e^{\epsilon(w^2-1)}$.
+
+\emph{Cauchy's estimate.}
+For $0<r\le1$ the closed disc $\abs w\le r$ lies in the strip, and there $\abs{G(w)}\le B^{\abs{\Rp w}}\le B^r$.
+Cauchy's formula $G'(0)=\frac1{2\pi i}\oint_{\abs w=r}G(w)w^{-2}\,dw$ gives $\abs{G'(0)}\le B^r/r$.
+If $\ln B\le1$ take $r=1$: then $B=e^{\ln B}\le1+(e-1)\ln B$ by convexity of the exponential on $[0,1]$.
+If $\ln B\ge1$ take $r=1/\ln B$: then $B^r/r=e\ln B$.
+In both cases $\abs{G'(0)}\le1+e\ln B$, so $\abs{\Phi(u,v)}\le(1+e\ln B)UV$; and Lemma~\ref{lem:compare}, applicable since $\sum_\gamma z_\gamma=\E uv=0$, gives the bound for $\Psi$.
+\end{proof}
+
+\begin{remark}\label{rem:leafconst}
+The choice $r=1/(1+\ln B)$ gives the slightly weaker form $\abs{G'(0)}\le e(1+\ln B)$.
+The exponential sum $\sinh(w\ln B)$ satisfies the same strip bounds and has derivative $\ln B$ at $0$, so the order $\ln B$ in the leaf estimate cannot be improved by an argument that uses only these strip bounds.
+\end{remark}
+
+\section{The main theorems}\label{sec:main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+Fix a fractional certificate routing and attach to every node $w$ of the formula the pair $(u_w,v_w)=(a_w,c_w)$.
+At an OR gate the children carry $u_{w'}=\theta_{w\to w'}u_w$, which are nonnegative with sum $u_w$, and $v_{w'}=v_w$: this is a $u$-split.
+At an AND gate we have a $v$-split.
+Hence the formula, with these labels, is a splitting tree, and Lemma~\ref{lem:tele} gives
+\begin{equation}\label{eq:assembly}
+\Psi(u_{w_0},v_{w_0})\ \le\ \sum_{i=1}^S\Psi(u_i,v_i)+\Lambda\Bigl(\sum_{i=1}^SD_i-D_{w_0}\Bigr).
+\end{equation}
+By Lemma~\ref{lem:root} the left side is $\sqrt{PQ}\,\Ent(f)$, and $D_{w_0}=\norm{\one_{\mathcal X_1}}_2\norm{\one_{\mathcal X_0}}_2=\sqrt{PQ}$.
+For a leaf, $\norm{u_i}_2^2=\E a_i^2=P\,\E[a_i^2\mid\mathcal X_1]$ and $\norm{v_i}_2^2=Q\,\E[c_i^2\mid\mathcal X_0]$, so $D_i=\sqrt{PQ\,q_i}$.
+If $D_i=0$ then $\Psi(u_i,v_i)=0$.
+Otherwise, by Lemma~\ref{lem:routing}(i), $u_i$ is supported in $\{\ell_i=1\}=\{l_i=-1\}$ and $v_i$ in $\{l_i=1\}$, so $l_iu_i=-u_i$ and $l_iv_i=v_i$, and Lemma~\ref{lem:leaf} gives $\abs{\Psi(u_i,v_i)}\le(\omega_i-\Lambda)D_i$.
+Substituting into~\eqref{eq:assembly},
+\[
+\sqrt{PQ}\,\Ent(f)\ \le\ \sum_i(\omega_i-\Lambda)\sqrt{PQ\,q_i}+\Lambda\sum_i\sqrt{PQ\,q_i}-\Lambda\sqrt{PQ},
+\]
+and dividing by $\sqrt{PQ}>0$ gives~\eqref{eq:master}.
+By Cauchy--Schwarz and $\sum_iq_i\le1$ (Lemma~\ref{lem:routing}(iii)), $(\sum_i\omega_i\sqrt{q_i})^2\le\sum_i\omega_i^2$.
+For a $\mathrm{DM}\circ\oplus$ formula all weights equal $\Lambda$ and $\sum_i\sqrt{q_i}\le\sqrt S$, so $\sqrt S\ge1+\Ent(f)/\Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:additive}]
+Lemma~\ref{lem:rootlb}, applied with $\norm g_2=1$, shows that $f$ is nonconstant, so Theorem~\ref{thm:master} applies.
+Let $C_*=\Lambda+1+\frac2e$.
+If $B_i=1$ then $\omega_i=\Lambda\le C_*(1+\ln B_i)$; otherwise $\omega_i=C_*+e\ln B_i\le C_*(1+\ln B_i)$, because $e\le C_*$.
+Hence $C_*\sum_i\sqrt{q_i}(1+\ln B_i)\ge\Lambda+\Ent(f)$, which is the first inequality of~\eqref{eq:additive}.
+For the second, note that $C_*<4.2019+1+0.7358<6$.
+If the bracket $b\ln2-\ln(2/\cb^{\,2})$ is negative there is nothing to prove, because the middle term of~\eqref{eq:additive} is positive.
+Otherwise $(\Lambda+\Ent(f))/C_*\ge\Ent(f)/6$, and Lemma~\ref{lem:rootlb} gives the claim.
+
+Now let $b\ge4\log_2(4/c)$; note $c\le1$.
+Then $2^{-b}\le(c/4)^4\le c/4$, so $\cb\ge\frac34c$.
+Moreover $2^b\ge256/c^4\ge(32/(9c^2))^2$, so $\ln(2/\cb^{\,2})\le\ln\frac{32}{9c^2}\le\frac12b\ln2$, and the bracket is at least $\frac12b\ln2$.
+Therefore the left side of~\eqref{eq:additive} is at least $\frac{9c^2}{16\cdot24}\cdot\frac{b\ln2}2=\frac{9\ln2}{768}\,c^2b>\frac{c^2b}{124}$, since $\ln 2>0.6931$ gives $\frac{9\ln2}{768}>0.008122>\frac1{124}$.
+Finally, by Cauchy--Schwarz and $\sum_iq_i\le1$, $\sum_i(1+\ln B_i)^2\ge(\sum_i\sqrt{q_i}(1+\ln B_i))^2\ge c^4b^2/124^2$, and $124^2=15376$.
+\end{proof}
+
+\begin{remark}[Circuits]\label{rem:dag}
+A circuit of AND and OR gates over arbitrary leaves can be unfolded into a formula, and the theorems apply to the occurrences of the unfolding.
+They give no bound on the number of gates of a circuit.
+Indeed, writing $\pi_k=a_k\wedge b_k$ and $\bar\pi_k=\neg a_k\vee\neg b_k$, the recursion
+\[
+P_k=(P_{k-1}\wedge\bar\pi_k)\vee(\bar P_{k-1}\wedge\pi_k),\qquad \bar P_k=(P_{k-1}\wedge\pi_k)\vee(\bar P_{k-1}\wedge\bar\pi_k),
+\]
+started at $P_1=\pi_1$ and $\bar P_1=\bar\pi_1$, computes $P_m=\IP_m$ and $\bar P_m=\neg\IP_m$ with at most $8m$ gates over literal leaves.
+\end{remark}
+
+\section{Inner product, upper bounds and mixed leaves}\label{sec:apps}
+
+\subsection{Lower bounds for inner product}
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{thm:IP}]
+Let a $\mathrm{DM}\circ\oplus$ formula of size $S$ compute $\IP_m$, so $f=(-1)^{\IP_m}$.
+By Theorem~\ref{thm:master} and Lemma~\ref{lem:IPspec},
+\[
+\sqrt S\ \ge\ 1+\frac{\Ent(f)}\Lambda=1+\frac{\sqrt{1-4^{-m}}\,\ln(4^m-1)}{2\Lambda}\ \ge\ 1+\frac{m\ln2-\frac12}{\Lambda}\ \ge\ \frac{m\ln2}\Lambda ,
+\]
+using $\Lambda>\frac12$ in the last step.
+Since $\ln2>0.6931$ and $\Lambda<4.2019$ we get $\ln2/\Lambda>0.16494>1/\sqrt{37}$, because $37\times0.16494^2>1.0065$.
+Hence $S>m^2/37$.
+
+For the correlation bound let $F$ have $S$ affine leaves, let $f=(-1)^F$, $g=(-1)^{\IP_m}$, $c=\abs{\E fg}$ and $\cb=c-2^{-m}$.
+For $m=1$ the right side of the claimed bound exceeds $2^{3/4}>1\ge c$.
+Let $m\ge2$ and $\cb>0$ (otherwise $c\le2^{-m}$ and there is nothing to prove).
+Theorem~\ref{thm:master} gives $\Ent(f)\le\Lambda(\sqrt S-1)$, and Lemma~\ref{lem:rootlb} with $b=m$ gives $\Ent(f)\ge\frac{\cb^2}4(m\ln2-\ln\frac2{\cb^2})$.
+If $\cb^{\,2}\ge2^{1-m/2}$, then $\ln\frac2{\cb^2}\le\frac m2\ln2$, so $\frac{\cb^2m\ln2}8\le\Lambda\sqrt S$, that is $\cb\le\sqrt{8\Lambda/\ln2}\,S^{1/4}m^{-1/2}<7\,S^{1/4}m^{-1/2}$, because $8\Lambda/\ln2<48.5<49$.
+Otherwise $\cb<2^{\frac12-\frac m4}$.
+In both cases $c\le2^{-m}+2^{\frac12-\frac m4}+7S^{1/4}m^{-1/2}$, and $2^{-m}+2^{\frac12-\frac m4}\le2^{1-\frac m4}$ for $m\ge2$, since $2^{-3m/4}\le2^{-3/2}<2-\sqrt2$.
+\end{proof}
+
+\subsection{Upper bounds}\label{sec:upper}
+Let $Z_m=\IP_m^{-1}(0)$ and $O_m=\IP_m^{-1}(1)$; then $\abs{Z_m}=2^{2m-1}+2^{m-1}$, since $\sum_x(-1)^{\IP_m(x)}=2^m$ by Lemma~\ref{lem:IPspec}.
+For a $\mathrm{DM}\circ\oplus$ formula, swapping AND with OR and complementing every leaf computes the negation, and complements of affine functions are affine; so $\LX(\neg h)=\LX(h)$.
+Since $h\oplus k=(h\wedge\neg k)\vee(\neg h\wedge k)$,
+\begin{equation}\label{eq:xorcomp}
+\LX(h\oplus k)\ \le\ 2\LX(h)+2\LX(k).
+\end{equation}
+Since $\IP_{m+m'}$ is the XOR of copies of $\IP_m$ and $\IP_{m'}$ on disjoint sets of pairs, we get
+\[\LX(\IP_{m+m'})\ \le\ 2\LX(\IP_m)+2\LX(\IP_{m'}).\]
+
+\begin{proposition}\label{prop:ip2}
+The formula $(a_1\vee a_2)\wedge(b_1\vee b_2)\wedge\bigl((a_1\oplus b_2)\vee(a_2\oplus b_1)\bigr)$ computes $\IP_2$ with six affine leaves.
+\end{proposition}
+
+\begin{proof}
+Its set of zeros is the union of the planes $\{a=0\}$, $\{b=0\}$ and $\{a_1=b_2,\ a_2=b_1\}$.
+On each of them $\IP_2$ vanishes; on the third, $\IP_2=a_1a_2+a_2a_1=0$.
+Any two of these planes meet only in $0$, so by inclusion--exclusion their union has $12-3+1=10=\abs{Z_2}$ points; hence the zero set is exactly $Z_2$.
+\end{proof}
+
+\begin{proposition}\label{prop:ip3}
+Let $T_3(a,b)=\bigvee_{j=1}^3(a_j\wedge b_j)$ and let $M\colon x=(a,b)\mapsto(u,v)$ be the linear map
+\[
+\begin{aligned}
+u_1&=b_1+b_2+b_3, & u_2&=a_1+a_3+b_2, & u_3&=a_1+a_3+b_1+b_2+b_3,\\
+v_1&=a_1+a_2+a_3+b_1+b_2, & v_2&=a_2+a_3+b_1+b_2+b_3, & v_3&=a_2+a_3+b_1 .
+\end{aligned}
+\]
+Then $\IP_3(Mx)=\IP_3(x)$ for all $x$, and $T_3(x)\wedge T_3(Mx)$ computes $\IP_3$ with $12$ affine leaves.
+\end{proposition}
+
+\begin{proof}
+Write $\sigma_b=b_1+b_2+b_3$.
+Expanding over $\F_2$ with $z^2=z$,
+\[
+\begin{aligned}
+u_1v_1&=\textstyle\sum_{j,k}a_jb_k+b_1+b_2+b_1b_3+b_2b_3,\\
+u_2v_2&=a_1a_2+a_1a_3+a_2a_3+a_3+a_1\sigma_b+a_2b_2+a_3(b_1+b_3)+b_2+b_1b_2+b_2b_3,\\
+u_3v_3&=a_1a_2+a_1a_3+a_2a_3+a_3+a_1b_1+a_2\sigma_b+a_3(b_2+b_3)+b_1+b_1b_2+b_1b_3 .
+\end{aligned}
+\]
+In the sum, the terms $a_1a_2,a_1a_3,a_2a_3,a_3$ and all terms involving only $b$ occur exactly twice.
+Each $a_jb_j$ occurs three times and each $a_jb_k$ with $j\ne k$ twice.
+Hence $\sum_ju_jv_j=\sum_ja_jb_j$.
+
+If $x\in O_3$, then $T_3(x)=1$, and $\IP_3(Mx)=1$ forces $T_3(Mx)=1$.
+If $x\in Z_3$ and $T_3(x)=0$, the formula outputs $0$.
+The remaining points of $Z_3$ have an even, positive number of indices with $a_jb_j=1$, hence exactly two.
+There are nine of them, and Table~\ref{tab:nine} shows $T_3(Mx)=0$ for each.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cccc|cccc@{}}
+\toprule
+$a$ & $b$ & $u$ & $v$ & $a$ & $b$ & $u$ & $v$\\
+\midrule
+$011$ & $011$ & $001$ & $100$ & $110$ & $111$ & $100$ & $000$\\
+$011$ & $111$ & $100$ & $011$ & $111$ & $011$ & $010$ & $000$\\
+$101$ & $101$ & $000$ & $110$ & $111$ & $101$ & $000$ & $001$\\
+$101$ & $111$ & $111$ & $000$ & $111$ & $110$ & $010$ & $101$\\
+$110$ & $110$ & $001$ & $010$ & & & & \\
+\bottomrule
+\end{tabular}
+\caption{The nine points of $Z_3$ with $T_3(x)=1$ and their images $(u,v)=Mx$; in every row $u_jv_j=0$ for $j=1,2,3$, so $T_3(Mx)=0$.}
+\label{tab:nine}
+\end{table}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:IP}]
+$\IP_1=a_1\wedge b_1$ is not affine, so $\LX(\IP_1)=2$.
+Propositions~\ref{prop:ip2} and~\ref{prop:ip3} give $\LX(\IP_2)\le6$ and $\LX(\IP_3)\le12$.
+For $m\ge4$ split $m=\lceil m/2\rceil+\lfloor m/2\rfloor$ with both parts at least $2$.
+By induction, using $\LX(\IP_k)\le2k^2-2$ for $2\le k<m$ (true for $k=2,3$), the composition bound gives at most $4\lceil m/2\rceil^2+4\lfloor m/2\rfloor^2-8$.
+This equals $2m^2-8$ for even $m$ and $2m^2-6$ for odd $m$, so $\LX(\IP_m)\le2m^2-2$.
+Doubling gives $\LX(\IP_{2k})\le4\LX(\IP_k)$, so $\LX(\IP_{3\cdot2^t})\le12\cdot4^t=\frac43(3\cdot2^t)^2$ and $\LX(\IP_{2^t})\le6\cdot4^{t-1}=\frac32(2^t)^2$ for $t\ge1$.
+\end{proof}
+
+\subsection{Mixed leaves}
+\begin{lemma}[Spectral norms of gadgets]\label{lem:gadgets}
+Let $\ell\colon\F_2^N\to\{0,1\}$ and $l=(-1)^{\ell}$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $\ell$ is an AND or an OR of affine literals, then $\An l<3$.
+\item If $\ell$ is computed by a parity decision tree with $\lambda$ leaves, then $\An l\le\lambda$.
+\item If $\ell(x)=h(Mx)$ for a linear map $M\colon\F_2^N\to\F_2^k$ and some $h$, then $\An l\le2^{k/2}$.
+If moreover $M$ is onto and $(-1)^h$ is bent~\cite{Rothaus76}, that is $\abs{\widehat{(-1)^h}}\equiv2^{-k/2}$ on $\F_2^k$, then $\An l=2^{k/2}$.
+\item If $\ell$ is computed by a binary formula of AND, OR and XOR gates over affine leaves containing $t$ AND or OR gates, then $\F_2^N$ is partitioned into at most $2^t$ affine subspaces on each of which $\ell$ is affine, and $\An l\le2^t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) An AND of affine literals is the indicator of an affine subspace $V$ or is identically zero; its sign is $1-2\one_V$, of norm $3-2^{2-\rho}<3$ by Lemma~\ref{lem:Fourier}(e) (or $1$ if $\rho=0$ or $V=\emptyset$).
+An OR is the complement of an AND of the complementary literals, and complementing only changes the sign of $l$.
+(b) Each internal node queries an affine function and branches on its value, so the inputs reaching a leaf $\nu$ of the tree form an affine subspace $V_\nu$ or the empty set, and these sets partition $\F_2^N$.
+Hence $l=\sum_\nu\pm\one_{V_\nu}$, and $\An l\le\lambda$ by Lemma~\ref{lem:Fourier}(c,e).
+(c) Write $(-1)^h=\sum_{\zeta\in\F_2^k}\widehat{(-1)^h}(\zeta)\chi_\zeta$.
+Since $\chi_\zeta(Mx)=(-1)^{\zeta\cdot Mx}=\chi_{M^{\top}\zeta}(x)$, we get $l=\sum_\zeta\widehat{(-1)^h}(\zeta)\chi_{M^\top\zeta}$, so $\An l\le\sum_\zeta\abs{\widehat{(-1)^h}(\zeta)}\le2^{k/2}$ by Cauchy--Schwarz and Parseval on $\F_2^k$.
+If $M$ is onto, $M^\top$ is injective and the frequencies $M^\top\zeta$ are distinct, so the inequality for bent $h$ is an equality.
+(d) By induction on the formula.
+A leaf gives the single cell $\F_2^N$.
+At a gate with children having partitions of sizes at most $2^{t_1}$ and $2^{t_2}$, the nonempty pairwise intersections of cells are affine subspaces on which both children are affine functions, say $\vartheta_1$ and $\vartheta_2$.
+At an XOR gate the gate is affine on each of them.
+At an AND gate split each such cell by the value of $\vartheta_1$: the gate is $0$ where $\vartheta_1=0$ and equals $\vartheta_2$ where $\vartheta_1=1$.
+At an OR gate the gate equals $\vartheta_2$ where $\vartheta_1=0$ and $1$ where $\vartheta_1=1$.
+This at most doubles the number of cells.
+Finally $l=\sum_C\one_C\,(-1)^{\vartheta_C}$ over the cells, where $\vartheta_C$ is the affine function computed on the cell $C$, and $\An{\one_C(-1)^{\vartheta_C}}\le\An{\one_C}\An{(-1)^{\vartheta_C}}=1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mixed}]
+By Theorem~\ref{thm:master} and Lemma~\ref{lem:IPspec}, $\sum_i\omega_i^2\ge(\Lambda+\Ent(f))^2\ge(\Lambda-\frac12+m\ln2)^2\ge(m\ln2)^2$.
+The listed bounds on $B$ are Lemma~\ref{lem:gadgets}.
+
+For the last claim, normalize the binary formula without increasing its number $s_0$ of leaves.
+Of the sixteen binary gate functions, two are XOR gates, eight are AND/OR gates, and the remaining six depend on at most one input.
+Replace every gate of the last kind by a constant leaf (which is affine) or by a possibly negated wire, deleting the unused subformula.
+This deletes gates but changes the type of no gate, so every subtree rooted at an XOR gate still contains at most $d$ AND/OR gates.
+Write every AND/OR gate as an AND or an OR with negations on its inputs, and every XOR gate as an XOR followed possibly by a negation.
+Push all negations to the leaves through AND and OR (De Morgan) and through XOR (using $\neg(h\oplus k)=\neg h\oplus k$); affine leaves stay affine and gate types are preserved.
+Now contract every maximal subtree whose root is an XOR gate, that is, every XOR gate without an XOR ancestor, into a single leaf.
+The result is a De Morgan formula whose leaves are contracted subtrees and original affine leaves.
+A contracted subtree with $t_i\le d$ AND/OR gates has $B_i\le2^{t_i}$ by Lemma~\ref{lem:gadgets}(d), and it has at least $t_i+2$ leaves, since it has at least $t_i+1$ binary gates; for an original leaf put $t_i=0$.
+With $C_*=\Lambda+1+\frac2e$ as in the proof of Theorem~\ref{thm:additive}, $\omega_i\le C_*(1+t_i\ln2)\le C_*(1+t_i)$.
+Hence
+\[
+(m\ln2)^2\le\sum_i\omega_i^2\le C_*^2\sum_i(1+t_i)^2\le C_*^2(1+d)\sum_i(1+t_i)\le C_*^2(1+d)\,s_0 ,
+\]
+and $(\ln2)^2/C_*^2>0.4804/35.26>1/75$, because $C_*<5.9378$.
+\end{proof}
+
+For example, De Morgan formulas whose leaves are arbitrary conjunctions of parities need at least $(m\ln2)^2/(\Lambda+1+\frac2e+e\ln3)^2>m^2/180$ leaves to compute $\IP_m$, and formulas whose leaves are parity decision trees of depth $h$ need $\Omega(m^2/(1+h)^2)$ leaves.
+
+\section{A second proof by cluster decomposition}\label{sec:cluster}
+
+In this section we prove Theorem~\ref{thm:cluster}.
+The argument uses the signed entropy $\Phi$ directly, together with Lemmas~\ref{lem:root} and~\ref{lem:leaf}, but neither the smooth potential nor the split lemma.
+Because the defect of $\Phi$ under a split is of first order, the splits have to be balanced; this is done by a decomposition of the protocol tree into clusters.
+
+\subsection{Rectangles}
+Fix a deterministic certificate routing of a formula computing a nonconstant sign $f$.
+We may assume that every gate has fan-in two.
+Indeed, replace an OR gate of fan-in $r\ge3$ by a binary tree of OR gates; an accepted input whose mass goes to the child $w'$ is routed along the path towards $w'$, every gate of which is true, while a rejected input is copied; AND gates are treated symmetrically.
+This changes neither the leaf occurrences nor their masses $a_i,c_i$.
+
+For a node $w$ let $A_w=\{x:a_w(x)=1\}\subseteq\mathcal X_1$, $C_w=\{y:c_w(y)=1\}\subseteq\mathcal X_0$, $R_w=A_w\times C_w$, and let $\mu(w)=\abs{R_w}4^{-N}=\E a_w\,\E c_w$ be the \emph{area} of $R_w$.
+At an OR gate with children $w_1,w_2$ we have $A_w=A_{w_1}\sqcup A_{w_2}$ and $C_{w_1}=C_{w_2}=C_w$; at an AND gate the roles are exchanged.
+In both cases $R_w=R_{w_1}\sqcup R_{w_2}$.
+The root rectangle is $\mathcal X_1\times\mathcal X_0$, of area $PQ$, and a leaf occurrence has area $\mu(i)=\E a_i\,\E c_i=PQ\,p_i$.
+
+Delete all nodes with empty rectangle, and then suppress every node with exactly one child, joining its parent (if any) directly to the child; a suppressed node has the same rectangle as its child.
+Let $T$ be the resulting tree.
+Its root has rectangle $\mathcal X_1\times\mathcal X_0$, every internal node $z$ has exactly two children, whose rectangles partition $R_z$, and the leaves of $T$ are the occurrences with $p_i>0$, since an internal node with nonempty rectangle has a child with nonempty rectangle.
+For a node $z$ of $T$ let $\mathcal L(z)$ be the set of leaves of $T$ below $z$; the rectangles $R_i$, $i\in\mathcal L(z)$, partition $R_z$.
+
+\subsection{Kernels}
+For a real kernel $K$ on $\F_2^N\times\F_2^N$ define
+\[
+d_\gamma(K)=\E_{x,y}K(x,y)\chi_\gamma(x)\chi_\gamma(y),\qquad \Phi(K)=\sum_{\gamma:\ d_\gamma(K)\ne0}d_\gamma(K)\ln\abs{d_\gamma(K)},
+\]
+with $x,y$ independent and uniform.
+For a product kernel $K(x,y)=u(x)v(y)$ we have $d_\gamma(K)=\widehat u(\gamma)\widehat v(\gamma)$, so $\Phi(K)=\Phi(u,v)$ in the notation of Section~\ref{sec:rootleaf}.
+In particular, by Lemma~\ref{lem:root}, the indicator of the root rectangle has $\Phi=\sqrt{PQ}\,\Ent(f)$.
+
+\begin{lemma}[Rank two]\label{lem:rank2}
+If the matrix $(K(x,y))_{x,y}$ has rank at most two, then $\sum_\gamma\abs{d_\gamma(K)}\le\sqrt{2\,\E K^2}$.
+\end{lemma}
+
+\begin{proof}
+Write $K(x,y)=\sum_{j=1}^ru_j(x)v_j(y)$ with $r\le2$ and $\E u_ju_k=[j=k]$, by Gram--Schmidt on the column space.
+Then $\E K^2=\sum_j\norm{v_j}_2^2$ and $d_\gamma(K)=\sum_j\widehat{u_j}(\gamma)\widehat{v_j}(\gamma)$.
+By Cauchy--Schwarz and Lemma~\ref{lem:Fourier}(a), $\sum_\gamma\abs{d_\gamma(K)}\le\sum_j\norm{u_j}_2\norm{v_j}_2=\sum_j\norm{v_j}_2\le\sqrt r\,(\E K^2)^{1/2}$.
+\end{proof}
+
+\begin{lemma}[First-order defect]\label{lem:defect}
+For real $x_1,\dots,x_r$ with sum $x$, using $0\ln0=0$,
+\[
+\Bigl|x\ln\abs x-\sum_{j=1}^rx_j\ln\abs{x_j}\Bigr|\ \le\ \Bigl(\frac1e+\ln r\Bigr)\sum_{j=1}^r\abs{x_j}.
+\]
+Consequently, if $K=K_1+\dots+K_r$ with $r\le3$ and every $K_j$ has rank at most two, then
+$\abs{\Phi(K)-\sum_j\Phi(K_j)}\le\sqrt2\,(\frac1e+\ln3)\sum_j(\E K_j^2)^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+Let $s=\sum_j\abs{x_j}>0$ (otherwise all terms vanish), $y_j=x_j/s$ and $y=x/s$.
+Since $\sum_jy_j=y$, the terms containing $\ln s$ cancel, and the left side equals $s\,\abs{y\ln\abs y-\sum_jy_j\ln\abs{y_j}}$.
+Here $\abs y\le1$ gives $\abs{y\ln\abs y}\le1/e$, and $\sum_j\abs{y_j}\ln(1/\abs{y_j})\le\ln r$ by concavity of the logarithm, as $(\abs{y_j})_j$ is a probability vector.
+For the consequence apply this for each $\gamma$ to $x_j=d_\gamma(K_j)$, sum over $\gamma$, and use Lemma~\ref{lem:rank2}.
+\end{proof}
+
+\subsection{Clusters}
+A \emph{cluster} is a set of leaves of $T$ of the form $\mathcal L(z)$ (a \emph{full} cluster) or $\mathcal L(z)\setminus\mathcal L(z')$ with $z'$ a proper descendant of $z$ (a \emph{difference} cluster).
+Its kernel $K_C=\sum_{i\in C}\one_{R_i}$ equals $\one_{R_z}$ or $\one_{R_z}-\one_{R_{z'}}$, so it has rank at most two, and $\E K_C^2=m_C$, where $m_C=\sum_{i\in C}\mu(i)$ is the \emph{area} of $C$.
+For a difference cluster let $z=y_0,y_1,\dots,y_k=z'$ be the path from $z$ to $z'$, and let $s_j$ be the child of $y_j$ other than $y_{j+1}$.
+Then $C=\bigsqcup_{j<k}\mathcal L(s_j)$; the $\mathcal L(s_j)$ are the \emph{side subtrees} of $C$, and they have positive areas.
+If $k=1$ then $C=\mathcal L(s_0)$ is a full cluster, and we treat it as such.
+
+Let $C$ be a cluster of area $m$ with at least two leaves.
+We split it into two or three clusters as follows.
+\begin{enumerate}[label=(\Alph*),leftmargin=*]
+\item $C=\mathcal L(z)$ is full, with $z$ internal.
+Starting at $z$, move to a child of area larger than $\frac23m$ as long as there is one (there is at most one, as the areas of the two children add up to at most $m$).
+Let $z_*$ be the node where this stops.
+\begin{enumerate}[label=(A\arabic*),leftmargin=*]
+\item If $z_*$ is a leaf, split $C$ into $\{z_*\}$ and $\mathcal L(z)\setminus\mathcal L(z_*)$; the latter has area less than $\frac13m$.
+\item If $z_*$ is internal, let $z'$ be a child of $z_*$ of largest area and split $C$ into $\mathcal L(z')$ and $\mathcal L(z)\setminus\mathcal L(z')$.
+The area of $z'$ is at most $\frac23m$ by the stopping rule, and at least $\frac13m$, because it is at least half the area of $z_*$, which is $m$ if $z_*=z$ and more than $\frac23m$ otherwise.
+So both parts have area in $[\frac13m,\frac23m]$.
+\end{enumerate}
+\item $C$ is a difference cluster with $k\ge2$ side subtrees of areas $\sigma_0,\dots,\sigma_{k-1}$.
+Let $j_*$ be the least index with $\sigma_0+\dots+\sigma_{j_*}\ge\frac12m$.
+Split $C$ into the full cluster $\mathcal L(s_{j_*})$, the cluster $\mathcal L(y_0)\setminus\mathcal L(y_{j_*})$ if $j_*\ge1$, and the cluster $\mathcal L(y_{j_*+1})\setminus\mathcal L(y_k)$ if $j_*\le k-2$.
+The last two consist of the side subtrees before and after $s_{j_*}$, and have areas less than $\frac12m$ and at most $\frac12m$.
+\end{enumerate}
+In each case the parts are clusters that partition $C$ and have fewer leaves than $C$.
+Starting from the full cluster of the root of $T$ and splitting recursively until only single leaves remain, we obtain a finite \emph{cluster tree} $\mathcal K$, whose leaves are the singletons $\{i\}$ of the leaves of $T$ and whose internal nodes have two or three children.
+
+\begin{lemma}[Area decay]\label{lem:decay}
+Let $C\supsetneq C'\supsetneq C''$ be a cluster of $\mathcal K$, a child and a grandchild.
+If $C''$ is not a singleton, then $m_{C''}\le\frac23m_C$.
+\end{lemma}
+
+\begin{proof}
+Every part produced by the rules from a cluster of area $m$ has area at most $\frac23m$, except the singleton $\{z_*\}$ in (A1) and the full cluster $\mathcal L(s_{j_*})$ in (B).
+If $m_{C'}\le\frac23m_C$ we are done, since $m_{C''}\le m_{C'}$.
+Otherwise $C'$ is not a singleton, as it has a child, so it is the full cluster $\mathcal L(s_{j_*})$ produced by (B), and it is split by (A).
+Since $C''$ is not the singleton of (A1), we get $m_{C''}\le\frac23m_{C'}\le\frac23m_C$.
+\end{proof}
+
+\begin{lemma}[Charging]\label{lem:charge}
+$\displaystyle\sum_{C\in\mathcal K,\ C\ne\mathcal L(\mathrm{root})}\sqrt{m_C}\ \le\ \Bigl(1+\frac2{1-\sqrt{2/3}}\Bigr)\sum_{i}\sqrt{\mu(i)}$, the last sum running over the leaves of $T$.
+\end{lemma}
+
+\begin{proof}
+Distribute $\sqrt{m_C}$ among the leaves $i\in C$ in proportion to their areas, so that leaf $i$ receives $\mu(i)/\sqrt{m_C}$.
+Fix a leaf $i$ and let $\mathcal L(\mathrm{root})=C_0\supsetneq C_1\supsetneq\dots\supsetneq C_\tau=\{i\}$ be the clusters of $\mathcal K$ containing it.
+The last one contributes $\mu(i)/\sqrt{\mu(i)}=\sqrt{\mu(i)}$.
+For $1\le t\le\tau-1$ the cluster $C_t$ is not a singleton, and Lemma~\ref{lem:decay} gives $m_{C_{t-2}}\ge\frac32m_{C_t}$ whenever $t\ge2$.
+Starting from $m_{C_{\tau-1}}\ge\mu(i)$ and $m_{C_{\tau-2}}\ge\mu(i)$, we get $m_{C_{\tau-1-2j}}\ge(\frac32)^j\mu(i)$ and $m_{C_{\tau-2-2j}}\ge(\frac32)^j\mu(i)$.
+Hence $\sum_{t=1}^{\tau-1}m_{C_t}^{-1/2}\le2\sum_{j\ge0}(\frac23)^{j/2}\mu(i)^{-1/2}=\frac{2}{1-\sqrt{2/3}}\,\mu(i)^{-1/2}$, and leaf $i$ receives at most $(1+\frac2{1-\sqrt{2/3}})\sqrt{\mu(i)}$ in total.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cluster}]
+Since $K_C=\sum_{C'}K_{C'}$ over the children $C'$ of every internal cluster $C$, telescoping over $\mathcal K$ gives
+\[
+\Phi(K_{\mathcal L(\mathrm{root})})-\sum_i\Phi(\one_{R_i})=\sum_{C\text{ internal}}\Bigl(\Phi(K_C)-\sum_{C'\text{ child of }C}\Phi(K_{C'})\Bigr).
+\]
+By Lemma~\ref{lem:defect} each bracket is at most $\sqrt2(\frac1e+\ln3)\sum_{C'}\sqrt{m_{C'}}$ in absolute value, and every non-root cluster is a child of exactly one internal cluster.
+By Lemma~\ref{lem:charge},
+\[
+\sqrt{PQ}\,\Ent(f)\ \le\ \sum_i\abs{\Phi(\one_{R_i})}+C_{\mathrm{cl}}\sum_i\sqrt{\mu(i)},\qquad C_{\mathrm{cl}}=\sqrt2\Bigl(\frac1e+\ln3\Bigr)\Bigl(1+\frac2{1-\sqrt{2/3}}\Bigr).
+\]
+For a leaf, $\one_{R_i}(x,y)=a_i(x)c_i(y)$ with $a_i,c_i\in\{0,1\}$, so $\norm{a_i}_2\norm{c_i}_2=\sqrt{\E a_i\E c_i}=\sqrt{\mu(i)}$.
+By Lemma~\ref{lem:routing}(i), $a_i$ is supported in $\{l_i=-1\}$ and $c_i$ in $\{l_i=1\}$, so Lemma~\ref{lem:leaf} gives $\abs{\Phi(\one_{R_i})}\le[B_i>1](1+e\ln B_i)\sqrt{\mu(i)}$.
+Inserting $\mu(i)=PQ\,p_i$ and dividing by $\sqrt{PQ}$ proves the inequality.
+Numerically $\frac1e+\ln3<1.4666$, $\sqrt2<1.41422$ and $\sqrt{2/3}<0.8165$, so $C_{\mathrm{cl}}<1.4666\cdot1.41422\cdot11.8992<24.69<25$.
+Finally $C_{\mathrm{cl}}+[B_i>1](1+e\ln B_i)\le26+e\ln B_i\le26(1+\ln B_i)$.
+\end{proof}
+
+In particular, since $\sum_i\sqrt{p_i}\le\sqrt S$ for a formula of size $S$, Theorem~\ref{thm:cluster} and Lemma~\ref{lem:IPspec} give, independently of Sections~\ref{sec:potential} and~\ref{sec:main}, the bound $\LX(\IP_m)\ge(m\ln2-\frac12)^2/625$.
+
+\section{Causal verification of equality on a bipartite supply graph}\label{sec:causal}
+
+\subsection{The model}
+There are two disjoint finite sets of processors, the left shore $\mathcal V_{\mathrm L}$ and the right shore $\mathcal V_{\mathrm R}$, and a finite set of \emph{demands}.
+Each demand has two distinct endpoint processors, and each endpoint privately receives one input bit, its copy of the demand.
+A demand is \emph{left-internal}, \emph{right-internal} or \emph{cross} according to the shores of its endpoints; there are $l$, $r$ and $t$ of them, and $d=l+r$.
+An input is \emph{diagonal} if the two copies of every demand agree; diagonal inputs correspond to the triples $(L,R,T)\in\{0,1\}^l\times\{0,1\}^r\times\{0,1\}^t$ of common values.
+
+A \emph{causal protocol} consists of a fixed chronological list of messages $e=1,\dots,K$.
+Message $e$ has a fixed sender and a fixed receiver on opposite shores and a fixed width $w_e\ge0$, and its content $M_e\in\{0,1\}^{w_e}$ is an arbitrary function of the sender's private bits and of the messages sent or received by the sender before $e$.
+The total communication is $W=\sum_ew_e$.
+A designated processor finally outputs a bit computed from its private bits and all messages incident to it; the input is \emph{accepted} if the bit is $1$.
+The protocol is \emph{sound} if it accepts no non-diagonal input.
+Let $\mathcal A\ne\emptyset$ be the set of accepted diagonal inputs, and define $\delta\ge0$ by $\abs{\mathcal A}=2^{d+t-\delta}$.
+
+A \emph{sampling} with marginal $p\in(0,\frac12]$ is a random pair $(S_{\mathrm L},S_{\mathrm R})$ with $S_{\mathrm L}\subseteq\mathcal V_{\mathrm L}$ and $S_{\mathrm R}\subseteq\mathcal V_{\mathrm R}$ such that $S_{\mathrm L}$ and $S_{\mathrm R}$ are independent, every processor belongs to the sample of its shore with probability exactly $p$, and $S_{\mathrm L}$ (respectively $S_{\mathrm R}$) never contains both endpoints of a left-internal (respectively right-internal) demand.
+If both shores have $n\ge2$ processors, a uniformly random single processor on each shore gives $p=1/n$.
+If the internal demands on each shore form a $k$-colourable graph, $k\ge2$, a uniformly random colour class of a fixed proper colouring on each shore gives $p=1/k$.
+
+\subsection{The bound}
+All entropies are in bits and refer to a uniformly random accepted diagonal input $(L,R,T)\in\mathcal A$, so that $H(L,R,T)=d+t-\delta$; we use the chain rule and the facts that conditioning does not increase entropy and that a function of a variable has at most its entropy~\cite{CoverThomas06}.
+Every message is then a function of $(L,R,T)$; let $Z=(M_1,\dots,M_K)$ be the transcript.
+For a set $X$ of processors, the \emph{cut transcript} $C_X$ is the list of messages with exactly one endpoint in $X$, and a demand is \emph{separated} by $X$ if exactly one of its endpoints is in $X$.
+
+\begin{lemma}[Cut determination]\label{lem:cutdet}
+If $\xi,\xi'\in\mathcal A$ have the same cut transcript $C_X$, then they agree on every demand separated by $X$.
+In particular, $Z$ determines $(L,R,T)$, and $H(Z\mid Y)=H(L,R,T\mid Y)$ for every random variable $Y$.
+\end{lemma}
+
+\begin{proof}
+Let $\zeta$ be the input in which processors in $X$ receive their private bits from $\xi$ and the others from $\xi'$.
+By induction in chronological order, every message incident to a processor of $X$ has on $\zeta$ its value on $\xi$, and every message incident to a processor outside $X$ has its value on $\xi'$.
+Indeed, a message is computed by its sender from data that, by induction, coincide with those on $\xi$ (if the sender is in $X$) or on $\xi'$ (otherwise); and a message between $X$ and its complement has the same value on $\xi$ and $\xi'$ by assumption.
+So the output processor sees on $\zeta$ exactly what it sees on $\xi$ or on $\xi'$, and $\zeta$ is accepted.
+By soundness $\zeta$ is diagonal, so for every separated demand the copy taken from $\xi$ equals the copy taken from $\xi'$.
+For the second claim apply the first to the singletons $X=\{v\}$, which separate all demands at $v$; every demand has an endpoint, so $Z$ determines all common values.
+Conversely $Z$ is a function of $(L,R,T)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:causal}]
+Fix values $S_{\mathrm L}=\mathsf A$ and $S_{\mathrm R}=\mathsf B$ of the samples and let $X=\mathsf A\cup\mathsf B$, $C=C_X$, and let $Q$ be the list of values of the demands separated by $X$.
+Let $L_{\mathsf A}$ be the values of the left-internal demands with an endpoint in $\mathsf A$, and $R_{\mathsf B}$ the values of the right-internal demands with an endpoint in $\mathsf B$.
+Since a sample contains no internal demand pair, the internal demands separated by $X$ are exactly those recorded in $L_{\mathsf A}$ and $R_{\mathsf B}$, so $Q$ is a function of $(L_{\mathsf A},R_{\mathsf B},T)$; by Lemma~\ref{lem:cutdet} it is also a function of $C$.
+Hence
+\begin{equation}\label{eq:cutsplit}
+H(C)=H(Q)+H(C\mid Q)\ \ge\ H(Q)+H(C\mid L_{\mathsf A},R_{\mathsf B},T).
+\end{equation}
+
+\emph{The causal step.}
+Expand the last term by the chain rule in chronological order, keep only the messages entering $X$, and enlarge the conditioning:
+\[
+H(C\mid L_{\mathsf A},R_{\mathsf B},T)\ \ge\sum_{\substack{e\colon\mathcal V_{\mathrm L}\setminus\mathsf A\to\mathsf B}}H(M_e\mid Z_{<e},L_{\mathsf A},R,T)+\sum_{\substack{e\colon\mathcal V_{\mathrm R}\setminus\mathsf B\to\mathsf A}}H(M_e\mid Z_{<e},L,R_{\mathsf B},T),
+\]
+where $Z_{<e}=(M_1,\dots,M_{e-1})$ and the sums run over messages from a left sender outside $\mathsf A$ to a receiver in $\mathsf B$, and from a right sender outside $\mathsf B$ to a receiver in $\mathsf A$.
+Average the first sum over $S_{\mathrm R}$ at fixed $S_{\mathrm L}=\mathsf A$.
+Each term does not depend on $\mathsf B$, and its receiver lies in $S_{\mathrm R}$ with probability $p$, independently of $S_{\mathrm L}$; so the average is $p\sum_eH(M_e\mid Z_{<e},L_{\mathsf A},R,T)$ over all messages from $\mathcal V_{\mathrm L}\setminus\mathsf A$.
+Every other message $e$ has $H(M_e\mid Z_{<e},L_{\mathsf A},R,T)=0$: a right sender's private bits belong to $(R,T)$, the private bits of a sender in $\mathsf A$ belong to $(L_{\mathsf A},T)$, and all earlier messages are in $Z_{<e}$.
+By the chain rule and Lemma~\ref{lem:cutdet} the average therefore equals
+\[
+p\,H(Z\mid L_{\mathsf A},R,T)=p\,H(L\mid L_{\mathsf A},R,T)=p\bigl(H(L\mid R,T)-H(L_{\mathsf A}\mid R,T)\bigr)\ \ge\ p\bigl(l-\delta-\abs{L_{\mathsf A}}\bigr),
+\]
+using $H(L\mid R,T)=H(L,R,T)-H(R,T)\ge(d+t-\delta)-(r+t)$, and writing $\abs{L_{\mathsf A}}$ for the number of demands recorded in $L_{\mathsf A}$.
+The two endpoints of a left-internal demand never lie in $S_{\mathrm L}$ together, so the demand is recorded with probability exactly $2p$, and $\E\abs{L_{S_{\mathrm L}}}=2pl$.
+With the symmetric computation for the second sum,
+\begin{equation}\label{eq:causalstep}
+\E\,H(C\mid L_{S_{\mathrm L}},R_{S_{\mathrm R}},T)\ \ge\ p\bigl((1-2p)l-\delta\bigr)+p\bigl((1-2p)r-\delta\bigr)=p\bigl((1-2p)d-2\delta\bigr).
+\end{equation}
+
+\emph{The separated demands.}
+List all $d+t$ demands in a fixed order and let $h_a\in[0,1]$ be the entropy of the value of demand $a$ given the values of all earlier demands, so $\sum_ah_a=d+t-\delta$.
+For every set $J$ of demands the chain rule over $J$ in the same order, with less conditioning, gives $H((X_a)_{a\in J})\ge\sum_{a\in J}h_a$.
+An internal demand is separated with probability $2p$, as above, and a cross demand with probability $p(1-p)+(1-p)p=2p(1-p)$, by independence of the samples.
+Hence, using $\sum_{a\text{ internal}}h_a\ge(d+t-\delta)-t$,
+\[
+\E\,H(Q)\ \ge\ 2p(1-p)\sum_ah_a+2p^2\!\!\sum_{a\text{ internal}}\!\!h_a\ \ge\ 2p(1-p)(d+t-\delta)+2p^2(d-\delta)=2pd+2p(1-p)t-2p\delta .
+\]
+
+\emph{The cut.}
+Every message joins the two shores, so it is cut with probability $2p(1-p)$, and $\E\,H(C)\le\sum_e\Pr[e\text{ is cut}]\,w_e=2p(1-p)W$.
+Taking expectations in~\eqref{eq:cutsplit} and using~\eqref{eq:causalstep},
+\[
+2p(1-p)W\ \ge\ 2pd+2p(1-p)t-2p\delta+p(1-2p)d-2p\delta=p(3-2p)d+2p(1-p)t-4p\delta,
+\]
+and division by $2p(1-p)$ gives the theorem.
+\end{proof}
+
+\subsection{Consequences}
+\begin{corollary}[Complete bipartite supply]\label{cor:knn}
+Let each shore have $n\ge2$ processors, let every ordered pair of distinct processors carry $B$ demands, and suppose that for every ordered pair of processors on opposite shores the messages from the first to the second have total width at most $w$.
+Then every sound causal protocol accepting all diagonal inputs has $w\ge(\frac52-\frac1n)B$; for $n=4$, $w\ge\frac94B$.
+\end{corollary}
+
+\begin{proof}
+Here $l=r=n(n-1)B$, so $d=2n(n-1)B$, and $t=2n^2B$; there are $2n^2$ directed arcs, so $W\le2n^2w$; and $\delta=0$.
+Single random processors give $p=\frac1n$, and $\frac{3-2p}{2(1-p)}=\frac{3n-2}{2(n-1)}$.
+The theorem gives $2n^2w\ge2n^2B+n(3n-2)B$, that is $w\ge\frac{5n-2}{2n}B$.
+\end{proof}
+
+\begin{remark}
+The cut inequality $H(C)\ge H(Q)$ alone, averaged in the same way, gives only $W\ge t+\frac{d-\delta}{1-p}$; on $K_{n,n}$ this is $w\ge2B$.
+The additional $(\frac12-\frac1n)B$ comes from the causal step.
+If $K$ sound causal protocols together accept every diagonal input, then $\sum_k2^{-\delta_k}\ge1$, so one of them has $\delta_k\le\log_2K$ and the theorem applies to it with this $\delta$.
+The theorem allows arbitrary widths and arbitrary local computation, but it uses the fixed chronological order of the messages; it does not apply to protocols whose message schedule depends on the input.
+\end{remark}
+
+\begin{proposition}[Tightness for bipartite internal demands]\label{prop:relay}
+Suppose both shores are nonempty and the internal demands on each shore form a bipartite graph.
+Then every sound causal protocol satisfies $W\ge t+2d-4\delta$.
+Conversely, if every left processor can send to every right processor and vice versa, some sound causal protocol accepts all diagonal inputs with $W=t+2d+\abs{\mathcal V_{\mathrm L}}+\abs{\mathcal V_{\mathrm R}}-1$.
+\end{proposition}
+
+\begin{proof}
+A random colour class of a proper $2$-colouring on each shore gives $p=\frac12$, and then $\frac{3-2p}{2(1-p)}=2$ and $\frac2{1-p}=4$.
+For the protocol, fix $\rho_{\mathrm L}\in\mathcal V_{\mathrm L}$ and $\rho_{\mathrm R}\in\mathcal V_{\mathrm R}$, and let the output processor be, say, in $\mathcal V_{\mathrm L}$.
+First, both endpoints of every left-internal demand send their copies to $\rho_{\mathrm R}$, both endpoints of every right-internal demand send theirs to $\rho_{\mathrm L}$, and the left endpoint of every cross demand sends its copy to the right endpoint: $2d+t$ bits.
+Every processor now compares the pairs of copies it holds and forms the verdict bit ``all my comparisons agree''.
+Then every left processor other than the output processor sends its verdict to $\rho_{\mathrm R}$, every right processor sends the conjunction of its verdict and the verdicts it received to the output processor, and the output processor outputs the conjunction of everything it holds: $\abs{\mathcal V_{\mathrm L}}-1+\abs{\mathcal V_{\mathrm R}}$ bits.
+A disagreeing demand produces a false verdict at the processor comparing it, which propagates to the output, so the protocol is sound, and it accepts every diagonal input.
+\end{proof}
+
+\section{The verification script}\label{sec:verify}
+The accompanying script \texttt{verify.py} uses only the Python standard library and exact integer and rational arithmetic; it contains no floating-point operations and checks this about itself, by inspecting its own syntax tree, before running.
+Logarithms, square roots and the constants $e$, $\ln2$, $\ln3$ and $\sqrt3$ are enclosed in certified rational intervals (series with explicit remainder bounds, and integer square roots).
+The script checks:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item the formulas for $\varphi_d''$ and for the mixed partial derivative of $\phi$, the identity~\eqref{eq:sos}, the closed form of $\kappa$ with $2.2018<\kappa<2.2019$, the Sturm-sequence certificates at $2.201$ and $2.203$, and $h(\frac23)=\frac{372}{169}$;
+\item the split lemma on random splits over $\F_2^3$ and $\F_2^4$ with exact Fourier transforms, and the explicit split on $\F_2^1$ of Remark~\ref{rem:five}, whose ratio lies in $(3.195,3.196)$;
+\item on random formulas with general leaves and random fractional and deterministic routings over $\F_2^3$ and $\F_2^4$: the routing invariants of Lemma~\ref{lem:routing}, the split lemma at every gate, the telescoping lemma, and the inequalities of Theorems~\ref{thm:master} and~\ref{thm:additive};
+\item the root identity $\Psi=\Phi$ of Lemma~\ref{lem:root} and the closed form of Lemma~\ref{lem:IPspec}, both exactly as linear forms in logarithms of primes; the comparison bound; parts (d) and (e) of Lemma~\ref{lem:Fourier}; and Lemma~\ref{lem:rootlb} on perturbations of $\IP_2$ and $\IP_3$;
+\item the leaf algebra of Lemma~\ref{lem:leaf} on $\F_2^4$: $A$ symmetric with $A^2=I$ and row sums $B$, the eigenvector identities, $G(0)=0$, the identity $UV\,G'(0)=\Phi(u,v)$ computed from the full double sum, the vanishing of the zero-coordinate coefficients (on examples where both kinds of zero coordinates occur), the bounds on the three lines $\Rp w\in\{-1,0,1\}$ at random rational unit phases, and the final leaf bounds;
+\item all numerical constants of Sections~\ref{sec:main}--\ref{sec:cluster}, and the inequality $m^2/37<(1+\Ent(\IP_m)/\Lambda)^2$ for $m\le300$;
+\item the formulas of Propositions~\ref{prop:ip2} and~\ref{prop:ip3} and the composed formulas for $\IP_4$, $\IP_5$, $\IP_6$ on all inputs, the expansion and table of Proposition~\ref{prop:ip3}, the recursion of the upper bounds, and the circuit of Remark~\ref{rem:dag};
+\item the spectral norms and the cell partitions of Lemma~\ref{lem:gadgets} on random examples;
+\item the cluster decomposition, Lemmas~\ref{lem:rank2}--\ref{lem:charge} and Theorem~\ref{thm:cluster} on deterministic routings for $\IP_1,\dots,\IP_4$ and for random formulas with general leaves;
+\item the algebra of Theorem~\ref{thm:causal} and Corollary~\ref{cor:knn}; on an explicit six-processor protocol, soundness, cut determination for all $64$ cuts and every entropy inequality of the proof, with entropies compared exactly through integer powers; and the relay protocol of Proposition~\ref{prop:relay} on two instances.
+\end{enumerate}
+It runs in about two seconds with \texttt{python3 -B -W error verify.py}.
+
+\section*{Acknowledgments and Provenance}
+The results of this paper were obtained in a collaborative workflow between the author and several AI models, whose contributions we record precisely.
+GPT-6.3-Astra discovered the smooth signed-Fourier potential $F(\alpha,\beta)$ and its split lemma, the Hadamard three-lines bound at the leaves, and with them the additive spectral-norm bound $\sum_i(1+\ln B_i)^2=\Omega_c(b^2)$; it also found the independent cluster-routing proof of Section~\ref{sec:cluster}.
+Gemini~4 Neon developed the upstream parity version of the Karchmer--Wigderson framework for formulas over affine leaves, the exact small formulas for $\IP_m$ used in Section~\ref{sec:upper}, and the reflection-walk baseline of~\cite{Naik26}, which the present bounds supersede.
+Claude Opus~5.5 carried out a cold-start adversarial referee verification of all claims, establishing in particular the exact Sturm-sequence and sum-of-squares bounds on the Hessian (Lemma~\ref{lem:phi}), the root identity $\Psi=\Phi$ (Lemma~\ref{lem:root}), and the symbolic cancellation of the zero-coordinate logarithmic coefficients in $G'(0)$ (Lemma~\ref{lem:leaf}); it also independently verified the causal bound of Section~\ref{sec:causal}, which arose in the same workflow, and wrote the verification script.
+The author is responsible for the final text.
+All proofs in this paper are complete and self-contained and rely on no external 2026 preprint; the recent work~\cite{Wang26} is cited only for comparison.
+Every finite identity, certificate and numerical constant is re-checked by the accompanying exact, zero-float script \texttt{verify.py}.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACRSZ10}
+A.~Ambainis, A.~M. Childs, B.~W. Reichardt, R.~{\v{S}}palek and S.~Zhang.
+\newblock Any {AND-OR} formula of size $N$ can be evaluated in time $N^{1/2+o(1)}$ on a quantum computer.
+\newblock \emph{SIAM J. Comput.}, 39(6):2513--2530, 2010.
+
+\bibitem{Andreev87}
+A.~E. Andreev.
+\newblock On a method for obtaining more than quadratic effective lower bounds for the complexity of $\pi$-schemes.
+\newblock \emph{Moscow Univ. Math. Bull.}, 42(1):63--66, 1987.
+
+\bibitem{CoverThomas06}
+T.~M. Cover and J.~A. Thomas.
+\newblock \emph{Elements of Information Theory}.
+\newblock Wiley, 2nd edition, 2006.
+
+\bibitem{FGG08}
+E.~Farhi, J.~Goldstone and S.~Gutmann.
+\newblock A quantum algorithm for the {Hamiltonian NAND} tree.
+\newblock \emph{Theory Comput.}, 4:169--190, 2008.
+
+\bibitem{Hastad98}
+J.~H{\aa}stad.
+\newblock The shrinkage exponent of de {Morgan} formulas is $2$.
+\newblock \emph{SIAM J. Comput.}, 27(1):48--64, 1998.
+
+\bibitem{KKLMO20}
+V.~Kabanets, S.~Koroth, Z.~Lu, D.~Myrisiotis and I.~C. Oliveira.
+\newblock Algorithms and lower bounds for de {Morgan} formulas of low-communication leaf gates.
+\newblock In \emph{Proc. 35th Computational Complexity Conference (CCC)}, LIPIcs 169, pages 15:1--15:41, 2020.
+
+\bibitem{KW90}
+M.~Karchmer and A.~Wigderson.
+\newblock Monotone circuits for connectivity require super-logarithmic depth.
+\newblock \emph{SIAM J. Discrete Math.}, 3(2):255--265, 1990.
+
+\bibitem{Khrapchenko71}
+V.~M. Khrapchenko.
+\newblock Complexity of the realization of a linear function in the class of $\Pi$-circuits.
+\newblock \emph{Math. Notes Acad. Sci. USSR}, 9(1):21--23, 1971.
+
+\bibitem{Naik26}
+G.~Naik.
+\newblock Quadratic-scale lower bounds and sharp small-formula bounds for de {Morgan} formulas over affine parities.
+\newblock Manuscript, December 2026.
+
+\bibitem{Nechiporuk66}
+{\`E}.~I. Nechiporuk.
+\newblock On a {Boolean} function.
+\newblock \emph{Soviet Math. Dokl.}, 7(4):999--1000, 1966.
+
+\bibitem{Reichardt11}
+B.~W. Reichardt.
+\newblock Reflections for quantum query algorithms.
+\newblock In \emph{Proc. 22nd ACM-SIAM Symposium on Discrete Algorithms (SODA)}, pages 560--569, 2011.
+
+\bibitem{Rothaus76}
+O.~S. Rothaus.
+\newblock On ``bent'' functions.
+\newblock \emph{J. Combin. Theory Ser. A}, 20(3):300--305, 1976.
+
+\bibitem{SteinShakarchi03}
+E.~M. Stein and R.~Shakarchi.
+\newblock \emph{Complex Analysis}.
+\newblock Princeton Lectures in Analysis II. Princeton University Press, 2003.
+
+\bibitem{Tal14}
+A.~Tal.
+\newblock Shrinkage of de {Morgan} formulae by spectral techniques.
+\newblock In \emph{Proc. 55th IEEE Symposium on Foundations of Computer Science (FOCS)}, pages 551--560, 2014.
+
+\bibitem{Tal16}
+A.~Tal.
+\newblock The bipartite formula complexity of inner-product is quadratic.
+\newblock \emph{Electronic Colloquium on Computational Complexity (ECCC)}, TR16-181, 2016.
+
+\bibitem{Tal17}
+A.~Tal.
+\newblock Formula lower bounds via the quantum method.
+\newblock In \emph{Proc. 49th ACM Symposium on Theory of Computing (STOC)}, pages 1256--1268, 2017.
+
+\bibitem{Wang26}
+Y.~Wang.
+\newblock Approximating polynomials for de {Morgan} formulas with optimal coefficient $\ell_1$-norm bounds.
+\newblock \emph{Electronic Colloquium on Computational Complexity (ECCC)}, TR26-127, 2026.
+
+\end{thebibliography}
+\end{document}

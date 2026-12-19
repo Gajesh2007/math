@@ -1,0 +1,2488 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Expanding Signed Cubic Bipartite Graphs with Logarithmic Sign Girth, Linear 2-Torsion Excess, and Residual-Chain Rank Non-Uniqueness over Free Group Rings},
+  pdfauthor={Gajesh Naik}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Fbar}{\overline{\mathbb{F}}_2}
+\newcommand{\Ztwo}{\Z_{(2)}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\gs}{g_{\mathrm{sign}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ch}{\operatorname{char}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Lpc}{\mathsf{L}}
+\newcommand{\Rpc}{\mathsf{R}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{Expanding Signed Cubic Bipartite Graphs with Logarithmic Sign Girth,
+Linear \texorpdfstring{$2$}{2}-Torsion Excess, and Residual-Chain Rank Non-Uniqueness
+over Free Group Rings}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A signed sparse matrix is a pair $(A_0,A_1)$ of $0/1$ matrices with disjoint supports. Its
+signed double cover has coefficient matrix
+$L_B=\left(\begin{smallmatrix}A_0&A_1\\A_1&A_0\end{smallmatrix}\right)$, and its rank
+asymmetry over a field $K$ is $\Delta_K=\rk_KL_B-2\rk_K(A_0+A_1)$. For bounded degree,
+$|\Delta_\Q|=O(n/\log\gs)$, where $\gs$ is the odd-sign girth; over $\F_2$, linear asymmetry
+at growing odd-sign girth is therefore the same as a linear pure $2$-torsion excess
+$2\tau_2(A_+)-\tau_2(L_B)$. We construct an infinite family of simple cubic bipartite signed
+graphs of order $N$ whose base graphs and signed double covers are uniform edge expanders,
+hence uniform spectral expanders, with $\gs=\Theta(\log N)$. All three integer matrices
+$A_\pm=A_0\pm A_1$ and $L_B$ are nonsingular, and their $2$-adic Smith normal forms are
+exactly $0^{N-k}1^k$ for $A_+$ and $A_-$ and $0^{2N-k}2^k$ for $L_B$, with $k=\Omega(N)$.
+Consequently $\Delta_\Q=0$ while
+$\Delta_{\F_2}=2\tau_2(A_+)-\tau_2(L_B)=k=\Omega(N)$, which answers the characteristic-two
+question left open by the characteristic-zero and hyperfinite obstructions. The
+construction combines a family of $\Omega(Q^4)$ linearly independent products of
+Frobenius-shifted determinants over $\F_Q$, $Q=2^r$, valid for every large $r$, with
+polynomial matchings over $\F_{2^{32}}$, a Tanner code whose local codes are self-orthogonal
+for one common diagonal form, and elementary random reductions that force rigidity, linear
+distance, expansion, cubic degree and exact Smith factors while keeping logarithmic
+odd-sign girth. In a second application we exhibit one fixed binary matrix over the group
+ring $\F_2[\Gamma]$ of a finitely generated free group $\Gamma$, built from $36$ determinant
+factors, whose normalized ranks along two descending chains of finite-index normal
+subgroups, each with trivial intersection, converge to limits that differ by at least
+$2^{-36}$. This shows that part~(2) of the Lück approximation conjecture in positive
+characteristic, as formulated by Jaikin-Zapirain and Souza, fails for free groups over
+$\F_2$. All proofs are self-contained, and every finite identity and parameter inequality
+is checked by an accompanying exact, floating-point-free script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Signed double covers and the rank asymmetry}
+
+Let $K$ be a field and let $A_0,A_1\in K^{m\times n}$ have disjoint supports. We call
+$(A_0,A_1)$ a \emph{signed pair}: the entries of $A_0$ are \emph{even} and those of $A_1$ are
+\emph{odd}. Put $A_\pm:=A_0\pm A_1$ and
+\[
+  L_B:=\begin{pmatrix}A_0&A_1\\A_1&A_0\end{pmatrix}\in K^{2m\times2n}.
+\]
+The matrix $A_+$ is the coefficient matrix of a sparse linear system whose constraints are the
+rows and whose variables are the columns. The \emph{signed double cover} has two sheets of
+every constraint and every variable; an even coefficient joins equal sheets and an odd
+coefficient joins opposite sheets, so its coefficient matrix is $L_B$. The \emph{rank
+asymmetry}
+\[
+  \Delta_K(A_0,A_1):=\rk_KL_B-2\rk_KA_+=2\dim\ker A_+-\dim\ker L_B
+\]
+measures how far the solution space of the double cover is from the square of the base
+solution space. If $\ch K\ne2$ then $\Delta_K=\rk_KA_--\rk_KA_+$; if $\ch K=2$ then
+$\Delta_K\ge0$, with equality to $\dim\ker A_+$ exactly when every solution on the double
+cover consists of two identical copies of a base solution (we then call the pair
+\emph{rigid}). For integer matrices and a prime $p$ we write
+$\tau_p(M):=\rk_\Q M-\rk_{\F_p}M$, the number of invariant factors of $M$ divisible by $p$.
+
+The \emph{signed incidence graph} of $(A_0,A_1)$ is the bipartite graph on rows and columns
+with one edge per nonzero entry, signed $0$ on $\supp A_0$ and $1$ on $\supp A_1$. Its
+\emph{odd-sign girth} $\gs$ is the least length of a cycle whose sign sum is odd. The basic
+question, motivated by compilations of bounded-alphabet constraint problems into rank
+problems for signed $3$-sparse matrices, is the following.
+
+\begin{question}\label{q:main}
+Is there a field $K$, an integer $D$, and a family of signed pairs with at most $D$ nonzero
+entries in every row and column, with $\gs\to\infty$ and $|\Delta_K|=\Omega(n)$?
+\end{question}
+
+Question~\ref{q:main} was raised in~\cite{Naik26} together with the obstructions recalled
+below, which we reprove in Section~\ref{sec:obstructions} to keep the paper self-contained.
+In characteristic zero the answer is negative: if all row and column $\ell_1$-norms are at
+most $D$, then $|\Delta_\Q|\le32\,n\ln(D+1)/\ln\gs$ (Theorem~\ref{thm:charzero}). A
+unimodular identity (Proposition~\ref{prop:unimodular}) shows
+$\Delta_{\F_2}=\Delta_\Q+2\tau_2(A_+)-\tau_2(L_B)$, so over $\F_2$ the question is
+equivalent to asking for a linear \emph{pure $2$-torsion excess} $2\tau_2(A_+)-\tau_2(L_B)$
+(Corollary~\ref{cor:torsion}). In every characteristic the answer is negative for
+hyperfinite families, by a gauge argument (Theorem~\ref{thm:hyperfinite}). The question over
+$\F_2$ for non-hyperfinite families, in particular for expanders, was open. We answer it in
+the strongest natural form.
+
+\subsection{Main results}
+
+\begin{mainthm}[Expanding cubic signed graphs with linear pure $2$-torsion
+excess]\label{mt:A}
+There are absolute constants $c_1,c_2,c_3,\varphi_0>0$ and an infinite sequence of square
+signed pairs $(A_0,A_1)$ of $0/1$ matrices of orders $N\to\infty$ with the following
+properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The supports of $A_0$ and $A_1$ are disjoint, and the incidence graph $G$ of
+$A_+=A_0+A_1$ is a simple connected cubic bipartite graph on $2N$ vertices.
+\item $G$ and the signed double cover $\widetilde G$ (the incidence graph of $L_B$, a cubic
+bipartite graph on $4N$ vertices) have edge expansion at least $\varphi_0$; consequently the
+second largest adjacency eigenvalue of each is at most $3-\varphi_0^2/6$.
+\item $c_1\log N\le\gs(G)\le c_2\log N$.
+\item $A_+$, $A_-$ and $L_B$ are nonsingular over $\Q$, and the $2$-adic valuations of their
+Smith invariant factors are
+\[
+  A_+,\ A_-:\quad 0^{N-k},\,1^{k},\qquad\qquad L_B:\quad 0^{2N-k},\,2^{k},
+\]
+where $k=k(N)\ge c_3N$.
+\item Consequently $\Delta_\Q=0$, $\tau_2(A_+)=\tau_2(A_-)=\tau_2(L_B)=k$, and
+\[
+  \Delta_{\F_2}=\rk_{\F_2}L_B-2\rk_{\F_2}A_+=2\tau_2(A_+)-\tau_2(L_B)=k=\Omega(N).
+\]
+The pair is rigid over $\F_2$, and both binary kernels of $A_+$ have dimension $k$ and
+minimum distance $\Omega(N)$.
+\end{enumerate}
+\end{mainthm}
+
+Thus Question~\ref{q:main} has a positive answer over $\F_2$ even for cubic graphs whose
+base and double cover are expanders, while the characteristic-zero part vanishes
+identically. By Theorem~\ref{thm:charzero} with $\gs=\Theta(\log N)$, any family as in
+Theorem~\ref{mt:A} must have $|\Delta_\Q|/N=O(1/\log\gs)=O(1/\log\log N)$; ours has
+$\Delta_\Q=0$, and the whole asymmetry is carried by the separation between the exponent $1$
+in $A_\pm$ and the exponent $2$ in $L_B$. The logarithmic order of $\gs$ is optimal for
+expanding double covers (Lemma~\ref{lem:gsupper}).
+
+The second theorem concerns approximation of ranks over group rings in positive
+characteristic. For a group $\Gamma$, a field $K$, a matrix $A\in\mathrm{Mat}_{n\times
+m}(K[\Gamma])$ and a normal subgroup $N\trianglelefteq\Gamma$ of finite index, let
+$\varphi^A_{\Gamma/N}\colon K[\Gamma/N]^n\to K[\Gamma/N]^m$ be right multiplication
+$x\mapsto xA$ on row vectors, and put
+\[
+  \rk_{\Gamma/N}(A):=\frac{\dim_K\im\varphi^A_{\Gamma/N}}{|\Gamma:N|}.
+\]
+Jaikin-Zapirain and Souza~\cite[Conjecture~2]{JZS} formulated the following positive
+characteristic version of Lück's approximation theorem~\cite{Luck94}.
+
+\begin{conjecture}[Jaikin-Zapirain and Souza]\label{conj:JZS}
+Let $\Gamma$ be a group, $K$ a field and $\Gamma>N_1>N_2>\cdots$ a descending chain of normal
+subgroups of finite index with trivial intersection. Let $A$ be a matrix over $K[\Gamma]$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The sequence $\rk_{\Gamma/N_i}(A)$ converges.
+\item The limit $\lim_i\rk_{\Gamma/N_i}(A)$ does not depend on the chain.
+\item If moreover $\Gamma$ is locally indicable, then there is a universal embedding of
+$K[\Gamma]$ into a division ring $\mathcal Q$, and
+\[
+  \lim_{i\to\infty}\rk_{\Gamma/N_i}(A)=\rk_{K[\Gamma]}(A).
+\]
+\end{enumerate}
+\end{conjecture}
+
+In characteristic zero parts (1) and (2) are known~\cite{JZ19base}. In positive
+characteristic all three parts are known for amenable $\Gamma$~\cite{JZ19survey,JZ21}, and
+\cite[Theorem~8.1]{JZS} proves the conclusion of part~(3) for finitely generated subgroups
+$\Gamma$ of free-by-$\Z_p$ pro-$p$ groups $G$, along chains $\Gamma\cap U_i$ cut out by a
+chain of open normal subgroups $U_i$ of $G$ with trivial intersection; all quotients of such
+chains are finite $p$-groups (Remark~\ref{rem:prop}).
+
+\begin{mainthm}[Two nested residual chains with different rank limits]\label{mt:B}
+Let $\Gamma$ be the free group of rank $|J|-1$, where $J$ is the finite label set of
+Section~\ref{sec:sofic} ($|J|\ge4{,}718{,}522$). There is one fixed matrix
+$\mathfrak B\in\mathrm{Mat}_{32|J|\times64(|J|-u)}(\F_2[\Gamma])$, $u=2{,}359{,}261$,
+built from products of $36$ determinant factors, and two strictly descending chains of
+finite-index normal subgroups
+\[
+  \Gamma=N_0>N_1>N_2>\cdots,\qquad
+  \Gamma=N'_0>N'_1>N'_2>\cdots,\qquad
+  \bigcap_iN_i=\bigcap_iN'_i=\{1\},
+\]
+such that both limits $\lim_i\rk_{\Gamma/N_i}(\mathfrak B)$ and
+$\lim_i\rk_{\Gamma/N'_i}(\mathfrak B)$ exist and
+\[
+  \lim_{i\to\infty}\rk_{\Gamma/N'_i}(\mathfrak B)-\lim_{i\to\infty}\rk_{\Gamma/N_i}
+  (\mathfrak B)\ \ge\ 32\cdot2^{-41}=2^{-36}.
+\]
+Along the second chain the limit is $32|J|$, the number of rows of $\mathfrak B$.
+\end{mainthm}
+
+\begin{corollary}\label{cor:JZS}
+Statement~\textup{(2)} of Conjecture~\ref{conj:JZS} fails for $K=\F_2$ and $\Gamma$ a
+finitely generated free group. Since free groups are locally indicable, statement
+\textup{(3)} fails as well, as it would force both limits in Theorem~\ref{mt:B} to equal
+$\rk_{\F_2[\Gamma]}(\mathfrak B)$.
+\end{corollary}
+
+Both chains in Theorem~\ref{mt:B} are genuinely nested, and this is the essential point.
+Sequences of finite quotients that converge to $\Gamma$ in the space of marked groups but are
+not nested can be interleaved freely, so for them independence of the limit is the same as
+convergence; for nested chains this reduction is unavailable, and a counterexample must
+build every quotient as a quotient of all later ones without any loss in the rank bound.
+Section~\ref{subsec:nested} discusses the difference in detail.
+
+\subsection{Methods}
+
+The source of both theorems is one algebraic construction in characteristic two. Fix
+$h=16$, $q=2^{32}$ and an element $\alpha\in\F_q$ of degree $32$. To each good label
+$a\in\F_q$ we attach a binary polynomial matrix $M_a(t)=t^hI+(\text{lower terms})$ with
+$\det M_a=P$, the minimal polynomial of $\alpha$, killing $(1,a)^T$ at $\alpha$. Its adjugate is
+$M_{b(a)}$ for an involution $b$ of labels. For $Q=2^r$ and $\zeta\in\F_Q$ of degree $r$, the
+maps $x\mapsto M_a(\zeta)x$ form perfect matchings. Interpolation determinants through
+$h$ fixed Frobenius-conjugate points of a label and through the points $(\zeta^{2^i},
+x^{[2^i]})$ transform under these matchings by a scalar $\lambda_a$ depending only on the
+label (Lemma~\ref{lem:det23}). Products of $\ell$ such determinants are therefore words of a
+Tanner code~\cite{Tanner81,SipserSpielman96} whose local codes are Reed--Solomon codes, and a choice of weights makes all
+local codes self-orthogonal for one common diagonal form (Lemma~\ref{lem:weights}). This puts
+every global codeword into the left kernel as well; signing one endpoint of each edge of an
+information set gives an asymmetry equal to the dimension of the code projected to a single
+label. A separate dimension lemma (Theorem~\ref{thm:dimension}) shows that the relevant span
+of determinant products has dimension at least $Q^2/2^{20}$ on $\F_Q^2\setminus\{0\}$ for
+every large $r$, by reading the initial coefficients of five determinants as binary forms
+$F=xy^2+x^2y$ and $G=xy^4+x^4y$, using three Frobenius-shifted blocks and one further factor.
+
+Theorem~\ref{mt:A} then follows by elementary reductions: rigid square extraction, sparse
+random checks for linear distance, a triangular attachment forcing expansion without
+touching the kernel pairing, an $\F_4$-lift modulo four that makes every even Smith factor of
+$A_\pm$ exactly $2$, integer-safe degree reduction, and a cubic completion by an explicit
+$6\times6$ gadget of determinant $5$. Logarithmic odd-sign girth survives each random step by
+a first-moment count of short cycles (Lemma~\ref{lem:shortcycles}). Theorem~\ref{mt:B} uses the
+same local codes as a fixed matrix over a free group ring, a tower of fields
+$\F_{2^{r_1}}\subset$ products $\prod_j\GL_2(\F_{2^{r_j}})$, an interpolation lemma with
+auxiliary columns that prevents any cumulative loss from stage to stage
+(Lemma~\ref{lem:interp}), and a cyclic $2$-power decoration whose rank loss is bounded by a
+determinant degree over a discrete valuation ring (Lemma~\ref{lem:cyclic}).
+
+\paragraph{Organization.} Section~\ref{sec:prelim} collects preliminaries.
+Section~\ref{sec:obstructions} proves the characteristic-zero and hyperfinite obstructions.
+Section~\ref{sec:dimension} proves the dimension lemma. Section~\ref{sec:tanner} constructs the
+polynomial matchings and the weighted Tanner code. Section~\ref{sec:reductions} gives the
+combinatorial reductions, Section~\ref{sec:smith} the exact Smith realization and the proof of
+Theorem~\ref{mt:A}, and Section~\ref{sec:sofic} the proof of Theorem~\ref{mt:B}.
+Section~\ref{sec:verification} describes the verification script.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The rank asymmetry and the kernel pairing}
+
+Throughout, $K$ is a field and $(A_0,A_1)$ is a pair of $m\times n$ matrices over $K$; when
+$\ch K=2$ we write $A:=A_+=A_-$. All statements about $\Delta_K$ in this subsection hold
+without assuming disjoint supports.
+
+\begin{lemma}\label{lem:basic}
+Let $\pi\colon K^n\times K^n\to K^n$, $\pi(x,y)=x+y$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Delta_K=2\dim\ker A_+-\dim\ker L_B$ in every characteristic.
+\item If $\ch K\ne2$, then $\rk L_B=\rk A_++\rk A_-$ and $\Delta_K=\rk A_--\rk A_+$.
+\item Let $\ch K=2$. For bases $v_1,\dots,v_k$ of $\ker A$ and $w_1,\dots,w_{k'}$ of $\ker
+A^T$, put $\mathcal M:=(w_a^TA_1v_b)_{a,b}$. Then
+\[
+  \Delta_K=\rk\mathcal M=\dim\ker A-\dim\pi(\ker L_B).
+\]
+In particular $0\le\Delta_K\le\min(\dim\ker A,\dim\ker A^T)$, and the pair is
+\emph{rigid}, that is, $\Delta_K=\dim\ker A$, if and only if every $(x,y)\in\ker L_B$ has
+$x=y$.
+\item In every characteristic $|\Delta_K|\le\rk_KA_1$.
+\item $\Delta_K$ is unchanged under $(A_0,A_1)\mapsto(GA_0H,GA_1H)$ with $G,H$ invertible,
+under transposition, and under extension of $K$; it is additive over block-diagonal sums.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) holds because $\rk L_B=2n-\dim\ker L_B$ and $\rk A_+=n-\dim\ker A_+$.
+
+(b) Put $T=\left(\begin{smallmatrix}I&I\\I&-I\end{smallmatrix}\right)$. Then $T^2=2I$ is
+invertible and $TL_BT=\diag(2A_+,2A_-)$.
+
+(c) Substitute $y=x+z$. In characteristic $2$, $L_B(x,x+z)=(Ax+A_1z,\,Ax+A_0z)$, and the sum
+of the two components is $Az$. Hence $(x,x+z)\in\ker L_B$ if and only if $Az=0$ and
+$Ax=A_1z$. Therefore $\pi(\ker L_B)=\{z\in\ker A:A_1z\in\im A\}$, and the fibres of $\pi$ on
+$\ker L_B$ are translates of $\{(x,x):x\in\ker A\}$, so
+$\dim\ker L_B=\dim\ker A+\dim\pi(\ker L_B)$. By~(a),
+$\Delta_K=\dim\ker A-\dim\pi(\ker L_B)$. Since $\im A=(\ker A^T)^\perp$, the condition
+$A_1z\in\im A$ means $w^TA_1z=0$ for all $w\in\ker A^T$; so $\pi(\ker L_B)$ is the right
+radical of the pairing $(w,v)\mapsto w^TA_1v$ on $\ker A^T\times\ker A$, and
+$\Delta_K=\rk\mathcal M$.
+
+(d) If $\ch K\ne2$, then $A_-=A_+-2A_1$ and $|\rk A_--\rk A_+|\le\rk A_1$. If $\ch K=2$,
+then $\mathcal M=W^TA_1V$ with $V=(v_b)$, $W=(w_a)$, so $\rk\mathcal M\le\rk A_1$.
+
+(e) $\diag(G,G)L_B\diag(H,H)$ is the doubled matrix of $(GA_0H,GA_1H)$, and $L_B^T$ is the
+doubled matrix of $(A_0^T,A_1^T)$. Ranks are invariant under field extension and additive
+over block-diagonal sums.
+\end{proof}
+
+We shall use the pairing in~(c) constantly. Its \emph{left} and \emph{right radicals} are
+$\{w\in\ker A^T:w^TA_1\ker A=0\}$ and $\{v\in\ker A:(\ker A^T)^TA_1v=0\}$; they have
+codimension $\Delta_K$ in $\ker A^T$ and $\ker A$, respectively.
+
+\subsection{Signed graphs, switching and odd walks}
+
+\begin{definition}\label{def:graph}
+Let $(A_0,A_1)$ have disjoint supports. Its \emph{signed incidence graph} has vertex set the
+rows and the columns, and an edge $r_ic_j$ of sign $0$ for $(i,j)\in\supp A_0$ and of sign
+$1$ for $(i,j)\in\supp A_1$. The sign of a walk is the sum modulo $2$ of the signs of its
+edges, and $\gs$ is the least length of a cycle of odd sign ($\gs=\infty$ if none exists,
+in which case the graph is \emph{balanced}). For $\sigma\in\{0,1\}^m$ and
+$\tau\in\{0,1\}^n$ the \emph{switched pair} exchanges the entries $A_0[i,j]$ and
+$A_1[i,j]$ whenever $\sigma_i+\tau_j=1$.
+\end{definition}
+
+Switching changes the sign of every edge with exactly one switched endpoint, so it preserves
+the sign of every closed walk and hence $\gs$. Its effect on the double cover is to exchange
+the two sheets over every switched vertex.
+
+\begin{lemma}\label{lem:switch}
+Switching preserves $A_+$ and $\Delta_K$. Consequently
+$|\Delta_K|\le\rk_KA_1'\le|\supp A_1'|$ for every switched pair $(A_0',A_1')$, that is,
+$|\Delta_K|$ is at most the number of odd edges of every switching. If the signed incidence
+graph is balanced, then some switching makes $A_1'=0$ and $\Delta_K=0$.
+\end{lemma}
+
+\begin{proof}
+Clearly $A_0'+A_1'=A_0+A_1$. Let $S_n$ be the permutation of $K^n\times K^n$ exchanging the two
+sheet coordinates $j$ with $\tau_j=1$, and $S_m$ the analogous permutation for $\sigma$. A
+direct computation of $S_mL_BS_n$ entry by entry shows that it is the doubled matrix of the
+switched pair: the entry $(i,j)$ moves between the diagonal and the off-diagonal blocks
+exactly when one of $\sigma_i,\tau_j$ equals $1$. Hence $\rk L_B$ is unchanged, and so is
+$\Delta_K$. The bound follows from Lemma~\ref{lem:basic}(d). If the graph is balanced, fix a
+spanning forest, choose $\sigma,\tau$ on each tree so that every tree edge becomes even
+(possible inductively from a root). Every non-tree edge then closes a cycle whose other
+edges are even; this cycle is even because the graph is balanced and switching preserves the
+signs of cycles, so the non-tree edge is even as well. Balance and switching go back to
+Harary~\cite{Harary53} and Zaslavsky~\cite{Zaslavsky82}.
+\end{proof}
+
+\begin{lemma}[Odd closed walks]\label{lem:oddwalk}
+Let $\mathcal G$ be a signed multigraph, where two parallel edges form a cycle of length $2$.
+Every closed walk of odd sign and length $\ell$ contains a cycle of odd sign and length at
+most $\ell$. In particular, if $\mathcal G$ has no cycle of odd sign of length less than $g$, then
+every closed walk of odd sign has length at least $g$.
+\end{lemma}
+
+\begin{proof}
+Induct on $\ell$. If the walk visits some vertex twice other than at its two ends, it splits
+into two shorter closed walks whose signs add up to an odd number, and one of them is odd.
+Otherwise the walk is a cycle (possibly of length $2$ through two parallel edges) or it
+traverses one edge back and forth, which has even sign.
+\end{proof}
+
+\subsection{Torsion, the unimodular identity and Smith valuations}
+
+\begin{proposition}[Unimodular identity]\label{prop:unimodular}
+For integer matrices $A_0,A_1$,
+\[
+  \begin{pmatrix}I&0\\-I&I\end{pmatrix}L_B\begin{pmatrix}I&0\\I&I\end{pmatrix}
+  =\begin{pmatrix}A_+&A_1\\0&A_-\end{pmatrix}.
+\]
+Consequently $\Delta_{\F_2}=\Delta_\Q+2\tau_2(A_+)-\tau_2(L_B)$.
+\end{proposition}
+
+\begin{proof}
+$L_B\left(\begin{smallmatrix}I&0\\I&I\end{smallmatrix}\right)=\left(\begin{smallmatrix}A_+&
+A_1\\A_+&A_0\end{smallmatrix}\right)$, and subtracting the first block row from the second
+gives the identity. Then
+$\Delta_{\F_2}-\Delta_\Q=(\rk_{\F_2}L_B-\rk_\Q L_B)-2(\rk_{\F_2}A_+-\rk_\Q A_+)
+=2\tau_2(A_+)-\tau_2(L_B)$.
+\end{proof}
+
+Let $\Ztwo\subset\Q$ be the ring of fractions with odd denominator; it is a discrete
+valuation ring with uniformizer $2$, and reduction modulo $2$ is a ring map
+$\Ztwo\to\F_2$. A square matrix $X$ over $\Ztwo$ admits a \emph{Smith form}
+(compare~\cite{Newman72})
+$X=U\diag(2^{e_1},\dots,2^{e_n})V$ with $U,V\in\GL_n(\Ztwo)$ and
+$e_i\in\{0,1,2,\dots\}\cup\{\infty\}$ (where $2^\infty:=0$): choose an entry of least
+valuation, move it to the corner, use it to clear its row and column (it divides every
+entry), and induct. The multiset $\{e_i\}$ is unique: by the Cauchy--Binet formula the least
+valuation of a $j\times j$ minor is unchanged under multiplication by $\GL_n(\Ztwo)$ on
+either side, and for the diagonal matrix it equals the sum of the $j$ smallest $e_i$. For an
+integer matrix the $e_i$ are the $2$-adic valuations of the invariant factors of its integral
+Smith form, because $\GL_n(\Z)\subset\GL_n(\Ztwo)$ and odd integers are units of $\Ztwo$. We
+call the sorted list of the $e_i$ the \emph{$2$-adic Smith list} of $X$ and write it with
+exponents, as in $0^{n-k}1^k$. Reducing modulo $2$,
+\[
+  \rk_{\F_2}X=\#\{i:e_i=0\},\qquad \tau_2(X)=\#\{i:1\le e_i<\infty\}\ \text{ if $X$ is
+  nonsingular over $\Q$.}
+\]
+
+\begin{lemma}[Perturbations by multiples of four]\label{lem:fourpert}
+Let $X\in\Ztwo^{n\times n}$ be nonsingular with $2$-adic Smith list contained in $\{0,1\}$,
+and let $Y\in\Ztwo^{n\times n}$ be arbitrary. Then $X+4Y$ has the same $2$-adic Smith list as
+$X$.
+\end{lemma}
+
+\begin{proof}
+Write $X=UDV$ with $D=\diag(2^{e_i})$ and $e_i\le1$. Then
+$X+4Y=UD(I+2Z)V$ with $Z=2D^{-1}U^{-1}YV^{-1}$, and $Z$ has entries in $\Ztwo$ because
+$2^{1-e_i}\in\Ztwo$. Since $\det(I+2Z)\equiv1\pmod 2$, the matrix $I+2Z$ lies in
+$\GL_n(\Ztwo)$.
+\end{proof}
+
+\subsection{The first obstruction to lifting kernel vectors modulo four}
+
+For a square matrix $X$ over $\Ztwo$ write $\bar X$ for its reduction modulo $2$. Define
+\[
+  \Phi_X\colon\ker\bar X\longrightarrow\coker\bar X=\F_2^n/\im\bar X,\qquad
+  v\longmapsto\tfrac12X\tilde v\ \bmod 2\ \bmod\im\bar X,
+\]
+where $\tilde v\in\Ztwo^n$ is any lift of $v$. This is well defined: $X\tilde v\equiv0$
+modulo $2$, and replacing $\tilde v$ by $\tilde v+2y$ changes $\tfrac12X\tilde v$ by $Xy$,
+whose reduction lies in $\im\bar X$. It is additive because lifts may be added.
+
+\begin{lemma}[Obstruction criterion]\label{lem:obstruction}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $X'=UXV$ with $U,V\in\GL_n(\Ztwo)$, then $\Phi_{X'}\circ\bar V^{-1}=\bar U\circ\Phi_X$
+on $\ker\bar X$ \textup{(}with $\bar U$ acting on cokernels\textup{)}.
+\item $\Phi_X$ is bijective if and only if $X$ is nonsingular over $\Q$ and its $2$-adic Smith
+list is contained in $\{0,1\}$.
+\item If $V$ and $W$ are $0/1$ matrices whose columns form bases of $\ker\bar X$ and $\ker\bar
+X^T$, then $\Phi_X$ is represented by $W^T(\tfrac12X V)\bmod 2$: it is bijective if and only
+if this square binary matrix is invertible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\bar V^{-1}$ maps $\ker\bar X$ onto $\ker\bar X'$, a lift of $\bar V^{-1}v$ is
+$V^{-1}\tilde v$, and $\tfrac12X'V^{-1}\tilde v=U\cdot\tfrac12X\tilde v$.
+
+(b) By~(a) we may assume $X=\diag(2^{e_i})$. Then $\ker\bar X=\coker\bar X$ is spanned by
+the coordinates $i$ with $e_i\ge1$, and $\Phi_X(\epsilon_i)=2^{e_i-1}\epsilon_i\bmod 2$,
+which is $\epsilon_i$ if $e_i=1$ and $0$ if $e_i\ge2$ (including $e_i=\infty$).
+
+(c) Since $\im\bar X=(\ker\bar X^T)^\perp$, the map $y\mapsto W^Ty$ induces an isomorphism
+$\coker\bar X\to\F_2^{k}$, and the columns of $V$ give a basis of $\ker\bar X$.
+\end{proof}
+
+\subsection{Expansion and spectral gap}
+
+For a finite graph $G$ and $S\subseteq V(G)$ let $\partial S$ be the set of edges with
+exactly one endpoint in $S$. The \emph{edge expansion} is
+$\varphi(G):=\min\{|\partial S|/|S|:0<|S|\le|V(G)|/2\}$. A family of graphs is a family of
+\emph{uniform edge expanders} if $\varphi$ is bounded below by a positive constant. For a
+$D$-regular graph let $D=\lambda_1\ge\lambda_2\ge\cdots$ be the adjacency eigenvalues.
+
+\begin{lemma}[Discrete Cheeger inequality~\cite{Dodziuk84,AlonMilman85,Alon86}]
+\label{lem:cheeger}
+For every connected $D$-regular graph, $D-\lambda_2\ge\varphi(G)^2/(2D)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal L=DI-\mathrm{Adj}$, so $\mu:=D-\lambda_2$ is the least eigenvalue of
+$\mathcal L$ on functions orthogonal to constants; let $f$ be such an eigenfunction. Replacing
+$f$ by $-f$ we may assume $0<|\{f>0\}|\le|V|/2$ (both $\{f>0\}$ and $\{f<0\}$ are nonempty
+and disjoint). Put $g=\max(f,0)$. For $f(v)>0$ we have
+$(\mathcal Lg)(v)=Dg(v)-\sum_{u\sim v}g(u)\le Df(v)-\sum_{u\sim v}f(u)=\mu g(v)$, so
+$\sum_{uv\in E}(g(u)-g(v))^2=\langle\mathcal Lg,g\rangle\le\mu\|g\|^2$. For $t\ge0$ the level
+sets $S_t=\{g^2>t\}$ lie in $\{f>0\}$, so $|\partial S_t|\ge\varphi|S_t|$, and integrating
+over $t$,
+\[
+  \varphi\|g\|^2\le\sum_{uv\in E}|g(u)^2-g(v)^2|
+  \le\Bigl(\sum_{uv\in E}(g(u)-g(v))^2\Bigr)^{1/2}\Bigl(\sum_{uv\in E}(g(u)+g(v))^2\Bigr)^{1/2}
+  \le\sqrt{\mu}\,\|g\|\cdot\sqrt{2D}\,\|g\|,
+\]
+using $(g(u)+g(v))^2\le2g(u)^2+2g(v)^2$. Hence $\varphi^2\le2D\mu$.
+\end{proof}
+
+\section{Obstructions in characteristic zero and for hyperfinite families}
+\label{sec:obstructions}
+
+This section records three general constraints that any answer to
+Question~\ref{q:main} must respect. They explain the shape of Theorem~\ref{mt:A}.
+
+\subsection{Characteristic zero: trace-moment collapse}
+
+\begin{theorem}\label{thm:charzero}
+Let $A_0,A_1\in\Z^{m\times n}$ have disjoint supports, and suppose every row and column of
+$|A_0|+|A_1|$ has $\ell_1$-norm at most $D\ge1$. If $\gs\ge2\ell+1$ for an integer
+$\ell\ge1$, then for every integer $t\ge1$
+\[
+  |\Delta_\Q(A_0,A_1)|\le n\Bigl[\frac1t+\frac{1}{1+\ell(D+1)^{-2t}}\Bigr].
+\]
+Consequently $|\Delta_\Q|\le32\,n\ln(D+1)/\ln\gs$ whenever $3\le\gs<\infty$, and
+$\Delta_\Q=0$ if $\gs=\infty$.
+\end{theorem}
+
+The proof uses three ingredients.
+
+\begin{lemma}[Moment matching]\label{lem:moments}
+If $(A_0,A_1)$ have disjoint supports and $\gs>2k$, then
+\[
+  \tr\bigl((A_+^TA_+)^k\bigr)=\tr\bigl((A_-^TA_-)^k\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding,
+\[
+  \tr\bigl((A_\pm^TA_\pm)^k\bigr)=\sum\prod_{s=1}^kA_\pm[i_s,j_{s-1}]\,A_\pm[i_s,j_s],
+\]
+the sum running over closed walks $c_{j_0}r_{i_1}c_{j_1}\cdots r_{i_k}c_{j_k}$, $j_k=j_0$, of length $2k$ in the
+signed incidence graph. By disjointness a walk $W$ contributes $(\pm1)^{o(W)}w(W)$, where
+$o(W)$ is the number of odd edges traversed and $w(W)$ the product of the entries of $A_+$
+along $W$. The difference of the traces is $2\sum_{o(W)\text{ odd}}w(W)$, and each such walk
+contains an odd cycle of length at most $2k<\gs$ by Lemma~\ref{lem:oddwalk}; so the sum is
+empty.
+\end{proof}
+
+\begin{lemma}[Integrality~\cite{Luck94}]\label{lem:luck}
+Let $M\in\Z^{m\times n}$ have rank $\rho\ge1$, and let $\lambda_1,\dots,\lambda_\rho>0$ be the
+nonzero eigenvalues of $M^TM$. Then $\prod_i\lambda_i=\sum_{|I|=|J|=\rho}\det(M[I,J])^2\ge1$.
+If all $\lambda_i\le\kappa$ with $\kappa>1$, then for every integer $t\ge1$ at most $\rho/t$ of
+the $\lambda_i$ are at most $\kappa^{-(t-1)}$.
+\end{lemma}
+
+\begin{proof}
+The product of the nonzero eigenvalues of $M^TM$ is the sum of its principal
+$\rho\times\rho$ minors, which by Cauchy--Binet equals $\sum_{I,J}\det(M[I,J])^2$, a
+positive integer. If $s$ eigenvalues are at most $\kappa^{-(t-1)}$, then
+$1\le\kappa^{-(t-1)s}\kappa^{\rho-s}=\kappa^{\rho-ts}$, so $ts\le\rho$.
+\end{proof}
+
+\begin{lemma}\label{lem:bernoulli}
+For $0\le x\le1$ and integers $\ell\ge0$, $(1-x)^\ell\le1/(1+\ell x)$.
+\end{lemma}
+
+\begin{proof}
+$(1-x)^\ell(1+\ell x)\le(1-x)^\ell(1+x)^\ell=(1-x^2)^\ell\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:charzero}]
+Let $B_\pm=A_\pm^TA_\pm$ and $k_\pm=\dim\ker A_\pm$, the multiplicity of the eigenvalue $0$
+of $B_\pm$. The absolute values of the entries of $A_\pm$ are those of $|A_0|+|A_1|$, so
+\[
+  \|A_\pm\|_2^2\le\|A_\pm\|_{1\to1}\,\|A_\pm\|_{\infty\to\infty}\le D^2,
+\]
+and the spectra of $B_\pm$ lie in $[0,\kappa)$, $\kappa:=(D+1)^2$. Let $P(x)=(1-x/\kappa)^\ell$, of degree $\ell$,
+with $P(0)=1$ and $0\le P\le1$ on $[0,\kappa]$. By Lemma~\ref{lem:moments},
+$\tr P(B_+)=\tr P(B_-)$. With $\eta=\kappa^{-(t-1)}$,
+\[
+  k_+\le\tr P(B_+)=\tr P(B_-)\le k_-+\#\{\lambda\in\mathrm{spec}(B_-):0<\lambda\le\eta\}
+  +n(1-\eta/\kappa)^\ell,
+\]
+and the middle term is at most $n/t$ by Lemma~\ref{lem:luck}. Exchanging signs and using
+$\Delta_\Q=k_+-k_-$ (Lemma~\ref{lem:basic}(b)) and Lemma~\ref{lem:bernoulli} gives the first
+bound. For $\ell\ge2$ put $x=\ln\ell/(4\ln(D+1))$. If $x<1$ then
+$16\ln(D+1)/\ln\ell>1\ge|\Delta_\Q|/n$. If $x\ge1$, let $t=\lfloor x\rfloor$, so
+$\kappa^{2t}\le\ell$ and $1/(1+\ell\kappa^{-t})<\kappa^t/\ell\le\kappa^{-t}<1/t$; hence
+$|\Delta_\Q|<2n/t\le4n/x=16n\ln(D+1)/\ln\ell$. For $3\le\gs<\infty$ take
+$\ell=\lfloor(\gs-1)/2\rfloor$. If $\gs\ge8$ then $\ell\ge(\gs-2)/2\ge\sqrt{\gs}$, so
+$\ln\ell\ge\frac12\ln\gs$ and the bound follows. If $3\le\gs\le7$ the claimed bound exceeds
+$32n\ln2/\ln7>n$ because $2^{32}>7$. Finally, if $\gs=\infty$ the graph is balanced and
+Lemma~\ref{lem:switch} gives $\Delta_\Q=0$.
+\end{proof}
+
+\begin{corollary}[Pure $2$-torsion equivalence]\label{cor:torsion}
+Under the hypotheses of Theorem~\ref{thm:charzero}, with $3\le\gs<\infty$,
+\[
+  \bigl|\Delta_{\F_2}-(2\tau_2(A_+)-\tau_2(L_B))\bigr|\le\frac{32\,n\ln(D+1)}{\ln\gs}.
+\]
+Hence along a family with bounded $D$ and $\gs\to\infty$,
+\[
+  \liminf\frac{\Delta_{\F_2}}{n}>0\quad\Longleftrightarrow\quad
+  \liminf\frac{2\tau_2(A_+)-\tau_2(L_B)}{n}>0.
+\]
+\end{corollary}
+
+\begin{proof}
+Combine Proposition~\ref{prop:unimodular} with Theorem~\ref{thm:charzero}.
+\end{proof}
+
+\subsection{The hyperfinite collapse in every characteristic}
+
+A family of graphs is \emph{hyperfinite} if for every $\varepsilon>0$ there is
+$R(\varepsilon)$ such that every member $\mathcal G$ has a set $F$ of at most
+$\varepsilon|V(\mathcal G)|$ edges whose removal leaves components with at most
+$R(\varepsilon)$ vertices.
+
+\begin{theorem}\label{thm:hyperfinite}
+Let $(A_0,A_1)$ over any field $K$ have disjoint supports, and let $F$ be a set of edges of
+its signed incidence graph $\mathcal G$ whose removal leaves a balanced graph, for instance one whose
+components all have fewer than $\gs$ vertices. Then $|\Delta_K|\le|F|$. Consequently, along a
+sequence with hyperfinite signed incidence graphs and $\gs\to\infty$,
+$|\Delta_K|/(m+n)\to0$.
+\end{theorem}
+
+\begin{proof}
+If all components of $\mathcal G-F$ have fewer than $\gs$ vertices, every cycle of
+$\mathcal G-F$ is shorter than $\gs$ and hence even, so $\mathcal G-F$ is balanced. By
+Lemma~\ref{lem:switch} applied to $\mathcal G-F$, some switching makes all edges of
+$\mathcal G-F$ even; the odd edges of the
+switched pair lie in $F$, and Lemma~\ref{lem:switch} gives $|\Delta_K|\le|F|$. For the
+sequence, given $\varepsilon$ take $F$ with $|F|\le\varepsilon(m+n)$ and components of size
+at most $R(\varepsilon)<\gs$ for all late members.
+\end{proof}
+
+Families of bounded-degree uniform edge expanders are not hyperfinite, so
+Theorem~\ref{thm:hyperfinite} does not apply to Theorem~\ref{mt:A}. In positive
+characteristic, the analogous collapse for matrices over group rings of amenable groups is
+part of the known cases of Conjecture~\ref{conj:JZS}; the free group in
+Theorem~\ref{mt:B} is non-amenable.
+
+\subsection{Expanding double covers have logarithmic sign girth}
+
+\begin{lemma}\label{lem:gsupper}
+Let $(A_0,A_1)$ have disjoint supports and a simple signed incidence graph $G$ with maximum
+degree at most $3$, and suppose the signed double cover $\widetilde G$ has edge expansion at
+least $\varphi>0$. Then $\gs(G)\le2\lceil\log(|V(G)|+1)/\log(1+\varphi/3)\rceil$.
+\end{lemma}
+
+\begin{proof}
+Let $V=V(\widetilde G)$, so $|V|=2|V(G)|$. If $B\subseteq V$ has $|B|\le|V|/2$, then each edge
+of $\partial B$ ends outside $B$ and each vertex outside $B$ receives at most $3$ of them, so
+the closed neighbourhood of $B$ has at least $(1+\varphi/3)|B|$ vertices. Hence the ball of
+radius $t_0:=\lceil\log(|V(G)|+1)/\log(1+\varphi/3)\rceil$ around any vertex has more than
+$|V|/2$ vertices, and two such balls intersect. Thus the two lifts $v^0,v^1$ of a vertex $v$
+are joined by a path of length at most $2t_0$. It projects to a closed walk at $v$ in $G$ of
+odd sign, because the sheet changes exactly along odd edges, and Lemma~\ref{lem:oddwalk}
+yields an odd cycle of length at most $2t_0$.
+\end{proof}
+
+\section{Products of Frobenius-shifted determinants}\label{sec:dimension}
+
+Let $\Fbar$ be an algebraic closure of $\F_2$, containing every finite field of
+characteristic two that we use; only standard facts about finite fields are
+needed~\cite{LidlNiederreiter}. For a vector or matrix $X$ over $\Fbar$ and $j\ge0$ we write
+$X^{[2^j]}$ for the entrywise $2^j$-th power. Fix $A\in\Fbar^\times$ and
+$H\in\Fbar[z]^{2\times2}$ with entries of degree at most $d_H$ and $\det H(0)\ne0$. For a
+set $T$ of nonnegative integers of even size $2s$ put
+\[
+  z_i:=z^{2^i},\qquad w_i:=(x^{2^i},y^{2^i})^T,\qquad
+  D_T[A,H](z;x,y):=A\det\Bigl[\,z_i^pH(z_i)w_i\,\Bigr]_{0\le p<s,\ i\in T}\in\Fbar[z,x,y],
+\]
+the determinant of the $2s\times2s$ matrix whose column indexed by $i\in T$ is the
+concatenation of the $s$ vectors $z_i^pH(z_i)w_i\in\Fbar[z,x,y]^2$, $0\le p<s$; and
+$D_\varnothing:=A$. In characteristic two no ordering conventions are needed. $D_T$ is
+homogeneous in $(x,y)$ of degree $\sum_{i\in T}2^i$, since its column $i$ is linear in $w_i$.
+Throughout this section $r\ge30$, $Q=2^r$, and
+\[
+  n_0:=\lfloor r/3\rfloor-5,\qquad M_0:=2^{n_0},\qquad w:=n_0+5,\qquad B_0:=2^{w}=32M_0.
+\]
+
+\begin{theorem}[Dimension lemma]\label{thm:dimension}
+Let $r\ge30$ and $d_H\le8$. All $\zeta\in\F_Q$ outside an exceptional set of size at most
+\[
+  \mathcal E(r):=15M_0(d_H+w)B_0+2^{\lfloor r/2\rfloor+1}+2d_Hr\ <\ Q/2
+\]
+have degree $r$ over $\F_2$ and the following property: the $\Fbar$-linear span $V_\zeta$ of
+the functions
+\[
+  \F_Q^2\setminus\{0\}\to\Fbar,\qquad(x,y)\mapsto\prod_{j=1}^{16}D_{T_j}[A,H](\zeta;x,y),
+\]
+taken over all $16$-tuples of even sets $T_1,\dots,T_{16}\subseteq\{0,\dots,r-1\}$, has
+$\dim V_\zeta\ge Q^2/2^{20}$.
+\end{theorem}
+
+The bound $\mathcal E(r)<Q/2$ is elementary: $15M_0(d_H+w)B_0=15(d_H+\lfloor
+r/3\rfloor)2^{2\lfloor r/3\rfloor-5}\le r\,2^{2r/3}\le2^{r-3}$ because $r\le2^{r/3-3}$ for
+$r\ge30$, while $2^{\lfloor r/2\rfloor+1}\le2^{r-3}$ and $16r\le2^{r-3}$. (The script also
+checks $\mathcal E(r)<Q/2$ exactly for $30\le r\le4000$.)
+
+\subsection{Initial coefficients}
+
+\begin{lemma}\label{lem:initial}
+Let $T=\{i_1<\dots<i_{2s}\}$. The coefficient of the least power of $z$ occurring in
+$D_T[A,H]$ is
+\[
+  A\,\det H(0)^s\prod_{\nu=1}^s\bigl(x^{2^{i_{2\nu-1}}}y^{2^{i_{2\nu}}}
+  +x^{2^{i_{2\nu}}}y^{2^{i_{2\nu-1}}}\bigr),
+\]
+a nonzero element of $\Fbar[x,y]$, and this least power is
+$z^{\sum_\nu(s-\nu)(2^{i_{2\nu-1}}+2^{i_{2\nu}})}$.
+\end{lemma}
+
+\begin{proof}
+Each term of the determinant assigns to every column $i$ one of the rows, hence a power
+$p(i)\in\{0,\dots,s-1\}$, each power being used by exactly two columns, and then picks a
+monomial of an entry of $H(z_i)$. Its $z$-degree is $\sum_ip(i)2^i$ plus multiples of $2^i$
+coming from $H$. The sum $\sum_ip(i)2^i$ has a unique minimizer: if $i<i'$ and
+$p(i)<p(i')$, exchanging the two powers lowers the sum by $(p(i')-p(i))(2^{i'}-2^i)>0$. So
+the minimizer is non-increasing in $i$, which forces $p(i_{2\nu-1})=p(i_{2\nu})=s-\nu$. The
+terms of least $z$-degree use exactly this assignment and the constant terms $H(0)$. Their
+sum is the determinant of the block-diagonal matrix with blocks $\bigl(H(0)w_{i_{2\nu-1}}
+\,|\,H(0)w_{i_{2\nu}}\bigr)$, which equals the displayed product; each factor is nonzero
+since $i_{2\nu-1}\ne i_{2\nu}$.
+\end{proof}
+
+\subsection{Five determinants of a common total degree}
+
+Put $F:=xy^2+x^2y$ and $G:=xy^4+x^4y$. In characteristic two,
+$x^{2^i}y^{2^{i+1}}+x^{2^{i+1}}y^{2^i}=F^{2^i}$ and
+$x^{2^i}y^{2^{i+2}}+x^{2^{i+2}}y^{2^i}=G^{2^i}$.
+
+\begin{lemma}\label{lem:fiveblock}
+For $0\le t<M_0$ put $e_t:=5t$ and $f_t:=3(M_0-1-t)$. Define five sets
+$T_{t,1},\dots,T_{t,5}\subseteq\{0,\dots,w-1\}$ as follows: for each bit $i$ set in the
+binary expansion of $e_t$ insert $i$ and $i+1$ into $T_{t,1+(i\bmod 2)}$; for each bit $i$
+set in $f_t$ insert $i$ and $i+2$ into $T_{t,3+(i\bmod 3)}$. Let
+$P_t:=\prod_{c=1}^5D_{T_{t,c}}[A,H]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The inserted pairs in each $T_{t,c}$ are disjoint, and in the increasing order of
+$T_{t,c}$ every inserted pair occupies two consecutive positions.
+\item $P_t$ is homogeneous in $(x,y)$ of degree $\delta_0:=3e_t+5f_t=15(M_0-1)$, and its
+initial $z$-coefficient is a nonzero scalar multiple of $F^{e_t}G^{f_t}$.
+\item The forms $F^{e_t}G^{f_t}$, $0\le t<M_0$, are linearly independent; the square
+matrix of their coefficients at the monomials $x^{\delta_0-\epsilon_{t'}}y^{\epsilon_{t'}}$,
+$\epsilon_{t'}:=3(M_0-1)+2t'$, is upper unitriangular.
+\item Let $\mathcal N(z)$ be the $M_0\times M_0$ matrix whose $(t,t')$ entry is the coefficient
+of $x^{\delta_0-\epsilon_{t'}}y^{\epsilon_{t'}}$ in $P_t$. Then $\det\mathcal N(z)$ is a
+nonzero polynomial of degree at most $5M_0(d_H+w)B_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Bits of $e_t$ used for the same set have the same parity, so consecutive such bits differ
+by at least $2$; the pairs $\{i,i+1\}$ are disjoint and sorted as $i<i+1<i'<i'+1$. Bits of
+$f_t$ used for the same set are congruent modulo $3$, so consecutive ones differ by at least
+$3$, and the pairs $\{i,i+2\}$, $\{i',i'+2\}$ with $i'\ge i+3$ are disjoint and sorted as
+$i<i+2<i'<i'+2$. (With residues modulo $2$ instead, the pairs $\{i,i+2\}$ and $\{i+2,i+4\}$
+would collide; the modulus $3$ is needed.) Since $e_t<5M_0<2^{n_0+3}$ and $f_t<4M_0$, all
+inserted indices are at most $n_0+3\le w-1$.
+
+(b) By Lemma~\ref{lem:initial} and~(a), the initial coefficient of $D_{T_{t,c}}$ is a nonzero
+scalar times the product of $F^{2^i}$ over the pairs $\{i,i+1\}$ and $G^{2^i}$ over the pairs
+$\{i,i+2\}$ of that set. The initial coefficient of a product in the domain
+$\Fbar[x,y][z]$ is the product of initial coefficients, which is a nonzero multiple of
+$F^{\sum2^i}G^{\sum2^i}=F^{e_t}G^{f_t}$. The degree is
+$\sum_{\text{bits of }e_t}(2^i+2^{i+1})+\sum_{\text{bits of }f_t}(2^i+2^{i+2})=3e_t+5f_t
+=15(M_0-1)$.
+
+(c) $F=x^2y+xy^2$ and $G=x^4y+xy^4$ have least $y$-exponent $1$ with coefficients $x^2$ and
+$x^4$. Hence $F^{e_t}G^{f_t}$ has least $y$-exponent $e_t+f_t=3(M_0-1)+2t=\epsilon_t$ with
+coefficient $1$, and its coefficient at $y^{\epsilon_{t'}}$ vanishes for $t'<t$.
+
+(d) Row $t$ of $\mathcal N(z)$ equals $z^{\mu_t}(c_t\,u_t+z\,(\ast))$ where $\mu_t$ is the
+initial degree of $P_t$, $c_t\ne0$, and $u_t$ is row $t$ of the unitriangular matrix in~(c).
+Hence $\det\mathcal N(z)=z^{\sum\mu_t}(\prod_tc_t+z(\ast))\ne0$. Each column $i$ of a
+determinant $D_T$ with $T\subseteq\{0,\dots,w-1\}$ has $z$-degree at most
+$(s-1+d_H)2^i\le(w+d_H)2^i$, so $\deg_zD_T\le(d_H+w)B_0$, $\deg_zP_t\le5(d_H+w)B_0$ and
+$\deg\det\mathcal N\le5M_0(d_H+w)B_0$.
+\end{proof}
+
+\subsection{Frobenius shifts and three blocks}
+
+\begin{lemma}[Shift identity]\label{lem:shift}
+For $a\ge0$ let $A^{(a)}:=A^{1/2^a}$ and let $H^{(a)}$ be obtained from $H$ by taking the
+$2^a$-th root of every coefficient. Then
+$D_{T+a}[A,H]=\bigl(D_T[A^{(a)},H^{(a)}]\bigr)^{2^a}$ in $\Fbar[z,x,y]$, where
+$T+a=\{i+a:i\in T\}$.
+\end{lemma}
+
+\begin{proof}
+The map $f\mapsto f^{2^a}$ is a ring endomorphism of $\Fbar[z,x,y]$ and commutes with
+determinants. It sends $A^{(a)}$ to $A$, $z_i^p$ to $z_{i+a}^p$, $w_i$ to $w_{i+a}$, and
+$H^{(a)}(z_i)$ to $H(z_{i+a})$, since
+$(\sum_ch^{(a)}_cz^{c2^i})^{2^a}=\sum_ch_cz^{c2^{i+a}}$.
+\end{proof}
+
+For $j\in\{0,1,2\}$ and $0\le t<M_0$ let $P^{(j)}_t:=\prod_{c=1}^5D_{T_{t,c}+jw}[A,H]$. These
+use indices in $\{0,\dots,3w-1\}\subseteq\{0,\dots,r-1\}$ since $3w=3\lfloor r/3\rfloor\le r$.
+
+\begin{lemma}\label{lem:threeblocks}
+Let $\zeta\in\Fbar$ avoid the roots of the three nonzero polynomials
+$\det\mathcal N^{(j)}(z)$, where $\mathcal N^{(j)}$ is the matrix of
+Lemma~\ref{lem:fiveblock}\textup{(d)} for the data $(A^{(jw)},H^{(jw)})$. Then the $M_0^3$
+polynomials $\prod_{j=0}^2P^{(j)}_{t_j}(\zeta;x,y)$, $0\le t_0,t_1,t_2<M_0$, are linearly
+independent homogeneous polynomials of degree
+$\delta_*:=\delta_0(1+B_0+B_0^2)<B_0^3/2\le Q/2$. At most $15M_0(d_H+w)B_0$ values of
+$\zeta$ are excluded.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:shift}, $P^{(j)}_t=(\widehat P_t)^{2^{jw}}$ where $\widehat P_t$ is built
+as in Lemma~\ref{lem:fiveblock} from $(A^{(jw)},H^{(jw)})$, which satisfy the same
+hypotheses ($H^{(jw)}$ has entries of degree at most $d_H$ and
+$\det H^{(jw)}(0)=(\det H(0))^{1/2^{jw}}\ne0$). Evaluating at $z=\zeta$ commutes with the
+$2^{jw}$-th power, so $P^{(j)}_t(\zeta)=\widehat P_t(\zeta)^{2^{jw}}$. Since
+$\det\mathcal N^{(j)}(\zeta)\ne0$, the $M_0$ forms $\widehat P_t(\zeta)$ are independent, and the
+injective Frobenius-semilinear map $f\mapsto f^{2^{jw}}$ preserves independence: if
+$\sum_t\lambda_tf_t^{2^{jw}}=0$ then $(\sum_t\lambda_t^{1/2^{jw}}f_t)^{2^{jw}}=0$. Thus the
+span $W_j$ of the $P^{(j)}_t(\zeta)$ has dimension $M_0$ and consists of linear
+combinations of the monomials $x^{(\delta_0-\epsilon)B_0^j}y^{\epsilon B_0^j}$,
+$0\le\epsilon\le\delta_0$. Since $\delta_0=15(M_0-1)<B_0$, a $y$-exponent
+$\epsilon_0+\epsilon_1B_0+\epsilon_2B_0^2$ with $0\le\epsilon_j\le\delta_0$ determines
+$(\epsilon_0,\epsilon_1,\epsilon_2)$, so multiplication $W_0\otimes W_1\otimes W_2\to\Fbar[x,y]$
+maps the tensor products of monomials injectively to monomials and is injective. Finally
+$\delta_*<\frac{15}{32}B_0(1+B_0+B_0^2)<B_0^3/2$ because $B_0\ge32$, and
+$B_0^3=2^{3w}\le2^r$.
+\end{proof}
+
+\subsection{Many total degrees and evaluation on \texorpdfstring{$\F_Q^2$}{FQ2}}
+
+\begin{lemma}\label{lem:nonvanishing}
+Let $\zeta\in\F_Q$ have degree $r$ over $\F_2$ and suppose $\det H(\zeta^{2^i})\ne0$ for
+$0\le i<r$. Then $D_T[A,H](\zeta;x,y)\ne0$ for every even $T\subseteq\{0,\dots,r-1\}$.
+\end{lemma}
+
+\begin{proof}
+Let $\zeta_i=\zeta^{2^i}$, which are pairwise distinct for $i<r$. Regard the $w_i$ as
+independent vector variables $\omega_i\in\Fbar^2$; then
+$\Psi(\omega):=A\det[\zeta_i^pH(\zeta_i)\omega_i]$ is a multilinear form. Substituting
+$\omega_i=H(\zeta_i)^{-1}\omega'_i$ and choosing $\omega'_i=(1,0)^T$ for $i$ in a subset
+$T'\subset T$ of size $s$ and $\omega'_i=(0,1)^T$ otherwise, the determinant splits as the
+product of the Vandermonde determinants of $(\zeta_i)_{i\in T'}$ and
+$(\zeta_i)_{i\in T\setminus T'}$, which is nonzero. Thus $\Psi\ne0$; write
+$\Psi(\omega)=\sum_{S\subseteq T}c_S\prod_{i\in S}(\omega_i)_2\prod_{i\in T\setminus
+S}(\omega_i)_1$ with some $c_S\ne0$. Substituting $\omega_i=w_i$ gives
+$D_T(\zeta;x,y)=\sum_Sc_Sx^{\sum_{i\notin S}2^i}y^{\sum_{i\in S}2^i}$, whose monomials are
+distinct for distinct $S$ by uniqueness of binary expansions.
+\end{proof}
+
+\begin{lemma}[Evaluation]\label{lem:evaluation}
+Let $f\in\Fbar[x,y]$ be a sum of homogeneous components of degrees in $[1,Q-1]$. If $f$
+vanishes on $\F_Q^2\setminus\{0\}$, then $f=0$. The degree bound is sharp: $x^Q+x$ vanishes on
+$\F_Q^2$.
+\end{lemma}
+
+\begin{proof}
+$f$ has no constant term, so it vanishes on all of $\F_Q^2$, and $\deg_xf,\deg_yf<Q$. For each
+$y_0\in\F_Q$, $f(x,y_0)$ has degree less than $Q$ and $Q$ roots, so it is zero; hence every
+coefficient of $f$ as a polynomial in $x$ is a polynomial in $y$ of degree less than $Q$
+vanishing on $\F_Q$, hence zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dimension}]
+Exclude the $\zeta$ of degree less than $r$ (they lie in proper subfields $\F_{2^e}$, $e\mid
+r$, $e\le r/2$, so there are fewer than $2^{\lfloor r/2\rfloor+1}$ of them), the at most
+$2d_Hr$ values with $\det H(\zeta^{2^i})=0$ for some $i<r$ (Frobenius permutes $\F_Q$ and
+$\det H$ has at most $2d_H$ roots), and the at most $15M_0(d_H+w)B_0$ values of
+Lemma~\ref{lem:threeblocks}. Fix a remaining $\zeta$ and let $W$ be the span of the $M_0^3$
+products of Lemma~\ref{lem:threeblocks}; each is a product of $15$ determinants. For each of
+the $2^{r-3}$ even sets $T\subseteq\{0,\dots,r-3\}$, multiply $W$ by $D_T(\zeta;x,y)$, which is
+nonzero (Lemma~\ref{lem:nonvanishing}) and homogeneous of degree $\sum_{i\in T}2^i<2^{r-2}$;
+these degrees are distinct for distinct $T$. Multiplication by a nonzero polynomial is
+injective, and homogeneous polynomials of different degrees are independent, so the sum of the
+spaces $D_T(\zeta)W$ is direct, of dimension $2^{r-3}M_0^3$, and consists of products of $16$
+determinants whose homogeneous components have degrees in
+$[\delta_*,\delta_*+2^{r-2})\subseteq[1,Q-1]$ (note $\delta_*\ge\delta_0\ge15$). By
+Lemma~\ref{lem:evaluation} evaluation on $\F_Q^2\setminus\{0\}$ is injective on this space.
+Finally $2^{r-3}M_0^3=2^{r-3+3\lfloor r/3\rfloor-15}\ge2^{2r-20}=Q^2/2^{20}$, since
+$3\lfloor r/3\rfloor\ge r-2$.
+\end{proof}
+
+\section{Polynomial matchings and a weighted Tanner code}\label{sec:tanner}
+
+\subsection{Interpolation rows and polynomial matchings}
+
+Fix an even integer $h\ge2$, put $q=2^{2h}$, fix a monic irreducible $P\in\F_2[t]$ of degree
+$2h$ and a root $\alpha\in\F_q$, and write $\alpha_i:=\alpha^{2^i}$ for $0\le i<2h$; these
+are the $2h$ distinct roots of $P$. Put
+\[
+  P_L:=\prod_{i=0}^{h-1}(t-\alpha_i),\qquad P_U:=\prod_{i=h}^{2h-1}(t-\alpha_i).
+\]
+Consider the list of row vectors over a polynomial ring
+\[
+  r_1=(1,0),\ r_2=(0,1),\ r_3=(t,0),\ r_4=(0,t),\ \dots,\
+  r_{2p+1}=(t^p,0),\ r_{2p+2}=(0,t^p),\ \dots
+\]
+and let $R_j(F)$ be the $F$-span of $r_1,\dots,r_j$ in $F[t]^{1\times2}$. The
+\emph{interpolation determinant} of marked points $(\nu_1,\omega_1),\dots,(\nu_n,\omega_n)$,
+with $\nu_l\in\Fbar$ and $\omega_l\in\Fbar^2$, is $\det\bigl(r_j(\nu_l)\omega_l\bigr)_{1\le
+j,l\le n}$ (the empty determinant is $1$). For $a\in\F_q$ let $v(a)=(1,a)^T$, and let
+$v(\infty)=(0,1)^T$. A label $a\in\F_q\cup\{\infty\}$ is \emph{good} if the $\F_2$-linear map
+$R_{2h}(\F_2)\to\F_q$, $\rho\mapsto\rho(\alpha)v(a)$, is injective, hence bijective since both
+sides have $2^{2h}$ elements.
+
+\begin{lemma}[Polynomial matchings]\label{lem:matchings}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At least $q/4$ labels are good, and $\infty$ is not good.
+\item For each good $a$ there is a unique matrix $M_a(t)\in\F_2[t]^{2\times2}$ of the form
+$t^hI_2+N(t)$, where all entries of $N$ have degree less than $h$, such that
+$M_a(\alpha)v(a)=0$. Moreover $\det M_a=P$ and $M_a(\alpha)$ has rank one.
+\item The image of $M_a(\alpha)$ is spanned by $v(b)$ for a good label $b=b(a)$, and
+$M_{b(a)}=\adj M_a$. In particular $a\mapsto b(a)$ is an involution of the good labels.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The map for $a=\infty$ kills $(t^0,0)$. A finite label $a$ is bad if and only if
+$f(\alpha)+g(\alpha)a=0$ for a nonzero pair $(f,g)$ of binary polynomials of degree less than
+$h$. Then $g\ne0$ (as $f(\alpha)\ne0$ for $0\ne f$ of degree $<2h$), so $a=f(\alpha)/g(\alpha)$.
+Dividing $f$ and $g$ by their common power of $t$ does not change this quotient, so every bad
+finite label arises from one of the $2^{2h}-2^{2h-2}$ nonzero pairs not both divisible by $t$.
+Hence at least $2^{2h-2}=q/4$ labels are good.
+
+(b) The two rows of $M_a$ are $(t^h,0)+\rho_1$ and $(0,t^h)+\rho_2$ with
+$\rho_1,\rho_2\in R_{2h}(\F_2)$, and the conditions read $\rho_1(\alpha)v(a)=\alpha^h$ and
+$\rho_2(\alpha)v(a)=\alpha^ha$. By bijectivity they have unique solutions. The determinant is
+a monic binary polynomial of degree $2h$ vanishing at $\alpha$, hence equal to $P$. The entry
+$(1,1)$ of $M_a$ is a nonzero binary polynomial of degree $h<2h$, so $M_a(\alpha)\ne0$, and
+$M_a(\alpha)$ has rank one.
+
+(c) Let $v(b)$ span the image (a priori $b\in\F_q\cup\{\infty\}$). If
+$\rho\in R_{2h}(\F_2)$ satisfies $\rho(\alpha)v(b)=0$, then $\rho(\alpha)M_a(\alpha)=0$, so
+both entries of $\rho M_a$ are binary polynomials of degree less than $2h$ vanishing at
+$\alpha$, hence zero; since $\det M_a=P\ne0$, $\rho=0$. Thus $b$ is good, and in particular
+finite. In characteristic two, $\adj M_a=\left(\begin{smallmatrix}m_{22}&m_{12}\\m_{21}&
+m_{11}\end{smallmatrix}\right)$ again has the form $t^hI+(\text{lower})$, and
+$\adj M_a(\alpha)v(b)$ is a multiple of $\adj M_a(\alpha)M_a(\alpha)=P(\alpha)I=0$; by
+uniqueness $M_b=\adj M_a$. Finally $M_a(\alpha)M_b(\alpha)=P(\alpha)I=0$, so the image of
+$M_b(\alpha)$ lies in the line $\ker M_a(\alpha)=\F_qv(a)$, that is, $b(b)=a$.
+\end{proof}
+
+For a good label $a$ define $A_a$ as the interpolation determinant of the $h$ \emph{lower
+points} $(\alpha_i,v(a)^{[2^i]})$, $0\le i<h$, and $A'_a$ as that of the $h$ \emph{upper
+points} $(\alpha_i,v(a)^{[2^i]})$, $h\le i<2h$.
+
+\begin{lemma}[Half interpolants]\label{lem:half}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $A_a$ is a nonzero polynomial in $a$ of degree at most $2^h-1$, and $A'_a$ is a nonzero
+polynomial in $a^{2^h}$ of degree at most $2^h-1$. Consequently the set
+$J_0:=\{a\ \text{good}:A_aA'_{b(a)}\ne0\}$ has $|J_0|\ge q/4-2(2^h-1)$.
+\item For $a\in J_0$ there is a unique $H_a(t)=t^{h/2}I_2+(\text{rows in }R_h(\F_q))$ with
+$H_a(\alpha_i)v(a)^{[2^i]}=0$ for $0\le i<h$, and $\det H_a=P_L$. For $b=b(a)$ there is a
+unique $H'_b(t)=t^{h/2}I_2+(\text{rows in }R_h(\F_q))$ with $H'_b(\alpha_i)v(b)^{[2^i]}=0$ for
+$h\le i<2h$, and $\det H'_b=P_U$.
+\item $H'_{b(a)}(t)M_a(t)=P_U(t)H_a(t)$ for every $a\in J_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The rows $r_1,\dots,r_h$ consist of $(t^p,0)$ and $(0,t^p)$ for $p<h/2$. Expanding the
+determinant multilinearly in the columns $v(a)^{[2^i]}=(1,0)^T+a^{2^i}(0,1)^T$, the
+coefficient of $a^{\sum_{i\in S}2^i}$ is nonzero only for $|S|=h/2$, where it is the product
+of the Vandermonde determinants of $(\alpha_i)_{i\in S}$ and of $(\alpha_i)_{i\notin S}$,
+nonzero. Distinct $S$ give distinct exponents. The same argument applies to $A'_a$ with
+exponents $\sum_{i\in S}2^i=2^h\sum_{i\in S}2^{i-h}$. Since $a\mapsto a^{2^h}$ and $a\mapsto
+b(a)$ are injective, at most $2(2^h-1)$ good labels are removed.
+
+(b) Writing the lower part of each row of $H_a$ in the basis $r_1,\dots,r_h$, the conditions
+form an $h\times h$ linear system for each row whose determinant is $A_a\ne0$. The determinant
+of $H_a$ is monic of degree $h$ and vanishes at the distinct $\alpha_i$, $i<h$, so it equals
+$P_L$. The upper case is identical, using $A'_b\ne0$.
+
+(c) Let $N=H'_bM_a$, $b=b(a)$. For $h\le i<2h$ we have $M_a(\alpha_i)=M_a(\alpha)^{[2^i]}$
+because $M_a$ is binary, so the image of $M_a(\alpha_i)$ is spanned by $v(b)^{[2^i]}$, which
+$H'_b(\alpha_i)$ kills. Hence $P_U$ divides every entry of $N$, and $N':=N/P_U$ has the form
+$t^{h/2}I+(\text{rows in }R_h(\F_q))$. For $i<h$, $N(\alpha_i)v(a)^{[2^i]}=H'_b(\alpha_i)
+(M_a(\alpha)v(a))^{[2^i]}=0$ and $P_U(\alpha_i)\ne0$, so $N'$ satisfies the conditions
+defining $H_a$, and $N'=H_a$ by uniqueness.
+\end{proof}
+
+\subsection{Interpolation determinants transform by a label scalar}
+
+A \emph{marked list} is a finite sequence $\Pi=((\nu_1,\omega_1),\dots,(\nu_n,\omega_n))$
+with $\omega_l\in\Fbar^2$ and pairwise distinct $\nu_l\in\Fbar$ of degree greater than $2h$
+over $\F_2$ (so $P(\nu_l)\ne0$). For $a\in J_0$ let $D_{\Pi,a}$ be the interpolation
+determinant of the $h$ lower points of $a$ followed by $\Pi$, and $D'_{\Pi,b}$ that of the
+$h$ upper points of $b$ followed by $\Pi$. For a matrix $M(t)$ over $\F_2[t]$ let
+$\Pi^M:=((\nu_l,M(\nu_l)\omega_l))_l$.
+
+\begin{lemma}\label{lem:det23}
+For $a\in J_0$, $b=b(a)$, $\lambda_a:=A'_b/A_a$ and every marked list $\Pi$ of length $n$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $D_{\Pi,a}=A_a\det\bigl(r_j(\nu_l)H_a(\nu_l)\omega_l\bigr)_{1\le j,l\le n}$ and
+$D'_{\Pi,b}=A'_b\det\bigl(r_j(\nu_l)H'_b(\nu_l)\omega_l\bigr)_{1\le j,l\le n}$;
+\item $D'_{\Pi^{M_a},b}=\lambda_a\prod_{l=1}^nP_U(\nu_l)\cdot D_{\Pi,a}$;
+\item for fixed $\Pi$, $D_{\Pi,a}$ is a polynomial in $a$ of degree at most $2^h-1$ and
+$D'_{\Pi,b}$ is a polynomial in $b^{2^h}$ of degree at most $2^h-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $1\le j\le n$ the row vector $r_jH_a$ equals $r_{h+j}$ plus a combination of
+$r_1,\dots,r_{h+j-1}$ with constant coefficients: if $r_j=(t^p,0)$ then
+$r_jH_a=(t^{p+h/2},0)+(\text{entries of degree}<p+h/2)$ and $(t^{p+h/2},0)=r_{h+j}$ because
+$h$ is even; similarly for $(0,t^p)$. Replacing the rows $r_{h+1},\dots,r_{h+n}$ by
+$r_1H_a,\dots,r_nH_a$ is therefore a unit lower triangular row operation. After it, the
+entries in the new rows and the lower point columns are
+$r_j(\alpha_i)H_a(\alpha_i)v(a)^{[2^i]}=0$, so the matrix is block triangular and the
+determinant is $A_a$ times the stated determinant. The upper case is identical.
+
+(b) By (a) applied to $\Pi^{M_a}$ and Lemma~\ref{lem:half}(c), the column $l$ of the
+determinant for $D'$ is
+\[
+  r_j(\nu_l)H'_b(\nu_l)M_a(\nu_l)\omega_l=P_U(\nu_l)\,r_j(\nu_l)H_a(\nu_l)\omega_l;
+\]
+multilinearity gives the factor $\prod_lP_U(\nu_l)$, and $A'_b/A_a=\lambda_a$.
+
+(c) Expand the determinant multilinearly in the $h$ columns $v(a)^{[2^i]}=(1,0)^T+
+a^{2^i}(0,1)^T$; the exponents $\sum_{i\in S}2^i$, $S\subseteq\{0,\dots,h-1\}$, are at most
+$2^h-1$. For the upper points the exponents are $2^h\sum_{i\in S}2^{i-h}$.
+\end{proof}
+
+\subsection{Weighted self-orthogonal local codes}
+
+Let $\ell\ge1$ and $d:=\ell(2^h-1)$. For a set $J\subseteq J_0$ define the local codes over
+$\F_q$
+\[
+  C_L:=\{(f(a))_{a\in J}:\deg f\le d\},\qquad
+  C_R:=\{(\lambda_a^{-\ell}g(b(a)^{2^h}))_{a\in J}:\deg g\le d\}.
+\]
+
+\begin{lemma}[Common weights]\label{lem:weights}
+Suppose $4d+2<|J_0|$. There is a nonzero $\theta\in\F_q^{J_0}$ with
+\[
+  \sum_{a\in J_0}\theta_aa^i=0,\qquad\sum_{a\in J_0}\theta_a\lambda_a^{-2\ell}
+  (b(a)^{2^h})^i=0\qquad(0\le i\le2d).
+\]
+Let $J:=\supp\theta$. Then $|J|\ge2d+2$; $C_L$ and $C_R$ have dimension $u:=d+1$, and every
+$u$ coordinates of either code form an information set; and
+$\sum_{a\in J}\theta_ac_ac'_a=0$ whenever $c,c'\in C_L$ or $c,c'\in C_R$.
+\end{lemma}
+
+\begin{proof}
+There are $4d+2<|J_0|$ homogeneous equations, so $\theta$ exists. If $|J|\le2d+1$, the first
+$|J|$ equations restricted to $J$ form an invertible Vandermonde system (the $a\in J$ are
+distinct), forcing $\theta=0$. The evaluation points $a$, respectively $b(a)^{2^h}$, are
+distinct for distinct $a$ (as $b$ and Frobenius are injective), and the multipliers
+$\lambda_a^{-\ell}$ are nonzero, so a polynomial of degree at most $d$ is determined by any
+$d+1$ coordinates. Finally $\sum_a\theta_af(a)f'(a)=0$ because $\deg ff'\le2d$, and
+$\sum_a\theta_a\lambda_a^{-2\ell}(gg')(b(a)^{2^h})=0$ for the same reason.
+\end{proof}
+
+From now on the label data are fixed once and for all: $h=16$, $q=2^{32}$, $P$, $\alpha$,
+a value of $\ell$, the weight vector $\theta$ and its support $J$, and a distinguished
+label $a_*\in J$. None of these depend on the parameters $r$ and $\zeta$ below. For $h=16$
+we have $q/4-2(2^{16}-1)=1{,}073{,}610{,}754$, while $4d+2=8{,}388{,}482$ for $\ell=32$ and
+$4d+2=9{,}437{,}042$ for $\ell=36$, so Lemma~\ref{lem:weights} applies in both cases.
+
+\subsection{The Tanner code on matrix groups}
+
+Let $r>2h$, $Q=2^r$, and let $\zeta\in\F_Q$ have degree $r$; put $z_i:=\zeta^{2^i}$ for
+$0\le i<r$. Then $P(\zeta)\ne0$, so each $M_a(\zeta)$ with $a\in J$ is invertible. Let
+$G=\GL_2(\F_Q)$. The \emph{Tanner graph} $\mathcal T_G$ is the bipartite graph with left and
+right vertex sets equal to $G$ and, for every $X\in G$ and $a\in J$, an edge $(X,a)$ of label
+$a$ from the left vertex $X$ to the right vertex $M_a(\zeta)X$. Every vertex has exactly one
+edge of each label. The \emph{Tanner code} $\cC_G\subseteq\F_q^{G\times J}$ consists of all
+$c$ such that $(c(X,a))_{a\in J}\in C_L$ for every left vertex $X$ and
+$(c(M_a(\zeta)^{-1}Y,a))_{a\in J}\in C_R$ for every right vertex $Y$. For $T\subseteq
+\{0,\dots,r-1\}$ and $x\in\F_Q^2$ let $\Pi_T(x):=((z_i,x^{[2^i]}))_{i\in T}$, a marked list.
+
+\begin{lemma}[Determinant codewords]\label{lem:codewords}
+Let $\ell=32$. For subsets $T_1,\dots,T_{32}$ of $\{0,\dots,r-1\}$, the function
+\[
+  c(X,a):=\prod_{j=1}^{16}D_{\Pi_{T_j}(x_1),a}\prod_{j=17}^{32}D_{\Pi_{T_j}(x_2),a},
+  \qquad X=(x_1\,|\,x_2),
+\]
+lies in $\cC_G\otimes_{\F_q}\Fbar$. At the label $a_*$,
+$D_{\Pi_T(x),a_*}=D_T[A_{a_*},H_{a_*}](\zeta;x)$ in the notation of
+Section~\ref{sec:dimension}.
+\end{lemma}
+
+\begin{proof}
+At a left vertex, $a\mapsto c(X,a)$ is a polynomial of degree at most $32(2^h-1)=d$ by
+Lemma~\ref{lem:det23}(c). At a right vertex $Y=(y_1|y_2)$ the edge of label $a$ comes from
+$X=M_a(\zeta)^{-1}Y$. Since $M_a$ is binary, $(M_a(\zeta)x)^{[2^i]}=M_a(z_i)x^{[2^i]}$, so
+$\Pi_T(x)^{M_a}=\Pi_T(M_a(\zeta)x)$, and Lemma~\ref{lem:det23}(b) gives
+$D_{\Pi_T(x_k),a}=\lambda_a^{-1}\bigl(\prod_{i\in T}P_U(z_i)\bigr)^{-1}D'_{\Pi_T(y_k),b(a)}$.
+Hence $c(M_a(\zeta)^{-1}Y,a)=\lambda_a^{-32}\kappa(Y)g_Y(b(a)^{2^h})$ where $\kappa(Y)$ does not
+depend on $a$ and $g_Y$ has degree at most $d$, by Lemma~\ref{lem:det23}(c). The last
+statement is Lemma~\ref{lem:det23}(a): the rows $r_1,\dots,r_{2s}$ evaluated on
+$H(z_i)x^{[2^i]}$ are exactly the entries $z_i^p(H(z_i)w_i)_\sigma$.
+\end{proof}
+
+\begin{lemma}[Nonbacktracking products are not scalar]\label{lem:nonscalar}
+Let $c_1,\dots,c_{n}\in J$ with $c_l\ne c_{l+1}$ for $1\le l<n$, let
+$\epsilon_1,\dots,\epsilon_n\in\{\pm1\}$ alternate in sign, and let $\nu\in\Fbar$ have degree
+$r'$ over $\F_2$ with $nh<r'$. Then $W:=M_{c_n}(\nu)^{\epsilon_n}\cdots M_{c_1}(\nu)^{\epsilon_1}$
+is not a scalar matrix.
+\end{lemma}
+
+\begin{proof}
+Since $M_c(\nu)^{-1}=M_{b(c)}(\nu)/P(\nu)$, we have $W=P(\nu)^{-e}\mathcal B(\nu)$ for an integer
+$e$, where $\mathcal B(t)$ is the product of the binary matrices $M_{c_l}$ (if $\epsilon_l=1$)
+or $M_{b(c_l)}$ (if $\epsilon_l=-1$), in the same order; its entries have degree at most $nh$.
+We claim $\mathcal B(\alpha)$ has rank exactly one. Each factor has rank one at $\alpha$; the
+kernel of $M_c(\alpha)$ is $\F_qv(c)$ and its image is $\F_qv(b(c))$. Consider two consecutive
+factors. If a forward factor $M_{c_l}$ is followed by a backward factor $M_{b(c_{l+1})}$, the
+image $v(b(c_l))$ of the first is not in the kernel $v(b(c_{l+1}))$ of the second because
+$c_l\ne c_{l+1}$ and $b$ is injective. If a backward factor $M_{b(c_l)}$, with image
+$v(c_l)$, is followed by a forward factor $M_{c_{l+1}}$, with kernel $v(c_{l+1})$, the same
+holds. Hence the product never vanishes at $\alpha$ and has rank one there, so $\mathcal B$ is
+not of the form $\beta(t)I$. Thus an off-diagonal entry or the difference of the diagonal
+entries of $\mathcal B$ is a nonzero binary polynomial of degree at most $nh<r'$, which cannot
+vanish at $\nu$. So $\mathcal B(\nu)$, and hence $W$, is not scalar.
+\end{proof}
+
+\begin{lemma}[Girth]\label{lem:girth}
+Every cycle of $\mathcal T_G$ has length at least $r/h$.
+\end{lemma}
+
+\begin{proof}
+A cycle of length $2k$ through a left vertex $X$ uses labels $c_1,\dots,c_{2k}$, alternately
+from left to right and back, with consecutive labels distinct (two consecutive equal labels
+at one vertex would be the same edge). Returning to $X$ means $WX=X$ for
+$W=M_{c_{2k}}(\zeta)^{-1}M_{c_{2k-1}}(\zeta)\cdots M_{c_2}(\zeta)^{-1}M_{c_1}(\zeta)$, hence
+$W=I$ because $X$ is invertible. By Lemma~\ref{lem:nonscalar}, $2kh\ge r$.
+\end{proof}
+
+\begin{lemma}[Dimension at the marked label]\label{lem:tannerdim}
+Let $\ell=32$, $r\ge42$, and let $\zeta$ be as in Theorem~\ref{thm:dimension} for the data
+$(A,H)=(A_{a_*},H_{a_*})$ \textup{(}here $d_H=h/2=8$ and $\det H(0)=P_L(0)\ne0$\textup{)}.
+Let $\pi_*\colon\cC_G\to\F_q^{G}$ be the projection to the edges of label $a_*$. Then
+$\dim_{\F_q}\pi_*(\cC_G)\ge Q^4/2^{40}-Q^3\ge Q^4/2^{41}$.
+\end{lemma}
+
+\begin{proof}
+Projection commutes with extension of scalars, because $\cC_G$ is defined by linear
+equations over $\F_q$ and Gaussian elimination is compatible with field extension; so it
+suffices to bound $\dim_{\Fbar}\pi_*(\cC_G\otimes\Fbar)$. By Lemma~\ref{lem:codewords} this
+space contains the functions $X\mapsto f(x_1)g(x_2)$ with $f,g\in V_\zeta$, where $V_\zeta$ is
+the space of Theorem~\ref{thm:dimension}. Products of independent functions on two sets are
+independent on the product set (the evaluation matrix is a Kronecker product), so on
+$(\F_Q^2\setminus0)^2$ these span a space of dimension $(\dim V_\zeta)^2\ge Q^4/2^{40}$.
+Restriction to the subset $G$ loses at most the size of the complement, which consists of the
+pairs $(x_1,x_2)$ of nonzero dependent vectors and has $(Q^2-1)(Q-1)<Q^3$ elements. Finally
+$Q^4/2^{40}-Q^3\ge Q^4/2^{41}$ as $Q\ge2^{41}$.
+\end{proof}
+
+\begin{lemma}[The special linear part]\label{lem:SL}
+In the setting of Lemma~\ref{lem:tannerdim}, let $G_1=\SL_2(\F_Q)$, let $\pi_0\in\F_Q$ be the
+square root of $P(\zeta)$, and $S_a:=M_a(\zeta)/\pi_0\in G_1$. Let $\mathcal T_1$ be the
+bipartite graph with left and right vertex sets $G_1$ and edges $(X,a)$ from $X$ to $S_aX$, and
+$\cC_1$ its Tanner code, with local codes $C_L$ at left and $C_R$ at right vertices. Then
+$\dim_{\F_q}\pi_*(\cC_1)\ge|G_1|/2^{41}$, and every cycle of $\mathcal T_1$ has length at least
+$r/h$.
+\end{lemma}
+
+\begin{proof}
+For $c\in\F_Q^\times$ let $G_c=\{X:\det X=c\}$. Edges from left vertices in $G_c$ end in
+right vertices of $G_{P(\zeta)c}$, so the local constraints split and
+$\cC_G=\bigoplus_c\cC_{G,c}$, $\pi_*(\cC_G)=\bigoplus_c\pi_*(\cC_{G,c})$. Right
+multiplication by $\diag(c,1)$ maps the part of $c=1$ isomorphically onto the part of $c$,
+preserving labels, since $M_a(\zeta)X\diag(c,1)=M_a(\zeta)(X\diag(c,1))$. Hence each part has
+projected dimension at least $Q^4/(2^{41}(Q-1))\ge Q^3/2^{41}\ge|G_1|/2^{41}$. The part $c=1$
+is isomorphic to $\mathcal T_1$ by renaming the right vertex $Y\in G_{P(\zeta)}$ as
+$Y/\pi_0\in G_1$; square roots exist and are unique in $\F_Q$. Cycles of $\mathcal T_1$ are
+cycles of $\mathcal T_G$, so Lemma~\ref{lem:girth} applies.
+\end{proof}
+
+\subsection{The signed binary matrix}
+
+\begin{proposition}[The Tanner family]\label{prop:tanner}
+Fix the label data with $h=16$, $\ell=32$. For every $r\ge42$ there is a signed pair
+$(\widehat A_0,\widehat A_1)$ of binary matrices with disjoint supports, with
+$n=32|J|\,|G_1|$ columns and at most $2n$ rows, at most $64|J|$ nonzero entries in every row
+and column, and
+\[
+  \Delta_{\F_2}(\widehat A_0,\widehat A_1)\ge\frac{n}{2^{41}|J|},\qquad
+  \gs\ge\frac r8.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Parity checks.} For every vertex $v$ of $\mathcal T_1$ fix a basis $\kappa_{v,1},\dots,
+\kappa_{v,|J|-u}$ of the dual $C_v^\perp\subseteq\F_q^J$ of its local code ($C_L$ or $C_R$)
+with respect to the standard dot product. Let $\mathsf A$ be the matrix over $\F_q$ with rows
+$(v,\kappa)$, columns the edges $e$, and entry $\kappa_{a(e)}$ if $v$ is an endpoint of $e$,
+zero otherwise. Then $\ker\mathsf A=\cC_1$.
+
+\emph{Left kernel.} For $y\in\cC_1$ and a vertex $v$, the vector $(\theta_ay_{e_a})_{a\in J}$,
+$e_a$ the edge of label $a$ at $v$, is orthogonal to $C_v$ by Lemma~\ref{lem:weights}, hence
+equals $\sum_\kappa u_{v,\kappa}(y)\kappa$ for unique coefficients. The vector $u(y)$
+satisfies $(\mathsf A^Tu(y))_e=\theta_{a(e)}y_e+\theta_{a(e)}y_e=0$, the two terms coming from
+the two endpoints of $e$; so $u(y)\in\ker\mathsf A^T$.
+
+\emph{Signing.} Choose a set $I$ of edges of label $a_*$ such that the projection
+$\cC_1\to\F_q^I$ is surjective and $|I|=\dim\pi_*(\cC_1)$. Let $\mathsf A_1$ consist of the
+entries of $\mathsf A$ in the columns $e\in I$ and the rows of the left endpoint of $e$, and
+$\mathsf A_0:=\mathsf A-\mathsf A_1$. For $y,z\in\cC_1$,
+$u(y)^T\mathsf A_1z=\sum_{e\in I}\theta_{a_*}y_ez_e$, which has rank $|I|$ on
+$\cC_1\times\cC_1$ by surjectivity and $\theta_{a_*}\ne0$. By Lemma~\ref{lem:basic}(c),
+$\Delta_{\F_q}(\mathsf A_0,\mathsf A_1)\ge|I|\ge|G_1|/2^{41}$ (Lemma~\ref{lem:SL}).
+
+\emph{Binary expansion.} Fix an $\F_2$-basis of $\F_q$ and let $\mu(c)\in\F_2^{32\times32}$ be
+the matrix of multiplication by $c$. Replace every entry of $\mathsf A_0$ and $\mathsf A_1$ by
+its $\mu$-block to obtain $\widehat A_0,\widehat A_1$; their supports lie in disjoint sets of
+blocks. As $\mu(X)$ represents $X$ as an $\F_2$-linear map, $\rk_{\F_2}\mu(X)=32\rk_{\F_q}X$,
+so $\Delta_{\F_2}(\widehat A_0,\widehat A_1)=32\Delta_{\F_q}\ge32|G_1|/2^{41}=n/(2^{41}|J|)$.
+Each row $(v,\kappa)$ meets $|J|$ edges and each edge meets $2(|J|-u)$ rows, which gives the
+degree bounds; the number of rows is $32\cdot2|G_1|(|J|-u)\le2n$.
+
+\emph{Sign girth.} An edge of the binary incidence graph joins a binary row over
+$(v,\kappa)$ to a binary column over an edge $e\ni v$, and its sign is $1$ exactly when
+$e\in I$ and $v$ is the left endpoint of $e$: the sign depends only on the pair $(e,v)$. Let
+$W$ be a closed walk of odd sign and length $2s$. Project binary rows to vertices of
+$\mathcal T_1$ and binary columns to edges. At each visit of $W$ to a column over $e$, the two
+neighbouring rows lie over endpoints of $e$. If they lie over the same endpoint, the two
+signs agree and the step contributes nothing (a stationary step). If they lie over different
+endpoints, the step traverses $e$ and contributes $[e\in I]$. So the traversals form a closed
+walk in $\mathcal T_1$ of length at most $s$ and odd sign, where $e$ is odd if $e\in I$. By
+Lemma~\ref{lem:oddwalk}, $\mathcal T_1$ has a cycle of length at most $s$, so $s\ge r/h$ by
+Lemma~\ref{lem:SL}, and $2s\ge2r/16=r/8$.
+\end{proof}
+
+\begin{remark}\label{rem:hazards}
+Two features of the signing are essential. The sign is constant on each $32\times32$ block: a
+single unsigned entry inside a signed block would create an odd $4$-cycle within the block.
+And $I$ contains no edge of a cycle of length two; in $\mathcal T_1$ there are none at all,
+since $M_a(\zeta)\ne M_{a'}(\zeta)$ for $a\ne a'$ by Lemma~\ref{lem:nonscalar}.
+\end{remark}
+
+\section{Reductions preserving the gap}\label{sec:reductions}
+
+In this section all matrices are binary, $A=A_0+A_1$, and
+$\Delta=\Delta_{\F_2}(A_0,A_1)$. The \emph{right distance} of $(A_0,A_1)$ is the least weight
+of a nonzero vector of $\ker A$, and the \emph{left distance} that of $\ker A^T$ ($\infty$ if
+the kernel is zero). All lower bounds on $\gs$ refer to the signed incidence graph.
+
+\subsection{Rigid square extraction}
+
+\begin{lemma}\label{lem:extract}
+Let $(A_0,A_1)$ be $m\times n$ with $\rho=\rk A$ and asymmetry $\Delta$. Let $I$ be a set of
+rows and $J$ a set of columns such that the left radical, respectively the right radical, of
+the kernel pairing projects bijectively onto $\F_2^I$, respectively $\F_2^J$. Delete the rows
+$I$ and columns $J$ from $A_0$ and $A_1$. The result $(A'_0,A'_1)$ is square of order
+$\rho+\Delta$, rigid, with nullity $\Delta$; its right and left kernels are
+$\{v|_{J^c}:v\in\ker A,\ v_J=0\}$ and $\{w|_{I^c}:w\in\ker A^T,\ w_I=0\}$. Maximum degree,
+both distances and $\gs$ do not decrease.
+\end{lemma}
+
+\begin{proof}
+Such $I,J$ exist by Gaussian elimination on bases of the radicals. For $j\in J$ there is a
+radical vector $v$ with $v_j=1$ and $v_{j'}=0$ for $j'\in J\setminus\{j\}$; $Av=0$ exhibits
+column $j$ as a combination of columns outside $J$. Hence $\rk A[:,J^c]=\rho$. Similarly every
+row in $I$ is a combination of rows outside $I$, also after restricting to the columns $J^c$,
+so $\rk A[I^c,J^c]=\rho$. The sizes are $m-|I|=m-(m-\rho-\Delta)$ and
+$n-|J|=n-(n-\rho-\Delta)$, both $\rho+\Delta$. If $A[I^c,J^c]x=0$, extend $x$ by zeros on $J$
+to $\hat x$; then $A\hat x$ vanishes on $I^c$, hence on $I$, so $\hat x\in\ker A$; the converse
+is clear. Thus the new kernels are as stated. Write $K'=\{v\in\ker A:v_J=0\}$ and
+$L'=\{w\in\ker A^T:w_I=0\}$; they are complements of the right and left radicals, because
+the radicals project bijectively onto the coordinates $J$ and $I$. The pairing is
+nondegenerate on the quotients of $\ker A^T$ and $\ker A$ by the radicals, so its restriction
+to $L'\times K'$ is perfect, of rank $\Delta=\dim K'$. Since $w^TA'_1v=\hat w^TA_1\hat v$ for
+the zero extensions, the new pair is rigid. Deleting vertices removes edges and cycles only,
+and kernel vectors keep their weights.
+\end{proof}
+
+\subsection{Inserting checks}
+
+\begin{lemma}\label{lem:insert}
+Let $(A_0,A_1)$ be rigid and square of order $m$ with nullity $k$, $K=\ker A$,
+$L=\ker A^T$. Let $R$ be a binary matrix with $m$ columns whose rows are linearly independent
+as functionals on $K$, and $C$ a binary matrix with $m$ rows whose columns are linearly
+independent as functionals on $L$; let $a$ and $b$ be their numbers of rows and columns. Put
+\[
+  A'_0=\begin{pmatrix}A_0&C\\R&0\end{pmatrix},\qquad A'_1=\begin{pmatrix}A_1&0\\0&0
+  \end{pmatrix}.
+\]
+Then $\ker A'=(K\cap\ker R)\times0$, $\ker A'^T=(L\cap\ker C^T)\times0$, and
+$\Delta(A'_0,A'_1)\ge k-a-b$.
+\end{lemma}
+
+\begin{proof}
+If $Ax+Cz=0$ and $Rx=0$, then $w^TCz=0$ for every $w\in L$, which forces $z=0$ by the
+independence of the columns of $C$ on $L$; so $x\in K\cap\ker R$. The left kernel is
+symmetric. On these kernels the new pairing is the restriction of the old perfect pairing of
+rank $k$ to subspaces of codimensions $a$ and $b$, so its rank is at least $k-a-b$.
+\end{proof}
+
+\subsection{Short cycles through random matchings}
+
+\begin{lemma}\label{lem:shortcycles}
+Let $H_0$ be a multigraph with maximum degree at most $\Delta_0\ge1$. Let $p,\sigma,m\ge1$ be
+integers, and for $1\le t\le p$ let $(x_{t,i})_{i\le m}$ and $(y_{t,i})_{i\le m}$ be sequences
+of vertices of $H_0$ in which every vertex occurs at most $\sigma$ times. Let
+$\pi_1,\dots,\pi_p$ be independent uniform permutations of $\{1,\dots,m\}$, and let $H$ be
+$H_0$ together with the \emph{new} edges $x_{t,i}y_{t,\pi_t(i)}$. Put
+$D:=\max(\Delta_0,4p\sigma)$ and let $g\ge2$ with $3g\le m/2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The expected number of cycles of $H$ of length at most $g$ containing a new edge is at
+most $(2D)^g$.
+\item If $2g\sigma(2D)^g\le m$, the probability that some vertex is incident with three
+distinct new edges each lying on a cycle of length at most $g$ is at most
+$4g\sigma(2D)^{2g}/m$.
+\end{enumerate}
+In particular, if $(2D)^{4g}\le m$ and $2g\sigma\le m^{3/4}$, then the hypothesis of~(b)
+holds and these bounds are at most $m^{1/4}$ and $4g\sigma m^{-1/2}$.
+\end{lemma}
+
+\begin{proof}
+A new edge is determined by an index $t$ and a pair of slots $(i,\pi_t(i))$. For distinct
+specified slot pairs, at most $n_t\le m/2$ of them for each $t$, the probability that all of
+them occur is $0$ if two of them share a slot of the same index $t$, and otherwise
+$\prod_t((m-n_t)!/m!)\le(2/m)^{\sum_tn_t}$.
+
+(a) Every cycle of length $\ell$ through a new edge has a representation as a closed walk
+starting with a new edge. We count \emph{descriptions} of such walks: the old/new pattern of
+the $\ell$ steps ($2^{\ell-1}$ choices, the first step being new); for the first new step its
+index $t$, a side and a slot ($2pm$ choices); for each later new step departing from a known
+vertex, its index, side and slot at that vertex ($2p\sigma$ choices); for every new step but
+the last, its arrival slot ($m$ choices); and for each old step its edge ($\Delta_0$ choices),
+where the old steps after the last new step are described backwards from the starting vertex,
+so that the arrival slot of the last new step is one of at most $\sigma$ slots at a known
+vertex. A description with $j$ new steps thus has at most
+$2pm\,(2p\sigma)^{j-1}m^{j-1}\sigma\Delta_0^{\ell-j}$ instances, each present with probability
+at most $(2/m)^j$, for an expected contribution of at most
+$(4p\sigma)^j\Delta_0^{\ell-j}\le D^\ell$. Summing over patterns and $2\le\ell\le g$ gives at
+most $\sum_{\ell\le g}2^{\ell-1}D^\ell\le(2D)^g$.
+
+(b) Suppose $v$ is incident with distinct new edges $e_1,e_2,e_3$ lying on cycles
+$C_1,C_2,C_3$ of length at most $g$. Start a witness with $C_1$, represented from $v$ along
+$e_1$. If $e_2$ is not yet in the witness, add the path that follows $C_2$ from $v$ along $e_2$
+up to its first return to the witness; do the same for $e_3$. Each added path (an \emph{ear})
+has length at most $g$, starts with a new edge at $v$, ends at one of at most $2g$ witness
+vertices, and shares no edge with the earlier part; since $C_1$ contains at most two edges at
+$v$, at least one ear is added. Describe $C_1$ as in~(a), and an ear of length $\ell_e$ with
+$j_e$ new edges by its pattern, its departure data ($2p\sigma$ per new edge), its arrival
+slots ($m$ per new edge except the last), its endpoint ($2g$ choices) with the old steps after
+the last new edge described backwards, the last arrival slot ($\sigma$ choices) and its old
+edges. As all new edges of the witness are distinct, the expected number of witnesses is at
+most
+\[
+  (2D)^g\cdot\frac{2g\sigma(2D)^g}{m}\Bigl(1+\frac{2g\sigma(2D)^g}{m}\Bigr)\le
+  \frac{4g\sigma(2D)^{2g}}{m},
+\]
+because each ear contributes at most $\sum_{\ell_e\le g}2^{\ell_e-1}(4p\sigma)^{j_e}
+\Delta_0^{\ell_e-j_e}\cdot2g\sigma/m\le2g\sigma(2D)^g/m$. Markov's inequality finishes the
+proof.
+\end{proof}
+
+\subsection{Sparse random checks and linear distance}
+
+\begin{lemma}\label{lem:sparse}
+Let $\gamma\in(0,1]$ and $D_1\ge1$. Let $(A_0,A_1)$ be rigid and square of order $m$ with
+nullity $k\ge\gamma m$ and maximum degree at most $D_1$. Fix an integer $c_0>8/\gamma$, put
+$D:=\max(D_1,64c_0)$, let $\tau:=\min\{1/(8c_0),\,2^{-7}c_0^{-4/3}\}$ and let $g$ be the
+largest integer with $(2D)^{4g}\le m$. If $m$ is large enough in terms of $\gamma,D_1$, there
+is a rigid square pair $(A''_0,A''_1)$ of order $m''\in[\gamma m/2,2m]$ with nullity at least
+$\gamma m/2$, both distances greater than $\tau m$, maximum degree at most
+$\max(D_1+8,8c_0)$ and $\gs(A''_0,A''_1)\ge\min(\gs(A_0,A_1),g+1)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Checks.} Partition $m$ slots into $t_0=\lceil m/c_0\rceil$ \emph{centers} of at most
+$c_0$ slots. Choose eight independent uniform bijections from the columns to the slots, and
+for each center $\xi$ let $R_\xi$ be the row vector $\sum\epsilon_j$ over all columns $j$ sent
+to a slot of $\xi$ by one of the bijections, counted with multiplicity modulo $2$. Do the same,
+independently, with the rows of $A$ in place of the columns, obtaining column checks
+$C_\xi$ on the left kernel.
+
+\emph{Unique neighbours.} We claim that with probability $1-o(1)$ every set $Z$ of $s$ columns
+with $1\le s\le\tau m$ meets more than $4s$ centers. Then the $8s$ incidences from $Z$ cannot all
+land on centers receiving at least two of them, so some center receives exactly one; its check
+does not vanish on any vector with support $Z$. Hence every nonzero vector in $\ker R$ (the
+common kernel of the $R_\xi$) has weight greater than $\tau m$. For a fixed $Z$ and a fixed set
+of $4s$ centers, containing at most $4sc_0$ slots, all $8s$ images lie there with probability at
+most $(4sc_0/m)^{8s}$. Using $\binom NK\le(3N/K)^K$ and $t_0\le2m/c_0$, the failure probability
+at size $s\le\tau m$ (note $4s<t_0$) is at most
+\[
+  \binom ms\binom{t_0}{4s}\Bigl(\frac{4sc_0}{m}\Bigr)^{8s}\le
+  \Bigl[3^5\cdot4^6\,c_0^4\,(s/m)^3\Bigr]^s\le\Bigl[2^{20}c_0^4(s/m)^3\Bigr]^s,
+\]
+and $2^{20}c_0^4\tau^3\le2^{-1}$. Summing, the terms with $s\le\sqrt m$ contribute
+$O(m^{-3/2})$ and the others at most $m2^{-\sqrt m}$. The same holds for the row checks.
+
+\emph{Short cycles.} Apply Lemma~\ref{lem:shortcycles} with $H_0$ the incidence graph of $A$
+plus $2t_0$ isolated center vertices, $p=16$, $\sigma=c_0$; the incidence graph after adding
+all checks is obtained from $H$ by deleting parallel pairs. With probability $1-o(1)$ at most
+$m^{1/2}$ cycles of length at most $g$ contain a new edge. Fix an outcome with this property
+and the unique-neighbour property on both sides. Every new edge is incident with a center.
+Delete each center lying on one of these short cycles, and instead add a \emph{pin}, the unit
+check $\epsilon_j$, for every old neighbour $j$ of that center. Pins are pendant, so after this
+change no cycle of length at most $g$ contains a new edge; at most $8c_0gm^{1/2}=o(m)$ pins are
+added on each side. The pins imply the deleted checks, so the new check matrix $R'$ satisfies
+$\ker R'\subseteq\ker R$, and similarly on the left.
+
+\emph{Assembly.} Choose a maximal subset of the rows of $R'$ that is independent on $K=\ker A$,
+of size $a\le t_0+o(m)$; it cuts out the same subspace $K\cap\ker R'$ of $K$. Do the same for
+the columns $C'$ on $L$, of size $b\le t_0+o(m)$. Lemma~\ref{lem:insert} gives a pair with
+asymmetry at least $k-a-b\ge\gamma m-2m/c_0-o(m)\ge\frac34\gamma m-o(m)\ge\gamma m/2$, and with
+kernels $(K\cap\ker R')\times0$ and $(L\cap\ker C'^T)\times0$, of distances greater than
+$\tau m$. All new entries are even and every short cycle is old, so $\gs$ is at least
+$\min(\gs(A_0,A_1),g+1)$. Lemma~\ref{lem:extract} then produces a rigid square pair of order
+between its nullity ($\ge\gamma m/2$) and its number of columns ($\le m+t_0+o(m)\le2m$), with
+the same bounds on distance, degree and $\gs$. Old vertices gain at most $8$ incidences, and
+centers have degree at most $8c_0$.
+\end{proof}
+
+\subsection{Forcing expansion without changing the pairing}
+
+\begin{lemma}\label{lem:matchexp}
+Let $E$ be the bipartite multigraph on $R\cup C$, $|R|=|C|=m$, formed by $128$ independent
+uniform perfect matchings. With probability $1-o(1)$, every $Z\subseteq R\cup C$ with
+$1\le|Z|\le m$ has more than $4|Z|$ edges with exactly one endpoint in $Z$.
+\end{lemma}
+
+\begin{proof}
+Let $|Z|=s$, $a=|Z\cap R|$, $b=|Z\cap C|$, and suppose $a\ge b$ (the other case is symmetric,
+using inverse matchings). Failure means that at most $4s\le8a$ of the $128a$ edges leaving
+$Z\cap R$ avoid $Z\cap C$. Choosing $8a$ of them to contain the escaping ones, the other
+$120a$ must land in a set of size $b\le s/2$, so the failure probability for this $Z$ is at most
+\[
+  \binom{128a}{8a}\Bigl(\frac bm\Bigr)^{120a}\le\Bigl[48^8\Bigl(\frac{s}{2m}\Bigr)^{120}
+  \Bigr]^{a}\le\Bigl[48^4\Bigl(\frac{s}{2m}\Bigr)^{60}\Bigr]^{s},
+\]
+using $\binom NK\le(3N/K)^K$, $a\ge s/2$ and that the bracket is less than $1$. There are at
+most $\binom{2m}{s}\le(6m/s)^s$ sets $Z$, and $6\cdot48^4=31{,}850{,}496<2^{25}$, so the
+probability of failure at size $s$ is at most $[2^{-35}(s/m)^{59}]^s$. Summing over
+$1\le s\le m$ gives $o(1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:force}
+Let $(A_0,A_1)$ be rigid and square of order $m$ with maximum degree at most $D_1$, no zero row
+or column, and nullity $k$. Let $D:=\max(D_1,1024)$ and let $g$ be the largest integer with
+$(2D)^{4g}\le m$. For $m$ large enough there are binary $m\times m$ matrices $E,F$ such that
+\[
+  \widetilde A_0=\begin{pmatrix}A_0&E&0\\0&I&0\\F&0&I\end{pmatrix},\qquad
+  \widetilde A_1=\begin{pmatrix}A_1&0&0\\0&0&0\\0&0&0\end{pmatrix}
+\]
+form a rigid square pair of order $3m$ with nullity $k$, distances at least those of
+$(A_0,A_1)$, maximum degree at most $D_1+128$, $\gs\ge\min(\gs(A_0,A_1),g+1)$, and whose
+incidence graph has edge expansion at least $1/(3(1+4D_1))$.
+\end{lemma}
+
+\begin{proof}
+\emph{Kernels for arbitrary $E,F$.} If $\widetilde A(x_1,x_2,x_3)=0$, the middle rows give
+$x_2=0$, then $Ax_1=0$ and $x_3=Fx_1$. If $(y_1,y_2,y_3)^T\widetilde A=0$, the last columns give
+$y_3=0$, then $y_1^TA=0$ and $y_2=E^Ty_1$. On these kernels the pairing is
+$(y_1,E^Ty_1,0)^T\widetilde A_1(x_1,0,Fx_1)=y_1^TA_1x_1$, the old perfect pairing. So the new
+pair is rigid of nullity $k$, and kernel vectors contain the old ones as subvectors.
+
+\emph{Random choice.} Let $E$ and $F$ be unions of $128$ independent uniform perfect matchings
+between the first and second block of rows and columns, respectively. By
+Lemma~\ref{lem:matchexp}, with probability $1-o(1)$ both satisfy its conclusion. Apply
+Lemma~\ref{lem:shortcycles} with $H_0$ the incidence graph of $A$ together with the two identity
+matchings, $p=256$ and $\sigma=1$: with probability $1-o(1)$ no vertex is incident with three
+distinct new edges on cycles of length at most $g$. Fix such an outcome and delete every new
+edge lying on a cycle of length at most $g$ (in particular all parallel pairs). Each vertex
+loses at most two incidences, the kernel computation still applies, and every remaining cycle of
+length at most $g$ lies in the incidence graph of $A$ (identity edges are pendant). As the new
+entries are even, $\gs\ge\min(\gs(A_0,A_1),g+1)$. After deletion, every $Z$ as in
+Lemma~\ref{lem:matchexp} still has more than $2|Z|$ edges of $E$ (or $F$) leaving it.
+
+\emph{Expansion.} Let $X$ be the union of the first block of rows, the second block of columns
+and the second block of rows (the leaves of $E$'s column side), and $Y$ the union of the first
+block of columns, the third block of rows and the third block of columns. Each has $3m$
+vertices, and they are joined only by the edges of $A$. Let $S$ have $|S|\le3m$ and boundary
+$\beta=|\partial S|$. Let $Z=S$ intersected with the $2m$ core vertices of $X$ (first row block
+and second column block). If $|Z|\le m$, the more than $2|Z|$ edges of $E$ leaving $Z$ are all
+in $\partial S$, so $|Z|<\beta/2$; a leaf in $S$ either has its neighbour in $Z$ or contributes
+a boundary edge, so $|S\cap X|<\beta/2+\beta/2+\beta$, and we \emph{round} $S\cap X$ to
+$\varnothing$, changing fewer than $2\beta$ vertices. If $|Z|>m$, the same argument applied to the
+complement rounds $S\cap X$ to $X$, again changing fewer than $2\beta$ vertices. Do the same in
+$Y$. If both rounded sets are empty, $|S|<4\beta$. If both are full, $|S|\le|S^c|<4\beta$. If
+exactly one is full, every edge of $A$ joins the two rounded parts, so each edge of $A$ is in
+$\partial S$ or meets one of the fewer than $4\beta$ changed vertices; since $A$ has no zero
+row, $m\le|E(A)|\le\beta+4D_1\beta$, and $|S|\le3m\le3(1+4D_1)\beta$.
+\end{proof}
+
+\begin{proposition}\label{prop:reduced}
+There are constants $D_\star\ge1$ and $\gamma_\star,\tau_\star,\varphi_\star,c_\star>0$ and
+an infinite sequence of rigid square binary signed pairs of orders $m\to\infty$ with maximum
+degree at most $D_\star$, nullity at least $\gamma_\star m$, both distances at least
+$\tau_\star m$, incidence graphs of edge expansion at least $\varphi_\star$, and
+$\gs\ge c_\star\log m$.
+\end{proposition}
+
+\begin{proof}
+Start from Proposition~\ref{prop:tanner} with $r\to\infty$: $n=32|J|(Q^3-Q)$, maximum degree
+at most $64|J|$, $\Delta\ge\gamma_0n$ with $\gamma_0=2^{-41}/|J|$, and $\gs\ge r/8\ge
+(\log_2n-\log_2(32|J|))/24$. Lemma~\ref{lem:extract} gives a rigid square pair of order
+$m_1\in[\gamma_0n,n]$ and nullity at least $\gamma_0m_1$. Lemma~\ref{lem:sparse} with
+$\gamma=\gamma_0$ gives order $m_2\in[\gamma_0m_1/2,2m_1]$, nullity at least $\gamma_0m_1/2\ge
+\gamma_0m_2/4$ and distances greater than $\tau m_1\ge\tau m_2/2$; in particular there are no
+zero rows or columns. Lemma~\ref{lem:force} gives order $m=3m_2$ with nullity at least
+$\gamma_0m/12$, distances at least $\tau m/6$ and expansion at least $1/(3(1+4D_1))$, where $D_1$
+is the degree bound after Lemma~\ref{lem:sparse}. All orders are within constant factors of
+$n$, and each step keeps $\gs$ at least the minimum of its previous value and $g+1$ with
+$(2D)^{4(g+1)}>m_i$, so $\gs\ge c_\star\log m$ for a constant $c_\star>0$.
+\end{proof}
+
+\section{Exact Smith factors on cubic expanders}\label{sec:smith}
+
+In this section we convert the pairs of Proposition~\ref{prop:reduced} into the cubic integral
+pairs of Theorem~\ref{mt:A}. All matrices are now integral; $A_\pm$ and $L_B$ refer to the
+integer matrices, and binary statements refer to reductions modulo $2$. An \emph{integral
+signed pair} is a pair $(X_0,X_1)$ of nonnegative integer matrices with disjoint supports;
+its incidence graph has an edge, of sign $s$, for every nonzero entry of $X_s$.
+
+\subsection{A simultaneous lift modulo four}
+
+Let $(U_0,U_1)$ be a rigid square binary signed pair of order $m$ with nullity $k_0$, and
+identify $U_0,U_1$ with their $0/1$ integer representatives; let $U=U_0+U_1$ and
+$S=\supp U_1$. Fix $0/1$ matrices $V,W$ of size $m\times k_0$ whose columns are bases of
+$\ker\bar U$ and $\ker\bar U^T$. By Lemma~\ref{lem:basic}(c) and rigidity, the binary matrix
+$\mathsf J:=W^TU_1V$ is invertible. Put $\mathsf B_0:=W^T(\frac12UV)\bmod 2$. Let
+$\F_4=\F_2[\omega]/(\omega^2+\omega+1)$ with basis $(1,\omega)$ and let $\mu_4(y)\in
+\{0,1\}^{2\times2}$ be the matrix of multiplication by $y\in\F_4$. For $y\in\F_4^S$ put
+$\mathsf D(y):=\sum_{(i,j)\in S}y_{ij}(W^T\epsilon_i)(\epsilon_j^TV)\in\F_4^{k_0\times k_0}$.
+
+\begin{lemma}\label{lem:F4choice}
+There is $y\in\F_4^S$ with $\det(\mathsf B_0+\mathsf D(y))\ne0$ and
+$\det(\mathsf B_0+\mathsf J+\mathsf D(y))\ne0$.
+\end{lemma}
+
+\begin{proof}
+Treat the $y_{ij}$ as variables. Each term of $\mathsf D$ has rank one and contains one
+variable, so both determinants are affine in each variable. Their homogeneous parts of degree
+$k_0$ both equal $\det\mathsf D(y)$, which is a nonzero polynomial because
+$\mathsf D(\one)=\mathsf J$ is invertible. Hence $f=\det(\mathsf B_0+\mathsf D)
+\det(\mathsf B_0+\mathsf J+\mathsf D)$ is a nonzero polynomial of degree at most $2$ in each
+variable. Such a polynomial has a non-root in $\F_4^S$: write $f=\sum_{e\le2}f_e\,y_1^e$ with
+some $f_e\ne0$, choose (by induction on the number of variables) values of the other variables
+with $f_e\ne0$, and note that a nonzero univariate polynomial of degree at most $2$ has a
+non-root in $\F_4$.
+\end{proof}
+
+Fix such $y$ and set $y_{ij}:=0$ for $(i,j)\in\supp U_0$. For $(i,j)\in\supp U$ let
+$Y_{ij}:=I_2+2\mu_4(y_{ij})+4\one\one^T\in\Z^{2\times2}$, whose entries lie in
+$\{4,5,6,7\}$. Define integer matrices of order $2m$ (coordinates $(i,c)$, $c\in\{1,2\}$)
+\[
+  \widehat X_0:=\sum_{(i,j)\in\supp U_0}\epsilon_i\epsilon_j^T\otimes Y_{ij},\qquad
+  \widehat X_1:=\sum_{(i,j)\in S}\epsilon_i\epsilon_j^T\otimes Y_{ij}.
+\]
+
+\begin{lemma}[$\F_4$-lift]\label{lem:lift}
+$(\widehat X_0,\widehat X_1)$ is an integral signed pair with
+$\widehat X_s\equiv U_s\otimes I_2\pmod2$. Its reduction is rigid with nullity $2k_0$, and
+$\widehat X_\pm=\widehat X_0\pm\widehat X_1$ are nonsingular with $2$-adic Smith lists
+$0^{2m-2k_0}1^{2k_0}$.
+\end{lemma}
+
+\begin{proof}
+The supports lie in disjoint sets of blocks, and $Y_{ij}\equiv I_2$ modulo $2$. The reduction is
+the direct sum of two copies of $(U_0,U_1)$ after reordering coordinates, so it is rigid of
+nullity $2k_0$ by Lemma~\ref{lem:basic}(e), and the columns of $V\otimes I_2$ and $W\otimes
+I_2$ are kernel bases. Let $\iota$ replace each entry $\eta$ of a matrix over $\F_4$ by
+$\mu_4(\eta)$; it is an injective ring homomorphism preserving invertibility. Writing
+$\widehat X_+=U\otimes I_2+2\sum_S\epsilon_i\epsilon_j^T\otimes\mu_4(y_{ij})+4(\ast)$, we get
+\[
+  (W\otimes I_2)^T\bigl(\tfrac12\widehat X_+(V\otimes I_2)\bigr)\equiv
+  \mathsf B_0\otimes I_2+\sum_S(W^T\epsilon_i\epsilon_j^TV)\otimes\mu_4(y_{ij})
+  =\iota(\mathsf B_0+\mathsf D(y)),
+\]
+and, since $\widehat X_-=\widehat X_+-2\sum_S\epsilon_i\epsilon_j^T\otimes Y_{ij}$ with
+$Y_{ij}\equiv I_2$, the corresponding matrix for $\widehat X_-$ is
+$\iota(\mathsf B_0+\mathsf D(y)+\mathsf J)$. Both are invertible, so
+Lemma~\ref{lem:obstruction} shows that $\widehat X_\pm$ are nonsingular with Smith lists in
+$\{0,1\}$; the number of $1$'s is the binary nullity $2k_0$.
+\end{proof}
+
+\subsection{Unit occurrences, buffers and degree reduction}
+
+\begin{lemma}[Integer-safe degree reduction]\label{lem:reduce}
+Let $(X_0,X_1)$ be a square integral signed pair whose entries are $0$ or at least $4$. There
+is a square $0/1$ signed pair $(Y_0,Y_1)$ with disjoint supports and a simple incidence graph
+of minimum degree $2$ and maximum degree $3$, such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $Y_\pm$ is unimodularly equivalent over $\Z$ to $X_\pm\oplus I$, and the doubled matrix
+of $(Y_0,Y_1)$ to that of $(X_0,X_1)$ plus an identity block; hence $2$-adic Smith lists gain
+only zeros, and binary nullity, $\Delta_{\F_2}$ and rigidity are preserved;
+\item binary kernel vectors restrict to the old coordinates bijectively onto the old kernels,
+so binary distances do not decrease;
+\item there is a map from the incidence graph of $(Y_0,Y_1)$ onto that of $(X_0,X_1)$ sending
+closed walks to closed walks of the same sign and no greater length; in particular $\gs$ does
+not decrease;
+\item each old vertex corresponds to a connected \emph{fibre} of size at most $H$, a constant
+depending only on the maximum entry and degree of $(X_0,X_1)$; the fibres partition the
+vertices, and distinct old edges correspond to distinct new edges joining the respective
+fibres;
+\item at least one quarter of the vertices have degree $2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Buffers.} Regard an entry $c$ of $X_s$ at $(i,j)$ as $c$ \emph{unit occurrences} of
+sign $s$. For each occurrence introduce new columns $w,u$ and new rows $\beta,\beta'$, replace
+the occurrence by the entry $1$ of sign $s$ at $(i,w)$, and add the unsigned entries $1$ at
+$(\beta,w),(\beta,u),(\beta',u),(\beta',j)$. Over $\Z$ the new rows say $w+u=0$ and $u+j=0$,
+so $w=j$. Formally, with $\Sigma=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ the
+block on rows $\beta,\beta'$ and columns $w,u$, the new matrix is $\left(\begin{smallmatrix}
+X'&q\\ r&\Sigma\end{smallmatrix}\right)$ where $X'$ is the old matrix without the occurrence,
+$q$ has the entry $\pm1$ at $(i,w)$ and $r$ the entry $1$ at $(\beta',j)$; its Schur complement
+$X'-q\Sigma^{-1}r$ restores the occurrence, and $\Sigma$ is unimodular. The same computation,
+sheet by sheet, applies to the doubled matrix, because the new entries are unsigned.
+
+\emph{Splitting.} While some row has $l\ge4$ entries $a,b,\dots$, replace it by the rows
+$a+b+y$, $y+z$ and $z+(\text{rest})$ with new unsigned columns $y,z$, the old entries keeping
+their signs. Over $\Z$ this forces $y=-(a+b)$, $z=a+b$, and the Schur complement with respect
+to the unimodular block of the two new rows and columns restores the old row. The new rows
+have $3$, $2$ and $l-1$ entries. Then do the transposed operation on columns with more than
+three entries: a column $v$ is replaced by $v_a$ (carrying two of its entries), $v_c$ (carrying
+the rest) and $v_b$, with new unsigned rows $v_a+v_b=0$ and $v_b+v_c=0$, forcing
+$v_a=v_c=v=-v_b$.
+
+After these steps every position is used at most once, every row and column has two or three
+entries, and (a) holds by composing the unimodular equivalences, which are also valid modulo
+$2$. For (b), each new variable is determined by the old ones (copies $w=u=j$, sums $y,z$, and
+copies $v_a,v_b,v_c$ of $v$ up to sign), and each old variable survives as at least one
+coordinate; the left kernel is symmetric.
+
+For (c), map each buffer vertex of an occurrence at $(i,j)$ to $i$, the edge $(\beta',j)$ to the
+old edge $(i,j)$, and the other buffer edges to the point $i$; map all pieces created by
+splitting a vertex, and the new vertices $y,z$ or $v_b$, to that vertex, the old entries keeping
+their edges. The buffer path $i,w,\beta,u,\beta',j$ has inner vertices of degree $2$, and a
+closed walk crosses the edges of such a path with equal parities (each visit to an inner vertex
+uses its two edges an even number of times in total). Hence the image of a closed walk has the
+same sign, and its length is not larger. As the old incidence graph is simple,
+Lemma~\ref{lem:oddwalk} applies there.
+
+For (d), the fibre of an old row consists of its split pieces, the new columns $y,z$ created at
+it, and the four buffer vertices of every occurrence in it; the fibre of an old column consists
+of its split pieces and the rows $v_a+v_b$, $v_b+v_c$. They are connected, and the edge
+$(\beta',\cdot)$ of one occurrence at $(i,j)$ joins the fibres of $i$ and $j$. For~(e), the four
+buffer vertices of each occurrence keep degree $2$. A row with $l$ occurrences is split
+$l-3$ times and a column likewise, each split creating four vertices, so each occurrence
+accounts for at most $4+4+4=12$ new vertices. We may assume that $X_0+X_1$ has no zero row or
+column (otherwise it is singular, and this case never arises below); then every old vertex
+carries at least four occurrences, so there are at most half as many old vertices as
+occurrences. Hence at least $4/12.5>1/4$ of all vertices have degree $2$.
+\end{proof}
+
+\subsection{Cubic completion}
+
+Let
+\[
+  \mathsf T:=\begin{pmatrix}
+  1&1&0&0&0&0\\1&0&1&1&0&0\\0&1&1&0&1&0\\0&1&0&1&0&1\\0&0&1&0&1&1\\0&0&0&1&1&1
+  \end{pmatrix}.
+\]
+Its row and column degrees are $2,3,3,3,3,3$, its incidence graph is connected, $\det\mathsf
+T=5$, and the cofactor of the entry $(1,1)$ equals $4$, so $(\mathsf T^{-1})_{11}=4/5$, which
+lies in $4\Ztwo$. (These values are checked by the script.)
+
+Let $(Y_0,Y_1)$ be as in Lemma~\ref{lem:reduce}, of order $n_2$. Form the direct sum of
+$(Y_0,Y_1)$ and $(Y_0^T,Y_1^T)$. A deficient row $\rho$ of $Y$ (degree $2$) corresponds to a
+deficient column $\rho'$ of $Y^T$, and a deficient column $v$ of $Y$ to a deficient row $v'$ of
+$Y^T$. For each deficient row $\rho$ of $Y$ add a private copy of $\mathsf T$, an unsigned entry
+at $(\rho,\text{first column of the copy})$ and an unsigned entry at
+$(\text{first row of the copy},\rho')$; for each deficient column $v$ of $Y$ do the same with the
+roles of the two summands exchanged (entries at $(v',\text{first column})$ and
+$(\text{first row},v)$). Call the result $(Z_0,Z_1)$.
+
+\begin{lemma}[Cubic completion]\label{lem:cubic}
+$(Z_0,Z_1)$ is a square $0/1$ signed pair with disjoint supports whose incidence graph is
+simple and cubic. Let $g$ be the number of gadgets. Over $\Ztwo$,
+$Z_\pm$ is equivalent to $(Y_\pm\oplus Y_\pm^T+4\mathcal Y_\pm)\oplus\mathsf T^{\oplus g}$ and
+the doubled matrix of $(Z_0,Z_1)$ to $(L_P+4\mathcal Y_L)\oplus\mathsf T^{\oplus2g}$, where
+$L_P$ is the doubled matrix of $(Y_0\oplus Y_0^T,Y_1\oplus Y_1^T)$ and the
+$\mathcal Y$'s are matrices over $\Ztwo$. Binary kernels of $Z_+$ project injectively onto
+those of $Y\oplus Y^T$, and $\gs(Z_0,Z_1)\ge\gs(Y_0,Y_1)$.
+\end{lemma}
+
+\begin{proof}
+Each gadget adds one incidence to a deficient vertex and to its partner, and its first row and
+column receive one incidence each, so all degrees become $3$. Write the matrix as
+$\left(\begin{smallmatrix}\mathsf P&\mathsf Q\\\mathsf R&\mathsf T^{\oplus g}\end{smallmatrix}
+\right)$. Since $\det\mathsf T$ is odd, the Schur complement over $\Ztwo$ is
+$\mathsf P-\mathsf Q(\mathsf T^{\oplus g})^{-1}\mathsf R$, and each gadget contributes
+$-(\mathsf T^{-1})_{11}=-4/5$ at the position (deficient row, partner column). The doubled
+matrix is treated sheet by sheet, since the gadgets are unsigned. Modulo $2$ the Schur
+complement is $\mathsf P$, and gadget variables are determined by the old ones, which gives the
+kernel statement. For $\gs$, identify $Y^T$ with $Y$ by transposition (a row $v'$ of $Y^T$ goes
+to the column $v$ of $Y$, preserving signs) and send every gadget vertex and edge to the
+deficient vertex it serves; closed walks map to closed walks of the same sign and no greater
+length in the simple graph of $Y$.
+\end{proof}
+
+\subsection{Expansion through the integral stages}
+
+\begin{lemma}[Blow-up]\label{lem:blowup}
+Let $G$ be a graph without isolated vertices with $\varphi(G)\ge\varphi$, and let $G^{(2)}$
+replace every vertex $v$ by $v^1,v^2$ and every edge $uv$ by the four edges $u^av^c$. Then
+$\varphi(G^{(2)})\ge\varphi/(1+\varphi)$.
+\end{lemma}
+
+\begin{proof}
+Let $|S|\le|V(G)|$ and $\beta=|\partial S|$. Call $v$ full, split or empty according as
+$2$, $1$ or $0$ of its copies lie in $S$. For split $v$ and each neighbour $u$, each copy $u^a$
+gives a boundary edge to a copy of $v$; so at least $2$ boundary edges meet the copies of $v$, and
+the number of split vertices is at most $\beta$. Each edge of $G$ from the set $F$ of full
+vertices to its complement has at least two of its lifts in $\partial S$, so
+$|\partial_GF|\le\beta/2$; as $2|F|\le|S|\le|V(G)|$, $|F|\le\beta/(2\varphi)$. Thus
+$|S|\le2|F|+\beta\le\beta(1/\varphi+1)$.
+\end{proof}
+
+\begin{lemma}[Connected fibres]\label{lem:fibres}
+Let $G'$ have maximum degree at most $3$ and a partition of $V(G')$ into connected fibres of
+size at most $H$, and let $G$ be a graph on the set of fibres with an injection from $E(G)$ to
+the edges of $G'$ joining the corresponding fibres. If $\varphi(G)\ge\varphi$, then
+$\varphi(G')\ge1/(H((1+3H)/\varphi+1))$.
+\end{lemma}
+
+\begin{proof}
+Let $|S|\le|V(G')|/2$, $\beta=|\partial S|$. A fibre meeting both $S$ and its complement contains
+an edge of $\partial S$, so at most $\beta$ fibres are split. Let $\mathcal F$ be the set of fibres
+contained in $S$. An edge of $G$ leaving $\mathcal F$ maps to an edge of $\partial S$ or to an edge
+at a split fibre, so $|\partial_G\mathcal F|\le(1+3H)\beta$. If $|\mathcal F|\le|V(G)|/2$, then
+$|S|\le H|\mathcal F|+H\beta\le H\beta((1+3H)/\varphi+1)$. Otherwise the complement of
+$\mathcal F$ has fewer than $|V(G)|/2$ fibres and the same boundary, and $S^c$ is contained in
+their union, so $|S|\le|S^c|\le H(1+3H)\beta/\varphi$.
+\end{proof}
+
+\begin{lemma}[Two copies joined by gadgets]\label{lem:twocopies}
+Let $G_1,G_2$ be graphs on $n_1$ vertices each with $\varphi(G_i)\ge\varphi$, and let $G^*$ be
+obtained by adding $g\ge\kappa n_1$ gadgets, each a connected graph on $12$ new vertices
+joined to one vertex $x\in G_1$ and one vertex $x'\in G_2$, every vertex of $G_1\cup G_2$ lying in
+at most one gadget. Then $\varphi(G^*)\ge\min\{\kappa/(7(1+2/\varphi)),\,1/(26/\varphi+12)\}$.
+\end{lemma}
+
+\begin{proof}
+Let $|S|\le|V(G^*)|/2$, $\beta=|\partial S|$. In each $G_i$, either $|S\cap G_i|\le n_1/2$, and
+then $|S\cap G_i|\le\beta/\varphi$ (round down), or $|G_i\setminus S|\le\beta/\varphi$ (round up).
+Call the at most $2\beta/\varphi$ vertices of $G_1\cup G_2$ on the minority side exceptional. If
+the two roundings differ, every gadget whose two attachment vertices are not exceptional
+connects a vertex of $S$ to a vertex outside $S$ through its connected support, hence contains a
+boundary edge; so $g\le\beta+2\beta/\varphi$, and since $|S|\le|V(G^*)|/2\le7n_1$ we get
+$\beta/|S|\ge\kappa/(7(1+2/\varphi))$. If both round down, a gadget meeting $S$ has an exceptional
+attachment vertex or contains a boundary edge, so $|S|\le2\beta/\varphi+12(2\beta/\varphi+\beta)$.
+If both round up, the same bound holds for $S^c$, and $|S|\le|S^c|$.
+\end{proof}
+
+\begin{lemma}[The double cover]\label{lem:doublecover}
+Let $(Z_0,Z_1)$ have a cubic incidence graph $G$ with $\varphi(G)\ge\varphi$, and suppose every
+switching of $(Z_0,Z_1)$ has at least $k$ odd edges. Then the signed double cover $\widetilde G$
+satisfies $\varphi(\widetilde G)\ge\min\{\varphi/3,\ (k/|V(G)|)/(1+6/\varphi)\}$.
+\end{lemma}
+
+\begin{proof}
+Let $S\subseteq V(\widetilde G)$ with $|S|\le|V(G)|$ and $\beta=|\partial S|$. Let $V_i$ be the
+set of $v\in V(G)$ with exactly $i$ lifts in $S$. An edge of $G$ between different classes has at
+least one lift in $\partial S$, and these lifts are distinct. From
+$2|V_2|+|V_1|=|S|\le|V_0|+|V_1|+|V_2|$ we get $|V_2|\le|V_0|$, so $|V_2|\le|V(G)|/2$ and
+$|V_2|\le\beta/\varphi$. Applying expansion to the smaller of $V_1$ and $V_0\cup V_2$ gives
+$\min(|V_1|,|V_0|+|V_2|)\le\beta/\varphi$. If $|V_1|\le\beta/\varphi$, then
+$|S|\le3\beta/\varphi$. Otherwise $|V_0\cup V_2|\le\beta/\varphi$. Switch at the vertices of $V_1$
+whose lift in $S$ is on sheet $1$; this relabels sheets, so afterwards $S$ contains exactly the
+sheet-$0$ lifts over $V_1$. Every odd edge inside $V_1$ now has both lifts in $\partial S$, and at
+most $3\beta/\varphi$ edges meet $V_0\cup V_2$. Hence $k\le\beta/2+3\beta/\varphi$, and
+$|S|\le|V(G)|$ gives $\beta/|S|\ge(k/|V(G)|)/(1+6/\varphi)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{mt:A}}
+
+Take a pair $(U_0,U_1)$ from Proposition~\ref{prop:reduced}, of order $m$, nullity
+$k_0\ge\gamma_\star m$, maximum degree at most $D_\star$, distances at least $\tau_\star m$
+(so there are no zero rows or columns), expansion at least $\varphi_\star$ and
+$\gs\ge c_\star\log m$. All constants below depend only on $D_\star,\gamma_\star,\tau_\star,
+\varphi_\star,c_\star$.
+
+\emph{Step 1.} Lemma~\ref{lem:lift} gives a pair $(\widehat X_0,\widehat X_1)$ of order $2m$
+with entries in $\{0,4,5,6,7\}$ such that $\widehat X_+$ and $\widehat X_-$ have Smith lists
+$0^{2m-2k_0}1^{2k_0}$ and the reduction is rigid of nullity $2k_0$. Its incidence graph is
+the blow-up of that of $U$, so by Lemma~\ref{lem:blowup} its expansion is at least
+$\varphi_1:=\varphi_\star/(1+\varphi_\star)$. The projection $(i,c)\mapsto i$ maps closed walks to closed walks of the same sign, because the sign is
+constant on each block; binary kernel vectors are pairs of old kernel vectors. Hence $\gs$ and
+both distances do not decrease.
+
+\emph{Step 2.} Lemma~\ref{lem:reduce} gives $(Y_0,Y_1)$ of order $n_2=O(m)$, simple with degrees
+$2$ and $3$, Smith lists $0^{n_2-2k_0}1^{2k_0}$ for $Y_\pm$, rigid binary reduction of nullity
+$2k_0$, distances at least $\tau_\star m$, $\gs\ge c_\star\log m$, at least $n_2/2$ vertices of
+degree $2$, and expansion at least $\varphi_2:=1/(H((1+3H)/\varphi_1+1))$ by
+Lemma~\ref{lem:fibres}, where $H$ is bounded in terms of $D_\star$.
+
+\emph{Step 3.} Lemma~\ref{lem:cubic} gives a cubic $0/1$ pair $(Z_0,Z_1)$ of order
+$N=2n_2+6g$, where $g\ge n_2/2$ is the number of deficient vertices of $Y$; in particular
+$4m\le N=O(m)$. Its incidence graph consists of the graphs of $Y$ and $Y^T$, each of expansion
+at least $\varphi_2$, joined by the $g$ gadgets, whose supports are connected; by
+Lemma~\ref{lem:twocopies} with $n_1=2n_2$ and $\kappa=1/4$, its expansion is at least a
+constant $\varphi_3>0$.
+
+\emph{Smith lists of $A_\pm$.} Put $A_s:=Z_s$ and $k:=4k_0$. By Lemma~\ref{lem:cubic},
+$A_\pm$ is equivalent over $\Ztwo$ to $(Y_\pm\oplus Y^T_\pm+4\mathcal Y_\pm)\oplus\mathsf
+T^{\oplus g}$. The matrix $Y_\pm\oplus Y_\pm^T$ is nonsingular with Smith list
+$0^{2n_2-4k_0}1^{4k_0}$, so by Lemma~\ref{lem:fourpert} the same holds after adding
+$4\mathcal Y_\pm$, and $\mathsf T$ is invertible over $\Ztwo$. Hence $A_+$ and $A_-$ are
+nonsingular with Smith lists $0^{N-k}1^k$.
+
+\emph{Rigidity.} Modulo $2$, Lemma~\ref{lem:cubic} gives $\bar A\sim(\bar Y\oplus\bar Y^T)
+\oplus\bar{\mathsf T}^{\oplus g}$ and $\bar L_B\sim\bar L_P\oplus\bar{\mathsf T}^{\oplus2g}$,
+so $\Delta_{\F_2}(A_0,A_1)=\Delta_{\F_2}(Y\oplus Y^T)=2\cdot2k_0=k$ by
+Lemma~\ref{lem:basic}(e), which equals the binary nullity $k$ of $A$: the pair is rigid.
+
+\emph{Smith list of $L_B$.} With $T=\left(\begin{smallmatrix}I&I\\I&-I\end{smallmatrix}\right)$
+we have $TL_BT=\diag(2A_+,2A_-)$ and $T^2=2I$, so $\det L_B=\det A_+\det A_-\ne0$ has
+$2$-adic valuation $2k$, and $4L_B^{-1}=T\diag(2A_+^{-1},2A_-^{-1})T$ has entries in $\Ztwo$
+because the Smith lists of $A_\pm$ lie in $\{0,1\}$. If $L_B=U'\diag(2^{f_i})V'$ is a Smith
+form, then $4L_B^{-1}$ integral forces $f_i\le2$. The number of positive $f_i$ is the binary
+nullity of $L_B$, which equals $2\dim\ker\bar A-\Delta_{\F_2}=2k-k=k$ by
+Lemma~\ref{lem:basic}(a). Since $\sum f_i=2k$, all positive $f_i$ equal $2$: the Smith list of
+$L_B$ is $0^{2N-k}2^k$.
+
+\emph{Consequences.} $\Delta_\Q=\rk_\Q L_B-2\rk_\Q A_+=2N-2N=0$, $\tau_2(A_\pm)=\tau_2(L_B)=k$,
+and $\Delta_{\F_2}=(2N-k)-2(N-k)=k=2\tau_2(A_+)-\tau_2(L_B)$, as also predicted by
+Proposition~\ref{prop:unimodular}. Since $k=4k_0\ge4\gamma_\star m$ and $N=O(m)$, $k\ge c_3N$.
+The binary kernels project injectively, through all steps, to kernels of $U$ and $U^T$, so both
+distances are at least $\tau_\star m=\Omega(N)$.
+
+\emph{Expansion and sign girth.} $G$ is simple, cubic and bipartite, with $\varphi(G)\ge
+\varphi_3$, and it is connected. By Lemma~\ref{lem:switch}, every switching of $(A_0,A_1)$ has at
+least $\Delta_{\F_2}=k$ odd edges, so Lemma~\ref{lem:doublecover} gives
+$\varphi(\widetilde G)\ge\min\{\varphi_3/3,(k/2N)/(1+6/\varphi_3)\}$, a positive constant. Let
+$\varphi_0$ be the smaller of the two expansion constants; the eigenvalue bound is
+Lemma~\ref{lem:cheeger} with $D=3$. Every step maps closed walks to closed walks of the same sign
+and no greater length, ending in the simple graph of $U$, so by Lemma~\ref{lem:oddwalk}
+$\gs(G)\ge\gs(U)\ge c_\star\log m\ge c_1\log N$. Lemma~\ref{lem:gsupper} gives
+$\gs(G)\le c_2\log N$. This completes the proof of Theorem~\ref{mt:A}.\qed
+
+\begin{remark}
+The exponents in Theorem~\ref{mt:A}(iv) are forced by the method: the $\F_4$-lift makes the
+first obstruction to lifting kernel vectors modulo four invertible for both sign evaluations
+simultaneously, which is exactly the statement that $A_+$ and $A_-$ have no Smith factor
+divisible by $4$; the identity $4L_B^{-1}=T\diag(2A_+^{-1},2A_-^{-1})T$ and rigidity then pin
+down the factors of $L_B$. In contrast, the $5\times5$ binary gadget that suffices for degree
+completion modulo $2$ would perturb the integral matrices by entries that are only even; the
+gadget $\mathsf T$ is chosen so that the perturbation is divisible by $4$
+(Lemma~\ref{lem:fourpert}).
+\end{remark}
+
+\section{Residual-chain rank non-uniqueness over free group rings}\label{sec:sofic}
+
+\subsection{Ranks along finite quotients}
+
+Let $K$ be a field and $\Gamma$ a group. For $A\in\mathrm{Mat}_{n\times m}(K[\Gamma])$ and a
+finite-index normal subgroup $N$, $\rk_{\Gamma/N}(A)$ is defined in the introduction through
+right multiplication on row vectors. Let $\gamma\mapsto\gamma^{-1}$ extend to the $K$-linear
+anti-involution $x\mapsto x^*$ of $K[\Gamma]$ and of $K[\Gamma/N]$, and put
+$(A^*)_{ij}:=(A_{ji})^*$. Since $(\sum_ix_iA_{ij})^*=\sum_iA^*_{ji}x_i^*$, the bijection
+$x\mapsto x^*$ of $K[\Gamma/N]^n$ carries $\ker(x\mapsto xA)$ onto $\ker(c\mapsto A^*c)$, where
+$c$ runs over column vectors and $K[\Gamma/N]$ is multiplied from the left. Writing
+$\mathrm{null}_{\Gamma/N}(\mathcal A):=\dim_K\ker(c\mapsto\mathcal Ac)$ for a matrix
+$\mathcal A$ acting on columns, we obtain
+\begin{equation}\label{eq:rankconv}
+  \rk_{\Gamma/N}(A)=n-\frac{\mathrm{null}_{\Gamma/N}(A^*)}{|\Gamma:N|}.
+\end{equation}
+More generally, if $\varrho\colon\Gamma\to B$ is a homomorphism to a finite group and
+$\mathcal A$ acts on columns over $K[B]$ through $\varrho$ (by left multiplication), then $B$ is
+the disjoint union of the right cosets $\varrho(\Gamma)X_0$, each isomorphic to $\varrho(\Gamma)$
+as a left $\varrho(\Gamma)$-set; hence
+\begin{equation}\label{eq:cosets}
+  \frac{\dim_K\ker(\mathcal A\text{ on }K[B]^m)}{|B|}
+  =\frac{\mathrm{null}_{\Gamma/\ker\varrho}(\mathcal A)}{|\Gamma:\ker\varrho|}.
+\end{equation}
+
+\subsection{The fixed matrix}
+
+Fix the label data of Section~\ref{sec:tanner} with $h=16$, $q=2^{32}$ and $\ell=36$, so that
+$d=36(2^{16}-1)=2{,}359{,}260$ and $u=d+1=2{,}359{,}261$; let $J=\supp\theta$ with
+$m_J:=|J|\ge2d+2=2u=4{,}718{,}522$ (Lemma~\ref{lem:weights}), and fix labels $a_*\ne a_0$ in $J$.
+Let $\Lpc,\Rpc\in\F_q^{(m_J-u)\times J}$ have independent rows with $\ker\Lpc=C_L$ and
+$\ker\Rpc=C_R$. Every $m_J-u$ columns of $\Lpc$ (or $\Rpc$) are linearly independent: a
+dependence would be a nonzero codeword vanishing on the other $u$ coordinates, contradicting
+Lemma~\ref{lem:weights}. Let $\Gamma$ be the free group on $\{s_a:a\in J\setminus\{a_0\}\}$,
+of rank $m_J-1$, and put $s_{a_0}:=1$. Define $\mathcal A\in\mathrm{Mat}_{2(m_J-u)\times
+m_J}(\F_q[\Gamma])$ by its columns
+\[
+  \mathcal A_{\cdot,a}:=\begin{pmatrix}\Lpc_{\cdot,a}\\ \Rpc_{\cdot,a}\,s_a\end{pmatrix}
+  \qquad(a\in J),
+\]
+and the matrix in the convention of Conjecture~\ref{conj:JZS} by $\mathfrak A:=\mathcal A^*\in
+\mathrm{Mat}_{m_J\times2(m_J-u)}(\F_q[\Gamma])$, whose row $a$ is
+$(\Lpc_{\cdot,a}^T,\ \Rpc_{\cdot,a}^Ts_a^{-1})$. Fix an $\F_2$-basis $\beta_1,\dots,\beta_{32}$ of
+$\F_q$ and let $\nu(c)\in\F_2^{32\times32}$ be defined by $\beta_ic=\sum_j\nu(c)_{ij}\beta_j$.
+The binary matrix $\mathfrak B\in\mathrm{Mat}_{32m_J\times64(m_J-u)}(\F_2[\Gamma])$ replaces
+every scalar $c$ of $\mathfrak A$ by $\nu(c)$, leaving group elements unchanged. Writing
+$x=\sum_ix_i\beta_i$ with $x_i\in\F_2[\Gamma/N]$ identifies $\F_q[\Gamma/N]$ with
+$\F_2[\Gamma/N]^{32}$ and right multiplication by $\mathfrak A$ with right multiplication by
+$\mathfrak B$. Hence, by~\eqref{eq:rankconv},
+\begin{equation}\label{eq:binrank}
+  \rk_{\Gamma/N}(\mathfrak B)=32\,m_J-32\,\frac{\mathrm{null}_{\Gamma/N}(\mathcal A)}{|\Gamma:N|},
+\end{equation}
+where $\mathrm{null}$ is the $\F_q$-dimension. The matrix $\mathfrak B$ depends only on the
+label data; it does not depend on any of the parameters $r_j,\zeta_j$ chosen below.
+
+\begin{lemma}[Kernels are Tanner codes]\label{lem:kernelTanner}
+Let $\varrho\colon\Gamma\to B$ be a homomorphism to a finite group and $g_a:=\varrho(s_a)$, so
+$g_{a_0}=1$. The kernel of $\mathcal A$ on $\F_q[B]^J$ is isomorphic to the Tanner code of the
+bipartite graph with left and right vertex sets $B$ and edges $(X,a)$ from $X$ to $g_aX$, with
+local codes $C_L$ at left and $C_R$ at right vertices.
+\end{lemma}
+
+\begin{proof}
+Write $c_a=\sum_Xc(X,a)X$. The top rows of $\mathcal Ac=0$ say
+$\sum_a\Lpc_{\cdot,a}c(X,a)=0$ for every $X$, that is, $(c(X,a))_a\in C_L$. Since
+$s_ac_a=\sum_Xc(X,a)g_aX$, the bottom rows say $(c(g_a^{-1}Y,a))_a\in C_R$ for every $Y$.
+\end{proof}
+
+\subsection{Interpolation with auxiliary columns}
+
+\begin{lemma}[Auxiliary interpolation]\label{lem:interp}
+Let $\beta_1,\dots,\beta_\kappa,\gamma_1,\dots,\gamma_\kappa$ be $2\kappa$ distinct elements
+of a field of characteristic two. For vectors $\omega_1,\dots,\omega_\kappa$ and
+$\omega'_1,\dots,\omega'_\kappa$ in $\Fbar^2$, let $\mathrm{Det}(\omega;\omega')$ be the
+$2\kappa\times2\kappa$ interpolation determinant of the points $(\beta_l,\omega_l)$ followed by
+the points $(\gamma_l,\omega'_l)$. As $\omega'$ ranges over
+$\{(1,0)^T,(0,1)^T\}^\kappa$, the multilinear forms $\omega\mapsto\mathrm{Det}(\omega;\omega')$
+form a basis of the $2^\kappa$-dimensional space of multilinear forms in
+$\omega_1,\dots,\omega_\kappa$.
+\end{lemma}
+
+\begin{proof}
+For $\kappa=0$ the determinant is $1$. Let $V_\beta=(\beta_l^p)_{p,l}$ and
+$V_\gamma=(\gamma_l^p)_{p,l}$ ($0\le p<\kappa$), and $\mathsf P:=V_\beta^{-1}V_\gamma$. The
+interpolation matrix has the rows of the two coordinates for each power $p$; multiplying the
+rows of each coordinate by $V_\beta^{-1}$ (which multiplies the determinant by the nonzero
+scalar $\det V_\beta^{-2}$) turns the column of $(\beta_l,\omega_l)$ into the vector with
+$\omega_l$ in the two rows indexed by $l$, and the column of $(\gamma_l,\omega'_l)$ into the
+vector with entries $\mathsf P_{l'l}(\omega'_l)_\sigma$ in the row $(\sigma,l')$. Here
+$\mathsf P_{l'l}=\ell_{l'}(\gamma_l)$ for the Lagrange basis $\ell_{l'}$ of the nodes $\beta$.
+
+Let $S\subseteq\{1,\dots,\kappa\}$ and consider the coefficient of
+$\prod_{l\in S}(\omega_l)_2\prod_{l\notin S}(\omega_l)_1$. Setting $\omega_l=(0,1)^T$ for
+$l\in S$ and $(1,0)^T$ otherwise, Laplace expansion along the old columns leaves the rows
+$(1,l')$ with $l'\in S$ and $(2,l')$ with $l'\notin S$. If $\omega'_l=(1,0)^T$ for $l$ in a set
+$U$ and $(0,1)^T$ otherwise, the remaining matrix is block diagonal with blocks
+$\mathsf P[S,U]$ and $\mathsf P[S^c,U^c]$; so the coefficient vanishes unless $|S|=|U|$, and
+then equals $\det\mathsf P[S,U]\det\mathsf P[S^c,U^c]$ (no signs occur in characteristic
+two).
+
+By the complementary minor identity of Jacobi (in characteristic two),
+$\det\mathsf P[S^c,U^c]=\det\mathsf P\cdot\det(\mathsf P^{-1})[U,S]$. Moreover
+$\mathsf P_{l'l}=x_{l'}y_l/(\gamma_l-\beta_{l'})$ with
+$x_{l'}=\prod_{l''\ne l'}(\beta_{l'}-\beta_{l''})^{-1}$ and
+$y_l=\prod_{l''}(\gamma_l-\beta_{l''})$, and symmetrically $\mathsf P^{-1}=V_\gamma^{-1}V_\beta$
+has entries $x'_ly'_{l'}/(\beta_{l'}-\gamma_l)$. Since $-1=1$, $\mathsf P^{-1}=\mathsf D_1
+\mathsf P^T\mathsf D_2$ for invertible diagonal matrices $\mathsf D_1,\mathsf D_2$. Hence
+$\det(\mathsf P^{-1})[U,S]=\delta_U\delta'_S\det\mathsf P[S,U]$ with nonzero scalars, and the
+coefficient equals $\det\mathsf P\cdot\delta_U\delta'_S(\det\mathsf P[S,U])^2$. For fixed
+$j=|S|=|U|$ the coefficient matrix is therefore a nonzero rescaling of rows and columns of the
+entrywise square of the $j$-th compound matrix $\Lambda^j\mathsf P$, which is invertible with
+inverse $\Lambda^j(\mathsf P^{-1})$ by the Cauchy--Binet formula; entrywise squaring is a ring
+homomorphism and preserves invertibility. The full coefficient matrix is block diagonal by
+$|S|=|U|$ with invertible blocks.
+\end{proof}
+
+\subsection{Enlarging a product of fields without cumulative loss}
+
+For a finite sequence of integers $2h<r_1<r_2<\dots<r_s$ and elements $\zeta_j\in
+\F_{2^{r_j}}$ of degree $r_j$, let
+$B_s:=\prod_{j=1}^s\GL_2(\F_{2^{r_j}})$, $b_s:=\sum_jr_j$, and let $\cC^{(s)}$ be the Tanner
+code (with $\ell=36$) of the bipartite graph with vertex sets $B_s$ and edges $(X,a)$ from
+$X=(X_1,\dots,X_s)$ to $(M_a(\zeta_1)X_1,\dots,M_a(\zeta_s)X_s)$. The empty product ($s=0$) is
+the trivial group.
+
+\begin{lemma}[Zero counting]\label{lem:zeros}
+A nonzero polynomial over $\Fbar$ in four variables of total degree at most $D$ has at most
+$DQ^3$ zeros in $\F_Q^4$.
+\end{lemma}
+
+\begin{proof}
+For one variable this is the root bound. In general write $f=\sum_{e\le e_0}f_ey_4^e$ with
+$f_{e_0}\ne0$, $\deg f_{e_0}\le D-e_0$. Zeros with $f_{e_0}(y_1,y_2,y_3)=0$ number at most
+$(D-e_0)Q^2\cdot Q$ by induction, and the others at most $Q^3e_0$.
+\end{proof}
+
+\begin{proposition}[No cumulative loss]\label{prop:stage}
+Suppose $r_1,\zeta_1,\dots,r_s,\zeta_s$ are given \textup{(}$s\ge0$\textup{)}. Let $r>\max(r_s,
+b_s+2h,41)$ be such that $Q=2^r\ge2^{41}(1+\mathsf D_s)$ with
+$\mathsf D_s:=4|B_s|(2^{b_s}-1)$, and let $\zeta\in\F_Q$ be as in Theorem~\ref{thm:dimension}
+for $(A_{a_*},H_{a_*})$. With $r_{s+1}=r$ and $\zeta_{s+1}=\zeta$,
+\[
+  \dim_{\F_q}\pi_*(\cC^{(s+1)})\ge2^{-41}|B_{s+1}|.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $B=B_s$, $b=b_s$, $G=\GL_2(\F_Q)$, and denote elements of $B_{s+1}=B\times G$ by $(Y,X)$
+with $Y=(Y_1,\dots,Y_s)$. As in Lemma~\ref{lem:tannerdim} we may work over $\Fbar$.
+
+\emph{Codewords.} Consider marked lists whose points are of the form
+$(\zeta_j^{2^i},Y_j^{[2^i]}v)$ with $j\le s$, $i<r_j$, or $(\zeta^{2^i},X^{[2^i]}v)$ with
+$i<r$, for constant vectors $v\in\Fbar^2$, all nodes in a list being distinct; nodes of
+different factors are distinct because their degrees $r_j$ differ. Along an edge of label $a$
+the vector of such a point is multiplied by $M_a$ evaluated at its node, since $M_a$ is binary.
+Exactly as in Lemma~\ref{lem:codewords}, Lemma~\ref{lem:det23} shows that every product of $36$
+interpolation determinants $D_{\Pi,a}$ of such lists lies in $\cC^{(s+1)}\otimes\Fbar$; the
+empty list, with $D_{\varnothing,a}=A_a$, is allowed. At the label $a_*$,
+$D_{\Pi,a_*}=A_{a_*}\det(r_p(\nu_l)H_{a_*}(\nu_l)\omega_l)$ by Lemma~\ref{lem:det23}(a); the
+matrices $H_{a_*}(\nu)$ are invertible because $\det H_{a_*}=P_L$ has roots of degree $2h$.
+
+\emph{Four old determinants.} Fix a position $(p,c)\in\{1,2\}^2$ and a set $\Sigma$ of
+$\kappa\le b$ pairs $(j,i)$, $j\le s$, $i<r_j$. Use the list of the points
+$(\zeta_j^{2^i},Y_j^{[2^i]}\epsilon_c)$, $(j,i)\in\Sigma$, followed by the $\kappa$ auxiliary
+points $(\zeta^{2^i},X^{[2^i]}v'_i)$, $i<\kappa$, which exist since $\kappa\le b<r$. At $X=I$
+the transformed auxiliary vectors $H_{a_*}(\zeta^{2^i})v'_i$ can be made equal to any unit
+vectors by the choice of $v'_i$. By Lemma~\ref{lem:interp}, the span of these determinants at
+$X=I$ consists of all multilinear forms in the vectors
+$H_{a_*}(\zeta_j^{2^i})Y_j^{[2^i]}\epsilon_c$, hence of all multilinear forms in the columns
+$Y_j^{[2^i]}\epsilon_c$; in particular it contains $\prod_{(j,i)\in\Sigma}(Y_j)_{pc}^{2^i}$.
+Taking one such determinant for each of the four positions and choosing the sets $\Sigma$
+according to binary expansions of exponents, the products of four determinants span, at $X=I$,
+all monomials $\prod_j\prod_{p,c}(Y_j)_{pc}^{e_{j,pc}}$ with $0\le e_{j,pc}<2^{r_j}$. These span
+all functions on $\prod_j\F_{2^{r_j}}^{2\times2}$, hence all functions on $B$. Choose $|B|$
+such fourfold products $\Psi_1,\dots,\Psi_{|B|}$ whose evaluation matrix
+$(\Psi_\mu(Y,I))_{\mu,Y\in B}$ is invertible.
+
+\emph{Good new matrices.} Each $\Psi_\mu$ is a polynomial in the four entries of $X$ of total
+degree at most $4(2^b-1)$, because each determinant is multilinear in its auxiliary columns and
+the column of index $i<\kappa\le b$ has entries linear in the $(X)_{pc}^{2^i}$. Hence
+$\mathcal E(X):=\det(\Psi_\mu(Y,X))_{\mu,Y\in B}$ is a polynomial of total degree at most
+$\mathsf D_s$, nonzero since $\mathcal E(I)\ne0$. By Lemma~\ref{lem:zeros}, the set
+$G'=\{X\in G:\mathcal E(X)\ne0\}$ misses at most $\mathsf D_sQ^3$ elements of $G$.
+
+\emph{New determinants.} The products of $32$ determinants of lists $\Pi_T(x_1)$ (sixteen of
+them) and $\Pi_T(x_2)$ (sixteen), $X=(x_1|x_2)$, span on $G$ a space of dimension at least
+$Q^4/2^{40}-Q^3$, by the proof of Lemma~\ref{lem:tannerdim}; on $G'$ at least
+$Q^4/2^{40}-(1+\mathsf D_s)Q^3\ge Q^4/2^{41}$. Let $\Phi_1,\dots,\Phi_\Lambda$ be functions of
+this form, independent on $G'$, with $\Lambda\ge Q^4/2^{41}$.
+
+\emph{Independence.} The functions $\Psi_\mu\Phi_\nu$ are linearly independent on
+$B\times G'$. Indeed, suppose that
+\[
+  \sum_{\mu,\nu}c_{\mu\nu}\Psi_\mu(Y,X)\Phi_\nu(X)=0\qquad\text{for all }(Y,X)\in B\times G'.
+\]
+For each $X\in G'$ the matrix $(\Psi_\mu(Y,X))_{\mu,Y}$ is invertible, so
+$\sum_\nu c_{\mu\nu}\Phi_\nu(X)=0$ for every $\mu$; since the $\Phi_\nu$ are independent on
+$G'$, all $c_{\mu\nu}$ vanish. Therefore
+\[
+  \dim\pi_*(\cC^{(s+1)})\ge|B|\,Q^4/2^{41}\ge2^{-41}|B|\,|G|=2^{-41}|B_{s+1}|.
+\]
+\end{proof}
+
+The essential feature is that the constant $2^{-41}$ is the same at every stage: the old
+factors enter only through the exceptional set of $X$, whose relative size $\mathsf D_s/Q$ is
+made small by the choice of $r$, and no lower bound from the previous stage is multiplied into
+the new one.
+
+\subsection{The first chain}
+
+Choose integers $2h<r_1<r_2<\cdots$ and elements $\zeta_s\in\F_{2^{r_s}}$ recursively: given
+$r_1,\zeta_1,\dots,r_{s-1},\zeta_{s-1}$, let $r_s$ and $\zeta_s$ be as in
+Proposition~\ref{prop:stage} (applied with $s-1$ in place of $s$; this is possible because
+the conditions on $r_s$ are lower bounds and Theorem~\ref{thm:dimension} applies to every
+$r_s\ge30$). For $s\ge0$ let $\varphi_s\colon\Gamma\to B_s$ be the homomorphism with
+\[
+  \varphi_s(s_a)=\bigl(g_a(\zeta_1),\dots,g_a(\zeta_s)\bigr),\qquad
+  g_a(\nu):=M_{a_0}(\nu)^{-1}M_a(\nu)\qquad(a\in J\setminus\{a_0\}),
+\]
+which is well defined because $\Gamma$ is free on the $s_a$; note that the formula also holds
+for $a=a_0$, as $g_{a_0}=I$ and $s_{a_0}=1$. Put $N_s:=\ker\varphi_s$, a normal subgroup of
+index $|\varphi_s(\Gamma)|\le|B_s|$.
+
+\begin{lemma}[Faithfulness in the limit]\label{lem:faithful}
+$N_0=\Gamma\supseteq N_1\supseteq N_2\supseteq\cdots$ and $\bigcap_sN_s=\{1\}$. More
+precisely, if $w\in\Gamma$ is a nontrivial reduced word of length $n$ in the generators
+$s_a^{\pm1}$, then $\varphi_s(w)\ne1$ whenever $r_s>2nh$.
+\end{lemma}
+
+\begin{proof}
+The homomorphism $\varphi_s$ is the composition of $\varphi_{s+1}$ with the projection
+$B_{s+1}\to B_s$ forgetting the last factor, so $N_{s+1}\subseteq N_s$. Let
+$w=s_{a_1}^{\epsilon_1}\cdots s_{a_n}^{\epsilon_n}$ be reduced, $n\ge1$, and fix $\nu=\zeta_s$.
+Write each $g_a^{+1}$ as the two factors $M_{a_0}^{-1}M_a$ and each $g_a^{-1}$ as the two
+factors $M_a^{-1}M_{a_0}$, evaluated at $\nu$. Then the last component of $\varphi_s(w)$ is a
+product of $2n$ factors whose exponents alternate $-1,+1,-1,+1,\dots$, and whose labels are
+consecutively distinct except at junctions $g_{a_l}^{-1}g_{a_{l+1}}^{+1}$, where the adjacent
+factors $M_{a_0}M_{a_0}^{-1}$ cancel. Indeed, inside each pair the labels are $a_0$ and
+$a_l\ne a_0$; at a junction $g_{a_l}^{+1}g_{a_{l+1}}^{\pm1}$ the adjacent labels are $a_l$ and
+$a_0$, or $a_l$ and $a_{l+1}$ with $\epsilon_{l+1}=-1$, which differ since $w$ is reduced; at a
+junction $g_{a_l}^{-1}g_{a_{l+1}}^{-1}$ they are $a_0$ and $a_{l+1}$. Cancelling the pairs
+$M_{a_0}M_{a_0}^{-1}$ at the junctions $g_{a_l}^{-1}g_{a_{l+1}}^{+1}$ leaves the adjacent
+factors $M_{a_l}^{-1}M_{a_{l+1}}$, with $a_l\ne a_{l+1}$ because $w$ is reduced, and keeps
+the alternation of exponents. At most $n-1$ cancellations occur, so we obtain an alternating
+product of between $2$ and $2n$ factors with consecutively distinct labels in $J$. By
+Lemma~\ref{lem:nonscalar}, it is not scalar if $2nh<r_s$; in particular $\varphi_s(w)\ne1$.
+Since $r_s\to\infty$, every $w\ne1$ lies outside $N_s$ for all large $s$.
+\end{proof}
+
+\begin{lemma}[Lower bound along the first chain]\label{lem:chain1}
+For every $s\ge1$, $\mathrm{null}_{\Gamma/N_s}(\mathcal A)\ge2^{-41}|\Gamma:N_s|$, hence
+$\rk_{\Gamma/N_s}(\mathfrak B)\le32\,|J|-32\cdot2^{-41}=32\,|J|-2^{-36}$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:cosets} with $\varrho=\varphi_s$, the normalized nullity equals $|B_s|^{-1}$
+times the dimension of the kernel of $\mathcal A$ on $\F_q[B_s]^J$. By
+Lemma~\ref{lem:kernelTanner} this kernel
+is the Tanner code with edges from $X$ to $g_aX$, where $g_a=(g_a(\zeta_1),\dots,
+g_a(\zeta_s))$. Renaming every right vertex $Y$ as $M_{a_0}Y$ (componentwise) turns it into
+the Tanner code $\cC^{(s)}$ with edges from $X$ to $M_aX$: both are defined by the same
+conditions on the same coordinates $(X,a)$, because $g_a^{-1}M_{a_0}^{-1}Y=M_a^{-1}Y$. Hence
+the kernel has dimension at least $\dim\pi_*(\cC^{(s)})\ge2^{-41}|B_s|$ by
+Proposition~\ref{prop:stage}. The rank bound follows from~\eqref{eq:binrank}.
+\end{proof}
+
+\subsection{The second chain: a cyclic decoration}
+
+Fix $T\subseteq J\setminus\{a_0\}$ with $|T|=u$ (possible as $|J|\ge2u$). Since every $|J|-u$
+columns of $\Rpc$ are independent and $u\le|J|-u$, the columns of $\Rpc$ indexed by $T$ are
+independent, so there is a set $I_R$ of $u$ rows with $\Rpc[I_R,T]$ invertible. Likewise
+$\Lpc[\cdot,J\setminus T]$ is an invertible matrix of order $|J|-u$.
+
+\begin{lemma}[Cyclic decoration]\label{lem:cyclic}
+Let $\varrho\colon\Gamma\to B$ be a homomorphism to a finite group, $j\ge0$, $C_{2^j}=\langle
+z\rangle$ cyclic of order $2^j$, and $\psi\colon\Gamma\to B\times C_{2^j}$ the homomorphism with
+$\psi(s_a)=(\varrho(s_a),z^{t_a})$, $t_a:=1$ if $a\in T$ and $t_a:=0$ otherwise. Then
+\[
+  \dim_{\F_q}\ker\bigl(\mathcal A\text{ on }\F_q[B\times C_{2^j}]^J\bigr)\le u\,|B|,\qquad
+  \text{hence}\qquad\frac{\mathrm{null}_{\Gamma/\ker\psi}(\mathcal A)}{|\Gamma:\ker\psi|}\le
+  \frac u{2^j}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $n_B:=|B|$, $g_a:=\varrho(s_a)$ and $R:=\F_q[C_{2^j}]=\F_q[z]/(z^{2^j}-1)$. Since
+$z^{2^j}-1=(z+1)^{2^j}$ in characteristic two, $R=\F_q[Y]/(Y^{2^j})$ with $Y=z+1$. The group
+algebra $\F_q[B\times C_{2^j}]$ is a free $R$-module with basis $B$, and since $z$ is central,
+left multiplication by $(g,z^t)$ is $R$-linear, mapping $X$ to $z^tgX$. Thus $\mathcal A$ acts
+on $R^{B\times J}$ through a matrix $\mathbb M(z)$ over $\F_q[z]$: the top row $(\rho,X)$ has
+entry $\Lpc[\rho,a]$ in the column $(X,a)$, and the bottom row $(\rho,Y)$ has entry
+$\Rpc[\rho,a]z^{t_a}$ in the column $(g_a^{-1}Y,a)$.
+
+Let $\mathbb S(z)$ be the square submatrix of order $n:=|J|n_B$ formed by all top rows and the
+bottom rows $(\rho,Y)$ with $\rho\in I_R$. Its kernel on $R^n$ contains that of $\mathbb M$.
+Only the $un_B$ chosen bottom rows involve $z$, each to degree at most one, and the $z$-linear
+entries are exactly those in the columns $(X,a)$ with $a\in T$. By multilinearity in the rows,
+the coefficient of $z^{un_B}$ in $\det\mathbb S$ is the determinant of the matrix whose top
+rows are those of $\mathbb S$ and whose bottom rows keep only their entries in columns with
+$a\in T$. This matrix is block triangular with respect to the column partition $a\notin T$,
+$a\in T$: the first diagonal block is the direct sum of $n_B$ copies of $\Lpc[\cdot,J\setminus
+T]$, and after renaming the column $(X,a)$, $a\in T$, as $(g_aX,a)$ the second is the direct
+sum of $n_B$ copies of $\Rpc[I_R,T]$. Hence $\det\mathbb S$ is a polynomial in $z$ of degree
+exactly $un_B$, with leading coefficient $\bigl(\det\Lpc[\cdot,J\setminus T]\det\Rpc[I_R,T]
+\bigr)^{n_B}\ne0$.
+
+Regard $\mathbb S$ as a matrix over the discrete valuation ring $\mathcal O=\F_q[[Y]]$. The
+proof of the Smith normal form over $\Ztwo$ in Section~\ref{sec:prelim} works verbatim over
+$\mathcal O$, so $\mathbb S=U\diag(Y^{e_1},\dots,Y^{e_n})V$ with $U,V\in\GL_n(\mathcal O)$ and
+$\sum_ie_i=\ord_Y\det\mathbb S$. Reducing modulo $Y^{2^j}$, the kernel of $\mathbb S$ on
+$R^n=(\mathcal O/Y^{2^j})^n$ is isomorphic to that of the diagonal matrix, which has
+$\F_q$-dimension $\sum_i\min(e_i,2^j)\le\ord_Y\det\mathbb S$. As a nonzero polynomial of
+degree $un_B$ in $z$, $\det\mathbb S$ is a nonzero polynomial of degree $un_B$ in $Y$, so
+$\ord_Y\det\mathbb S\le un_B$. The normalized statement follows from~\eqref{eq:cosets} with
+$\varrho=\psi$.
+\end{proof}
+
+With $r_s,\zeta_s,\varphi_s$ as in the first chain, let $\psi_j\colon\Gamma\to B_j\times
+C_{2^j}$ be the homomorphism of Lemma~\ref{lem:cyclic} for $\varrho=\varphi_j$, and
+$N'_j:=\ker\psi_j$. Composing $\psi_{j+1}$ with the projection $B_{j+1}\times C_{2^{j+1}}\to
+B_j\times C_{2^j}$ (forget the last matrix factor, reduce the cyclic coordinate) gives $\psi_j$,
+so $N'_{j+1}\subseteq N'_j$; and $N'_j\subseteq N_j$, so $\bigcap_jN'_j=\{1\}$ by
+Lemma~\ref{lem:faithful}. By Lemma~\ref{lem:cyclic} and~\eqref{eq:binrank},
+\begin{equation}\label{eq:chain2}
+  32\,|J|\ \ge\ \rk_{\Gamma/N'_j}(\mathfrak B)\ \ge\ 32\,|J|-\frac{32u}{2^j}.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{mt:B} and Corollary~\ref{cor:JZS}}
+
+Both $(N_s)$ and $(N'_j)$ are descending sequences of finite-index normal subgroups of
+$\Gamma$ with trivial intersection. Since $\Gamma$ is infinite and each term has finite index,
+neither sequence is eventually constant (an eventually constant sequence would have a term of
+finite index as its intersection). Deleting repeated terms therefore produces strictly
+descending chains $\Gamma=N_0>N_{i_1}>N_{i_2}>\cdots$ and $\Gamma=N'_0>N'_{j_1}>\cdots$, still
+with trivial intersection. By~\eqref{eq:chain2} the ranks along the second chain converge to
+$32|J|$, the number of rows of $\mathfrak B$. Along the first chain the ranks lie in
+$[0,\,32|J|-2^{-36}]$ by Lemma~\ref{lem:chain1}; passing to a further subsequence of the first
+chain (again a strictly descending chain with trivial intersection) we may assume that they
+converge, and the limit is at most $32|J|-2^{-36}$. This proves Theorem~\ref{mt:B}. In fact
+the comparison is effective: $u<2^{22}$ gives $32u/2^j<32\cdot2^{-41}$ for every $j\ge63$, so
+\[
+  \rk_{\Gamma/N'_j}(\mathfrak B)>\rk_{\Gamma/N_s}(\mathfrak B)\qquad\text{for all }j\ge63
+  \text{ and all }s\ge1,
+\]
+while $2^{21}<u$ shows that $j=63$ is the least index for which the bound~\eqref{eq:chain2}
+alone gives this.
+
+For Corollary~\ref{cor:JZS}: if statement~(2) of Conjecture~\ref{conj:JZS} held for
+$K=\F_2$ and $\Gamma$, the two limits in Theorem~\ref{mt:B} would coincide. Free groups are
+locally indicable (every nontrivial finitely generated subgroup is free of positive rank and
+maps onto $\Z$), and statement~(3) asserts in particular that the limit along every chain
+equals the single number $\rk_{\F_2[\Gamma]}(\mathfrak B)$, which again would force the two
+limits to coincide.\qed
+
+\begin{remark}
+The matrix $\mathfrak B$ has every entry equal to $0$, $1$ or some $s_a^{-1}$, and the
+construction is uniform: the rank gap is produced by $36=4+32$ determinant factors at every
+stage, four of them carrying all previous factors through auxiliary columns and $32$ of them
+producing the new contribution $2^{-41}$. Every quotient $\Gamma/N_s$ embeds in a finite
+product of groups $\GL_2(\F_{2^{r}})$, and every quotient $\Gamma/N'_j$ in such a product times
+a cyclic $2$-group.
+\end{remark}
+
+\begin{remark}[Relation to the pro-$p$ approximation theorem]\label{rem:prop}
+Theorem~\ref{mt:B} is consistent with the positive result~\cite[Theorem~8.1]{JZS}. There
+$\Gamma$ is a finitely generated subgroup of a free-by-$\Z_p$ pro-$p$ group $G$, and the chain
+consists of the subgroups $H_i=\Gamma\cap U_i$ for a chain of open normal subgroups $U_i$ of
+$G$ with trivial intersection; every quotient $\Gamma/H_i\cong\Gamma U_i/U_i$ is therefore a
+finite $p$-group. For $p=2$, no quotient $\Gamma/N_s$ or $\Gamma/N'_s$ with $s\ge2$ is a
+$2$-group. Indeed, let $Q=2^r$. If $g\in\GL_2(\F_Q)$ has order $2^e$, then
+$(g-I)^{2^e}=g^{2^e}-I=0$ in characteristic two, so $g-I$ is nilpotent, hence $(g-I)^2=0$ by
+the Cayley--Hamilton theorem, that is, $g^2=I$. Thus every $2$-subgroup of $\GL_2(\F_Q)$ has
+exponent at most $2$ and is therefore abelian. Now let $a\ne b$ be labels in
+$J\setminus\{a_0\}$. The commutator $w=s_as_bs_a^{-1}s_b^{-1}$ is a reduced word of length
+$4$, so the proof of Lemma~\ref{lem:faithful} shows that the last component of
+$\varphi_s(w)$ is not scalar whenever $r_s>8h=128$. This holds for every $s\ge2$: by
+Proposition~\ref{prop:stage} we have $r_1\ge42$ and
+\[
+  2^{r_2}\ \ge\ 2^{41}(1+\mathsf D_1)\ >\ 2^{41}|B_1|\ >\ 2^{41+3r_1}\ \ge\ 2^{167},
+\]
+using $|\GL_2(\F_Q)|>Q^3$ for $Q\ge4$, and $r_s\ge r_2$. Hence the image of $\Gamma$ in the last
+factor $\GL_2(\F_{2^{r_s}})$ of $B_s$ is nonabelian. It is a quotient of $\Gamma/N_s$, which
+is therefore not a $2$-group, and neither is $\Gamma/N'_s$, which maps onto $\Gamma/N_s$
+because $N'_s\subseteq N_s$. So no tail of either chain in Theorem~\ref{mt:B} has
+$2$-group quotients. In this sense the two results are complementary: chain independence
+can fail once the quotients are arbitrary finite groups.
+\end{remark}
+
+\subsection{Nested chains versus residual sequences}\label{subsec:nested}
+
+Call a sequence $(N_i)$ of finite-index normal subgroups of $\Gamma$ \emph{residual} if every
+$\gamma\ne1$ lies in only finitely many $N_i$; equivalently, the marked quotients $\Gamma/N_i$
+converge to $\Gamma$ in the space of marked groups. (Such sequences are the residually finite
+instances of sofic approximations~\cite{ElekSzabo05}.) A descending chain with trivial
+intersection is residual, but a residual sequence need not be nested, nor contain a nested
+subsequence. Conjecture~\ref{conj:JZS} concerns descending chains only, and for three reasons
+a statement about nested chains is strictly stronger than the corresponding statement about
+residual sequences.
+
+\emph{Interleaving.} If $(N_i)$ and $(N'_i)$ are residual, so is the interleaved sequence
+$N_1,N'_1,N_2,N'_2,\dots$. Hence for residual sequences ``the limit is independent of the
+sequence'' is equivalent to ``the normalized ranks converge along every residual sequence'',
+and a non-uniqueness statement for residual sequences is nothing more than a non-convergence
+statement. Two descending chains cannot in general be interleaved into a descending chain, so
+for chains statement~(2) of Conjecture~\ref{conj:JZS} is a genuinely separate assertion, and
+Theorem~\ref{mt:B} refutes it without deciding statement~(1).
+
+\emph{Compatibility of all quotients.} In a chain every quotient $\Gamma/N_{i+1}$ maps onto
+$\Gamma/N_i$, and an element trivial in a later quotient is trivial in all earlier ones. A
+residual sequence allows each quotient to be chosen afresh, for instance as a quotient
+optimized for one finite group of large girth, or as two quotients differing by a central
+kernel of order two whose rank functions are compared separately; constructions of this kind
+produce different subsequential limits along two residual sequences but say nothing about
+chains. For chains the quotient at each stage must contain all earlier stages. In our first
+chain $B_{s+1}=B_s\times\GL_2(\F_{2^{r_{s+1}}})$ contains every previous factor, and the
+lower bound must hold uniformly for these growing products.
+
+\emph{No cumulative loss.} A direct product of two Tanner codes, or a stage-by-stage tensor
+argument, gives lower bounds that multiply: if each new factor contributes a normalized
+dimension $\delta<1$, a product of $s$ factors gives only $\delta^s\to0$, and adding
+determinant factors at each stage would change the matrix. Proposition~\ref{prop:stage}
+avoids both problems: with a fixed number $36$ of determinant factors, four determinants with
+auxiliary columns realize \emph{every} function on the old product $B_s$ (normalized
+dimension one), and the remaining $32$ contribute the factor $2^{-41}$ of the newest stage.
+This is what keeps the same matrix $\mathfrak B$ and the same constant $2^{-41}$ along an
+entire nested chain.
+
+\section{The verification script}\label{sec:verification}
+
+The accompanying script \texttt{verify.py} uses only the Python standard library and exact
+arithmetic: integers, \texttt{fractions.Fraction}, finite fields $\F_{2^m}$ built from integer
+bit vectors, linear algebra over $\F_2$ on bit vectors, and $2$-adic elimination over
+$\Z/2^K$. Before any check runs, it parses its own source and aborts on any floating-point
+or complex literal, the true-division operator, a negative exponent, a call of
+\texttt{float}, \texttt{complex}, \texttt{round} or \texttt{pow}, a reference to floating-point
+modules, or a floating-point format specification; planted negative controls confirm that
+this audit is not vacuous. The command \texttt{python3 -B -W error verify.py} runs $186$
+checks in about one second and exits with status $0$ exactly when all of them pass. The
+checks are grouped as follows.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Constants.} $q/4-2(2^{16}-1)=1{,}073{,}610{,}754$; $4d+2=8{,}388{,}482$ and
+$9{,}437{,}042$ for $\ell=32,36$; $u=2{,}359{,}261$, $2u=4{,}718{,}522$; $32\cdot2^{-41}=2^{-36}$;
+the least $j$ with $u/2^j<2^{-41}$ is $63$; the thresholds $Q\ge2^{41}$ and
+$Q\ge2^{41}(1+\mathsf D_s)$ of Lemma~\ref{lem:tannerdim} and Proposition~\ref{prop:stage};
+the counting identities for $\GL_2(\F_Q)$ and $\SL_2(\F_Q)$; the minimal admissible stage
+degrees $r_1=42$, $r_2=253$, $r_3=1518$; and the elementary inequalities in the proof of
+Theorem~\ref{thm:charzero}.
+\item \emph{Dimension lemma parameters.} For every $30\le r\le4000$: $B_0=32M_0$,
+$r-2\le3w\le r$, $\delta_0<B_0$, $\delta_*<B_0^3/2\le Q/2$, $2^{r-3}M_0^3\ge Q^2/2^{20}$, the
+degree window $[\delta_*,\delta_*+2^{r-2})\subseteq[1,Q-1]$, $\mathcal E(r)<Q/2$ for all
+$d_H\le8$, and the analytic chain used in the text.
+\item \emph{Five blocks.} For $n_0\le9$ and all $t<M_0$: the inserted pairs are disjoint
+and consecutive, all indices are at most $n_0+3$, the degree is $15(M_0-1)$, and the product
+of the initial forms has least $y$-exponent $3(M_0-1)+2t$ with coefficient $1$; the
+identities $x^{2^i}y^{2^{i+1}}+x^{2^{i+1}}y^{2^i}=F^{2^i}$ and its analogue for $G$; and the
+collision that makes residues modulo $3$ necessary.
+\item \emph{Initial coefficients and shifts.} Lemma~\ref{lem:initial} and
+Lemma~\ref{lem:shift} symbolically in $\F_{16}[z,x,y]$ for random $A$ and $H$ with
+$d_H\in\{1,2\}$, all two-element sets $T\subseteq\{0,\dots,4\}$ and three four-element sets.
+\item \emph{Evaluation.} Lemma~\ref{lem:evaluation} on $\F_8^2$ and $\F_{16}^2$, with the
+sharpness example, and Lemma~\ref{lem:nonvanishing} over $\F_{32}$.
+\item \emph{Polynomial matchings.} The constructions of Section~\ref{sec:tanner} for $h=4$
+($q=2^8$, computed inside $\F_{2^{16}}$): $128\ge q/4$ good labels; the form, determinant,
+rank and kernel of every $M_a$; the involution $b$ with $M_{b(a)}=\adj M_a$; polynomiality of
+$A_a$ and $A'_a$; $|J_0|=128$; $\det H_a=P_L$, $\det H'_b=P_U$ and $H'_{b(a)}M_a=P_UH_a$ for all
+$a\in J_0$; Lemma~\ref{lem:det23}(a)--(c) on random marked lists with nodes of degree $16$;
+common weights for $d=15$ with $|J|=54\ge2d+2$, information sets and self-orthogonality;
+the left and right local conditions of Lemma~\ref{lem:codewords} for single determinants; and
+the identity at the marked label.
+\item \emph{Nonbacktracking products.} Lemma~\ref{lem:nonscalar} on $300$ random alternating
+products (not scalar, entries of degree at most $nh$, rank one at $\alpha$), the scalar
+negative control $M_aM_{b(a)}=PI$, and the reduction of $200$ random reduced words to
+alternating products used in Lemma~\ref{lem:faithful}, including the matrix identity at a
+node of degree $16$.
+\item \emph{Pairs.} Lemma~\ref{lem:basic}, Lemma~\ref{lem:switch},
+Proposition~\ref{prop:unimodular}, Lemma~\ref{lem:moments} (with the negative control at
+$2k=\gs$), Lemma~\ref{lem:extract}, Lemma~\ref{lem:insert} and the kernel statement of
+Lemma~\ref{lem:force} on random small pairs.
+\item \emph{$2$-adic tools.} The sparse $2$-adic elimination against gcds of minors;
+Lemma~\ref{lem:fourpert}; Lemma~\ref{lem:obstruction} with a negative control.
+\item \emph{Auxiliary interpolation.} Lemma~\ref{lem:interp} for $\kappa\le3$ over
+$\F_{2^8}$: invertibility, the vanishing pattern, the coefficient formula, Jacobi's identity
+and the Cauchy rescaling.
+\item \emph{Group-ring kernels.} The renaming in Lemma~\ref{lem:chain1}, the coset
+formula~\eqref{eq:cosets} for $A_3\subset S_3$, and Lemma~\ref{lem:cyclic} over
+$\F_{64}[S_3\times C_{2^j}]$ with $|J|=4$, $u=2$: undecorated nullities $24,48,96$ against
+decorated nullity $12=u|B|$, the degree and leading coefficient of $\det\mathbb S$, and
+$\ord_{z+1}\det\mathbb S\le u|B|$; the conventions~\eqref{eq:rankconv}
+and~\eqref{eq:binrank} over $\F_4[C_3]$.
+\item \emph{Zeros.} Lemma~\ref{lem:zeros} over $\F_4$, with an extremal example.
+\item \emph{The gadget.} $\det\mathsf T=5$, the cofactor $4$, $(\mathsf T^{-1})_{11}=4/5$,
+degrees and connectivity.
+\item \emph{An end-to-end instance of Section~\ref{sec:smith}.} Starting from the rigid
+pair $U_0=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$,
+$U_1=\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$ (nullity $1$, odd-sign girth
+$4$), the script performs Lemma~\ref{lem:F4choice}, the $\F_4$-lift, the degree reduction (an
+order-$424$ pair from $78$ unit occurrences) and the cubic completion with $708$ gadgets. The
+result is a connected simple cubic signed pair of order $N=5096$, and exact sparse $2$-adic
+elimination shows that $A_+$ and $A_-$ have Smith lists $0^{5092}1^4$ and $L_B$ has
+$0^{10188}2^4$; thus $\Delta_{\F_2}=4=k$, the pair is rigid, and its odd-sign girth is $60$.
+This instance is too small to exhibit expansion or the asymptotics of
+Theorem~\ref{mt:A}, but it exercises every exact algebraic step of Section~\ref{sec:smith}.
+\item \emph{Block-constant signs.} The projection argument in the proof of
+Proposition~\ref{prop:tanner}: for random signed base graphs, the binary blow-up with
+block-constant signs has odd-sign girth at least twice that of the base, and changing the sign
+of one entry of a signed full block creates an odd $4$-cycle.
+\item \emph{Counting constants and $2$-subgroups.} The estimate $\binom NK\le(3N/K)^K$ for
+$N\le160$; the constants $3^5\cdot4^6=995{,}328<2^{20}$ and $6\cdot48^4=31{,}850{,}496<2^{25}$
+and the exponent algebra in Lemmas~\ref{lem:sparse} and~\ref{lem:matchexp}; the description
+counts, the sum $\sum_{\ell\le g}2^{\ell-1}D^\ell\le(2D)^g$ and the witness bound of
+Lemma~\ref{lem:shortcycles}; the algebra in Lemmas~\ref{lem:force}, \ref{lem:blowup},
+\ref{lem:fibres}, \ref{lem:twocopies}, \ref{lem:doublecover} and
+Proposition~\ref{prop:reduced}; the proportion $8/25>1/4$ of Lemma~\ref{lem:reduce}(e) on
+random entry patterns; and, for Remark~\ref{rem:prop}, the bound $|\GL_2(\F_Q)|>Q^3$, the
+exhaustive fact that the $Q^2$ elements of $2$-power order in $\GL_2(\F_4)$ and
+$\GL_2(\F_8)$ square to the identity, and the non-scalar image of a commutator $[s_a,s_b]$
+at a node of degree $33>8h$ for $h=4$.
+\end{enumerate}
+
+\section{Concluding remarks and open problems}\label{sec:conclusion}
+
+Theorem~\ref{mt:A} settles Question~\ref{q:main} over $\F_2$ in the strongest form compatible
+with the obstructions of Section~\ref{sec:obstructions}: cubic degree, expansion of the base
+graph and of the double cover, odd-sign girth of the optimal logarithmic order, vanishing
+characteristic-zero asymmetry, and an exactly determined $2$-adic structure. Theorem~\ref{mt:B}
+shows that the same local codes produce a matrix over a free group ring whose ranks depend on
+the residual chain. We list some questions that remain.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Explicit families.} The reductions of Section~\ref{sec:reductions} use random
+checks and random matchings. Is there an explicit (deterministic polynomial-time) family with
+the properties of Theorem~\ref{mt:A}, and what are the best constants $c_1,c_3,\varphi_0$?
+\item \emph{Ordinary girth.} Our graphs have logarithmic odd-sign girth but contain short
+even cycles (for instance inside the gadgets). Can the ordinary girth also be made to tend to
+infinity while keeping $\Delta_{\F_2}=\Omega(N)$?
+\item \emph{Odd characteristic.} For $\ch K=p$ odd, $\Delta_K=\rk A_--\rk A_+$, and the
+characteristic-zero and hyperfinite obstructions still apply. Is there a bounded-degree family
+with $\gs\to\infty$ and $|\Delta_{\F_p}|=\Omega(n)$, equivalently with
+$|\tau_p(A_-)-\tau_p(A_+)|=\Omega(n)$?
+\item \emph{Convergence along one chain.} Theorem~\ref{mt:B} refutes statement~(2) of
+Conjecture~\ref{conj:JZS} for free groups over $\F_2$ without deciding statement~(1). Do the
+normalized ranks of $\mathfrak B$ converge along the full first chain $(N_s)$? Is there a
+chain along which they do not converge?
+\item \emph{Which limit is intrinsic?} For free groups the group algebra embeds in a
+universal division ring of fractions. Does $\rk_{\F_2[\Gamma]}(\mathfrak B)$ coincide with
+either of the two limits, or with the supremum over all chains? Which numbers occur as
+limits of normalized ranks of a fixed matrix over all residual chains?
+\item \emph{Other groups and fields.} Does statement~(2) fail over $\F_p$ for odd $p$, over
+fields of characteristic two other than $\F_2$ in a way not obtained by extension of
+scalars, or for other locally indicable groups such as surface groups? It holds for amenable
+groups~\cite{JZ19survey,JZ21}, so some form of non-amenability is necessary.
+\end{enumerate}
+
+\section*{Acknowledgments and Provenance}
+\addcontentsline{toc}{section}{Acknowledgments and Provenance}
+
+This work grew out of a collaborative workflow between the author and several AI models,
+covering discovery, formalization and independent adversarial verification. The construction
+of the family of $\Omega(Q^4)$ linearly independent products of Frobenius-shifted
+determinants, of the expanding cubic bipartite signed graphs with logarithmic odd-sign girth,
+linear $\Delta_{\F_2}$ and exact $2$-adic Smith valuations $1^k$ versus $2^k$, and of the
+counterexample over a
+free group ring along two nested residual chains is due to \textbf{GPT-6.3-Astra}. The
+characteristic-zero trace-moment collapse, the pure $2$-torsion equivalence, and the
+hyperfinite and amenable obstruction theory in all characteristics are due to
+\textbf{Gemini~4 Neon}. Cold-start hostile referee verification of all arguments at every
+integer scale, the symbolic verification of the initial-coefficient formula in
+$\F_{16}[z,x,y]$, and the certification that the two normal chains are nested with trivial
+intersection were carried out by \textbf{Claude Opus~5.5}. The author directed the project,
+selected and organized the results, and is responsible for the exposition and for any
+remaining errors.
+
+All proofs in this paper are complete and self-contained: no step relies on unpublished
+notes or on external 2026 preprints, and the only external results used are classical facts
+recalled with proofs or standard references. Every finite identity, explicit witness and
+parameter inequality is additionally checked by the accompanying exact, floating-point-free
+script \texttt{verify.py} described in Section~\ref{sec:verification}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alon86}
+N.~Alon, Eigenvalues and expanders, \emph{Combinatorica} \textbf{6} (1986), 83--96.
+
+\bibitem{AlonMilman85}
+N.~Alon and V.~D.~Milman, $\lambda_1$, isoperimetric inequalities for graphs, and
+superconcentrators, \emph{J. Combin. Theory Ser. B} \textbf{38} (1985), 73--88.
+
+\bibitem{Dodziuk84}
+J.~Dodziuk, Difference equations, isoperimetric inequality and transience of certain random
+walks, \emph{Trans. Amer. Math. Soc.} \textbf{284} (1984), 787--794.
+
+\bibitem{ElekSzabo05}
+G.~Elek and E.~Szab\'o, Hyperlinearity, essentially free actions and $L^2$-invariants. The
+sofic property, \emph{Math. Ann.} \textbf{332} (2005), 421--441.
+
+\bibitem{Harary53}
+F.~Harary, On the notion of balance of a signed graph, \emph{Michigan Math. J.} \textbf{2}
+(1953), 143--146.
+
+\bibitem{JZ19base}
+A.~Jaikin-Zapirain, The base change in the Atiyah and the L\"uck approximation conjectures,
+\emph{Geom. Funct. Anal.} \textbf{29} (2019), 464--538.
+
+\bibitem{JZ19survey}
+A.~Jaikin-Zapirain, $L^2$-Betti numbers and their analogues in positive characteristic, in
+\emph{Groups St Andrews 2017 in Birmingham}, London Math. Soc. Lecture Note Ser. \textbf{455},
+Cambridge Univ. Press, 2019, 346--406.
+
+\bibitem{JZ21}
+A.~Jaikin-Zapirain, The universality of Hughes-free division rings, \emph{Selecta Math.
+(N.S.)} \textbf{27} (2021), Paper No.~74.
+
+\bibitem{JZS}
+A.~Jaikin-Zapirain and H.~Souza, Sylvester domains and pro-$p$ groups, \emph{Doc. Math.}
+\textbf{31} (2026), 453--502; arXiv:2402.14130.
+
+\bibitem{LidlNiederreiter}
+R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Encyclopedia Math. Appl.
+\textbf{20}, Cambridge Univ. Press, 1997.
+
+\bibitem{Luck94}
+W.~L\"uck, Approximating $L^2$-invariants by their finite-dimensional analogues,
+\emph{Geom. Funct. Anal.} \textbf{4} (1994), 455--481.
+
+\bibitem{Naik26}
+G.~Naik, Signed sparse matrix rank asymmetry, pure $2$-torsion rigidity, amenable collapse,
+and local-ring $2$-group covers, manuscript, 2026.
+
+\bibitem{Newman72}
+M.~Newman, \emph{Integral Matrices}, Academic Press, New York, 1972.
+
+\bibitem{SipserSpielman96}
+M.~Sipser and D.~A.~Spielman, Expander codes, \emph{IEEE Trans. Inform. Theory} \textbf{42}
+(1996), 1710--1722.
+
+\bibitem{Tanner81}
+R.~M.~Tanner, A recursive approach to low complexity codes, \emph{IEEE Trans. Inform. Theory}
+\textbf{27} (1981), 533--547.
+
+\bibitem{Zaslavsky82}
+T.~Zaslavsky, Signed graphs, \emph{Discrete Appl. Math.} \textbf{4} (1982), 47--74.
+
+\end{thebibliography}
+
+\end{document}

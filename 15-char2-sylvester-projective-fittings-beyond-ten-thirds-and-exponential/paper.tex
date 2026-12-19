@@ -1,0 +1,1833 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,hyperref}
+\usepackage[margin=1in]{geometry}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false}
+\allowdisplaybreaks
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+\newtheorem*{corollaryF}{Corollary F}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Ad}{\mathcal{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{Breaking the $10/3$ Barrier on $\mathrm{PG}(2,3)$ and Exponential $(1309/1000)^D$ Projective Fittings for Arbitrary Characteristic-Two Sylvester Ranks}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A \emph{fitting} of the finite projective space $\PG(D,3)$ is a block matrix indexed by hyperplanes and points whose block vanishes at every incidence and is invertible at every non-incidence. We study the smallest possible rank of such a matrix, divided by the block size, when the coefficients lie in an arbitrary ring of characteristic two and rank is measured by an arbitrary normalized Sylvester matrix rank function. This covers all fields and division rings of characteristic two and all rank functions on von~Neumann regular $\F_2$-algebras. Arbitrary rectangular blocks are allowed: incidence blocks need only have rank zero, and opposite blocks need only have a positive mean rank $r$.
+
+For the projective plane we prove $\rho(M)\ge\frac{25277}{7583}\,r=(\frac{10}{3}+\frac{1}{22749})\,r$. The proof is an exact nonnegative combination of twelve geometric inequalities, each derived from first principles. This is the first bound strictly above $10/3$ that requires no hypothesis on the eigenspace decomposition of the tetrahedron operator. One consequence is that no fitting of $\PG(2,3)$ with $6\times6$ blocks over a field of characteristic two has rank at most $20$. Together with an explicit construction over $\F_4$, this shows that the minimum rank at block size six over $\overline{\F}_2$ is exactly $21$.
+
+For projective three-space we prove $\rho(M)\ge\frac{16004}{3265}\,r>4.90168\,r$. In every dimension $D\ge1$ we prove $\rho(M)\ge(1309/1000)^D\,r$, and $\rho(M)\ge(329/250)^D\,r$ along the sequence $D=\lfloor 19\cdot2^k/10\rfloor$. The exponential bound combines an integer-lifted binary mask with exact polynomial arithmetic for $D\le4095$ and an exponentially tilted local limit estimate for $D\ge4096$.
+
+The rank-theoretic tools are a calculus of positive primitive dimensions on suitable module classes, a duality over the opposite algebra, a central quadratic extension, and a rectangular compression. The compression also yields $c(P\times Q)\ge c(P)\,c(Q)$ for product patterns. Every finite computation, rational inequality and certificate in the paper is checked by an accompanying exact, floating-point-free script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Fittings}
+
+Let $\PG(D,3)$ be the projective space of dimension $D$ over the field with three elements. Write $\mathcal P$ for its set of points and $\mathcal H$ for its set of hyperplanes. Let $R$ be a unital ring and let $r\ge1$. A \emph{fitting} of $\PG(D,3)$ over $R$ with block size $r$ is a block matrix
+\[
+ M=(M_{H,x})_{H\in\mathcal H,\ x\in\mathcal P},\qquad M_{H,x}\in R^{r\times r},
+\]
+with $M_{H,x}=0$ whenever $x\in H$ and $M_{H,x}$ invertible whenever $x\notin H$. When $R$ is a field, the quantity of interest is $\rk M/r$. Over the ternary field the dot-product matrix gives $\rk M/r=D+1$. No fitting over any field has smaller ratio. Indeed, the coordinate points $[e_i]$ and the hyperplanes $e_i^\perp$, for $0\le i\le D$, form a sub-pattern whose blocks are invertible on the diagonal and zero elsewhere, so every fitting has rank at least $(D+1)r$. Hence $D+1$ is optimal over the ternary field. In characteristic two the problem is very different. Fittings of this kind are block versions of the minimum-rank problems for zero/nonzero patterns that underlie the Haemers bound for Shannon capacity~\cite{Haemers,Lovasz,Peeters}. The plane case $D=2$ was the subject of a preceding study by the author, which established bounds below $10/3$ together with conditional records above it.
+
+We work in the following generality. A \emph{Sylvester matrix rank function} on a unital ring $R$~\cite{Malcolmson,Schofield,JaikinZapirain} assigns a real number $\rho(A)\ge0$ to every rectangular matrix $A$ over $R$, subject to:
+\begin{enumerate}[label=(S\arabic*)]
+\item $\rho(0)=0$ for zero matrices of every size, and $\rho(1)=1$;
+\item $\rho(AB)\le\min\{\rho(A),\rho(B)\}$;
+\item $\rho\begin{pmatrix}A&0\\0&B\end{pmatrix}=\rho(A)+\rho(B)$;
+\item $\rho\begin{pmatrix}A&C\\0&B\end{pmatrix}\ge\rho(A)+\rho(B)$.
+\end{enumerate}
+In (S4) the blocks may be rectangular. Examples include the following:
+\begin{itemize}
+\item $\rho(A)=\rk_E A$ for a homomorphism $R\to E$ into a division ring $E$, with rank measured on column spaces;
+\item normalized ranks on matrix algebras;
+\item the canonical matrix extensions of rank functions on von~Neumann regular rings~\cite{Goodearl};
+\item the many ranks arising from $L^2$-invariants and their positive-characteristic analogues~\cite{JaikinZapirain}.
+\end{itemize}
+A \emph{generalized fitting} has blocks $M_{H,x}$ of arbitrary sizes $m_H\times k_x$. It requires $\rho(M_{H,x})=0$ for $x\in H$, and the mean of $\rho(M_{H,x})$ over all non-incident pairs equals a number $r>0$. Every fitting is a generalized fitting, since an invertible $r\times r$ block has rank exactly $r$ by (S1)--(S3). All our lower bounds are stated for generalized fittings over arbitrary unital $\F_2$-algebras, which are rings of characteristic two.
+
+\subsection{Main results}
+
+\begin{theoremA}[The plane]\label{thm:A}
+Let $R$ be a unital $\F_2$-algebra, $\rho$ a normalized Sylvester matrix rank function on $R$, and $M$ a generalized fitting of $\PG(2,3)$ over $R$ with mean opposite rank $r>0$. Then
+\[
+ \rho(M)\ \ge\ \frac{25277}{7583}\,r\ =\ \Bigl(\frac{10}{3}+\frac{1}{22749}\Bigr)\,r .
+\]
+In particular this holds for every fitting over every field or division ring of characteristic two and every block size $r\ge1$, with $\rho$ the normalized rank.
+\end{theoremA}
+
+The bound is the result of an exact nonnegative combination of twelve geometric inequalities among thirteen dimension statistics of the configuration attached to $M$. Each inequality is proved in Sections~\ref{sec:plane}--\ref{sec:pairing}, and the combination is given in Section~\ref{sec:elim}. In the combination, one input (a bound on the intersection of all nine primal charts at a point) may be replaced by a weaker form with coefficient $12$ in place of $9$. This yields the bound $\rho(M)\ge\frac{27197}{8159}\,r=(\frac{10}{3}+\frac1{24477})\,r$, which also exceeds $10/3$ (Remark~\ref{rem:weaker}).
+
+The tetrahedron operator $J$ defined in Section~\ref{sec:tetra} satisfies $J^2+J+I=0$, so its domain splits into two eigenspaces. Earlier arguments above $10/3$ selected one eigenvalue at each infinity and needed a hypothesis bounding the mean dimension $m$ of the unselected eigenspace. The proof of Theorem~A keeps both eigenspaces throughout. It uses no hypothesis of this kind and therefore holds for every value of $m\ge0$.
+
+\begin{theoremB}[Block size six]\label{thm:B}
+Let $K$ be a field of characteristic two. Every fitting of $\PG(2,3)$ over $K$ with block size $6$ has rank at least $21$. If $K\supseteq\F_4$, in particular if $K=\overline{\F}_2$, then some fitting with block size $6$ has rank exactly $21$. Hence the minimum rank at block size six over $\overline{\F}_2$ is $21$.
+\end{theoremB}
+
+The lower bound is the integer rounding of Theorem~A. It uses no symmetry or other restriction on the fitting. The upper bound comes from an explicit fitting with $2\times2$ blocks and rank $7$ over $\F_{64}$, restricted to $\F_4$ (Proposition~\ref{prop:seed}).
+
+\begin{theoremC}[Compression and products]\label{thm:C}
+Let $P$ be a finite pattern of required zero and required nonzero positions with at least one required nonzero position. Let $c(P)$ be the infimum of $\rho(M)/r$ over all unital $\F_2$-algebras $R$, all normalized Sylvester ranks $\rho$ on $R$, and all fittings $M$ of $P$ over $R$ with invertible $r\times r$ blocks at the required nonzero positions and zero blocks at the required zero positions.
+\begin{enumerate}[label=(\roman*)]
+\item If $M$ has blocks of arbitrary sizes, rank zero at the required zero positions and rank at least $\mu>0$ at the required nonzero positions, then $\rho(M)\ge c(P)\,\mu$. If the automorphism group of $P$ is transitive on the required nonzero positions, the same holds with $\mu$ equal to the mean rank over those positions.
+\item For two patterns $P,Q$ let $P\times Q$ require a nonzero entry exactly where both factors do. Then $c(P\times Q)\ge c(P)\,c(Q)$.
+\end{enumerate}
+\end{theoremC}
+
+The tool behind Theorems~A and~C is a calculus of \emph{positive primitive dimension} (Section~\ref{sec:pp}). To a linear system $\{x:\exists z,\ Ax+Bz=0\}$ in $k$ visible variables we assign
+\[
+ d=k-\rho[\,A\ B\,]+\rho(B).
+\]
+We show that $d$ is monotone, modular and satisfies rank--nullity. It obeys the duality $d^{\rm op}(\phi^\perp)=k-d(\phi)$ for the opposite rank $\rho^{\rm op}(C)=\rho(C^{\mathsf T})$. It extends to the central quadratic extension by $\nu=\tfrac12\,\rho\circ\varphi$ via the $2\times2$ regular representation. On a canonical class of \emph{admissible} modules, inclusions of equal dimension become equalities. Together these facts let ordinary subspace geometry run verbatim with real-valued dimensions.
+
+\begin{theoremD}[Projective three-space]\label{thm:D}
+For every generalized fitting $M$ of $\PG(3,3)$ over a unital $\F_2$-algebra with a normalized Sylvester rank $\rho$ and mean opposite rank $r>0$,
+\[
+ \rho(M)\ \ge\ \frac{16004}{3265}\,r\ >\ 4.90168\,r .
+\]
+Moreover, the signed $40\times40$ matrix $Q_{H,x}=\chi(\langle H,x\rangle)$ of $\PG(3,3)$ satisfies $QQ^{\mathsf T}=27\,I_{40}$, where $\chi$ is the quadratic character of $\F_3$. Its unsigned version $N$ satisfies $NN^{\mathsf T}=9I_{40}+18J_{40}$.
+\end{theoremD}
+
+\begin{theoremE}[All dimensions]\label{thm:E}
+For every $D\ge1$ and every generalized fitting $M$ of $\PG(D,3)$ over a unital $\F_2$-algebra with a normalized Sylvester rank $\rho$ and mean opposite rank $r>0$,
+\[
+ \rho(M)\ \ge\ \Bigl(\frac{1309}{1000}\Bigr)^{D} r .
+\]
+If $D=\lfloor 19a/10\rfloor$ for a power of two $a\ge1$, then moreover $\rho(M)\ge(329/250)^D\,r$.
+\end{theoremE}
+
+\begin{corollaryF}\label{cor:F}
+For every $D\ge2$ and $M$ as in Theorem~E,
+\[
+ \rho(M)\ \ge\ \Bigl(D-2+\frac{25277}{7583}\Bigr)\,r\ >\ (D+1)\,r .
+\]
+\end{corollaryF}
+
+Thus in every dimension $D\ge2$ the characteristic-two fitting ratio is strictly larger than the ternary value $D+1$. From some dimension on it grows exponentially, whereas the ternary value grows linearly.
+
+\subsection{Method and organization}
+
+Section~\ref{sec:pp} develops the dimension calculus for Sylvester ranks. Section~\ref{sec:compression} proves Theorem~C and reduces all bounds to fittings with invertible square blocks. Section~\ref{sec:plane} attaches to a plane fitting a configuration of point spaces and line kernels, together with its dual and all its relabellings. It defines the dimension statistics as averages over this family and proves the first inequalities.
+
+Sections~\ref{sec:tetra}--\ref{sec:pairing} contain the core of the plane argument:
+\begin{itemize}
+\item the raw tetrahedron and the two-centre lemma, which already give $10/3$;
+\item the two chart roots and the frame invariance of their labels;
+\item the parallel-class, direction and cap inequalities;
+\item two pairing arguments in which primal charts are tested against dual charts, namely the binary corner bound and the nine-infinities bound.
+\end{itemize}
+Section~\ref{sec:elim} performs the elimination and proves Theorems~A and~B. Section~\ref{sec:three} proves Theorem~D. Section~\ref{sec:exp} proves Theorem~E and Corollary~F. Section~\ref{sec:verify} describes the verification script.
+
+All finite facts are verified by the script \texttt{verify.py} that accompanies this paper. These include incidence computations in $\PG(2,3)$ and $\PG(3,3)$, linear algebra over $\F_4$ and $\F_{64}$, exact rational certificates, polynomial recurrences, and rational enclosures of logarithms and exponentials. The script uses only exact integer and rational arithmetic. Each such fact is stated in the text together with the argument that makes it a proof.
+
+\section{Positive primitive dimension for Sylvester ranks}\label{sec:pp}
+
+Throughout this section $R$ is a unital ring, $k\subseteq R$ is a subfield contained in the centre of $R$, and $\rho$ is a normalized Sylvester matrix rank function on $R$. Later $k$ will be $\F_2$ or $\F_4$.
+
+\subsection{Elementary consequences of the axioms}
+
+\begin{lemma}\label{lem:axioms}
+Let $A,B$ be matrices over $R$.
+\begin{enumerate}[label=(\alph*)]
+\item If $P,Q$ are invertible, then $\rho(PAQ)=\rho(A)$. Adding or deleting zero rows or zero columns does not change $\rho$.
+\item $\rho(I_n)=n$, and $\rho(A)$ is at most the number of rows and at most the number of columns of $A$. An invertible $r\times r$ matrix has rank $r$.
+\item $\rho(A')\le\rho(A)$ for every matrix $A'$ obtained from $A$ by selecting rows and columns, with repetitions allowed.
+\item $\rho(A+B)\le\rho(A)+\rho(B)$ and $\rho[\,A\ B\,]\le\rho(A)+\rho(B)$.
+\item $\rho\begin{pmatrix}A&0\\C&B\end{pmatrix}\ge\rho(A)+\rho(B)$.
+\item If $E$ is obtained from $A$ by replacing some blocks of a block decomposition by blocks of rank zero, then $\rho(E)=\rho(A)$ whenever the replaced blocks of $A$ themselves have rank zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By (S2), $\rho(PAQ)\le\rho(A)=\rho(P^{-1}(PAQ)Q^{-1})\le\rho(PAQ)$. Since $[\,A\ 0\,]=A\,[\,I\ 0\,]$ and $A=[\,A\ 0\,]\binom{I}{0}$, zero columns can be added and removed. Rows are similar.
+(b) $\rho(I_n)=n\rho(1)=n$ by (S3). If $A$ has $m$ columns then $\rho(A)=\rho(AI_m)\le m$. If $A$ is invertible of size $r$, then $r=\rho(AA^{-1})\le\rho(A)\le r$.
+(c) Such a selection has the form $SAT$ with $0/1$ matrices $S,T$.
+(d) Note that $A+B=[\,I\ I\,]\,\mathrm{diag}(A,B)\binom II$ and $[\,A\ B\,]=[\,I\ I\,]\,\mathrm{diag}(A,B)$. Apply (S2) and (S3).
+(e) Permuting block rows and block columns turns the matrix into $\begin{pmatrix}B&C\\0&A\end{pmatrix}$. Apply (a) and (S4).
+(f) Write $A=E+F$, where $F$ consists of the replaced blocks of $A$ and is zero elsewhere. A single block placed in a larger zero matrix has rank equal to its own rank by (a). By (d), $\rho(F)$ is at most the sum of the ranks of these blocks, which is $0$. Hence $\rho(A)\le\rho(E)+\rho(F)=\rho(E)$. Symmetrically $\rho(E)\le\rho(A)$, using the blocks of $E$, which also have rank zero.
+\end{proof}
+
+If $E$ is a division ring and $\rho(A)$ is the dimension of the right $E$-span of the columns of $A$, then (S1)--(S3) are elementary. For (S4) the column span of $\begin{pmatrix}A&C\\0&B\end{pmatrix}$ projects onto the column span of $B$, and the kernel of this projection contains the column span of $\binom{A}{0}$. Hence every division ring, and in particular every field, of characteristic two is covered by our results. The same holds for any $\rho$ obtained by composing with a ring homomorphism $R\to E$~\cite{Malcolmson,Schofield,Cohn}.
+
+\subsection{Positive primitive formulas and their dimension}
+
+Modules are unital left $R$-modules unless stated otherwise. They are $k$-vector spaces, and matrices over $R$ act on columns of module elements. A \emph{positive primitive formula} (\emph{pp formula}) $\phi$ in $m$ visible variables is given by matrices $A\in R^{s\times m}$ and $B\in R^{s\times l}$. Its value on a module $X$ is the $k$-subspace
+\[
+ \phi(X)=\{x\in X^m:\ \exists z\in X^l,\ Ax+Bz=0\}\subseteq X^m .
+\]
+The literature on pp formulas~\cite{Prest} uses the same notion. We assign the number
+\begin{equation}\label{eq:ppdim}
+ d(\phi)=m-\rho[\,A\ B\,]+\rho(B).
+\end{equation}
+It is a number attached to the formula, not to any module.
+
+\begin{lemma}\label{lem:ppbounds}
+$0\le d(\phi)\le m$. The full space $X^m$ has dimension $m$, the zero space has dimension $0$, and the image $\{Cz\}$ of a matrix $C$ has dimension $\rho(C)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:axioms}(b),(d), $\rho[\,A\ B\,]\le\rho(A)+\rho(B)\le m+\rho(B)$. By Lemma~\ref{lem:axioms}(c), $\rho[\,A\ B\,]\ge\rho(B)$. The full space uses $A=0$ and $B$ empty. The zero space uses $A=I_m$ and $B$ empty. The image is $x-Cz=0$, and the operation clearing $-C$ with the identity in $[\,I\ {-C}\,]$ gives $d=m-m+\rho(C)$.
+\end{proof}
+
+For pp formulas $\phi,\psi$ in the same visible variables, the conjunction $\phi\wedge\psi$ is the pp formula obtained by stacking the two systems with separate auxiliary variables. Thus $(\phi\wedge\psi)(X)=\phi(X)\cap\psi(X)$.
+
+\begin{lemma}[Monotonicity]\label{lem:monotone}
+\begin{enumerate}[label=(\alph*)]
+\item For all $\phi,\psi$, $d(\phi\wedge\psi)\le\min\{d(\phi),d(\psi)\}$.
+\item If $\phi(X)\subseteq\psi(X)$ for every module $X$, then $d(\phi\wedge\psi)=d(\phi)$. In particular $d(\phi)\le d(\psi)$, and $d$ takes the same value on any two presentations defining the same subspaces of all modules.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\phi$ be given by $Ax+Bz=0$ and $\psi$ by $Cx+Dw=0$. The system for $\phi\wedge\psi$ has the matrix $\begin{pmatrix}A&B&0\\ C&0&D\end{pmatrix}$ and the auxiliary block $\mathrm{diag}(B,D)$. Hence
+\[
+ d(\phi\wedge\psi)=m-\rho\begin{pmatrix}A&B&0\\ C&0&D\end{pmatrix}+\rho(B)+\rho(D).
+\]
+(a) Ordering the rows of $\psi$ first and the columns as $(x,w\mid z)$ gives a block triangular matrix with diagonal blocks $[\,C\ D\,]$ and $B$. By Lemma~\ref{lem:axioms}(e), $d(\phi\wedge\psi)\le m-\rho[\,C\ D\,]-\rho(B)+\rho(B)+\rho(D)=d(\psi)$. By symmetry also $d(\phi\wedge\psi)\le d(\phi)$.
+
+(b) Let $X_\phi$ be the module with generators $x_1,\ldots,x_m,z_1,\ldots,z_l$ and defining relations the rows of $Ax+Bz=0$. Since $(x,z)$ is a solution in $X_\phi$, there is $w\in X_\phi^{l'}$ with $Cx+Dw=0$. Write $w=Hx+Kz$ for matrices $H,K$ over $R$, using representatives in the free module. Then the rows of $(C+DH)x+DKz$ lie in the submodule generated by the defining relations. So there is a matrix $T$ with
+\[
+ C+DH=TA,\qquad DK=TB .
+\]
+In the system for $\phi\wedge\psi$, substitute $w=w'+Hx+Kz$. This is an invertible column operation. Then subtract $T$ times the first block row from the second. The matrix becomes $\begin{pmatrix}A&B&0\\0&0&D\end{pmatrix}$, whose rank is $\rho[\,A\ B\,]+\rho(D)$ by (S3) and Lemma~\ref{lem:axioms}(a). Therefore $d(\phi\wedge\psi)=d(\phi)$. If $\phi$ and $\psi$ define the same subspaces everywhere, then $d(\phi)=d(\phi\wedge\psi)=d(\psi)$.
+\end{proof}
+
+\begin{lemma}[Projection]\label{lem:projection}
+Let $U$ be the pp formula in visible variables $(x,y)$ given by $Ax+By+Cz=0$. Let $\exists_yU$ be its projection to $x$, and let $U_0$ be the pp formula $\{y:\exists z,\ By+Cz=0\}$, which is the fibre over $x=0$. Then
+\[
+ d(U)=d(\exists_yU)+d(U_0).
+\]
+Consequently, if $S(X)\subseteq U(X)$ for every $X$, then $d(\exists_yU)-d(\exists_yS)\le d(U)-d(S)$.
+\end{lemma}
+
+\begin{proof}
+The three numbers are $\#x+\#y-\rho[\,A\ B\ C\,]+\rho(C)$, $\#x-\rho[\,A\ B\ C\,]+\rho[\,B\ C\,]$ and $\#y-\rho[\,B\ C\,]+\rho(C)$. For the consequence, apply the identity to $U$ and $S$ and use $d(S_0)\le d(U_0)$ from Lemma~\ref{lem:monotone}(b).
+\end{proof}
+
+Sums, intersections, images and preimages under matrices, and solution sets of finitely many further linear conditions are again given by pp formulas. Introduce auxiliary variables for all intermediate quantities, conjoin the systems, and project. The direct product $\phi\times\psi$ in disjoint variables has $d(\phi\times\psi)=d(\phi)+d(\psi)$ by (S3).
+
+\subsection{Admissible modules}
+
+The following construction makes equal-dimension inclusions exact. It allows us to argue with vectors as in ordinary linear algebra.
+
+\begin{definition}\label{def:admissible}
+A pair $(\alpha,\beta)$ of pp formulas in the same visible variables is \emph{lossless} if $d(\alpha\wedge\beta)=d(\alpha)$. A module $X$ is \emph{admissible} if $\alpha(X)\subseteq\beta(X)$ for every lossless pair $(\alpha,\beta)$. Write $\Ad=\Ad(R,\rho)$ for the class of admissible modules.
+\end{definition}
+
+\begin{theorem}[Closure lemma]\label{thm:closure}
+Let $\phi,\psi$ be pp formulas in the same visible variables. If $\phi(X)\subseteq\psi(X)$ for every admissible module $X$, then $d(\phi\wedge\psi)=d(\phi)$.
+\end{theorem}
+
+\begin{proof}
+Let $\phi$ be given by $Ax+Bz=0$. We build a presentation in stages. Stage $0$ has generators $x,z$ and the rows of $Ax+Bz$ as relations. Given stage $s$, let $X_s$ be the module it presents. Consider every lossless pair $(\alpha,\beta)$ and every tuple $u$ of linear combinations of the stage-$s$ generators such that $\alpha(u)$ holds in $X_s$. For each such pair and tuple, fix:
+\begin{itemize}
+\item a witness for $\alpha(u)$, given by linear combinations of generators;
+\item a certificate expressing each equation of $\alpha$ at $(u,\text{witness})$ as a finite combination of relations.
+\end{itemize}
+Then adjoin fresh generators $w$ for the auxiliary variables of $\beta$, and the rows of $\beta$ at $(u,w)$ as new relations. This is an \emph{operation}. All operations at stage $s$ are performed simultaneously with disjoint fresh generators. Let $X_\infty$ be presented by the union of all stages.
+
+\emph{$X_\infty$ is admissible.} Suppose $\alpha(u)$ holds in $X_\infty$ for a lossless pair $(\alpha,\beta)$. The tuple $u$, a witness, and the finitely many relations needed to verify it all occur at some finite stage $s$. Hence $\alpha(u)$ holds in $X_s$, and the operation at stage $s+1$ gives $\beta(u)$ in $X_{s+1}$, hence in $X_\infty$.
+
+\emph{Fragments.} Every generator and relation was introduced either at stage $0$ or by a unique operation. An operation at stage $s+1$ depends on the generators in its tuple $u$ and on the generators and relations in its certificate, all of which come from stages at most $s$. A \emph{fragment} is a finite set of operations closed under these dependencies. Any finite set of generators and relations is contained in the union of stage $0$ and a fragment, by descending through the finitely many levels of dependencies.
+
+To a fragment $\mathfrak F$ attach the pp formula $\Phi_{\mathfrak F}$ in the visible variables $x$. It states that the generators of stage $0$ and of $\mathfrak F$ admit values satisfying all relations of stage $0$ and of $\mathfrak F$. We claim $d(\Phi_{\mathfrak F})=d(\phi)$. Add the operations of $\mathfrak F$ one at a time in stage order. Let $P$ be the solution formula in all current generator variables $v$, and let the next operation concern $(\alpha,\beta,u)$. Its certificate consists of current generators and relations. It shows that every solution $v$ of the current system satisfies $\alpha(u(v))$ on every module, so $u(P)\subseteq\alpha$ everywhere. The new system projects onto the old variables as $P'=\{v\in P:\beta(u(v))\}$. Write $u$ for the matrix map $v\mapsto u(v)$ on $P$. By rank--nullity (Lemma~\ref{lem:projection} applied to the graph of $u$) and modularity (Lemma~\ref{lem:modular} below, which uses only Lemmas~\ref{lem:monotone} and~\ref{lem:projection}),
+\[
+ d(P)-d(P')=d(u(P))-d(u(P)\wedge\beta)=d(u(P)+\beta)-d(\beta)\le d(\alpha+\beta)-d(\beta)=d(\alpha)-d(\alpha\wedge\beta)=0 .
+\]
+Here the inequality uses $u(P)\subseteq\alpha$ and Lemma~\ref{lem:monotone}(b). Hence $d(P')=d(P)$. Projecting onto $x$ loses nothing, by Lemma~\ref{lem:projection}, and the fresh auxiliary variables do not change this projection. Inductively $d(\Phi_{\mathfrak F})=d(\phi)$.
+
+\emph{Conclusion.} The tuple $x$ satisfies $\phi$ in $X_\infty$, and $X_\infty$ is admissible, so $\psi(x)$ holds in $X_\infty$. A witness and certificate for this involve finitely many generators and relations, contained in stage $0$ and some fragment $\mathfrak F$. Therefore $\Phi_{\mathfrak F}\subseteq\phi\wedge\psi$ on every module, and Lemma~\ref{lem:monotone} gives $d(\phi)=d(\Phi_{\mathfrak F})\le d(\phi\wedge\psi)\le d(\phi)$.
+\end{proof}
+
+\begin{lemma}[Modularity and rank--nullity]\label{lem:modular}
+For pp formulas $U,W$ in the same variables, $d(U+W)+d(U\wedge W)=d(U)+d(W)$. Let $G(x,y)$ be a pp formula and $\mathcal K$ either the class of all modules or $\Ad$. Suppose that on every module of $\mathcal K$, $G$ is the graph of a function from $U$ to the $y$-space, that is, $\exists_yG=U$ and $G(0,y)$ forces $y=0$. Then $d(U)=d(\operatorname{im}G)+d(\ker G)$, where $\operatorname{im}G=\exists_xG$ and $\ker G=\{x:G(x,0)\}$.
+\end{lemma}
+
+\begin{proof}
+For $\mathcal K$ equal to all modules, Lemma~\ref{lem:projection} gives $d(G)=d(\exists_yG)+d(G(0,\cdot))=d(U)$ and $d(G)=d(\exists_xG)+d(G(\cdot,0))$. For $\mathcal K=\Ad$ we use the same identities. The pairs of formulas that agree on $\Ad$ have equal dimension by Theorem~\ref{thm:closure} applied in both directions, and a formula vanishing on $\Ad$ has dimension $0$. For modularity, apply rank--nullity to the addition map $U\times W\to U+W$. Its kernel is the graph $\{(u,-u)\}$ over $U\wedge W$, which has dimension $d(U\wedge W)$ by the same projection identity.
+\end{proof}
+
+The proof of Theorem~\ref{thm:closure} uses Lemma~\ref{lem:modular} only for the class of all modules, so there is no circularity.
+
+\begin{corollary}[Exact calculus on admissible modules]\label{cor:exact}
+Let $\phi,\psi$ be pp formulas in the same variables.
+\begin{enumerate}[label=(\alph*)]
+\item $\phi\subseteq\psi$ on $\Ad$ if and only if $d(\phi\wedge\psi)=d(\phi)$. If $\phi\subseteq\psi$ on $\Ad$, then $d(\phi)\le d(\psi)$, with equality if and only if $\phi=\psi$ on $\Ad$.
+\item If $d(\phi)=0$, then $\phi(X)=0$ for every $X\in\Ad$.
+\item Modularity and rank--nullity hold for maps whose graphs are functional on $\Ad$.
+\item If $S\subseteq U$ on $\Ad$, set $d(U/S)=d(U)-d(S)$. Subspaces of the quotient are formulas $W$ with $S\subseteq W\subseteq U$ on $\Ad$, measured by $d(W)-d(S)$. Modularity and rank--nullity hold for them, and for maps between quotients given by relations containing $S\times T$ that are functional modulo the targets.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) The forward implication is Theorem~\ref{thm:closure}, and the converse is the definition of admissibility. If moreover $d(\phi)=d(\psi)$, then $(\psi,\phi)$ is lossless because $d(\psi\wedge\phi)=d(\phi)=d(\psi)$, so $\psi\subseteq\phi$ on $\Ad$. (b) The pair $(\phi,\{x=0\})$ is lossless. (c) is Lemma~\ref{lem:modular}. (d) follows from (a)--(c) applied to full preimages.
+\end{proof}
+
+From now on, a \emph{subspace} means a pp formula, viewed through its values on admissible modules, and $\dim U:=d(U)$. By Corollary~\ref{cor:exact}, these subspaces behave exactly like subspaces of finite-dimensional vector spaces with real dimensions:
+\begin{itemize}
+\item inclusions give inequalities, and equal dimension upgrades an inclusion to equality;
+\item zero-dimensional subspaces vanish;
+\item sums and intersections are modular;
+\item maps obey rank--nullity.
+\end{itemize}
+We shall use the following consequence repeatedly.
+
+\begin{lemma}[Cost of a restriction]\label{lem:cost}
+Let $f\colon U\to Y$ be a map with pp graph functional on $\Ad$, and let $Y'\subseteq Y$. Then
+\[
+ \dim U-\dim f^{-1}(Y')=\dim f(U)-\dim\bigl(f(U)\cap Y'\bigr)\le\dim Y-\dim Y' .
+\]
+In particular, if $U'\subseteq U$ then $\dim U'-\dim(U'\cap Y')\le\dim U-\dim(U\cap Y')$ for every $Y'$, and imposing $c$ successive conditions of costs $c_1,\ldots,c_c$ costs at most $c_1+\cdots+c_c$.
+\end{lemma}
+
+\begin{proof}
+Rank--nullity for $f$ and for its restriction to $f^{-1}(Y')$, whose image is $f(U)\cap Y'$ and whose kernel is $\ker f$, gives the equality. Modularity gives $\dim f(U)-\dim(f(U)\cap Y')=\dim(f(U)+Y')-\dim Y'\le\dim Y-\dim Y'$.
+\end{proof}
+
+\subsection{Duality}
+
+Right modules over $R$ are left modules over $R^{\rm op}$. On matrices over $R^{\rm op}$ put $\rho^{\rm op}(C)=\rho(C^{\mathsf T})$, where $C^{\mathsf T}$ is read over $R$. Since $(A\cdot_{\rm op}B)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$, and transposition exchanges upper and lower block triangles, $\rho^{\rm op}$ is a normalized Sylvester rank on $R^{\rm op}$ by Lemma~\ref{lem:axioms}(e). Write $d^{\rm op}$ and $\Ad^{\rm op}$ for the corresponding dimension and admissible class. For a left pp formula $\phi$ given by $Ax+Bz=0$, define the right pp formula
+\[
+ \phi^\perp(Y)=\{\lambda A:\ \lambda\in Y^{1\times s},\ \lambda B=0\}\subseteq Y^{1\times m},
+\]
+using row vectors, and symmetrically for right formulas.
+
+\begin{lemma}[Duality]\label{lem:duality}
+\begin{enumerate}[label=(\alph*)]
+\item $d^{\rm op}(\phi^\perp)=m-d(\phi)$ and $\phi^{\perp\perp}=\phi$ on every module.
+\item If $\phi\subseteq\psi$ on every module, then $\psi^\perp\subseteq\phi^\perp$ on every module. Moreover $(\phi\wedge\psi)^\perp=\phi^\perp+\psi^\perp$ and $(\phi+\psi)^\perp=\phi^\perp\wedge\psi^\perp$.
+\item For a left module $X$ let $X^\vee=\Hom_k(X,k)$, a right module via $(fa)(x)=f(ax)$. Then $\phi^\perp(X^\vee)$ is the full annihilator of $\phi(X)$ under the pairing $\langle f,x\rangle=\sum_if_i(x_i)$.
+\item If $X\in\Ad$, then $X^\vee\in\Ad^{\rm op}$.
+\item For a matrix $F$ over $R$, the image $F\phi=\{Fx:x\in\phi\}$ and the preimage $F^{-1}\phi=\{y:Fy\in\phi\}$ are pp formulas, and $(F\phi)^\perp=\{\lambda:\lambda F\in\phi^\perp\}$, $(F^{-1}\phi)^\perp=\phi^\perp F$. In particular the annihilator of the image of a map is the kernel of the transposed map.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As a right formula in the visible row $y$ with auxiliary $\lambda$, $\phi^\perp$ is $y-\lambda A=0$, $\lambda B=0$. In column form its matrix is $\begin{pmatrix}I&-A^{\mathsf T}\\0&B^{\mathsf T}\end{pmatrix}$. By definition of $\rho^{\rm op}$ and an invertible row operation,
+\[
+ d^{\rm op}(\phi^\perp)=m-\rho\begin{pmatrix}I&0\\-A&B\end{pmatrix}+\rho[\,-A\ B\,]=m-(m+\rho(B))+\rho[\,A\ B\,]=m-d(\phi).
+\]
+Applying the definition twice, $\phi^{\perp\perp}$ is $\{x_1:\exists x_2,\ -Ax_1+Bx_2=0\}=\phi$.
+
+(b) With $C+DH=TA$ and $DK=TB$ as in the proof of Lemma~\ref{lem:monotone}, if $\mu D=0$ then $\mu C=(\mu T)A$ and $(\mu T)B=\mu DK=0$. The identity for $\wedge$ follows by writing the conjunction with separate auxiliaries. The identity for $+$ follows from it by double duality.
+
+(c) If $f=\lambda A$ with $\lambda B=0$ and $Ax+Bz=0$, then $\langle f,x\rangle=\langle\lambda,Ax\rangle=-\langle\lambda,Bz\rangle=-\langle\lambda B,z\rangle=0$. Conversely, let $f$ vanish on $\phi(X)$. The $k$-linear functional $(x,z)\mapsto\langle f,x\rangle$ vanishes on the kernel of $(x,z)\mapsto Ax+Bz$, so it factors through the image of this map. Extend the induced functional from the image to $X^s$ by choosing a basis, and write the extension as $\langle\lambda,\cdot\rangle$ with $\lambda\in(X^\vee)^{1\times s}$. Then $f=\lambda A$ and $\lambda B=0$.
+
+(d) Let $(\alpha,\beta)$ be a lossless pair of right formulas. By (a) and (b), $(\alpha\wedge\beta)^\perp=\alpha^\perp+\beta^\perp$ contains $\alpha^\perp$ with the same dimension. By Corollary~\ref{cor:exact}(a), $\alpha^\perp+\beta^\perp=\alpha^\perp$ on $\Ad$, so $\beta^\perp\subseteq\alpha^\perp$ on $X$. By (c), $\alpha(X^\vee)=\ann\alpha^\perp(X)\subseteq\ann\beta^\perp(X)=\beta(X^\vee)$.
+
+(e) Let $\phi$ be $Ax+Bz=0$. The image is $\{x':\exists x,z,\ x'-Fx=0,\ Ax+Bz=0\}$. By definition its dual consists of the $\lambda_1$ for which some $\lambda_2$ satisfies $\lambda_1F=\lambda_2A$ and $\lambda_2B=0$, that is, $\lambda_1F\in\phi^\perp$. The preimage is $AFy+Bz=0$, whose dual is $\{\lambda AF:\lambda B=0\}=\phi^\perp F$.
+\end{proof}
+
+\begin{lemma}[Pairing]\label{lem:pairing}
+Let $\phi$ be a left and $\psi$ a right pp formula in $m$ variables. Suppose that $\langle f,x\rangle=0$ for every $X\in\Ad$, every $x\in\phi(X)$ and every $f\in\psi(X^\vee)$. Then $\phi\subseteq\psi^\perp$ on $\Ad$, and in particular $d(\phi)\le m-d^{\rm op}(\psi)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:duality}(a),(c) applied to the left formula $\psi^\perp$, $\psi(X^\vee)=\psi^{\perp\perp}(X^\vee)$ is the full annihilator of $\psi^\perp(X)$. If $x\in\phi(X)\setminus\psi^\perp(X)$, some functional vanishes on $\psi^\perp(X)$ but not at $x$, contradicting the hypothesis.
+\end{proof}
+
+The pairing lemma converts finite scalar computations into dimension bounds: we evaluate dual objects on $X^\vee$, pair them with primal vectors in $X$, and verify vanishing by identities over $k$. No dimension is ever assigned to a space of pairing tables.
+
+\subsection{The central quadratic extension}
+
+\begin{lemma}\label{lem:F4}
+Let $R$ be a unital $\F_2$-algebra with a normalized Sylvester rank $\rho$. Put $R'=R\otimes_{\F_2}\F_4=R\oplus R\omega$ with $\omega$ central and $\omega^2=\omega+1$. The map
+\[
+ \varphi(a+b\omega)=\begin{pmatrix}a&b\\ b&a+b\end{pmatrix}
+\]
+is a unital ring homomorphism $R'\to M_2(R)$. The function $\nu(X)=\frac12\rho(\varphi(X))$, with $\varphi$ applied entrywise, is a normalized Sylvester rank on $R'$ that extends $\rho$. Moreover $\nu^{\rm op}$ is the corresponding extension of $\rho^{\rm op}$.
+\end{lemma}
+
+\begin{proof}
+For $a,b,c,d\in R$ we have $(a+b\omega)(c+d\omega)=(ac+bd)+(ad+bc+bd)\omega$, because $\omega$ is central. The product $\varphi(a+b\omega)\varphi(c+d\omega)$ has entries $ac+bd$, $ad+bc+bd$, $bc+ad+bd$ and $bd+ac+ad+bc+bd=ac+ad+bc$. Since $(ac+bd)+(ad+bc+bd)=ac+ad+bc$ in characteristic two, this is $\varphi$ of the product. Every product keeps its left factor on the left, so no commutativity is used.
+
+Entrywise expansion commutes with products, direct sums and block triangularity up to a fixed permutation of rows and columns. Hence $\nu$ satisfies (S1)--(S4), with $\nu(1)=\rho(I_2)/2=1$. For $X$ over $R$, $\varphi(X)$ is permutation-equivalent to $X\oplus X$, so $\nu(X)=\rho(X)$. Each $\varphi(a+b\omega)$ is a symmetric pattern of entries, so $\varphi(X^{\mathsf T})=\varphi(X)^{\mathsf T}$ entrywise, and $\nu^{\rm op}(X)=\nu(X^{\mathsf T})$ agrees with the extension of $\rho^{\rm op}$.
+\end{proof}
+
+A fitting over $R$ remains a fitting over $R'$, and its rank is unchanged. All our lower bounds may therefore be proved over $R'$. From now on we assume that $\F_4$ is central in $R$ and take $k=\F_4$. All subspaces are then $\F_4$-subspaces of admissible modules, and $\F_4$-linear combinations of vectors are pp operations. Write $t$ for a fixed root of $X^2+X+1$ in $\F_4$, so the roots are $t$ and $t^2=t+1$.
+
+\begin{lemma}[Eigenspaces]\label{lem:eigen}
+Let $J$ be a map with pp graph on a subspace $D$, functional on $\Ad$ and with $J^2+J+I=0$ on $D$. Then $D=D_t\oplus D_{t^2}$, where $D_\theta=\{x\in D:Jx=\theta x\}$, and $\dim D=\dim D_t+\dim D_{t^2}$.
+\end{lemma}
+
+\begin{proof}
+The maps $E_t=J+t^2I$ and $E_{t^2}=J+tI$ satisfy $E_t+E_{t^2}=I$ and $E_tE_{t^2}=J^2+J+I=0$. Hence they are complementary projections with images $D_t$ and $D_{t^2}$. Apply modularity.
+\end{proof}
+
+\subsection{Configurations and averaging}\label{sec:configurations}
+
+Let $\mathcal P,\mathcal H$ be the points and hyperplanes of $\PG(D,3)$.
+
+\begin{definition}\label{def:configuration}
+A \emph{configuration} of $\PG(D,3)$ over $(R,\rho)$ with \emph{rank} $n$ and \emph{width} $r>0$ consists of a subquotient $V=U/S$ of dimension $n$, subspaces $A_x\subseteq V$ for $x\in\mathcal P$ (\emph{point spaces}) and $W_H\subseteq V$ for $H\in\mathcal H$ (\emph{hyperplane kernels}). It is required that $\dim A_x=r$ and $\dim W_H=n-r$, that $A_x\subseteq W_H$ whenever $x\in H$, and that $\dim(A_x\cap W_H)=0$ and $\dim(A_x+W_H)=n$ whenever $x\notin H$.
+\end{definition}
+
+By Corollary~\ref{cor:exact}, on admissible modules $A_x\subseteq W_H$ for $x\in H$ and $V=A_x\oplus W_H$ for $x\notin H$. In particular two distinct point spaces are disjoint: choose a hyperplane through one of the points avoiding the other.
+
+\begin{lemma}[Configurations of fittings]\label{lem:fitconf}
+Let $M$ be a fitting of $\PG(D,3)$ over $R$ with block size $r$. Let $V=\{y:\exists z,\ y=Mz\}$. Let $A_x$ be the image of the block column $x$, and let $W_H$ be the subspace of $y\in V$ whose block coordinates at $H$ vanish. Then these subspaces form a configuration of rank $\rho(M)$ and width $r$.
+\end{lemma}
+
+\begin{proof}
+$\dim V=\rho(M)$ by Lemma~\ref{lem:ppbounds}. A block column contains an invertible block, so it has rank $r$ by Lemma~\ref{lem:axioms}(b),(c), and $\dim A_x=r$. The projection of $V$ to the block coordinates at $H$ has image $\operatorname{im}M_{H,\bullet}$, of dimension $r$ for the same reason, and kernel $W_H$. So $\dim W_H=\rho(M)-r$ by rank--nullity. If $x\in H$ then $M_{H,x}=0$ gives $A_x\subseteq W_H$ on every module. If $x\notin H$, a vector $M_{\bullet,x}z$ in $W_H$ satisfies $M_{H,x}z=0$, so $z=0$. Every $y\in V$ is the sum of $M_{\bullet,x}M_{H,x}^{-1}y_H\in A_x$ and an element of $W_H$. These hold on all modules, which gives the required dimensions.
+\end{proof}
+
+\begin{definition}[Dual configuration]\label{def:dual}
+Let $V=U/S$ with $U,S$ in $N$ variables. The \emph{dual} of a configuration is the configuration of the dual space over $(R^{\rm op},\rho^{\rm op})$ in the subquotient $V^*=S^\perp/U^\perp$. Its point space at a hyperplane $H$ is $A^*_H=W_H^\perp$, and its hyperplane kernel at a point $x$ is $W^*_x=A_x^\perp$.
+\end{definition}
+
+By Lemma~\ref{lem:duality}, $\dim V^*=(N-d(S))-(N-d(U))=n$, $\dim A^*_H=n-(n-r)=r$ and $\dim W^*_x=n-r$. Incidence reverses containment. For $x\notin H$, $(A_x+W_H)^\perp=A_x^\perp\cap W_H^\perp$ and $(A_x\cap W_H)^\perp=A_x^\perp+W_H^\perp$ have the required dimensions. Under the dot-product polarity of $\PG(D,3)$, which sends the point $[a]$ to the hyperplane $a^\perp$, the dual configuration becomes a configuration of $\PG(D,3)$ again. By Lemma~\ref{lem:duality}(c), on $X^\vee$ for admissible $X$ the dual spaces are the ordinary annihilators. On admissible right modules they satisfy all incidence and complementarity relations.
+
+\begin{definition}[The symmetrized family]\label{def:family}
+Let $\mathfrak c$ be a configuration and $G=\PGL_{D+1}(3)$. For $\gamma\in G$ let $\mathfrak c^\gamma$ be the relabelled configuration with point spaces $A_{\gamma x}$ and hyperplane kernels $W_{\gamma H}$. The \emph{family} $\mathfrak F(\mathfrak c)$ consists of the $2|G|$ configurations $\mathfrak c^\gamma$ and the polarity images of their duals.
+\end{definition}
+
+Every member of $\mathfrak F(\mathfrak c)$ is a configuration with the same rank and width, over $(R,\rho)$ or over $(R^{\rm op},\rho^{\rm op})$. The family is closed under relabelling. Up to equality on admissible modules (double duality) it is also closed under passing to duals. Let a \emph{local quantity} be a rule assigning a dimension $\lambda(\mathfrak f,o)$ to a member $\mathfrak f$ and a geometric datum $o$, such as a tuple of points and hyperplanes. We call it \emph{natural} if $\lambda(\mathfrak f^\gamma,o)=\lambda(\mathfrak f,\gamma o)$. Its \emph{mean}
+\[
+ \overline{\lambda}(o)=\frac{1}{|\mathfrak F|}\sum_{\mathfrak f\in\mathfrak F}\lambda(\mathfrak f,o)
+\]
+is then constant on $G$-orbits of data. Every inequality in this paper is first proved for each member $\mathfrak f$, in terms of its local quantities, by the calculus above. Being linear, it then holds for the means.
+
+\begin{remark}[Convention]\label{rem:convention}
+In the geometric sections we fix a member of the family and argue with its subspaces on admissible modules. A statement such as ``$\dim P=q$'' means that the local dimension of $P$ has mean $q$ over the family. Every inequality is proved with the local dimensions and then averaged. When a dual object is used, its local dimension is a local quantity of the dual member. Its mean equals the mean of the corresponding primal quantity, because duality permutes the family.
+\end{remark}
+
+\section{Compression, rectangular blocks and products}\label{sec:compression}
+
+In this section all algebras are unital $\F_2$-algebras with normalized Sylvester ranks, and $\otimes=\otimes_{\F_2}$. A \emph{pattern} $P$ consists of finite index sets $I,J$ and a partition $I\times J=Z\sqcup N$ into required zero and required nonzero positions, with $N\ne\emptyset$. A \emph{unit fitting} of $P$ over $R$ with block size $r$ has $r\times r$ blocks, zero on $Z$ and invertible on $N$. Let $c(P)$ be the infimum of $\rho(M)/r$ over all algebras, ranks and unit fittings. Then $c(P)\ge1$, because $M$ contains an invertible block.
+
+\subsection{Triangular algebras with free tensors}
+
+Let $(A,a)$ and $(B,b)$ be ranked algebras, let $u,v>0$, and let $m\ge1$. Let $\mathcal T$ be the algebra of matrices $\begin{pmatrix}x&0\\ f&y\end{pmatrix}$ with $x\in A$, $y\in B$ and $f\in(B\otimes A)^m$. Multiplication uses the $(B,A)$-bimodule structure $y\,(\beta\otimes\alpha)\,x=(y\beta)\otimes(\alpha x)$. A $p\times q$ matrix over $\mathcal T$ is a triple $(L,F,R)$ with $L\in A^{p\times q}$, $R\in B^{p\times q}$ and $F=(F_h)_{h\le m}$. Here
+\[
+ F_h\in(B\otimes A)^{p\times q}=B^{p\times1}\otimes A^{1\times q}.
+\]
+Products are given by
+\begin{equation}\label{eq:triprod}
+(L,F,R)(L',F',R')=(LL',\ (F_hL'+RF'_h)_h,\ RR').
+\end{equation}
+A \emph{cover} of $(L,F,R)$ is a pair of finite-dimensional $\F_2$-subspaces $U\subseteq A^{1\times q}$ and $W\subseteq B^{p\times1}$ such that every $F_h$ lies in $W\otimes A^{1\times q}+B^{p\times1}\otimes U$. Equivalently, every $F_h$ vanishes in $(B^{p\times1}/W)\otimes(A^{1\times q}/U)$. Put
+\begin{equation}\label{eq:cover}
+ (u+v)\,c_{\mathcal T}(L,F,R)=\inf_{(U,W)}\Bigl[u\,a\begin{pmatrix}L\\U\end{pmatrix}+v\,b[\,R\ \ W\,]\Bigr],
+\end{equation}
+where $U$ and $W$ in the matrices stand for bases written as rows and columns. The choice of bases is immaterial by Lemma~\ref{lem:axioms}(a). Covers exist, since each $F_h$ is a finite sum of simple tensors.
+
+\begin{lemma}\label{lem:triangular}
+$c_{\mathcal T}$ is a normalized Sylvester rank on $\mathcal T$. If $F=0$ then $(u+v)c_{\mathcal T}(L,0,R)=u\,a(L)+v\,b(R)$.
+\end{lemma}
+
+\begin{proof}
+If $F=0$, the cover $U=W=0$ attains the lower bound $u\,a(L)+v\,b(R)$ given by Lemma~\ref{lem:axioms}(c). In particular $c_{\mathcal T}(0)=0$ and $c_{\mathcal T}(1)=1$. Permuting rows and columns of $(L,F,R)$ transports covers, so $c_{\mathcal T}$ is invariant under permutations.
+
+\emph{Products.} Let $(U,W)$ cover $(L,F,R)$. Write $F'_h=\sum_s z_s\otimes y_s$ and let $Z$ be the matrix with columns $z_s$. Then $(UL',\,W+\operatorname{span}\{Rz_s\})$ covers the product~\eqref{eq:triprod}. Indeed $F_hL'\in W\otimes A+B\otimes UL'$ and $RF'_h=\sum_s Rz_s\otimes y_s$. Its cost is at most that of $(U,W)$, because
+\[
+ \begin{pmatrix}LL'\\UL'\end{pmatrix}=\begin{pmatrix}L\\U\end{pmatrix}L'
+ \quad\text{and}\quad
+ [\,RR'\ \ W\ \ RZ\,]=[\,R\ \ W\,]\begin{pmatrix}R'&0&Z\\0&I&0\end{pmatrix}.
+\]
+Symmetrically, let $(U',W')$ cover $(L',F',R')$. Write $F_h=\sum_s\beta_s\otimes y_s$ and let $Y$ have rows $y_s$. Then $(U'+\operatorname{span}\{y_sL'\},\,RW')$ covers the product. Its cost is at most that of $(U',W')$, because
+\[
+ \begin{pmatrix}LL'\\U'\\YL'\end{pmatrix}=\begin{pmatrix}L&0\\0&I\\Y&0\end{pmatrix}\begin{pmatrix}L'\\U'\end{pmatrix}
+ \quad\text{and}\quad
+ [\,RR'\ \ RW'\,]=R\,[\,R'\ \ W'\,].
+\]
+Taking infima gives (S2).
+
+\emph{Triangles.} Let $(L,F,R)$ be block lower triangular, with diagonal blocks $(L_i,F_i,R_i)$ of sizes $p_i\times q_i$ for $i=1,2$. Split $A^{1\times q}=S_1\oplus S_2$ and $B^{p\times1}=T_1\oplus T_2$ at the block boundaries. Let $(U,W)$ be a cover. Projecting the column factor to $T_1$ shows that $[\,F_{1,h}\ 0\,]$ lies in $\pr_{T_1}W\otimes A+B^{p_1\times1}\otimes U$. Modulo $\pr_{T_1}W$, its row factor lies both in $U$ and in $S_1$. Expanding in a basis of the column quotient, it lies in $U\cap S_1$. Hence $(U\cap S_1,\pr_{T_1}W)$ covers the first diagonal block. Similarly $(\pr_{S_2}U,\,W\cap T_2)$ covers the second.
+
+Now choose a basis of $U$ that starts with a basis of $U\cap S_1$ and continues with lifts of a basis of $\pr_{S_2}U$. Choose a basis of $W$ that starts with lifts of a basis of $\pr_{T_1}W$ and continues with a basis of $W\cap T_2$. After grouping rows and columns, $\binom{L}{U}$ and $[\,R\ W\,]$ become block lower triangular with diagonal blocks equal to the matrices of the two smaller covers. Lemma~\ref{lem:axioms}(e) shows that the cost of $(U,W)$ is at least the sum of the costs of the two covers. This proves (S4) for lower triangles, and for upper triangles after a permutation. Direct sums of covers give $\le$ in (S3), and (S4) gives $\ge$.
+\end{proof}
+
+\begin{lemma}[Saturation]\label{lem:saturation}
+Let $T$ be a $p\times q$ matrix over $\mathcal T$ with $L=R=0$, whose lower corner carries a separate generator at each entry. That is, $F_{(i,j)}=e_i\otimes e_j$ for $(i,j)\in[p]\times[q]$, where $m\ge pq$. For a matrix $Z$ over $B$ placed in the corner $B$ and a matrix $Y$ over $A$ placed in the corner $A$, of compatible sizes,
+\[
+ (u+v)\,c_{\mathcal T}(ZTY)=\min\{v\,b(Z),\ u\,a(Y)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+$ZTY=(0,F,0)$ with $F_{(i,j)}=z_i\otimes y_j$, where $z_i$ is the $i$th column of $Z$ and $y_j$ the $j$th row of $Y$. A pair $(U,W)$ is a cover exactly when $(z_i+W)\otimes(y_j+U)=0$ for all $i,j$, that is, when $z_i\in W$ or $y_j\in U$ for every pair. Hence either all $z_i\in W$ or all $y_j\in U$. In the first case the cost is at least $v\,b(W)\ge v\,b(Z)$, and it equals $v\,b(Z)$ when $W$ is the span of the columns of $Z$. The second case is symmetric.
+\end{proof}
+
+\subsection{Proof of Theorem C}
+
+\begin{proof}[Proof of Theorem~C(i)]
+Let $M$ have blocks $M_{ij}$ of sizes $m_i\times k_j$ over $(R,\rho)$, with $\rho(M_{ij})=0$ on $Z$ and $\rho(M_{ij})\ge\mu$ on $N$. Put $n=\rho(M)$.
+
+\emph{First compression.} Take $A=\F_2$ with ordinary rank, $B=R$, $(u,v)=(\mu,1)$ and $m$ large. For each $j$ let $T_j$ be the $k_j\times1$ matrix over $\mathcal T_1$ carrying separate generators. Put $M'=(0,0,M)\cdot\mathrm{diag}(T_j)$. By Lemma~\ref{lem:triangular}, $c_1(M')\le c_1(0,0,M)=n/(1+\mu)$. By Lemma~\ref{lem:saturation} with $Y=1$, the block $M'_{ij}=M_{ij}T_j$ has
+\[
+ c_1(M'_{ij})=\min\{\rho(M_{ij}),\mu\}/(1+\mu),
+\]
+which equals $\mu/(1+\mu)$ on $N$ and $0$ on $Z$. Let $e=(1,0,0)$. Then $T_j=T_je$, so every block satisfies $M'_{ij}=M'_{ij}e$, and $c_1(e)=\mu/(1+\mu)$.
+
+\emph{Second compression.} Take $A=\mathcal T_1$ with $c_1$, $B=\F_2$, $(u,v)=(1+\mu,\mu)$. Put $M''=\mathrm{diag}(T'_i)\cdot(M',0,0)$, where $T'_i$ is the $1\times m_i$ matrix over $\mathcal T_2$ carrying separate generators. Then
+\[
+ c_2(M'')\le\frac{(1+\mu)\,c_1(M')}{1+2\mu}\le\frac{n}{1+2\mu}.
+\]
+By Lemma~\ref{lem:saturation} with $Z=1$, the entry $M''_{ij}$ has $c_2$-rank $\min\{\mu,(1+\mu)c_1(M'_{ij})\}/(1+2\mu)$. This equals $w:=\mu/(1+2\mu)$ on $N$ and $0$ on $Z$. Let $f=(0,0,1)$ and $\bar e=(e,0,0)$. Then $M''_{ij}=fM''_{ij}\bar e$ and $c_2(f)=c_2(\bar e)=w$.
+
+\emph{A unit fitting.} Work in the pp calculus of $(\mathcal T_2,c_2)$. Let $X=\operatorname{im}\bar e$ and $Y=\operatorname{im}f$. Both have dimension $w$, and each entry $M''_{ij}$ maps $X$ into $Y$. For $(i,j)\in N$, the image of $X$ is $\operatorname{im}M''_{ij}$, of dimension $w$. By Corollary~\ref{cor:exact}, $M''_{ij}\colon X\to Y$ is bijective on admissible modules, and its inverse has a pp graph. For $(i,j)\in Z$, the map is zero on admissible modules.
+
+Let $E$ be the set of maps $X\to X$ with pp graphs functional on $\Ad$, modulo equality on $\Ad$. It is a unital $\F_2$-algebra. For a $p\times q$ matrix $\Gamma$ over $E$, set $\rho_E(\Gamma)=w^{-1}\dim\operatorname{im}(\Gamma\colon X^q\to X^p)$. This is well defined by Corollary~\ref{cor:exact}(a), and $\rho_E(1)=1$. The axioms hold as follows:
+\begin{itemize}
+\item (S2): $\operatorname{im}\Gamma\Gamma'\subseteq\operatorname{im}\Gamma$, and rank--nullity gives $\dim\Gamma(\operatorname{im}\Gamma')\le\dim\operatorname{im}\Gamma'$.
+\item (S3) is clear.
+\item (S4): the image of a block upper triangle projects onto the image of the lower diagonal block, with kernel containing the image of the upper diagonal block.
+\end{itemize}
+Fix $(i_0,j_0)\in N$ and put $\beta=M''_{i_0j_0}$. The matrix $\Gamma=(\beta^{-1}M''_{ij})$ is a unit fitting of $P$ over $(E,\rho_E)$ with block size $1$. Its image is the image of $M''$ on $X^J$ transported by the bijection $(\beta^{-1})^{\oplus I}$. Since $M''=M''\,\mathrm{diag}(\bar e)$, this image has dimension $c_2(M'')$. Hence
+\[
+ c(P)\le\rho_E(\Gamma)\le\frac{n}{(1+2\mu)w}=\frac{n}{\mu}.
+\]
+
+\emph{Transitive patterns.} Let $\operatorname{Aut}(P)$ act transitively on $N$. Form the direct sum of the relabelled matrices $(M_{g(i),g(j)})$ over $g\in\operatorname{Aut}(P)$, and regroup it into blocks indexed by $I\times J$. Its rank is $|\operatorname{Aut}(P)|\,\rho(M)$. Its blocks have rank $0$ on $Z$. Every block on $N$ has rank $|\operatorname{Aut}(P)|$ times the mean rank over $N$, by transitivity. Apply the first part.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C(ii)]
+Let $M$ be a unit fitting of $P\times Q$ with block size $r$. Group its rows and columns by the $P$-index. The block at $(i,j)\in Z_P$ is zero. The block at $(i,j)\in N_P$ is a unit fitting of $Q$, of rank at least $c(Q)\,r$. Part~(i) with $\mu=c(Q)r$ gives $\rho(M)\ge c(P)c(Q)\,r$.
+\end{proof}
+
+\begin{corollary}[Reduction to configurations]\label{cor:reduction}
+Let $c_*>0$. Suppose that every configuration of $\PG(D,3)$ (Definition~\ref{def:configuration}) over every $\F_4$-central ranked algebra satisfies $n\ge c_*r$. Then every generalized fitting of $\PG(D,3)$ over every unital $\F_2$-algebra with mean opposite rank $r>0$ satisfies $\rho(M)\ge c_*r$.
+\end{corollary}
+
+\begin{proof}
+$\PGL_{D+1}(3)$ is transitive on non-incident point--hyperplane pairs: extend a representative of the point by a basis of the hyperplane. By Theorem~C(i) it suffices to show $c(\PG(D,3))\ge c_*$, that is, to treat unit fittings. By Lemma~\ref{lem:F4} we may extend scalars to the $\F_4$-central algebra $R'$ without changing ranks. Lemma~\ref{lem:fitconf} then produces a configuration of rank $\rho(M)$ and width $r$.
+\end{proof}
+
+\section{The plane configuration}\label{sec:plane}
+
+From now on until the end of Section~\ref{sec:elim}, $\mathfrak c$ is a configuration of $\PG(2,3)$ of rank $n$ and width $r$ over an $\F_4$-central ranked algebra $(R,\rho)$, and $\mathfrak F=\mathfrak F(\mathfrak c)$ is its family (Definition~\ref{def:family}). We write $n=3r+d$. By Corollary~\ref{cor:reduction}, Theorem~A follows once we show $n\ge\frac{25277}{7583}r$ for every such $\mathfrak c$. Following Remark~\ref{rem:convention}, a \emph{statistic} is the mean over $\mathfrak F$ of a natural local quantity. All subspaces live on admissible modules and are handled with the calculus of Section~\ref{sec:pp}.
+
+\subsection{Coordinates}
+
+We use standard facts about finite projective spaces~\cite{Hirschfeld}. Points and lines of $\PG(2,3)$ are both represented by vectors of $\F_3^3$ whose first nonzero coordinate is $1$. We number these thirteen vectors $0,1,\dots,12$ in lexicographic order. The point $x$ lies on the line $N$ if and only if $\langle x,N\rangle=0$ in $\F_3$. Table~\ref{tab:plane} lists the vectors and the lines. Since incidence is symmetric, the map sending the point with vector $a$ to the line with vector $a$ is a polarity.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+$i$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+vector & 001 & 010 & 011 & 012 & 100 & 101 & 102 & 110 & 111 & 112 & 120 & 121 & 122\\
+\midrule
+points & 1 & 0 & 3 & 2 & 0 & 1 & 1 & 0 & 3 & 2 & 0 & 2 & 3\\
+on line $i$ & 4 & 4 & 4 & 4 & 1 & 6 & 5 & 10 & 6 & 5 & 7 & 6 & 5\\
+ & 7 & 5 & 9 & 8 & 2 & 9 & 8 & 11 & 8 & 9 & 8 & 7 & 7\\
+ & 10 & 6 & 11 & 12 & 3 & 12 & 11 & 12 & 10 & 10 & 9 & 11 & 12\\
+\bottomrule
+\end{tabular}
+\caption{The points and lines of $\PG(2,3)$.}\label{tab:plane}
+\end{table}
+
+\begin{lemma}\label{lem:trans}
+Let $G=\PGL_3(3)$.
+\begin{enumerate}[label=(\alph*)]
+\item $G$ is transitive on ordered triples of non-collinear points and on ordered triples of distinct collinear points. Dually for lines.
+\item Fix a line $M$. Its stabilizer $G_M$ is transitive on ordered triples of non-collinear points off $M$. The stabilizer of $M$ and of a point $x\notin M$ induces the full symmetric group on the four points of $M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A non-collinear triple of points is given by a basis of $\F_3^3$. For a collinear triple, choose representatives $a,b$ of the first two points. The four points of their line are $[a],[b],[a+b],[a-b]$. Replacing $b$ by $-b$ if necessary, $a+b$ represents the third point. Extend $a,b$ by a third vector to a basis. Any two such bases are related by an element of $\GL_3(3)$. Lines are handled by the polarity. (b) Take $M=\{x_3=0\}$. Then $G_M$ contains the affine group of $\F_3^2$, which is transitive on ordered affine bases. The stabilizer of $M$ and the affine point $(0,0)$ contains $\GL_2(3)$. It acts faithfully on the four points of $M$ through $\PGL_2(3)$, of order $24$, so it induces all of $\mathrm{Sym}(4)$.
+\end{proof}
+
+\emph{Charts.} An \emph{anti-flag} is a pair $(x,L)$ of a point and a line with $x\notin L$. The \emph{chart} with \emph{origin} $x$ and \emph{infinity} $L$ uses the following frame. Let $a,b$ be the vectors of the two lowest-numbered points of $L$ and $o$ the vector of $x$. The affine point with coordinates $(\alpha,\beta)\in\F_3^2$ is $[o+\alpha a+\beta b]$, and the direction $(\alpha,\beta)$ is the point $[\alpha a+\beta b]$ of $L$. We use the four direction vectors
+\[
+ v_1=(1,0),\quad v_2=(0,1),\quad v_3=(1,1),\quad v_4=(1,2).
+\]
+The \emph{ray} of direction $j$ is the line through $x$ and the point $\infty_j\in L$ of direction $v_j$. Its affine points are $x$, $x+v_j$ and $x-v_j$. Put $\epsilon_{ij}=1$ if $\det(v_i,v_j)=-1$ and $\epsilon_{ij}=0$ otherwise. For $i\ne j$ the ray of direction $j$ minus the origin meets the two lines of direction $i$ not through $x$, which we call the \emph{positive} and \emph{negative parallels} $\{\det(v_i,\cdot)=1\}$ and $\{\det(v_i,\cdot)=-1\}$. The point $x+v_j$ lies on the positive parallel if and only if $\epsilon_{ij}=0$. For example, the chart with origin $0$ and infinity $0$ has
+\begin{equation}\label{eq:chart00}
+ (x+v_j)_{j}=(2,5,8,12),\qquad (x-v_j)_{j}=(3,6,9,11),\qquad (\infty_j)_{j}=(1,4,7,10).
+\end{equation}
+
+\subsection{Basic dimensions and tests}
+
+\begin{lemma}\label{lem:planebasic}
+\begin{enumerate}[label=(\alph*)]
+\item Three non-collinear point spaces are independent. Hence $d\ge0$.
+\item Let $x,y,z$ be distinct points of a line $N$ and $w$ its fourth point. Then $2r\le\dim(A_x+A_y+A_z)\le 2r+d$. Put $q_{xyz}=\dim(A_x+A_y+A_z)-2r$.
+\item In the \emph{relation space} $\mathcal R_{xyz}=\{(\xi,\eta,\zeta)\in A_x\oplus A_y\oplus A_z:\ \xi+\eta+\zeta=0\}$ each coordinate projection is injective. The image of the first one is the \emph{test} $\mathcal T_x(w)=A_x\cap(A_y+A_z)$ at $x$ omitting $w$. All three have dimension $r-q_{xyz}$.
+\end{enumerate}
+The same statements hold for the dual configuration, with lines in place of points. We write $\mathcal R^*_{KLN}$ for the dual relation space of three concurrent lines, $q^*_{KLN}$ for their excess, and $\mathcal D_K(N')$ for the dual test $A^*_K\cap(A^*_L+A^*_N)$, where $N'$ is the fourth line through the common point.
+\end{lemma}
+
+\begin{proof}
+(a) If $x\notin yz$, then $A_y+A_z\subseteq W_{yz}$ and $A_x\cap W_{yz}=0$. Since $A_y\cap A_z=0$, the sum $A_x+A_y+A_z$ is direct, of dimension $3r\le n$. (b) The lower bound holds because $A_x\cap A_y=0$. The upper bound holds because $A_x+A_y+A_z\subseteq W_N$. (c) If $\xi=0$ then $\eta=\zeta\in A_y\cap A_z=0$, and similarly for the other coordinates. The first projection has image $A_x\cap(A_y+A_z)$, whose dimension is $r+2r-(2r+q_{xyz})$ by modularity.
+\end{proof}
+
+Let $q$ be the statistic $\overline{q_{xyz}}$. By Lemma~\ref{lem:trans}(a) it does not depend on the collinear triple. The family is closed under duality, so the mean of the dual excess $q^*$ is also $q$. We obtain the first inequality:
+\begin{equation}\label{row:triple}
+ \eta:=d-q\ \ge\ 0. \tag{R0}
+\end{equation}
+
+For subspaces $X\subseteq V$ we write $X^\perp\subseteq V^*$ for the annihilator in the dual configuration. By Lemma~\ref{lem:duality}, $\dim X^\perp=n-\dim X$, $(X\cap Y)^\perp=X^\perp+Y^\perp$ and $(X+Y)^\perp=X^\perp\cap Y^\perp$.
+
+\subsection{Labels}
+
+Fix a line $M$, called the line at infinity. Points off $M$ and lines other than $M$ are \emph{affine}. For an affine point $x$ we have $V=A_x\oplus W_M$. The projection $\pi_M\colon V\to V/W_M$ identifies $A_x$ with $V/W_M$ for every affine point $x$. Two affine lines are \emph{parallel} if they meet on $M$. Every affine line $R$ has exactly two parallels $N,N'$, namely the remaining lines through the point $R\cap M$. The \emph{label} of $R$ is
+\[
+ P^M_R=\pi_M(W_N\cap W_{N'})\ \subseteq\ V/W_M .
+\]
+
+\begin{lemma}\label{lem:labels}
+\begin{enumerate}[label=(\alph*)]
+\item $\dim P^M_R=q^*_{MNN'}$.
+\item $P^M_R=\mathcal D_M(R)^\perp/W_M$. For every affine point $x$, the subspace $\{a\in A_x:\langle f,a\rangle=0\ \text{for all}\ f\in\mathcal D_M(R)\}$ is mapped isomorphically onto $P^M_R$ by $\pi_M$.
+\item Dually, let $G$ be a point and $w\ne G$ another point. Then $\mathcal T_G(w)^\perp/A_G^\perp$ is the label of the dual line $w$ in the dual configuration with dual line at infinity $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By rank--nullity, $\dim P^M_R=\dim(W_N\cap W_{N'})-\dim(W_N\cap W_{N'}\cap W_M)$. By duality, these two numbers are $n-\dim(A^*_N+A^*_{N'})=n-2r$ and $n-\dim(A^*_N+A^*_{N'}+A^*_M)=n-2r-q^*_{MNN'}$.
+
+(b) We have $\mathcal D_M(R)=W_M^\perp\cap(W_N^\perp+W_{N'}^\perp)=(W_M+W_N\cap W_{N'})^\perp$. Hence $\mathcal D_M(R)^\perp=W_M+W_N\cap W_{N'}$, whose image modulo $W_M$ is $P^M_R$. On admissible modules the subspace of $A_x$ annihilated by $\mathcal D_M(R)$ is $A_x\cap\mathcal D_M(R)^\perp$ by Lemmas~\ref{lem:duality}(c) and~\ref{lem:pairing}. Since $\mathcal D_M(R)^\perp\supseteq W_M$ and $V=A_x\oplus W_M$, the projection $\pi_M$ maps $A_x\cap\mathcal D_M(R)^\perp$ isomorphically onto $\mathcal D_M(R)^\perp/W_M$.
+
+(c) Let $y,z$ be the remaining points of the line $Gw$. In the dual configuration, the dual line $w$ has the dual point $Gw$ at infinity, and its two parallels are the dual lines $y,z$. Its label is therefore
+\[
+ \bigl((A_y^\perp\cap A_z^\perp)+A_G^\perp\bigr)/A_G^\perp=\bigl((A_y+A_z)\cap A_G\bigr)^\perp/A_G^\perp=\mathcal T_G(w)^\perp/A_G^\perp. \qedhere
+\]
+\end{proof}
+
+By Lemma~\ref{lem:labels}(a) and the duality of the family, every label has mean dimension $q$. We introduce the following statistics of labels at a line $M$. Here $x\ne y$ are affine points, and \emph{concurrent} means passing through a common affine point.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+statistic & mean dimension of\\
+\midrule
+$\alpha$ & $P_R\cap P_{R'}$ for two concurrent affine lines\\
+$\kappa$, $\kappa_4$ & the intersection of three, respectively all four, labels through an affine point\\
+$v$, $s$ & the sum of three, respectively all four, labels through an affine point\\
+$e$ & $U_x\cap U_y$ minus $q$, where $U_x=\sum_{R\ni x}P_R$\\
+$\varpi$ & the sum of the three labels of a parallel class\\
+$T$ & the sum of all twelve labels\\
+\bottomrule
+\end{tabular}
+\end{center}
+By Lemma~\ref{lem:trans}(b), each of these data forms a single orbit of the stabilizer of $M$, so each statistic is well defined. We also put
+\[
+ \varepsilon=3q-r,\qquad \sigma=s-2q .
+\]
+
+\begin{lemma}[Tests at a point]\label{lem:dualstats}
+Let $(G,M)$ be an anti-flag, let $w_1,\dots,w_4$ be the points of $M$ and let $H_j=\mathcal T_G(w_j)$. For every set $S$ of indices, the mean dimension of $\bigcap_{j\in S}H_j$ equals $r$ minus the mean dimension of the sum of $|S|$ labels through an affine point. In particular the means of $\dim H_j$, $\dim(H_j\cap H_k)$, $\dim(H_j\cap H_k\cap H_l)$ and $\dim K$, where $K=\bigcap_jH_j$, are $r-q$, $r-2q+\alpha$, $r-v$ and $r-s$. Likewise, the intersection of all twelve tests at $G$ has mean dimension $r-T$.
+\end{lemma}
+
+\begin{proof}
+Put $Q_j=H_j^\perp/A_G^\perp$. Inside the subquotient $A_G$, whose dual is $V^*/A_G^\perp$, we have $\dim\bigcap_{j\in S}H_j=r-\dim\sum_{j\in S}Q_j$. By Lemma~\ref{lem:labels}(c), $Q_j$ is the label of the dual line $w_j$ in the dual configuration with infinity $G$. The dual lines $w_1,\dots,w_4$ all pass through the dual point $M$, which is affine since $G\notin M$. Hence $\dim\sum_{j\in S}Q_j$ is a sum of $|S|$ concurrent labels of the dual member, and its mean is the corresponding primal statistic. The twelve tests at $G$ omit the twelve points other than $G$, and their annihilators are the twelve dual labels.
+\end{proof}
+
+\subsection{The cover inequality}
+
+\begin{lemma}[Affine cover]\label{lem:cover}
+$2T\le 9s-12q+5\alpha-2e$.
+\end{lemma}
+
+\begin{proof}
+Work with the labels at $M$ in one member. For an affine point $u$ and labels $P_1,P_2,P_3$ of three lines through $u$, put
+\[
+ c_u(P_1,P_2;P_3)=\dim(P_1+P_2+P_3)-\dim(P_1+P_2),\qquad j_u=\dim U_u-\dim(P_1+P_2+P_3),
+\]
+the latter for the fourth line. Their means are $c=v-2q+\alpha$ and $j=s-v$. By modularity, the gain $\dim(S+P)-\dim S$ obtained by adding a subspace $P$ to a subspace $S$ does not increase when $S$ grows. Hence $j_u\le c_u(P_1,P_2;P_4)$, and on averaging, $j\le c$.
+
+Fix distinct affine points $x,y$, and let $w$ be the third affine point of the line $xy$. Seven affine lines pass through $x$ or $y$, and their labels sum to $U_x+U_y$, of dimension $2\dim U_x-\dim(U_x\cap U_y)$. The five remaining lines are the two parallels of $xy$ and the three other lines through $w$. Add one of the two parallels. The six lines through $x$ or $y$ other than $xy$ meet it in three points, so at one of these points at least two lines are present. Next add the three lines through $w$. Each of them now has a point at which at least three present lines pass. Finally add the last parallel, which also has such a point. These incidences are checked by the script for all $72$ ordered pairs $(x,y)$. At each step the gain is at most the local gain $c_u$ or $j_u$ at the point found. Taking means,
+\[
+ T\le 2s-q-e+c+4j\le 2s-q-e+\tfrac52(c+j)=2s-q-e+\tfrac52(s-2q+\alpha),
+\]
+because $c+4j\le\frac52(c+j)$ is equivalent to $j\le c$.
+\end{proof}
+
+This is the inequality
+\begin{equation}\label{row:cover}
+ 9s-12q+5\alpha-2e-2T\ \ge\ 0. \tag{R1}
+\end{equation}
+
+\subsection{Corner maps}
+
+Fix an anti-flag $(G,M)$ and use the chart with origin $G$ and infinity $M$. Write $X=A_G$, identified with $V/W_M$, so that the labels $P_i:=P^M_{\ell_i}$ of the four rays $\ell_i$ are subspaces of $X$. Let $H_j=\mathcal T_G(\infty_j)=X\cap(A_{G+v_j}+A_{G-v_j})$. For $z\in H_j$ let $T_jz=\pi_M(a)$, where $a$ is the component of $z$ in $A_{G+v_j}$ in the decomposition $A_{G+v_j}\oplus A_{G-v_j}$. For distinct $i,j,k$ define on $H_j\cap H_k$
+\[
+ p_{i;jk}=T_j+T_k+(\epsilon_{ij}+\epsilon_{ik})I .
+\]
+
+\begin{lemma}\label{lem:cornermaps}
+Let $i,j,k,l$ be the four directions in some order.
+\begin{enumerate}[label=(\alph*)]
+\item For $z\in H_j\cap H_k$, let $c_j,c_k$ be the components of $z$ on the rays $j,k$ lying on the positive parallel of direction $i$. Then $c_j+c_k\in W_{N_+}\cap W_{N_-}$, where $N_\pm$ are the two parallels of direction $i$, and $p_{i;jk}(z)=\pi_M(c_j+c_k)\in P_i$.
+\item $p_{i;jk}+p_{l;jk}=I$ on $H_j\cap H_k$, and $p_{i;jk}+p_{i;kl}+p_{i;lj}=0$ on $H_j\cap H_k\cap H_l$.
+\item For the six edges $12,13,14,23,24,34$, the index $f\notin\{j,k\}$ with $p_{f;jk}=T_j+T_k$ is $4,2,2,1,3,2$ respectively.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The point $G+v_j$ lies on $N_+$ if and only if $\epsilon_{ij}=0$, and otherwise $G-v_j$ does. Since $\pi_M(z)=z$, the projection of the chosen component on ray $j$ is $T_jz+\epsilon_{ij}z$. The chosen components lie in point spaces of points of $N_+$, so $c_j+c_k\in W_{N_+}$. The complementary components $z+c_j$ and $z+c_k$ lie on $N_-$, and their sum is $c_j+c_k$ in characteristic two. Hence $c_j+c_k\in W_{N_+}\cap W_{N_-}$, and its projection lies in $P_i$. (b) The first identity is equivalent to $\epsilon_{ij}+\epsilon_{ik}+\epsilon_{lj}+\epsilon_{lk}=1$, which holds for all six choices. In the second, every $T$ and every $\epsilon$ occurs twice. (c) is a direct computation. All three facts are checked by the script.
+\end{proof}
+
+\subsection{The pencil inequality}
+
+For distinct $i,j$ put $E_{ij}=P_i\cap P_j$. For each $i$, with $\{j,k,l\}$ the other indices, put
+\[
+ K_i=H_j\cap H_k\cap H_l,\qquad L_i=K_i\cap P_i,\qquad W_i=E_{ij}+E_{ik}+E_{il}.
+\]
+
+\begin{lemma}[Pencil]\label{lem:pencil}
+Let $b$ be the mean of $\dim L_i$. Then $b\ge r-3q+2\alpha$ and $2b+4\kappa-\kappa_4\le5\alpha$. Consequently
+\begin{equation}\label{row:pencil}
+ \alpha+2\varepsilon-3\kappa\ \ge\ 0. \tag{R2}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $z\in K_i$, Lemma~\ref{lem:cornermaps}(b) gives $z=p_{i;kl}(z)+p_{j;kl}(z)\in P_i+P_j$ and likewise $z\in P_i+P_k$. Modulo $P_i$, the image of $z$ therefore lies in the intersection of the images of $P_j$ and $P_k$. These images have dimensions $q-\alpha$ each and their sum has dimension $v-q$, so their intersection has dimension $2(q-\alpha)-(v-q)$ in mean. The kernel of $K_i\to X/P_i$ is $L_i$. With Lemma~\ref{lem:dualstats},
+\[
+ b\ \ge\ (r-v)-\bigl(2(q-\alpha)-(v-q)\bigr)=r-3q+2\alpha .
+\]
+
+For $z\in L_i$ put $u_j=p_{j;kl}(z)=z+p_{i;kl}(z)$, and define $u_k,u_l$ cyclically. Since $z$ and $p_{i;kl}(z)$ lie in $P_i$, we get $u_j\in E_{ij}$, and similarly $u_k\in E_{ik}$, $u_l\in E_{il}$. By Lemma~\ref{lem:cornermaps}(b), $u_j+u_k+u_l=z$. Hence $L_i\subseteq W_i$, and symmetrically $L_j\subseteq W_j$. Both $L_i\cap E_{ij}$ and $L_j\cap E_{ij}$ lie in $E_{ij}$, and
+\[
+ \dim(L_i\cap L_j)\ \ge\ (\dim L_i+\dim E_{ij}-\dim W_i)+(\dim L_j+\dim E_{ij}-\dim W_j)-\dim E_{ij}.
+\]
+For $z\in L_i\cap L_j$ we have $p_{i;kl}(z)=z+u_j\in E_{ij}$ and $p_{i;kl}(z)=u_k+u_l\in E_{ik}+E_{il}$. So $p_{i;kl}(z)\in U:=E_{ij}\cap(E_{ik}+E_{il})$, and symmetrically $p_{j;kl}(z)\in U':=E_{ij}\cap(E_{jk}+E_{jl})$. Since $z=p_{i;kl}(z)+p_{j;kl}(z)$, we get $L_i\cap L_j\subseteq U+U'$. By modularity, $\dim U=\dim E_{ij}+\dim(E_{ik}+E_{il})-\dim W_i$, where $E_{ik}\cap E_{il}=P_i\cap P_k\cap P_l$. Both $U$ and $U'$ contain $(P_i\cap P_j\cap P_k)+(P_i\cap P_j\cap P_l)$, whose two summands meet in $\bigcap_mP_m$. Combining these facts, the terms $\dim W_i$ and $\dim W_j$ cancel, and taking means gives
+\[
+ 2b+\alpha\ \le\ 2(3\alpha-\kappa)-(2\kappa-\kappa_4),
+\]
+which is the second claim. Finally $\kappa_4\le\kappa$, so $2b+3\kappa\le5\alpha$. Inserting the first claim gives $3\kappa\le\alpha+2(3q-r)$.
+\end{proof}
+
+\subsection{The parallel-class inequality}
+
+Number the nine affine points in the lexicographic order of their coordinates in $\F_3^2$, as $0=(0,0),1=(0,1),\dots,8=(2,2)$. Number the twelve affine lines $1,\dots,12$ as
+\[
+ 258,\ 147,\ 678,\ 246,\ 156,\ 345,\ 237,\ 138,\ 012,\ 036,\ 057,\ 048,
+\]
+where $258$ denotes the line with points $2,5,8$. Write $P_1,\dots,P_{12}$ for their labels. The lines $3,6,9$ form a parallel class. The triples of lines $\{3,5,10\}$, $\{3,8,12\}$, $\{6,8,10\}$ and $\{6,2,12\}$ are concurrent at the points $6$, $8$, $3$ and $4$ respectively. Moreover $U_1=P_2+P_5+P_8+P_9$ and $U_0=P_9+P_{10}+P_{11}+P_{12}$.
+
+\begin{lemma}[Parallel class]\label{lem:parallel}
+$\varpi\ge3q-3e-2\alpha-4(v-2q+\alpha)$. Since $v\le s$,
+\begin{equation}\label{row:parallel}
+ \varpi-3q+3e+6\alpha+4\sigma\ \ge\ 0. \tag{R3}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The space of relations $(a_3,a_6,a_9)\in P_3\oplus P_6\oplus P_9$ with $a_3+a_6+a_9=0$ has dimension $3q-\varpi$ in mean. Consider all lifts
+\[
+ a_3=b_5+b_{10}=c_8+c_{12},\qquad a_6=d_{10}+d_8=f_{12}+f_2,
+\]
+where each subscript names the label containing the variable. The condition $a_3\in P_5+P_{10}$ has cost at most $\dim P_3-\dim(P_3\cap(P_5+P_{10}))$, whose mean is $v-2q+\alpha$, because lines $3,5,10$ are concurrent. The same holds for the other three conditions. Given the relation, each decomposition is unique up to an element of the intersection of its two labels, which has mean dimension $\alpha$. Hence the lifted space has mean dimension at least $3q-\varpi-4(v-2q+\alpha)+4\alpha$.
+
+On the lifted space consider the three maps
+\[
+ c_{12}+f_{12}=a_9+c_8+f_2,\qquad b_{10}+d_{10}=a_9+b_5+d_8,\qquad c_8+d_8=a_9+c_{12}+d_{10}.
+\]
+The first lies in $P_{12}\cap U_1$, the second in $P_{10}\cap U_1$ and the third in $P_8\cap U_0$. Since lines $12$ and $10$ pass through $0$ and line $8$ passes through $1$, all three lie in $U_0\cap U_1$. This space has mean dimension $q+e$ and contains $P_9$, the label of the line $01$. Each of the lines $12,10,8$ meets line $9$, so each image lies in some $P_m\cap U_0\cap U_1$, of dimension at most $\dim(U_0\cap U_1)-\dim P_9+\dim(P_m\cap P_9)$, which has mean $e+\alpha$.
+
+On the common kernel we have $a_9=b_5+d_8=c_8+f_2$ and $c_8=d_8$, so $b_5=f_2\in P_5\cap P_2$. Killing $b_5$ costs at most $\alpha$. Then $a_9=c_8=d_8\in P_8\cap P_9$, and killing it costs at most $\alpha$. Then $a_3=a_6$ and $b_{10}=d_{10}=c_{12}=f_{12}=a_3\in P_{10}\cap P_{12}$, and killing it costs at most $\alpha$. Now all variables vanish. Lines $5,2$ meet at $1$, lines $8,9$ meet at $1$, and lines $10,12$ meet at $0$. Therefore
+\[
+ 3q-\varpi-4(v-2q+\alpha)+4\alpha\ \le\ 3(e+\alpha)+3\alpha .
+\]
+For the second form use $v-2q+\alpha\le s-2q+\alpha=\sigma+\alpha$.
+\end{proof}
+
+All incidences used here are checked by the script.
+
+\section{The raw tetrahedron and the two-centre lemma}\label{sec:tetra}
+
+Fix an anti-flag $(G,M)$ and keep the notation $X=A_G\cong V/W_M$, $H_j$, $T_j$, $P_i$, $p_{i;jk}$ of Section~\ref{sec:plane}. Put $Q_j=H_j^\perp/A_G^\perp$, a subspace of the dual subquotient $X^*=V^*/A_G^\perp$ of dimension $r$. Recall that the dual of a subquotient $Y/Y_0$ is $Y_0^\perp/Y^\perp$ (Lemma~\ref{lem:duality}). Every construction below is invariant under relabelling the four directions. This is because $p_{i;jk}(z)$ is the projection of the sum of the two components of $z$ on the rays $j,k$ that lie on a common parallel of direction $i$, and both parallels give the same value (Lemma~\ref{lem:cornermaps}(a)).
+
+\subsection{The tetrahedron space}
+
+Let $\mathcal C$ be the space of \emph{edge assignments} $z=(z_{jk})$, indexed by the six pairs $\{j,k\}\subseteq\{1,2,3,4\}$, with $z_{jk}\in H_j\cap H_k$ and $\sum_{k\ne j}z_{jk}=0$ for every $j$. For a quadruple $Y_1,\dots,Y_4$ of subspaces let $\Gamma(Y)$ be the space of arrays $(a_{ij})_{i\ne j}$ with $a_{ij}\in Y_i$, all of whose row sums $\sum_{j\ne i}a_{ij}$ and column sums $\sum_{i\ne j}a_{ij}$ vanish.
+
+\begin{lemma}\label{lem:tetracount}
+$\dim\mathcal C=3r-2\sum_j\dim Q_j+\dim\Gamma(Q)$.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma\colon\bigoplus_{j<k}(H_j\cap H_k)\to\bigoplus_jH_j$ be the vertex-sum map, so $\mathcal C=\ker\Sigma$. By Lemma~\ref{lem:duality}(e), the annihilator of $\operatorname{im}\Sigma$ in $\bigoplus_jX^*/Q_j$ is the kernel $\mathcal A$ of the transpose. It consists of the families $(\phi_j+Q_j)_j$ with $\phi_j+\phi_k\in(H_j\cap H_k)^\perp=Q_j+Q_k$ for all $j\ne k$.
+
+Let $\Psi$ be the space of six-tuples $(\psi_{jk})$ in $X^*$ such that $\psi_{jk}+\psi_{jl}\in Q_j$ whenever $j,k,l$ are distinct. The map $\Psi\to\mathcal A$, $\psi\mapsto(\psi_{jk}+Q_j)_j$, is well defined. It is surjective: given $(\phi_j+Q_j)\in\mathcal A$, choose $\psi_{jk}$ in the non-empty set $(\phi_j+Q_j)\cap(\phi_k+Q_k)$. Its kernel is $\bigoplus_{j<k}(Q_j\cap Q_k)$.
+
+Next map $\Psi\to\Gamma(Q)$ by $a_{ij}=\psi_{ik}+\psi_{il}$, where $\{k,l\}=\{1,2,3,4\}\setminus\{i,j\}$. Let $\Lambda$ be the graph whose vertices are the six pairs, two pairs being adjacent when they share an index. Its twelve edges $\{ik,il\}$ correspond to the ordered pairs $(i,j)$, and $a_{ij}$ is the difference of $\psi$ along the edge $(i,j)$. The graph $\Lambda$ is connected and its cycle space over $\F_2$ has dimension $12-6+1=7$. It is spanned by its eight triangles, as the script checks. These triangles are the four \emph{stars} $\{ij,ik,il\}$ and the four \emph{faces}, each formed by the three pairs inside a $3$-subset. The sum of $a$ around the star at $i$ is the row sum at $i$. The sum around the face missing $j$ is the column sum at $j$. Hence $a\in\Gamma(Q)$. Conversely, an array in $\Gamma(Q)$ sums to zero around every cycle, so it integrates along a spanning tree to some $\psi\in\Psi$. Two integrals differ by a constant tuple. Therefore $\dim\Psi=r+\dim\Gamma(Q)$.
+
+Putting these together, with $\dim(H_j\cap H_k)=r-\dim Q_j-\dim Q_k+\dim(Q_j\cap Q_k)$ and $\dim H_j=r-\dim Q_j$,
+\[
+ \dim\mathcal C=\sum_{j<k}\dim(H_j\cap H_k)-\sum_j\dim H_j+\dim\Psi-\sum_{j<k}\dim(Q_j\cap Q_k)=3r-2\sum_j\dim Q_j+\dim\Gamma(Q). \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Raw tetrahedron]\label{prop:tetra}
+Define $\Theta\colon\mathcal C\to\Gamma(P)$ by $\Theta(z)_{ij}=\sum_{k\notin\{i,j\}}p_{i;jk}(z_{jk})$, and let $\mathcal C_0=\ker\Theta$.
+\begin{enumerate}[label=(\alph*)]
+\item $\Theta$ maps $\mathcal C$ into $\Gamma(P)$.
+\item Let $z\in\mathcal C_0$. For each $i$ the three values $p_{i;jk}(z_{jk})$ with $i\notin\{j,k\}$ coincide. Call this common value the \emph{corner} $b_i(z)\in P_i$. Then $z_{jk}=b_i+b_l$ whenever $\{i,j,k,l\}=\{1,2,3,4\}$, $\sum_ib_i=0$, and opposite edges carry equal values, which lie in $K=\bigcap_jH_j$.
+\item The map $z\mapsto z_{12}$ is injective on $\mathcal C_0$. Its image $D=D_{G,M}\subseteq K$ does not depend on the edge used or on the frame. Put $J=T_1+T_2+T_3+T_4$ on $K$. Then $J$ maps $D$ to itself, $J^2+J+I=0$ on $D$, and $D=D_t\oplus D_{t^2}$ splits into the two eigenspaces of $J$. For $x=z_{12}$, with $\pi=(T_3+T_4)|_D$ and $(c_1,c_2,c_3,c_4)=(I,0,J^2,J)$,
+\[
+ z_{jk}=(c_j+c_k)x,\qquad b_i(z)=(\pi+c_i)x\in P_i .
+\]
+\item $\dim D\ge\dim\mathcal C-\dim\Gamma(P)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Each term lies in $P_i$ by Lemma~\ref{lem:cornermaps}(a). In the row sum at $i$, each pair $\{j,k\}$ not containing $i$ occurs twice, as $(j,k)$ and $(k,j)$. In the column sum at $j$, the pair $\{j,k\}$ occurs for the two indices $i\notin\{j,k\}$. Its two terms add up to $z_{jk}$ by Lemma~\ref{lem:cornermaps}(b). So the column sum is $\sum_{k\ne j}z_{jk}=0$.
+
+(b) The vanishing of $\Theta(z)_{ij}$ and $\Theta(z)_{ik}$ says that the three values coincide. Lemma~\ref{lem:cornermaps}(b) gives $z_{jk}=p_{i;jk}(z_{jk})+p_{l;jk}(z_{jk})=b_i+b_l$. Next, $\sum_{j<k}(T_j+T_k)z_{jk}=\sum_jT_j\bigl(\sum_{k\ne j}z_{jk}\bigr)=0$. By Lemma~\ref{lem:cornermaps}(c), $(T_j+T_k)z_{jk}=b_{f(jk)}$ with $(f(jk))=(4,2,2,1,3,2)$, in which every index occurs an odd number of times. Hence $\sum_ib_i=0$. Then $z_{jk}=b_i+b_l=b_j+b_k=z_{il}$, and this common value lies in $H_i\cap H_j\cap H_k\cap H_l=K$.
+
+(c) Put $x=z_{12}=z_{34}$ and $y=z_{13}=z_{24}$. The vertex condition at $1$ gives $z_{14}=z_{23}=x+y$. Put $b=b_2$. From (b), $b_4=b+y$, $b_3=b+x+y$ and $b_1=b+x$. The corners at the indices $f(jk)$ give the six equations
+\[
+ \begin{gathered}
+ (T_1+T_2)x=b+y,\qquad (T_1+T_3)y=b,\qquad (T_1+T_4)(x+y)=b,\\
+ (T_2+T_3)(x+y)=b+x,\qquad (T_2+T_4)y=b+x+y,\qquad (T_3+T_4)x=b .
+ \end{gathered}
+\]
+Adding the first and the last gives $Jx=y$. Adding the second and the fifth gives $Jy=x+y$. Hence $y$ and $b=\pi x$ are determined by $x$, and $z\mapsto x$ is injective. Moreover $J^2x=x+Jx$, and the corners are $b_1=(\pi+I)x$, $b_2=\pi x$, $b_3=(\pi+I+J)x=(\pi+J^2)x$ and $b_4=(\pi+J)x$. The edge values are $x,Jx,J^2x$, which is $(c_j+c_k)x$.
+
+Since $\mathcal C$, $\Theta$ and $\Gamma(P)$ are invariant under relabelling the directions, so is $\mathcal C_0$. Applying the transposition of the directions $2$ and $3$ to $z$ produces an element of $\mathcal C_0$ whose value on the edge $12$ is $z_{13}=Jx$. Hence $Jx\in D$, and likewise the image does not depend on the edge. A change of frame relabels and reorients the rays. Reorienting ray $j$ replaces $T_j$ by $T_j+I$, so $J$ changes by a multiple of $I$ and $D$ does not change. The splitting is Lemma~\ref{lem:eigen}. (d) is rank--nullity for $\Theta$.
+\end{proof}
+
+We write $h_D$ for the mean of $\dim D_{G,M}$. For each $i$ let $\ker(\pi+c_i)\subseteq D$ be the subspace of $x$ whose element of $\mathcal C_0$ has vanishing corner $b_i$. Let $k$ be the mean of its dimension. By Lemma~\ref{lem:trans}(b) this does not depend on $i$.
+
+\begin{corollary}\label{cor:tetra}
+\begin{equation}\label{row:tetra}
+ h_D-3r+8q\ \ge\ 0,\qquad r-s-h_D\ \ge\ 0. \tag{R4, R5}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:tetracount} and Proposition~\ref{prop:tetra}(d), $\dim D_{G,M}\ge3r-2\sum_j\dim Q_j+\dim\Gamma(Q)-\dim\Gamma(P)$. The quadruple $(Q_j)$ is the quadruple of labels through the affine point $M$ of the dual member with infinity $G$ (Lemma~\ref{lem:labels}(c)). So the mean of $\dim\Gamma(Q)$ equals the mean of $\dim\Gamma(P)$, and the mean of $\dim Q_j$ is $q$. This proves the first inequality. The second follows from $D\subseteq K$ and Lemma~\ref{lem:dualstats}.
+\end{proof}
+
+\subsection{Two centres}
+
+\begin{lemma}[Two centres]\label{lem:twocentre}
+Let $x,y,z,b$ be the four points of a line $N$, and let $L\ne M$ be lines through $b$ other than $N$. In the relation space $\mathcal R_{xyz}$, the subspaces
+\[
+ \mathcal R'=\{(\xi,\eta,\zeta):\ \xi\in D_{x,L}\},\qquad \mathcal R''=\{(\xi,\eta,\zeta):\ \eta\in K_{y,M}\}
+\]
+have dimensions $\dim D_{x,L}$ and $\dim K_{y,M}$ and are disjoint. Hence
+\[
+ \dim D_{x,L}+\dim K_{y,M}\ \le\ r-q_{xyz}.
+\]
+\end{lemma}
+
+\begin{proof}
+The line $N$ is a ray of the chart $(x,L)$ with affine points $x,y,z$. Thus $D_{x,L}\subseteq K_{x,L}\subseteq\mathcal T_x(b)=A_x\cap(A_y+A_z)$, which is the image of the first projection of $\mathcal R_{xyz}$. That projection is injective by Lemma~\ref{lem:planebasic}(c), so $\dim\mathcal R'=\dim D_{x,L}$. Similarly $N$ is a ray of the chart $(y,M)$, and $\dim\mathcal R''=\dim K_{y,M}$.
+
+Use affine coordinates with $L$ at infinity, $x=(0,0)$, $y=(0,1)$, $z=(0,-1)$, $N=\{u=0\}$ and $M=\{u=-1\}$, where $u$ is the first coordinate. Such coordinates exist: take a representative of $y-x$ as the second basis vector, and choose the sign of the first one so that the affine line $M$, which is parallel to $N$, becomes $\{u=-1\}$. For $\tau\in\F_3$ put $p=(1,\tau)$ and $p'=-p\in M$, and let $p''\in L$ be the direction of $p-y$. The line $yp$ consists of $y$, $p$, the point $(-1,2-\tau)\in M$ and $p''$. So in the chart $(y,M)$ its affine points are $y,p,p''$. The points $z,p',p''$ are collinear because $z-p'=p-y$. The point $p$ is not on that line: otherwise the line would be $pp'$, which passes through $x$ and misses $z$.
+
+Let $(\xi,\eta,\zeta)\in\mathcal R'\cap\mathcal R''$. Since $\xi\in K_{x,L}$ and the rays of $(x,L)$ other than $N$ are the lines $\{x,p,p'\}$, we can write $\xi=g_p+g_{p'}$ with $g_w\in A_w$. Since $\eta\in K_{y,M}$, we can write $\eta=f_p+f_{p''}$. From $\xi+\eta+\zeta=0$,
+\[
+ g_p+f_p=\zeta+g_{p'}+f_{p''}\ \in\ A_p\cap W_{zp'}=0 .
+\]
+Let $\pi_L$ be the projection along $W_L$. Since $p''\in L$, we get $\pi_Lg_p=\pi_Lf_p=\pi_L\eta$. The component of $\xi$ in $A_y$ along $A_y\oplus A_z$ is $\eta$. In the frame just chosen, the four rays of $(x,L)$ have positive points $(1,0),(0,1),(1,1),(1,-1)$, namely $p$ for $\tau=0$, $y$, and $p$ for $\tau=1,-1$. So $T_j\xi=\pi_L\eta$ for all four $j$, and $J\xi=4\pi_L\eta=0$. By Proposition~\ref{prop:tetra}(c), $J^2+J+I=0$ on $D_{x,L}$, so $\xi=0$. Then the whole triple vanishes. The coordinate facts used here are checked by the script for all $1872$ ordered choices of $(x,y,z,b,L,M)$.
+\end{proof}
+
+\begin{corollary}\label{cor:cross}
+\begin{equation}\label{row:cross}
+ s-q-h_D\ \ge\ 0. \tag{R6}
+\end{equation}
+Consequently $15q\ge5r$, and every configuration of $\PG(2,3)$ has $n\ge\frac{10}{3}r$.
+\end{corollary}
+
+\begin{proof}
+Take means in Lemma~\ref{lem:twocentre}. The mean of $\dim K_{y,M}$ is $r-s$ by Lemma~\ref{lem:dualstats}. This gives $h_D+r-s\le r-q$. Adding twice (R4), once (R5) and once (R6) gives $15q-5r\ge0$. Then $n=3r+d\ge3r+q\ge\frac{10}{3}r$ by (R0).
+\end{proof}
+
+\subsection{The ray test}
+
+\begin{lemma}[Ray test]\label{lem:raytest}
+\begin{equation}\label{row:test}
+ k-h_D+q-\alpha\ \ge\ 0. \tag{R7}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix an anti-flag $(y,N)$ and use affine coordinates with origin $y$ and $N$ at infinity. Let $D=D_{y,N}$. Fix an affine point $x\ne y$, a point $c'$ off the line $yx$, and let $u\in N$ be the direction of the line $xc'$ and $v=-x-c'$ its third affine point. For $\xi\in D$ let $a_w$ denote its component at an affine point $w\ne y$ along the ray through $w$. The map $\xi\mapsto a_x$ is injective on $D$. Its image lies in the test $\mathcal T_x(w_0)=A_x\cap(A_y+A_{-x})$, where $w_0\in N$ is the point at infinity of $yx$.
+
+Restrict to the subspace $D'$ of $\xi\in D$ with $a_x\in A_u+A_v$, that is, $a_x\in\mathcal T_x(c')$. By Lemma~\ref{lem:labels}(c), the annihilators of $\mathcal T_x(w_0)$ and $\mathcal T_x(c')$ are the labels of the dual lines $w_0,c'$ in the dual configuration with infinity $x$. These dual lines meet at the dual point $w_0c'$, which is affine since $x,w_0,c'$ are not collinear. Hence $\dim(\mathcal T_x(w_0)\cap\mathcal T_x(c'))$ has mean $r-2q+\alpha$. By Lemma~\ref{lem:cost}, $\dim D'\ge\dim D-(q-\alpha)$ in mean.
+
+Let $\xi\in D'$ and write $a_x=a'_u+a'_v$ with $a'_u\in A_u$ and $a'_v\in A_v$. The point $v$ lies off the line $yx$, so $\xi=a_x+a_{-x}=a_v+a_{-v}$ and $a_x+a_v=a_{-x}+a_{-v}$. Hence
+\[
+ a'_v+a_v=a_{-x}+a_{-v}+a'_u\ \in\ A_v\cap W_\ell=0,
+\]
+where $\ell$ is the line through $-x$ and $-v$. This line has direction $u$ and misses $v$, as the script checks for all $48$ choices of $(x,c')$. Therefore $a_x+a_v=a'_u\in A_u\subseteq W_N$, that is, $\pi_N(a_x+a_v)=0$. The points $x,v$ lie on the line $xc'$, a parallel of direction $i$, where $i$ is the direction of $u$. Let $j,k$ be the directions of $x$ and $v$. Then $p_{i;jk}(\xi)=\pi_N(a_x+a_v)=0$. Let $z\in\mathcal C_0$ be the element with $z_{jk}=\xi$ (Proposition~\ref{prop:tetra}(c)). Its corner $b_i(z)=p_{i;jk}(\xi)$ vanishes. So $D'$ is contained in the image of $\{z\in\mathcal C_0:\ b_i(z)=0\}$ under $z\mapsto z_{jk}$, whose dimension is $\dim\ker(\pi+c_i)$. Taking means gives $h_D-q+\alpha\le k$.
+\end{proof}
+
+\section{The two chart roots}\label{sec:roots}
+
+Recall that $t$ is a root of $X^2+X+1$ in $\F_4$, the other root being $t^2=t+1$. Both roots are used throughout. No statistic in this paper distinguishes them, since every chart statistic is a sum over the two roots.
+
+\subsection{Formal labels and charts}
+
+Let $e_0,\dots,e_4$ be the standard basis of $\F_4^5$. For an anti-flag $(x,L)$ with its frame and a root $t$, the \emph{formal labels} of the thirteen points are
+\[
+ \ell_x=e_0,\qquad \ell_{x+v_j}=e_j,\qquad \ell_{x-v_j}=e_j+e_0,\qquad \ell_{\infty_j}=d_j,
+\]
+where, in coordinates with respect to $e_0,\dots,e_4$,
+\[
+ d_1=(t,0,1,t^2,t),\quad d_2=(0,t,0,t^2,1),\quad d_3=t(d_1+d_2),\quad d_4=d_1+t\,d_2 .
+\]
+The affine labels do not depend on the root. Put $(c_1,c_2,c_3,c_4)=(1,0,t^2,t)$ and, for distinct $i,j,k$,
+\[
+ \lambda_{i;jk}=(c_j+c_k)\bigl(e_j+e_k+(\epsilon_{ij}+\epsilon_{ik})e_0\bigr).
+\]
+
+\begin{lemma}\label{lem:lifts}
+For each $i$, the three pairwise differences of the vectors $\lambda_{i;jk}$, $\{j,k\}\subseteq\{1,2,3,4\}\setminus\{i\}$, are exactly the three nonzero multiples of $d_i$.
+\end{lemma}
+
+\begin{proof}
+This is a finite computation, checked by the script for both roots. For example, for $i=1$ we have $\lambda_{1;23}=t^2(e_2+e_3)$, $\lambda_{1;24}=t(e_0+e_2+e_4)$ and $\lambda_{1;34}=e_0+e_3+e_4$, and $\lambda_{1;23}+\lambda_{1;24}=d_1$.
+\end{proof}
+
+The \emph{chart space} $\mathcal G_t(x,L)$ is the space of $\F_4$-linear maps $g\colon\F_4^5\to V$ with $g(\ell_p)\in A_p$ for all thirteen points $p$. It is a pp formula in the five vectors $g(e_0),\dots,g(e_4)$. Its \emph{Hesse space} is
+\[
+ \mathcal F_t(x,L)=\{g\in\mathcal G_t(x,L):\ g(d_1)=g(d_2)=0\}.
+\]
+Then also $g(d_3)=g(d_4)=0$ for $g\in\mathcal F_t(x,L)$.
+
+\begin{lemma}[Charts]\label{lem:charts}
+Fix an anti-flag $(x,L)$.
+\begin{enumerate}[label=(\alph*)]
+\item For every affine point $p$, the map $(g,g')\mapsto g(\ell_p)+g'(\ell_p)$ is injective on $\mathcal G_t(x,L)\oplus\mathcal G_{t^2}(x,L)$.
+\item The centre evaluation $g\mapsto g(e_0)$ maps $\mathcal G_t(x,L)$ isomorphically onto the subspace $D^{\rm cl}_t\subseteq D_t$ of those $z\in D_t$ for which $\tilde g_z(d_i)\in A_{\infty_i}$ for all $i$. Here $\tilde g_z(e_0)=z$ and $\tilde g_z(e_j)$ is the component of $z$ in $A_{x+v_j}$ along $A_{x+v_j}\oplus A_{x-v_j}$.
+\item $\dim\mathcal G_t(x,L)\ge\dim D_t-\sum_{i=1}^4(d-q^*_i)$, where $q^*_i$ is the excess of the dual triple formed by $L$ and the two parallels of direction $i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The labels on each ray sum to zero, so $g(e_0)=g(e_j)+g(e_j+e_0)$, with the two terms in $A_{x+v_j}$ and $A_{x-v_j}$. Hence $g(e_0)\in K$, and $g(e_j)$ is the component of $g(e_0)$ in $A_{x+v_j}$. In particular $g$ is determined by $g(e_0)$. By (b), applied to both roots, $g(e_0)+g'(e_0)$ is the sum of an element of $D_t$ and an element of $D_{t^2}$, which is zero only if both are zero. This proves (a) for $p=x$. If $g(\ell_p)+g'(\ell_p)=0$ for $p=x\pm v_j$, then $g(e_0)+g'(e_0)$ equals the evaluation at $x\mp v_j$, so it lies in $A_x\cap A_{x\mp v_j}=0$.
+
+(b) Let $g\in\mathcal G_t(x,L)$ and $z=g(e_0)$. We saw that $z\in K$ and $g=\tilde g_z$. Put $z_{jk}=(c_j+c_k)z$. These lie in $K$, and their vertex sums vanish because $c_1+c_2+c_3+c_4=0$. Choosing on the rays $j,k$ the components on the positive parallel of direction $i$ gives
+\[
+ p_{i;jk}(z_{jk})=\pi_L\bigl(g(\lambda_{i;jk})\bigr).
+\]
+By Lemma~\ref{lem:lifts}, the three values for fixed $i$ differ by $\pi_L$ of multiples of $g(d_i)\in A_{\infty_i}\subseteq W_L$, so they coincide. Hence $(z_{jk})\in\mathcal C_0$, so $z=z_{12}\in D$ and $Jz=z_{13}=(1+t^2)z=tz$. Thus $z\in D_t$.
+
+Conversely let $z\in D_t$. The element of $\mathcal C_0$ with $z_{12}=z$ has $z_{jk}=(c_j+c_k)z$, because $J$ acts on $D_t$ as $t$. The map $\tilde g_z$ satisfies the nine affine label conditions, and the computation above shows $\pi_L\tilde g_z(d_i)=0$. Moreover $\tilde g_z(\lambda_{i;jk})$ is $(c_j+c_k)$ times a sum of two components on the positive parallel of direction $i$. By Lemma~\ref{lem:cornermaps}(a) it lies in $W_{N^+_i}\cap W_{N^-_i}$, where $N^\pm_i$ are the two parallels. Therefore $\tilde g_z(d_i)\in\Omega_i:=W_L\cap W_{N^+_i}\cap W_{N^-_i}$, and $\tilde g_z\in\mathcal G_t$ if and only if $\tilde g_z(d_i)\in A_{\infty_i}$ for all $i$.
+
+(c) The three lines $L,N^+_i,N^-_i$ pass through $\infty_i$, so $A_{\infty_i}\subseteq\Omega_i$. By duality, $\dim\Omega_i=n-(2r+q^*_i)=r+d-q^*_i$. The map $D_t\to\bigoplus_i\Omega_i/A_{\infty_i}$, $z\mapsto(\tilde g_z(d_i))_i$, has kernel $D^{\rm cl}_t$ by (b), and its target has dimension $\sum_i(d-q^*_i)$.
+\end{proof}
+
+\begin{lemma}[Frame changes]\label{lem:frames}
+Let $S\in\GL_2(\F_3)$ act on affine coordinates and on directions, and let $t$ be a root. There is exactly one root $t'$ for which an invertible $\F_4$-linear map $\Phi$ of $\F_4^5$ exists with $\Phi(\ell^t_p)=\ell^{t'}_{Sp}$ for the nine affine points and $\Phi(\ell^t_p)\in\F_4^\times\ell^{t'}_{Sp}$ for the four points at infinity. Here $\ell^t$ denotes the labels for the root $t$. Moreover $t'=t$ if and only if $\det S=1$.
+\end{lemma}
+
+\begin{proof}
+$\Phi$ is determined by its values on $e_0,\dots,e_4$, which are the labels of $x$ and the $x+v_j$. The script checks all $48$ matrices $S$ and both roots: for exactly one $t'$ the resulting $\Phi$ is invertible and satisfies all thirteen conditions, and $t'\ne t$ exactly for the $24$ matrices of determinant $-1$.
+\end{proof}
+
+Any two frames of an anti-flag differ by some $S\in\GL_2(\F_3)$; replacing $o$ by $-o$ is $S=-I$. If $\Phi$ is as in Lemma~\ref{lem:frames}, then $g'\mapsto g'\circ\Phi$ maps the chart space of the new frame and root $t'$ bijectively onto that of the old frame and root $t$, and Hesse spaces onto Hesse spaces. Therefore the total dimensions
+\[
+ \dim\mathcal G_t(x,L)+\dim\mathcal G_{t^2}(x,L),\qquad \dim\mathcal F_t(x,L)+\dim\mathcal F_{t^2}(x,L)
+\]
+do not depend on the frame. They are natural local quantities, and we denote their means by $h$ and $f$. The \emph{cleaned space} $D^{\rm cl}_{x,L}=D^{\rm cl}_t\oplus D^{\rm cl}_{t^2}\subseteq D_{x,L}$ is the image of the combined centre evaluation. Its dimension has mean $h$. We put
+\[
+ \delta=r-q-2h,\qquad \lambda=r-s-h .
+\]
+
+\subsection{Cleaning and complements}
+
+\begin{lemma}\label{lem:clean}
+\begin{equation}\label{row:clean}
+ h-h_D+8\eta\ \ge\ 0. \tag{R8}
+\end{equation}
+Moreover $h\le h_D$, $\lambda\ge0$ and $\delta\ge0$. More precisely, for $x,y,z,b,L,M$ as in Lemma~\ref{lem:twocentre}, the subspaces of $\mathcal R_{xyz}$ given by $\xi\in D^{\rm cl}_{x,L}$ and by $\eta\in D^{\rm cl}_{y,M}$ are disjoint. Their sum has codimension $r-q_{xyz}-\dim D^{\rm cl}_{x,L}-\dim D^{\rm cl}_{y,M}$, whose mean is $\delta$.
+\end{lemma}
+
+\begin{proof}
+Add Lemma~\ref{lem:charts}(c) for the two roots and take means. The mean of $q^*_i$ is $q$ and $\dim D_t+\dim D_{t^2}=\dim D$. Next, $D^{\rm cl}_{x,L}\subseteq D_{x,L}\subseteq K_{x,L}$, which gives $h\le h_D$ and $h\le r-s$. Finally $D^{\rm cl}_{x,L}\subseteq D_{x,L}$ and $D^{\rm cl}_{y,M}\subseteq D_{y,M}\subseteq K_{y,M}$, so Lemma~\ref{lem:twocentre} gives disjointness.
+\end{proof}
+
+\subsection{Directions}
+
+\begin{lemma}[Directions]\label{lem:direction}
+\begin{equation}\label{row:direction}
+ r-\varpi-h+f\ \ge\ 0. \tag{R9}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix an anti-flag $(x,L)$ and let $\mathcal J$ be the intersection of the three tests $\mathcal T_{\infty_1}(\infty_l)=A_{\infty_1}\cap(A_{\infty_j}+A_{\infty_k})$, $\{j,k,l\}=\{2,3,4\}$, along $L$. By Lemma~\ref{lem:labels}(c), their annihilators are the labels of the dual lines $\infty_2,\infty_3,\infty_4$ in the dual configuration with infinity $\infty_1$. These dual lines pass through the dual point $L$, which is at infinity. They form a parallel class, so $\dim\mathcal J$ has mean $r-\varpi$.
+
+For $g\in\mathcal G_\theta(x,L)$, $\theta\in\{t,t^2\}$, put $a=g(d_1)\in A_{\infty_1}$ and $b=g(d_2)\in A_{\infty_2}$. Then $a+b\in A_{\infty_3}$ and $a+\theta b\in A_{\infty_4}$. Hence
+\[
+ a=b+(a+b)=\theta b+(a+\theta b)=\theta^2(a+b)+\theta(a+\theta b),
+\]
+which shows $a\in\mathcal J$. Consider the map $(g,g')\mapsto g(d_1)+g'(d_1)$ from $\mathcal G_t\oplus\mathcal G_{t^2}$ to $\mathcal J$. Suppose $a=g(d_1)$ equals $a'=g'(d_1)$, and let $b=g(d_2)$, $b'=g'(d_2)$. Then $b+b'=(a+b)+(a'+b')\in A_{\infty_2}\cap A_{\infty_3}$, so $b=b'$. Next, $(a+tb)+(a+t^2b)=b\in A_{\infty_4}\cap A_{\infty_2}$, so $b=0$. Finally $a=a+b\in A_{\infty_1}\cap A_{\infty_3}$, so $a=0$. Thus the kernel is $\mathcal F_t\oplus\mathcal F_{t^2}$, and rank--nullity gives $h-f\le r-\varpi$ in mean.
+\end{proof}
+
+\subsection{Four infinities}
+
+\begin{lemma}[Cap]\label{lem:cap}
+\begin{equation}\label{row:cap}
+ r-4f\ \ge\ 0. \tag{R10}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $L_1,\dots,L_4$ be the lines with vectors $100,010,001,111$ and let $o$ be the point $112$. No three of the four lines are concurrent and none passes through $o$. Consider the map
+\[
+ \bigoplus_{j=1}^4\bigl(\mathcal F_t(o,L_j)\oplus\mathcal F_{t^2}(o,L_j)\bigr)\to A_o,\qquad (g_{j,\theta})\mapsto\sum_{j,\theta}g_{j,\theta}(e_0).
+\]
+We show that it is injective on admissible modules. Since its domain has mean dimension $4f$, this proves the lemma.
+
+Let $(g_{j,\theta})$ be in the kernel and let $\Gamma\colon\F_4^{40}\to V$ be the map that is $g_{j,\theta}$ on the summand $(j,\theta)$. For a point $p$ let $G_p\subseteq\F_4^{40}$ be spanned by the labels of $p$ in the summands where $p$ is affine. Then $\Gamma(G_p)\subseteq A_p$. Let $Z_0$ be spanned by the sixteen vectors $d_1,d_2$ of the eight summands and by the sum of the eight labels of $o$. Then $\Gamma(Z_0)=0$. Suppose $\Gamma(Z)=0$, and let $p\notin M$ for a line $M$. For $w\in G_p\cap(Z+\sum_{a\in M}G_a)$ we get $\Gamma(w)\in A_p\cap W_M=0$. Let $Z$ grow by adjoining all such intersections simultaneously, for all lines $M$ and all $p\notin M$. The script finds that the dimensions of $Z$ in successive rounds are $17,21,39,40$. Hence $\Gamma=0$ and every $g_{j,\theta}$ vanishes.
+\end{proof}
+
+\section{Pairing primal charts with dual charts}\label{sec:pairing}
+
+The two remaining inequalities bound the corner kernel and the twelve-label sum. In both, primal vectors are paired with dual functionals, and Lemma~\ref{lem:pairing} turns vanishing of the pairing into a dimension bound. Throughout, $\langle f,a\rangle$ denotes the pairing between $V^*$ and $V$ on $X^\vee$ and $X$ for an admissible module $X$. A functional $f\in A^*_m=W_m^\perp$ vanishes on $A_w$ whenever the point $w$ lies on the line $m$.
+
+\begin{lemma}\label{lem:annihilate}
+Let $M$ be a line, $x$ a point off $M$, and $N_1,N_2,N_3$ three lines through a point $y\notin M$. For $a=1,2,3$ let $\mathcal S_a\subseteq\mathcal D_M(N_a)$ be a subspace of codimension $c_a$. Then the elements of $A_x$ annihilated by $\mathcal S_1+\mathcal S_2+\mathcal S_3$ form the subspace $A_x\cap(\mathcal S_1+\mathcal S_2+\mathcal S_3)^\perp$, of dimension at most
+\[
+ \dim\bigl(P^M_{N_1}\cap P^M_{N_2}\cap P^M_{N_3}\bigr)+c_1+c_2+c_3 .
+\]
+\end{lemma}
+
+\begin{proof}
+The first statement follows from Lemmas~\ref{lem:duality}(c) and~\ref{lem:pairing}, as in Lemma~\ref{lem:labels}(b). Write $\mathcal S=\sum_a\mathcal S_a$. Since $\mathcal S\subseteq W_M^\perp$ and $V=A_x\oplus W_M$, we have $\dim(A_x\cap\mathcal S^\perp)=r-\dim\mathcal S$. Replacing $\mathcal D_M(N_a)$ by $\mathcal S_a$ in a sum lowers its dimension by at most $c_a$, so $\dim\mathcal S\ge\dim\sum_a\mathcal D_M(N_a)-\sum_ac_a$. Finally $r-\dim\sum_a\mathcal D_M(N_a)=\dim(A_x\cap\bigcap_a\mathcal D_M(N_a)^\perp)$. By Lemma~\ref{lem:labels}(b), $\pi_M$ maps this space isomorphically onto $\bigcap_aP^M_{N_a}$.
+\end{proof}
+
+\subsection{The corner bound}
+
+\begin{proposition}[Corner]\label{prop:corner}
+$k\le\kappa+\eta+2(s-q-h_D)$. Consequently
+\begin{equation}\label{row:corner}
+ \kappa+9\eta+3\delta-k\ \ge\ 0. \tag{R11}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the anti-flag with origin the point $0$ and infinity the line $0$, with the points~\eqref{eq:chart00}. Let $D=D_{0,0}$ and let $z\in\ker(\pi+I)\subseteq D$, the corner kernel for direction $1$, whose point at infinity is $1$. Write $g_0=z$, and for each affine point $w\ne0$ let $g_w\in A_w$ be the component of $z$ at $w$ along its ray. Thus
+\begin{equation}\label{eq:rays00}
+ g_2+g_3=g_5+g_6=g_8+g_9=g_{11}+g_{12}=g_0 .
+\end{equation}
+
+\emph{Step 1: an extra point.} In the element of $\mathcal C_0$ with $z_{12}=z$ we have $z_{34}=(c_3+c_4)z=z$ and $b_1=(\pi+I)z=0$. Since $\epsilon_{13}=0$ and $\epsilon_{14}=1$, the components of $z$ on rays $3$ and $4$ lying on the positive parallel of direction $1$ are $g_8$ and $g_{11}$. By Lemma~\ref{lem:cornermaps}(a), $g_8+g_{11}$ lies in $W_5\cap W_6$, the kernels of the two parallels through the point $1$, and $\pi_0(g_8+g_{11})=b_1=0$. Hence $g_8+g_{11}\in\Omega=W_0\cap W_5\cap W_6$. The three lines $0,5,6$ pass through the point $1$, so $A_1\subseteq\Omega$ and $\dim\Omega/A_1=d-q^*_{056}$, as in Lemma~\ref{lem:charts}(c). Let
+\[
+ B=\{z\in\ker(\pi+I):\ g_8+g_{11}\in A_1\}.
+\]
+By Lemma~\ref{lem:cost}, $\dim B\ge\dim\ker(\pi+I)-(d-q^*_{056})$. For $z\in B$ put $g_1=g_8+g_{11}\in A_1$.
+
+\emph{Step 2: three decompositions of $g_8$.} Let $z\in B$. Using~\eqref{eq:rays00} and Table~\ref{tab:plane}:
+\begin{enumerate}[label=(\roman*)]
+\item $g_8+g_{12}=g_9+g_{11}=g_1+g_0$. The points $9,11$ lie on line $2$ and the points $1,0$ on line $4$. Since $12$ lies on line $12$,
+\[
+ g_8=g_{12}+(g_8+g_{12})\ \in\ Y_1:=W_{12}+W_2\cap W_4 .
+\]
+\item $g_8=g_3+(g_9+g_2)$, where $3$ lies on line $12$ and $9,2$ lie on line $9$. Moreover $g_9+g_2=g_0+(g_8+g_2)$ and $g_8+g_2=g_9+g_3$. Here $0$ lies on line $1$, the points $8,2$ lie on line $3$, and the points $9,3$ lie on line $2$. Hence
+\[
+ g_8\ \in\ Y_2:=W_{12}+W_9\cap\bigl(W_1+W_2\cap W_3\bigr).
+\]
+\item $g_8=g_5+(g_9+g_6)$, where $5$ lies on line $12$ and $9,6$ lie on line $5$. Moreover $g_9+g_6=g_0+(g_8+g_6)$ and $g_8+g_6=g_9+g_5$. Here $0$ lies on line $7$, the points $8,6$ lie on line $8$, and the points $9,5$ lie on line $9$. Hence
+\[
+ g_8\ \in\ Y_3:=W_{12}+W_5\cap\bigl(W_7+W_8\cap W_9\bigr).
+\]
+\end{enumerate}
+The map $z\mapsto g_8$ is injective on $B$, because $g_8=0$ forces $z=g_9\in A_0\cap A_9=0$. Hence $\dim B\le\dim(A_8\cap Y_1\cap Y_2\cap Y_3)$. The script also verifies these three decompositions as formal identities. Equivalently, for dual functionals with $f_2+f_4+f_{12}=0$, respectively $f_1+f_9+f_{12}=f_1+f_2+f_3=0$, respectively $f_7+f_5+f_{12}=f_7+f_8+f_9=0$, the value $\langle f_{12},g_8\rangle$ is a sum of pairings $\langle f_m,g_w\rangle$ with $w\in m$.
+
+\emph{Step 3: three dual tests.} We have $Y_a^\perp\subseteq A^*_{12}$, and $A_8\cap Y_1\cap Y_2\cap Y_3$ is the subspace of $A_8$ annihilated by $Y_1^\perp+Y_2^\perp+Y_3^\perp$. The lines $8$, $6$ and $3$ pass through the point $8$, which is off line $12$. We exhibit subspaces $\mathcal S_a$ of the dual tests $\mathcal D_{12}(8)$, $\mathcal D_{12}(6)$ and $\mathcal D_{12}(3)$, all contained in $Y_1^\perp+Y_2^\perp+Y_3^\perp$.
+\begin{itemize}
+\item The lines $2,4,12,8$ pass through the point $3$, and $Y_1^\perp=A^*_{12}\cap(A^*_2+A^*_4)=\mathcal D_{12}(8)$. Take $\mathcal S_1=\mathcal D_{12}(8)$, of codimension $c_1=0$.
+\item The lines $1,9,12,6$ pass through the point $5$. In the dual relation space $\mathcal R^*_{1,9,12}$, consider the subspaces $\mathcal R'=\{f_1\in D^*_{1,1}\}$ and $\mathcal R''=\{f_{12}\in K^*_{12,8}\}$. Here $D^*$ and $K^*$ are the spaces of Proposition~\ref{prop:tetra} for the dual configuration, at the dual anti-flags (line $1$, point $1$) and (line $12$, point $8$). In the dual chart (line $1$, point $1$), the dual ray through the point $4$ has dual affine points $1,2,3$. Hence $D^*_{1,1}\subseteq K^*_{1,1}\subseteq A^*_1\cap(A^*_2+A^*_3)$, and the $f_{12}$-coordinates of $\mathcal R'$ lie in $Y_2^\perp$. In the dual chart (line $12$, point $8$), the dual ray through the point $3$ has dual affine points $12,2,4$. Hence the $f_{12}$-coordinates of $\mathcal R''$ lie in $\mathcal D_{12}(8)=Y_1^\perp$. Let $\mathcal S_2$ be the projection of $\mathcal R'+\mathcal R''$ to the $f_{12}$-coordinate. The four lines $1,12,9,6$ through the point $5$ and the points $1,8$ of line $6$ form a configuration as in Lemma~\ref{lem:twocentre} in the dual plane. So $\mathcal R'\cap\mathcal R''=0$, and $\mathcal S_2$ has codimension
+\[
+ c_2=(r-q^*_{1,9,12})-\dim D^*_{1,1}-\dim K^*_{12,8}
+\]
+in $\mathcal D_{12}(6)$. Its mean is $(r-q)-h_D-(r-s)=s-q-h_D$.
+\item The lines $7,5,12,3$ pass through the point $12$. Use $\mathcal R'=\{f_7\in D^*_{7,4}\}$ and $\mathcal R''=\{f_{12}\in K^*_{12,8}\}$ in $\mathcal R^*_{7,5,12}$. In the dual chart (line $7$, point $4$), the dual ray through the point $10$ has dual affine points $7,8,9$. So the $f_{12}$-coordinates of $\mathcal R'$ lie in $Y_3^\perp$, and those of $\mathcal R''$ lie in $Y_1^\perp$ as before. The lines $7,12,5,3$ through the point $12$ and the points $4,8$ of line $3$ form a two-centre configuration. As before, the resulting $\mathcal S_3\subseteq\mathcal D_{12}(3)$ has codimension $c_3$ with mean $s-q-h_D$.
+\end{itemize}
+By Lemma~\ref{lem:annihilate}, $\dim B\le\dim(P^{12}_8\cap P^{12}_6\cap P^{12}_3)+c_2+c_3$. Taking means, $k-\eta\le\kappa+2(s-q-h_D)$.
+
+For~\eqref{row:corner}, note that $\delta-(s-q-h_D)=\lambda+(h_D-h)\ge0$ by Lemma~\ref{lem:clean}. Hence $2(s-q-h_D)\le2\delta\le3\delta$, and $\eta\le9\eta$, using $\delta\ge0$ and $\eta\ge0$.
+\end{proof}
+
+The proof gives the sharper inequality $k\le\kappa+\eta+2(s-q-h_D)$. Only its consequence~\eqref{row:corner} is used below.
+
+\subsection{Nine infinities at a common centre}
+
+Fix the point $x=0$. The nine lines missing $0$ are $0,2,3,5,6,8,9,11,12$. Let $K_0=\bigcap_LK_{0,L}$, the intersection of all twelve tests at $0$. Its mean dimension is $r-T$ by Lemma~\ref{lem:dualstats}.
+
+\begin{proposition}[Nine infinities]\label{prop:nine}
+\begin{equation}\label{row:shorter}
+ \kappa+9\lambda+9\delta-(r-T)\ \ge\ 0. \tag{R12}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{The primal input.} Let $Z_9=K_0\cap\bigcap_LD^{\rm cl}_{0,L}$, over the nine lines $L$ missing $0$. Since $K_0\subseteq K_{0,L}$ and $D^{\rm cl}_{0,L}\subseteq K_{0,L}$, Lemma~\ref{lem:cost} gives $\dim Z_9\ge\dim K_0-\sum_L(\dim K_{0,L}-\dim D^{\rm cl}_{0,L})$, whose mean is $r-T-9\lambda$. For $z\in Z_9$ and each $L$ there are unique $g_L\in\mathcal G_t(0,L)$ and $g'_L\in\mathcal G_{t^2}(0,L)$ with $g_L(e_0)+g'_L(e_0)=z$ (Lemma~\ref{lem:charts}). Assemble these eighteen maps into one map $\Gamma\colon\F_4^{90}\to V$, one summand $\F_4^5$ for each pair $(L,\theta)$. For each point $p$ let $U^{\rm form}_p\subseteq\F_4^{90}$ be spanned by the labels of $p$ in all eighteen summands. Then $\Gamma(U^{\rm form}_p)\subseteq A_p$. For a summand pair $L$ and a point $p$, let $e_L(p)$ be the sum of the two labels of $p$ in the summands $(L,t)$ and $(L,t^2)$. Let $Z\subseteq\F_4^{90}$ be spanned by the following $56$ vectors:
+\begin{itemize}
+\item the eight differences $e_L(0)-e_{L'}(0)$, for $L'$ the first and $L$ another of the nine lines;
+\item for each point $p\ne0$ and each of the two points $b$ of the line $0p$ other than $0,p$: the two differences among the vectors $e_L(p)$ for the three lines $L\ni b$ other than $0p$.
+\end{itemize}
+Then $\Gamma(Z)=0$. Indeed $\Gamma(e_L(0))=z$. For $L\ni b$, the ray of $(0,L)$ through $b$ has affine points $0,p,p'$, where $p'$ is the fourth point of $0p$. So $\Gamma(e_L(p))$ is the component of $z$ in $A_p$ along $A_p\oplus A_{p'}$, which does not depend on $L$. The vectors spanning $Z$ have rank $32$.
+
+\emph{Dual cells.} For an anti-flag (point $b$, line $c$), a \emph{cell} $(b,c)$ is the combined dual chart of the dual configuration with dual origin $c$ and dual infinity $b$. An element is a pair $(\phi,\phi')$ in the two dual chart spaces, with \emph{evaluations} $F_m=\phi(u^t_m)+\phi'(u^{t^2}_m)\in A^*_m$, where $u^\theta_m$ are the formal labels of the dual chart. Its \emph{table} is the $13$-tuple $(F_m\circ\Gamma)_m$ of vectors in $\F_4^{90}$, depending on $z$. For each root $\theta$, the bilinear form $C(v,u)=\langle\phi(u),\Gamma(v)\rangle$ is a $90\times5$ matrix over $\F_4$ with
+\[
+ C(v,u^\theta_m)=0\quad(v\in U^{\rm form}_p,\ p\in m),\qquad C(w,\cdot)=0\quad(w\in Z).
+\]
+Let $S^\theta_{b,c}$ be the span of the tuples $(C(\cdot,u^\theta_m))_m$ over all $\F_4$-matrices $C$ satisfying these equations, and put $S_{b,c}=S^t_{b,c}+S^{t^2}_{b,c}$. Then every table of an element of the cell $(b,c)$ lies in $S_{b,c}$. The script computes all $117$ spaces $S_{b,c}$. They have dimension $8$, except for nine of dimension $20$, among them $S_{0,0}$.
+
+\emph{Dual rays.} Let $p$ be a point, $N\ni p$ a line, and $J_0$ the other three lines through $p$. For each of the nine cells $(b',c')$ with $b'\in N\setminus\{p\}$ and $c'\in J_0$, the dual ray $p$ of the dual chart $(c',b')$ has dual affine points $J_0$. So the evaluations $(F_m)_{m\in J_0}$ lie in $\mathcal R^*_{J_0}$, of mean dimension $r-q$. By the dual of Lemma~\ref{lem:charts}(a), the image of the cell in $\mathcal R^*_{J_0}$ is $\{F_{c'}\in D^{*\rm cl}_{c',b'}\}$. By the dual of Lemma~\ref{lem:clean}, two cells $(b_1,c_1)$ and $(b_2,c_2)$ with $b_1\ne b_2$ and $c_1\ne c_2$ have disjoint images, whose sum has codimension with mean $\delta$. Let $P_{J_0}$ keep the first two of the three columns of a table on $J_0$, the third being their sum. If a cell is restricted to the elements whose $J_0$-evaluations lie in the sum of the images of two other cells, its tables lie in
+\[
+ S_{b',c'}\cap P_{J_0}^{-1}\bigl(P_{J_0}S_1+P_{J_0}S_2\bigr),
+\]
+where $S_1,S_2$ contain the tables of the two cells. The restriction is imposed on actual dual maps and costs at most the codimension of the sum of the two images. These restrictions act on the dual side, so their cost does not depend on the primal input $z$.
+
+\emph{The chains.} Use the three dual rays $(p,N,a,b,y,z_1)$ with $N=\{p,0,a,b\}$ and $J_0=(0,y,z_1)$:
+\[
+ (1,4,2,3,5,6),\qquad (4,1,5,6,2,3),\qquad (7,10,8,9,11,12).
+\]
+Fix a \emph{target} ray, and choose a different \emph{first} ray. In the first ray restrict the cell $(0,0)$ to the elements whose $J_0$-evaluations lie in the sum of the images of the cells $(a,z_1)$ and $(b,y)$. This costs at most a codimension of mean $\delta$, and the tables lie in
+\[
+ S_*=S_{0,0}\cap P_{J_0}^{-1}\bigl(P_{J_0}S_{a,z_1}+P_{J_0}S_{b,y}\bigr).
+\]
+In the target ray, with its own symbols, restrict the cell $(a,y)$ to the elements whose evaluations lie in the sum of the images of the restricted cell $(0,0)$ and of the full cell $(a,z_1)$. This costs at most a codimension of mean $2\delta$, and the tables lie in
+\[
+ S_{**}=S_{a,y}\cap P_{J_0}^{-1}\bigl(P_{J_0}S_*+P_{J_0}S_{a,z_1}\bigr).
+\]
+For all six ordered choices of target and first ray, the script finds $\dim S_*=14$ and $\dim S_{**}=6$. Every table in $S_{**}$ and every table in $S_{0,0}$ has equal coordinates in the two positions of column $0$ that correspond to $e_0$ in the summands $(0,t)$ and $(0,t^2)$. These two coordinates are $\langle F_0,g_0(e_0)\rangle$ and $\langle F_0,g'_0(e_0)\rangle$, whose sum is $\langle F_0,z\rangle$. Hence the evaluation $F_0$ annihilates $z$ for every element of the restricted cell $(a,y)$ and of the full cell $(0,0)$. These two cells have different points and different lines. The sum of their images in $\mathcal R^*_{J_0}$ of the target ray therefore has codimension with mean at most $\delta+2\delta=3\delta$. Its projection to the coordinate $0$ is injective, with image in the dual test $\mathcal D_0(N)$.
+
+\emph{Conclusion.} The targets $N=4,1,10$ pass through the point $0$, which is off line $0$. By Lemma~\ref{lem:annihilate}, $Z_9$ lies in a subspace of $A_0$ of dimension at most $\dim(P^0_4\cap P^0_1\cap P^0_{10})$ plus nine pair codimensions. Taking means, $r-T-9\lambda\le\kappa+9\delta$.
+\end{proof}
+
+\begin{remark}\label{rem:weaker}
+Since $\delta\ge0$, \eqref{row:shorter} implies the weaker inequality $\kappa+9\lambda+12\delta-(r-T)\ge0$. Using it in place of~\eqref{row:shorter}, the elimination of Section~\ref{sec:elim} gives $n\ge\frac{27197}{8159}r=(\frac{10}{3}+\frac{1}{24477})r$ instead of $\frac{25277}{7583}r$. This weaker variant also lies above $10/3$, and the script checks it with the same chain.
+\end{remark}
+
+\section{The elimination and the proofs of Theorems A and B}\label{sec:elim}
+
+\subsection{The twelve inequalities}
+
+Collecting~\eqref{row:cover}--\eqref{row:shorter}, every configuration of $\PG(2,3)$ satisfies the following twelve inequalities. Here $n=3r+d$, $\varepsilon=3q-r$, $\eta=d-q$, $\sigma=s-2q$, $\delta=r-q-2h$ and $\lambda=r-s-h$.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & inequality ($\ge0$) & source & multiplier\\
+\midrule
+(R4) tetrahedron & $h_D-3r+8q$ & Corollary~\ref{cor:tetra} & $4889/5$\\
+(R5) domain & $r-s-h_D$ & Corollary~\ref{cor:tetra} & $7/5$\\
+(R6) two centres & $s-q-h_D$ & Corollary~\ref{cor:cross} & $197/5$\\
+(R8) cleaning & $h-h_D+8\eta$ & Lemma~\ref{lem:clean} & $850$\\
+(R7) ray test & $k-h_D+q-\alpha$ & Lemma~\ref{lem:raytest} & $87$\\
+(R2) pencil & $\alpha+2\varepsilon-3\kappa$ & Lemma~\ref{lem:pencil} & $33$\\
+(R11) corner & $\kappa+9\eta+3\delta-k$ & Proposition~\ref{prop:corner} & $87$\\
+(R12) nine infinities & $\kappa+9\lambda+9\delta-(r-T)$ & Proposition~\ref{prop:nine} & $12$\\
+(R1) cover & $9s-12q+5\alpha-2e-2T$ & Lemma~\ref{lem:cover} & $6$\\
+(R3) parallel class & $\varpi-3q+3e+6\alpha+4\sigma$ & Lemma~\ref{lem:parallel} & $4$\\
+(R9) directions & $r-\varpi-h+f$ & Lemma~\ref{lem:direction} & $4$\\
+(R10) cap & $r-4f$ & Lemma~\ref{lem:cap} & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:elim}
+The sum of the twelve inequalities with the listed multipliers is identically
+\[
+ 2528\,(3d-r)-d\ =\ 7583\,d-2528\,r .
+\]
+Consequently every configuration of $\PG(2,3)$ satisfies $7583\,d\ge2528\,r$, that is, $7583\,n\ge25277\,r$.
+\end{proposition}
+
+\begin{proof}
+The identity is a linear identity in the thirteen statistics $r,d,q,h_D,s,\alpha,\kappa,k,h,f,\varpi,e,T$. It is checked by the script, and it can be verified by hand through the following chain, in which each line is a nonnegative combination of the inequalities and of earlier lines:
+\begin{align*}
+ \varepsilon&\ge0 &&=\tfrac25\text{(R4)}+\tfrac15\text{(R5)}+\tfrac15\text{(R6)},\\
+ \sigma+3\varepsilon&\ge0 &&=\text{(R4)}+\text{(R6)},\\
+ h-q+3\varepsilon+8\eta&\ge0 &&=\text{(R4)}+\text{(R8)},\\
+ 5\varepsilon+16\eta-\delta&\ge0 &&=2\,(h-q+3\varepsilon+8\eta),\\
+ k-\alpha+3\varepsilon&\ge0 &&=\text{(R7)}+\text{(R4)},\\
+ 56\varepsilon+171\eta-2\alpha&\ge0 &&=3\,(k-\alpha+3\varepsilon)+3\,\text{(R11)}+\text{(R2)}+9\,(5\varepsilon+16\eta-\delta),\\
+ 2\kappa+38\varepsilon-9\sigma+5\alpha+144\eta+18\delta-2e&\ge0 &&=\text{(R1)}+18\,(h-q+3\varepsilon+8\eta)+2\,\text{(R12)},\\
+ 7\varepsilon+32\eta+12e+24\alpha+16\sigma-q&\ge0 &&=4\,(h-q+3\varepsilon+8\eta)+4\,\text{(R9)}+\text{(R10)}+4\,\text{(R3)}.
+\end{align*}
+Adding the last line to six times the line before it, then adding $38(\sigma+3\varepsilon)$ and $4\,$(R2), we get $357\varepsilon+896\eta+58\alpha+108\delta-q\ge0$. Adding $29$ times the line with $-2\alpha$ and $108$ times the line with $-\delta$ gives
+\[
+ q\ \le\ 2521\,\varepsilon+7583\,\eta .
+\]
+Since $7\varepsilon\ge0$, we get $d=q+\eta\le2528\,\varepsilon+7584\,\eta=2528\,(\varepsilon+3\eta)=2528\,(3d-r)$. Expanding this chain gives exactly the listed multipliers.
+\end{proof}
+
+The two inequalities (R0) $\eta\ge0$ and $\delta\ge0$ are not needed in the combination. The bound is the best one that these twelve inequalities can give. The point
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$r$ & $d$ & $q$ & $h_D$ & $s$ & $\alpha$ & $\kappa$\\
+454980 & 151680 & 151660 & 151660 & 303320 & 1710 & 570\\
+\midrule
+$k$ & $h$ & $f$ & $\varpi$ & $e$ & $T$ & \\
+1710 & 151500 & 113745 & 417225 & 9165 & 450090 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+satisfies all twelve inequalities, as well as (R0) and $\delta\ge0$, and has $n/r=\frac{25277}{7583}$, as the script checks. Hence no nonnegative combination of the twelve inequalities yields a larger constant.
+
+\begin{proof}[Proof of Theorem~A]
+By Proposition~\ref{prop:elim}, every configuration of $\PG(2,3)$ over an $\F_4$-central ranked algebra satisfies $n\ge\frac{25277}{7583}r$. Corollary~\ref{cor:reduction} transfers this to generalized fittings over arbitrary unital $\F_2$-algebras. For a field or division ring $E$ of characteristic two, the normalized rank $\rk_E$ is a Sylvester rank on $E$, as noted after Lemma~\ref{lem:axioms}. Finally $\frac{25277}{7583}-\frac{10}{3}=\frac{75831-75830}{22749}=\frac{1}{22749}$.
+\end{proof}
+
+None of the twelve inequalities refers to a choice of root or to the dimensions of the two eigenspaces $D_t,D_{t^2}$ separately. Each of $h$ and $f$ is a sum over both roots, and $h_D$ and $k$ concern the whole space $D$. This is why Theorem~A needs no hypothesis on the unselected eigenspace.
+
+\subsection{Block size six}
+
+\begin{proposition}[A seed fitting]\label{prop:seed}
+Let $\F_{64}=\F_2[z]/(z^6+z+1)$, and write an element $\sum_ib_iz^i$ as the integer $\sum_ib_i2^i$. Then $\omega=58$ satisfies $\omega^2=59$ and $\omega^3=1$, so $\F_4=\{0,1,\omega,\omega^2\}$. Put $\omega_j=\omega^j$. For $j\in\F_3$ and $i\in\{0,1\}$ let $X_j^{(i)},Z_j^{(i)}\in\F_{64}^2$ and $S_j^{(i)},Y_j^{(i)},U_j^{(i)}\in\F_{64}$ be given by
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$j$ & $X_j^{(0)},X_j^{(1)}$ & $S_j^{(0)},S_j^{(1)}$ & $Y_j^{(0)},Y_j^{(1)}$ & $Z_j^{(0)},Z_j^{(1)}$ & $U_j^{(0)},U_j^{(1)}$\\
+\midrule
+0 & $(25,16),(2,3)$ & $0,0$ & $25,3$ & $(0,1),(9,0)$ & $1,1$\\
+1 & $(54,14),(55,44)$ & $49,26$ & $7,54$ & $(25,2),(0,31)$ & $0,53$\\
+2 & $(5,22),(53,31)$ & $26,43$ & $31,52$ & $(43,4),(23,55)$ & $2,45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $\mathbf e^{(i)}(x)\in\F_{64}^2$ have the entry $x$ in position $i$ and $0$ elsewhere. For $u\in\F_3$ let $\tau_u$ multiply the seven coordinates of a vector in $\F_{64}^7$ by $\omega^{w_ku}$, where $(w_k)=(0,1,0,1,0,1,2)$. Assign to each point and line two vectors in $\F_{64}^7$, indexed by $i\in\{0,1\}$, as follows:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+object & vector $i$\\
+\midrule
+point $(1,0,0)$ & $(\mathbf e^{(i)}(1),0,0,0,0,0)$\\
+point $(j,1,0)$ & $(\mathbf e^{(i)}(\omega_j),\mathbf e^{(i)}(1),0,0,0)$\\
+point $(u,j,1)$ & $\tau_u\bigl(X^{(i)}_j,\mathbf e^{(i)}(S^{(i)}_j),\mathbf e^{(i)}(1),Y^{(i)}_j\bigr)$\\
+line $(0,0,1)$ & $(0,0,0,0,\mathbf e^{(i)}(1),0)$\\
+line $(0,1,-j)$ & $(0,0,\mathbf e^{(i)}(1),\mathbf e^{(i)}(S^{(i)}_j),0)$\\
+line $(1,-j,-u)$ & $\tau_{-u}\bigl(\mathbf e^{(i)}(1),\mathbf e^{(i)}(\omega_j),Z^{(i)}_j,U^{(i)}_j\bigr)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here commas inside a vector concatenate blocks. Let $M_{L,P}\in\F_{64}^{2\times2}$ have entries $\langle\ell_{i},p_{i'}\rangle=\sum_k\ell_{i,k}\,p_{i',k}$. Then $M$ is a fitting of $\PG(2,3)$ with block size $2$ and rank $7$ over $\F_{64}$. Restricting scalars to $\F_4$ turns it into a fitting with block size $6$ and rank $21$ over $\F_4$.
+\end{proposition}
+
+\begin{proof}
+The script checks that $\omega$ is a primitive cube root of unity, that all $52$ incident blocks vanish, that all $117$ non-incident blocks have nonzero determinant, and that the $26\times26$ matrix has rank $7$. The rank is at most $7$ because $M$ factors through $\F_{64}^7$. The field $\F_{64}$ is a vector space of dimension $3$ over $\F_4$. Replacing each entry by the $3\times3$ matrix of multiplication in a fixed $\F_4$-basis multiplies sizes and ranks by $3$, preserves zero blocks, and maps invertible blocks to invertible blocks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~B]
+Let $K$ be a field of characteristic two and $M$ a fitting of $\PG(2,3)$ over $K$ with block size $6$. By Theorem~A, $7583\rk M\ge6\cdot25277=151662>151660=20\cdot7583$, so $\rk M\ge21$. If $K\supseteq\F_4$, the fitting of Proposition~\ref{prop:seed} over $\F_4\subseteq K$ has rank $21$ over $K$, because rank does not change under field extension.
+\end{proof}
+
+By the same rounding, the minimal rank over a field of characteristic two is at least $\lceil25277b/7583\rceil$ at block size $b$. For $b=1,\dots,6$ and $b=9$ this equals $4,7,11,14,17,21,31$. The value $\frac{10}{3}$ alone would allow rank $20$ at block size six.
+
+\section{Projective three-space}\label{sec:three}
+
+In this section $\mathfrak c$ is a configuration of $\PG(3,3)$ of rank $n$ and width $r$ over an $\F_4$-central ranked algebra. Its point spaces are $A_x$ and its plane kernels are $W_H$, and $\mathfrak F$ is its family. Statistics are means over $\mathfrak F$ as in Remark~\ref{rem:convention}. The notation of this section is independent of that of Sections~\ref{sec:plane}--\ref{sec:elim}. By Corollary~\ref{cor:reduction}, Theorem~D follows once we show $3265\,n\ge16004\,r$.
+
+\subsection{Tests, labels and statistics}
+
+As in Lemma~\ref{lem:planebasic}, distinct point spaces are disjoint, and the point spaces of three non-collinear points are independent: if $x\notin yz$, some plane contains $y$ and $z$ but not $x$. For distinct collinear points $x,y,z$ put $q_{xyz}=\dim(A_x+A_y+A_z)-2r$.
+
+Let $G$ be a point and $T\ne G$ another point, and let $Y,Z$ be the two remaining points of the line $GT$. The \emph{test} at $G$ omitting $T$ is $\mathcal T_G(T)=A_G\cap(A_Y+A_Z)$. By modularity its dimension is $r-q_{GYZ}$. Its \emph{label} is $\Pi_G(T)=\mathcal T_G(T)^\perp/A_G^\perp$. This is a subspace of dimension $q_{GYZ}$ of $V^*/A_G^\perp$, the $r$-dimensional dual of the subquotient $A_G$. The same definitions apply to the dual configuration. Its points are the planes, three planes are \emph{collinear} if they share a line, and four planes are \emph{coplanar} if they share a point. We write $\mathcal D_M(C)$ for the dual test at a plane $M$ omitting a plane $C$.
+
+\begin{lemma}\label{lem:trans3}
+The group $\PGL_4(3)$ is transitive on each of the following sets of ordered tuples of points:
+\begin{itemize}
+\item triples of distinct collinear points;
+\item non-collinear triples;
+\item independent quadruples;
+\item quadruples $(G,T_1,T_2,T_3)$ such that $T_1,T_2,T_3$ are distinct points of a line not through $G$ (\emph{class~(i)});
+\item quadruples $(G,T_1,T_2,T_3)$ of coplanar points, no three of them collinear (\emph{class~(ii)}).
+\end{itemize}
+The same holds for planes. For a point $G$ and a plane $M\not\ni G$, the stabilizer of $(G,M)$ induces the full group $\PGL_3(3)$ on $M$.
+\end{lemma}
+
+\begin{proof}
+In each case we choose representatives in a normal form and extend them to a basis of $\F_3^4$. Any two such bases are related by an element of $\GL_4(3)$. For a collinear triple, choose representatives $a,b$ of the first two points. Replacing $b$ by $-b$ if necessary, $a+b$ represents the third. In class~(i), choose $g$ for $G$ and $t_1,t_2$ for $T_1,T_2$ such that $t_1+t_2$ represents $T_3$. Then $g,t_1,t_2$ are independent. In class~(ii), $T_1,T_2,T_3$ have independent representatives $t_1,t_2,t_3$. Since $G$ lies on none of the lines $T_aT_b$, it is represented by a combination of the $t_a$ with three nonzero coefficients. Rescaling the $t_a$ gives $G=[t_1+t_2+t_3]$. Non-collinear triples and independent quadruples already form part of a basis. Planes are handled by the polarity $[a]\mapsto a^\perp$. Finally, if $G=[e_0]$ and $M=\{x_0=0\}$, then the stabilizer contains $1\oplus\GL_3(3)$.
+\end{proof}
+
+Let $q$ be the mean of $q_{xyz}$. Since duality permutes the family, $q$ is also the mean of the excess of three collinear dual points. We define the following statistics at a point $G$. By Lemma~\ref{lem:trans3}, each is the mean of a natural local quantity whose data form a single orbit, so it is well defined.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+statistic & mean dimension of\\
+\midrule
+$\alpha$, $\pi_0$ & $\Pi_G(T_1)\cap\Pi_G(T_2)$ for non-collinear, respectively collinear, $G,T_1,T_2$\\
+$\beta$, $\tau$ & $\Pi_G(T_1)\cap\Pi_G(T_2)\cap\Pi_G(T_3)$ for $(G,T_1,T_2,T_3)$ in class (i), respectively (ii)\\
+$h_*$ & $\mathcal T_G(T_1)\cap\mathcal T_G(T_2)\cap\mathcal T_G(T_3)$ for independent $G,T_1,T_2,T_3$\\
+$h_0$ & $\mathcal T_G(T_1)\cap\mathcal T_G(T_2)\cap\mathcal T_G(T_3)$ for $(G,T_1,T_2,T_3)$ in class (ii)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put
+\[
+ z=r-2q+\alpha .
+\]
+Since $(\mathcal T_G(T_1)\cap\mathcal T_G(T_2))^\perp/A_G^\perp=\Pi_G(T_1)+\Pi_G(T_2)$, the intersection of two tests at $G$ has mean dimension $z$ when $G,T_1,T_2$ are non-collinear, and $r-2q+\pi_0$ when they are collinear.
+
+\begin{lemma}\label{lem:span3}
+$n\ge4r+2q$.
+\end{lemma}
+
+\begin{proof}
+Let $x,y,z'$ be three points of a line $\ell$, and let $H_1,H_2,H_3$ be three planes through $\ell$. Then $A_x+A_y+A_{z'}\subseteq W_{H_1}\cap W_{H_2}\cap W_{H_3}$. The left side has dimension $2r+q_{xyz'}$. By duality, the right side has dimension $n-\dim(A^*_{H_1}+A^*_{H_2}+A^*_{H_3})$, which is $n-2r$ minus the excess of three collinear dual points. Take means.
+\end{proof}
+
+\subsection{The displaced triangle}
+
+\begin{lemma}[Displaced triangle]\label{lem:triangle3}
+$r-3q+3\alpha-\tau\le h_0\le q-\alpha$. In particular $\tau\ge r-4q+4\alpha$.
+\end{lemma}
+
+\begin{proof}
+\emph{Lower bound.} Let $(G,T_1,T_2,T_3)$ be in class~(ii) and put $\Pi_a=\Pi_G(T_a)$. The annihilator of $\bigcap_a\mathcal T_G(T_a)$ in $V^*/A_G^\perp$ is $\Pi_1+\Pi_2+\Pi_3$. By modularity,
+\[
+ \dim(\Pi_1+\Pi_2+\Pi_3)\le\dim(\Pi_1+\Pi_2)+\dim\Pi_3-\dim(\Pi_1\cap\Pi_3+\Pi_2\cap\Pi_3),
+\]
+and $\dim(\Pi_1\cap\Pi_3+\Pi_2\cap\Pi_3)=\dim(\Pi_1\cap\Pi_3)+\dim(\Pi_2\cap\Pi_3)-\dim(\Pi_1\cap\Pi_2\cap\Pi_3)$. No three of $G,T_1,T_2,T_3$ are collinear, so the means give $\dim(\Pi_1+\Pi_2+\Pi_3)\le3q-3\alpha+\tau$. Hence $h_0\ge r-3q+3\alpha-\tau$.
+
+\emph{Upper bound.} Let $e_1,e_2,e_3\in\F_3^4$ be independent and put
+\[
+ A=[e_1],\ B=[e_2],\ C=[e_3],\ g=e_1+e_2+e_3,\ G=[g],\ D=[e_1+e_2],\ E=[e_1+e_3],\ F=[e_2+e_3].
+\]
+Since $g=e_3+(e_1+e_2)=e_2+(e_1+e_3)=e_1+(e_2+e_3)$, the triples $G,C,D$ and $G,B,E$ and $G,A,F$ are collinear. The fourth points of these three lines are $[g+e_3]$, $[g+e_2]$ and $[g+e_1]$. The quadruple $(G,[g+e_3],[g+e_2],[g+e_1])$ is in class~(ii): its vectors lie in the span of $e_1,e_2,e_3$, and any three of them are independent. Hence $h_0$ is the mean dimension of
+\[
+ K_0=A_G\cap(A_C+A_D)\cap(A_B+A_E)\cap(A_A+A_F).
+\]
+For $w\in K_0$ write $w=x_C+x_D=x_B+x_E=x_A+x_F$ with $x_Y\in A_Y$. These decompositions are unique, so $w\mapsto x_D$ is a map with pp graph, functional on $\Ad$. It is injective, since $x_D=0$ forces $w=x_C\in A_G\cap A_C=0$. Its image lies in the test $A_D\cap(A_C+A_G)$.
+
+We claim that the image meets the test $A_D\cap(A_A+A_B)$ only in $0$. Suppose $x_D=y_A+y_B$ with $y_A\in A_A$ and $y_B\in A_B$. Comparing with $w=x_A+x_F$ gives
+\[
+ x_A+y_A=x_C+y_B+x_F .
+\]
+The right side lies in $W_\Lambda$ for every plane $\Lambda$ containing the line $BCF$. Choose such a plane with $A\notin\Lambda$. Then $y_A=x_A$. Comparing with $w=x_B+x_E$ gives $x_B+y_B=x_C+y_A+x_E$, which lies in $W_{\Lambda'}$ for every plane $\Lambda'$ containing the line $ACE$. Choosing $B\notin\Lambda'$ gives $y_B=x_B$. Hence
+\[
+ x_D+x_E+x_F=(x_A+x_B)+(w+x_B)+(w+x_A)=0 .
+\]
+The points $D,E,F$ are not collinear, so their point spaces are independent, and $x_D=0$. This proves the claim.
+
+The two tests at $D$ lie on the distinct lines $DCG$ and $DAB$. So $D$ and the two omitted points are not collinear, and the tests meet in mean dimension $z$. An image contained in the first test and meeting the intersection of the two tests only in $0$ has dimension at most $(r-q)-z=q-\alpha$ in mean. By injectivity so does $K_0$. All collinearity and independence claims in this proof are checked by the script.
+\end{proof}
+
+\subsection{Charts}
+
+Fix a point $G$ with representative $g$ and a plane $M\not\ni G$. The points of $M$ are called \emph{directions}. Since $V=A_G\oplus W_M$, the projection $\pi\colon V\to V/W_M$ identifies $X:=A_G$ with $V/W_M$, and we use this identification. For a direction $j$ with representative $v_j$, the line $Gj$ has the further points $[g+v_j]$ and $[g-v_j]$. Put
+\[
+ H_j=\mathcal T_G(j)=X\cap\bigl(A_{[g+v_j]}+A_{[g-v_j]}\bigr).
+\]
+For $x\in H_j$ write $x=u_j+u'_j$ with $u_j\in A_{[g+v_j]}$ and $u'_j\in A_{[g-v_j]}$. This decomposition is unique, and it is exchanged when $v_j$ is replaced by $-v_j$. For a line $b$ of $M$, the four planes through $b$ are $M$, the \emph{central} plane $\langle G,b\rangle$ and two further planes $b^+,b^-$. Put
+\[
+ P_b=\pi\bigl(W_{b^+}\cap W_{b^-}\bigr),\qquad P'_b=\pi\bigl(W_{\langle G,b\rangle}\cap W_{b^-}\bigr).
+\]
+
+\begin{lemma}\label{lem:labels3}
+In a chart $(G,M)$ the following hold in mean, for distinct lines $b,c,d$ of $M$ and distinct directions $j,k$:
+\begin{enumerate}[label=(\alph*)]
+\item $\dim P_b=\dim P'_b=q$, $\dim H_j=r-q$ and $\dim(H_j\cap H_k)=z$;
+\item $\dim(P_b\cap P_c)=\alpha$ and $\dim(P_b\cap P'_b)=\pi_0$;
+\item if $b,c,d$ pass through a common direction, then $\dim(P_b\cap P_c\cap P_d)=\beta$ and $\dim(P_c\cap P_d\cap P'_b)=\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{lem:labels}(b), $\mathcal D_M(\langle G,b\rangle)=W_M^\perp\cap(W_{b^+}^\perp+W_{b^-}^\perp)=(W_M+W_{b^+}\cap W_{b^-})^\perp$. Hence $P_b=\mathcal D_M(\langle G,b\rangle)^\perp/W_M$, the label of the dual member at the dual point $M$ omitting the plane $\langle G,b\rangle$. Likewise $P'_b$ is the dual label at $M$ omitting $b^+$. The statistics of the dual member have the same means as the primal ones, so it suffices to identify the dual configurations of the omitted planes.
+
+The planes $M,\langle G,b\rangle,\langle G,c\rangle$ do not share a line, since they meet $M$ in $b\ne c$. The planes $M,\langle G,b\rangle,b^+$ share the line $b$. This proves~(b). For~(c), let $m$ be the common direction. The planes $\langle G,b\rangle,\langle G,c\rangle,\langle G,d\rangle$ share the line $Gm$, which does not lie in $M$, so they form class~(i) with respect to $M$. The planes $M,\langle G,c\rangle,\langle G,d\rangle,b^+$ all contain $m$. No three of them share a line. Indeed, $M$ meets the other three in the distinct lines $c,d,b$. Also, the line $Gm=\langle G,c\rangle\cap\langle G,d\rangle$ does not lie in $b^+$, since $G\notin b^+$. So they form class~(ii). Finally,~(a) holds because $P_b,P'_b$ are dual labels, $H_j$ is a test, and $G,j,k$ are non-collinear.
+\end{proof}
+
+For a direction $m$ and a line $b\ni m$ of $M$ put
+\[
+ Q_{m;b}=\bigcap_{c\ni m,\ c\ne b}P_c,\qquad R_m=\bigcap_{c\ni m}P_c ,
+\]
+where $c$ runs over the lines of $M$. By Lemma~\ref{lem:labels3}(c), $\dim Q_{m;b}$ has mean $\beta$. Let $\gamma$ be the mean of $\dim R_m$. For distinct directions $i,j,k$ on a line $b$, let $\sigma$ and $\eta$ be the means of $\dim(Q_{i;b}\cap Q_{j;b})$ and $\dim(Q_{i;b}\cap Q_{j;b}\cap Q_{k;b})$. These are well defined by Lemma~\ref{lem:trans3}. Put
+\[
+ \epsilon=2\beta-\sigma-z .
+\]
+
+\begin{lemma}[Edges]\label{lem:edges3}
+Let $j\ne k$ be directions, $b=jk$, and let $m,m'$ be the remaining points of $b$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $x\in H_j\cap H_k$, and choose signs so that $v_j-v_k$ represents $m$. Then $p_{m;jk}(x):=\pi(u_j+u_k)\in Q_{m;b}$ and $p_{m';jk}(x):=\pi(u_j+u'_k)\in Q_{m';b}$. These maps do not depend on the choice of representatives, and $p_{m;jk}+p_{m';jk}$ is the identity. In particular $H_j\cap H_k\subseteq Q_{m;b}+Q_{m';b}$ and $\epsilon\ge0$.
+\item $\gamma\ge2\beta-\alpha$.
+\item For distinct directions $a,j$, the cost of imposing $H_j$ on $R_a$ is at most $\epsilon$ in mean. That is, $\dim(R_a\cap H_j)\ge\gamma-\epsilon$.
+\item For a direction $a$ and a line $b\not\ni a$, $\dim(R_a\cap P_b)\le\alpha-\gamma+\sigma$.
+\item $\eta\ge\sigma-3(\alpha-\beta)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $c\ni m$ be a line of $M$ other than $b$. The plane spanned by $c$ and $[g+v_j]$ contains $g+v_j-(v_j-v_k)=g+v_k$. It is not $M$. It is not central either, for then it would contain $v_j$ and $v_k$, so $j,k\in c$ and $c=b$. So it is $c^+$ or $c^-$. Similarly $[g-v_j]$ and $[g-v_k]$ lie on a common plane through $c$. This plane is the other non-central one, since a plane containing $g+v_j$ and $g-v_j$ contains $v_j$. Since $u_j+u_k=u'_j+u'_k$ in characteristic two, $u_j+u_k\in W_{c^+}\cap W_{c^-}$, and its projection lies in $P_c$. This holds for all three lines $c$, so $\pi(u_j+u_k)\in Q_{m;b}$. The same argument applies to $u_j+u'_k$, because $v_j+v_k$ represents $m'$. Replacing $v_j$ or $v_k$ by its negative, while keeping the condition on $m$, replaces both components by the complementary ones, and $(x+u_j)+(x+u_k)=u_j+u_k$. Finally $\pi(u_j+u_k)+\pi(u_j+u'_k)=\pi(u_k+u'_k)=x$. Lemma~\ref{lem:labels3} gives $z\le2\beta-\sigma$.
+
+(b) Let $b,b',c,c'$ be the four lines through $m$. Then $R_m=Q_{m;b}\cap Q_{m;b'}$, and both spaces lie in $P_c\cap P_{c'}$, of mean dimension $\alpha$.
+
+(c) Choose a direction $k$ on the line $ja$ with $k\ne j,a$. Then $a$ is a remaining point of $jk$, so $R_a\subseteq Q_{a;jk}\subseteq Q_{a;jk}+Q_{a';jk}$, where $a'$ is the fourth point. By~(a), the latter space contains $H_j\cap H_k$, with codimension of mean $\epsilon$. By Lemma~\ref{lem:cost}, imposing $H_j\cap H_k$ on $R_a$ costs at most $\epsilon$ in mean.
+
+(d) Pick $j\in b$. Both $R_a\cap P_b$ and $R_j$ lie in $P_{aj}\cap P_b$, of mean dimension $\alpha$. Their intersection lies in $R_a\cap R_j\subseteq Q_{a;aj}\cap Q_{j;aj}$, of mean dimension $\sigma$.
+
+(e) Let $i,j,k\in b$ be distinct and write $Q_i=Q_{i;b}$. For each of the three lines $c\ni k$ other than $b$, choose a point $y\in c\setminus\{k\}$. Then $y\notin b$, and $Q_i\cap Q_j\subseteq P_{iy}\cap P_{jy}$, of mean dimension $\alpha$. The lines $iy,jy,c$ are distinct and pass through $y$, so imposing $P_c$ on $P_{iy}\cap P_{jy}$ costs $\alpha-\beta$ in mean. Imposing $P_c$ on the subspace $Q_i\cap Q_j$ costs at most as much (Lemma~\ref{lem:cost}). Imposing the three spaces $P_c$ one after another yields $Q_i\cap Q_j\cap Q_k$.
+\end{proof}
+
+\begin{lemma}[A line of directions]\label{lem:line3}
+$3z\le4\beta+2\sigma-2\eta$.
+\end{lemma}
+
+\begin{proof}
+Let $b$ be a line of $M$ with points $i,j,k,l$, and write $Q_i=Q_{i;b}$, $E_{ij}=Q_i\cap Q_j$ and so on. On the two-dimensional space of vectors representing the points of $b$, fix a linear form whose kernel represents $i$. Choose representatives $v_j,v_k,v_l$ on which it takes the value $1$. Then the differences $v_j-v_k$, $v_k-v_l$, $v_l-v_j$ represent $i$, and $v_j+v_k+v_l=0$. On $K_i=H_j\cap H_k\cap H_l$ we therefore have
+\[
+ p_{i;jk}+p_{i;kl}+p_{i;lj}=\pi\bigl((u_j+u_k)+(u_k+u_l)+(u_l+u_j)\bigr)=0 .
+\]
+Let $L_i=Q_i\cap K_i$ and let $\mu$ be its mean dimension.
+
+\emph{Lower bound.} The stabilizer of $(G,M,b,i)$ induces all permutations of $j,k,l$. Let $\kappa_1$ and $\kappa_2$ be the mean costs of imposing on $Q_i$ one test $H_j$ and two tests $H_j,H_k$. By Lemma~\ref{lem:cost}, $\kappa_2\le2\kappa_1$. The spaces $Q_i\cap H_j\cap H_k$ and $Q_i\cap H_j\cap H_l$ lie in $Q_i\cap H_j$ and meet in $L_i$, so $\mu\ge\beta-2\kappa_2+\kappa_1\ge\beta-\frac32\kappa_2$. By Lemma~\ref{lem:edges3}(a), $H_j\cap H_k\subseteq Q_i+Q_l$ with codimension of mean $\epsilon$, so $\kappa_2\le\epsilon$. Hence $2\mu\ge2\beta-3\epsilon$.
+
+\emph{Upper bound.} For $x\in L_i$ put
+\[
+ y_j=p_{j;kl}(x)=x+p_{i;kl}(x),\quad y_k=p_{k;lj}(x)=x+p_{i;lj}(x),\quad y_l=p_{l;jk}(x)=x+p_{i;jk}(x).
+\]
+Since $x\in Q_i$, we have $y_j\in E_{ij}$, $y_k\in E_{ik}$ and $y_l\in E_{il}$, and $y_j+y_k+y_l=x$ by the identity above. So $L_i\subseteq E_i:=E_{ij}+E_{ik}+E_{il}$. Let $\xi$ be the mean dimension of $E_i$. The same holds with $i$ and $j$ exchanged, and $E_{ij}\subseteq E_i\cap E_j$. Hence
+\[
+ \dim(L_i\cap L_j)\ \ge\ (\dim L_i+\dim E_{ij}-\dim E_i)+(\dim L_j+\dim E_{ij}-\dim E_j)-\dim E_{ij},
+\]
+with mean $2\mu+\sigma-2\xi$. For $x\in L_i\cap L_j$ the vector $p_{i;kl}(x)=x+y_j=y_k+y_l$ lies in $U=E_{ij}\cap(E_{ik}+E_{il})$, because $x\in Q_j$. Symmetrically, $p_{j;kl}(x)$ lies in $U'=E_{ij}\cap(E_{jk}+E_{jl})$. Their sum is $x$. By modularity $\dim U=\dim E_{ij}+\dim(E_{ik}+E_{il})-\dim E_i$, with mean $3\sigma-\eta-\xi$, and the same holds for $U'$. Therefore $2\mu+\sigma-2\xi\le2(3\sigma-\eta-\xi)$, that is, $2\mu\le5\sigma-2\eta$.
+
+Combining the two bounds gives $2\beta-3\epsilon\le5\sigma-2\eta$. Substituting $\epsilon=2\beta-\sigma-z$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Three independent directions]\label{lem:seven3}
+$9r-4\beta+6\sigma\le19q$.
+\end{lemma}
+
+\begin{proof}
+\emph{Lower bound for $h_*$.} Take directions $j,k,l$ not on a common line, so that $G,j,k,l$ are independent and $K=H_j\cap H_k\cap H_l$ has mean dimension $h_*$. Let $b=jk$ with remaining points $m,m'$. Take $a$ on the line $jl$ with $a\ne j,l$, so that $a\notin b$.
+
+First, $R_m,R_{m'}\subseteq P_b$ and $R_m\cap R_{m'}\subseteq Q_{m;b}\cap Q_{m';b}$, so $\dim(R_m+R_{m'})\ge2\gamma-\sigma$ in mean. The sum lies in $Q_{m;b}+Q_{m';b}$, which contains $H_j\cap H_k$ with codimension of mean $\epsilon$, so imposing $H_j\cap H_k$ costs at most $\epsilon$. The cost of imposing $H_l$ on a sum is at most the sum of the costs on the summands, by projecting modulo $H_l$. On each of $R_m,R_{m'}$ it is at most $\epsilon$, by Lemma~\ref{lem:edges3}(c). This gives $S_1\subseteq P_b\cap K$ of mean dimension at least $2\gamma-\sigma-3\epsilon$.
+
+Second, $a$ is a remaining point of $jl$, so imposing $H_j\cap H_l$ on $R_a$ costs at most $\epsilon$, as in the proof of Lemma~\ref{lem:edges3}(c). Imposing $H_k$ costs at most $\epsilon$ more. This gives $S_2\subseteq R_a\cap K$ of mean dimension at least $\gamma-2\epsilon$.
+
+Now $S_1\cap S_2\subseteq R_a\cap P_b$. By Lemma~\ref{lem:edges3}(b),(d),
+\[
+ h_*\ \ge\ \dim S_1+\dim S_2-\dim(R_a\cap P_b)\ \ge\ 4\gamma-\alpha-2\sigma-5\epsilon\ \ge\ 5z-2\beta-5\alpha+3\sigma .
+\]
+
+\emph{Upper bound.} In the notation of the proof of Lemma~\ref{lem:triangle3}, let $\mathcal Y_1,\mathcal Y_2,\mathcal Y_3$ be the tests at $G$ omitting $[g+e_3]$, $[g+e_2]$, $[g+e_1]$, and let $\mathcal Y_4$ be the test at $G$ omitting a point outside the plane $ABC$. Then $\mathcal Y_1\cap\mathcal Y_2\cap\mathcal Y_4$ and $\mathcal Y_1\cap\mathcal Y_3\cap\mathcal Y_4$ have mean dimension $h_*$ and lie in $\mathcal Y_1\cap\mathcal Y_4$, of mean dimension $z$. Their intersection lies in $K_0=\mathcal Y_1\cap\mathcal Y_2\cap\mathcal Y_3$. By Lemma~\ref{lem:triangle3},
+\[
+ q-\alpha\ \ge\ h_0\ \ge\ 2h_*-z\ \ge\ 9z-4\beta-10\alpha+6\sigma .
+\]
+Substituting $z=r-2q+\alpha$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Parallel labels]\label{lem:parallel3}
+$\pi_0\ge4\beta-4\alpha+2\tau-\sigma$.
+\end{lemma}
+
+\begin{proof}
+Let $m\ne m'$ be points of a line $b$ of $M$, and let $c,d$ be two lines through $m$ other than $b$. By Lemma~\ref{lem:labels3}(b),(c), imposing $P'_b$ on $P_c\cap P_d$ costs $\alpha-\tau$ in mean. Since $R_m\subseteq P_c\cap P_d$, Lemma~\ref{lem:cost} gives $\dim(R_m\cap P'_b)\ge\gamma-\alpha+\tau$ in mean, and likewise for $m'$. Both spaces lie in $P_b\cap P'_b$, because $R_m,R_{m'}\subseteq P_b$, and their intersection lies in $Q_{m;b}\cap Q_{m';b}$. Hence $\pi_0\ge2(\gamma-\alpha+\tau)-\sigma\ge4\beta-4\alpha+2\tau-\sigma$ by Lemma~\ref{lem:edges3}(b).
+\end{proof}
+
+\subsection{Separating the lines through a point}
+
+\begin{lemma}[Separation]\label{lem:separation3}
+$n\ge r+(r-q)+12\,(r-2q+\pi_0)=14r-25q+12\pi_0$.
+\end{lemma}
+
+\begin{proof}
+Fix a point $a$ and work in the subquotient $V/A_a$, of dimension $n-r$. Write $\overline Y$ for the image of a subspace $Y$. For $x\ne a$, the map $A_x\to\overline{A_x}$ is bijective, since $A_x\cap A_a=0$. Choose coordinates $\F_3\oplus\F_3^3$ with $a=[(1,0)]$, and fix a representative $u$ of each point $[u]$ of $\PG(2,3)$. The lines through $a$ correspond to the thirteen points $[u]$, and the points of the line $[u]$ other than $a$ are $[(s,u)]$ for $s\in\F_3$. Put
+\[
+ Z_{[u]}=\overline{A_{(0,u)}}\cap\overline{A_{(1,u)}}\cap\overline{A_{(2,u)}} .
+\]
+An element $y\in A_{(0,u)}$ has $\bar y\in\overline{A_{(s,u)}}$ exactly when $y\in A_{(0,u)}\cap(A_{(s,u)}+A_a)$, which is a test at $(0,u)$ on the line $[u]$. So $Z_{[u]}$ is isomorphic to the intersection of two tests at $(0,u)$ omitting two points of the same line, and its mean dimension is $r-2q+\pi_0$. For one fixed direction $u_0$, put also $Z'=\overline{A_{(0,u_0)}}\cap\overline{A_{(1,u_0)}}$, which is isomorphic to a single test and has mean dimension $r-q$.
+
+The planes not containing $a$ are $\Lambda_h=\{[(s,u)]:s=h(u)\}$, for the $27$ linear forms $h$ on $\F_3^3$. Since $V=A_a\oplus W_{\Lambda_h}$, the projection $W_{\Lambda_h}\to V/A_a$ is bijective on admissible modules. Let $F_h$ be its inverse, which has a pp graph. If $\bar y\in\overline{A_{(h(u),u)}}$, then $F_h(\bar y)$ is the lift of $\bar y$ to $A_{(h(u),u)}\subseteq W_{\Lambda_h}$. For a direction $u$ put
+\[
+ \Phi_u=\sum_{h:\ h(u)\in\{0,1\}}F_h .
+\]
+Let $\bar y\in Z_{[u]}$, or $\bar y\in Z'$ if $u=u_0$, and let $y_s$ be its lift to $A_{(s,u)}$ for $s=0,1$. Each of $y_0$ and $y_1$ occurs $9$ times in $\Phi_u(\bar y)$, so $\Phi_u(\bar y)=y_0+y_1$. This vanishes only if $\bar y=0$, because $A_{(0,u)}\cap A_{(1,u)}=0$. Now let $\bar y\in Z_{[w]}$ with $[w]\ne[u]$. As $h$ runs over the linear forms, $(h(u),h(w))$ is equidistributed on $\F_3^2$. So each of the three lifts of $\bar y$ to $A_{(s,w)}$ occurs $6$ times in $\Phi_u(\bar y)$, and $\Phi_u(\bar y)=0$.
+
+Suppose $\bar y'+\sum_{[w]\ne[u_0]}\bar y_{[w]}=0$ with $\bar y'\in Z'$ and $\bar y_{[w]}\in Z_{[w]}$. Applying $\Phi_{u_0}$ gives $\bar y'=0$. Applying $\Phi_u$ for each $[u]\ne[u_0]$ then gives $\bar y_{[u]}=0$. Hence the addition map from $Z'\times\prod_{[w]\ne[u_0]}Z_{[w]}$ to $V/A_a$ is injective on admissible modules. By rank--nullity and~(S3),
+\[
+ (r-q)+12\,(r-2q+\pi_0)\ \le\ n-r .\qedhere
+\]
+\end{proof}
+
+\subsection{The elimination}
+
+\begin{proposition}\label{prop:elim3}
+Every configuration of $\PG(3,3)$ satisfies $3265\,n\ge16004\,r$.
+\end{proposition}
+
+\begin{proof}
+We use the following nine inequalities, with $z=r-2q+\alpha$:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+name & inequality & source\\
+\midrule
+(T1) & $19q-9r+4\beta-6\sigma\ge0$ & Lemma~\ref{lem:seven3}\\
+(T2) & $4\beta+2\sigma-2\eta-3z\ge0$ & Lemma~\ref{lem:line3}\\
+(T3) & $2\beta-\sigma-z\ge0$ & Lemma~\ref{lem:edges3}(a)\\
+(T4) & $\eta\ge0$ & $\eta$ is a mean of dimensions\\
+(T5) & $\eta-\sigma+3(\alpha-\beta)\ge0$ & Lemma~\ref{lem:edges3}(e)\\
+(T6) & $\pi_0-4\beta+4\alpha-2\tau+\sigma\ge0$ & Lemma~\ref{lem:parallel3}\\
+(T7) & $\tau-r+4q-4\alpha\ge0$ & Lemma~\ref{lem:triangle3}\\
+(T8) & $n-14r+25q-12\pi_0\ge0$ & Lemma~\ref{lem:separation3}\\
+(T9) & $n-4r-2q\ge0$ & Lemma~\ref{lem:span3}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The following identities hold exactly, each right side being a nonnegative combination of the inequalities and of earlier lines:
+\begin{align*}
+ 16\beta-18r+37q-9\alpha&=(\mathrm{T1})+3\,(\mathrm{T2})+6\,(\mathrm{T4}),\\
+ 6\alpha-2\beta-3z&=(\mathrm{T2})+2\,(\mathrm{T5}),\\
+ 15\alpha-42r+85q&=(16\beta-18r+37q-9\alpha)+8\,(6\alpha-2\beta-3z),\\
+ 6\pi_0-21r+67q-24\alpha-20\beta&=6\,(\mathrm{T6})+(\mathrm{T1})+12\,(\mathrm{T7}),\\
+ 24\pi_0-174r+453q-141\alpha&=4\,(6\pi_0-21r+67q-24\alpha-20\beta)+5\,(16\beta-18r+37q-9\alpha),\\
+ 30\pi_0-711r+1565q&=\tfrac54\,(24\pi_0-174r+453q-141\alpha)+\tfrac{47}{4}\,(15\alpha-42r+85q),\\
+ 5n-1492r+3255q&=5\,(\mathrm{T8})+2\,(30\pi_0-711r+1565q),\\
+ 3265n-16004r&=2\,(5n-1492r+3255q)+3255\,(\mathrm{T9}).
+\end{align*}
+Hence $3265n-16004r\ge0$. Inequality (T3) is not used. The point
+\[
+ (r,q,n,\alpha,\beta,\sigma,\eta,\tau,\pi_0)=(19590,\,8832,\,96024,\,4804,\,4317,\,1461,\,0,\,3478,\,3547)
+\]
+satisfies all nine inequalities and has $n/r=16004/3265$. So no nonnegative combination of (T1)--(T9) gives a larger constant. The script verifies the identities and the point.
+\end{proof}
+
+\subsection{The signed incidence matrix}
+
+\begin{lemma}\label{lem:weighing}
+Index points and planes of $\PG(3,3)$ by the $40$ vectors of $\F_3^4$ whose first nonzero coordinate is $1$. Let $\chi$ be the quadratic character of $\F_3$, so $\chi(0)=0$, $\chi(1)=1$ and $\chi(2)=-1$. Let $Q_{H,x}=\chi(\langle H,x\rangle)$ and $N_{H,x}=|Q_{H,x}|$. Then $QQ^{\mathsf T}=27I_{40}$ and $NN^{\mathsf T}=9I_{40}+18J_{40}$ over the integers, where $J_{40}$ is the all-ones matrix.
+\end{lemma}
+
+\begin{proof}
+Since $\chi(-a)=-\chi(a)$, each product $\chi(\langle H,x\rangle)\chi(\langle H',x\rangle)$ is unchanged when $x$ is replaced by $-x$. So we may sum over all $80$ nonzero vectors and divide by $2$. Each plane misses $27$ points, which gives the diagonal entries. For $H\ne H'$ the map $x\mapsto(\langle H,x\rangle,\langle H',x\rangle)$ from $\F_3^4$ onto $\F_3^2$ has fibres of size $9$. Hence $\sum_x\chi(\langle H,x\rangle)\chi(\langle H',x\rangle)=9\bigl(\sum_a\chi(a)\bigr)^2=0$, and the number of nonzero $x$ with both values nonzero is $9\cdot4=36$. The script also checks both identities entry by entry.
+\end{proof}
+
+The zero pattern of $Q$ and $N$ is the incidence pattern of $\PG(3,3)$. Over the integers $Q$ is a weighing matrix of weight $27$~\cite{Craigen,GeramitaSeberry}. Modulo $3$, $Q$ is the dot-product fitting of rank $4$. Modulo $2$, $NN^{\mathsf T}\equiv I_{40}$, so $N$ is a fitting over $\F_2$ with block size $1$ and full rank $40$.
+
+\begin{proof}[Proof of Theorem~D]
+The bound follows from Proposition~\ref{prop:elim3} and Corollary~\ref{cor:reduction}, and the matrix identities are Lemma~\ref{lem:weighing}. Finally, $16004\cdot10^5=1600400000>1600398520=490168\cdot3265$, so $16004/3265>4.90168$.
+\end{proof}
+
+\section{All dimensions}\label{sec:exp}
+
+In this section $D\ge1$, and $M$ is a \emph{unit fitting} of $\PG(D,3)$ over a unital $\F_2$-algebra $(R,\rho)$. That is, its blocks are zero at incident pairs and invertible $r\times r$ matrices at non-incident pairs. The group $\PGL_{D+1}(3)$ is transitive on non-incident point--hyperplane pairs, so by Theorem~C(i) every lower bound for $\rho(M)/r$ proved for unit fittings also holds for generalized fittings. The only scalars used in this section are $0$ and $1$.
+
+\subsection{Words, weights and the mask inequality}
+
+The \emph{letters} are the integers $-3,\dots,3$, and the \emph{cost} of a letter $u$ is $c(u)=2u^2-u$. The costs of $0,1,-1,2,-2,3,-3$ are $0,1,3,6,10,15,21$. For a word $x\in\{-3,\dots,3\}^D$ put
+\[
+ s_x=\sum_ix_i^2,\qquad b_x=\sum_i\tbinom{x_i}2,\qquad w_x=s_x+2b_x=\sum_ic(x_i),
+\]
+where $\binom u2=u(u-1)/2$. This is a nonnegative integer for every integer $u$, and it vanishes exactly for $u\in\{0,1\}$. With
+\[
+ C(z)=1+z+z^3+z^6+z^{10}+z^{15}+z^{21},
+\]
+the number of words of cost $j$ is $[z^j]C(z)^D$. Let $v_2$ be the $2$-adic valuation and put
+\[
+ S_k=\sum_{h=1}^k2^{v_2(h)},\qquad (S_0,\dots,S_6)=(0,1,3,4,8,9,11),
+\]
+\[
+ G(z)=\sum_{k=0}^6z^{S_k}=1+z+z^3+z^4+z^8+z^9+z^{11}.
+\]
+For $n\ge1$ let $W(n)=1+[n\ge2]+\lfloor n/5\rfloor$. For a power of two $a\ge1$ and an integer $0\le m\le D$ define
+\begin{gather*}
+ N_D(a)=\sum_{j=0}^{2a-1}[z^j]C(z)^D,\qquad E_{D,m}(a)=\sum_{i=1}^m[z^{2a}](z^3+z^{10}+z^{21})\,C(z)^{D-i},\\
+ U_D(a)=\sum_{h=0}^{a-1}W(a-h)\,[z^h]G(z)^D .
+\end{gather*}
+
+\begin{proposition}[Mask inequality]\label{prop:mask}
+For every power of two $a\ge1$, every $0\le m\le D$ and every unit fitting $M$ of $\PG(D,3)$,
+\[
+ \frac{\rho(M)}{r}\ \ge\ \frac{N_D(a)+E_{D,m}(a)}{U_D(a)} .
+\]
+\end{proposition}
+
+For $a=1$ the right side is $D+1$, the ternary value. The proof occupies the rest of this subsection.
+
+\emph{Step 1: retained words and their order.} A word $x$ is \emph{retained} if either $w_x<2a$, or $w_x=2a$ and the first nonzero letter of $x$ is negative and sits at a position $i\le m$. In the second case the letters before position $i$ are $0$, the letter at $i$ is $-1$, $-2$ or $-3$, of cost $3$, $10$ or $21$, and the remaining $D-i$ letters have the remaining cost. So there are $N_D(a)+E_{D,m}(a)$ retained words. Order them by the pair $(b_x,x)$, where words with equal $b$ are compared lexicographically as integer sequences. For two words put
+\[
+ \Delta(x,y)=\sum_ix_i(x_i-y_i)=s_x-\sum_ix_iy_i .
+\]
+A direct expansion in each coordinate gives the two identities
+\begin{equation}\label{eq:deltaid}
+ \Delta(x,y)=b_x-b_y+\sum_i\tbinom{x_i-y_i+1}2=w_x-b_x+b_y-\sum_i\tbinom{x_i+y_i}2 .
+\end{equation}
+
+\begin{lemma}\label{lem:order}
+Let $x,y$ be retained, with $y$ not later than $x$. Then $0\le\Delta(x,y)<2a$, and $\Delta(x,y)=0$ only if $y=x$.
+\end{lemma}
+
+\begin{proof}
+We have $b_y\le b_x$, so~\eqref{eq:deltaid} gives $0\le\Delta\le w_x\le2a$. If $\Delta=0$, then $b_y=b_x$ and $x_i-y_i\in\{-1,0\}$ for all $i$. If $y\ne x$, then at the first position where they differ $y_i=x_i+1$, so $y$ is later than $x$, which is a contradiction. If $\Delta=2a$, then $w_x=2a$, $b_y=b_x$ and $x_i+y_i\in\{0,1\}$ for all $i$. So $x$ is retained by the second rule. Let $i_0$ be the position of its first nonzero letter, which is negative. Then $y_i\ge-x_i=0=x_i$ for $i<i_0$, and $y_{i_0}\ge-x_{i_0}>0>x_{i_0}$. So $y$ is again later than $x$.
+\end{proof}
+
+\emph{Step 2: selection and the mask.} For a word $x$ let $\hat x=(s_x-a,x_1,\dots,x_D)$, and for a word $y$ let $\check y=(1,-y_1,\dots,-y_D)$, both read in $\F_3^{D+1}$. The vector $\check y$ is nonzero. So is $\hat x$: if every $x_i$ is divisible by $3$ then so is $s_x$, and $s_x-a\not\equiv0$ because $a$ is a power of two. Moreover
+\[
+ \langle\check y,\hat x\rangle\equiv\Delta(x,y)-a\pmod 3 .
+\]
+Let $M'$ be the block matrix with block rows indexed by the retained words $y$ and block columns by the retained words $x$, both in the order of Step~1. Its block at $(y,x)$ is the block of $M$ at the hyperplane $\check y^\perp$ and the point $[\hat x]$. Then $M'=SMT$ for block matrices $S,T$ whose blocks are $0$ or $I_r$ (labels may repeat), so $\rho(M')\le\rho(M)$ by Lemma~\ref{lem:axioms}(c).
+
+In $\F_2[[t]]$ put $H=1+t$. Since $a$ is a power of two, $H^a=1+t^a$, so $H^e$ modulo $t^a$ depends only on $e$ modulo $a$, for every integer $e$. For $0\le e<a$ the coefficient $[t^{a-1}]H^e=\binom e{a-1}$ is odd only for $e=a-1$. Hence
+\[
+ K_{y,x}=[t^{a-1}]H^{\Delta(x,y)-1}\in\F_2\quad\text{equals }1\text{ if and only if }a\mid\Delta(x,y).
+\]
+Let $K\circ M'$ have the blocks $K_{y,x}M'_{y,x}$. Suppose $y$ is not later than $x$ and $K_{y,x}=1$. Then $\Delta\in\{0,a\}$ by Lemma~\ref{lem:order}. If $\Delta=0$, then $y=x$, and the block is invertible because $\langle\check x,\hat x\rangle\equiv-a\not\equiv0$. If $\Delta=a$, the pair is incident and the block is zero. Thus $K\circ M'$ is block lower triangular with invertible diagonal blocks, and repeated use of Lemma~\ref{lem:axioms}(b),(e) gives
+\[
+ \rho(K\circ M')\ \ge\ r\,\bigl(N_D(a)+E_{D,m}(a)\bigr).
+\]
+
+\emph{Step 3: separated terms.} Suppose that $K_{y,x}=\sum_{\tau=1}^Uf_\tau(y)g_\tau(x)$ for all retained $x,y$, with $f_\tau,g_\tau$ taking values in $\F_2$. Let $F_\tau$ and $G_\tau$ be the block diagonal matrices with blocks $f_\tau(y)I_r$ and $g_\tau(x)I_r$. Then $K\circ M'=\sum_\tau F_\tau M'G_\tau$, and (S2) together with Lemma~\ref{lem:axioms}(d) gives $\rho(K\circ M')\le U\rho(M')\le U\rho(M)$. It remains to produce such a decomposition with $U=U_D(a)$.
+
+\emph{Step 4: the local expansion.} Put $q=H^{-1}$ and $N_k(X)=\prod_{h=0}^{k-1}(X-q^h)$. Write $X^j=\sum_{k=0}^j\beta_{kj}N_k(X)$ with $\beta_{kj}\in\F_2[[t]]$. Since $XN_k=N_{k+1}+q^kN_k$, the coefficients are determined by $\beta_{k0}=[k=0]$ and $\beta_{k,j+1}=q^k\beta_{kj}+\beta_{k-1,j}$. For letters $x_r,y_r$ put $i=x_r+3$ and $j=y_r+3$ in $\{0,\dots,6\}$. Then $x_r(x_r-y_r)=(i-3)(i-j)=(i^2-3i)-ij+3j$, and therefore
+\begin{equation}\label{eq:localexp}
+ H^{(i-3)(i-j)}=H^{i^2-3i}\,(q^i)^j\,H^{3j}=\sum_{k=0}^6t^{S_k}R_k(i)\,T_k(j),
+\end{equation}
+where
+\[
+ R_k(i)=H^{i^2-3i}t^{-S_k}N_k(q^i),\qquad T_k(j)=\beta_{kj}H^{3j}.
+\]
+Here $R_k(i)$ is a power series. For $i<k$ we have $N_k(q^i)=0$. For $i\ge k$, write each factor as $q^i-q^h=q^h(q^{i-h}-1)$. If $e=2^vo$ with $o$ odd, then $q^e-1=(1+t^{2^v})^{-o}-1$ has order exactly $2^v$. Hence the order of $N_k(q^i)$ is $\sum_{e=i-k+1}^{i}2^{v_2(e)}$. Write $2^{v_2(e)}=\sum_{s\ge0}c_s[2^s\mid e]$ with $c_0=1$ and $c_s=2^{s-1}$ for $s\ge1$. A block of $k$ consecutive positive integers contains at least $\lfloor k/2^s\rfloor$ multiples of $2^s$, which is the number contained in $\{1,\dots,k\}$. So the order of $N_k(q^i)$ is at least $S_k$.
+
+The functions $f_u(i)=\binom iu\bmod2$, for $0\le u\le6$, form a basis of the $\F_2$-valued functions on $\{0,\dots,6\}$, since $f_u(i)=0$ for $i<u$ and $f_u(u)=1$. The coefficient of $f_u$ in a function $\varphi$ is $\sum_{i\le u}\binom ui\varphi(i)\bmod2$, because the binomial matrix is an involution modulo $2$. We give $f_u$ the \emph{weight} $S_u$.
+
+\begin{lemma}[Weights]\label{lem:weight}
+For all $0\le k\le6$ and $d\ge0$, the functions $i\mapsto[t^d]R_k(i)$ and $j\mapsto[t^d]T_k(j)$ lie in the span of the $f_u$ with $S_u\le S_k+\lfloor5d/2\rfloor$.
+\end{lemma}
+
+\begin{proof}
+For $d\ge5$ we have $\lfloor5d/2\rfloor\ge12>S_6-S_0$, and there is nothing to prove. For $d\le4$ the claim is a finite computation. Work modulo $t^{16}$, where $H^{16}=1+t^{16}\equiv1$, so $H^m$ depends only on $m$ modulo $16$. The coefficients of $R_k(i)$ up to $t^4$ are determined by $N_k(q^i)$ modulo $t^{S_k+5}$, and $S_k+5\le16$. The script computes all these functions, expands them in the basis $f_u$, and records the largest value of $S_u-S_k$ over the nonzero coefficients. For $d=0,1,2,3,4$ these maxima are $0,2,5,7,8$, which do not exceed $\lfloor5d/2\rfloor=0,2,5,7,10$. The script also verifies the identity~\eqref{eq:localexp} modulo $t^{16}$ for all $i,j$, and that $N_k(q^i)$ has order at least $S_k$.
+\end{proof}
+
+Multiplying~\eqref{eq:localexp} over the $D$ coordinates and placing the factor $H^{-1}$ on the hyperplane side gives
+\[
+ H^{\Delta(x,y)-1}=\sum_{\mathbf k\in\{0,\dots,6\}^D}t^{h(\mathbf k)}\,\mathcal R_{\mathbf k}(x)\,\mathcal T_{\mathbf k}(y),
+\]
+where
+\[
+ h(\mathbf k)=\sum_rS_{k_r},\qquad \mathcal R_{\mathbf k}(x)=\prod_rR_{k_r}(x_r+3),\qquad \mathcal T_{\mathbf k}(y)=H^{-1}\prod_rT_{k_r}(y_r+3).
+\]
+The product functions $f_{\mathbf u}(x)=\prod_rf_{u_r}(x_r+3)$ form a basis of the $\F_2$-valued functions of words. Give $f_{\mathbf u}$ the weight $S(\mathbf u)=\sum_rS_{u_r}$. The number of $\mathbf u$ of weight $h$ is $[z^h]G(z)^D$. By Lemma~\ref{lem:weight} and the inequality $\sum_r\lfloor5d_r/2\rfloor\le\lfloor5\sum_rd_r/2\rfloor$, the function $[t^d]\mathcal R_{\mathbf k}$ lies in the span of the $f_{\mathbf u}$ with $S(\mathbf u)\le h(\mathbf k)+\lfloor5d/2\rfloor$. The same holds for $[t^e]\mathcal T_{\mathbf k}$, because the factor $H^{-1}$ only adds coefficients of lower degree. Hence
+\[
+ K_{y,x}=\sum_{\mathbf k:\ h(\mathbf k)<a}\ \sum_{d+e=a-1-h(\mathbf k)}[t^d]\mathcal R_{\mathbf k}(x)\cdot[t^e]\mathcal T_{\mathbf k}(y).
+\]
+Fix $\mathbf k$ with $h=h(\mathbf k)<a$ and put $n=a-h\ge1$. The $n$ pairs $(d,e)$ satisfy $d+e=n-1$.
+\begin{enumerate}[label=(\roman*)]
+\item If $5d<2n$, then $\lfloor5d/2\rfloor\le n-1$, so $[t^d]\mathcal R_{\mathbf k}$ is a combination of the $f_{\mathbf u}$ with $S(\mathbf u)\le a-1$. Expand all such terms, for all $\mathbf k$, and collect them by $f_{\mathbf u}(x)$. This gives at most $\sum_{h\le a-1}[z^h]G(z)^D$ separated terms.
+\item If $5d\ge2n$ and $5e<2(n-1)$, then $[t^e]\mathcal T_{\mathbf k}$ is a combination of the $f_{\mathbf u}$ with $S(\mathbf u)\le a-2$. Collecting by $f_{\mathbf u}(y)$ gives at most $\sum_{h\le a-2}[z^h]G(z)^D$ separated terms.
+\item The remaining pairs have $d\ge\lceil2n/5\rceil$ and $e\ge\lceil2(n-1)/5\rceil$. There are $n-\lceil2n/5\rceil-\lceil2(n-1)/5\rceil=\lfloor n/5\rfloor$ of them, as one checks for the five residues of $n$ modulo $5$. Each is one separated term.
+\end{enumerate}
+The total is $\sum_{h<a}\bigl(1+[a-h\ge2]+\lfloor(a-h)/5\rfloor\bigr)[z^h]G(z)^D=U_D(a)$. This completes the proof of Proposition~\ref{prop:mask}. The script also builds the masks for several small $(D,a,m)$. It confirms the number of retained words, the conclusions of Lemma~\ref{lem:order} and of Step~2, and that the $\F_2$-rank of $(K_{y,x})$ is at most $U_D(a)$.
+
+\subsection{Exact evaluation in the finite range}
+
+\begin{proposition}\label{prop:finite}
+\begin{enumerate}[label=(\alph*)]
+\item Let $1\le D\le4095$, let $a$ be the least power of two with $a\ge93(D-3)/250$ (so $a=1$ for $D\le3$), and let $m=\min(6,D)$. Then
+\[
+ \frac{N_D(a)+E_{D,m}(a)}{U_D(a)}\ \ge\ \frac{1134311}{10^6}\Bigl(\frac{1309}{1000}\Bigr)^D .
+\]
+\item Let $a=2^e$ with $0\le e\le11$, $D=\lfloor19a/10\rfloor$ and $m=\min(6,D)$. Then the same ratio is at least $\frac{1129536}{10^6}(\frac{329}{250})^D$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+This is an exact integer computation, which we describe. Since $\sum_{n\ge1}W(n)z^{n-1}=\frac{1+z}{1-z}+\frac{z^4}{(1-z)(1-z^5)}$,
+\[
+ N_D(a)=[z^{2a-1}]\frac{C(z)^D}{1-z},\qquad U_D(a)=[z^{a-1}]\frac{G(z)^D\,(1+z+z^4-z^5-z^6)}{(1-z)(1-z^5)} .
+\]
+For $F(z)=\sum_{u\in\mathcal E}z^u$ and $f_j=[z^j]F(z)^D$, comparing coefficients in $F\cdot(F^D)'=DF'\cdot F^D$ gives
+\[
+ \sum_{u\in\mathcal E}\bigl(j-(D+1)u\bigr)f_{j-u}=0 .
+\]
+At a fixed target degree, this identity extends a window of the top coefficients of $F^D$ downward, and multiplication by $F$ then passes from $D$ to $D+1$. The coefficients of $F^D/Q$ for the denominators $Q$ above are obtained from $F^D=Q\cdot(F^D/Q)$ in the same way. All divisions are exact, and the script checks them. The results are compared with direct polynomial multiplication for all $a\le64$ and $D\le31$. For each $a$ the dimensions using it form a consecutive range ending at $\min(4095,\lfloor250a/93\rfloor+3)$, and the script checks that these ranges cover $1\le D\le4095$. The comparison with $(1309/1000)^D$ uses an integer sequence rounded upward. The minimum of the ratio in~(a), rounded down to millionths, is $1.134311$, attained at $D=90$. In~(b) it is $1.129536$, attained at $D=243$. For example, the floors of the bound in~(a) at $D=20,40,80,160$ are $296$, $65971$, $3375397333$ and $8991279811820944187$.
+\end{proof}
+
+\subsection{A local limit estimate}
+
+For a polynomial $F(z)=\sum_{u\in\mathcal E}z^u$ with a finite exponent set $\mathcal E\ni0$ and a real $y>0$, let $J_F(y)$ be the random variable on $\mathcal E$ with $\Pr[J=u]=y^u/F(y)$. Its mean is $\mu_F(y)=yF'(y)/F(y)$, and its variance is $v_F(y)=y\mu_F'(y)>0$, so $\mu_F$ is strictly increasing. If $J_1,\dots,J_D$ are independent copies, then for every integer $\nu$
+\begin{equation}\label{eq:tilt}
+ [z^\nu]F(z)^D=F(y)^Dy^{-\nu}\Pr[J_1+\dots+J_D=\nu].
+\end{equation}
+
+The next lemma is a quantitative form of the classical local limit theorem for lattice variables~\cite{Feller,Petrov}, with explicit constants.
+
+\begin{lemma}[Local estimate]\label{lem:llt}
+Let $J$ be such a variable with $\{0,1,3\}\subseteq\mathcal E$, mean $\mu$, variance $v$, fourth central moment $\kappa$ and probabilities $p_u$. Assume $D\ge4096$ and
+\begin{equation}\label{eq:momcond}
+ \tfrac25\le v\le6,\qquad \kappa\le\min(84v,\,20v^2),\qquad p_0p_1\ge\tfrac3{25},\qquad p_0p_3\ge\tfrac9{500}.
+\end{equation}
+Then $\Pr[J_1+\dots+J_D=\nu]\le\frac{52/50}{\sqrt{2\pi vD}}$ for every integer $\nu$. If moreover $v>1$ and $|D\mu-\nu|\le12$, then $\Pr[J_1+\dots+J_D=\nu]\ge\frac{47/50}{\sqrt{2\pi vD}}$.
+\end{lemma}
+
+\begin{proof}
+Let $\phi(\theta)=\E e^{i\theta(J-\mu)}$, $L=\sqrt{vD}$ and $\omega=(D\mu-\nu)/L$. Since the sum is integer-valued, Fourier inversion gives, with $\theta=u/L$,
+\begin{equation}\label{eq:inversion}
+ \pi L\,\Pr[J_1+\dots+J_D=\nu]=\int_0^{\pi L}\operatorname{Re}\bigl(e^{i\omega u}\phi(u/L)^D\bigr)\,du .
+\end{equation}
+
+\emph{Near zero.} Let $0\le\theta\le1/7$ and $g(\theta)=e^{-v\theta^2/2}$. We have $|e^{iw}-1-iw+w^2/2|\le|w|^3/6$, and $\E|J-\mu|^3\le\sqrt{v\kappa}$ by the Cauchy--Schwarz inequality. Also $|e^{-s}-(1-s)|\le s^2/2$ for $s\ge0$. Hence
+\[
+ |\phi(\theta)-g(\theta)|\le\frac{\sqrt{v\kappa}}{6}\theta^3+\frac{v^2\theta^4}{8}\le\frac34v^{3/2}\theta^3+\frac{v^2\theta^4}8,
+\]
+using $\kappa\le20v^2$ and $\sqrt{20}/6\le3/4$. Integrating $\cos\le1$ four times from $0$ and using evenness gives $\cos w\le1-w^2/2+w^4/24$. Let $J'$ be an independent copy of $J$. Then $\E(J-J')^2=2v$ and $\E(J-J')^4=2\kappa+6v^2$, so
+\[
+ |\phi(\theta)|^2=\E\cos\bigl(\theta(J-J')\bigr)\le1-v\theta^2+\frac{(2\kappa+6v^2)\theta^4}{24}\le1-c\,v\theta^2,\qquad c=1-\frac{2\cdot84+6\cdot6}{24\cdot49},
+\]
+by~\eqref{eq:momcond} and $\theta^2\le1/49$. So both $|\phi(\theta)|$ and $g(\theta)$ are at most $e^{-cv\theta^2/2}$. Since $\phi^D-g^D=(\phi-g)\sum_l\phi^lg^{D-1-l}$ and $c(D-1)/(2D)\ge2/5$,
+\[
+ \bigl|\phi(u/L)^D-e^{-u^2/2}\bigr|\le\Bigl(\frac{3u^3}{4\sqrt D}+\frac{u^4}{8D}\Bigr)e^{-2u^2/5}.
+\]
+Since $\int_0^\infty u^3e^{-2u^2/5}du=\frac{25}8$ and $\int_0^\infty u^4e^{-2u^2/5}du=\frac38\sqrt\pi(\frac52)^{5/2}<8$, the integral of this bound over $0\le u\le L/7$ is at most $\frac{75}{32\sqrt D}+\frac1D\le\frac{151}{4096}<\frac{38}{1000}$.
+
+\emph{Away from zero.} Expanding $|\phi(\theta)|^2=\sum_{u,u'}p_up_{u'}\cos(\theta(u-u'))$ and keeping only the ordered pairs $(0,1),(1,0),(0,3),(3,0)$ in $1-|\phi|^2$ gives
+\[
+ |\phi(\theta)|\le\exp\bigl(-p_0p_1(1-\cos\theta)-p_0p_3(1-\cos3\theta)\bigr).
+\]
+Put $d(w)=w^2/2-w^4/24$, so that $1-\cos w\ge d(w)$. The function $1-\cos$ is increasing on $[0,\pi]$. On $1/7\le\theta\le3/4$ we have $3\theta\le9/4<\pi$, so the two deficits are at least $d(1/7)$ and $d(3/7)$. On $3/4\le\theta\le\pi$ the first deficit is at least $d(3/4)$. Since $\frac3{25}d(\frac17)+\frac9{500}d(\frac37)\ge\frac{28}{10000}$ and $\frac3{25}d(\frac34)\ge\frac{28}{10000}$, we get $|\phi(\theta)|\le e^{-28/10000}$ on $[1/7,\pi]$. Hence the part of~\eqref{eq:inversion} with $u\ge L/7$ has absolute value at most $\pi\sqrt{6D}\,e^{-28D/10000}$. This is decreasing for $D>10000/56$, and it is less than $9/1000$ at $D=4096$, because $e^{28\cdot4096/10000}>91000$ by the partial sum of the exponential series through degree $39$.
+
+\emph{Comparison.} Since $L^2\ge\frac25\cdot4096>35^2$, we have $L/7>5$. Hence $\int_{L/7}^\infty e^{-u^2/2}du\le\int_5^\infty\frac u5e^{-u^2/2}du=e^{-25/2}/5<1/1000$, using $e^{25/2}>(25/2)^3/6>200$. Therefore~\eqref{eq:inversion} differs from $\int_0^\infty\cos(\omega u)e^{-u^2/2}du$ by at most $48/1000$. Let $I=\int_0^\infty e^{-u^2/2}du=\sqrt{\pi/2}>6/5$. Since $1-w^2/2\le\cos w\le1$ and $\int_0^\infty u^2e^{-u^2/2}du=I$, the last integral lies between $I(1-\omega^2/2)$ and $I$. For the upper bound, $\pi L\Pr\le I+\frac{48}{1000}\le\frac{52}{50}I$, and $I/(\pi L)=1/\sqrt{2\pi vD}$. For the lower bound, $v>1$ gives $\omega^2\le144/D$, and $\frac{48}{1000}\le I(\frac6{100}-\frac{72}D)$, so $\pi L\Pr\ge I(1-\frac{72}D)-I(\frac6{100}-\frac{72}D)=\frac{47}{50}I$. The script verifies every rational inequality used here, with $3<\pi<22/7$.
+\end{proof}
+
+\subsection{The analytic certificate for large dimensions}
+
+We use the rational lower bound
+\begin{equation}\label{eq:loglower}
+ \log w\ \ge\ 2\Bigl(\sum_{i\in\{1,3,5,7,9\}}\frac{u^i}{i}-\frac{|u|^{11}}{11(1-u^2)}\Bigr),\qquad u=\frac{w-1}{w+1},
+\end{equation}
+valid for every rational $w>0$, because $\log w=2\sum_{i\text{ odd}}u^i/i$ with $|u|<1$. For a polynomial $F$ and an interval $y_-\le y\le y_+$ we use the elementary enclosures
+\[
+ \frac{y_-^u}{F(y_+)}\le p_u\le\frac{y_+^u}{F(y_-)},\qquad \mu_F(y_-)\le\mu\le\mu_F(y_+).
+\]
+They give a lower bound for $v$ and upper bounds for $v$ and $\kappa$, by summing $p_u$ times the smallest or largest power of the distance from $u$ to $[\mu_F(y_-),\mu_F(y_+)]$.
+
+\begin{proposition}\label{prop:tail}
+For every $D\ge4096$ and every unit fitting $M$ of $\PG(D,3)$, $\rho(M)\ge(1309/1000)^D\,r$.
+\end{proposition}
+
+\begin{proof}
+Let $a$ be the least power of two with $a\ge93D/250$, and put $b=2a/D$, so $93/125\le b<186/125$. Proposition~\ref{prop:mask} with $m=0$ and $W(n)\le n$ gives
+\begin{equation}\label{eq:weakmask}
+ \frac{\rho(M)}{r}\ \ge\ \frac{\sum_{j=1}^{12}[z^{2a-j}]C(z)^D}{\sum_{n\ge1}n\,[z^{a-n}]G(z)^D} .
+\end{equation}
+The $86$ intervals $[y_-,y_+]=[i/1000,(i+2)/1000]$, $i=562,564,\dots,732$, cover $[0.562,0.734]$. Since $\mu_C(0.562)\le93/125$ and $\mu_C(0.734)\ge186/125$, there is a $y$ in one of them with $\mu_C(y)=b$. For each interval the certificate fixes $x=j/1000$, namely the least $j\in[500,750]$ minimizing the distance from $2\mu_G(x^2)$ to $\frac12(\mu_C(y_-)+\mu_C(y_+))$. Put $z=x^2$ and $V(x)=G(x^2)$.
+
+For every interval the script verifies~\eqref{eq:momcond} and $v>1$ for $J_C(y)$, uniformly in $y\in[y_-,y_+]$ by the enclosures above, and~\eqref{eq:momcond} for $J_G(z)$ exactly. By~\eqref{eq:tilt} and Lemma~\ref{lem:llt}, the numerator of~\eqref{eq:weakmask} is at least $C(y)^Dy^{-2a}\frac{47/50}{\sqrt{2\pi v_CD}}\sum_{j=1}^{12}y^j$, where $v_C=v_C(y)$ and $D\mu_C(y)=2a$. The denominator is at most
+\[
+ G(z)^Dz^{-a}\frac{52/50}{\sqrt{2\pi v_GD}}\sum_{n\ge1}nz^n=G(z)^Dz^{-a}\frac{52/50}{\sqrt{2\pi v_GD}}\cdot\frac{z}{(1-z)^2},
+\]
+where $v_G=v_G(z)$. Since $z^{-a}=x^{-bD}$ and $y^{-2a}=y^{-bD}$, the factors $\sqrt D$ cancel and
+\[
+ \frac{\rho(M)}{r}\ \ge\ A\,\lambda^De^{DB},\qquad A=\frac{47}{52}\Bigl(\sum_{j=1}^{12}y^j\Bigr)\frac{(1-z)^2}{z}\sqrt{\frac{v_G}{v_C}},\qquad B=\log\frac{C(y)}{\lambda V(x)}+b\log\frac xy,
+\]
+with $\lambda=1309/1000$. Regard $y=y(b)$ as a function of $b$. Since $\mu_C(y)=b$, we get $dB/db=\log x-\log y(b)$, which is decreasing, so $B$ is concave in $b$. Its minimum over the interval is therefore attained at $b=\mu_C(y_\pm)$. At both endpoints the script bounds $B$ from below by~\eqref{eq:loglower} and finds $B\ge138/10^6$. Bounding $\sum y^j\ge\sum y_-^j$ and $v_C$ from above, it finds $A^2\ge1/3$; the smallest value, rounded down to millionths, is $0.336396$. Let $u=138\cdot4096/10^6$. Then $e^{DB}\ge e^u\ge\sum_{k=0}^5u^k/k!$, and the square of the last sum exceeds $3$. Hence $Ae^{DB}>1$.
+\end{proof}
+
+\begin{proposition}\label{prop:subseq}
+Let $a$ be a power of two and $D=\lfloor19a/10\rfloor\ge4096$. Then every unit fitting $M$ of $\PG(D,3)$ satisfies $\rho(M)\ge(329/250)^D\,r$.
+\end{proposition}
+
+\begin{proof}
+Since $\lfloor19\cdot2048/10\rfloor=3891$, we have $a\ge4096$ and $D\ge7782$. Moreover $b=2a/D$ satisfies $20/19\le b\le(19/20-1/1024)^{-1}$, and this range lies in $\mu_C([0.653,0.655])$. Use this single interval, $x=654/1000$, $z=x^2$ and $\lambda=329/250$. Apply Proposition~\ref{prop:mask} with $m=6$. From $E_{D,6}(a)$ keep only the words whose first nonzero letter is $-1$, at a position $k\le6$. Their number is $\sum_{k=1}^6[z^{2a-3}]C(z)^{D-k}$. A sum of $D-k$ copies of $J_C(y)$ has mean $2a-kb$, and $|3-kb|\le12$, $D-k\ge4096$. So Lemma~\ref{lem:llt}, applied with $D-k$ copies, gives
+\[
+ [z^{2a-3}]C(z)^{D-k}\ \ge\ C(y)^Dy^{-2a}\,\frac{47/50}{\sqrt{2\pi v_CD}}\,\frac{y^3}{C(y)^k}.
+\]
+For the denominator use
+\[
+ U_D(a)=\sum_{n\ge1}W(n)[z^{a-n}]G(z)^D\le G(z)^Dz^{-a}\frac{52/50}{\sqrt{2\pi v_GD}}W_+(z),
+\]
+where
+\[
+ W_+(z)=\sum_{n\ge1}W(n)z^n=\frac{z+z^2}{1-z}+\frac{z^5}{(1-z)(1-z^5)}.
+\]
+As before, $\rho(M)/r\ge A'\lambda^De^{DB}$ with
+\[
+ A'=\frac{47}{52}\sqrt{\frac{v_G}{v_C}}\;\frac{\sum_{j=1}^{12}y^j+\sum_{k=1}^6y^3C(y)^{-k}}{W_+(z)} .
+\]
+The script verifies~\eqref{eq:momcond}, $v_C>1$ and $B\ge8/10^6$ at both endpoints, so $e^{DB}\ge1+8\cdot7782/10^6$. Using $y\ge y_-=0.653$, $C(y)\le C(0.655)$ and an upper bound for $v_C$, it finds
+\[
+ \frac{v_G}{\sup v_C}\Bigl[\frac{47}{52}\Bigl(1+\frac{8\cdot7782}{10^6}\Bigr)\frac{\sum_{j=1}^{12}y_-^j+\sum_{k=1}^6y_-^3C(y_+)^{-k}}{W_+(z)}\Bigr]^2\ \ge\ 1.109921\ >\ 1 .
+\]
+Hence $A'e^{DB}>1$.
+\end{proof}
+
+\subsection{Proofs of Theorem E and Corollary F}
+
+\begin{proof}[Proof of Theorem~E]
+By Theorem~C(i) it suffices to treat unit fittings. For $1\le D\le4095$, Propositions~\ref{prop:mask} and~\ref{prop:finite}(a) give $\rho(M)/r\ge1.134311\cdot(1309/1000)^D$. For $D\ge4096$ use Proposition~\ref{prop:tail}. For $D=\lfloor19a/10\rfloor$ use Proposition~\ref{prop:finite}(b) when $a\le2048$, which is exactly the case $D\le4095$, and Proposition~\ref{prop:subseq} otherwise.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~F]
+Again it suffices to treat a unit fitting $M$ of $\PG(D,3)$ with $D\ge2$. Index the coordinates of $\F_3^{D+1}$ by $0,\dots,D$, and let $e_i$ be the unit vectors. Select the $13$ points $[(p,0)]$ and the $13$ hyperplanes with normals $(L,0)$, for $p,L\in\F_3^3$ normalized, together with the points $[e_i]$ and the hyperplanes $e_i^\perp$ for $3\le i\le D$. Since $\langle(L,0),(p,0)\rangle=\langle L,p\rangle$, $\langle e_i,(p,0)\rangle=\langle(L,0),e_i\rangle=0$ and $\langle e_i,e_j\rangle=[i=j]$, the selected submatrix is block diagonal. Its diagonal blocks are a unit fitting of $\PG(2,3)$ and $D-2$ invertible $r\times r$ blocks. By Lemma~\ref{lem:axioms}(c), (S3) and Theorem~A,
+\[
+ \rho(M)\ \ge\ \frac{25277}{7583}\,r+(D-2)\,r .
+\]
+Finally $\frac{25277}{7583}>3$. The script checks the selected incidence pattern for $D=3,4,5$.
+\end{proof}
+
+\section{The verification script}\label{sec:verify}
+
+The script \texttt{verify.py} accompanies this paper and is run as \texttt{python3 -B -W error verify.py}. It uses only the Python standard library and exact arithmetic: integers, rationals, and the rings $\F_3$, $\F_4$, $\F_{64}$ and $\F_2[t]/(t^k)$. It first audits its own syntax tree. The audit rejects floating-point and complex literals, true division, the names \texttt{float} and \texttt{complex}, negative constant exponents, and every function of the \texttt{math} module except \texttt{comb}, \texttt{gcd} and \texttt{isqrt}. Negative controls confirm that each kind of violation is detected. The script then checks the following, in this order.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{The plane (Sections~\ref{sec:plane}--\ref{sec:pairing}).} It checks Table~\ref{tab:plane}, the chart frames and the data of Lemma~\ref{lem:cornermaps}, and the frame changes of Lemma~\ref{lem:frames}. It also checks the incidences used in Lemmas~\ref{lem:cover} (all $72$ ordered pairs), \ref{lem:parallel}, \ref{lem:twocentre} (all $1872$ ordered configurations) and~\ref{lem:raytest} ($48$ choices). For Proposition~\ref{prop:corner} it checks the binary-corner identities and incidences. It checks the closure computation of Lemma~\ref{lem:cap}, and the linear algebra over $\F_4$ in Proposition~\ref{prop:nine}: the $56$ vectors of rank $32$, the $117$ table spaces and the six chains.
+\item \emph{The plane certificates (Section~\ref{sec:elim}).} It checks the multipliers of Proposition~\ref{prop:elim} and every line of the chain, together with the variant of Remark~\ref{rem:weaker}. It checks that (R11) follows from the binary corner bound, verifies the point showing that $25277/7583$ is the best value of the twelve inequalities, and computes the integer roundings. It also checks the seed fitting of Proposition~\ref{prop:seed}: $52$ zero blocks, $117$ invertible blocks and rank $7$ over $\F_{64}$.
+\item \emph{Projective three-space (Section~\ref{sec:three}).} It checks the identities of Proposition~\ref{prop:elim3} and the optimal point. It checks the incidence facts used in Lemmas~\ref{lem:triangle3}, \ref{lem:labels3}, \ref{lem:edges3}, \ref{lem:line3} and~\ref{lem:separation3}, and the identities of Lemma~\ref{lem:weighing}, entry by entry.
+\item \emph{All dimensions (Section~\ref{sec:exp}).} It verifies the local expansion~\eqref{eq:localexp} and the weight table of Lemma~\ref{lem:weight}, and builds explicit masks for small parameters. It checks the coefficient identities behind Proposition~\ref{prop:finite} and both of its parts, all rational constants of Lemma~\ref{lem:llt}, the $86$ interval certificates of Proposition~\ref{prop:tail}, the certificate of Proposition~\ref{prop:subseq}, and the sub-pattern used for Corollary~F.
+\end{enumerate}
+The run takes a few seconds on a laptop. Each check is a finite statement whose role in a proof is explained at the place where it is used, so the script certifies computations and does not replace arguments.
+
+
+\section*{Acknowledgments and Provenance}
+
+This monograph grew out of a collaborative workflow of discovery, formalization and independent adversarial verification carried out with AI models.
+\begin{itemize}
+\item \textbf{GPT-6.3-Astra} discovered the following results: the impossibility of rank $20$ at block size six over $\overline{\F}_2$; the eliminations on $\PG(2,3)$ that lead to $25277/7583$; the transfer of positive primitive dimension to Sylvester ranks and the rectangular compression with $c(P\times Q)\ge c(P)\,c(Q)$; the bound $16004/3265$ for $\PG(3,3)$; and the universal $(1309/1000)^D$ theorem for all $D$.
+\item \textbf{Gemini~4 Neon} contributed three results to the preceding study: the impossibility of rank $10$ at block size three, the $W(13,9)$ weighing geometry, and the affine triangle-injection duality.
+\item \textbf{Claude Opus~5.5} performed cold-start hostile referee verification across $114$ fittings and $3{,}068$ checks, exact Bland simplex verification of linear-programming optimality, an independent reconstruction of the $\F_4$ Hesse charts, and verification of the Kronecker polynomial arithmetic.
+\end{itemize}
+All proofs in this paper are complete and self-contained, with zero reliance on external 2026 preprints. Every finite computation, rational inequality and certificate is backed by the accompanying exact, floating-point-free verification script \texttt{verify.py}.
+
+\begin{thebibliography}{99}
+\bibitem{Cohn} P.~M.~Cohn, \emph{Skew Fields: Theory of General Division Rings}, Encyclopedia of Mathematics and its Applications~57, Cambridge University Press, 1995.
+\bibitem{Craigen} R.~Craigen, Weighing matrices and conference matrices, in: C.~J.~Colbourn and J.~H.~Dinitz (eds.), \emph{Handbook of Combinatorial Designs}, 2nd ed., Chapman \& Hall/CRC, 2007.
+\bibitem{Feller} W.~Feller, \emph{An Introduction to Probability Theory and Its Applications}, Vol.~II, 2nd ed., Wiley, 1971.
+\bibitem{GeramitaSeberry} A.~V.~Geramita and J.~Seberry, \emph{Orthogonal Designs: Quadratic Forms and Hadamard Matrices}, Marcel Dekker, 1979.
+\bibitem{Goodearl} K.~R.~Goodearl, \emph{von Neumann Regular Rings}, Pitman, 1979; 2nd ed., Krieger, 1991.
+\bibitem{Haemers} W.~H.~Haemers, On some problems of Lov\'asz concerning the Shannon capacity of a graph, \emph{IEEE Trans.\ Inform.\ Theory} \textbf{25} (1979), 231--232.
+\bibitem{Hirschfeld} J.~W.~P.~Hirschfeld, \emph{Projective Geometries over Finite Fields}, 2nd ed., Oxford University Press, 1998.
+\bibitem{JaikinZapirain} A.~Jaikin-Zapirain, $L^2$-Betti numbers and their analogues in positive characteristic, in: \emph{Groups St Andrews 2017 in Birmingham}, London Math.\ Soc.\ Lecture Note Ser.~455, Cambridge University Press, 2019.
+\bibitem{Lovasz} L.~Lov\'asz, On the Shannon capacity of a graph, \emph{IEEE Trans.\ Inform.\ Theory} \textbf{25} (1979), 1--7.
+\bibitem{Malcolmson} P.~Malcolmson, Determining homomorphisms to skew fields, \emph{J.\ Algebra} \textbf{64} (1980), 399--413.
+\bibitem{Peeters} R.~Peeters, Orthogonal representations over finite fields and the chromatic number of graphs, \emph{Combinatorica} \textbf{16} (1996), 417--431.
+\bibitem{Petrov} V.~V.~Petrov, \emph{Sums of Independent Random Variables}, Springer, 1975.
+\bibitem{Prest} M.~Prest, \emph{Model Theory and Modules}, London Math.\ Soc.\ Lecture Note Ser.~130, Cambridge University Press, 1988.
+\bibitem{Schofield} A.~H.~Schofield, \emph{Representations of Rings over Skew Fields}, London Math.\ Soc.\ Lecture Note Ser.~92, Cambridge University Press, 1985.
+\end{thebibliography}
+
+\end{document}

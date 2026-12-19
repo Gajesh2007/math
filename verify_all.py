@@ -18,6 +18,10 @@ PAPERS = [
     "10-free-determinants-and-finite-flag-dimension",
     "11-signed-sparse-matrices-and-2torsion-rigidity",
     "12-kummer-inversion-schmidt-rank-and-causal-barriers",
+    "13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas",
+    "14-expanding-signed-cubic-graphs-and-residual-chain-rank-limits",
+    "15-char2-sylvester-projective-fittings-beyond-ten-thirds-and-exponential",
+    "16-abelian-functor-dimensions-irrational-sylvester-ranks-and-flag-rigidity",
 ]
 
 
