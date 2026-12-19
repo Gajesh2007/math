@@ -24,6 +24,7 @@ PAPERS = [
     "16-abelian-functor-dimensions-irrational-sylvester-ranks-and-flag-rigidity",
     "17-arbitrary-depth-sharpsat-and-circuitsat-beyond-3157n",
     "18-nonlinear-parity-wire-networks-k44-plucker-bounds-and-syzygy-barriers",
+    "19-geodesic-branching-cascade-barriers-and-markov-type-wire-price-ceilings",
 ]
 
 

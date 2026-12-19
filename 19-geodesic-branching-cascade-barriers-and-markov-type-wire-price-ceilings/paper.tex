@@ -1,0 +1,1504 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Geodesic Branching, Rectangle-Cascade and Markov-Type Wire-Price Ceilings, and Shape-Blindness of Minimum-Size Boolean Circuits},
+  pdfauthor={Gajesh Naik}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\LS}{\operatorname{LS}}
+\newcommand{\MST}{\operatorname{MST}}
+\newcommand{\Kff}{K_{4,4}}
+\newcommand{\PB}{P_{\!B}}
+\newcommand{\Hb}{\mathrm{H}}
+\newcommand{\Star}{\mathrm{Star}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\PAR}{\mathrm{PAR}}
+\newcommand{\BCh}{\mathrm{BCh}}
+\newcommand{\Ch}{\mathrm{Ch}}
+\newcommand{\Bal}{\mathrm{Bal}}
+\newcommand{\lv}{\operatorname{lv}}
+\newcommand{\Acc}{\mathrm{Acc}}
+\newcommand{\sP}{\mathsf{P}}
+\newcommand{\sQ}{\mathsf{Q}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\sav}{sav}
+
+\title{Geodesic Branching, Rectangle-Cascade and Markov-Type Wire-Price Ceilings, and Shape-Blindness of Minimum-Size Boolean Circuits}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove structure theorems and sharp barriers for four lower-bound methods built on binary wire prices, flag placements, metric walk comparison and thinning of minimum-size circuits. \emph{Eight-site geometry.} Let $T_8$ be the table on the eight sites of $\Kff$ with distance $1$ across and $\sqrt2$ within the two sides; it is the square-root-rank table of eight matrices of $\F_9\subset M_3(\F_3)$. In every metric space satisfying the Bruhat--Tits CN inequality and containing $T_8$, all twelve within-side midpoints coincide in one center $o$ at distance $1/\sqrt2$ from every site, so geodesics branch; $T_8$ is neither $\ell_1$-embeddable nor Euclidean, but it is isometric to eight points of $\Star_4\times_2\Star_4$. If $T_8$ is a homogeneous binary wire price and admissible tables have midpoint completions, the center lies in every midpoint completion of $T_8$ and $T_9=T_8\cup\{o\}$ is again homogeneous; nevertheless the center yields no new test for identities on all eight sites: the one-term cut relaxation stays at $64B$, routing through $o$ costs exactly $\PB=(32+24\sqrt2)B$, and the least sequential copying charge stays $6-2\sqrt2$. \emph{Rectangle cascades.} For every subset split of the $n$-fold Pl\"ucker rectangle the two group ranks satisfy $r_1+r_2\ge\Sigma(n)=\sum_s\binom ns2^{\min(s,n-s)}$; hence every parity-cancelling rectangle cascade, tensor or adaptive, with or without absorption, passes the log-sum wire-price test at every selector charge $C\ge C^*=2\sqrt2-2$, and the one-bit cascade shows that $C^*$ is sharp. \emph{Quadrangle ceilings.} Placements of $M_3(\F_3)$ whose kernel is of negative type, in particular all apartment flag placements, and placements with at least seven independent additive periods satisfy $M_3\le\frac{13}9M_1$ at every range. We also show that a single-stage variance bootstrap with constants $(1/16,2)$ cannot freeze at any order $M\le2^{36}$. \emph{Comparison ceilings.} Tensor prices of exterior arrays are capped by $J_Y(x)\le k\sqrt{v(x)}$; for every walk with scalar Poincar\'e constant $C$ on $M$ sites, $V\le\lceil4C\ln(2M)\rceil^2E_K$ in every metric space and $V\le K_2^2\lceil4C\ln(2M)\rceil E_K$ in every space of Markov type $2$ with constant $K_2$. Consequently metric walk-comparison circuit lower bounds are $O(N\log N)$, and $O(N\sqrt{\log N})$ if CAT(0) spaces have uniform Markov type $2$, so any $(\log\log N)^r$ improvement requires a quantitative failure of uniform Markov type $2$ on CAT(0) spaces. Prefix codes change square-root functionals by $1+o(1)$, and center-admitting single-instance relaxations are tight at $\Theta(pn\sqrt{\log n})$. \emph{Minimum circuits.} Exact minimum size $n-1$ characterizes read-once formulas. Two minimum circuits of size $2D-1$ for one paired parity function have optimal deviation counts $pD$ and at least $D+\frac12-\frac3{2p}$ under paired restrictions, so size-minimality does not control thinning; and dense-XOR-fed AND gates survive in minimum circuits at rate $\frac{25}{64}$. Every finite computation is certified by an exact, standard-library verification script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Several approaches to circuit lower bounds replace a circuit by a geometric or combinatorial object and then argue that this object is expensive. Each such replacement comes with a ceiling: a limit on what the method can prove, whatever the circuit. This monograph proves such ceilings, and the structure theorems behind them, for four related methods. Part~\ref{part:wire} concerns homogeneous binary wire prices on the eight sites of $\Kff$. Part~\ref{part:quad} concerns flag placements on the matrix space $M_3(\F_3)$. Part~\ref{part:walk} concerns lower bounds obtained by comparing random walks in metric spaces of non-positive curvature. Part~\ref{part:min} concerns thinning estimates for minimum-size Boolean circuits under paired restrictions. All theorems are proved completely in the text; the few statements imported from earlier work are listed in Section~\ref{sec:imports} together with the places where they are used.
+
+\subsection{Wire prices on eight and nine sites}
+
+A \emph{wire} is the equality tensor between a binary leg at one site and a binary leg at another, and a \emph{wire product} is a tensor product of wires. An \emph{identity} writes a wire product $\omega^D$ (the demand) as a sum of local images of wire products $\omega^{S_1},\dots,\omega^{S_k}$ (the supplies); local maps at the sites are free. A nonnegative table $d$ on pairs of sites prices a width vector by $d\cdot S=\sum d_{uv}S_{uv}$. The table is a \emph{homogeneous binary wire price}, written $d\in\cH$, if every identity on every subset $U$ of the sites satisfies
+\[
+ d\cdot D\le\max_jd\cdot S_j+d(\tau)\log_2k
+\]
+for every spanning tree $\tau$ of $U$ (Definition~\ref{def:H}). The eight-site table $T_8$ has two sides of four sites, distance $1$ between sides and $\sqrt2$ within a side; it is the table of square roots of ranks of differences of eight explicit matrices in $M_3(\F_3)$ (Proposition~\ref{prop:F9}), and the demand of $2B$ bits on each of its $28$ pairs has price $\PB=(32+24\sqrt2)B$.
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Multiplicity grouping in reverse} (Lemma~\ref{lem:A2}). If $d$ satisfies the homogeneous inequality on all subsets and $L_0$ bounds all minimum spanning trees, then $d/L_0$ satisfies the logarithmic-sum admissibility inequality $d\cdot D\le\log_2\sum_j2^{d\cdot S_j}$.
+\item \emph{Forced center and branching geodesics} (Theorem~\ref{thm:center}, Corollary~\ref{cor:center}, Proposition~\ref{prop:metrictype}). In every metric space satisfying the Bruhat--Tits CN inequality that contains $T_8$, the twelve midpoints of within-side pairs coincide in one point $o$ with $d(o,x)=1/\sqrt2$ for all eight sites, and geodesics branch at $o$. Hence, under the midpoint-completion hypothesis (Hypothesis~\ref{hyp:MC}), if $T_8\in\cH$, then $T_9=T_8\cup\{o\}\in\cH$. The table $T_8$ violates a hypermetric inequality by $9\sqrt2-12>0$ and Schoenberg's criterion by $8>0$, and it is isometric to eight points of $\Star_4\times_2\Star_4$. A robust version holds for $\eps$-perturbed tables.
+\item \emph{The center gives no new eight-site test} (Theorem~\ref{thm:nine}, Corollary~\ref{cor:ninescope}). On $T_9$ the one-term cut relaxation still has optimum exactly $64B$, every optimal fractional supply uses cross pairs only, routing through $o$ costs exactly $\PB$, the minimum spanning tree drops from $7$ to $4\sqrt2$, and the least cost of a sequential copying plan is still $6-2\sqrt2$. On proper sub-configurations the center can lower the copying charge (Remark~\ref{rem:subconfig}).
+\item \emph{Rank-sum lemma and cascade barrier} (Lemma~\ref{lem:ranksum}, Theorem~\ref{thm:cascade}, Proposition~\ref{prop:sharp} and Corollary~\ref{cor:absorb}). For every $n\ge1$ and every split of the $2^n$ Pl\"ucker words of an $n$-fold rectangle into two groups, the group ranks across the two relevant cuts satisfy
+\[
+ r_1+r_2\ge\Sigma(n)=\sum_{s=0}^n\binom ns2^{\min(s,n-s)} .
+\]
+Consequently every parity-cancelling rectangle cascade passes the log-sum test $\LS_C(S)\ge\PB$ for every selector charge $C\ge C^*=2\sqrt2-2$, also after absorbing branches into single networks; the one-bit cascade crosses the test exactly when $C<C^*$.
+\item \emph{An order barrier for variance bootstrapping} (Theorem~\ref{thm:boot}). For the constants $(A,a)=(1/16,2)$, the recursive bootstrap operator $F$ satisfies $F(\gamma)>\gamma$ for all $\gamma>0$ at every order $M\le2^{36}$; the proof reduces to the discriminant $(L-4)(L-36)\le0$.
+\end{itemize}
+
+\subsection{Quadrangle ceilings on \texorpdfstring{$M_3(\F_3)$}{M3(F3)}}
+
+A placement $p\colon M_3(\F_3)\to S$ into a quadrangle space has a kernel $h(C)=3^{-9}\sum_xD(p_x,p_{x+C})$ and rank-shell averages $M_1,M_2,M_3$. Flags of any range $m$ with the squared flag distance form a quadrangle space (Proposition~\ref{prop:flagquad}), and the ratio $M_3/M_1$ is known to lie between $13/6$ and $3-2/(268m^2)$ in the worst case~\cite{N16}.
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Negative type} (Theorem~\ref{thm:B1}, Proposition~\ref{prop:apartment}). If $h$ is of negative type, then $M_3\le\frac{13}9M_1$, with equality exactly when the Fourier weight of $h$ sits on rank-one characters. Every apartment placement (all flags split by one decomposition) is of negative type, at every range $m$.
+\item \emph{Seven periods} (Lemma~\ref{lem:zeroperiod}, Theorem~\ref{thm:B2}). In characteristic three every zero of $h$ is an additive period, and if the period space has dimension at least $7$ then $M_3\le\frac{13}9M_1$. Both bounds are attained.
+\end{itemize}
+
+\subsection{Ceilings for metric walk comparison}
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Exterior cap} (Theorem~\ref{thm:extcap}). For every tensor price $P$ with wire prices at most the distance, every nonzero array $T$ with legs at $x_1,\dots,x_k$ satisfies $P(T)\le J_Y(x)=\inf_z\sum_id(z,x_i)\le k\sqrt{v(x)}$.
+\item \emph{Poincar\'e ceiling} (Theorem~\ref{thm:B}). If a symmetric stochastic $K$ on $M$ vertices has scalar Poincar\'e constant $C$, then every map into every metric space satisfies $v\le V\le\lceil4C\ln(2M)\rceil^2E_K$.
+\item \emph{Markov-type ceiling} (Theorem~\ref{thm:D}, Corollaries~\ref{cor:cap} and~\ref{cor:mt2fail}). If the test spaces have Markov type $2$ with a common constant $K_2$, then $v\le V\le K_2^2\lceil4C\ln(2M)\rceil E_K$. Every circuit lower bound derived by metric walk comparison is then $O(N\sqrt{\log N})$, and an improvement by a factor $(\log\log N)^r$ forces the Markov-type-$2$ constants of the test spaces at time scale $\Theta(\log N)$ to grow at least like $(\log\log N)^r$.
+\item \emph{Prefix codes and centers} (Theorems~\ref{thm:E} and~\ref{thm:F}). The Kraft floor and the Elias-$\delta$ ceiling agree to a factor $1+o(1)$ under square-root functionals, and a single center makes every single-instance relaxation of the relevant kind cost at most $2pn\sqrt{1+\lceil\log_2(2n)\rceil/2}$.
+\end{itemize}
+
+\subsection{Minimum-size circuits under paired restrictions}
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Minimum size $n-1$} (Theorem~\ref{thm:G}). A full-basis circuit with $n-1$ gates for a function depending on all $n$ variables is a read-once formula, and conversely.
+\item \emph{Split wires} (Theorem~\ref{thm:H0}). For every minimum circuit of the paired parity function $\PAR_D$ and every paired restriction, the optimal expected number of deviating wires in a locally checked system equals half the number of \emph{split} wires.
+\item \emph{Shape-blindness} (Theorem~\ref{thm:H}). The bank-ordered chain and the balanced formula are both minimum circuits for $\PAR_D$, of size $2D-1$, yet their optimal costs are $K\ge D+\frac12-\frac3{2p}$ and $K=pD$; for $p\le\frac12$ and $pD\ge3$ the first exceeds the thinning estimate $C(pD+p^2s)\log_2(2/p)$ by a factor at least $1/(4Cp\log_2(2/p))$.
+\item \emph{Dense-XOR-fed AND gates} (Theorem~\ref{thm:I}) survive a $p$-restriction in a minimum circuit at expected number at least $\frac{25}{64}a$, a factor $\Omega(1/p)$ above $p^2s$.
+\item \emph{Exact scope} (Propositions~\ref{prop:J1} and~\ref{prop:J2}). Degree-one masks trivialize parity, and an all-or-nothing retention law satisfies the thinning estimate for every circuit of size $O(D\log(2/p))$.
+\end{itemize}
+
+\subsection{Imported statements}\label{sec:imports}
+
+Everything in this paper is proved in the text, with the following exceptions, each stated in full where it is used.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Hypothesis~\ref{hyp:MC} (midpoint completion of admissible tables). It is used only in Corollary~\ref{cor:center}, to place the forced center inside a completion all of whose finite configurations are homogeneous. Theorem~\ref{thm:center} itself is unconditional.
+\item Theorem~\ref{thm:selector} (the sequential copying selector of~\cite{N18}). It explains why the log-sum test with the charge of a copying plan is the relevant test, and it is used in Corollaries~\ref{cor:selectorH} and~\ref{cor:bottleneck}. The barrier theorems of Section~\ref{sec:cascade} do not depend on it.
+\item The bounds $\frac{13}6\le\Lambda_m\le3-\frac2{268m^2}$ and the period bound $\frac{65}{28}$ of~\cite{N16} are quoted as context in Part~\ref{part:quad} and are not used in any proof.
+\item The status of Markov type $2$ for various classes of spaces~\cite{Ball,NPSS,Ohta} is quoted in Remark~\ref{rem:mt2status} and is not used in any proof.
+\item The description of edge-site walks in Remark~\ref{rem:edgesite} is quoted to fix ideas and is not used in any proof. Part~\ref{part:walk} does not prove the comparison inequality~\eqref{eq:comparison}: it is part of Definition~\ref{def:scheme}, and the ceilings of Corollaries~\ref{cor:cap} and~\ref{cor:mt2fail} hold for every scheme that satisfies it.
+\end{enumerate}
+
+\subsection{Conventions and verification}
+
+Logarithms are binary unless written $\ln$. $\Hb(\xi)=-\xi\log_2\xi-(1-\xi)\log_2(1-\xi)$ is the binary entropy, and $\Hb(p)=-\sum_jp_j\log_2p_j$ the Shannon entropy of a probability vector. For a statement $S$, $[S]$ is $1$ if $S$ holds and $0$ otherwise. Every finite computation used in a proof (an exact rank, an enumeration, an identity or inequality between explicit rationals or elements of $\Q(\sqrt2)$) is reproduced by the accompanying script \texttt{verify.py}. The script uses only the Python standard library and exact arithmetic (integers, rationals, and pairs of rationals representing $a+b\sqrt2$ with an exact sign test); before running, it audits its own syntax tree and refuses floating-point literals, division and power operators, and floating-point calls. Run as \texttt{python3 -B -W error verify.py}, it exits with status $0$ after $623{,}130$ exact checks. Appendix~\ref{app:verify} maps its sections to the results. Every theorem is proved by hand in the text; the script is a supplementary exact check of finite instances, constants and identities.
+
+%======================================================================
+\part{Wire prices on eight and nine sites}\label{part:wire}
+%======================================================================
+
+\section{The wire model}\label{sec:model}
+
+\subsection{Tensors, wires and identities}
+
+\begin{definition}[wires and identities]\label{def:identity}
+Let $V$ be a finite set of \emph{sites}. A \emph{tensor} on $V$ is an element of $\bigotimes_{v\in V}\F_2^{n_v}$ for some local dimensions $n_v\ge1$. A \emph{local image} is a linear map $\rho=\bigotimes_v\varphi_v$ with linear maps $\varphi_v\colon\F_2^{n_v}\to\F_2^{n'_v}$. For distinct sites $u,v$ the \emph{one-bit wire} $\omega_{uv}$ is $e_0\otimes e_0+e_1\otimes e_1\in\F_2^2\otimes\F_2^2$ at $u$ and $v$, with the scalar $1$ at every other site. A \emph{width vector} is an array $S=(S_{uv})$ of nonnegative integers on unordered pairs of distinct sites, and the \emph{wire product} is
+\[
+ \omega^S=\bigotimes_{u<v}\omega_{uv}^{\otimes S_{uv}},
+\]
+with the factors at each site grouped into one local space. An \emph{identity} with \emph{demand} $D$ and \emph{supplies} $S_1,\dots,S_k$ is an equation
+\[
+ \omega^D=\sum_{j=1}^k\rho_j\bigl(\omega^{S_j}\bigr)
+\]
+with local images $\rho_j$; we write $D\leftarrow(S_1,\dots,S_k)$. The summands are the \emph{terms} or \emph{networks} of the identity, and $|S_j|=\sum_{u<v}S_{j,uv}$ is the \emph{total supply} of the $j$-th term. For $U\subseteq V$ an identity is \emph{on $U$} if its demand and supplies vanish outside the pairs of $U$.
+\end{definition}
+
+A \emph{table} is a symmetric function $d\ge0$ on pairs of distinct sites. It prices a width vector by $d\cdot S=\sum_{u<v}d_{uv}S_{uv}$, and a set $\tau$ of pairs by $d(\tau)=\sum_{e\in\tau}d_e$.
+
+\begin{remark}[networks]\label{rem:networks}
+A tensor network in the sense of~\cite{N18}, with a supply array $s$ of bond widths and local tensors $M_v$ at the sites (local hidden variables allowed), has value $\rho(\omega^s)$, where $\varphi_v$ sends the basis vector indexed by the bond values $y_v$ at $v$ to $\sum_xM_v(x,y_v)e_x$, summed over the hidden variables. Conversely every local image of $\omega^s$ is such a network. Hence identities in the sense of Definition~\ref{def:identity} are exactly the $h$-term identities of~\cite{N18}. Demanded equalities may be complemented at one end by a local isomorphism, so parity tensors $\epsilon(x,y)=x+y$ and equality tensors are interchangeable.
+\end{remark}
+
+\begin{lemma}[flattening]\label{lem:flat}
+Let $V=I\sqcup J$ and write $S(I,J)=\sum_{u\in I,v\in J}S_{uv}$. Viewed as a matrix with rows indexed by the legs at $I$ and columns by the legs at $J$, every local image of $\omega^S$ has rank at most $2^{S(I,J)}$, and $\omega^D$ has rank exactly $2^{D(I,J)}$. Consequently a single network implementing $\omega^D$ has $S(I,J)\ge D(I,J)$ for every cut, and an identity $D\leftarrow(S_1,\dots,S_k)$ has $\sum_j2^{S_j(I,J)}\ge2^{D(I,J)}$.
+\end{lemma}
+
+\begin{proof}
+Up to the order of the legs, $\omega^S$ is the tensor product of the wires crossing the cut, whose flattening is an identity matrix of size $2^{S(I,J)}$, and of the wires inside $I$ and inside $J$, which are a column vector and a row vector. So its flattening has rank exactly $2^{S(I,J)}$. A local image acts by $X\mapsto AXB^\TT$ with $A=\bigotimes_{v\in I}\varphi_v$ and $B=\bigotimes_{v\in J}\varphi_v$, which does not increase rank. Rank is subadditive.
+\end{proof}
+
+\begin{lemma}[index sharing]\label{lem:share}
+Let $\Phi_i=\rho_i(\omega^S)$, $1\le i\le K$, be local images of one wire product, let $U\subseteq V$ with $|U|\ge2$ contain every site at which the local maps of the $\rho_i$ are not all equal, and let $\tau$ be a spanning tree of $U$. Then $\Phi_1+\dots+\Phi_K$ is a local image of $\omega^{S'}$ with $S'=S+\lceil\log_2K\rceil\mathbf 1_\tau$.
+\end{lemma}
+
+\begin{proof}
+Put $b=\lceil\log_2K\rceil$ and read the $b$ wires on a tree edge $e$ as a label $\sigma_e\in[0,2^b)$. At $v\in U$ use the local map that multiplies by the indicator that all labels on tree edges at $v$ equal a common value $\sigma<K$ and then applies the local map of $\rho_{\sigma+1}$ at $v$; outside $U$ use the common local map. Since each wire is an equality tensor, contracting gives the sum over label assignments; since $\tau$ is connected and spans $U$, the indicators force one common label $\sigma$ on all tree edges, and each $\sigma<K$ contributes exactly $\Phi_{\sigma+1}$.
+\end{proof}
+
+\subsection{The log-sum functional}
+
+For $C>0$ and real numbers $x_1,\dots,x_h$ put
+\[
+ \LS_C(x_1,\dots,x_h)=C\log_2\sum_{j=1}^h2^{x_j/C}.
+\]
+
+\begin{lemma}\label{lem:LS}
+For $C>0$ and finite lists $x,y$:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $\LS_C$ is nondecreasing in each argument, and $\LS_C(x+t\mathbf 1)=\LS_C(x)+t$;
+\item $\max_jx_j\le\LS_C(x)\le\max_jx_j+C\log_2h$;
+\item \emph{composition:} $2^{\LS_C(x\sqcup y)/C}=2^{\LS_C(x)/C}+2^{\LS_C(y)/C}$, so $\LS_C(x\sqcup y)=\LS_C(\LS_C(x),\LS_C(y))$;
+\item $C\mapsto\LS_C(x)$ is nondecreasing on $(0,\infty)$;
+\item $\max_{p\in\Delta_h}\bigl(\sum_jp_jx_j+\Hb(p)\bigr)=\LS_1(x)$, where $\Delta_h$ is the probability simplex.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a)--(c) are immediate from the definition. (d) With $Z=\sum_j2^{x_j/C}$ and $p_j=2^{x_j/C}/Z$, the derivative of $C\log_2Z$ is $\log_2Z-\sum_jp_jx_j/C=\Hb(p)\ge0$. (e) With $q_j=2^{x_j}/\sum_i2^{x_i}$ one has $\sum_jp_jx_j+\Hb(p)=\LS_1(x)-\sum_jp_j\log_2(p_j/q_j)$, and the Kullback--Leibler divergence is nonnegative and vanishes at $p=q$ (Gibbs' inequality~\cite{CoverThomas}).
+\end{proof}
+
+\subsection{Admissibility and the homogeneous class}
+
+\begin{definition}[admissible and homogeneous tables]\label{def:H}
+Let $d$ be a table on $V$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $d$ is \emph{admissible} if every identity $D\leftarrow(S_1,\dots,S_k)$ on $V$ satisfies
+\begin{equation}\label{eq:adm}
+ d\cdot D\le\log_2\sum_{j=1}^k2^{d\cdot S_j}=\LS_1(d\cdot S_1,\dots,d\cdot S_k).
+\end{equation}
+\item For $U\subseteq V$ with $|U|\ge2$ and a spanning tree $\tau$ of $U$ (in the complete graph on $U$), $d$ satisfies the \emph{homogeneous inequality} on $(U,\tau)$ if every identity on $U$ satisfies
+\begin{equation}\label{eq:hom}
+ d\cdot D\le\max_jd\cdot S_j+d(\tau)\log_2k .
+\end{equation}
+\item $d$ is a \emph{homogeneous binary wire price}, written $d\in\cH$, if it satisfies~\eqref{eq:hom} on $(U,\tau)$ for every $U\subseteq V$ with $|U|\ge2$ and every spanning tree $\tau$ of $U$.
+\end{enumerate}
+\end{definition}
+
+Both conditions are invariant under positive scaling of $d$. The class $\cH$ is closed under restriction to subsets of sites, and a table on a set $X$ (possibly infinite) is said to have all \emph{finite configurations in $\cH$} if its restriction to every finite subset lies in $\cH$. The forward direction of multiplicity grouping is known: a table satisfying~\eqref{eq:hom} on $(V,\tau)$ with $d(\tau)=C>0$ satisfies $d\cdot D\le\LS_C(d\cdot S_1,\dots,d\cdot S_k)$ for every identity~\cite[proof of the proposition on homogeneous binary wire prices]{N16}. Lemma~\ref{lem:A2} proves a converse.
+
+\subsection{The eight-site table}
+
+\begin{definition}[the tables $T_8$ and $T_9$]\label{def:T8}
+Let $V_8=L\sqcup R$ with $L=\{\ell_1,\dots,\ell_4\}$ and $R=\{r_1,\dots,r_4\}$. The table $T_8$ has $d(\ell_i,r_j)=1$ (\emph{cross pairs}, the $16$ edges of $\Kff$) and $d(\ell_i,\ell_j)=d(r_i,r_j)=\sqrt2$ for $i\ne j$ (the $12$ \emph{within-side pairs}). The table $T_9$ on $V_9=V_8\sqcup\{o\}$ extends $T_8$ by $d(o,x)=1/\sqrt2$ for all $x\in V_8$. For a positive integer $B$ (the \emph{batch}) the demand $D^{(B)}$ asks for $2B$ bits on each of the $28$ pairs of $V_8$ and nothing at $o$; its price is
+\[
+ \PB:=d\cdot D^{(B)}=2B(16+12\sqrt2)=(32+24\sqrt2)B\approx65.94\,B .
+\]
+An \emph{admissible network} for $D^{(B)}$ uses supplies on cross pairs only; for such supplies $d\cdot S=|S|$. Routing every demanded bit along a shortest path of $\Kff$ costs $16\cdot2B+12\cdot2B\cdot2=80B$, the \emph{path price}.
+\end{definition}
+
+Both $T_8$ and $T_9$ are metrics: the only nontrivial triangle inequalities are $\sqrt2\le1+1$, $1\le\sqrt2$ and $\sqrt2\le\frac1{\sqrt2}+\frac1{\sqrt2}$.
+
+\begin{proposition}[realization in $M_3(\F_3)$]\label{prop:F9}
+Identify $\F_9=\F_3[i]$, $i^2=-1$, with $\F_3^2$ via the basis $1,i$, and let $\bar z=z^3$ be the Frobenius conjugation. For $x\in\mu_4=\{\pm1,\pm i\}$ let $X_{\ell(x)}$ be the matrix of $z\mapsto xz$ and $X_{r(x)}$ the matrix of $z\mapsto x\bar z$, padded by a zero row and column to $3\times3$ matrices over $\F_3$. Then $\rk(X_u-X_v)=d(u,v)^2$ for all $28$ pairs, where $\ell(x)\in L$ and $r(x)\in R$. Hence $T_8$ is a subtable of the table $\rho(X,Y)=\sqrt{\rk(X-Y)}$ on $M_3(\F_3)$, and if that table, or any subtable containing these eight matrices, lies in $\cH$, then $T_8\in\cH$.
+\end{proposition}
+
+\begin{proof}
+For $x\ne x'$ in $\mu_4$, $z\mapsto(x-x')z$ and $z\mapsto(x-x')\bar z$ are bijective, of rank $2$. A cross difference $z\mapsto xz-x'\bar z$ has kernel $\{0\}\cup\{z\ne0:z^2=x/x'\}$, because $\bar z/z=z^2$. The squares of the cyclic group $\F_9^\times$ of order $8$ form its subgroup $\mu_4$ of order $4$, so $x/x'\in\mu_4$ has exactly two square roots $\pm z_0$, the kernel is the line $\F_3z_0$, and the rank is $1$. The script checks all $28$ ranks directly.
+\end{proof}
+
+\subsection{CN spaces and midpoint completions}
+
+\begin{definition}[CN spaces]\label{def:CN}
+A metric space $(X,d)$ is a \emph{CN space} if for all $x,y\in X$ there is $m\in X$ such that
+\begin{equation}\label{eq:CN}
+ d(z,m)^2\le\tfrac12d(z,x)^2+\tfrac12d(z,y)^2-\tfrac14d(x,y)^2\qquad\text{for all }z\in X .
+\end{equation}
+\end{definition}
+
+This is the CN inequality of Bruhat and Tits~\cite{BT}. Complete CN spaces are exactly the complete CAT(0) spaces, also called Hadamard spaces~\cite{BH}; metric trees, Hilbert spaces and $\ell_2$-products of complete CAT(0) spaces are examples~\cite{BH}.
+
+\begin{lemma}\label{lem:CNmid}
+In a CN space the point $m$ in~\eqref{eq:CN} is a midpoint of $x$ and $y$, i.e.\ $d(x,m)=d(y,m)=\frac12d(x,y)$, and it is the unique midpoint. We write $m=[x,y]$.
+\end{lemma}
+
+\begin{proof}
+Taking $z=x$ gives $d(x,m)^2\le\frac12d(x,y)^2-\frac14d(x,y)^2$, so $d(x,m)\le\frac12d(x,y)$; likewise $d(y,m)\le\frac12d(x,y)$, and the triangle inequality forces equality. If $m'$ is any midpoint, taking $z=m'$ gives $d(m',m)^2\le\frac18d(x,y)^2+\frac18d(x,y)^2-\frac14d(x,y)^2=0$.
+\end{proof}
+
+\begin{definition}[midpoint completion]\label{def:completion}
+Let $d$ be a finite metric table on $V$. A \emph{midpoint completion} of $(V,d)$ is a complete CN space $X$ containing $(V,d)$ isometrically, all of whose finite configurations lie in $\cH$.
+\end{definition}
+
+\begin{hypothesis}[midpoint completion]\label{hyp:MC}
+Every finite admissible metric table has a midpoint completion.
+\end{hypothesis}
+
+Hypothesis~\ref{hyp:MC} is the midpoint-completion property of the tensor-price framework in which the homogeneous inequality was introduced: one inserts midpoints into an admissible table, completes, and shows that the homogeneous inequality persists and implies the CN inequality. We do not reprove it, and the only result that uses it is Corollary~\ref{cor:center}. Since all conditions involved are invariant under scaling, a table $d$ has a midpoint completion if and only if $\lambda d$ does, for any $\lambda>0$.
+
+\subsection{Copying plans and the selector theorem}
+
+\begin{definition}[copying plans]\label{def:plan}
+Let $d$ be a metric table on a set $W$ of $n\ge2$ sites. A \emph{copying plan} is an ordering $(a_1,a_2,i_3,\dots,i_n)$ of $W$ together with two distinct earlier sites $p_t,q_t$ (the \emph{readers}) for each $t\ge3$. Its \emph{cost} is
+\[
+ C=d(a_1,a_2)+\sum_{t=3}^n\delta_t,\qquad\delta_t=\tfrac12\bigl(d(i_t,p_t)+d(i_t,q_t)-d(p_t,q_t)\bigr)\ge0 .
+\]
+\end{definition}
+
+\begin{theorem}[sequential copying selector~\cite{N18}]\label{thm:selector}
+Let $d$ be a table on a finite set $W$ and fix a copying plan of cost $C>0$. Suppose there is $\tau_0\ge0$ such that every identity $D\leftarrow(S_1,\dots,S_K)$ on $W$ satisfies $d\cdot D\le\max_jd\cdot S_j+\tau_0\lceil\log_2K\rceil$. Then every identity $D\leftarrow(S_1,\dots,S_h)$ on $W$ satisfies
+\[
+ d\cdot D\le\LS_C(d\cdot S_1,\dots,d\cdot S_h)\le\max_jd\cdot S_j+C\log_2h .
+\]
+\end{theorem}
+
+In~\cite{N18} the theorem is stated and proved for the eight sites of $T_8$; the proof (copying gadgets over a finite field along the plan, joint projections, binary descent and tensor-power accounting) uses nothing about the number of sites and applies verbatim to any finite $W$, with $n-2$ copying steps in place of six.
+
+\begin{corollary}\label{cor:selectorH}
+If $d\in\cH$ on $W$, then for every copying plan of cost $C>0$ every identity on $W$ satisfies the \emph{log-sum test} $d\cdot D\le\LS_C(d\cdot S_1,\dots,d\cdot S_h)$.
+\end{corollary}
+
+\begin{proof}
+Apply~\eqref{eq:hom} with $U=W$ and a spanning tree $\tau$; since $\log_2K\le\lceil\log_2K\rceil$, the hypothesis of Theorem~\ref{thm:selector} holds with $\tau_0=d(\tau)$.
+\end{proof}
+
+We say that an identity \emph{passes} the log-sum test at charge $C$ if $d\cdot D\le\LS_C(d\cdot S_1,\dots,d\cdot S_h)$, and that it \emph{crosses} it otherwise. On $T_8$ the least cost of a copying plan is $6-2\sqrt2$ (Theorem~\ref{thm:nine}(d)).
+
+\section{Multiplicity grouping in reverse}\label{sec:A2}
+
+\begin{lemma}\label{lem:A2}
+Let $d$ be a table on $V$ that satisfies the homogeneous inequality~\eqref{eq:hom} for every identity on every subset $U\subseteq V$ with $|U|\ge2$ and every spanning tree of $U$. Let $L_0>0$ be at least the minimum spanning tree length of every such $U$; the sum of all distances will do. Then $d/L_0$ is admissible.
+\end{lemma}
+
+\begin{proof}
+Let $D\leftarrow(S_1,\dots,S_k)$ be an identity on $V$ and let $\tau$ be a minimum spanning tree of $V$, of length $d(\tau)\le L_0$. Fix $n\ge1$. The $n$-th tensor power of the identity, after the canonical regrouping of local factors, reads
+\[
+ \omega^{nD}=\sum_{w\in[k]^n}\ \bigotimes_{t=1}^n\rho_{w_t}\bigl(\omega^{S_{w_t}}\bigr).
+\]
+Group the words $w$ by their \emph{type} $\nu=(\nu_1,\dots,\nu_k)$, $\nu_j=\#\{t:w_t=j\}$. All words of type $\nu$ give local images of the same wire product $\omega^{S_\nu^0}$, $S_\nu^0=\sum_j\nu_jS_j$, after a local reordering of factors, and their local maps can differ at every site. By Lemma~\ref{lem:share} with $U=V$ and the tree $\tau$, the sum over the $N_\nu=n!/\prod_j\nu_j!$ words of type $\nu$ is a single local image of $\omega^{S_\nu}$ with
+\[
+ S_\nu=\sum_j\nu_jS_j+\lceil\log_2N_\nu\rceil\mathbf 1_\tau .
+\]
+So $nD\leftarrow(S_\nu)_\nu$ is an identity on $V$ with at most $(n+1)^k$ terms. Applying~\eqref{eq:hom} to it with the tree $\tau$ and using $d(\tau)\le L_0$,
+\[
+ n\,d\cdot D\le\max_\nu\Bigl[\sum_j\nu_j\,d\cdot S_j+L_0\lceil\log_2N_\nu\rceil\Bigr]+L_0k\log_2(n+1).
+\]
+For $p=\nu/n$, the multinomial theorem gives $1=(\sum_jp_j)^n\ge N_\nu\prod_jp_j^{\nu_j}$, i.e.\ $\log_2N_\nu\le n\Hb(p)$. Dividing by $nL_0$ and writing $x_j=d\cdot S_j/L_0$,
+\[
+ \frac{d\cdot D}{L_0}\le\max_{p\in\Delta_k}\Bigl[\sum_jp_jx_j+\Hb(p)\Bigr]+\frac{1+k\log_2(n+1)}{n}=\LS_1(x)+\frac{1+k\log_2(n+1)}{n}
+\]
+by Lemma~\ref{lem:LS}(e). Letting $n\to\infty$ gives $(d/L_0)\cdot D\le\log_2\sum_j2^{(d/L_0)\cdot S_j}$.
+\end{proof}
+
+Only the case $U=V$ of the hypothesis was used; we keep the hypothesis on all subsets because that is the form in which it is applied, to the class $\cH$.
+
+\section{The forced center and branching geodesics}\label{sec:center}
+
+\begin{theorem}[forced center]\label{thm:center}
+Let $X$ be a CN space containing $T_8$ isometrically, that is, containing points $\ell_1,\dots,\ell_4,r_1,\dots,r_4$ with the distances of Definition~\textup{\ref{def:T8}}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item There is a point $o\in X$ with $[a,a']=o$ for each of the $12$ within-side pairs $\{a,a'\}$, and $d(o,x)=1/\sqrt2$ for all eight sites $x$. Consequently the nine points $V_8\cup\{o\}$ of $X$ realize the table $T_9$.
+\item For any three distinct sites $b_1,b_2,b_3$ on one side, $o$ is the midpoint of $b_1,b_2$ and of $b_1,b_3$. If $X$ is complete, then $X$ is uniquely geodesic, and the geodesics from $b_1$ to $b_2$ and from $b_1$ to $b_3$ coincide on their first halves, from $b_1$ to $o$, and are different; thus geodesics in $X$ branch at $o$.
+\item Already the five points formed by two sites on one side and three on the other force a common midpoint of the three pairs on the second side, and hence, if $X$ is complete, branching.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $a_1\ne a_2$ lie on one side, let $o=[a_1,a_2]$ be the point given by~\eqref{eq:CN}, and let $b$ lie on the other side. The CN inequality with $z=b$ gives
+\[
+ d(b,o)^2\le\tfrac12\cdot1+\tfrac12\cdot1-\tfrac14\cdot2=\tfrac12 .
+\]
+For distinct $b_1,b_2$ on the other side,
+$\sqrt2=d(b_1,b_2)\le d(b_1,o)+d(o,b_2)\le2/\sqrt2=\sqrt2$, so equality holds throughout: $d(b_1,o)=d(o,b_2)=\frac12d(b_1,b_2)$, and $o$ is a midpoint of $b_1,b_2$. By Lemma~\ref{lem:CNmid}, $[b_1,b_2]=[a_1,a_2]$ for every pair $\{b_1,b_2\}$ on the other side. Applying this to two pairs $\{a_1,a_2\}$ and $\{a_3,a_4\}$ on the first side and one pair $\{b_1,b_2\}$ on the other gives $[a_1,a_2]=[b_1,b_2]=[a_3,a_4]$. Hence all twelve within-side midpoints equal $o$. Every site lies in a within-side pair of length $\sqrt2$ whose midpoint is $o$, so $d(o,x)=1/\sqrt2$ for every site $x$.
+
+(ii) The first claim is part of (i). Suppose $X$ is complete. A complete metric space in which any two points have a midpoint is geodesic: iterated midpoints define a map on the dyadic rationals of $[0,1]$ that is Lipschitz, and it extends by completeness to a geodesic (see~\cite{BH}). If $\gamma,\gamma'$ are geodesics from $x$ to $y$, parametrized proportionally to arc length on $[0,1]$, then $\gamma(\frac12)$ and $\gamma'(\frac12)$ are midpoints of $x,y$, hence equal by Lemma~\ref{lem:CNmid}; by induction $\gamma=\gamma'$ on all dyadic rationals, hence everywhere. So $X$ is uniquely geodesic. The geodesic from $b_1$ to $b_2$ passes through their midpoint $o$, and its first half is the geodesic from $b_1$ to $o$; the same holds for the geodesic from $b_1$ to $b_3$. So the two geodesics agree on a segment of length $1/\sqrt2$ and end at the different points $b_2\ne b_3$.
+
+(iii) In the proof of (i) only two sites $a_1,a_2$ of the first side were used to show that $[a_1,a_2]$ is the midpoint of every pair on the other side; with three sites $b_1,b_2,b_3$ there, $[b_1,b_2]=[b_1,b_3]$, and the argument of (ii) applies.
+\end{proof}
+
+\begin{corollary}[the center in a midpoint completion]\label{cor:center}
+Assume Hypothesis~\textup{\ref{hyp:MC}}. If $T_8\in\cH$, then $T_8$ has a midpoint completion, and every midpoint completion $X$ of $T_8$ contains the center $o$ of Theorem~\textup{\ref{thm:center}}. In particular $T_9\in\cH$, and $X$ has branching geodesics, so it is not a Hilbert space. By Proposition~\textup{\ref{prop:F9}} the same conclusions hold if the square-root rank table on $M_3(\F_3)$ lies in $\cH$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:A2}, $T_8/L_0$ is admissible for $L_0$ the sum of all distances. By Hypothesis~\ref{hyp:MC} it has a midpoint completion $X_0$. Multiplying the metric of $X_0$ by $L_0$ gives a complete CN space containing $T_8$ whose finite configurations lie in $\cH$, since both conditions are invariant under scaling; so $T_8$ has a midpoint completion. In any midpoint completion $X$ of $T_8$, Theorem~\ref{thm:center} produces $o$, and $T_9=V_8\cup\{o\}$ is a finite configuration of $X$, hence lies in $\cH$. In a Hilbert space the midpoint of $b_1,b_2$ is $\frac12(b_1+b_2)$, so $[b_1,b_2]=[b_1,b_3]$ would force $b_2=b_3$.
+\end{proof}
+
+\begin{proposition}[metric type of $T_8$]\label{prop:metrictype}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $T_8$ is not $\ell_1$-embeddable. With $b=+1$ on the four left sites, $b=-1$ on three right sites and $b=0$ on the fourth, $\sum_ib_i=1$ and
+\[
+ \sum_{i<j}b_ib_jd_{ij}=6\sqrt2+3\sqrt2-12=9\sqrt2-12>0,
+\]
+which violates the hypermetric inequality $\sum_{i<j}b_ib_jd_{ij}\le0$ for integer vectors with $\sum_ib_i=1$.
+\item $T_8$ is not isometric to a subset of a Hilbert space. With $b=+1$ on the left and $b=-1$ on the right, $\sum_ib_i=0$ and $\sum_{i<j}b_ib_jd_{ij}^2=12\cdot2-16=8>0$.
+\item Let $\Star_4$ be the metric tree with a center $c$ and four edges of length $1/\sqrt2$ ending at leaves $e_1,\dots,e_4$, and let $\Star_4\times_2\Star_4$ carry the metric $d((x,y),(x',y'))^2=d(x,x')^2+d(y,y')^2$. Then $\ell_k\mapsto(e_k,c)$ and $r_k\mapsto(c,e_k)$ embed $T_8$ isometrically, and $o\mapsto(c,c)$ extends the embedding to $T_9$. The space $\Star_4\times_2\Star_4$ is a complete CAT(0) space, so CN spaces containing $T_8$ exist.
+\item \emph{Robust form.} Let $\eps\ge0$, and let eight points $\ell_1,\dots,\ell_4,r_1,\dots,r_4$ of a CN space satisfy $d(\ell_i,r_j)^2\le1+\eps$ for all $i,j$ and $d(u,u')^2\ge2-\eps$ for all within-side pairs. If $m$ is the midpoint of a within-side pair and $b$ a site on the other side, then $d(b,m)^2\le\frac12+\frac54\eps$. If $m,m'$ are midpoints of within-side pairs on opposite sides, then $d(m,m')^2\le\frac32\eps$. Hence the twelve within-side midpoints have pairwise distances at most $\sqrt{6\eps}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) A finite subset of $\ell_1$ has a metric that is a nonnegative combination $\sum_S\lambda_S\delta_S$ of cut semimetrics $\delta_S(i,j)=[\,|S\cap\{i,j\}|=1\,]$~\cite[Chapter~4]{DezaLaurent}. For each cut, $\sum_{i<j}b_ib_j\delta_S(i,j)=b(S)\,b(S^c)=b(S)(1-b(S))\le0$ because $b(S)=\sum_{i\in S}b_i$ is an integer. The left pairs contribute $6\sqrt2$, the three pairs among the chosen right sites $3\sqrt2$, and the $12$ cross pairs between them $-12$; and $9\sqrt2>12$ because $162>144$.
+
+(b) If $x_i$ are points of a Hilbert space with $|x_i-x_j|=d_{ij}$, then
+\[
+ \sum_{i<j}b_ib_j|x_i-x_j|^2=\Bigl(\sum_ib_i\Bigr)\Bigl(\sum_ib_i|x_i|^2\Bigr)-\Bigl|\sum_ib_ix_i\Bigr|^2\le0
+\]
+whenever $\sum_ib_i=0$; this is the easy half of Schoenberg's criterion~\cite{Schoenberg}. The $12$ within-side pairs contribute $+2$ each and the $16$ cross pairs $-1$ each.
+
+(c) $d((e_i,c),(e_j,c))^2=(2/\sqrt2)^2=2$ for $i\ne j$, $d((e_i,c),(c,e_j))^2=\frac12+\frac12=1$, and the point $(c,c)$ has squared distance $\frac12$ from every $(e_i,c)$ and every $(c,e_i)$. Metric trees are complete CAT(0) spaces, $\ell_2$-products of complete CAT(0) spaces are complete CAT(0) spaces, and complete CAT(0) spaces satisfy the CN inequality~\cite[Chapter~II.1]{BH}.
+
+(d) Let $m=[a_1,a_2]$. The CN inequality with $z=b$ gives $d(b,m)^2\le\frac12(1+\eps)+\frac12(1+\eps)-\frac14(2-\eps)=\frac12+\frac54\eps$. If $m'=[b_1,b_2]$ with $b_1,b_2$ on the other side, the CN inequality for the pair $b_1,b_2$ with $z=m$ gives $d(m,m')^2\le\frac12+\frac54\eps-\frac14(2-\eps)=\frac32\eps$. Two midpoints on the same side are both within $\sqrt{3\eps/2}$ of any midpoint on the other side.
+\end{proof}
+
+\begin{remark}\label{rem:centerscope}
+Theorem~\ref{thm:center} does not decide whether $T_8\in\cH$. It shows that if $T_8\in\cH$, then the set of tables on which the homogeneous inequality may be used grows from $T_8$ to $T_9$, and that every realization in a midpoint completion branches. Section~\ref{sec:nine} shows that this growth produces no new test of the kinds considered here for identities involving all eight sites, although it can sharpen tests on proper sub-configurations (Remark~\ref{rem:subconfig}). Proposition~\ref{prop:metrictype}(b) and Remark~\ref{rem:ranknotneg} show in two ways that the square-root rank table on $M_3(\F_3)$ is not Hilbertian.
+\end{remark}
+
+\section{The center gives no new eight-site test}\label{sec:nine}
+
+For a table $d$ on a finite set $W$ and a demand $D$, the \emph{one-term cut relaxation} is the linear program
+\[
+ \text{minimize } d\cdot S\quad\text{over real } S\ge0 \text{ on the pairs of } W,\qquad\text{subject to } S(\delta X)\ge D(\delta X)\ \text{ for all } X\subseteq W,
+\]
+where $\delta X$ is the set of pairs with exactly one end in $X$ and $S(\delta X)=\sum_{e\in\delta X}S_e$. By Lemma~\ref{lem:flat}, the supply of every single network (one-term identity) implementing $D$ on $W$ is feasible. A \emph{routing} of $D$ sends each demanded bit along a path of $W$ and pays $d_e$ for each pair $e$ used by each bit. For an $h$-term identity and a charge $C>0$, the \emph{max form} of the log-sum test is $d\cdot D\le\max_jd\cdot S_j+C\log_2h$; it is implied by the log-sum test (Lemma~\ref{lem:LS}(b)). The \emph{cap} of the max form at batch $B$ and $h$ terms is the largest integer $w$ with $w+C\log_2h<\PB$, that is, the largest common total for which $h$ admissible terms would cross it.
+
+\begin{theorem}[the center and the eight-site tests]\label{thm:nine}
+For every batch $B\ge1$ the following hold.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item On $V_9$ with the table $T_9$ and the demand $D^{(B)}$, the one-term cut relaxation has optimum exactly $64B$. The uniform supply $4B$ on each cross pair is optimal, and every optimal solution vanishes on the twelve within-side pairs and on the eight pairs at $o$.
+\item Routing every cross bit directly and every within-side bit through $o$ costs exactly $\PB$, and no routing of $D^{(B)}$ in $T_9$ costs less.
+\item $\MST(T_8)=7$ and $\MST(T_9)=4\sqrt2$; the star at $o$ is a minimum spanning tree of $T_9$.
+\item The least cost of a copying plan is $6-2\sqrt2$, both on $T_8$ and on $T_9$.
+\item For $B\le4$ and $h\in\{2,4,8\}$ the caps of the max form with charges $7$ (a minimum spanning tree of $T_8$), $4\sqrt2$ (the star of $T_9$) and $6-2\sqrt2$ (copying) are those of Table~\textup{\ref{tab:caps}}. In every case the copying cap is the largest.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$B$ & $h$ & charge $7$ & charge $4\sqrt2$ & charge $6-2\sqrt2$\\
+\midrule
+1 & $2,4,8$ & $58,51,44$ & $60,54,48$ & $62,59,56$\\
+2 & $2,4,8$ & $124,117,110$ & $126,120,114$ & $128,125,122$\\
+3 & $2,4,8$ & $190,183,176$ & $192,186,180$ & $194,191,188$\\
+4 & $2,4,8$ & $256,249,242$ & $258,252,246$ & $260,257,254$\\
+\bottomrule
+\end{tabular}
+\caption{Caps of the max form of the log-sum test: the largest integer total $w$ with $w+C\log_2h<\PB$, for $h=2^j$ equal to $\lfloor\PB-Cj\rfloor$.}\label{tab:caps}
+\end{table}
+
+\begin{proof}
+(a) \emph{Lower bound.} Let $X_{ij}=\{\ell_i,r_j\}$ for $1\le i,j\le4$ and give each of these $16$ cuts the dual weight $y=\frac16$. Each $X_{ij}$ is crossed by the $12$ demand pairs joining $\ell_i$ or $r_j$ to the other six sites of $V_8$, which carry $24B$ bits. The \emph{load} of a pair $e$ is the total weight of the cuts $X_{ij}$ separating its ends:
+\begin{itemize}[nosep]
+\item a cross pair $\ell_ar_b$ is separated exactly when $a=i,b\ne j$ or $a\ne i,b=j$, by $6$ cuts, so its load is $1=d_e$;
+\item a within-side pair $\ell_a\ell_b$ (or $r_ar_b$) is separated exactly when $i\in\{a,b\}$ (or $j\in\{a,b\}$), by $8$ cuts, so its load is $\frac43<\sqrt2$;
+\item a pair $o\ell_a$ (or $or_b$) is separated exactly when $i=a$ (or $j=b$), by $4$ cuts, so its load is $\frac23<\frac1{\sqrt2}$.
+\end{itemize}
+For every feasible $S$,
+\[
+ d\cdot S\ \ge\ \sum_e\mathrm{load}(e)S_e=\sum_{i,j}\tfrac16S(\delta X_{ij})\ \ge\ \sum_{i,j}\tfrac16D(\delta X_{ij})=16\cdot\tfrac16\cdot24B=64B .
+\]
+\emph{Upper bound.} Let $S=4B$ on each cross pair, of price $64B$. If $X$ contains $\alpha$ left and $\beta$ right sites (and possibly $o$), then
+\[
+ S(\delta X)-D(\delta X)=4B\bigl(\alpha(4-\beta)+\beta(4-\alpha)\bigr)-2B(\alpha+\beta)(8-\alpha-\beta)=2B(\alpha-\beta)^2\ge0 .
+\]
+\emph{Support.} If $S$ is optimal, both inequalities in the display are equalities, so $\sum_e(d_e-\mathrm{load}(e))S_e=0$; since $d_e>\mathrm{load}(e)$ on within-side pairs and on pairs at $o$, $S$ vanishes there.
+
+(b) The direct cross bits cost $16\cdot2B=32B$. Each site lies in three within-side pairs, so routing through $o$ puts $6B$ bits on each of the eight pairs at $o$, of price $8\cdot6B/\sqrt2=24\sqrt2B$; the total is $\PB$. Since $T_9$ is a metric, a path between two sites of $V_8$ costs at least their distance, so every routing costs at least $d\cdot D^{(B)}=\PB$.
+
+(c) Every pair of $V_8$ has length at least $1$, and the cross pairs form the connected graph $\Kff$; so $\MST(T_8)=7$. A spanning tree of $T_9$ has eight edges, each of length at least $1/\sqrt2$, and the star at $o$ has length $8/\sqrt2=4\sqrt2$.
+
+(d) Put $\eta=1-\frac{\sqrt2}2$ and $\eps_1=\frac{\sqrt2-1}2$, so that $\eta+\eps_1=\frac12$ and $\eta+2\eps_1=\frac{\sqrt2}2$. The increment $\delta_t$ of a copying plan for a new site $i$ with readers $p,q$ takes the following values.
+\begin{itemize}[nosep]
+\item $i\in V_8$ and $p,q\in V_8$: $\delta=\eta$ if $p,q$ both lie on the side opposite to $i$, and $\delta=\frac{\sqrt2}2=\eta+2\eps_1$ otherwise.
+\item $i\in V_8$ and $p=o$: $\delta=\frac12d(i,q)$, which is $\frac12=\eta+\eps_1$ if $q$ lies on the opposite side and $\frac{\sqrt2}2$ otherwise.
+\item $i=o$: $\delta=\frac12(\sqrt2-d(p,q))$, which is $0$ if $p,q$ lie on one side and $\eps_1$ otherwise.
+\end{itemize}
+In particular every site of $V_8$ costs at least $\eta$, and $o$ costs at least $0$.
+
+\emph{$T_8$.} If the plan starts with two sites on one side, it costs at least $\sqrt2+6\eta=6-2\sqrt2$. If it starts with $\ell,r$ on opposite sides, the third site has the readers $\ell,r$ and costs $\frac{\sqrt2}2$, so the plan costs at least $1+\frac{\sqrt2}2+5\eta=6-2\sqrt2$.
+
+\emph{$T_9$.} \emph{Start on one side:} at least $\sqrt2+6\eta$. \emph{Start $(\ell,r)$ across:} let $i$ be the first site of $V_8$ added after the start. If $o$ is not yet present, the readers of $i$ are $\ell,r$, and $i$ costs $\eta+2\eps_1$. If $o$ was added before $i$, its readers were $\ell,r$, so $o$ cost $\eps_1$, and $i$ costs at least $\eta+\eps_1$. In both cases $o$ and $i$ together cost at least $\eta+2\eps_1$, and the plan costs at least $1+6\eta+2\eps_1$. \emph{Start $(o,x)$:} the third site $i$ has the readers $o,x$ and costs at least $\eta+\eps_1$, with equality only if $i$ lies opposite to $x$; in that case the fourth site has its readers among $o,x,i$, which contain one site of each side, and costs at least $\eta+\eps_1$. So the plan costs at least $\frac{\sqrt2}2+7\eta+2\eps_1$. In all cases,
+\[
+ \sqrt2+6\eta=1+6\eta+2\eps_1=\tfrac{\sqrt2}2+7\eta+2\eps_1=6-2\sqrt2 .
+\]
+The plan that starts with $\ell_1,\ell_2$, adds $o$ with readers $\ell_1,\ell_2$ at cost $0$, then $r_1,\dots,r_4$ with readers $\ell_1,\ell_2$, then $\ell_3,\ell_4$ with readers $r_1,r_2$, costs $\sqrt2+6\eta$; removing $o$ gives a plan of the same cost on $T_8$.
+
+(e) For $h=2^j$, $\PB-Cj$ equals $32B-7j+24B\sqrt2$, $32B+(24B-4j)\sqrt2$ and $32B-6j+(24B+2j)\sqrt2$ for the three charges; these are irrational, so the cap is $\lfloor\PB-Cj\rfloor$, computed exactly with integer square roots. Since $6-2\sqrt2<4\sqrt2<7$, the copying cap is the largest.
+\end{proof}
+
+\begin{corollary}\label{cor:ninescope}
+Assume Hypothesis~\textup{\ref{hyp:MC}} and $T_8\in\cH$, so that $T_9\in\cH$ by Corollary~\textup{\ref{cor:center}}. Consider identities on $V_8$ that \emph{involve all eight sites}, that is, are not identities on any proper subset of $V_8$; every identity with demand $D^{(B)}$ is of this kind. For them, every test that Corollary~\textup{\ref{cor:selectorH}} or the homogeneous inequality provides on $T_9$ is implied by the copying test on $T_8$: its charge is at least $6-2\sqrt2$. Single networks gain nothing either: on $T_9$ the cut relaxation still allows $64B$ and does not use $o$, while routing through $o$ meets $\PB$ exactly.
+\end{corollary}
+
+\begin{proof}
+An identity on $V_8$ is an identity on $V_9$ whose demand and supplies vanish on the pairs at $o$. If such an identity involves all eight sites and is an identity on $U\subseteq V_9$, then $U\supseteq V_8$, so $U\in\{V_8,V_9\}$. The homogeneous inequality on $U$ uses a spanning tree of $U$, of length at least $\MST(T_9)=4\sqrt2>6-2\sqrt2$ when $U=V_9$ and at least $7$ when $U=V_8$, and the copying plans on $V_8$ and on $V_9$ cost at least $6-2\sqrt2$ by Theorem~\ref{thm:nine}(d). A larger charge gives a weaker test by Lemma~\ref{lem:LS}(b),(d). The statements on single networks are Theorem~\ref{thm:nine}(a),(b).
+\end{proof}
+
+\begin{remark}[proper sub-configurations]\label{rem:subconfig}
+The restriction to identities involving all eight sites is necessary: on smaller configurations the center can lower the copying charge. Let $U=\{\ell_1,\ell_2,\ell_3,r_1\}$, and let $\eta=1-\frac{\sqrt2}2$ and $\eps_1=\frac{\sqrt2-1}2$ be as in the proof of Theorem~\ref{thm:nine}(d). Every copying plan on a set $W$ with $U\subseteq W\subseteq V_8$ costs at least $3-\frac{\sqrt2}2$. Indeed, if $W=U$, then a left site other than the first two sites of the plan never has two right readers and costs $\frac{\sqrt2}2$, so the plan costs at least $\min\bigl(\sqrt2+\eta+\frac{\sqrt2}2,\,1+2\cdot\frac{\sqrt2}2\bigr)=1+\sqrt2$; and if $|W|\ge5$, a plan that starts on one side costs at least $\sqrt2+3\eta$, while a plan that starts across pays $\frac{\sqrt2}2$ for its third site and costs at least $1+\frac{\sqrt2}2+2\eta$, both equal to $3-\frac{\sqrt2}2$. On the other hand $U\cup\{o\}$ has the plan $(\ell_1,r_1)$, then $o$ with readers $\ell_1,r_1$, then $\ell_2$ and $\ell_3$ with readers $o,r_1$, of cost $1+\eps_1+\frac12+\frac12=\frac32+\frac{\sqrt2}2<3-\frac{\sqrt2}2$. So if $T_9\in\cH$, Corollary~\ref{cor:selectorH} on $U\cup\{o\}$ gives identities on $U$ a log-sum test with a smaller charge than any copying plan inside $V_8$. The script computes the least copying cost of all $2^9$ subsets of $V_9$ and confirms these values.
+\end{remark}
+
+\section{Rectangle cascades}\label{sec:cascade}
+
+\subsection{Rectangles and their splits}
+
+Throughout this section all networks are admissible networks for $D^{(B)}$ on $V_8$, as in Definition~\ref{def:T8}; by Remark~\ref{rem:networks} we use the language of networks with supply arrays and local tensors. A demanded equality bit $[x=y]$ equals the parity tensor $\epsilon(x,y+1)$ with $\epsilon(x,y)=x+y\in\F_2$, and a complement at one end is a local isomorphism; we therefore demand parity tensors.
+
+Fix two left sites $a,b$ and two right sites $c,d$, and $n$ demanded bits on each of the within-side pairs $ab$ and $cd$, with legs $a,b,c,d\in\F_2^n$. Write $\epsilon^{(k)}_{uv}=u_k+v_k$. The \emph{rectangle tensor} is $\prod_{k=1}^n\epsilon^{(k)}_{ab}\epsilon^{(k)}_{cd}$.
+
+\begin{lemma}[Pl\"ucker relation]\label{lem:plucker}
+For $a,b,c,d\in\F_2$, $(a+b)(c+d)=(a+c)(b+d)+(a+d)(b+c)$. Hence $\epsilon_{ab}\epsilon_{cd}=P+Q$ with $P=\epsilon_{ac}\epsilon_{bd}$ and $Q=\epsilon_{ad}\epsilon_{bc}$, and
+\[
+ \prod_{k=1}^n\epsilon^{(k)}_{ab}\epsilon^{(k)}_{cd}=\sum_{T\subseteq[n]}W_T,\qquad W_T=\prod_{k\in T}P^{(k)}\prod_{k\notin T}Q^{(k)} .
+\]
+\end{lemma}
+
+\begin{proof}
+The right side expands to $ab+ad+bc+cd+ab+ac+bd+cd=ac+ad+bc+bd$, which is the left side. Expand the product over $k$.
+\end{proof}
+
+\begin{definition}[splits, ranks and savings]\label{def:split}
+A \emph{split} of the $n$-fold rectangle is a family $\cA\subseteq2^{[n]}$; it is \emph{proper} if $\cA\ne\emptyset$ and $\cA\ne2^{[n]}$. Its groups are
+\[
+ G_1=\sum_{T\in\cA}W_T,\qquad G_2=\sum_{T\notin\cA}W_T .
+\]
+Let $r_1$ be the rank of $G_1$ across $\{a,c\}\mid\{b,d\}$ and $r_2$ the rank of $G_2$ across $\{a,d\}\mid\{b,c\}$, and put $\sav_1=2n-\lceil\log_2r_1\rceil$ and $\sav_2=2n-\lceil\log_2r_2\rceil$.
+\end{definition}
+
+\begin{lemma}[factorisation]\label{lem:factor}
+A tensor $\Sigma$ on legs $a,b,c,d\in\F_2^n$ at the sites $a,b,c,d$ whose rank across $\{a,c\}\mid\{b,d\}$ is $r\ge1$ is implemented by a network with supply $n$ on $ac$, $n$ on $bd$ and $w=\lceil\log_2r\rceil$ on $ad$. Exchanging the names $c$ and $d$, a tensor of rank $r$ across $\{a,d\}\mid\{b,c\}$ is implemented with supply $n$ on $ad$, $n$ on $bc$ and $w$ on $ac$.
+\end{lemma}
+
+\begin{proof}
+Write $\Sigma=\sum_{z<r}X_z(a,c)Y_z(b,d)$ and put $X_z=Y_z=0$ for $r\le z<2^w$. The site $c$ copies its legs onto the $n$ bond bits $y$ of $ac$ by the factor $[y=c]$, and $b$ copies its legs onto the bond bits $y'$ of $bd$. The label $z$ lives on the $w$ bond bits of $ad$. The site $a$ carries $X_z(a,y)$ and $d$ carries $Y_z(y',d)$. Contracting gives $\sum_zX_z(a,c)Y_z(b,d)=\Sigma$.
+\end{proof}
+
+Routing the $2n$ demanded bits of a rectangle along shortest paths of $\Kff$ costs $4n$, because within-side pairs are at graph distance two. By Lemma~\ref{lem:factor} the group $G_i$ is implemented at cost $2n+\lceil\log_2r_i\rceil$, that is, with saving $\sav_i$ against routing. Within this layout the $\lceil\log_2r_1\rceil$ bits on $ad$ are forced: $ad$ is the only pair of the layout of $G_1$ that crosses $\{a,c\}\mid\{b,d\}$, so Lemma~\ref{lem:flat} requires $2^{S_{ad}}\ge r_1$.
+
+\subsection{The block formula and the rank-sum lemma}
+
+For $S\subseteq[n]$ let $A_S=\F_2[x_i:i\in S]/(x_i^2:i\in S)$, with basis the squarefree monomials $x^J$, $J\subseteq S$; in particular $A_\emptyset=\F_2$. For a split $\cA$ put
+\[
+ g_S(\cA)=\sum_{T\in\cA,\ T\subseteq S}x^T\in A_S,
+\]
+and let $\rho_S(\cA)$ be the rank of multiplication by $g_S(\cA)$ on $A_S$.
+
+\begin{lemma}[block formula]\label{lem:block}
+For every $n\ge1$ and every split $\cA$,
+\[
+ r_1=\sum_{S\subseteq[n]}2^{\,n-|S|}\rho_S(\cA),\qquad r_2=\sum_{S\subseteq[n]}2^{\,n-|S|}\rho_S(\cA'),\qquad \cA'=\{[n]\setminus T:T\notin\cA\}.
+\]
+\end{lemma}
+
+\begin{proof}
+On one coordinate, flatten across $\{a,c\}\mid\{b,d\}$, with rows indexed by $(a,c)\in\F_2^2$ and columns by $(b,d)$. Then $P=\eta\eta^{\TT}$ for the vector $\eta(a,c)=a+c$, and $Q$ is the permutation matrix of $(a,c)\mapsto(b,d)=(c+1,a+1)$. One checks $Q\eta=\eta$, so $N:=PQ^{-1}=\eta(Q\eta)^{\TT}=\eta\eta^{\TT}$ has rank one, and $N^2=\eta(\eta^{\TT}\eta)\eta^{\TT}=0$ because $\eta^{\TT}\eta=0+1+1+0=0$. Choose a basis $f_1=\eta$, $f_2$ with $\eta^{\TT}f_2=1$, and $f_3,f_4$ completing $f_1$ to a basis of $\ker\eta^{\TT}$. Then $Nf_2=f_1$ and $N$ kills $f_1,f_3,f_4$.
+
+Since $\bigotimes_kQ^{(k)}$ is invertible, $G_1$ has the rank of $\sum_{T\in\cA}N^{\otimes T}\otimes\mathrm{Id}^{\otimes([n]\setminus T)}$. Decompose each factor $\F_2^4$ as the plane $\langle f_1,f_2\rangle$ plus the lines $\langle f_3\rangle$ and $\langle f_4\rangle$, and expand the tensor product. A summand is determined by the set $S$ of positions in the plane and a choice of one of the two lines at each other position, so the summand with plane set $S$ occurs $2^{n-|S|}$ times, and every operator $N^{\otimes T}\otimes\mathrm{Id}$ preserves every summand. On a line $N$ acts by zero, so only the words with $T\subseteq S$ act on a summand with plane set $S$. Index its basis by $J\subseteq S$, the positions carrying $f_2$. Then $N^{\otimes T}\otimes\mathrm{Id}$ sends the basis vector $J$ to the basis vector $J\setminus T$ if $T\subseteq J$, and to zero otherwise. Relabelling $J\mapsto x^{S\setminus J}$, the operator becomes multiplication by $x^T$ on $A_S$, because $x^Kx^T=x^{K\cup T}$ if $K\cap T=\emptyset$ and $x^Kx^T=0$ otherwise. Summing over $T\in\cA$ and over the summands gives the formula for $r_1$; for $S=\emptyset$ the summand is $2^n[\emptyset\in\cA]$.
+
+Exchanging the names $c\leftrightarrow d$ maps $P$ to $Q$ and $Q$ to $P$ coordinatewise, hence $W_T$ to $W_{[n]\setminus T}$, and maps the cut $\{a,d\}\mid\{b,c\}$ to $\{a,c\}\mid\{b,d\}$. So $r_2$ is the rank of $\sum_{U\in\cA'}W_U$ across $\{a,c\}\mid\{b,d\}$, which is the first formula for $\cA'$.
+\end{proof}
+
+\begin{lemma}[rank sum]\label{lem:ranksum}
+For every $n\ge1$ and every split $\cA$,
+\[
+ r_1\ge\sum_{S\in\cA}2^{\,n-|S|},\qquad r_2\ge\sum_{S\notin\cA}2^{\,|S|},\qquad\text{hence}\qquad r_1+r_2\ge\Sigma(n):=\sum_{s=0}^n\binom ns2^{\min(s,n-s)},
+\]
+and $\max(r_1,r_2)\ge\lceil\Sigma(n)/2\rceil$.
+\end{lemma}
+
+\begin{proof}
+If $S\in\cA$, then $g_S(\cA)$ contains the monomial $x^S$, so $g_S(\cA)\ne0$ and $\rho_S(\cA)\ge1$, because $g_S(\cA)\cdot1=g_S(\cA)$. Lemma~\ref{lem:block} gives the first bound. For the second, $\cA'=\{[n]\setminus T:T\notin\cA\}$, so $r_2\ge\sum_{T\notin\cA}2^{\,n-|[n]\setminus T|}=\sum_{T\notin\cA}2^{|T|}$. Adding, each $S\subseteq[n]$ contributes $2^{n-|S|}$ or $2^{|S|}$, hence at least $2^{\min(|S|,n-|S|)}$.
+\end{proof}
+
+Put
+\[
+ s(n)=2n-\bigl\lceil\log_2\lceil\Sigma(n)/2\rceil\bigr\rceil .
+\]
+
+\begin{corollary}[savings]\label{cor:savings}
+For $n\ge2$ and every split, $\min(\sav_1,\sav_2)\le s(n)\le n$. Moreover $s(n)\le\lceil n/2\rceil+\log_2(n+1)+1$ for all $n\ge1$. For $n=1,\dots,13$, $s(n)=2,2,3,3,4,4,5,5,6,6,7,8,8$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:ranksum}, $\max_i\lceil\log_2r_i\rceil\ge\lceil\log_2\lceil\Sigma(n)/2\rceil\rceil$, which is the first inequality. For $n\ge2$ the terms with $1\le s\le n-1$ have $2^{\min(s,n-s)}\ge2$, so $\Sigma(n)>\sum_s\binom ns=2^n$, hence $\lceil\Sigma(n)/2\rceil>2^{n-1}$ and $s(n)\le n$. For the second bound, $\Sigma(n)\ge\binom n{\lfloor n/2\rfloor}2^{\lfloor n/2\rfloor}\ge\frac{2^n}{n+1}2^{\lfloor n/2\rfloor}$, because the largest of the $n+1$ binomial coefficients is at least their average; so $s(n)\le2n+1-\log_2\Sigma(n)\le\lceil n/2\rceil+\log_2(n+1)+1$. The values are direct computations.
+\end{proof}
+
+\begin{remark}[computed ranks]\label{rem:ranks}
+The script checks Lemma~\ref{lem:block} against direct elimination of the $4^n\times4^n$ flattenings for all splits with $n\le3$ ($4$, $16$ and $256$ splits, both groups), and Lemma~\ref{lem:ranksum} for all $65{,}536$ splits with $n=4$, where the minimum over splits of $\max(r_1,r_2)$ is $30$. For the \emph{majority split}, consisting of the $T$ with $2|T|>n$ or with $2|T|=n$ and $1\in T$, the rank $r_1=r_2$ equals $1,30,256,2062,44528,377496$ for $n=1,4,6,8,11,13$; its saving $2n-\lceil\log_2r_1\rceil$ attains $s(n)$ for $n=1,4,6$. For the \emph{threshold splits} $\{T:2|T|+t[1\in T]\ge k\}$, the rank pairs $(r_1,r_2)$ for $(n,t,k)=(8,0,10),(7,0,10),(8,1,13),(8,0,16)$ are $(816,3214)$, $(120,1822)$, $(122,12012)$ and $(1,32640)$, with savings $(6,4)$, $(7,3)$, $(9,2)$ and $(16,1)$.
+\end{remark}
+
+\subsection{The cascade barrier}
+
+\begin{definition}[rectangle cascades]\label{def:cascade}
+A \emph{rectangle cascade} at batch $B$ is a finite rooted binary tree with the following data. Each internal node $\nu$ carries a rectangle on $n_\nu$ demanded bits of a left within-side pair $a_\nu b_\nu$ and $n_\nu$ demanded bits of a right within-side pair $c_\nu d_\nu$, together with a proper split $\cA_\nu$; its two children correspond to the groups $G_1^\nu$ and $G_2^\nu$. Along every root-to-leaf path the rectangles use pairwise disjoint demanded bits. The \emph{term} of a leaf $\lambda$ is the tensor product of the groups chosen along its path, each implemented as in Lemma~\textup{\ref{lem:factor}}, and of the shortest-path routing of every demanded bit not used on the path (cross bits directly at cost $1$, within-side bits by two cross hops at cost $2$).
+\end{definition}
+
+By Lemma~\ref{lem:plucker} and distributivity, the sum of the terms of all leaves is the demanded tensor, so a cascade is an identity whose terms are admissible networks; tensor cascades, in which all nodes of one depth carry the same rectangle, and adaptive cascades, in which the rectangle and the split depend on the node, are special cases. The total supply of the term of a leaf $\lambda$ is
+\begin{equation}\label{eq:leafcost}
+ S_\lambda=80B-\sum_{\nu\in\mathrm{path}(\lambda)}\sav_\nu(\lambda),
+\end{equation}
+where $\sav_\nu(\lambda)$ is $\sav_1$ or $\sav_2$ of the split $\cA_\nu$ according to the child of $\nu$ on the path to $\lambda$. Improper splits save nothing: the full sum $\sum_TW_T$ has rank $4^n$ across $\{a,c\}\mid\{b,d\}$, so its saving is $0$, and such nodes may be deleted.
+
+Put
+\[
+ \kappa=4-2\sqrt2,\qquad C^*=2-\kappa=2\sqrt2-2\approx0.828,
+\]
+so that $0<C^*<1<\kappa$ and $80B-12\kappa B=\PB$.
+
+\begin{theorem}[cascade barrier]\label{thm:cascade}
+For every rectangle cascade, every batch $B$ and every $C\ge C^*$,
+\[
+ \LS_C\bigl((S_\lambda)_\lambda\bigr)=C\log_2\sum_\lambda2^{S_\lambda/C}\ \ge\ \PB .
+\]
+Consequently no rectangle cascade crosses the log-sum test at the copying charge $6-2\sqrt2$, nor its max form, nor the max form with the tree charge $7$.
+\end{theorem}
+
+\begin{proof}
+For a subtree $\tau$ (a node with all its descendants) let $\sav(\lambda,\tau)$ be the sum of the savings along the path from the root of $\tau$ to the leaf $\lambda$, and put
+\[
+ E(\tau)=-C\log_2\sum_{\lambda\in\tau}2^{-\sav(\lambda,\tau)/C},\qquad N(\tau)=\max_{\lambda\in\tau}\sum_{\nu\in\mathrm{path}_\tau(\lambda)}n_\nu .
+\]
+By~\eqref{eq:leafcost}, $\LS_C((S_\lambda)_\lambda)=80B-E(\mathrm{root})$. We claim $E(\tau)\le\kappa N(\tau)$. For a leaf, $E=N=0$. For a node $\nu$ with savings $(\sav_1,\sav_2)$ and subtrees $\tau_1,\tau_2$,
+\[
+ E(\tau)=\phi\bigl(\sav_1+E(\tau_1),\sav_2+E(\tau_2)\bigr),\qquad\phi(x,y)=-C\log_2\bigl(2^{-x/C}+2^{-y/C}\bigr).
+\]
+The function $\phi$ is increasing in each argument and satisfies $\phi(x+t,y+t)=\phi(x,y)+t$. With $N'=\max(N(\tau_1),N(\tau_2))$ and the induction hypothesis, $E(\tau)\le\kappa N'+\phi(\sav_1,\sav_2)$, and $N(\tau)=n_\nu+N'$. It remains to show $\phi(\sav_1,\sav_2)\le\kappa n_\nu$.
+\begin{itemize}[nosep]
+\item If $n_\nu\ge2$: $\phi(\sav_1,\sav_2)<\min(\sav_1,\sav_2)\le s(n_\nu)\le n_\nu<\kappa n_\nu$ by Corollary~\ref{cor:savings}.
+\item If $n_\nu=1$: the proper splits are $\{\{1\}\}$, with $G_1=P$ and $G_2=Q$ of ranks $1,1$ and savings $(2,2)$, and $\{\emptyset\}$, with $G_1=Q$ and $G_2=P$ of ranks $4,4$ and savings $(0,0)$. Here $\phi(2,2)=2-C\le\kappa$ exactly when $C\ge C^*$, and $\phi(0,0)=-C<\kappa$.
+\end{itemize}
+At the root, the rectangles of a path use disjoint left within-side bits, of which there are $6\cdot2B=12B$, so $N(\mathrm{root})\le12B$ and $\LS_C\ge80B-12\kappa B=\PB$. The last sentence follows from $7>6-2\sqrt2>C^*$ and $\max_\lambda S_\lambda+C\log_2h\ge\LS_C$.
+\end{proof}
+
+\begin{proposition}[sharpness]\label{prop:sharp}
+Pair the six left within-side pairs bijectively with the six right within-side pairs, and use all $2B$ bits of each couple in one-bit rectangles with the split $\{\{1\}\}$. This \emph{one-bit cascade} has $h=2^{12B}$ terms, each of total supply $80B-2\cdot12B=56B$, and
+\[
+ \LS_C=56B+12BC .
+\]
+It crosses the log-sum test, $\LS_C<\PB$, if and only if $C<C^*$, with equality $\LS_C=\PB$ at $C=C^*$.
+\end{proposition}
+
+\begin{proof}
+All terms have total $56B$, so $\LS_C=56B+C\log_2h=56B+12BC$, and $56B+12BC\ge80B-12\kappa B$ if and only if $C\ge2-\kappa$.
+\end{proof}
+
+The one-bit rectangle is the identity $\epsilon_{ab}\epsilon_{cd}=P+Q$ in which both terms cost $2$ instead of $4$; its price is $2\sqrt2=2+C^*$, which explains the threshold.
+
+\begin{corollary}[absorption]\label{cor:absorb}
+Suppose the terms of a rectangle cascade are partitioned into blocks, and each block is merged into a single network by repeated \emph{absorption steps}, each of which replaces $k\ge2$ networks of totals $x_1,\dots,x_k$ by one network of total at least $\max_ix_i+\log_2k$; for instance, index sharing (Lemma~\textup{\ref{lem:share}}) along a tree with at least one edge. Then the final totals $y_1,\dots,y_m$ satisfy $\LS_C(y_1,\dots,y_m)\ge\PB$ for every $C\ge C^*$. In particular every single network obtained in this way has total at least $\PB$.
+\end{corollary}
+
+\begin{proof}
+Since $\max_ix_i+\log_2k\ge\log_2\sum_i2^{x_i}=\LS_1(x)$, induction over the absorption steps, using monotonicity and composition (Lemma~\ref{lem:LS}(a),(c)), shows that each final total satisfies $y_b\ge\LS_1(\text{the leaves of block }b)$. If $C^*\le C\le1$, then $\LS_1\ge\LS_C$ by Lemma~\ref{lem:LS}(d), so by monotonicity and composition $\LS_C(y)\ge\LS_C(\text{all leaves})\ge\PB$ by Theorem~\ref{thm:cascade}. If $C\ge1$, then $\LS_C(y)\ge\LS_1(y)\ge\LS_1(\text{all leaves})\ge\PB$ by Theorem~\ref{thm:cascade} at the charge $1\ge C^*$.
+\end{proof}
+
+For example, the single networks of total $478$ and the two-term identities with totals $473$ at batch $B=6$ constructed in~\cite{N18} are cascades with absorption; they lie above $P_6=192+144\sqrt2\approx395.6$, as they must.
+
+\begin{corollary}[the bottleneck is the summation charge]\label{cor:bottleneck}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every $C<C^*$ the one-bit cascade is an identity on $V_8$ that crosses the log-sum test at charge $C$. Hence no argument can establish the log-sum test on $T_8$ for all identities with a charge $C<C^*$. In particular, if $T_8\in\cH$, then no copying plan and no other summation argument based on the homogeneous inequality yields a charge below $C^*$; and any argument that derives the log-sum test on $T_8$ with a charge $C<C^*$ from the homogeneous inequality on $V_8$, as Theorem~\textup{\ref{thm:selector}} does with $C=6-2\sqrt2$, proves $T_8\notin\cH$.
+\item Rectangles with $n\ge2$ never beat the one-bit rectangle per bit: their guaranteed saving per bit is at most $s(n)/n\le1<2-C$ for every $C<1$.
+\end{enumerate}
+So, within parity-cancelling rectangle cascades, crossing the log-sum test on $T_8$ is equivalent to lowering the summation charge from $6-2\sqrt2\approx3.172$ below $2\sqrt2-2\approx0.828$.
+\end{corollary}
+
+\begin{proof}
+(i) is Proposition~\ref{prop:sharp}. (ii) is Corollary~\ref{cor:savings}.
+\end{proof}
+
+\begin{remark}[scope]\label{rem:cascadescope}
+Theorem~\ref{thm:cascade} covers every cascade in which each group is implemented by the layout of Lemma~\ref{lem:factor}, whatever the sizes $n_\nu$, the splits, the order of the rectangles and the shape of the tree, and Corollary~\ref{cor:absorb} adds absorption. It says nothing about identities built from other arrays, or about general single networks, for which the cut relaxation still allows $64B$.
+\end{remark}
+
+\section{An order barrier for single-stage variance bootstrapping}\label{sec:boot}
+
+This section concerns a recursive operator that appears when a variance comparison for walks is bootstrapped through one stage of truncation. We state it as a self-contained inequality.
+
+\begin{definition}[the bootstrap operator]\label{def:boot}
+Fix constants $A>0$ and $a>0$ with $4Aa<1$ (the comparison constant and the branch entropy), an order $M\ge2$ with $L=\log_2M$, and parameters $0<\xi<1$, $p>0$, $0<\theta<1$, $\zeta>0$ satisfying
+\begin{equation}\label{eq:bootcons}
+ \frac{4A}{1-\xi}<p(1-\theta)^2,\qquad p(a_\xi+\zeta)<1,\qquad a_\xi=(1-\xi)a+\Hb(\xi).
+\end{equation}
+Let $s=\lfloor pL\rfloor$, assumed to be at least $1$, and let $w\ge0$ (a truncation loss). For $\gamma>0$ put
+\[
+ \beta(\gamma)=\frac{1+w}{1-\theta}\Bigl(\frac8\theta+\frac{\gamma}{s(1-\theta)}\Bigr),\qquad F(\gamma)=\frac{4AL\bigl(1+\sqrt{\beta(\gamma)}\bigr)^2}{1-\xi}+\frac{\beta(\gamma)}{\xi}.
+\]
+The bootstrap \emph{freezes} at order $M$ if $F(\gamma_0)\le\gamma_0$ for some $\gamma_0>0$.
+\end{definition}
+
+\begin{theorem}[order barrier]\label{thm:boot}
+For every choice of parameters as in Definition~\textup{\ref{def:boot}}:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $F(\gamma)>R\gamma$ for every $\gamma>0$, where $R=\frac{1+w}{s(1-\theta)^2}\bigl(\frac{4AL}{1-\xi}+\frac1\xi\bigr)$;
+\item $R>\Phi_L(\xi):=a_\xi\bigl(\frac{4A}{1-\xi}+\frac1{L\xi}\bigr)$;
+\item for $(A,a)=(\frac1{16},2)$, $\Phi_L(\xi)\ge1$ for every $\xi\in(0,1)$ and every real $0<L\le36$.
+\end{enumerate}
+Hence for $(A,a)=(\frac1{16},2)$ and every order $M\le2^{36}$, $F(\gamma)>\gamma$ for all $\gamma>0$: the bootstrap cannot freeze.
+\end{theorem}
+
+\begin{proof}
+(a) $(1+\sqrt\beta)^2>\beta$ and $\beta>\frac{(1+w)\gamma}{s(1-\theta)^2}$, so $F(\gamma)>\beta\bigl(\frac{4AL}{1-\xi}+\frac1\xi\bigr)>R\gamma$.
+
+(b) $1+w\ge1$ and $(1-\theta)^2<1$. Also $s\le pL$ and, by~\eqref{eq:bootcons}, $p<1/(a_\xi+\zeta)<1/a_\xi$, so $s<L/a_\xi$. Hence $R>\frac{a_\xi}L\bigl(\frac{4AL}{1-\xi}+\frac1\xi\bigr)=\Phi_L(\xi)$.
+
+(c) With $A=\frac1{16}$ and $a=2$,
+\[
+ \Phi_L(\xi)=\frac12+\frac{\Hb(\xi)}{4(1-\xi)}+\frac{2(1-\xi)+\Hb(\xi)}{L\xi}.
+\]
+\emph{Case $\xi\ge\frac12$.} $\Hb$ is concave with $\Hb(\frac12)=1$ and $\Hb(1)=0$, so $\Hb(\xi)\ge2(1-\xi)$; the middle term is at least $\frac12$ and the last term is positive, so $\Phi_L>1$.
+
+\emph{Case $\xi<\frac12$.} By Lemma~\ref{lem:entropy} below, $\Hb(\xi)\ge4\xi(1-\xi)$. Then $\frac{\Hb}{4(1-\xi)}\ge\xi$ and $2(1-\xi)+\Hb\ge2(1-\xi)(1+2\xi)$, so
+\[
+ \Phi_L(\xi)-1\ \ge\ \xi-\frac12+\frac{2(1-\xi)(1+2\xi)}{L\xi}=\frac{q_L(\xi)}{2L\xi},\qquad q_L(\xi)=(2L-8)\xi^2+(4-L)\xi+4 .
+\]
+For $4\le L\le36$ the leading coefficient is nonnegative and the discriminant is
+\[
+ (4-L)^2-16(2L-8)=(L-4)(L-36)\le0;
+\]
+at $L=4$, $q_4\equiv4$, and at $L=36$, $q_{36}(\xi)=4(4\xi-1)^2$. So $q_L\ge0$. For $0<L<4$ and $0<\xi<\frac12$, $(2L-8)\xi^2\ge\frac{2L-8}4$ and $(4-L)\xi\ge0$, so $q_L(\xi)\ge\frac L2+2>0$. In all cases $\Phi_L\ge1$, and by (b) $R>1$.
+\end{proof}
+
+\begin{lemma}\label{lem:entropy}
+$\Hb(\xi)\ge4\xi(1-\xi)$ for $0\le\xi\le1$.
+\end{lemma}
+
+\begin{proof}
+Put $t=1-2\xi\in[-1,1]$ and $f(t)=\frac12[(1+t)\ln(1+t)+(1-t)\ln(1-t)]$. Then $\Hb(\xi)\ln2=\ln2-f(t)$. Since $f(0)=0$ and $f'(t)=\artanh t=\sum_{k\ge1}t^{2k-1}/(2k-1)$ for $|t|<1$, we have $f(t)=\sum_{k\ge1}t^{2k}/(2k(2k-1))$, and this extends to $|t|=1$ by continuity. Using $t^{2k}\le t^2$ and $\sum_{k\ge1}\frac1{2k(2k-1)}=\sum_{k\ge1}\bigl(\frac1{2k-1}-\frac1{2k}\bigr)=\ln2$, we get $1-\Hb(\xi)=f(t)/\ln2\le t^2=1-4\xi(1-\xi)$.
+\end{proof}
+
+\begin{remark}\label{rem:boot}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item The tent bound $\Hb(\xi)\ge2\min(\xi,1-\xi)$ alone gives, for $\xi<\frac12$, the requirement $2L\xi^2-(L+4)\xi+4\ge0$, whose discriminant $L^2-24L+16$ is negative for $1\le L\le23$; this proves the barrier for $M\le2^{23}$ without the series argument.
+\item In general $a_\xi\ge(1-\xi)a$, so $\Phi_L(\xi)\ge4Aa$ and $R>4Aa$: the condition $4Aa<1$ is necessary for freezing at any order. It is the term $\frac1{L\xi}$ that forces $L$ to be large.
+\item The constants $(A,a)=(\frac1{16},2)$ correspond to a comparison $v\le\frac{L}{16}E$ and a walk with four branches of probability $\frac14$, each a permutation, whose branch entropy is $\sum_{v=1}^4\frac14\log_2\frac1{1/4}=2$. Theorem~\ref{thm:boot} shows that no construction at an order such as $M\in\{8,16,32,64\}$ can be closed by such a single-stage bootstrap; orders beyond $2^{36}$ are required.
+\end{enumerate}
+\end{remark}
+
+%======================================================================
+\part{Quadrangle ceilings on \texorpdfstring{$M_3(\F_3)$}{M3(F3)}}\label{part:quad}
+%======================================================================
+
+\section{Quadrangle spaces and flag placements}\label{sec:quad}
+
+Throughout this part $G=M_3(\F_3)$, a group of order $3^9$ under addition. The rank shells $\{z\in G:\rk z=j\}$ have sizes $1$, $338$, $8112$ and $11232$ for $j=0,1,2,3$: a rank-one matrix is $uv^{\TT}$ for exactly two pairs $(u,v)$ of nonzero vectors, giving $26^2/2=338$; the invertible matrices number $26\cdot24\cdot18=11232$; and rank two takes the remaining $3^9-1-338-11232=8112$.
+
+\begin{definition}[quadrangle spaces and placements]\label{def:quadspace}
+A \emph{quadrangle space} is a set $S$ with a symmetric function $D\colon S\times S\to[0,\infty)$ such that $D(q,q)=0$ for all $q$ and
+\begin{equation}\label{eq:QI}
+ D(q_1,q_3)+D(q_2,q_4)\le D(q_1,q_2)+D(q_2,q_3)+D(q_3,q_4)+D(q_4,q_1)
+\end{equation}
+for all $q_1,\dots,q_4\in S$. A \emph{placement} is a map $p\colon G\to S$, $x\mapsto p_x$. Its \emph{kernel} and its \emph{shell averages} are
+\[
+ h(C)=3^{-9}\sum_{x\in G}D(p_x,p_{x+C}),\qquad M_j=\mathop{\mathrm{avg}}_{\rk C=j}h(C)\quad(j=1,2,3).
+\]
+Thus $M_j$ is the average of $D(p_x,p_y)$ over the ordered pairs with $\rk(x-y)=j$. A nonzero $C$ with $p_{x+C}=p_x$ for all $x$ is an \emph{additive period} of the placement; then $h(C)=0$.
+\end{definition}
+
+\begin{lemma}\label{lem:Qrows}
+$h(0)=0$, $h(-C)=h(C)\ge0$, and for all $u,v\in G$
+\[
+ Q_h(u,v):=2h(u)+2h(v)-h(u+v)-h(u-v)\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The first two claims follow from $D(q,q)=0$, the symmetry of $D$ and the substitution $x\mapsto x-C$. Apply~\eqref{eq:QI} to $(p_x,p_{x+u},p_{x+u+v},p_{x+v})$ and average over $x$: the diagonals average to $h(u+v)$ and $h(v-u)=h(u-v)$, and the four sides to $h(u),h(v),h(u),h(v)$.
+\end{proof}
+
+\subsection{Flags}
+
+Let $V$ be a finite-dimensional vector space over a field, and write $|U|=\dim U$.
+
+\begin{definition}[flags]\label{def:flag}
+A \emph{flag of range $m$} on $V$ is a family $(F_t)_{t\in\Z}$ of subspaces with $F_t\supseteq F_{t+1}$, $F_t=V$ for $t\le0$ and $F_t=0$ for $t>m$. For flags $F,G$ on $V$ put
+\[
+ \tr F=\sum_{t\ge1}|F_t|,\qquad [F,G]=\sum_{s,t\ge1}|F_s\cap G_t|,\qquad d^2(F,G)=[F,F]+[G,G]-2[F,G].
+\]
+The \emph{sum} $F+G$ is the flag with $(F+G)_h=\sum_{s+t=h}F_s\cap G_t$, and for a subspace $U$ the \emph{restriction} $F|U$ is the flag $(F_t\cap U)_t$ on $U$. A basis of $V$ is \emph{adapted} to $F$ if every $F_t$ is spanned by a subset of it; the \emph{score} of a basis vector $e$ is then $\max\{t:e\in F_t\}$.
+\end{definition}
+
+\begin{lemma}[common adapted bases]\label{lem:adapted}
+Any two flags $F,G$ on $V$ have a common adapted basis. If $x(e),y(e)$ are the scores of its vectors for $F$ and $G$, then
+\[
+ [F,G]=\sum_ex(e)y(e),\qquad d^2(F,G)=\sum_e\bigl(x(e)-y(e)\bigr)^2\ge0,
+\]
+and $F+G$ is adapted to the same basis with scores $x(e)+y(e)$. Consequently $\tr(F+G)=\tr F+\tr G$ and $[F+G,F+G]=[F,F]+[G,G]+2[F,G]$.
+\end{lemma}
+
+\begin{proof}
+We induct on the number of distinct nonzero proper members of $F$. If there are none, choose bases of the members of the chain $G$ successively from the smallest. Otherwise let $F_1'$ be the largest proper member of $F$; by induction the flags $(F_t\cap F_1')$ and $(G_t\cap F_1')$ on $F_1'$ have a common adapted basis $B_1$. For each $t$, in decreasing order, choose a complement $C_t$ of $(G_t\cap F_1')+G_{t+1}$ in $G_t$, and let $B$ be $B_1$ together with bases of all $C_t$. By descending induction on $t$, $G_t=(G_t\cap F_1')+\sum_{t'\ge t}C_{t'}$. Since $(G_t\cap F_1')\cap G_{t+1}=G_{t+1}\cap F_1'$, the dimensions satisfy $|G_t|-|G_t\cap F_1'|=|G_{t+1}|-|G_{t+1}\cap F_1'|+|C_t|$, so the spanning set $(B_1\cap G_t)\cup\bigcup_{t'\ge t}(\text{basis of }C_{t'})$ of $G_t$ has exactly $|G_t|$ elements and is a basis. For $t\le0$ this shows that $B$ is a basis of $V$; it is adapted to $G$ by construction and to $F$ because $B_1$ is.
+
+In an adapted basis, $e\in F_s$ if and only if $x(e)\ge s$, and $F_s\cap G_t$ is spanned by the basis vectors with $x(e)\ge s$ and $y(e)\ge t$, because both are spanned by subsets of one basis. Hence $|F_s\cap G_t|=\#\{e:x(e)\ge s,\ y(e)\ge t\}$, and summing over $s,t\ge1$ gives $[F,G]=\sum_ex(e)y(e)$; the formula for $d^2$ follows. A vector $e$ with $x(e)+y(e)\ge h$ lies in $F_{x(e)}\cap G_{h-x(e)}$, and conversely each $F_s\cap G_t$ with $s+t=h$ is spanned by vectors with $x+y\ge h$; so $(F+G)_h$ is spanned by the basis vectors with $x(e)+y(e)\ge h$.
+\end{proof}
+
+\begin{proposition}[flags form a quadrangle space]\label{prop:flagquad}
+For flags $A,A^*,B,B^*$ of range $m$ on $V$ put $\widehat A=A+A^*$, $\widehat B=B+B^*$, and for a subspace $U$ and a flag $H$
+\[
+ \eta_A(U)=\tr(\widehat A|U)-\tr\bigl((A|U)+(A^*|U)\bigr),\qquad\eta_A(H)=\sum_{t\ge1}\eta_A(H_t).
+\]
+Then $\eta_A(U)\ge0$, and
+\begin{multline*}
+ d^2(A,B)+d^2(B,A^*)+d^2(A^*,B^*)+d^2(B^*,A)-d^2(A,A^*)-d^2(B,B^*)\\
+ =d^2(\widehat A,\widehat B)+2\bigl(\eta_A(B)+\eta_A(B^*)+\eta_B(\widehat A)\bigr)\ \ge\ 0 .
+\end{multline*}
+Consequently the flags of range $m$ on $V$, with $D=d^2$, form a quadrangle space.
+\end{proposition}
+
+\begin{proof}
+Every term of $(A|U)+(A^*|U)$ is $(A_s\cap U)\cap(A^*_t\cap U)\subseteq(A_s\cap A^*_t)\cap U$, so $(A|U)+(A^*|U)\le\widehat A|U$ memberwise, and $\eta_A(U)\ge0$. By Lemma~\ref{lem:adapted} applied on $H_t$, $\tr((A|H_t)+(A^*|H_t))=\tr(A|H_t)+\tr(A^*|H_t)$, and $\sum_t\tr(F|H_t)=[F,H]$ for every flag $F$; hence $\eta_A(H)=[\widehat A,H]-[A,H]-[A^*,H]$. Expanding every $d^2$ and using $[\widehat A,\widehat A]=[A,A]+[A^*,A^*]+2[A,A^*]$ and its analogue for $B$ (Lemma~\ref{lem:adapted}), both sides of the identity equal
+\[
+ [\widehat A,\widehat A]+[\widehat B,\widehat B]-2\bigl([A,B]+[A,B^*]+[A^*,B]+[A^*,B^*]\bigr),
+\]
+because $\eta_A(B)+\eta_A(B^*)+\eta_B(\widehat A)=[\widehat A,\widehat B]-[A,B]-[A,B^*]-[A^*,B]-[A^*,B^*]$. The right side is nonnegative by Lemma~\ref{lem:adapted}. With $(q_1,q_2,q_3,q_4)=(A,B,A^*,B^*)$ the inequality is~\eqref{eq:QI}.
+\end{proof}
+
+The same identity holds for flags in any $\F_2$-linear abelian category with an additive dimension function, where it is proved in~\cite{N16} by reducing inclusions of subobjects to the pointwise vector-space case; since the results below concern arbitrary quadrangle spaces, they apply there as well. A \emph{flag placement of range $m$} is a placement $x\mapsto F^x$ into the flags of range $m$ on $V$, with $D=d^2$. For flags $d^2(F,G)=0$ only if $F=G$ (Lemma~\ref{lem:adapted}), so the zeros of the kernel of a flag placement are exactly its additive periods.
+
+\begin{remark}[context]\label{rem:Lambda}
+For $m\ge1$ let $\Lambda_m$ be the supremum of $M_3/M_1$ over flag placements of range $m$ of finite-dimensional $\F_2$-vector spaces with $M_1>0$. It is known that $\frac{13}6\le\Lambda_m\le3-\frac2{268m^2}$, and that every placement with a nonzero additive period has $M_3\le\frac{65}{28}M_1$~\cite{N16}. These facts are context only. The results below locate the possible growth of $M_3/M_1$ towards $3$: it requires kernels far from negative type (Theorem~\ref{thm:B1}) and few periods (Theorem~\ref{thm:B2}).
+\end{remark}
+
+\section{Character averages on the rank shells}\label{sec:chars}
+
+Let $\omega=e^{2\pi i/3}$, $\langle Y,z\rangle=\sum_{i,j}Y_{ij}z_{ij}\in\F_3$ and $\chi_Y(z)=\omega^{\langle Y,z\rangle}$. For $1\le j,r\le3$ let $a_{jr}$ be the average of $\operatorname{Re}\chi_Y(z)$ over the shell $\rk z=j$, for any $Y$ with $\rk Y=r$. This does not depend on the choice of $Y$: for $A,B\in\mathrm{GL}_3(\F_3)$ the map $z\mapsto AzB$ permutes each shell, $\langle Y,AzB\rangle=\langle A^{\TT}YB^{\TT},z\rangle$, and $Y\mapsto A^{\TT}YB^{\TT}$ is transitive on the matrices of a given rank.
+
+\begin{lemma}[character table]\label{lem:chartable}
+\[
+ (a_{jr})_{j,r=1}^3=\begin{pmatrix}\frac{95}{338}&\frac7{169}&-\frac1{26}\\[3pt]\frac7{169}&-\frac{23}{2704}&\frac1{208}\\[3pt]-\frac1{26}&\frac1{208}&-\frac1{416}\end{pmatrix}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Row $j=1$.} Each rank-one matrix is $uv^{\TT}$ for exactly two pairs of nonzero vectors, so
+\[
+ 2\sum_{\rk z=1}\chi_Y(z)=\sum_{u,v\ne0}\omega^{u^{\TT}Yv}=\sum_{u\ne0}\bigl(27[Y^{\TT}u=0]-1\bigr)=27(3^{3-r}-1)-26 .
+\]
+Dividing by $2\cdot338=676$ gives $\frac{95}{338}$, $\frac7{169}$ and $-\frac1{26}$ for $r=1,2,3$.
+
+\emph{Symmetry.} Counting $\sum_{\rk Y=r}\sum_{\rk z=j}\chi_Y(z)$ in both orders, and using $\chi_Y(z)=\chi_z(Y)$, gives $a_{jr}=a_{rj}$.
+
+\emph{Subspace sums.} For a subspace $U\subseteq G$, $\sum_{Y\in U}\chi_Y(z)=|U|\,[z\in U^\perp]$. Let $U$ be the matrices supported on the first two rows; it contains $1$ zero matrix, $104$ of rank one and $624$ of rank two. Averaging over the shell $\rk z=j$ gives $1+104a_{j1}+624a_{j2}=729\Pr_j[\text{the first two rows of $z$ vanish}]$, and this probability is $0$ for $j=2,3$. Hence $a_{32}=\frac{3}{624}=\frac1{208}$ and $a_{22}=-\frac{69}{8112}=-\frac{23}{2704}$.
+
+\emph{Row sums.} With $U=G$, $1+\sum_r|\text{shell}_r|\,a_{jr}=0$ for $j\ge1$, which gives $a_{33}=-\frac{27}{11232}=-\frac1{416}$.
+\end{proof}
+
+The script recomputes every entry by brute force over all $3^9$ matrices, with two representatives of each rank, and checks each step of the derivation. Put
+\[
+ \beta_r=13(1-a_{1r})-9(1-a_{3r}):\qquad\beta_1=0,\quad\beta_2=\tfrac{729}{208},\quad\beta_3=\tfrac{1863}{416},
+\]
+so that $0<\beta_2<\beta_3<2\beta_2$.
+
+\begin{lemma}[Fourier form of the shell averages]\label{lem:fourier}
+Let $h\colon G\to\R$ be even with $h(0)=0$. Then there are real numbers $w_Y=w_{-Y}$, namely $w_Y=-\hat h(Y)$ with $\hat h(Y)=3^{-9}\sum_zh(z)\overline{\chi_Y(z)}$, such that
+\begin{equation}\label{eq:F}
+ h(z)=\sum_{Y\ne0}w_Y\bigl(1-\operatorname{Re}\chi_Y(z)\bigr),\qquad M_j=\sum_{Y\ne0}w_Y\bigl(1-a_{j,\rk Y}\bigr),\qquad 13M_1-9M_3=\sum_{Y\ne0}w_Y\beta_{\rk Y}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $h$ is real and even, $\hat h$ is real and even. Fourier inversion gives $h=\sum_Y\hat h(Y)\chi_Y$, and $h(0)=0$ gives $\hat h(0)=-\sum_{Y\ne0}\hat h(Y)$; so $h(z)=\sum_{Y\ne0}\hat h(Y)(\chi_Y(z)-1)$, and taking real parts gives the first formula. Averaging over the shells gives the others.
+\end{proof}
+
+We say that $h$ is \emph{of negative type} if $w_Y\ge0$ for all $Y\ne0$.
+
+\section{Negative type and apartments}\label{sec:negtype}
+
+\begin{theorem}[negative-type ceiling]\label{thm:B1}
+Let $h\colon G\to\R$ be even with $h(0)=0$. If $h$ is of negative type, then
+\[
+ 13M_1-9M_3=\sum_{Y\ne0}w_Y\beta_{\rk Y}\ge0,\qquad\text{that is,}\qquad M_3\le\tfrac{13}9M_1,
+\]
+with equality if and only if $w_Y=0$ for every $Y$ of rank at least two. The bound is attained by a flag placement of range one.
+\end{theorem}
+
+\begin{proof}
+The inequality and the equality case follow from~\eqref{eq:F}, $\beta_1=0$ and $\beta_2,\beta_3>0$. For attainment, let $V$ be one-dimensional and let $F^x$ be the range-one flag with $F^x_1=V$ if $x_{11}=0$ and $F^x_1=0$ otherwise. Then $d^2(F^x,F^y)=1$ if exactly one of $x_{11},y_{11}$ vanishes and $0$ otherwise, so $h(z)=\frac23[z_{11}\ne0]=\frac49\bigl(1-\operatorname{Re}\chi_{E_{11}}(z)\bigr)$, which is of negative type with weight on the rank-one characters $\pm E_{11}$. Of the $338$ rank-one matrices, $162$ have $z_{11}\ne0$, and of the $11232$ invertible ones, $7776$; hence $M_1=\frac{54}{169}$, $M_3=\frac6{13}$ and $M_3/M_1=\frac{13}9$.
+\end{proof}
+
+\begin{proposition}[apartments]\label{prop:apartment}
+Let $V=\bigoplus_{k\in I}V_k$, and let a flag placement of range $m$ be given by score functions $s_x\colon I\to\{0,\dots,m\}$ through $F^x_t=\bigoplus_{k:\,s_x(k)\ge t}V_k$. Then
+\[
+ d^2(F^x,F^y)=\sum_k|V_k|\bigl(s_x(k)-s_y(k)\bigr)^2,
+\]
+and $h$ is of negative type, with $w_Y=2\sum_k|V_k|\,|\widehat{f_k}(Y)|^2$ for $f_k(x)=s_x(k)$. Hence $M_3\le\frac{13}9M_1$ for every such placement, at every range $m$.
+\end{proposition}
+
+\begin{proof}
+A basis of $V$ that is the union of bases of the $V_k$ is adapted to every $F^x$, with score $s_x(k)$ on $V_k$; Lemma~\ref{lem:adapted} gives the formula for $d^2$. For a real function $f$ on $G$, Parseval's identity gives
+\[
+ 3^{-9}\sum_x\bigl(f(x)-f(x+z)\bigr)^2=\sum_Y|\hat f(Y)|^2\,|1-\chi_Y(z)|^2=2\sum_{Y\ne0}|\hat f(Y)|^2\bigl(1-\operatorname{Re}\chi_Y(z)\bigr).
+\]
+Summing over $k$ with weights $|V_k|$ expresses $h$ in the form~\eqref{eq:F} with the stated weights, which are nonnegative and even in $Y$; by uniqueness of Fourier coefficients they are the $w_Y$.
+\end{proof}
+
+In particular every placement whose flags are all split by one common decomposition of $V$, at all levels simultaneously, satisfies the ceiling $\frac{13}9$, whatever the range $m$.
+
+\begin{remark}\label{rem:ranknotneg}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item The rank is not of negative type: $\sum_z\rk(z)\operatorname{Re}\chi_Y(z)=\sum_jj\,|\text{shell}_j|\,a_{j,\rk Y}$ equals $-529$, $38$ and $-16$ for $\rk Y=1,2,3$, so $w_Y<0$ on the rank-two characters for $h=\rk$. By Schoenberg's theorem~\cite{Schoenberg}, the table $\sqrt{\rk(x-y)}$ on $M_3(\F_3)$ is therefore not isometric to a subset of a Hilbert space, in accordance with Proposition~\ref{prop:metrictype}(b).
+\item The placement with ratio $\frac{13}6$ of~\cite{N16} has kernel proportional to the rank of the first two rows, with $M_1=\frac{12}{13}$, $M_2=\frac{22}{13}$ and $M_3=2$ after normalization; by Theorem~\ref{thm:B1} it is not of negative type. Its period space, the matrices with vanishing first two rows, has dimension $3$.
+\item \emph{Quantitative form.} If $M_3=(3-\eps)M_1$ with $\eps<\frac{14}9$, then $13M_1-9M_3=-(14-9\eps)M_1$, so by~\eqref{eq:F} the negative weights satisfy $\sum_{w_Y<0}|w_Y|\beta_{\rk Y}\ge(14-9\eps)M_1$, and they sit on characters of rank two and three. A placement whose ratio approaches $3$ must be far from negative type, and in particular far from every apartment.
+\end{enumerate}
+\end{remark}
+
+\section{Seven periods}\label{sec:periods}
+
+In this section $h\colon G\to[0,\infty)$ is any function satisfying the conclusions of Lemma~\ref{lem:Qrows}, for instance the kernel of a placement into a quadrangle space.
+
+\begin{lemma}[zeros are periods in characteristic three]\label{lem:zeroperiod}
+If $h(p)=0$, then $h(u+p)=h(u)$ for all $u\in G$. Consequently $Z(h)=\{p:h(p)=0\}$ is an $\F_3$-subspace of $G$ and $h$ is $Z(h)$-periodic.
+\end{lemma}
+
+\begin{proof}
+Since $u+2p=u-p$ and $u-2p=u+p$ in characteristic three,
+\[
+ Q_h(u,p)+Q_h(u+p,p)+Q_h(u-p,p)=6h(p)=0 .
+\]
+All three terms are nonnegative, so each vanishes. The first two give $2h(u)=h(u+p)+h(u-p)$ and $2h(u+p)=h(u-p)+h(u)$; subtracting, $3(h(u)-h(u+p))=0$. If $p,p'\in Z(h)$ then $h(p+p')=h(p')=0$ and $h(-p)=h(p)=0$, so $Z(h)$ is a subgroup, hence an $\F_3$-subspace.
+\end{proof}
+
+For flag placements, $Z(h)$ is the set of additive periods together with $0$, so the hypothesis of the period bound of~\cite{N16} is exactly a nontrivial period space.
+
+\begin{lemma}[pencils]\label{lem:pencil}
+Let $B_1,B_2\in G$ be linearly independent and consider the four points $[s:t]\in\mathbb P^1(\F_3)$ of the pencil $sB_1+tB_2$. The number of points of rank one is never three, and if it is two, the other two points have rank exactly two.
+\end{lemma}
+
+\begin{proof}
+Suppose two points have rank one; after a change of coordinates of the pencil they are $B_1=u_1v_1^{\TT}$ and $B_2=u_2v_2^{\TT}$. If $u_1\parallel u_2$ or $v_1\parallel v_2$, then every $sB_1+tB_2$ has rank at most one, and it is nonzero by independence, so all four points have rank one. Otherwise $sB_1+tB_2=[u_1\,u_2]\operatorname{diag}(s,t)[v_1\,v_2]^{\TT}$ has rank two whenever $st\ne0$, which is the case for the two remaining points.
+\end{proof}
+
+\begin{theorem}[seven-period ceiling]\label{thm:B2}
+If $\dim Z(h)\ge7$, then $M_3\le\frac{13}9M_1$. The bound is attained by a flag placement with $\dim Z(h)=8$.
+\end{theorem}
+
+\begin{proof}
+\emph{$\dim Z(h)=9$.} Then $h\equiv0$.
+
+\emph{$\dim Z(h)=8$.} Then $Z(h)=\ker\langle B,\cdot\rangle$ for some $B\ne0$, and by Lemma~\ref{lem:zeroperiod} and evenness $h(z)=g_0[\langle B,z\rangle\ne0]=\frac23g_0\bigl(1-\operatorname{Re}\chi_B(z)\bigr)$ with $g_0\ge0$. This is of negative type, and Theorem~\ref{thm:B1} applies. The placement of Theorem~\ref{thm:B1} attains the bound and has $Z(h)=\{z:z_{11}=0\}$.
+
+\emph{$\dim Z(h)=7$.} Write $Z(h)=\ker\Lambda$ with $\Lambda(z)=(\langle B_1,z\rangle,\langle B_2,z\rangle)$ onto $\F_3^2$, for independent $B_1,B_2$. Then $h=g\circ\Lambda$ with $g\ge0$, $g(0)=0$ and $g$ even, so $g$ is determined by its values $g_0,g_1,g_2,g_3$ on the four lines $\ell_0,\dots,\ell_3$ through the origin of $\F_3^2$. If $\Lambda(u)\in\ell_a\setminus0$ and $\Lambda(v)\in\ell_b\setminus0$ with $a\ne b$, then $\Lambda(u\pm v)$ lie on the remaining two lines $\ell_c,\ell_d$, one on each. Since $\Lambda$ is onto, $Q_h\ge0$ says exactly that $g$ lies in the cone
+\[
+ K=\bigl\{g\ge0:\ g_c+g_d\le2(g_a+g_b)\ \text{for every partition }\{a,b\}\sqcup\{c,d\}=\{0,1,2,3\}\bigr\}.
+\]
+\emph{Fourier formula.} Let $G_\Sigma=g_0+g_1+g_2+g_3$. For $q\in\F_3^2\setminus0$, $\sum_vg(v)\omega^{-q\cdot v}=2g_{q^\perp}-(G_\Sigma-g_{q^\perp})=3g_{q^\perp}-G_\Sigma$, and the value at $q=0$ is $2G_\Sigma$. Fourier inversion and $g(0)=0$ give $g(v)=\frac19\sum_{q\ne0}(G_\Sigma-3g_{q^\perp})(1-\omega^{q\cdot v})$. Pairing $\pm q$ and composing with $\Lambda$, using $q\cdot\Lambda(z)=\langle q_1B_1+q_2B_2,z\rangle$,
+\[
+ M_j=\frac29\sum_{[q]\in\mathbb P^1(\F_3)}\bigl(G_\Sigma-3g_{q^\perp}\bigr)\bigl(1-a_{j,r_q}\bigr),\qquad 13M_1-9M_3=\frac29\sum_{[q]}\bigl(G_\Sigma-3g_{q^\perp}\bigr)\beta_{r_q},
+\]
+where $r_q=\rk(q_1B_1+q_2B_2)$. As $[q]\mapsto q^\perp$ is a bijection from the four points to the four lines, we write $r_\ell$ for $r_q$ with $q^\perp=\ell$; then $13M_1-9M_3=\frac29\Psi(g)$ with $\Psi(g)=\sum_\ell(G_\Sigma-3g_\ell)\beta_{r_\ell}$, a linear function of $g$.
+
+\emph{Ray decomposition.} Let $g\in K$ and suppose, after relabelling, that $g_0=\max_\ell g_\ell$. Put $c=\max(0,g_0-G_\Sigma/3)$, $\mu_0=G_\Sigma/3-g_0+c$ and $\mu_i=G_\Sigma/3-g_i-c$ for $i=1,2,3$. A direct check gives
+\[
+ g=c\,(3,1,1,1)+\sum_{k=0}^3\mu_k(\mathbf 1-e_k).
+\]
+All coefficients are nonnegative: if $c=0$, then $g_i\le g_0\le G_\Sigma/3$; if $c>0$, then $\mu_0=0$, and $\mu_i\ge0$ is equivalent to $g_0+g_i\le2(g_j+g_l)$, $\{i,j,l\}=\{1,2,3\}$, which is a defining inequality of $K$. It therefore suffices to show $\Psi\ge0$ on the rays $\mathbf 1-e_k$ and on the rays $3e_k+\sum_{\ell\ne k}e_\ell$, for every $k$ and every pencil.
+
+\emph{Ray $\mathbf 1-e_k$.} Here $G_\Sigma=3$, and $\Psi=3\beta_{r_k}\ge0$.
+
+\emph{Ray $3e_k+\sum_{\ell\ne k}e_\ell$.} Here $G_\Sigma=6$, and $\Psi=3\bigl(-\beta_{r_k}+\sum_{\ell\ne k}\beta_{r_\ell}\bigr)$. If $r_k=1$, then $\Psi\ge0$. If $r_k\ge2$ and at least two of the other three ranks are at least two, then $\Psi\ge3(2\beta_2-\beta_3)>0$. If $r_k\ge2$ and exactly two of the other ranks equal one, Lemma~\ref{lem:pencil} forces $r_k=2$ and the third rank to be $2$, and $\Psi=3(-\beta_2+\beta_2)=0$. By Lemma~\ref{lem:pencil}, $r_k\ge2$ with all three other ranks equal to one is impossible.
+\end{proof}
+
+\begin{remark}\label{rem:B2}
+Equality $\Psi=0$ occurs on both kinds of rays: on $\mathbf 1-e_k$ when $r_k=1$, and on $3e_k+\sum_{\ell\ne k}e_\ell$ for the rank pattern $(r_k;\text{others})=(2;1,1,2)$; so $\frac{13}9$ is the limit of this certificate. Combined with the period bound $\frac{65}{28}$ of~\cite{N16} and Lemma~\ref{lem:zeroperiod}, placements whose ratio is close to $3$ have $Z(h)=\{0\}$. The script checks Lemma~\ref{lem:zeroperiod} as an identity and by brute force on $\F_3^2$, the pencil lemma on all ordered pairs of independent rank-one matrices, the Fourier formula against direct enumeration on several pencils, the extreme rays of $K$ by enumerating all triples of its ten defining inequalities, and all $440$ combinations of rays and rank patterns.
+\end{remark}
+
+%======================================================================
+\part{Ceilings for metric walk comparison}\label{part:walk}
+%======================================================================
+
+\section{Tensor prices and the exterior cap}\label{sec:extcap}
+
+Let $(Y,d)$ be a metric space. An \emph{array} on $Y$ is a tensor on a finite subset of $Y$ in the sense of Definition~\ref{def:identity}, with the points of $Y$ as sites; arrays on different subsets are multiplied by the tensor product, grouping legs at common points, and \emph{local images} are defined as there. For distinct $u,w\in Y$, the one-bit wire $\omega_{uw}$ is the array of Definition~\ref{def:identity}.
+
+\begin{definition}[tensor prices]\label{def:price}
+A \emph{tensor price} on $Y$ is a function $P$ from nonzero arrays on $Y$ to $[0,\infty)$ such that
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=*,nosep]
+\item $P(T\otimes T')=P(T)+P(T')$;
+\item $P(\rho(T))\le P(T)$ for every local image $\rho$ with $\rho(T)\ne0$;
+\item $P(\omega_{uw})\le d(u,w)$ for all distinct $u,w\in Y$.
+\end{enumerate}
+\end{definition}
+
+Tables in $\cH$ and their midpoint completions are the intended examples of the metric $d$; the results of this part, however, hold for every metric space. For points $x_1,\dots,x_k$ of $Y$ put
+\[
+ J_Y(x)=\inf_{z\in Y}\sum_{i=1}^kd(z,x_i),\qquad v(x)=\inf_{z\in Y}\frac1k\sum_{i=1}^kd(z,x_i)^2 .
+\]
+
+\begin{theorem}[exterior cap]\label{thm:extcap}
+Let $P$ be a tensor price on $Y$ and let $T$ be a nonzero array with one binary leg at each of the points $x_1,\dots,x_k$ of $Y$ \textup{(}repetitions allowed\textup{)}. Then $P(T)\le\sum_id(z,x_i)$ for every $z\in Y$, and hence
+\[
+ P(T)\le J_Y(x)\le k\sqrt{v(x)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $T_z$ be the same array with all its legs at the single point $z$, and let $W_i$ be the one-bit wire with legs at $z$ and $x_i$ (if $x_i=z$, let $W_i$ be the $2\times2$ identity array at $z$, which is a local image of the empty array). Contracting, at the point $z$, the $i$-th leg of $T_z$ with the $z$-leg of $W_i$ for every $i$ is a linear map at $z$, hence a local image, and it maps $T_z\otimes W_1\otimes\dots\otimes W_k$ to $T\ne0$. By (P1)--(P3),
+\[
+ P(T)\le P(T_z)+\sum_iP(W_i)\le P(T_z)+\sum_id(z,x_i).
+\]
+$T_z$ is the image of the empty array $\mathbf 1$ (the scalar $1$) under a linear map at $z$, so $P(T_z)\le P(\mathbf 1)$, and $P(\mathbf 1)=P(\mathbf 1\otimes\mathbf 1)=2P(\mathbf 1)$ forces $P(\mathbf 1)=0$. Taking the infimum over $z$ gives $J_Y$, and the Cauchy--Schwarz inequality $\sum_id(z,x_i)\le\sqrt{k\sum_id(z,x_i)^2}$ gives the last bound.
+\end{proof}
+
+\begin{corollary}[problem independence]\label{cor:progind}
+For fixed leg positions $x_1,\dots,x_k$, every lower bound on $P(T)$ that is valid for all tensor prices on $Y$ is at most $J_Y(x)$, whatever the nonzero array $T$. In a lower-bound architecture in which a computational problem enters only through such a lower bound for one exterior array per row, the choice of problem, including multi-scale, multi-shift or algebraic variants of it, cannot raise this input beyond $J_Y$ of its leg sites.
+\end{corollary}
+
+\section{Poincar\'e and Markov-type ceilings}\label{sec:walk}
+
+Let $K$ be a symmetric stochastic matrix on a set $V$ of $M$ points, with the uniform law. For a metric space $Y$ and a map $f\colon V\to Y$ put
+\[
+ V(f)=\E_{i,j}\,d(f_i,f_j)^2,\qquad v(f)=\inf_{z\in Y}\E_i\,d(z,f_i)^2,\qquad E_K(f)=\E_i\sum_jK_{ij}\,d(f_i,f_j)^2,
+\]
+with $i,j$ independent and uniform. $K$ has \emph{scalar Poincar\'e constant} $C$ if $\Var(g)\le C\,E_K(g)$ for every $g\colon V\to\R$.
+
+\begin{lemma}\label{lem:vV}
+$v(f)\le V(f)$ in every metric space.
+\end{lemma}
+
+\begin{proof}
+For each $j$, taking $z=f_j$ gives $v(f)\le\E_i\,d(f_i,f_j)^2$; average over $j$.
+\end{proof}
+
+\begin{theorem}[quadratic Poincar\'e ceiling]\label{thm:B}
+Let $K$ have scalar Poincar\'e constant $C$ and put $T=\lceil4C\ln(2M)\rceil$. Then for every metric space $Y$ and every $f\colon V\to Y$,
+\[
+ v(f)\le V(f)\le T^2E_K(f).
+\]
+\end{theorem}
+
+\begin{proof}
+We may assume $M\ge2$. \emph{Spectral gap.} Let $Q=\frac12(I+K)$; since the diagonal contributes nothing, $E_Q=\frac12E_K$. With the counting inner product, $\sum_{i,j}K_{ij}(g_i-g_j)^2=2\langle g,(I-K)g\rangle$, so $E_K(g)=\frac2M\langle g,(I-K)g\rangle$, and $\Var(g)=\frac1M\langle g,g\rangle$ for $g\perp\mathbf 1$. The Poincar\'e inequality therefore says that every eigenvalue of $K$ on $\mathbf 1^\perp$ is at most $1-\frac1{2C}$. The eigenvalues of $K$ are at least $-1$, so every eigenvalue of $Q$ on $\mathbf 1^\perp$ lies in $[0,b]$ with $b=1-\frac1{4C}$.
+
+\emph{Pointwise mixing} (compare~\cite[Chapter~12]{LPW}). Let $\varphi_1=M^{-1/2}\mathbf 1,\varphi_2,\dots,\varphi_M$ be an orthonormal eigenbasis of $Q$, with eigenvalues $1=b_1,b_2,\dots$. Then $Q^T(i,j)=\frac1M+\sum_{k\ge2}b_k^T\varphi_k(i)\varphi_k(j)$, and by the Cauchy--Schwarz inequality and $\sum_k\varphi_k(i)^2=1$, $|Q^T(i,j)-\frac1M|\le b^T\le e^{-T/(4C)}\le\frac1{2M}$. Hence $Q^T(i,j)\ge\frac1{2M}$ for all $i,j$.
+
+\emph{Comparison.} Let $X_0,X_1,\dots$ be the lazy chain with transition matrix $Q$ and $X_0$ uniform; it is stationary. By the previous step, $\E\,d(f(X_0),f(X_T))^2=\frac1M\sum_{i,j}Q^T(i,j)d(f_i,f_j)^2\ge\frac12V(f)$.
+
+\emph{Path bound.} By the triangle inequality and the Cauchy--Schwarz inequality along the path, $d(f(X_0),f(X_T))^2\le T\sum_{t<T}d(f(X_t),f(X_{t+1}))^2$. By stationarity each step has the law of $(X_0,X_1)$, so $\E\,d(f(X_0),f(X_T))^2\le T^2E_Q(f)=\frac{T^2}2E_K(f)$. Combining the two bounds gives $V\le T^2E_K$, and Lemma~\ref{lem:vV} gives the bound for $v$.
+\end{proof}
+
+\begin{definition}[Markov type 2~\cite{Ball}]\label{def:mt2}
+A metric space $Y$ has \emph{Markov type $2$ with constant $K_2$} if for every stationary reversible Markov chain $(Z_t)_{t\ge0}$ on a finite set, every map $f$ from that set to $Y$ and every $t\ge1$,
+\[
+ \E\,d(f(Z_t),f(Z_0))^2\le K_2^2\,t\,\E\,d(f(Z_1),f(Z_0))^2 .
+\]
+A class of metric spaces has \emph{uniform Markov type $2$} if one constant $K_2$ serves for all of its members.
+\end{definition}
+
+\begin{theorem}[Markov-type ceiling]\label{thm:D}
+Let $K$ have scalar Poincar\'e constant $C$ and put $T=\lceil4C\ln(2M)\rceil$. If $Y$ has Markov type $2$ with constant $K_2$, then for every $f\colon V\to Y$,
+\[
+ v(f)\le V(f)\le K_2^2\,T\,E_K(f).
+\]
+\end{theorem}
+
+\begin{proof}
+Repeat the proof of Theorem~\ref{thm:B}, replacing the path bound by Markov type $2$ for the stationary reversible chain $(X_t)$: $\E\,d(f(X_0),f(X_T))^2\le K_2^2\,T\,E_Q(f)=\frac12K_2^2\,T\,E_K(f)$. Together with the comparison step this gives $V\le K_2^2TE_K$.
+\end{proof}
+
+\begin{example}\label{ex:cube}
+For the walk on the $3$-cube $\{0,1\}^3$ moving to a uniform neighbour, $M=8$, the characters are eigenvectors with eigenvalues $1-\frac23|S|$, and the scalar Poincar\'e constant is $C=\frac34$. Then $T=\lceil3\ln16\rceil=9$, since $\frac83<\ln16<\frac{111}{40}$, and $(\frac23)^9\le\frac1{16}$. In fact $Q^7\ge\frac1{16}$ entrywise, so $V\le49E_K$; the identity map into the cube with the Hamming metric has $V=3$ and $E_K=1$. The script verifies these statements exactly, together with $V\le49E_K$ for all $3^8$ maps to $\{0,1,2\}\subset\R$ and all $4^8$ maps into a star with three leaves.
+\end{example}
+
+\subsection{Consequences for walk-comparison lower bounds}
+
+Theorems~\ref{thm:B} and~\ref{thm:D} concern only the walk and the target space. We now formalize the way in which they limit circuit lower bounds obtained by comparing walks in metric spaces.
+
+\begin{definition}[walk-comparison schemes]\label{def:scheme}
+Fix a sequence of Boolean functions $f_N$ on $N$ inputs, a class $\mathcal Y$ of metric spaces (the \emph{test spaces}; in the intended application complete CAT(0) spaces carrying tensor prices, as in Section~\ref{sec:extcap}), and constants $\Theta\ge1$, $c_0\ge1$, $c_1,c_2\ge0$ and $C_*>0$. A \emph{walk-comparison scheme} assigns to every circuit $\Gamma$ with $s$ gates computing $f_N$ a symmetric stochastic matrix $H_\Gamma$ (the \emph{edge-site walk}) on a set of $M_\Gamma\le c_0(s+N)$ sites attached to the wires and inputs of $\Gamma$, with scalar Poincar\'e constant at most $C_*$, such that the \emph{comparison inequality}
+\begin{equation}\label{eq:comparison}
+ \sqrt{v(x)}\le a(s)\sqrt{E_{H_\Gamma}(x)},\qquad a(s)=3\Theta\frac sN+c_1\sqrt{\frac sN}+c_2,
+\end{equation}
+holds for every map $x$ of the sites into every test space. For a symmetric stochastic matrix $H$, a placement $x$ of its sites into a test space \emph{excludes size $s$} for $H$ if $v(x)>a(s)^2E_H(x)$.
+\end{definition}
+
+A lower-bound argument based on a scheme shows that no circuit with $s$ gates computes $f_N$ by exhibiting a placement that excludes size $s$ for the walk of such a circuit. An argument that uses only the properties of $H_\Gamma$ listed in Definition~\ref{def:scheme}, and not the existence of $\Gamma$, exhibits excluding placements for walks having these properties; the following corollaries limit all such placements.
+
+\begin{remark}[edge-site walks]\label{rem:edgesite}
+In the architecture that motivates Definition~\ref{def:scheme}, $H_\Gamma$ is the \emph{edge-site walk} of $\Gamma$, which we describe only to fix ideas. The circuit is first normalized to at most $s+1$ gates, and sites are attached to its wires and inputs, at most $\frac32(1+\frac{64}A)\bigl(2(s+1)+2+2N\bigr)$ of them for a resolution parameter $A>0$, which is at most $6(1+\frac{64}A)(s+N)$ when $s+N\ge2$; so one may take $c_0=6(1+\frac{64}A)$. The walk is an average of four permutation matrices of the sites with weights $\frac14$, so its branch entropy is $2$ (Remark~\ref{rem:orders}), and its scalar Poincar\'e constant is bounded by an absolute constant. The comparison inequality~\eqref{eq:comparison} is obtained there from lower bounds on the tensor prices of exterior arrays determined by $f_N$, accumulated gate by gate along the walk, with a constant $\Theta$ that the parameters can bring arbitrarily close to $1$; by Corollary~\ref{cor:progind} such lower bounds can never exceed $J_Y$ of the leg sites. This description is quoted and is not used in any proof: Corollaries~\ref{cor:cap} and~\ref{cor:mt2fail} below concern every symmetric stochastic matrix with the properties listed in Definition~\ref{def:scheme}, and so they apply to edge-site walks whatever the details of their construction.
+\end{remark}
+
+\begin{corollary}[ceilings for walk comparison]\label{cor:cap}
+Let $H$ be a symmetric stochastic matrix on $M\le c_0(s+N)$ sites with scalar Poincar\'e constant at most $C_*$, let $x$ be a placement of its sites into a metric space $Y$ that excludes size $s$ for $H$, and put $T=\lceil4C_*\ln(2c_0(s+N))\rceil$. Then
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $s<\frac{N}{3\Theta}\,T$;
+\item if $Y$ has Markov type $2$ with constant $K_2$, then $s<\frac{N}{3\Theta}\,K_2\sqrt T$.
+\end{enumerate}
+Consequently, for $s\le N^2$, excluding placements exist only when $s=O(N\log N)$, and, if the test spaces have uniform Markov type $2$, only when $s=O(N\sqrt{\log N})$; the implied constants depend only on $\Theta$, $c_0$, $C_*$ and $K_2$. In this sense metric walk-comparison lower bounds are capped at $O(N\log N)$, and at $O(N\sqrt{\log N})$ under uniform Markov type $2$.
+\end{corollary}
+
+\begin{proof}
+Excluding size $s$ means $v(x)>a(s)^2E_H(x)\ge(3\Theta s/N)^2E_H(x)$; in particular $v(x)>0$, so $E_H(x)>0$ by Theorem~\ref{thm:B}. Since $M\le c_0(s+N)$, Theorem~\ref{thm:B} gives $v(x)\le T^2E_H(x)$, so $3\Theta s/N<T$; Theorem~\ref{thm:D} gives $v(x)\le K_2^2TE_H(x)$, so $3\Theta s/N<K_2\sqrt T$. For $s\le N^2$ we have $T\le\lceil4C_*\ln(4c_0N^2)\rceil=O(\log N)$, which gives both orders.
+\end{proof}
+
+\begin{corollary}[improvements require failure of Markov type $2$]\label{cor:mt2fail}
+Let $r>0$ and $c>0$. Suppose that for infinitely many $N$ there are a walk $H_N$ as in Corollary~\textup{\ref{cor:cap}} and a placement into a test space $Y_N$ that excludes a size $s_N$ with $cN\sqrt{\log_2N}\,(\log_2\log_2N)^r\le s_N\le N^2$. Put $T_N=\lceil4C_*\ln(2c_0(s_N+N))\rceil=O(\log N)$. Then for these $N$ the space $Y_N$ violates the Markov-type-$2$ inequality for the stationary lazy chain of $H_N$ at time $T_N$, for every constant $K_2<\frac{3\Theta s_N}{N\sqrt{T_N}}$, a threshold of order at least $(\log\log N)^r$. In particular the test spaces do not have uniform Markov type $2$, and the failure is quantitative, by a factor tending to infinity at time scale $\Theta(\log N)$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:cap}(b), $Y_N$ has no Markov-type-$2$ constant $K_2$ with $s_N\ge\frac N{3\Theta}K_2\sqrt{T_N}$, and the proof of Theorem~\ref{thm:D} shows which instance of the inequality fails. The threshold is at least $3\Theta c\sqrt{\log_2N}(\log_2\log_2N)^r/\sqrt{T_N}$, and $T_N=O(\log N)$.
+\end{proof}
+
+Thus any argument that improves walk-comparison lower bounds beyond the order $N\sqrt{\log N}$ by a factor $(\log\log N)^r$, by exhibiting excluding placements, must establish a quantitative failure of uniform Markov type $2$ for its test spaces.
+
+\begin{remark}[status of Markov type $2$]\label{rem:mt2status}
+Markov type $2$ holds for Hilbert spaces~\cite{Ball}; for Banach spaces whose modulus of smoothness has power type $2$, for trees, for Gromov-hyperbolic groups and for simply connected Riemannian manifolds of pinched negative curvature~\cite{NPSS}; and for Alexandrov spaces of nonnegative curvature~\cite{Ohta}, which are in general not CAT(0). To the author's knowledge, whether all CAT(0) spaces have Markov type $2$ with a uniform constant is open. In particular, trees, the tripod included, do have Markov type $2$, so they cannot supply the failure required by Corollary~\ref{cor:mt2fail}. None of these facts is used in any proof.
+\end{remark}
+
+\begin{remark}[orders of magnitude]\label{rem:orders}
+By~\eqref{eq:comparison}, a placement with $v\ge c\,(\log_2M)E_H$ excludes sizes up to order $N\sqrt{c\log N}$. If $c$ is expressed through the branch entropy $a$ of the walk as $c=1/(4a)$, as in entropy-based placement arguments, then for an average of four permutation matrices with weights $\frac14$ one has $a=\sum_{v=1}^4\frac14\log_24=2$ and $c=\frac18$. Theorem~\ref{thm:D} shows that under uniform Markov type $2$ no placement whatsoever beats $v\le K_2^2\lceil4C\ln(2M)\rceil E_H$, so the order $N\sqrt{\log N}$ cannot be improved within a scheme; and Theorem~\ref{thm:B} shows that without Markov type $2$ the ratio $v/E_H$ is still $O((\log M)^2)$, which corresponds to the order $N\log N$.
+\end{remark}
+
+\section{Prefix codes and center-admitting relaxations}\label{sec:prefix}
+
+\begin{theorem}[prefix-code neutrality]\label{thm:E}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Kraft floor.} Let $\ell_1,\dots,\ell_t$ be the lengths of a binary prefix-free code, $t\ge2$. Then $\frac1t\sum_j\ell_j\ge\log_2t$, and for every real $0\le y\le\log_2t$,
+\[
+ \frac1t\sum_{j=1}^t\sqrt{\ell_j}\ \ge\ (1-2^{-y})\sqrt{\log_2t-y}.
+\]
+With $y=\log_2\log_2t$ \textup{(}$t\ge4$\textup{)} the right side is $(1-o(1))\sqrt{\log_2t}$.
+\item \emph{Elias-$\delta$ ceiling.} The Elias-$\delta$ code~\cite{Elias} is prefix-free on the positive integers, and with $N_j=\lfloor\log_2j\rfloor$ its codeword for $j$ has length
+\[
+ \ell_\delta(j)=N_j+2\lfloor\log_2(N_j+1)\rfloor+1\le\log_2j+2\log_2(\log_2j+1)+1 .
+\]
+Hence $\sqrt{\ell_\delta(j)}\le\sqrt{\log_2t}\,\bigl(1+O(\frac{\log\log t}{\log t})\bigr)$ for all $j\le t$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Kraft's inequality $\sum_j2^{-\ell_j}\le1$ holds for prefix-free codes because the sets of infinite binary sequences beginning with the different codewords are disjoint and have measures $2^{-\ell_j}$. Since $2^{-x}$ is convex, Jensen's inequality gives $2^{-\frac1t\sum_j\ell_j}\le\frac1t\sum_j2^{-\ell_j}\le\frac1t$. Put $\lambda=\log_2t-y$. Each codeword of length $\ell_j<\lambda$ uses more than $2^{-\lambda}$ of the Kraft budget, so fewer than $2^\lambda=t2^{-y}$ codewords are that short; the others contribute at least $\sqrt\lambda$ each.
+
+(2) The Elias-$\gamma$ codeword of $m\ge1$ is $\lfloor\log_2m\rfloor$ zeros followed by the binary expansion of $m$; it is prefix-free, because a run of $z$ zeros announces $z+1$ further bits. The Elias-$\delta$ codeword of $j$ is the $\gamma$-codeword of $N_j+1$ followed by the $N_j$ bits of $j$ after its leading one; the $\gamma$ part announces the length of the rest, so the code is prefix-free, and its length is as stated. The inequality uses $N_j\le\log_2j$.
+\end{proof}
+
+Every functional of the kind considered here prices a selection among $t$ options through a code length $\ell$ that enters linearly or under a square root. By Theorem~\ref{thm:E}, replacing fixed-length indices by self-delimiting variable-length headers changes such functionals only by a factor $1+o(1)$; a menu over $S$ scales adds $\log_2S$ bits additively. No step of this kind creates a multiplicative factor $(\log\log)^r$.
+
+\begin{definition}[label relaxations]\label{def:relax}
+Consider $n$ pairs of data variables, hence $2n$ data variables, and a retention law under which each pair is retained with marginal probability $p$; for each outcome a reduced circuit computes the restricted function on the retained variables. A \emph{label placement} puts every gate of every reduced circuit at a point of a finite label set containing one \emph{terminal} per data variable; local copying and computation are free, and every bit sent between two distinct labels $i\ne j$ is a \emph{wire} on $\{i,j\}$. Each label $i$ carries prefix lengths $\ell_{ij}\in\{0,1,2,\dots\}\cup\{\infty\}$ for $j\ne i$, fixed across outcomes, with $\sum_j2^{-\ell_{ij}}\le1$ (where $2^{-\infty}=0$); wires on $\{i,j\}$ are allowed only if $\ell_{ij}$ and $\ell_{ji}$ are finite. A wire on $\{i,j\}$ costs $\sqrt{k_e}$ with $k_e=1+\frac12(\ell_{ij}+\ell_{ji})$, and the cost of the placement is $Z=\E\sum_{\text{wires}}\sqrt{k_e}$, the expectation being over the retention law.
+\end{definition}
+
+\begin{theorem}[tightness of center-admitting relaxations]\label{thm:F}
+For every family of reduced circuits and every retention law with marginal $p$ there is a label placement with
+\[
+ Z\le2pn\sqrt{1+\lceil\log_2(2n)\rceil/2}\le\sqrt2\,pn\sqrt{\log_2n+4}.
+\]
+Consequently a lower bound $Z\ge c\,pn\sqrt{\log n}$ in this relaxation is tight up to a constant factor, and no argument that only bounds $Z$ from below can yield an additional factor $(\log\log n)^r$.
+\end{theorem}
+
+\begin{proof}
+Use one extra label $c$, the \emph{center}, and put every gate of every reduced circuit at $c$. Each retained data variable sends its bit once from its terminal to $c$. Put $\ell_{t,c}=0$ and $\ell_{t,j}=\infty$ for $j\ne c$, for every terminal $t$ (its only neighbour is $c$, and $2^0=1$), and $\ell_{c,t}=\lceil\log_2(2n)\rceil$ for all $2n$ terminals (Kraft holds since $2n\cdot2^{-\lceil\log_2(2n)\rceil}\le1$). Every wire has $k_e=1+\lceil\log_2(2n)\rceil/2$, and the expected number of wires is two per retained pair, $2pn$. Finally $\lceil\log_2(2n)\rceil\le\log_2n+2$.
+\end{proof}
+
+\begin{remark}[amortization]\label{rem:amort}
+Tensor prices are additive, $P(T^{\otimes B})=B\,P(T)$, so a price lower bound for one instance is identical to its amortized version; and Theorems~\ref{thm:extcap} and~\ref{thm:F} show that any model admitting a center is capped at the order $\sqrt{\log}$ per transmitted bit. A genuinely single-instance effect requires a model in which the center is unavailable, such as a fixed bounded-degree graph; Part~\ref{part:min} studies the thinning estimate that such a model would need.
+\end{remark}
+
+%======================================================================
+\part{Minimum-size circuits under paired restrictions}\label{part:min}
+%======================================================================
+
+\section{Minimum size \texorpdfstring{$n-1$}{n-1} characterizes read-once formulas}\label{sec:G}
+
+A \emph{circuit} over the full binary basis~\cite{Wegener} has $n$ input nodes and $s$ gates; each gate computes an arbitrary function $\{0,1\}^2\to\{0,1\}$ of two predecessors, counted with multiplicity (a gate may read the same node twice), and one gate is the output. Its size is $s$. A \emph{read-once formula} is a circuit whose underlying graph is a tree with the output gate as root, in which every input is used exactly once.
+
+\begin{theorem}\label{thm:G}
+Let $f$ depend on all $n\ge2$ of its variables, and let $\Gamma$ be a circuit for $f$ with $s$ gates. Then $s\ge n-1$. If $s=n-1$, then every input and every non-output gate has fan-out exactly one, the output gate has fan-out zero, and $\Gamma$ is a read-once formula. Conversely, every read-once formula on $n$ leaves has exactly $n-1$ gates.
+\end{theorem}
+
+\begin{proof}
+Call a node \emph{live} if it has a directed path to the output, and let $s'\le s$ be the number of live gates. Every input is live, because $f$ depends on it. The live gates receive exactly $2s'$ in-edges. Every live node other than the output, namely the $n$ inputs and $s'-1$ gates, has at least one out-edge into a live gate, the first edge of its path to the output. Hence $2s'\ge n+s'-1$ and $s\ge s'\ge n-1$. If $s=n-1$, all these inequalities are equalities: there are no dead gates, every input and every non-output gate has exactly one out-edge, and the output has none. A directed acyclic graph with a single sink in which every other node has out-degree one is a tree directed towards the sink, and each input is a leaf used once. A binary tree with $n$ leaves has $n-1$ internal nodes.
+\end{proof}
+
+The script confirms Theorem~\ref{thm:G} exhaustively for all circuits with $2$ gates on $3$ inputs and $3$ gates on $4$ inputs: the circuits whose output depends on all inputs number $1200$ and $18000$, and all of them are read-once.
+
+\section{Locally checked systems and split wires}\label{sec:systems}
+
+Fix $D\ge1$ and variables $z_{2i-1}=x_i$, $z_{2i}=y_i$ for $1\le i\le D$. The \emph{paired parity function} is
+\[
+ \PAR_D(x,y)=1\iff\bigoplus_{i=1}^D(x_i\oplus y_i)=0 .
+\]
+It depends on all $2D$ variables, so by Theorem~\ref{thm:G} its minimum circuits have exactly $2D-1$ gates and are exactly its read-once formulas.
+
+\begin{definition}[paired restrictions and sampling]\label{def:restriction}
+A \emph{paired restriction} $\omega$ consists of a retained set $R\subseteq[D]$ and constants $a_i\in\{0,1\}$ for $i\notin R$, setting $x_i=y_i=a_i$; the two bits of a retained pair remain separate free variables. Its \emph{restricted cube} is $Q_\omega=\{z:x_i=y_i=a_i\ \text{for } i\notin R\}$ and its \emph{surviving diagonal} is $\Delta_\omega=\{z\in Q_\omega:x_i=y_i\ \text{for } i\in R\}$. Under the \emph{independent law} each $i$ lies in $R$ independently with probability $p$, and the constants are arbitrary. The \emph{sampling law} $\mu_\omega$ is uniform on $\Delta_\omega$.
+\end{definition}
+
+Let $F$ be a read-once formula on these variables computing $g$. Its graph $G(F)$ has one site per variable, one site per gate and an output site $\mathsf{out}$; its edges, the \emph{wires}, are the input wires, the wires between gates, and the wire from the root gate to $\mathsf{out}$. $G(F)$ is a tree with $q=4D-1$ edges and maximum degree three. For a wire $e$ let $\lv(e)$ be the set of variables below $e$ (for an input wire, its own variable). A wire is \emph{split} for $\omega$ if $\lv(e)$ contains exactly one bit of some retained pair.
+
+\begin{definition}[locally checked systems]\label{def:system}
+An \emph{admissible system} for $\omega$ lives on a subgraph $G'\subseteq G(F)$ (edges may be deleted). Each edge $e$ of $G'$ has a finite alphabet $\Sigma_e$ and a predicted symbol $\sigma_e\in\Sigma_e$. Each site has a set of legal \emph{records}; a record consists of the site's variable bit if it is an input site, a label in $\Sigma_e$ for each incident edge $e$ of $G'$, and a private choice from a finite set. A \emph{witness} for $z\in Q_\omega$ is a legal record at every site such that the input sites carry the bits of $z$ and both ends of every edge of $G'$ carry the same label. The system is \emph{sound} if every $z\in Q_\omega$ with a witness has $g(z)=1$ (the \emph{unit mask}), and \emph{complete on samples} if every $z\in\Delta_\omega$ has a witness. A selection rule fixes a witness $W(z)$ for each $z\in\Delta_\omega$. The cost is
+\[
+ K_\omega=\E_{z\sim\mu_\omega}\#\{e\in G':W(z)_e\ne\sigma_e\},
+\]
+minimized over systems and selection rules, and $K=\E_\omega K_\omega$.
+\end{definition}
+
+This model allows arbitrary alphabets, deviation from arbitrary predicted symbols, deletions, arbitrary local tests and witnesses chosen separately for each sample. It makes sense, with the same words, on the graph of any circuit with fan-out expanded into binary copies, and we use it in this generality in Proposition~\ref{prop:J2}. All lower bounds below hold in this generality, while all upper bounds use only the alphabets $\{*\}$ and $\{*,1\}$ with $\sigma_e=*$. A \emph{thinning estimate} with constant $C$ for a class of circuits asserts $K\le C(pD+p^2s)\log_2(2/p)$ for every circuit of size $s$ in the class.
+
+\begin{lemma}[cut lemma]\label{lem:cut}
+Let $e$ be an edge of $G(F)$ separating its sites into parts $A$ and $B$, and regard an edge deleted from $G'$ as present with a single fixed label. If $z,z'\in Q_\omega$ have witnesses $W,W'$ of the same admissible system with $W_e=W'_e$, then the hybrid $h$, equal to $z$ on the input sites in $A$ and to $z'$ on those in $B$, has a witness.
+\end{lemma}
+
+\begin{proof}
+Use $W$ on $A$ and $W'$ on $B$. All records are legal and the input bits are those of $h$. Edges inside $A$ or inside $B$ agree because $W$ and $W'$ are witnesses, and $e$ agrees by hypothesis; there is no other edge between $A$ and $B$, because $G(F)$ is a tree. Finally $h\in Q_\omega$, because $Q_\omega$ is a product of sets of values of single variables.
+\end{proof}
+
+\begin{theorem}[optimal cost is half the split wires]\label{thm:H0}
+Let $F$ be a minimum circuit for $\PAR_D$. For every paired restriction $\omega$,
+\[
+ \min K_\omega=\tfrac12\,\#\{\text{wires of $F$ split for }\omega\}.
+\]
+Hence the optimal cost of a minimum circuit for $\PAR_D$ depends only on its shape and on $R$.
+\end{theorem}
+
+\begin{proof}
+If $R=\emptyset$, then $Q_\omega=\Delta_\omega$ is a single point, which is accepted, the empty system costs $0$, and no wire is split. Let $R\ne\emptyset$; by Theorem~\ref{thm:G}, $F$ is a read-once formula.
+
+\emph{Every gate of $F$ is of XOR type}, $g(u,v)=u\oplus v\oplus c$. Every gate depends on both inputs, since otherwise the variables of one subtree would not affect the output. A function of two variables that depends on both is of XOR type or of AND type, meaning that some value of one input forces the output. If a gate computed an AND-type function of its subformulas $\varphi,\psi$, which have disjoint nonempty sets of variables, fix the variables of $\varphi$ so that $\varphi$ takes the forcing value; then the output of $F$ no longer depends on the variables of $\psi$, because $F$ is read-once. But every variable flips $\PAR_D$ under every partial assignment.
+
+\emph{Wire values.} By induction, the wire $e$ carries $\kappa_e(z)=\bigoplus_{v\in\lv(e)}z_v\oplus c_e$ for a constant $c_e$. On $\Delta_\omega$, a pair with both bits in $\lv(e)$ contributes $x_i\oplus y_i=0$, a fixed pair with one bit in $\lv(e)$ contributes the constant $a_i$, and a retained pair with one bit in $\lv(e)$ contributes $x_i$. Under $\mu_\omega$ the bits $(x_i)_{i\in R}$ are independent and uniform. Hence $\kappa_e$ is uniform on $\Delta_\omega$ if $e$ is split and constant there otherwise.
+
+\emph{Lower bound.} Let $e$ be split and $S=\{z\in\Delta_\omega:W(z)_e=\sigma_e\}$. For $z,z'\in S$, Lemma~\ref{lem:cut} with $A$ the sites below $e$ shows that the hybrid $h$, equal to $z$ on $\lv(e)$ and to $z'$ elsewhere, has a witness, so it is accepted by soundness: $\bigoplus_{\lv(e)}z\oplus\bigoplus_{\text{outside}}z'=0$. As $z'\in\Delta_\omega$ is accepted, also $\bigoplus_{\lv(e)}z'\oplus\bigoplus_{\text{outside}}z'=0$. So $\kappa_e(z)=\kappa_e(z')$: $\kappa_e$ is constant on $S$, and $\mu_\omega(S)\le\frac12$. Thus $e$ deviates with probability at least $\frac12$. A split wire cannot be deleted, because the same argument with $S=\Delta_\omega$ would make $\kappa_e$ constant on $\Delta_\omega$.
+
+\emph{Upper bound.} If $\kappa_e$ is constant on $\Delta_\omega$, with value $b_e$, give $e$ the alphabet $\{*\}$, read as $b_e$; otherwise give it $\{*,1\}$, read as $0,1$, with $\sigma_e=*$. Input sites check that their label decodes to their bit, gate sites check their gate equation on decoded labels, and $\mathsf{out}$ checks that the decoded output is $1$. If $z\in Q_\omega$ has a witness, forward induction from the leaves shows that decoded values are true values, so $g(z)=1$: the system is sound. Labelling every wire by its true value witnesses every $z\in\Delta_\omega$. Deviations occur exactly on split wires carrying the value $1$, each with probability $\frac12$.
+\end{proof}
+
+\section{Shape-blindness of minimum-size circuits}\label{sec:H}
+
+The \emph{chains} for $\PAR_D$ with input order $(u_1,\dots,u_{2D})$ are $c_1=u_1$, $c_j=c_{j-1}\oplus u_j$ for $2\le j\le2D-1$, with output $\neg(c_{2D-1}\oplus u_{2D})$; the \emph{backbone} wire $e_j$ carries $c_j$, and $e_1$ is the input wire of $u_1$.
+\begin{itemize}[nosep]
+\item The \emph{bank chain} $\BCh_D$ has the order $(x_1,\dots,x_D,y_1,\dots,y_D)$.
+\item The \emph{interleaved chain} $\Ch_D$ has the order $(x_1,y_1,x_2,y_2,\dots,x_D,y_D)$.
+\item A \emph{sibling-paired formula} is a read-once formula for $\PAR_D$ in which $x_i$ and $y_i$ are sibling leaves for every $i$; for $D$ a power of two, the \emph{balanced formula} $\Bal_D$ is the complete binary tree on $z_1,\dots,z_{2D}$ in this order, with XOR gates and an XNOR gate at the root.
+\end{itemize}
+All of them have $2D-1$ gates and are minimum circuits for $\PAR_D$. For $R\ne\emptyset$ write $i_{\min}=\min R$ and $i_{\max}=\max R$.
+
+\begin{theorem}[shape-blindness]\label{thm:H}
+Under the unit mask, the independent law and the sampling law $\mu_\omega$, the optimal costs are as follows.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Bank chain.} For $R\ne\emptyset$, $K_\omega(\BCh_D)=|R|+\frac12(D+i_{\max}-i_{\min})-\frac12[1\in R]$. Hence
+\[
+ K(\BCh_D)=pD-\frac p2+\frac D2\bigl(1-(1-p)^D\bigr)+\frac12\sum_{t=1}^{D-1}\bigl(1-(1-p)^t\bigr)\bigl(1-(1-p)^{D-t}\bigr),
+\]
+and
+\[
+ D+\tfrac12-\tfrac3{2p}\ \le\ K(\BCh_D)\ \le\ (1+p)D .
+\]
+\item \emph{Interleaved chain.} $K_\omega(\Ch_D)=\frac12(3|R|-[1\in R])$, hence $K(\Ch_D)=\frac12(3pD-p)$.
+\item \emph{Sibling-paired formulas.} $K_\omega=|R|$, hence $K=pD$; in particular $K(\Bal_D)=pD$.
+\item \emph{Separation.} The ratio $K(\BCh_D)/K(\Bal_D)$ lies in $\bigl[\frac1p-\frac3{2p^2D},\,1+\frac1p\bigr]$, and it is at least $\frac1{2p}$ once $pD\ge3$.
+\item \emph{Against the thinning estimate.} Let $p\le\frac12$, $s=2D-1$ and $pD\ge3$. Then $C(pD+p^2s)\log_2(2/p)<2CpD\log_2(2/p)$ and $K(\BCh_D)\ge\frac D2$, so the bank chain exceeds the thinning estimate with constant $C$ by a factor at least $\frac1{4Cp\log_2(2/p)}$, which tends to infinity as $p\to0$. The interleaved chain and the sibling-paired formulas satisfy $K\le\frac32pD$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:H0} it suffices to count split wires. The root wire has all variables below it and is never split.
+
+(1) The input wires of the $2|R|$ retained bits are split. For $2\le j\le D$, $\lv(e_j)=\{x_1,\dots,x_j\}$ is split if and only if $j\ge i_{\min}$, which gives $D-\max(2,i_{\min})+1=D-i_{\min}+1-[1\in R]$ wires. For $D+1\le j\le2D-1$, $\lv(e_j)=\{x_1,\dots,x_D,y_1,\dots,y_{j-D}\}$ splits exactly the retained pairs $i>j-D$, so it is split if and only if $j\le D+i_{\max}-1$, which gives $i_{\max}-1$ wires. The wire $e_1$ is the input wire of $x_1$, already counted. The total is $2|R|+D+i_{\max}-i_{\min}-[1\in R]$; halve it. For the expectation use $\E|R|=pD$, $\Pr[1\in R]=p$, $\Pr[R\ne\emptyset]=1-(1-p)^D$, and
+\[
+ (i_{\max}-i_{\min})\mathbf 1_{R\ne\emptyset}=\#\{1\le t\le D-1:\ R\cap[1,t]\ne\emptyset\ne R\cap[t+1,D]\},
+\]
+together with independence. For the lower bound, $(1-\alpha)(1-\beta)\ge1-\alpha-\beta$ and $\sum_{t\ge1}(1-p)^t=(1-p)/p$ show that the sum is at least $D-1-2(1-p)/p=D+1-\frac2p$. Bernoulli's inequality gives $(1-p)^{-D}\ge(1+p)^D\ge1+pD$, so $D(1-p)^D\le\frac D{1+pD}<\frac1p$. Hence
+\[
+ K\ge pD-\tfrac p2+\tfrac D2-\tfrac1{2p}+\tfrac12\bigl(D+1-\tfrac2p\bigr)=D+\tfrac12-\tfrac3{2p}+p\bigl(D-\tfrac12\bigr)\ge D+\tfrac12-\tfrac3{2p}.
+\]
+For the upper bound, $i_{\max}-i_{\min}\le D-1$ gives $K_\omega\le|R|+D-\frac12$, so $K\le pD+D$.
+
+(2) The $2|R|$ retained input wires are split. For even $j$, $\lv(e_j)$ is a union of whole pairs. For odd $j=2m-1\ge3$, $\lv(e_j)$ consists of the pairs $1,\dots,m-1$ and $x_m$, so it is split if and only if $m\in R$; this gives $|R|-[1\in R]$ more wires.
+
+(3) Every wire other than an input wire has a union of whole pairs below it, so only the $2|R|$ retained input wires are split.
+
+(4) Divide the bounds of (1) by $K(\Bal_D)=pD$. If $pD\ge3$, then $\frac3{2p^2D}\le\frac1{2p}$.
+
+(5) $p^2s<2p^2D\le pD$ for $p\le\frac12$. If $pD\ge3$, then $\frac3{2p}\le\frac D2$, so $K(\BCh_D)\ge\frac D2$; divide by $2CpD\log_2(2/p)$. Parts (2) and (3) give $K\le\frac32pD$ for the other shapes.
+\end{proof}
+
+Theorem~\ref{thm:H} shows that size-minimality cannot be the property that makes a thinning estimate true: two minimum circuits for the same function, $\BCh_D$ and $\Bal_D$, differ by a factor $\Theta(1/p)$ in their \emph{optimal} costs. The cost comes from the order of the variables and not from the length of the chain, since the interleaved chain is as long as the bank chain; each wire that separates the two bits of a retained pair costs exactly $\frac12$. The theorem concerns the circuit's own graph, with deletions allowed and no new connections. If an arbitrary bounded-degree graph could replace the circuit's graph, the graph of $\Bal_D$ would serve every circuit for $\PAR_D$ with $K=pD$; and if bypasses are priced by endpoint codes as in Definition~\ref{def:relax}, the center of Theorem~\ref{thm:F} gives $Z\le2pD\sqrt{1+\lceil\log_2(2D)\rceil/2}$ for every circuit, whatever its shape.
+
+\subsection{Sampling on the accepted set}
+
+Suppose instead that $\mu_\omega$ is uniform on $\Acc_\omega=Q_\omega\cap\PAR_D^{-1}(1)$ and that completeness is required on $\Acc_\omega$. For predicates whose restricted accepted set is the surviving diagonal the two laws coincide; for parity they differ. Call a wire \emph{straddled} for $\omega$ if both $\lv(e)$ and its complement contain a free variable.
+
+\begin{theorem}\label{thm:H0prime}
+Under the law uniform on $\Acc_\omega$, every minimum circuit $F$ for $\PAR_D$ and every $\omega$ satisfy $\min K_\omega=\frac12\#\{\text{wires of $F$ straddled for }\omega\}$.
+\end{theorem}
+
+\begin{proof}
+Repeat the proof of Theorem~\ref{thm:H0} with $\Delta_\omega$ replaced by $\Acc_\omega$. If $\lv(e)$ contains no free variable, $\kappa_e$ is constant on $Q_\omega$. If its complement contains none, $\kappa_e$ is the total parity plus a constant, hence constant on $\Acc_\omega$. Otherwise the involution that flips one free variable in $\lv(e)$ and one outside preserves $\Acc_\omega$ and flips $\kappa_e$, so $\kappa_e$ is balanced on $\Acc_\omega$. In the lower bound, $z'\in\Acc_\omega$ gives the same identity as before.
+\end{proof}
+
+On the bank chain, split and straddled wires coincide, so its optimal cost is the same under both laws; for the other shapes the second law is more expensive.
+
+\begin{theorem}\label{thm:Hprime}
+Under the law uniform on $\Acc_\omega$ and independent retention:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $K_\omega(\Ch_D)=\frac12\bigl(2(i_{\max}-i_{\min})+1\bigr)+|R|-\frac12[1\in R]$ for $R\ne\emptyset$, and
+\[
+ K(\Ch_D)\ge\sum_{t=1}^{D-1}\bigl(1-(1-p)^t\bigr)\bigl(1-(1-p)^{D-t}\bigr)+\tfrac12\bigl(1-(1-p)^D\bigr)\ge D-1-\frac{2(1-p)}p .
+\]
+\item $K(\Bal_D)\le\frac12pD\bigl(\log_2(2/p)+4\bigr)$. If moreover $p\le\frac12$ and $pD\ge2$, then
+\[
+ K(\Bal_D)\ge\tfrac5{32}pD\log_2(2/p).
+\]
+\item Consequently, if $p\le\frac12$ and $pD\ge2$, then
+\[
+ \frac{D-1-2/p}{\frac12pD\bigl(\log_2(2/p)+4\bigr)}\ \le\ \frac{K(\Ch_D)}{K(\Bal_D)}\ \le\ \frac{64}{5p\log_2(2/p)},
+\]
+which is $\Theta\bigl(1/(p\log(2/p))\bigr)$ when $1/p=o(D)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:H0prime} it suffices to count straddled wires.
+
+(1) The free positions are $2i-1,2i$ for $i\in R$, so the backbone wire $e_j$ is straddled if and only if $2i_{\min}-1\le j\le2i_{\max}-1$, which gives $2(i_{\max}-i_{\min})+1$ wires. Each of the $2|R|$ retained input wires is straddled, because its partner is free and outside. The two families share only $e_1$, which is straddled if and only if $1\in R$. Take expectations as in Theorem~\ref{thm:H}(1), dropping the nonnegative contribution $pD-\frac p2$.
+
+(2) The root wire is never straddled, and every straddled wire has a free variable below it. The $2|R|$ free input wires contribute $2pD$ in expectation. A node at height $\ell$ ($1\le\ell\le h-1$, $h=\log_2(2D)$) has $2^{\ell-1}$ whole pairs below it and contains a free variable with probability $1-(1-p)^{2^{\ell-1}}\le\min(1,p2^{\ell-1})$; there are $2D/2^\ell$ such nodes, so level $\ell$ contributes at most $\min(2D/2^\ell,pD)$. With $\ell_0=\lfloor\log_2(2/p)\rfloor$, the levels $\ell\le\ell_0$ contribute at most $pD\log_2(2/p)$, and the levels $\ell>\ell_0$ at most $2D/2^{\ell_0}<2pD$ because $2^{\ell_0}>1/p$. Halving gives the upper bound. For the lower bound, consider a level $\ell$ whose nodes cover $m=2^{\ell-1}\le1/p$ pairs; since $pD\ge2$, also $m\le D/2$ and $\ell\le h-1$. Such a node is straddled with probability $(1-(1-p)^m)(1-(1-p)^{D-m})$. Bonferroni's inequality gives $1-(1-p)^m\ge mp-\binom m2p^2\ge\frac{mp}2$, and $1-(1-p)^{D-m}\ge1-e^{-pD/2}\ge1-e^{-1}\ge\frac58$. There are $D/m$ such nodes, so the level contributes at least $\frac5{16}pD$, and there are $\lfloor\log_2(2/p)\rfloor$ such levels. Hence the expected number of straddled wires is at least $2pD+\frac5{16}pD\lfloor\log_2(2/p)\rfloor\ge\frac5{16}pD\log_2(2/p)$; halve it.
+
+(3) Combine (1), (2), and $K_\omega(\Ch_D)\le\frac12(4D-1)$, which holds because $\Ch_D$ has $4D-1$ wires.
+\end{proof}
+
+\section{Dense XOR-fed AND gates survive in minimum circuits}\label{sec:I}
+
+Fix integers $a,w\ge1$ and put $D=2aw$. Split the pairs into consecutive blocks $B_1,B_1',\dots,B_a,B_a'$ of $w$ pairs each, let $\Pi_j=\bigoplus_{i\in B_j}(x_i\oplus y_i)$, define $\Pi_j'$ likewise, and put
+\[
+ F_{a,w}=\bigoplus_{j=1}^a\bigl(\Pi_j\wedge\Pi_j'\bigr).
+\]
+
+\begin{theorem}\label{thm:I}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $F_{a,w}$ depends on all $2D$ variables. The read-once formula that computes each $\Pi_j$ and $\Pi_j'$ by XOR gates, combines them by $a$ AND gates and joins these by $a-1$ XOR gates has $2a(2w-1)+a+(a-1)=2D-1$ gates and is a minimum circuit; the AND gates below are its gates.
+\item Under a paired restriction, the $j$-th AND gate computes a non-constant function if and only if $B_j\cap R\ne\emptyset\ne B_j'\cap R$, and then it is a product of two nonzero linear forms in disjoint sets of free variables. Under the independent law the expected number of surviving AND gates is $a\bigl(1-(1-p)^w\bigr)^2$.
+\item Let $w=\lceil\kappa/p\rceil$ with $\kappa\ge1$. Then the expected number of surviving AND gates exceeds $\frac{25}{64}a$, and it exceeds $p^2s$, $s=2D-1$, by a factor at least $\frac{25}{256p(\kappa+p)}$, which is at least $\frac{25}{384p}$ for $\kappa=1$ and $p\le\frac12$. Each survivor is fed by two XOR encoders on $2|B_j\cap R|$ and $2|B_j'\cap R|$ free variables, of mean $2pw\ge2\kappa$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For a variable in $B_j$, set $\Pi_j'=1$ using one variable of $B_j'$ and set all other variables to $0$; then $F_{a,w}=\Pi_j$, which flips with that variable. Variables in $B_j'$ are symmetric. The gate count is direct, and Theorem~\ref{thm:G} applies.
+
+(2) Fixed pairs have $x_i\oplus y_i=0$, so $\Pi_j|_\omega$ is the zero function if $B_j\cap R=\emptyset$ and a nonzero linear form in the free variables of $B_j$ otherwise; a product of nonzero linear forms in disjoint variables is not constant. The two events are independent, each of probability $1-(1-p)^w$.
+
+(3) $(1-p)^w\le e^{-pw}\le e^{-1}<\frac38$ because $e>\frac83$, so the expectation exceeds $\frac{25}{64}a$. Further $a=D/(2w)\ge pD/(2(\kappa+p))$ and $p^2s<2p^2D$, so the ratio is at least $\frac{25}{64}\cdot\frac{pD}{2(\kappa+p)}\cdot\frac1{2p^2D}=\frac{25}{256p(\kappa+p)}$.
+\end{proof}
+
+Thus minimality does not remove dense XOR-fed AND gates: the number surviving a $p$-restriction can exceed $p^2s$ by a factor $\Theta(1/p)$, so no proof of a thinning estimate can rest on the claim that surviving nonlinear gates number $O(p^2s)$. Pinning each surviving AND gate by one affine constraint costs degree at least $\frac{25}{64}a=\Theta(pD/\kappa)$.
+
+\section{The exact scope of shape-blindness}\label{sec:J}
+
+A \emph{mask} for $\omega$ is a polynomial $A_\omega$ over $\F_2$ in the free variables, equal to $1$ on every sampled point; with a mask, soundness is required only on the support $\{z\in Q_\omega:A_\omega(z)=1\}$. The unit mask is $A_\omega\equiv1$, and masks are intended to be cheap, of expected degree $o(pD)$.
+
+\begin{proposition}[degree-one masks trivialize parity]\label{prop:J1}
+For $\PAR_D$ and every $\omega$, the mask $A_\omega=1\oplus\bigoplus_{v\text{ free}}z_v$ has degree one, equals the indicator of $\Acc_\omega$ on $Q_\omega$, and is $1$ on $\Delta_\omega\subseteq\Acc_\omega$. The trivial system, with all labels equal to $\sigma_e$ and all records legal, is complete and is sound on the support of $A_\omega$, so it has $K=0$.
+\end{proposition}
+
+\begin{proof}
+On $Q_\omega$ the fixed pairs contribute $a_i\oplus a_i=0$ to the total parity, so $\PAR_D=1\oplus\bigoplus_{v\text{ free}}z_v=A_\omega$ there.
+\end{proof}
+
+So once masks are admitted, parity is not a counterexample to a thinning estimate; a mask-robust counterexample needs a predicate whose restricted accepted set has large $\F_2$-degree. A natural candidate is
+\[
+ g_w=\bigwedge_{j=1}^{D/w}\bigl[\Pi_{B_j}=0\bigr],\qquad\Pi_B=\bigoplus_{i\in B}(x_i\oplus y_i),
+\]
+where $B_1,\dots,B_{D/w}$ are consecutive blocks of $w=\lceil\kappa/p\rceil$ pairs and $w$ divides $D$. Inside each block use a bank-ordered chain (the $x$'s of the block, then its $y$'s, XOR gates and an XNOR gate on top, which outputs $[\Pi_{B_j}=0]$), and join the $D/w$ block outputs by a chain of AND gates. This read-once formula has $(D/w)(2w-1)+(D/w-1)=2D-1$ gates; $g_w$ depends on all $2D$ variables, so the formula is a minimum circuit by Theorem~\ref{thm:G}.
+
+\begin{proposition}[the block candidate]\label{prop:Jblock}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item The indicator of the restricted accepted set of $g_w$ is $\prod_{j:\,B_j\cap R\ne\emptyset}\bigl(1\oplus\Pi_{B_j}|_\omega\bigr)$, of degree $\#\{j:B_j\cap R\ne\emptyset\}$, whose expectation lies between $(1-e^{-\kappa})D/w$ and $D/w$, where $\frac{pD}{\kappa+p}\le\frac Dw\le\frac{pD}\kappa$.
+\item Under the unit mask and the sampling law $\mu_\omega$, the optimal $K_\omega$ of the formula above is $\frac12\#\{\text{split wires}\}$, and
+\[
+ K>D\Bigl(1-\frac3{2pw}\Bigr)\ge D\Bigl(1-\frac3{2\kappa}\Bigr),
+\]
+which is at least $D/4$ for $\kappa\ge2$.
+\end{enumerate}
+Whether masks of expected degree $o(pD)$ can reduce the cost of this formula to $O(pD\log(2/p))$ is open.
+\end{proposition}
+
+\begin{proof}
+(1) Fixed pairs contribute $0$ to every $\Pi_{B_j}$, so the factors with $B_j\cap R=\emptyset$ equal $1$; the remaining factors are affine functions with nonzero linear parts in disjoint sets of variables, so the degree of their product is their number. A block meets $R$ with probability $1-(1-p)^w\in[1-e^{-\kappa},1]$, and $\kappa/p\le w\le(\kappa+p)/p$.
+
+(2) We follow the proof of Theorem~\ref{thm:H0}. Inside a block chain a wire carries the parity of the variables below it plus a constant, and the block outputs and the wires of the AND chain have whole pairs below them, so they are not split and are constant, equal to $1$, on $\Delta_\omega$. For a split wire $e$ inside the block $B_j$, the hybrid of two points $z,z'$ of $\Delta_\omega$ across $e$ takes all other blocks from $z'$, where every block parity vanishes, so it is accepted if and only if $\Pi_{B_j}$ vanishes on it, that is, if and only if the parities of $\lv(e)$ under $z$ and $z'$ agree; the lower bound follows as before. The decoding system of Theorem~\ref{thm:H0} is sound for any gate types, by the same forward induction. Each block contributes as a bank chain on $w$ pairs, whose expected number of split wires $\Sigma_w$ satisfies $\Sigma_w>2w-\frac3p$ by the computation of Theorem~\ref{thm:H}(1) with the nonnegative term $p(2w-1)+1$ dropped. Hence $K=\frac Dw\cdot\frac{\Sigma_w}2>D(1-\frac3{2pw})$, and $pw\ge\kappa$.
+\end{proof}
+
+\begin{proposition}[all-or-nothing laws]\label{prop:J2}
+Consider any circuit whose graph has $q$ edge slots, with $\Delta_\omega$ contained in the accepted set for every $\omega$, and the retention law that retains all pairs with probability $p$ and none otherwise; it has marginal $p$. Then $\E K\le pq$. Hence the thinning estimate with constant $C$ holds for this law whenever $q\le C(D+ps)\log_2(2/p)$, in particular for every circuit with $q=O(s+D)$ and $s=O(D\log_2(2/p))$.
+\end{proposition}
+
+\begin{proof}
+When all pairs are retained, the full evaluation transcript (every wire labelled by its value, every gate checking its equation, the output checking the value $1$) is an admissible system with $K_\omega\le q$. When none is retained, $Q_\omega$ is a single accepted point and the empty system is sound, with $K_\omega=0$.
+\end{proof}
+
+Consequently no circuit of linear size, minimum or not, refutes a thinning estimate in which the retention law may be chosen; a counterexample robust to the law needs size $s\gtrsim D\log_2(2/p)$ together with a certificate of exact minimality at that size. The exact minima we know of are of read-once type, as in Theorem~\ref{thm:G}, or come from exhaustive searches over few variables.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Summation charge on $T_8$.} Decide whether the homogeneous inequality on $V_8$ implies the log-sum test on $T_8$ with some charge $C<2\sqrt2-2$. By Corollary~\ref{cor:bottleneck} a positive answer proves $T_8\notin\cH$, and $T_8\in\cH$ excludes it.
+\item \emph{Arrays outside rectangles.} Find an identity on $V_8$ crossing the log-sum test at the copying charge that is not a rectangle cascade; Theorem~\ref{thm:cascade} and Corollary~\ref{cor:absorb} exclude all cascades.
+\item \emph{Center-aware single networks.} On $T_9$, find a single network of price strictly below $\PB$; routing meets $\PB$ exactly and the cut relaxation allows $64B$ (Theorem~\ref{thm:nine}).
+\item \emph{Flag ratios.} Find a flag placement with $M_3/M_1>\frac{13}6$, or prove $3-\Lambda_m=\Omega(\ln m/m^2)$. By Remark~\ref{rem:ranknotneg} any placement with ratio near $3$ is far from negative type.
+\item \emph{Markov type $2$ of CAT(0) spaces.} Decide whether complete CAT(0) spaces have uniform Markov type $2$. By Corollary~\ref{cor:mt2fail}, improving walk-comparison lower bounds beyond $N\sqrt{\log N}$ requires a negative answer, quantitatively at time scale $\Theta(\log N)$.
+\item \emph{Masks.} Decide whether masks of expected degree $o(pD)$ reduce the cost of the block candidate of Proposition~\ref{prop:Jblock} to $O(pD\log(2/p))$.
+\end{enumerate}
+
+\appendix
+
+\section{The verification script}\label{app:verify}
+
+The script \texttt{verify.py} accompanies this paper. It uses only the Python standard library and exact arithmetic: integers, rationals (\texttt{fractions.Fraction}), and pairs of rationals representing $a+b\sqrt2\in\Q(\sqrt2)$ with an exact sign test. Before any check runs it parses its own source and stops if it finds a floating-point or complex literal, a division or power operator, a call or attribute that could produce a floating-point value, an import outside a short allow-list, or a slash character anywhere in its text. Run as
+\begin{center}
+\texttt{python3 -B -W error verify.py}
+\end{center}
+it performs $623{,}130$ exact checks in a few seconds and exits with status $0$. Table~\ref{tab:verify} lists its sections. The script checks finite instances, constants and identities; every theorem is proved in the text.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lp{0.62\textwidth}r@{}}
+\toprule
+Section & Content and results & Checks\\
+\midrule
+\texttt{[wire-8]} & The $28$ difference ranks of Proposition~\ref{prop:F9}; the hypermetric and Schoenberg sums, the star model and the robust bounds of Proposition~\ref{prop:metrictype}; the CN algebra of Theorem~\ref{thm:center}. & $112$\\
+\texttt{[wire-9]} & Theorem~\ref{thm:nine}: dual weights and loads, primal feasibility on all $512$ subsets of $V_9$, routing price, minimum spanning trees, an exact dynamic program over all copying plans on every subset of $V_9$, the increments of the hand proof, the sub-configuration of Remark~\ref{rem:subconfig}, and Table~\ref{tab:caps}. & $1{,}240$\\
+\texttt{[cascade]} & Lemma~\ref{lem:plucker}; Lemma~\ref{lem:block} against full flattening ranks for all splits with $n\le3$; Lemma~\ref{lem:ranksum} for all splits with $n\le4$; Remark~\ref{rem:ranks}; Corollary~\ref{cor:savings} for $n\le64$; the constants of Theorem~\ref{thm:cascade} and Proposition~\ref{prop:sharp}. & $67{,}369$\\
+\texttt{[bootstrap]} & The discriminants of Theorem~\ref{thm:boot} and Remark~\ref{rem:boot}, and $780$ exact spot checks of both entropy bounds. & $1{,}539$\\
+\texttt{[quadrangle]} & Proposition~\ref{prop:flagquad} on all quadruples of the $12$ flags of range two of $\F_2^2$ and of the $16$ flags of range one of $\F_2^3$, with the identity and its correction terms in the latter case. & $217{,}774$\\
+\texttt{[characters]} & Shell sizes and Lemma~\ref{lem:chartable}, by brute force and step by step. & $62$\\
+\texttt{[negtype]} & Theorem~\ref{thm:B1}, its equality case and example, and Remark~\ref{rem:ranknotneg}. & $21$\\
+\texttt{[periods]} & Lemmas~\ref{lem:zeroperiod} and~\ref{lem:pencil}, the Fourier formula, the extreme rays and all $440$ ray and pattern cases of Theorem~\ref{thm:B2}. & $114{,}139$\\
+\texttt{[poincare]} & Example~\ref{ex:cube}. & $78{,}772$\\
+\texttt{[constants]} & The branch entropy of Remark~\ref{rem:orders}. & $1$\\
+\texttt{[prefix]} & Theorem~\ref{thm:E}: Elias-$\delta$ on $1,\dots,4096$, and the Kraft floor on all short length vectors. & $8{,}967$\\
+\texttt{[center]} & Theorem~\ref{thm:F} for $n\le4096$. & $12{,}288$\\
+\texttt{[read-once]} & Theorem~\ref{thm:G} for all circuits with $2$ gates on $3$ inputs and $3$ gates on $4$ inputs. & $19{,}202$\\
+\texttt{[shape]} & Theorems~\ref{thm:H0}, \ref{thm:H}, \ref{thm:H0prime} and~\ref{thm:Hprime}: decoding systems, per-wire facts and exact expectations on small cases, and the steps of the hand bounds. & $78{,}310$\\
+\texttt{[dense-and]} & Theorem~\ref{thm:I}: survival probabilities and the ratio bound. & $302$\\
+\texttt{[scope]} & Propositions~\ref{prop:J1}, \ref{prop:Jblock} and~\ref{prop:J2} on small cases. & $23{,}032$\\
+\midrule
+ & Total & $623{,}130$\\
+\bottomrule
+\end{tabular}
+\caption{Sections of the verification script.}\label{tab:verify}
+\end{table}
+
+\section*{Acknowledgments and Provenance}
+\addcontentsline{toc}{section}{Acknowledgments and Provenance}
+
+This monograph is the outcome of a collaborative discovery, formalisation and verification workflow between the author and several AI models, whose contributions are recorded here.
+
+\textbf{Claude Opus 5.5} discovered and proved, and verified exactly with zero floating-point arithmetic, the main results of this paper: the forced-center and branching theorem for $T_8$ and $T_9$, the rank-sum lemma $r_1+r_2\ge\Sigma(n)$ and the sharp rectangle-cascade barrier $C^*=2\sqrt2-2$, the $\frac{13}9$ negative-type and seven-period ceilings, the Poincar\'e and CAT(0) Markov-type-$2$ ceilings, and the shape-blindness and dense-XOR AND-survival theorems for minimum-size circuits.
+
+\textbf{GPT-6.3-Astra} contributed the upstream frameworks on which several sections build: the parity-cancelling rectangle networks on $\Kff$, the sequential copying selector, the quadrangle flag framework, and the paired-restriction survivor inequality.
+
+\textbf{Gemini 4 Neon} contributed architectural synthesis and cross-verification.
+
+All theorems, lemmas, propositions and corollaries are proved in the text, except the clearly labelled imported statements listed in Section~\ref{sec:imports}; the cited results are classical or come from the two earlier monographs~\cite{N16,N18}. Every finite computation used in the proofs is reproduced by the accompanying standard-library script \texttt{verify.py}, which performs all arithmetic exactly and audits its own source for floating-point operations before running. The author is responsible for the final text.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ball}
+K.~Ball,
+Markov chains, Riesz transforms and Lipschitz maps,
+\emph{Geom. Funct. Anal.} \textbf{2} (1992), 137--172.
+
+\bibitem{BH}
+M.~R.~Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature},
+Grundlehren der mathematischen Wissenschaften 319, Springer, Berlin, 1999.
+
+\bibitem{BT}
+F.~Bruhat and J.~Tits,
+Groupes r\'eductifs sur un corps local,
+\emph{Inst. Hautes \'Etudes Sci. Publ. Math.} \textbf{41} (1972), 5--251.
+
+\bibitem{CoverThomas}
+T.~M.~Cover and J.~A.~Thomas,
+\emph{Elements of Information Theory}, 2nd ed.,
+Wiley-Interscience, Hoboken, NJ, 2006.
+
+\bibitem{DezaLaurent}
+M.~M.~Deza and M.~Laurent,
+\emph{Geometry of Cuts and Metrics},
+Algorithms and Combinatorics 15, Springer, Berlin, 1997.
+
+\bibitem{Elias}
+P.~Elias,
+Universal codeword sets and representations of the integers,
+\emph{IEEE Trans. Inform. Theory} \textbf{21} (1975), 194--203.
+
+\bibitem{LPW}
+D.~A.~Levin, Y.~Peres and E.~L.~Wilmer,
+\emph{Markov Chains and Mixing Times},
+American Mathematical Society, Providence, RI, 2009.
+
+\bibitem{N16}
+G.~Naik,
+Abelian-category functor dimensions, irrational extreme Sylvester ranks on $\mathcal T_3$, and universal $O(m^{-2})$ flag rigidity on $M_3(\F_3)$,
+manuscript, December 2026.
+
+\bibitem{N18}
+G.~Naik,
+Nonlinear parity-cancelling wire networks on $K_{4,4}$, coupled Pl\"ucker word-space lower bounds, ternary cut-slack gaps, and quadratic syzygy barriers,
+manuscript, December 2026.
+
+\bibitem{NPSS}
+A.~Naor, Y.~Peres, O.~Schramm and S.~Sheffield,
+Markov chains in smooth Banach spaces and Gromov-hyperbolic metric spaces,
+\emph{Duke Math. J.} \textbf{134} (2006), 165--197.
+
+\bibitem{Ohta}
+S.~Ohta,
+Markov type of Alexandrov spaces of non-negative curvature,
+\emph{Mathematika} \textbf{55} (2009), 177--189.
+
+\bibitem{Schoenberg}
+I.~J.~Schoenberg,
+Metric spaces and positive definite functions,
+\emph{Trans. Amer. Math. Soc.} \textbf{44} (1938), 522--536.
+
+\bibitem{Wegener}
+I.~Wegener,
+\emph{The Complexity of Boolean Functions},
+Wiley--Teubner Series in Computer Science, Wiley, Chichester, 1987.
+
+\end{thebibliography}
+
+\end{document}
