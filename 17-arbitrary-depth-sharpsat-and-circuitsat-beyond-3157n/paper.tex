@@ -1,0 +1,1198 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\CSAT}{\mbox{\textup{CircuitSAT}}}
+\newcommand{\SSAT}{\mbox{\textup{\#SAT}}}
+\newcommand{\fo}{\operatorname{fo}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eqdef}{\coloneqq}
+\newcommand{\Ostar}{O^{*}}
+
+\title{Arbitrary-Depth Polynomial-Space Exact \SSAT{} up to $1.406678995\,n$ Nonaffine Gates and Full-$B_2$ \CSAT{} Past $3.103\,n$ and $3.157\,n$}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove two families of results on exact exponential algorithms for Boolean circuits.
+
+\emph{Counting with unrestricted affine structure.} For every acyclic Boolean circuit with $n$ inputs, description size $s$, $M$ nonaffine gates of fan-in two and an \emph{unlimited} number of $\mathrm{XOR}$/$\mathrm{XNOR}$ and other affine gates, of \emph{arbitrary depth} and with arbitrary sharing, the number of satisfying assignments can be computed deterministically in time $2^{\min(n,bM)}\poly(s+n)$ and polynomial space. Here $b=2a/(1+a)$, $a=\log_2\rho$ and $\rho^3=\rho^2+1$, and $1/b>1.406678995$. Thus exact deterministic polynomial-space counting beats exhaustive search whenever $M<1.406678995\,n$, with no bound on the AND-depth. Under an additional, explicitly stated suffix-rank hypothesis the same holds up to $M\le1.445\,n$.
+
+\emph{Satisfiability of full-binary-basis circuits.} For every constant $c<1291/416\approx3.10337$ there is a deterministic polynomial-time compiler that maps each $n$-input circuit over the full binary basis $B_2$ with at most $cn$ gates to an equisatisfiable circuit of polynomial size with at most $\lfloor(1-\varepsilon_c)n\rfloor$ inputs, $\varepsilon_c>0$; in particular satisfiability is decidable deterministically in polynomial space and time $2^{(1-\varepsilon_c)n}\poly(n)$. For \emph{decision} alone, combining the branching algorithm with the counter at the root raises the threshold to every $c<52534693789/16640000000\approx3.15713$.
+
+The branching analysis uses the potential $H=s+eX-aL$ with exact prices $(D,A,E,T)=(361,251,55,1236)$, a three-outcome parity move followed by up to seven protected parity queries, and an exact tilted measure with rational base $R=1+1/P$. All proofs are given in full. Every numerical claim is checked by an accompanying exact, float-free verification script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{Two problems.}
+Let $C$ be a Boolean circuit with $n$ inputs. \CSAT{} asks whether $C$ has a satisfying assignment, and \SSAT{} asks for their number. For circuits of polynomial size no algorithm substantially faster than $2^n$ is expected, but for circuits of \emph{linear} size, or circuits with few \emph{nonlinear} gates, savings are possible. Such savings are closely tied to gate elimination, the method behind every explicit lower bound for unrestricted circuits~\cite{Blu84,FGHK16,LY22}, and to Williams' algorithmic method~\cite{Wil13}.
+
+\paragraph{Counting parameterized by nonaffine gates.}
+Write $M$ for the number of nonaffine fan-in-two gates of a circuit that may contain any number of affine gates. Guessing one operand of every nonaffine gate gives a $2^M\poly$ algorithm~\cite{ST13}. When every nonaffine gate reads only affine functions of the inputs (AND-depth one), the output is a quadratic polynomial over $\F_2$ and its zeros can be counted in polynomial time~\cite{EK90}. For larger AND-depth, earlier polynomial-space exact counters needed the AND-depth to be bounded, or to grow at most like $O(\log\log M)$. Our first theorem removes every depth hypothesis.
+
+\begin{theorem}[Arbitrary-depth exact counting; Theorem~\ref{thm:count}]\label{thm:intro-count}
+Let $\rho>1$ be the real root of $X^3=X^2+1$, $a=\log_2\rho$ and $b=2a/(1+a)$. Every acyclic circuit with $n$ inputs, description size $s$, $M$ nonaffine gates of fan-in two, and any number of affine gates (of any depth, fan-in and sharing) can have its satisfying assignments counted exactly by a deterministic algorithm in time $2^{\min(n,bM)}\poly(s+n)$ and space $\poly(s+n)$. Moreover
+\[
+\frac{710894243492}{10^{12}}<b<\frac{710894243493}{10^{12}},\qquad \frac{1406678995}{10^{9}}<\frac1b<\frac{1406678996}{10^{9}} .
+\]
+\end{theorem}
+
+The algorithm combines an exact Walsh expansion of every nonaffine gate, a deterministic \emph{mask} on the input cube chosen by conditional expectations, and a backward affine partition of the frequency cube whose size is governed by $\rho^{-1}+\rho^{-3}=1$. The nonaffine gates may be nested to any depth; the only structural fact used is that the product normal form is triangular.
+
+\begin{theorem}[Conditional sharpening; Theorem~\ref{thm:suffix}]\label{thm:intro-suffix}
+Let $b_1=346009/500000$, $k=\lceil b_1M\rceil$ and $m=M-k$, and let $R$ be the rank of the demand matrix of the last $m$ nonaffine gates (Definition~\ref{def:suffixrank}). If $m=0$ or $R\ge\frac{99}{100}m$, then exact counting takes deterministic time $2^{\min(n,b_1M)}\poly(s+n)$ and polynomial space. In particular the hypothesis implies an exponential saving whenever $M\le1.445\,n$.
+\end{theorem}
+
+The rank hypothesis is a genuine extra assumption; we make no unconditional claim beyond $1.406678995\,n$.
+
+\paragraph{Satisfiability over the full binary basis.}
+For circuits over $B_2$ (all sixteen fan-in-two gates, unbounded fan-out) of size $s=cn$, Nurk~\cite{Nur09} and Savinov~\cite{Sav14} beat $2^n$ for $c<2.4643$ and $c<2.5663$, Chen and Kabanets~\cite{CK16} count for $c<2.5$, and Golovnev, Kulikov, Smal and Tamaki~\cite{GKST18} count for circuits of size at most $(3-\epsilon)n$ in time $(2-\delta(\epsilon))^n$, i.e.\ for every constant $c<3$. An earlier measure-and-conquer analysis by the author reached the decision threshold $73/24$. We prove:
+
+\begin{theorem}[Fixed-wire compiler; Theorem~\ref{thm:compiler}]\label{thm:intro-compiler}
+For every constant $c<1291/416\approx3.10337$ there are $\varepsilon_c>0$ and a deterministic polynomial-time algorithm that maps every $n$-input $B_2$-circuit of size at most $cn$ to an equisatisfiable circuit of polynomial size with at most $\lfloor(1-\varepsilon_c)n\rfloor$ inputs. Consequently \CSAT{} for such circuits is decidable deterministically in time $2^{(1-\varepsilon_c)n}\poly(n)$ and polynomial space, and a satisfying assignment can be recovered.
+\end{theorem}
+
+\begin{theorem}[Decision; Theorem~\ref{thm:decision}]\label{thm:intro-decision}
+For every constant $c<\frac{52534693789}{16640000000}\approx3.15713$ there is $\varepsilon_c>0$ such that satisfiability of $n$-input $B_2$-circuits of size at most $cn$ is decidable deterministically in time $2^{(1-\varepsilon_c)n}\poly(n)$ and polynomial space.
+\end{theorem}
+
+Both thresholds come from one branching algorithm. Theorem~\ref{thm:intro-decision} adds a single \emph{root dichotomy}: if the input circuit has at most $\mu n$ nonaffine gates, with $\mu=1406678995/10^9<1/b$, we run the counter of Theorem~\ref{thm:intro-count} on the \emph{original} input once; otherwise we branch. Section~\ref{sec:root} explains why this placement is sound although the branching steps do not preserve the number of satisfying assignments, and why it is also necessary.
+
+\paragraph{The branching proof in one paragraph.}
+We analyse a depth-first branching procedure, in the measure-and-conquer style~\cite{FGK09}, with the potential $H=s+eX-aL$, where $X$ counts XOR-type gates and $L$ inputs of degree at most one, at the prices $(D,A,E,T)=(361,251,55,1236)$, i.e.\ $(a,e,\tau)=(251,55,1236)/361$. These prices satisfy $D-A=2E$ and $2T=6D+A+E$ exactly. Every move is either a \emph{saving projection}, which keeps a witness whenever one exists, or a list of restrictions whose mean surplus, in the units of $h=Dg$, is non-negative. Two configurations would violate this: a first product with an AND-type successor and two AND-type consumers, and a fan-out-two parity of first products. The first is \emph{deferred} and reappears, with more information, at the earliest later marked gate. The second is handled by a composite move: a three-outcome branch on the parity, followed on each queried child by up to seven \emph{protected parity queries} and, on the zero child, by a recursive move on a smaller parity. The heart of the proof is the \emph{strong protection lemma} (Lemma~\ref{lem:protect}): in every continuing branch no candidate query is lost. Its proof uses a \emph{neutral-branch rescue}: whenever a controlled AND would destroy a candidate, the opposite query value forwards that candidate, and solving for it frees a private input, which is a saving. The rescue needs the escape of the controlled AND to be product-type, and this holds because in a reduced circuit \emph{every} gate reading a private input is product-type (Lemma~\ref{lem:privprod}).
+
+\paragraph{What we do not claim.}
+\begin{itemize}[nosep]
+\item Our compilers have polynomial, not linear, size, and they do not preserve the number of satisfying assignments.
+\item The decision threshold $52534693789/16640000000$ is \emph{not} a compiler threshold: the counter uses signed cancellation and is not a short-witness verifier.
+\item We claim no circuit lower bound and no improvement of gate-count exponents of the form $2^{\gamma s}$.
+\item Theorem~\ref{thm:intro-suffix} is conditional on its rank hypothesis.
+\end{itemize}
+
+\paragraph{Verification.}
+The accompanying script \texttt{verify.py} uses only the Python standard library and no floating-point arithmetic. It enforces this by an abstract-syntax-tree self-audit and checks every exact inequality of the paper, the full ledger of branching rows, the tilted-measure masses with exact rational powers of $R=1+1/P$, the protection mechanism on randomly generated reduced circuits (without assuming the lemma it tests), all finite truth-table lemmas, and the counting algorithm of Theorem~\ref{thm:intro-count} against brute force.
+
+\paragraph{Organization.}
+Section~\ref{sec:prelim} fixes notation. Part~I (Sections~\ref{sec:walsh}--\ref{sec:suffix}) proves the counting theorems. Part~II (Sections~\ref{sec:measure}--\ref{sec:root}) proves the satisfiability theorems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Circuits.}
+A \emph{circuit} is a directed acyclic multigraph whose sources are the inputs $x_1,\dots,x_n$; every other node is a \emph{gate} labelled by a Boolean function of its ordered incoming wires, and one node is the \emph{output}. The \emph{degree} of a node is the number of wires leaving it, counted with multiplicity; for gates it is also called the \emph{fan-out} $\fo(\cdot)$. A node of degree one is \emph{private}.
+
+\paragraph{Affine and nonaffine gates.}
+We identify $\{0,1\}$ with $\F_2$. A gate is \emph{affine} if its function is an affine function over $\F_2$ of its operands (constants, copies, negations, $\mathrm{XOR}$ and $\mathrm{XNOR}$ of any number of operands). Every function $f:\F_2^2\to\F_2$ has a unique representation
+\begin{equation}\label{eq:anf}
+f(u,v)=t+\alpha u+\beta v+\omega uv\qquad(t,\alpha,\beta,\omega\in\F_2),
+\end{equation}
+and $f$ is \emph{nonaffine} exactly when $\omega=1$. In Part~I nonaffine gates have fan-in two and affine gates are unrestricted. In Part~II all gates have fan-in two (the full binary basis $B_2$). Of the sixteen functions in $B_2$, six are \emph{degenerate} (constant or a signed copy of one operand), two are \emph{XOR-type} ($u+v+\gamma$) and eight are \emph{AND-type} or \emph{product-type}, namely $(u+\alpha)(v+\beta)+\gamma$. For an AND-type gate $G=(u+\alpha)(v+\beta)+\gamma$ the value $u=\alpha$ of the operand $u$ is \emph{controlling}: it forces $G=\gamma$. The value $u=\alpha+1$ is \emph{neutral}: it makes $G$ a signed copy of $v$. We write $c_G(u)=\alpha$. Wires are signed: negations are absorbed into gate functions, so any signal may be negated freely. After renaming literals we often orient $G=uv$, so that both controlling values are $0$ and the controlled constant is $0$.
+
+\paragraph{Notation.}
+We write $\chi(h)=(-1)^h$ for $h\in\F_2$, $|w|$ for the Hamming weight of a vector, $[\,\cdot\,]$ for the indicator of a statement, and $\poly$ for an unspecified polynomial. An \emph{affine flat} is a translate of a linear subspace of some $\F_2^N$; flats are stored as systems of linear equations, and emptiness, dimension and parameterizations are obtained by Gaussian elimination in polynomial time.
+
+\part*{Part I: Exact counting with unrestricted affine structure}
+\addcontentsline{toc}{part}{Part I: Exact counting with unrestricted affine structure}
+
+\section{The product normal form and the masked Walsh identity}\label{sec:walsh}
+
+\begin{lemma}[Product normal form]\label{lem:normal}
+Let $C$ be an acyclic circuit with $n$ inputs, description size $s$ and nonaffine fan-in-two gates $g_1,\dots,g_M$ in a topological order, together with any number of affine gates. In time $\poly(s+n)$ one computes row vectors $A_i,B_i,c\in\F_2^n$, row vectors $U_i,V_i,w\in\F_2^M$ with $U_i,V_i$ supported on $\{1,\dots,i-1\}$, and bits $e_i,f_i,g$ such that the following holds. For every $x\in\F_2^n$ define $p=p(x)\in\F_2^M$ recursively by
+\begin{equation}\label{eq:normal}
+p_i=(A_ix+U_ip+e_i)\,(B_ix+V_ip+f_i)\qquad(i=1,\dots,M).
+\end{equation}
+Then the output of $C$ on $x$ equals $C(x)=cx+wp+g$.
+\end{lemma}
+
+\begin{proof}
+Process the nodes in topological order and attach to every signal an affine form over $\F_2$ in the variables $x_1,\dots,x_n,p_1,\dots,p_M$. An input $x_j$ gets the form $x_j$. An affine gate gets the corresponding affine combination of the forms of its operands. For the nonaffine gate $g_i$ with operand forms $\varphi,\psi$ and function~\eqref{eq:anf} with $\omega=1$, introduce the variable $p_i\eqdef\varphi\psi$ and give $g_i$ the form $t+\alpha\varphi+\beta\psi+p_i$. Since $\varphi,\psi$ are computed before $g_i$, they involve only $p_1,\dots,p_{i-1}$. Writing $\varphi=A_ix+U_ip+e_i$ and $\psi=B_ix+V_ip+f_i$ gives~\eqref{eq:normal}, and the form of the output is $cx+wp+g$. By induction along the topological order, every form evaluates to the value of its signal. Each form has $n+M+1$ coefficients, so the total time is polynomial.
+\end{proof}
+
+\begin{lemma}[Walsh identity]\label{lem:walshid}
+For all bits $a,b$ we have $\chi(ab)=\frac12\sum_{u,v\in\F_2}\chi(ua+vb+uv)$.
+\end{lemma}
+
+\begin{proof}
+$\sum_{u,v}\chi(ua+vb+uv)=\sum_u\chi(ua)\sum_v\chi(v(b+u))=\sum_u\chi(ua)\,2[u=b]=2\chi(ab)$.
+\end{proof}
+
+\begin{definition}[Frequencies, demands and weights]\label{def:freq}
+A \emph{frequency} is a vector $z=(y_i,y_i')_{i=1}^M\in\F_2^{2M}$; the pair $(y_i,y_i')$ is the \emph{$i$-th pair}. Define
+\begin{align*}
+d_i(z)&=w_i+\sum_{j>i}\bigl(U_{j,i}\,y_j+V_{j,i}\,y'_j\bigr)\in\F_2 &&\text{(the $i$-th \emph{demand})},\\
+D(z)&=c+\sum_{i=1}^M\bigl(y_iA_i+y_i'B_i\bigr)\in\F_2^n,\\
+Q(z)&=g+\sum_{i=1}^M\bigl(e_iy_i+f_iy_i'+y_iy_i'\bigr)\in\F_2 .
+\end{align*}
+Call $z$ \emph{legal} if $y_i=y_i'=0$ whenever $d_i(z)=0$. Put $W(z)=\chi(Q(z))\,2^{-|d(z)|}$ if $z$ is legal and $W(z)=0$ otherwise, where $|d(z)|$ is the number of indices with $d_i(z)=1$.
+\end{definition}
+
+The demand $d_i$ depends only on the pairs with index larger than $i$; this triangularity is the only structural property of the circuit that Part~I uses.
+
+\begin{lemma}[Frequency expansion]\label{lem:expansion}
+For every $x\in\F_2^n$, $\chi(C(x))=\sum_{z\in\F_2^{2M}}W(z)\,\chi(D(z)\cdot x)$.
+\end{lemma}
+
+\begin{proof}
+Fix $x$ and abbreviate $\varphi_i=A_ix+U_ip+e_i$ and $\psi_i=B_ix+V_ip+f_i$, so that $p_i=\varphi_i\psi_i$. For $0\le r\le M$ and a vector $z_{>r}=(y_j,y'_j)_{j>r}$ define the affine form in $p_1,\dots,p_r$
+\[
+\Psi_r(z_{>r})=cx+g+\sum_{i\le r}d_i(z)\,p_i+\sum_{j>r}\bigl(y_j(A_jx+e_j)+y'_j(B_jx+f_j)+y_jy'_j\bigr),
+\]
+where $d_i(z)$ for $i\le r$ depends only on $z_{>r}$, because $U_j,V_j$ vanish on indices $\ge j$. We claim by downward induction on $r$ that
+\begin{equation}\label{eq:induct}
+\chi(C(x))=\sum_{z_{>r}}W_{>r}(z_{>r})\,\chi\bigl(\Psi_r(z_{>r})\bigr),
+\end{equation}
+where $W_{>r}(z_{>r})=2^{-\#\{j>r:\,d_j=1\}}$ if $y_j=y_j'=0$ for every $j>r$ with $d_j(z)=0$, and $W_{>r}=0$ otherwise. For $r=M$ this is $\chi(cx+wp+g)$, since $d_i=w_i$ when no pair is present. For the step from $r$ to $r-1$, the variable $p_r$ occurs in $\Psi_r$ only through the term $d_r(z)p_r$, and $d_r(z)$ depends only on $z_{>r}$. If $d_r=0$ the term is absent; we take the pair $(y_r,y_r')=(0,0)$, which contributes the factor $1$ and nothing to the phase. If $d_r=1$, Lemma~\ref{lem:walshid} gives
+\[
+\chi(p_r)=\chi(\varphi_r\psi_r)=\tfrac12\sum_{y_r,y'_r}\chi\bigl(y_r\varphi_r+y'_r\psi_r+y_ry'_r\bigr).
+\]
+Substituting $\varphi_r=A_rx+U_rp+e_r$ and $\psi_r=B_rx+V_rp+f_r$ adds $y_rU_{r,i}+y'_rV_{r,i}$ to the coefficient of each $p_i$ with $i<r$. This is exactly the contribution of index $r$ to $d_i(z)$. Hence the new phase is $\Psi_{r-1}(z_{>r-1})$ and the new weight is $W_{>r-1}$. At $r=0$ we get $\Psi_0=D(z)\cdot x+Q(z)$ and $W_{>0}=W$.
+\end{proof}
+
+\begin{lemma}[Masked identity]\label{lem:masked}
+Let $L\subseteq\F_2^n$ be a linear subspace of dimension $k$ and $L^\perp=\{y:\ y\cdot x=0\ \forall x\in L\}$. Then
+\begin{equation}\label{eq:maskid}
+\Sigma\eqdef\sum_{x\in\F_2^n}\chi(C(x))=2^{n-k}\sum_{x\in L}\chi(C(x))\;-\;2^n\sum_{z:\ D(z)\in L^\perp\setminus\{0\}}W(z),
+\end{equation}
+and the number of satisfying assignments of $C$ is $(2^n-\Sigma)/2$.
+\end{lemma}
+
+\begin{proof}
+For $y\in\F_2^n$ we have $\sum_{x\in L}\chi(y\cdot x)=2^k[y\in L^\perp]$ and $\sum_{x\in\F_2^n}\chi(y\cdot x)=2^n[y=0]$, because a nontrivial character of a group sums to zero. Summing Lemma~\ref{lem:expansion} over $L$ and over $\F_2^n$ gives $\sum_{x\in L}\chi(C(x))=2^k\sum_{D(z)\in L^\perp}W(z)$ and $\Sigma=2^n\sum_{D(z)=0}W(z)$. Since $0\in L^\perp$, subtracting the terms with $D(z)\in L^\perp\setminus\{0\}$ proves~\eqref{eq:maskid}. Finally $\Sigma$ is the number of non-satisfying minus the number of satisfying assignments.
+\end{proof}
+
+Removing the \emph{whole} zero fiber $\{D(z)=0\}$ in~\eqref{eq:maskid} is essential, even when many frequencies share the same value of $D$.
+
+\section{The backward affine partition}\label{sec:partition}
+
+Fix an integer $k\ge0$, the \emph{stopping dimension}. The \emph{backward partition tree} is the following rooted tree of affine flats of $\F_2^{2M}$. The root is $\F_2^{2M}$ at \emph{level} $M$. A node $F$ at level $r\ge1$ of dimension $h$ is
+\begin{itemize}[nosep]
+\item a \emph{small leaf} if $h\le k$;
+\item otherwise it is split according to the demand $d_r$, which is an affine function on $F$. If $d_r$ is \emph{varying} on $F$ (not constant), the children are $F\cap\{d_r=1\}$ and $F\cap\{d_r=0,\ y_r=0,\ y_r'=0\}$. If $d_r$ is \emph{fixed} on $F$, the only child is $F$ itself when $d_r\equiv1$ and $F\cap\{y_r=y_r'=0\}$ when $d_r\equiv0$. The children are at level $r-1$.
+\end{itemize}
+A node at level $0$ of dimension greater than $k$ is a \emph{large leaf}. Empty children do not occur, as the next lemma shows.
+
+\begin{lemma}[Structure of the tree]\label{lem:tree}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item Every node at level $r$ is defined by linear equations involving only the coordinates of pairs with index larger than $r$. In particular the $r$-th pair is unrestricted on it and does not occur in $d_r$.
+\item A split on a varying demand produces children of dimensions $h-1$ and $h-3$. A fixed demand produces one child of dimension $h$ or $h-2$.
+\item The leaves are pairwise disjoint, and their union contains every legal frequency. On a large leaf every point is legal, every demand is constant, and hence $W(z)=\chi(Q(z))2^{-j}$ for a constant $j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By induction: the equations added at level $r$ are $d_r=\mathrm{const}$, which involves only pairs with index larger than $r$ (triangularity), and $y_r=y'_r=0$. (b) By (a) the equation $d_r=1$ or $d_r=0$ is a single nontrivial affine equation when $d_r$ is varying, and the two equations $y_r=y'_r=0$ are independent of it and of all previous ones. (c) The two children of a varying split are disjoint, and they contain all legal points of the parent: a legal point with $d_r=0$ has $y_r=y'_r=0$. A fixed split discards only illegal points. At a large leaf every demand has been fixed and every zero demand has forced its pair to vanish.
+\end{proof}
+
+\begin{lemma}[Size of the tree]\label{lem:treesize}
+Let $\rho>1$ be the real root of $X^3=X^2+1$. If $\rho^{2M-k}\le2^k$, then every level contains at most $2^k$ internal nodes, and the tree has at most $3(M+1)2^k$ nodes.
+\end{lemma}
+
+\begin{proof}
+For a level $r$ consider the set $N_r$ consisting of the nodes at level $r$ together with the leaves at levels above $r$. By Lemma~\ref{lem:tree}(b) and $\rho^{-1}+\rho^{-3}=1$ we have $\rho^{h-1}+\rho^{h-3}=\rho^h$ and $\rho^{h-2}<\rho^h$. Hence $\sum_{F\in N_r}\rho^{\dim F}$ does not increase as $r$ decreases, and it is at most $\rho^{2M}$. Every internal node has dimension at least $k+1$, so each level has fewer than $\rho^{2M-k}\le 2^k$ internal nodes. Every node is the root or a child of an internal node, so there are at most $1+2M2^k\le3(M+1)2^k$ nodes.
+\end{proof}
+
+\begin{lemma}[Choosing the stopping dimension without logarithms]\label{lem:choosek}
+Let $b=2a/(1+a)$ with $a=\log_2\rho$. For every $M\ge1$ one can compute in time $\poly(M)$ an integer $k$ with $\rho^{2M-k}\le2^k$ and $bM\le k\le bM+2$.
+\end{lemma}
+
+\begin{proof}
+Let $f(X)=X^3-X^2-1$. It is increasing on $[1,2]$, with $f(1)<0<f(2)$, and has no rational root. Bisection with exact rationals produces $\rho_-<\rho<\rho_+$ with $\rho_+-\rho_-\le1/(4M)$ after $O(\log M)$ steps; then $\rho_+\le\rho(1+\frac1{4M})$. Let $k$ be the least $j\in\{0,\dots,M\}$ with $\rho_+^{2M-j}\le2^j$; it exists since $\rho_+<2$. Each comparison involves rationals of $O(M\log M)$ bits. Since $\rho<\rho_+$ we get $\rho^{2M-k}\le2^k$, which is equivalent to $a(2M-k)\le k$, i.e.\ to $k\ge bM$. Let $j_0=\lceil bM\rceil$, so that $\rho^{2M-j_0}\le2^{j_0}$. If $j_0+1\le M$, then
+\[
+\rho_+^{2M-j_0-1}\le\Bigl(1+\frac1{4M}\Bigr)^{2M}\rho^{2M-j_0-1}\le2\cdot\frac{2^{j_0}}{\rho}<2^{j_0+1},
+\]
+using $(1+\frac1{4M})^{2M}\le\sum_{i\ge0}(\frac{2M}{4M})^i=2$. Hence $k\le j_0+1\le bM+2$; if $j_0+1>M$ the same holds since $k\le M$.
+\end{proof}
+
+\section{Choosing the mask deterministically}\label{sec:mask}
+
+Fix $k$ as in Lemma~\ref{lem:choosek} and assume $n>k$. A \emph{candidate} for a set of vectors $g_1,\dots,g_t\in\F_2^n$ is a point $z$ of a small leaf with $D(z)\ne0$ and $D(z)\cdot g_s=0$ for all $s\le t$.
+
+\begin{lemma}[Mask selection]\label{lem:mask}
+One can compute linearly independent $g_1,\dots,g_k\in\F_2^n$ such that the number of candidates for $g_1,\dots,g_k$ is at most the number of small leaves. The computation takes time $2^k\poly(n+M)$ and polynomial space.
+\end{lemma}
+
+\begin{proof}
+Initially the candidates for the empty set are at most $\sum_F2^{\dim F}\le 2^kN$, where $N$ is the number of small leaves. Suppose $g_1,\dots,g_{t-1}$ are chosen and the current candidates number $Z>0$. For a uniformly random $g\in\F_2^n$ each candidate survives (that is, satisfies $D(z)\cdot g=0$) with probability exactly $\frac12$, since $D(z)\ne0$. We fix the bits of $g$ one at a time. Suppose a prefix $v_0$ of $g$ is fixed and the remaining coordinates are uniform. Split $D(z)=(D_0(z),D_1(z))$ accordingly. Then twice the conditional expected number of survivors equals
+\[
+\#\{z:\ D_1(z)\ne0\}+2\,\#\{z:\ D_1(z)=0,\ D_0(z)\cdot v_0=0\},
+\]
+where $z$ ranges over the current candidates. On a small leaf, each count is a difference of two numbers of solutions of affine systems in $z$ (the conditions $D(z)\cdot g_s=0$, $D_1(z)=0$, $D_0(z)\cdot v_0=0$ and $D(z)=0$ are affine). Such a number is $0$ or $2^{\dim}$, computed by Gaussian elimination. Choosing each next bit to minimize the conditional expectation (the method of conditional expectations~\cite{ES73,Rag88}), we obtain $g$ with at most $Z/2$ survivors. Such a $g$ is independent of $g_1,\dots,g_{t-1}$: otherwise $D(z)\cdot g=0$ for every candidate, and all $Z>Z/2$ candidates would survive. If $Z=0$ we let $g$ be any unit vector outside the span. After $k$ steps at most $2^{-k}2^kN=N$ candidates remain. Every pass regenerates the small leaves by a depth-first traversal of the tree (Lemma~\ref{lem:treesize}), so the space is polynomial, and there are $nk$ passes.
+\end{proof}
+
+\section{Evaluation and the counting theorem}\label{sec:count}
+
+\begin{lemma}[Exponential sums of quadratics; Dickson~\cite{LN97}]\label{lem:dickson}
+Let $\mathcal Q(t)=\sum_{i<j}q_{ij}t_it_j+\sum_i\ell_it_i+\gamma$ be a quadratic polynomial over $\F_2$ in $r$ variables. Then $\sum_{t\in\F_2^r}\chi(\mathcal Q(t))$ can be computed with $O(r^3)$ bit operations.
+\end{lemma}
+
+\begin{proof}
+If $\mathcal Q$ has no quadratic term, the sum is $\chi(\gamma)2^r$ if $\ell=0$ and $0$ otherwise. Otherwise pick $q_{uv}=1$ and write $\mathcal Q=t_ut_v+t_u\mathcal A+t_v\mathcal B+\mathcal C$, where $\mathcal A,\mathcal B$ are affine and $\mathcal C$ is quadratic in the remaining $r-2$ variables. For fixed remaining variables, $\mathcal Q=(t_u+\mathcal B)(t_v+\mathcal A)+\mathcal A\mathcal B+\mathcal C$, and $\sum_{s,s'\in\F_2}\chi(ss')=2$. Hence the sum equals $2\sum\chi(\mathcal A\mathcal B+\mathcal C)$ over $r-2$ variables, again a quadratic sum (we fold $t_i^2=t_i$). Each step costs $O(r^2)$.
+\end{proof}
+
+\begin{theorem}[Arbitrary-depth exact counting]\label{thm:count}
+Let $C$ be an acyclic circuit with $n$ inputs, description size $s$, $M$ nonaffine fan-in-two gates and any number of affine gates. The number of satisfying assignments of $C$ can be computed deterministically in time $2^{\min(n,bM)}\poly(s+n)$ and space $\poly(s+n)$, where $b=2a/(1+a)$, $a=\log_2\rho$, $\rho^3=\rho^2+1$.
+\end{theorem}
+
+\begin{proof}
+Compute the normal form (Lemma~\ref{lem:normal}) and $k$ (Lemma~\ref{lem:choosek}; $k=0$ if $M=0$). If $n\le k$, evaluate $C$ on all $2^n$ inputs. Otherwise compute $g_1,\dots,g_k$ by Lemma~\ref{lem:mask}, let $L$ be their span and evaluate the three parts of~\eqref{eq:maskid}.
+\begin{enumerate}[label=(\roman*),nosep]
+\item \emph{The masked input sum.} Enumerate the $2^k$ points of $L$ and evaluate $C$.
+\item \emph{Small leaves.} On each small leaf, partition the candidates by the first nonzero coordinate of $D(z)$. For each of the $n$ possibilities the candidates form the solution set of an affine system, and we enumerate it and compute $W(z)$ directly from Definition~\ref{def:freq}, including the legality test at the demands not yet processed. By Lemma~\ref{lem:mask} at most $N$ points are enumerated in total.
+\item \emph{Large leaves.} On a large leaf $F$, Lemma~\ref{lem:tree}(c) gives $W=\chi(Q)2^{-j}$. Both $\{z\in F:\ D(z)\in L^\perp\}$ and $\{z\in F:\ D(z)=0\}$ are affine flats. Parameterizing each by affine coordinates turns $Q$ into a quadratic polynomial, and Lemma~\ref{lem:dickson} evaluates both sums; their difference is the contribution of $F$.
+\end{enumerate}
+The leaves are disjoint and contain all legal frequencies (Lemma~\ref{lem:tree}(c)), and illegal frequencies have $W=0$, so the sum of the contributions of (ii) and (iii) is $\sum_{D(z)\in L^\perp\setminus\{0\}}W(z)$. Lemma~\ref{lem:masked} then gives the count.
+
+\emph{Time.} By Lemmas~\ref{lem:treesize} and~\ref{lem:choosek} the tree has $O((M+1)2^k)$ nodes and $k\le bM+2$. Every pass is a depth-first traversal with polynomial work per node. Parts (i)--(iii) and the mask selection use $O(nk)$ passes and $2^k$ evaluations, so the total time is $2^k\poly(s+n)=2^{\min(n,bM)}\poly(s+n)$.
+
+\emph{Space.} A traversal stores one root-to-leaf path of at most $M$ affine systems, plus the $k$ mask vectors and $O(n+M)$ counters. All weights have denominators dividing $2^M$, at most $2^{2M}$ frequencies occur, and $|\Sigma|\le2^n$. Hence after scaling by $2^M$ every accumulator is an integer of $O(n+M+\log M)$ bits.
+\end{proof}
+
+\begin{lemma}[The constants]\label{lem:constants}
+$0.7108942434924737<b<0.7108942434924739$. In particular
+\[
+\frac{710894243492}{10^{12}}<b<\frac{710894243493}{10^{12}},\qquad\frac{1406678995}{10^{9}}<\frac1b<\frac{1406678996}{10^{9}},
+\]
+and $\mu b<1$ for $\mu=\frac{1406678995}{10^9}$; indeed $\mu b<1-10^{-11}$.
+\end{lemma}
+
+\begin{proof}
+Let $\rho_-=14655712318767680\cdot10^{-16}$ and $\rho_+=\rho_-+10^{-16}$. Exact integer arithmetic gives $f(\rho_-)<0<f(\rho_+)$ for $f(X)=X^3-X^2-1$, which is increasing on $[1,2]$, so $\rho_-<\rho<\rho_+$. For $1\le x\le2$ put $t=(x-1)/(x+1)\in[0,\frac13]$. Then $\ln x=2\sum_{i\ge0}t^{2i+1}/(2i+1)$, and the remainder after $N$ terms lies in $[0,\,2t^{2N+1}/((2N+1)(1-t^2))]$, by comparison with a geometric series. With $N=40$ this yields explicit rational intervals for $\ln2$, $\ln\rho_-$ and $\ln\rho_+$, hence a rational interval $[a_-,a_+]\ni a=\ln\rho/\ln2$. Since $a\mapsto2a/(1+a)$ is increasing, $b\in[2a_-/(1+a_-),\,2a_+/(1+a_+)]$, and exact evaluation of these two rationals gives the first claim. The other claims follow by exact rational comparison. All of these computations are carried out in \texttt{verify.py}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intro-count}]
+Theorem~\ref{thm:count} and Lemma~\ref{lem:constants}.
+\end{proof}
+
+\section{A conditional sharpening under high suffix rank}\label{sec:suffix}
+
+Throughout this section $b_1=346009/500000$, $k=\lceil b_1M\rceil$, $m=M-k$, and we use the normal form of Lemma~\ref{lem:normal}. Write $d^0_i(z)$ for the demands of Definition~\ref{def:freq}.
+
+\begin{definition}[Suffix rank]\label{def:suffixrank}
+The \emph{suffix demand map} is the linear map $\Delta:\F_2^{2m}\to\F_2^{m}$ sending $(y_j,y'_j)_{j>k}$ to $\bigl(\sum_{j>i}(U_{j,i}y_j+V_{j,i}y'_j)\bigr)_{i>k}$. Its rank is denoted $R$.
+\end{definition}
+
+\begin{theorem}[Counting under high suffix rank]\label{thm:suffix}
+If $m=0$ or $R\ge\frac{99}{100}m$, then the number of satisfying assignments can be computed deterministically in time $2^{\min(n,b_1M)}\poly(s+n)$ and polynomial space. Since $346009\cdot1445<500000\cdot1000$, this is an exponential saving over $2^n$ whenever $M\le1.445\,n$.
+\end{theorem}
+
+The hypothesis is checked directly by Gaussian elimination. It is a genuine restriction: for instance a chain in which every product enters a pin of the next one has $R=m-1$ by its triangular submatrix, while a suffix without demand dependencies has $R=0$.
+
+\subsection{A masked identity on inputs and prefix products}
+
+Put $J=n-k$ (we may assume $n>k$; otherwise we enumerate), $h(x)=(x,p_1(x),\dots,p_k(x))\in\F_2^{n+k}$, and let $\mathsf H\in\F_2^{J\times(n+k)}$ and $\beta\in\F_2^J$ be chosen later. For $(z,\eta)\in\F_2^{2M}\times\F_2^k$ let $d_i=\eta_i$ for $i\le k$ and $d_i=d^0_i(z)$ for $i>k$. Call $(z,\eta)$ \emph{legal} if $(y_i,y_i')=0$ whenever $d_i=0$.
+
+\begin{lemma}[Prefix-masked identity]\label{lem:prefixid}
+With $\Sigma=\sum_x\chi(C(x))$,
+\[
+\Sigma=2^J\!\!\sum_{x:\ \mathsf Hh(x)=\beta}\!\!\chi(C(x))\;-\!\!\sum_{\substack{(z,\eta)\ \text{legal},\ \lambda\ne0\\ \mathsf H^{\top}\lambda=(D(z),\ \eta+d^0_{\le k}(z))}}\!\!2^{\,n-|d|}\,\chi\bigl(Q(z)+\lambda\cdot\beta\bigr),
+\]
+where $\lambda$ ranges over $\F_2^J\setminus\{0\}$ and $|d|$ is the number of indices with $d_i=1$.
+\end{lemma}
+
+\begin{proof}
+Expanding the indicator of $\mathsf Hh(x)=\beta$ into characters gives
+\[
+2^J\sum_{\mathsf Hh=\beta}\chi(C)=\sum_{\lambda}\sum_x\chi\bigl(C(x)+\lambda\cdot(\mathsf Hh(x)+\beta)\bigr),
+\]
+whose term $\lambda=0$ is $\Sigma$. For $\lambda\ne0$ write $\mathsf H^\top\lambda=(\mu_x,\mu_p)\in\F_2^n\times\F_2^k$. The phase is $cx+\mu_x\cdot x+wp+\mu_p\cdot p_{\le k}+g+\lambda\cdot\beta$, so the proof of Lemma~\ref{lem:expansion} applies with the prefix demands $d^0_i+\mu_{p,i}$ for $i\le k$. Summing over $x$ leaves the frequencies with $D(z)=\mu_x$, each with weight $2^{n-|d|}\chi(Q+\lambda\cdot\beta)$. Finally we rename the prefix demands $\eta_i\eqdef d^0_i+\mu_{p,i}$, i.e.\ $\mu_p=\eta+d^0_{\le k}$. Dependent rows of $\mathsf H$ are allowed.
+\end{proof}
+
+\begin{lemma}[Listing]\label{lem:listing}
+For every $\mathsf H$ one can compute $\beta$ with $\#\{x:\mathsf Hh(x)=\beta\}\le2^k$ and enumerate this set in time $2^k\poly(s+n)$ and polynomial space.
+\end{lemma}
+
+\begin{proof}
+Partition $\F_2^n$ by processing $p_1,\dots,p_k$ forward. On a current flat $V$ the forms $p_1,\dots,p_{i-1}$ are affine, hence so are both operands of $p_i$. Branch on the first operand being $0$ (then $p_i=0$) or $1$ (then $p_i$ equals the second operand), omitting empty children. This yields at most $2^k$ flats partitioning $\F_2^n$, on each of which $\mathsf Hh$ is affine. Choose $\beta$ one bit at a time: given a prefix, count by Gaussian elimination, summed over all flats, the inputs extending it with next bit $0$ and with next bit $1$, and keep the smaller choice. Each choice at least halves the count, so at most $2^n2^{-J}=2^k$ inputs remain. Regenerating the flats depth first for each of the $J+1$ passes uses polynomial space, and the final pass enumerates the solutions on each flat.
+\end{proof}
+
+\subsection{An adaptive affine cover of the legal set}
+
+Let $u=1443001/10^6$. Exact arithmetic gives
+\begin{equation}\label{eq:cover}
+\frac{3}{4u}+\frac{1}{u^2}<1 .
+\end{equation}
+The \emph{cover tree} consists of affine flats of $\Omega=\F_2^{2M}\times\F_2^k$. The root is $\Omega$ at level $M$. A node $F$ at level $i\ge1$ of dimension greater than $2k$ is split as follows. As in Lemma~\ref{lem:tree}(a), $F$ is defined by equations in the pairs and prefix bits with index larger than $i$, so the pair $(y_i,y'_i)$ (and $\eta_i$ if $i\le k$) is free on $F$, and $d_i$ does not involve the $i$-th pair. If $d_i\equiv1$ on $F$, the child is $F$ (weight $1$). If $d_i\equiv0$, the child is $F\cap\{y_i=y_i'=0\}$ (weight $1$). If $d_i$ is varying, the children are the \emph{plane} $F\cap\{d_i=1\}$ with weight $\frac34$ and the four \emph{lines} $F\cap\{(y_i,y_i')=d_i\cdot\alpha\}$, $\alpha\in\F_2^2$, each with weight $\frac14$. A node of dimension at most $2k$ is a \emph{small leaf}, and a node at level $0$ of larger dimension is a \emph{large leaf}.
+
+Every point of $F$ that is legal at index $i$ lies in children of total weight exactly $1$ (a point with $d_i=0$ lies on all four lines; a point with $d_i=1$ lies on the plane and on one line), and points illegal at $i$ lie in no child. The plane costs one dimension and a line two. By~\eqref{eq:cover}, at every split $\sum_{\text{children}}(\text{weight})\,u^{-(\text{dimension drop})}\le1$. Consequently, along any block of levels the \emph{paths} $\pi$ (sequences of choices, stopping early at small leaves) satisfy $\sum_\pi q_\pi u^{-a_\pi}\le1$, where $q_\pi$ is the product of the weights and $a_\pi$ the total drop, and every legal local configuration is covered by paths of total weight $1$.
+
+\begin{lemma}[Deterministic rounding of the cover]\label{lem:rounding}
+Let $l=\lceil\log_2(M+2)\rceil$, $P_0=8(l+1)$ and $\Gamma=(4P_0)^{\lceil M/l\rceil}=2^{o(M)}$. One can construct deterministically, in polynomial time per node, a tree of flats of $\Omega$ whose leaves contain every legal point at least once and at most $\Gamma$ times, such that every node has dimension at least $2k-1$, the number of nodes is at most $\poly(M)\,\Gamma\,u^{2M-k}$, small leaves have dimension at most $2k$, every point of a large leaf is legal, and for every legal point a canonical leaf containing it can be computed in polynomial time.
+\end{lemma}
+
+\begin{proof}
+Process the levels in blocks of length $l$. At a node $F$ at the start of a block, consider the at most $5^l$ paths of the cover from $F$ through the block, and the \emph{words}: legal assignments of the triples $(d_i,y_i,y_i')$ for $i$ in the block that are realizable on $F$ (decided by Gaussian elimination). Each path is defined by affine conditions on these triples, and its stopping time depends only on the path, so membership of a point in a path depends only on its word. Every word lies on paths of total weight $1$.
+
+Select each path in $P_0$ independent Bernoulli trials of probability $q_\pi$; let $b_\pi$ be its number of successes and $Z_w=\sum_{\pi\ni w}b_\pi$. Consider
+\[
+\Phi_{\rm r}=\frac{1}{4P_0}\sum_\pi b_\pi u^{-a_\pi}+\sum_w\Bigl([Z_w=0]+2^{Z_w-4P_0}\Bigr).
+\]
+Its first part has expectation $\frac14\sum_\pi q_\pi u^{-a_\pi}\le\frac14$. By independence, $1-q\le e^{-q}$, $1+q\le e^q$ and $2<e<4$, we get $\Pr[Z_w=0]\le e^{-P_0}<2^{-P_0}$ and $\mathbb E\,2^{Z_w}\le e^{P_0}<2^{2P_0}$. Since there are at most $5^l$ words, $\mathbb E\,\Phi_{\rm r}<\frac14+2\cdot5^l2^{-8(l+1)}<1$. Fix the trials one at a time so as not to increase the conditional expectation, which is a product formula in dyadic rationals and powers of $u$ computable in polynomial time. The result has $\Phi_{\rm r}<1$, so every word is covered, every word lies on fewer than $4P_0$ selected paths, and $\sum_\pi b_\pi u^{-a_\pi}<4P_0$. The children of $F$ are the end flats of the distinct selected paths.
+
+By induction over blocks, every legal point lies in at least one and at most $\Gamma$ leaves, and at block depth $t$ the sum of $u^{\dim-(2M+k)}$ over the frontier is at most $(4P_0)^t\le\Gamma$. Every node arises from a parent of dimension greater than $2k$ by dropping at most two dimensions, so it has dimension at least $2k-1$. This bounds the number of nodes per block depth by $\Gamma u^{2M+k-(2k-1)}$, giving the stated total. The canonical leaf of a legal point is found by replaying the construction and taking, in each block, the first selected path containing its word.
+\end{proof}
+
+\subsection{The rank estimate}
+
+Let $N_s$ be the number of $z_{>k}\in\F_2^{2m}$ such that $(y_i,y_i')=0$ for every $i>k$ with $d^0_i(z)=0$. The number of legal $(z,\eta)$ is then $5^kN_s$, since each prefix index independently contributes the five legal triples $(\eta_i,y_i,y'_i)$.
+
+\begin{lemma}[Rank estimate]\label{lem:rank}
+$N_s\le4^m s^R$ with $s=\sqrt{41/80}$.
+\end{lemma}
+
+\begin{proof}
+Let $t=5/(8s)$; then $st=\frac58$ and $t<1$ because $25\cdot80<41\cdot64$. Scan the suffix indices $i=M,M-1,\dots,k+1$, branching on the value of each demand. A node is an affine flat $\Phi\subseteq\F_2^{2m}$ defined by equations in the \emph{scanned} pairs (index $>i$). Let $\mathcal E$ map a direction $v$ of $\Phi$ to the vector of linear parts $(\mathrm{lin}\,d^0_l(v))_{k<l\le i}$ of the remaining demands. Put $R'=\dim\mathcal E(\mathrm{Dir}\,\Phi)$ and $a'=\dim\mathcal E(\mathrm{Dir}_{\rm sc}\Phi)$, where $\mathrm{Dir}_{\rm sc}\Phi$ consists of the directions supported on scanned pairs. We prove by induction that the number $\mathrm{Leg}(\Phi)$ of points of $\Phi$ legal at all remaining indices satisfies
+\[
+\mathrm{Leg}(\Phi)\le|\Phi|\,s^{R'}t^{a'} .
+\]
+When no index remains this is equality. At the root $R'=R$ and $a'=0$, which gives the lemma. Consider index $i$; $d^0_i$ depends only on scanned pairs.
+
+If $d^0_i\equiv1$ on $\Phi$, the child is $\Phi$ with the $i$-th pair now scanned. $R'$ is unchanged (the dropped coordinate vanishes on $\mathrm{Dir}\,\Phi$) and $a'$ can only grow; since $t<1$ the bound is inherited. If $d^0_i\equiv0$, the child is $\Phi\cap\{y_i=y_i'=0\}$ of size $|\Phi|/4$. There $R'$ drops by at most $2$ and $a'$ is unchanged, and $\frac14s^{-2}=\frac{20}{41}<1$.
+
+If $d^0_i$ is varying, let $K_{\rm sc}=\mathrm{Dir}_{\rm sc}\Phi\cap\ker(\mathrm{lin}\,d^0_i)$, let $P_i$ be the directions of the $i$-th pair and $\mathrm{Lt}$ those of the unscanned pairs of smaller index. Let $\mathcal E'$ be $\mathcal E$ without the coordinate $i$, and put $U=\mathcal E'(K_{\rm sc})$, $W=\mathcal E'(P_i)$, $V=\mathcal E'(\mathrm{Lt})$. Since the coordinate $i$ of $\mathcal E$ is nonzero exactly off $K_{\rm sc}$ within the scanned directions, $a'=\dim U+1$ and $R'=\dim(U+W+V)+1$. The child $\Phi_1=\Phi\cap\{d^0_i=1\}$ has size $|\Phi|/2$, scanned directions $K_{\rm sc}+P_i$, and ranks $R'_1=R'-1$ and $a'_1=a'-1+b'$ with $b'=\dim(U+W)-\dim U\in\{0,1,2\}$. The child $\Phi_0=\Phi\cap\{d^0_i=0,\ y_i=y_i'=0\}$ has size $|\Phi|/8$ and ranks $R'_0=R'-1-q'$ and $a'_0=a'-1$, where $q'=\dim(U+V+W)-\dim(U+V)$. By submodularity $q'\le b'$. Hence it suffices that
+\[
+\tfrac12t^{b'}+\tfrac18s^{-q'}\le\tfrac12t^{b'}+\tfrac18s^{-b'}\le st=\tfrac58 .
+\]
+The middle expression is a convex function of $b'$. It equals $\frac58$ at $b'=0$, and also at $b'=2$, since $\frac{t^2}2+\frac1{8s^2}=\frac{41}{128s^2}=\frac58$. Hence it is at most $\frac58$ for $b'\in\{0,1,2\}$.
+\end{proof}
+
+\subsection{Choosing the mask and the proof of Theorem~\ref{thm:suffix}}
+
+\begin{lemma}[Rates]\label{lem:rates}
+With $\lambda_u=529073/10^6$ we have $\log_2u<\lambda_u$, $\frac58<2^{-678/1000}$ and $s<2^{-482/1000}$. Consequently there is $\epsilon>0$ such that, whenever $m=0$ or $R\ge\frac{99}{100}m$,
+\[
+u^{2M-k}\le2^{k-\epsilon M}\qquad\text{and}\qquad 2^{2m}\bigl(\tfrac58\bigr)^ks^R\le2^{-\epsilon M}.
+\]
+\end{lemma}
+
+\begin{proof}
+The three bounds are verified exactly: $5^{1000}2^{678}<8^{1000}$, $41^{500}2^{482}<80^{500}$, and the series of Lemma~\ref{lem:constants} applied to $u$ and to $2$. Since $k\ge b_1M$ and $\frac{d}{dk}\bigl(k(1+\lambda_u)-2\lambda_uM\bigr)>0$, the first claim follows from $b_1(1+\lambda_u)-2\lambda_u=\frac{19657}{500000000000}>0$. For the second, $2m-\frac{678}{1000}k-\frac{482}{1000}\cdot\frac{99}{100}m$ is decreasing in $k$ for $m=M-k$, and at $k=b_1M$ it equals $-\frac{4676369}{25000000000}M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:suffix}]
+For $M=0$ or $n\le k$ we count directly. Otherwise build the tree of Lemma~\ref{lem:rounding}. Its small leaves contain at most $2^{2k}$ points each. Every point of a large leaf is legal, so by Lemma~\ref{lem:rank} the total size of the large leaves, counted with multiplicity, is at most $\Gamma5^kN_s\le\Gamma5^k4^ms^R$.
+
+\emph{Incidences.} An incidence is a triple (leaf, point $(z,\eta)$ of the leaf, $\lambda\ne0$) with $\mathsf H^\top\lambda=(D(z),\eta+d^0_{\le k}(z))$. For uniformly random $\mathsf H$ and fixed $\lambda\ne0$, $\mathsf H^\top\lambda$ is uniform on $\F_2^{n+k}$, so a point has fewer than $2^J2^{-(n+k)}=2^{-2k}$ expected incidences. The expected number of incidences is therefore at most the number of small leaves plus $2^{-2k}\Gamma5^k4^ms^R=2^k\,\Gamma\,2^{2m}(\frac58)^ks^R$.
+
+\emph{Derandomization.} Fill $\mathsf H$ row by row and, within a row, column by column, each time choosing the bit that does not increase the conditional expected number of incidences. Split the nonzero $\lambda$ by the position $r$ of their last nonzero coordinate. If row $r$ is still entirely random, the match has probability $2^{-(n+k)}$. If row $r$ is the current row with its first $c$ columns fixed, the match has probability $2^{-(n+k-c)}$ times the indicator of equality on the first $c$ columns. If row $r$ is complete, the match is the indicator of full equality. In each case the indicator conditions are affine in the point and in $\lambda_{<r}$ jointly, so each conditional count on a leaf is a number of solutions of an affine system. The leaves do not depend on $\mathsf H$.
+
+\emph{Evaluation.} Compute $\beta$ and the masked input sum by Lemma~\ref{lem:listing}. Then enumerate all incidences by the same split. Test each for legality and for the canonical leaf of its point, and add $2^{n-|d|}\chi(Q(z)+\lambda\cdot\beta)$. Every legal $(z,\eta,\lambda)$ in the correction sum of Lemma~\ref{lem:prefixid} is counted exactly once, which yields $\Sigma$ and hence the count $(2^n-\Sigma)/2$.
+
+\emph{Cost.} By Lemmas~\ref{lem:rounding} and~\ref{lem:rates} the tree has at most $\poly(M)\,\Gamma\,u^{2M-k}\le\poly(M)\,\Gamma\,2^{k-\epsilon M}$ nodes, and the number of incidences is at most this plus $2^k\Gamma2^{-\epsilon M}$. Since $\Gamma=2^{o(M)}$, both are $O(2^k)$ for $M$ larger than a constant. All passes are depth-first traversals with polynomial work per node, and all rationals have polynomial bit length. Hence the time is $2^{k}\poly(s+n)$ with $k\le b_1M+1$, and the space is polynomial.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intro-suffix}]
+This is Theorem~\ref{thm:suffix}.
+\end{proof}
+
+\part*{Part II: Full-binary-basis satisfiability past \texorpdfstring{$3.103\,n$}{3.103n} and \texorpdfstring{$3.157\,n$}{3.157n}}
+\addcontentsline{toc}{part}{Part II: Full-binary-basis satisfiability}
+
+\section{The potential, the prices and the tilted measure}\label{sec:measure}
+
+\paragraph{Potential and prices.}
+For a $B_2$-circuit let $s$ be its number of gates, $X$ the number of XOR-type gates, $M$ the number of AND-type gates and $L$ the number of inputs of degree at most one. Unused inputs are kept, and counted in $L$, until they are deleted. We fix
+\begin{equation}\label{eq:prices}
+(D,A,E,T)=(361,\,251,\,55,\,1236),\qquad (a,e,\tau)=\Bigl(\frac AD,\frac ED,\frac TD\Bigr),\qquad H=s+eX-aL .
+\end{equation}
+The prices satisfy the exact identities
+\begin{equation}\label{eq:identities}
+D-A=2E=110,\qquad 2T=6D+A+E,\qquad 4T=13D+A,\qquad 5A<4D .
+\end{equation}
+In the scaled units $h=Dg$, deleting a gate is worth $D=361$, deleting an XOR-type gate $D+E=416$, an input that becomes private earns $A=251$, and a private input whose degree rises costs at most $A$. We also use the derived constants
+\begin{equation}\label{eq:derived}
+q=3D+3E-T=12,\quad d_0=\tfrac{3T-9D-7E}{2}=37,\quad p=\tfrac{6D+4E+A}{2}-T=\tfrac{165}2,\quad b_0=\tfrac{7D+3E}{2}-T=110 .
+\end{equation}
+
+\paragraph{Restrictions, moves and charges.}
+A \emph{restriction} replaces one input either by a constant or by an affine function of signals that do not depend on that input (a \emph{substitution}). Both \emph{eliminate} the input. A list of sequences of restrictions is \emph{sound} if the circuit is satisfiable exactly when one of the restricted circuits is. Every list we use either is \emph{complete} (the restricted cubes partition the assignments, possibly after substitutions, which are bijections) or is a \emph{saving projection} (sound, of total weight $\sum_i2^{-d_i}<1$, where $d_i$ is the number of eliminated inputs). A \emph{move} is a sound list; an \emph{outcome} is one member followed by exhaustive cleanup. For an outcome eliminating $d$ inputs we exhibit a lower bound $g$ for the drop of $H$ and call $(d,h)$ with $h=Dg\in\Z$ its \emph{charge}. A \emph{full} list has $\sum_i2^{-d_i}=1$, and it \emph{passes} if its \emph{mean surplus} $\sum_i2^{-d_i}(h_i-Td_i)$ is non-negative. For two outcomes with $d=1$ this means $h_0+h_1\ge2T=2472$; for outcomes with $(d_0,d_1,d_2)=(1,2,2)$ it means $2h_0+h_1+h_2\ge6T=7416$.
+
+\begin{lemma}[Restrictions do not increase $H$ much]\label{lem:restrict}
+Every restriction used in this paper creates no gate and no XOR-type gate, and raises the degree of no input. Consequently an outcome that eliminates $d$ inputs has drop at least $-da>-d$.
+\end{lemma}
+
+\begin{proof}
+Fixing an input changes no gate. Every substitution we use replaces an input $z$ either by a signed copy of an existing signal, which then feeds the former consumers of $z$ instead of the gate that is set to a constant, or by a rebuilt private XOR tree whose leaves keep their degrees (parity queries, Section~\ref{sec:cleanup}). Hence $s$ and $X$ do not grow and no surviving input gains a use. Only the eliminated inputs can leave $L$, at cost $a$ each, and cleanup only decreases $H$ (Section~\ref{sec:cleanup}).
+\end{proof}
+
+\paragraph{The tilted measure.}
+Fix $m=200000$, $\Lambda=4m^2$, an integer $C\ge16$, and
+\begin{equation}\label{eq:RS}
+P=4C\Lambda,\qquad R=1+\frac1P,\qquad S=1+\frac{\Lambda}{P^2},\qquad \Phi(\mathcal C)=2^nR^{DH-Tn}S^n .
+\end{equation}
+An outcome with charge $(d,h)$ multiplies $\Phi$ by at most $2^{-d}R^{W}S^{-d}$ with $W=Td-h\in\Z$, its \emph{mass}. The mass of a list is the sum of the masses of its outcomes.
+
+\begin{lemma}[Basic bounds]\label{lem:basic}
+For every integer $C\ge16$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $R^{100000}<2$, $S^{20}<2$, $2R^{-(A+T)}>\frac85$, $(1-2^{-20})R^{20(D+T)}<1$ and $(\frac85)^{64}>2^{40}$;
+\item $\Phi(\mathcal C)\ge(\frac85)^n$ for every circuit;
+\item deleting an unused input multiplies $\Phi$ by $2^{-1}R^{A+T}S^{-1}<1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) At $C=16$ all five inequalities are verified with exact integer arithmetic, using the exact powers $(P+1)^V$ and $P^V$ (for instance $(P+1)^{100000}<2P^{100000}$). As $C$ grows, $P$ grows and $R,S$ decrease, so the first four inequalities persist; the fifth does not involve $C$. (b) $H\ge-aL\ge-an$, hence $DH-Tn\ge-(A+T)n$ and $\Phi\ge(2R^{-(A+T)}S)^n\ge(\frac85)^n$. (c) $n$ drops by one and $DH$ rises by at most $A$.
+\end{proof}
+
+\begin{lemma}[Uniform second-order certificate]\label{lem:uniform}
+Let $C\ge16$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item Every full list with $d_i\ge1$, integers $|W_i|\le100000$ and non-negative mean surplus has mass less than $1$.
+\item Every list with $\sum_i2^{-d_i}\le1-2^{-20}$, $1\le d_i\le20$ and $h_i\ge-20D$ has mass less than $1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For an integer $0\le V\le P/2$ the binomial theorem gives
+\[
+R^V=\sum_{j\ge0}\binom Vj P^{-j}\le1+\frac VP+\sum_{j\ge2}\Bigl(\frac VP\Bigr)^j\le1+\frac VP+\frac{2V^2}{P^2}.
+\]
+(a) Put $w_i=2^{-d_i}$, $u=\max(0,-\min_iW_i)\le100000$ and $V_i=W_i+u\in[0,m]$. Non-negative mean surplus means $\sum_iw_iW_i\le0$. Hence
+\[
+\sum_iw_iR^{V_i}\le1+\frac{\sum_iw_iW_i+u}{P}+\frac{2m^2}{P^2}\le1+\frac uP+\frac{2m^2}{P^2}\le R^u\Bigl(1+\frac{2m^2}{P^2}\Bigr),
+\]
+because $R^u\ge1+u/P$. Dividing by $R^u$ and using $S^{-d_i}\le S^{-1}$, the mass is at most $(1+2m^2/P^2)/(1+4m^2/P^2)<1$. (b) Here $W_i\le20T+20D$, so the mass is at most $(1-2^{-20})R^{20(D+T)}<1$ by Lemma~\ref{lem:basic}(a).
+\end{proof}
+
+As an independent cross-check that needs no surrogate, the verification script evaluates for $C=16$ and $C=37$ the \emph{exact} mass $\sum_i2^{-d_i}R^{W_i}S^{-d_i}$ of every row of Table~\ref{tab:rows} and of the composite lists of Section~\ref{sec:composite} in their extreme charge profiles, from the exact powers of $R=1+1/P$, and confirms that each is below $1$. Lemma~\ref{lem:uniform} proves the bound for every list used and every $C\ge16$.
+
+\paragraph{The search.}
+The algorithm is a depth-first search. At a node it applies the cleanup rules of Section~\ref{sec:cleanup} exhaustively, then stops at a \emph{terminal} node or applies the first applicable move of Sections~\ref{sec:highdeg}--\ref{sec:composite}. A node is terminal if it has at most $64$ inputs, or if its output is constant, an affine function, or an AND-type gate of two affine functions of the inputs, or if one of the arguments below exhibits a satisfying assignment explicitly (for instance an XOR-type output reading an input that does not influence its other operand). A terminal node is decided directly in polynomial time, by enumeration, by at most four Gaussian eliminations, or by the explicit construction.
+
+\begin{lemma}[Leaf bound]\label{lem:leaves}
+Suppose that at every non-terminal node the chosen move has total mass at most $1$, where a non-terminal outcome is assigned the mass of a charge dominated by its true parameters, and a terminal outcome is assigned the mass of an arbitrary charge with $1\le d\le20$ and $0\le h\le100D$. Then the search tree below any node $\mathcal C$ has at most $\Phi(\mathcal C)$ leaves.
+\end{lemma}
+
+\begin{proof}
+Induction on the tree. A terminal node has one leaf and $\Phi\ge1$. Cleanup does not increase $\Phi$: each gate-removing rule lowers $H$, and deleting an unused input is Lemma~\ref{lem:basic}(c). A non-terminal child has measure at most its mass times $\Phi(\mathcal C)$, since a larger $d$ or a larger drop only decreases~\eqref{eq:RS}. A terminal child contributes one leaf, and its mass is at least $2^{-20}R^{-100000}S^{-20}>2^{-22}$, while $\Phi(\mathcal C)\ge(\frac85)^{65}>2^{22}$ because $\mathcal C$ has more than $64$ inputs.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlllr@{}}
+\toprule
+\# & outcomes & scaled charges $h$ & weighted sum & margin\\
+\midrule
+1 & $(4D,\,4D)$ & $(1444,1444)$ & $2888$ & $416$\\
+2 & $(3D{+}(3{-}t)E{+}j(D{-}A),\ 3D{+}(3{-}t)E{+}(t{-}j)(D{-}A))$ & $(1248{-}55t{+}110j,\dots)$ & $2496$ & $24$\\
+3 & $(2D,\,5D{+}2E)$ & $(722,1915)$ & $2637$ & $165$\\
+4 & $(2D,\,5D{+}E)$ & $(722,1860)$ & $2582$ & $110$\\
+5 & $(2D,\,4D{+}E{+}A)$ & $(722,1750)$ & $2472$ & $0$\\
+6 & $(2D{+}E,\,4D{+}2E{+}A)$ & $(777,1805)$ & $2582$ & $110$\\
+7 & $(4D{+}E,\,3D{+}E)$ & $(1499,1138)$ & $2637$ & $165$\\
+8 & $(4D{+}E,\,3D)$ & $(1499,1083)$ & $2582$ & $110$\\
+9 & $(2D,\,6D{+}E{-}A)$ & $(722,1970)$ & $2692$ & $220$\\
+10 & $(3D{+}E,\,5D{+}E{-}A)$ & $(1138,1609)$ & $2747$ & $275$\\
+11 & $(2D,\,6D{+}2E{-}2A)$ & $(722,1774)$ & $2496$ & $24$\\
+12 & $(3D,\,5D{+}2E{-}A)$ & $(1083,1664)$ & $2747$ & $275$\\
+13 & $(3D{+}E{+}A,\,3D)$ & $(1389,1083)$ & $2472$ & $0$\\
+14 & $(4D{+}A,\,3D)$ & $(1695,1083)$ & $2778$ & $306$\\
+15 & $(5D{+}A,\,2D)$ & $(2056,722)$ & $2778$ & $306$\\
+16 & $(5D,\,2D)$ & $(1805,722)$ & $2527$ & $55$\\
+17 & $(2D{+}E,\,5D{+}2E)$ & $(777,1915)$ & $2692$ & $220$\\
+18 & $(3D{+}2E,\,4D{+}2E)$ & $(1193,1554)$ & $2747$ & $275$\\
+19 & $(2D,\,4D{+}2A)$ & $(722,1946)$ & $2668$ & $196$\\
+20 & $(3D,\,4D{+}A)$ & $(1083,1695)$ & $2778$ & $306$\\
+21 & $(2D,\,4D{+}3A)$ & $(722,2197)$ & $2919$ & $447$\\
+22 & $(2D{+}E,\,5D{+}2E{+}2A)$ & $(777,2417)$ & $3194$ & $722$\\
+23 & $(2D{+}E,\,7D{+}4E)$ & $(777,2747)$ & $3524$ & $1052$\\
+24 & $(2D{+}E,\,4D{+}3E{+}A)$ & $(777,1860)$ & $2637$ & $165$\\
+\midrule
+25 & $(4D{+}3E;\ 6D{+}2E,\ 6D{+}2E)$ & $(1609;2276,2276)$ & $7770$ & $354$\\
+26 & $(4D{+}2E;\ 4D{+}2E,\ 8D{+}4E{-}A)$ & $(1554;1554,2857)$ & $7519$ & $103$\\
+27 & $(5D{+}3E;\ 5D{+}3E,\ 7D{+}4E)$ & $(1970;1970,2747)$ & $8657$ & $1241$\\
+28 & $(4D{+}3E;\ 4D{+}2E,\ 7D{+}4E)$ & $(1609;1554,2747)$ & $7519$ & $103$\\
+29 & $(4D{+}3E;\ 4D{+}2E,\ 6D{+}2E{+}2A)$ & $(1609;1554,2778)$ & $7550$ & $134$\\
+30 & $(4D{+}2E;\ 4D{+}2E,\ 6D{+}2E{+}2A)$ & $(1554;1554,2778)$ & $7440$ & $24$\\
+31 & weighted sum $\ge18D+4A$ (Lemma~\ref{lem:twoH}) & & $7502$ & $86$\\
+\bottomrule
+\end{tabular}
+\caption{The branching rows at $(D,A,E,T)=(361,251,55,1236)$. Rows 1--24 have two outcomes with $d=1$ (requirement $h_0+h_1\ge2472$); rows 25--31 have outcomes with $d=(1;2,2)$ (requirement $2h_0+h_1+h_2\ge7416$). Row 2 is a family with $0\le j\le t\le3$; all its members have weighted sum $2496$. The margin is the weighted sum minus the requirement; the mean surplus of a two-outcome row is half its margin and that of a three-outcome row a quarter. Every charge satisfies $0\le h\le100D$ and every $|W|\le100000$.}
+\label{tab:rows}
+\end{table}
+
+All rows of Table~\ref{tab:rows} pass, so their masses are below $1$ by Lemma~\ref{lem:uniform}(a). Saving projections have total weight at most $1-2^{-20}$, eliminate at most $20$ inputs per outcome, and are charged $h=-20D$, which is valid by Lemma~\ref{lem:restrict}; their masses are below $1$ by Lemma~\ref{lem:uniform}(b). Two rows are tight to first order (rows $5$ and $13$). Row~2 has mean surplus exactly $q=12$ for every $t$ and $j$, because $D-A=2E$.
+
+\section{Cleanup rules and structural lemmas}\label{sec:cleanup}
+
+Before every move the algorithm applies the following rules exhaustively. Each rule decreases $s$ or $n$, preserves satisfiability in both directions, and allows witnesses to be recovered. For each rule we bound the change of $DH$; every gate-removing rule lowers $DH$ by at least $D-A=110$.
+
+A gate is \emph{marked} if it is AND-type or if it is an XOR-type gate of fan-out at least two (a \emph{branching XOR}). The private XOR-type gates below a marked gate form a \emph{private XOR tree} whose leaves are inputs or marked gates; for a branching XOR the tree includes the branching XOR itself as its root.
+
+\begin{enumerate}[label=(C\arabic*),leftmargin=3.2em]
+\item\label{r:unused} \emph{Unused inputs.} An input of degree $0$ is deleted and set arbitrarily (Lemma~\ref{lem:basic}(c)).
+\item\label{r:degen} \emph{Constant, degenerate, dead and duplicate gates.} A gate computing a constant or a signed copy of an operand (in particular a gate whose two operands coincide) is replaced accordingly, its consumers being redirected with signs adjusted. A gate of fan-out $0$ other than the output is deleted. Two gates with the same operands computing the same function up to output negation are merged. One gate disappears; inputs feeding it only lose wires, except an operand that replaces it, which gains $\fo-1\ge0$ wires and may leave $L$. Hence $\Delta(DH)\le-(D-A)$.
+\item\label{r:privxor} \emph{Private-XOR absorption.} If an XOR-type gate $G=z+u+\gamma$ has a private input operand $z$, then $G$ is replaced by a fresh input $z'$ and $z$ is deleted. Since $z$ feeds only $G$, the signal $u$ does not depend on $z$, and a witness is recovered by $z\eqdef z'+u+\gamma$. Now $s$ and $X$ drop by one and $z$ leaves $L$, so $\Delta(DH)\le-(D+E-A)=-165$.
+\item\label{r:shared} \emph{Guarded shared-parent rule.} Let $G$ have operands $p,u$, and let a successor $J$ of $G$ also read $p$, so that $J$ computes a function $J'(p,u)$. The rule is applied only in three cases:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\fo(G)=1$: $J$ is recomputed by one gate (or a constant or wire) on $(p,u)$ and $G$ is deleted;
+\item $J'$ is degenerate (constant, $\pm p$ or $\pm u$): $J$ is replaced accordingly;
+\item $J'=\pm G$: $J$ is replaced by $\pm G$.
+\end{enumerate}
+If $G$ is AND-type, $J'$ is constant on the half $p=c_G(p)$ and hence not XOR-type. If $G=p+u+\gamma$ is XOR-type and $J=t+\alpha p+\beta G+\omega pG$, then $J'=(t+\beta\gamma)+(\alpha+\beta+\omega+\omega\gamma)p+\beta u+\omega pu$, which is XOR-type only for $\omega=0$, $\beta=1$, $\alpha=0$, i.e.\ only when $J$ computes $\pm G$; that is case (iii), which creates no gate. In case (i) the deleted gate $G$ is itself XOR-type while at most one gate is created. So $X$ never grows, and $\Delta(DH)\le-(D-A)$.
+\item\label{r:collapse} \emph{Three-gate collapse.} Let $G_1=G_1(K,u_1)$ and $G_2=G_2(K,u_2)$ be private AND-type gates controlled together by $K$, i.e.\ $c_{G_1}(K)=c_{G_2}(K)=\kappa$, with a common sole successor $S=S(G_1,G_2)$. On $K=\kappa$ the gate $S$ is a constant $c_0$, and on $K=\kappa+1$ it equals $c_0+h(u_1,u_2)$ for a function $h$ of the type of $S$ or degenerate. Hence $S=c_0+[K=\kappa+1]\cdot h(u_1,u_2)$, and the three gates are replaced by the two gates $N=h(u_1,u_2)$ and $[K=\kappa+1]\wedge N+c_0$. Then $s$ drops by one, $X$ does not grow, and no input gains a wire: $\Delta(DH)\le-D$.
+\item\label{r:cancel} \emph{Cancellation in private XOR trees.} A node occurring twice among the leaves of one private XOR tree cancels: the tree is rebuilt without both occurrences. At least one XOR-type gate disappears, and the surviving leaves keep their degrees: $\Delta(DH)\le-(D+E)$.
+\item\label{r:enable} \emph{Enabled-value substitution and coincident forms.} If an AND-type gate $(y+\alpha)(U+\beta)+\gamma$ has a bare input operand $y$ and a private XOR tree $U$ containing $y$ as a leaf, that leaf is replaced by the constant $\alpha+1$, because the gate ignores $U$ when $y=\alpha$; this removes an XOR-type gate. If the two operand trees of an AND-type gate compute affine forms of the inputs with equal linear parts, the gate is constant or a signed copy of a tree and is removed as in~\ref{r:degen}.
+\item\label{r:guard} \emph{Support guard.} Let an AND-type gate have two private XOR trees $T,U$ with input leaves as operands, and suppose $\supp T\subsetneq\supp U$ for their leaf sets. Let $\nu$ be the neutral value of the gate at its $T$-operand. Replace $U$ by a private XOR tree computing $U+T+\nu$ on the leaf set $\supp U\setminus\supp T$. The gate is unchanged as a function: on $T=\nu$ the new tree equals $U$, and on $T\ne\nu$ the gate ignores that operand. At least one XOR-type gate disappears and no degree rises, so $\Delta(DH)\le-(D+E)$.
+\end{enumerate}
+A circuit to which no rule applies is \emph{reduced}. The following \emph{saving rules} have priority over all other moves.
+\begin{enumerate}[label=(S\arabic*),leftmargin=3.2em]
+\item\label{s:privand} If an AND-type gate $G$ has a private input $z$ and an input $y$ as operands, use the list $\{y=c_G(y)+1\}$, $\{y=c_G(y),\ z=0\}$; on the second member $G$ is constant and $z$ is unused. Its weight is $\frac34$.
+\item\label{s:outand} If the output is an AND-type gate with an input operand $y$, fix $y$. The controlling outcome has a constant output and is decided at once; it is charged as terminal with $d=20$. The weight is $\frac12+2^{-20}$.
+\end{enumerate}
+
+\paragraph{Accounting.}
+Consider an outcome and the set $\mathcal D$ of gates it deletes. The degree of an input changes only when a gate reading it is deleted: it loses a wire if that gate is replaced by a constant or by the other operand, and it gains $\fo-1$ wires if the gate is replaced by a copy of the input. Hence
+\begin{equation}\label{eq:accounting}
+h\;\ge\;D\,|\mathcal D|+E\,|\mathcal D\cap\mathrm{XOR}|-A\,\ell+A\,j,
+\end{equation}
+where $\ell$ is the number of private inputs read by gates of $\mathcal D$ and $j$ the number of inputs whose degree drops from $2$ to $1$. A deleted gate that may lose a private input is thus worth at least $D-A=110$. We always count at an intermediate graph, before optional further cleanup; further cleanup only increases the drop.
+
+\begin{lemma}[Readers of private inputs are product-type]\label{lem:privprod}
+In a reduced circuit every gate that reads a private input is AND-type. If~\ref{s:privand} does not apply, its other operand is a gate. In particular no XOR-type gate and no consumer of an input of degree at least two reads a private input.
+\end{lemma}
+
+\begin{proof}
+A gate reading a private input $z$ is not degenerate, by~\ref{r:degen}. If it were XOR-type, rule~\ref{r:privxor} would absorb $z$. If its other operand were an input,~\ref{s:privand} would apply.
+\end{proof}
+
+\begin{remark}[A ledger cross-check]\label{rem:xorescape}
+Lemma~\ref{lem:privprod} is what makes the neutral-branch rescue of Section~\ref{sec:composite} available: an escape that reads a private input is AND-type, hence has a controlling value. As an independent cross-check, even an XOR-type gate reading a private input would earn $D+E-A=165$ when deleted, against the $D-A=110$ that we count; the excess $E=55$ exceeds the per-query surplus $q=12$.
+\end{remark}
+
+\begin{lemma}[Escape lemma]\label{lem:escape}
+In a reduced circuit, every AND-type gate $G$ that is not the output has, for each operand $p$, a successor that does not read $p$, called an \emph{escape} of $G$ at $p$.
+\end{lemma}
+
+\begin{proof}
+Let $u$ be the other operand. A successor $J$ reading $p$ computes a function $J'(p,u)$ that is constant on $p=c_G(p)$ and, on $p=c_G(p)+1$, constant or a signed copy of $u$. Up to sign the possibilities are: constants, $\pm p$, $\pm G$, and $\pm\widetilde G$ with the \emph{companion} $\widetilde G=[p=c_G(p)+1]\wedge[u=c_G(u)]$. If $\fo(G)=1$, rule~\ref{r:shared}(i) applies. If some successor computes a degenerate function or $\pm G$, rule~\ref{r:shared}(ii) or (iii) applies. Otherwise every successor reading $p$ computes $\pm\widetilde G$ from the operands $(p,G)$, and two of them would be merged by~\ref{r:degen}. So at most one successor reads $p$, while $\fo(G)\ge2$.
+\end{proof}
+
+\begin{lemma}[Constant propagation]\label{lem:propagate}
+In a non-terminal outcome let $Y\ne\emptyset$ be the set of gates that become constant. Every gate of $Y$ is deleted, and so is every \emph{exit}, i.e.\ every gate outside $Y$ with an operand in $Y$; an exit becomes a signed copy of its other operand. Every gate of $Y$ has a path to the output whose first gate outside $Y$ is an exit.
+\end{lemma}
+
+\begin{proof}
+A gate with both operands constant is constant, so an exit has exactly one operand in $Y$. Dead gates were removed and the output is not constant, so every gate of $Y$ has a path to the output, which leaves $Y$ at an exit.
+\end{proof}
+
+\paragraph{Parity queries.}
+Let $V=v+W+\gamma$ be an XOR-type gate, where $v$ is an input of degree two that is not an ancestor of the signal $W$. \emph{Querying $V$ at $v$} is the pair of substitutions $V=\beta$ ($\beta\in\F_2$): the gate $V$ becomes the constant $\beta$, and the other consumer of $v$ receives the signal $\beta+W+\gamma$, a signed copy of $W$, in place of $v$. This is a bijection between the assignments with $V=\beta$ and the assignments of the remaining inputs, it creates no gate, and $W$ keeps its number of uses. More generally, let $T$ be a private XOR tree (possibly rooted at a branching XOR) computing $z+\sum_j\lambda_j+\gamma$, with an input leaf $z$ of degree two that is \emph{free}, i.e.\ no other leaf $\lambda_j$ is a descendant of $z$. Querying $T$ sets its root to $\beta$ and feeds $\beta+\sum_j\lambda_j+\gamma$, rebuilt with one XOR-type gate fewer, to the other use of $z$. In both cases one XOR-type gate disappears net, every consumer of the constant root is deleted, the other leaves keep their degrees, and there is no loss in $L$. A bare input of degree two is queried by fixing it. A branching XOR is \emph{queryable} if its tree has a free input leaf of degree two. A query may increase the AND-depth; Part~II never uses AND-depth below the root.
+
+\section{High degrees and queryable branching XORs}\label{sec:highdeg}
+
+\begin{lemma}[Three base deletions]\label{lem:three}
+Let an outcome pair delete, on each side, three \emph{base} gates that read no private input, $t$ of which are AND-type and the rest XOR-type, where on side $c$ exactly $j_c$ of the AND-type base gates are controlled ($j_0+j_1=t$), and the base gates other than the controlled ones are deleted as signed wires. Suppose that for every controlled AND-type base gate an escape exists which is not a base gate. Then the pair dominates row~2 of Table~\ref{tab:rows}: its mean surplus is at least $q=12$. (If a controlled base gate is the output, its side is terminal and is charged as in row~2.) With four or more base deletions on each side it dominates row~1.
+\end{lemma}
+
+\begin{proof}
+On side $c$ the base gates give $3D+(3-t)E$. Each controlled base gate becomes constant, so its escape reads a constant and is deleted. If the escapes of the controlled gates on one side are distinct, each is worth at least $D-A$ by~\eqref{eq:accounting}. Two controlled gates with a common escape $F$ make $F$ read two constants, so $F$ reads no private input and is worth $D\ge2(D-A)$. Three controlled gates have at least two distinct escapes, since a gate has two operands; one of them reads two controlled gates and is worth $D$, giving $D+(D-A)\ge3(D-A)$. Hence side $c$ has $h_c\ge3D+(3-t)E+j_c(D-A)$, and $h_0+h_1\ge6D+(6-2t)E+t(D-A)=6D+6E=2496$ by $D-A=2E$.
+\end{proof}
+
+\begin{lemma}[High-degree inputs]\label{lem:highdeg}
+In a reduced circuit to which~\ref{s:privand} and~\ref{s:outand} do not apply, fixing an input of degree at least three is a full move of mean surplus at least $q$.
+\end{lemma}
+
+\begin{proof}
+No gate reads the input twice (rule~\ref{r:degen}), so its consumers are distinct, and on either value each consumer becomes constant or a wire. By Lemma~\ref{lem:privprod} no consumer reads a private input, and the input itself has degree at least three. With four or more consumers we get row~1. With three, apply Lemma~\ref{lem:three}: an escape of a controlled consumer does not read the fixed input (Lemma~\ref{lem:escape}), hence is not a consumer. No consumer is an AND-type output, by~\ref{s:outand}.
+\end{proof}
+
+\begin{lemma}[Queryable branching XORs]\label{lem:query}
+Let $X_0$ be a queryable branching XOR in a reduced circuit (no assumption on the degrees of other inputs). If some AND-type successor of $X_0$ reads a private input, querying $X_0$ is a saving projection. Otherwise querying $X_0$ is a full move of mean surplus at least $q$, and at least $4D-T=208$ if $\fo(X_0)\ge3$.
+\end{lemma}
+
+\begin{proof}
+If an AND-type successor $F$ reads a private input $z$, the outcome $X_0=c_F(X_0)$ makes $z$ unused: weights $\frac12+\frac14$. Otherwise no successor reads a private input (XOR-type successors by Lemma~\ref{lem:privprod}). Both outcomes delete one XOR-type gate net and every successor of the constant $X_0$. Apply Lemma~\ref{lem:three} with the query XOR and the successors as base gates; an escape of a controlled successor does not read $X_0$, so it is not a successor.
+\end{proof}
+
+After these moves every input has degree at most two and no branching XOR is queryable. Every \emph{first} marked gate (one with no marked predecessor) is then AND-type, since a first branching XOR has only input leaves, all free. If there is no marked gate the output is affine and the node is terminal.
+
+\section{A first AND with an XOR-tree operand}\label{sec:firstxor}
+
+From now on all inputs have degree at most two, no branching XOR is queryable, the circuit is reduced, and~\ref{s:privand},~\ref{s:outand} do not apply. Let $A$ be a first marked gate. Its operand trees $T_1,T_2$ are private XOR trees whose leaves are inputs; each input occurs at most once per tree~\ref{r:cancel}, the two linear parts are distinct and nonzero~\ref{r:enable}, and no support is properly contained in the other~\ref{r:guard}. Leaves inside XOR-type gates have degree exactly two (Lemma~\ref{lem:privprod}). If $A$ is the output the node is terminal, so assume it is not.
+
+\begin{proposition}[First AND with an XOR-tree operand]\label{prop:firstxor}
+Suppose at least one of $T_1,T_2$ contains an XOR-type gate. Then there is a saving projection, or a full move dominating row $3$, $4$, $5$, $6$ or $17$ of Table~\ref{tab:rows}.
+\end{proposition}
+
+\begin{proof}
+\emph{Saving cases.}
+\begin{enumerate}[label=(\roman*),nosep]
+\item If one operand is a bare private input $z$, query the other tree at any leaf (inputs are sources, so every leaf is free). Its controlling outcome makes $A$ constant and $z$ unused: weights $\frac12+\frac14$.
+\item If a successor $F$ of $A$ reads a private input $z$ (so $F$ is AND-type) and $A$ has at most four input leaves, enumerate all assignments of these leaves. The two linear parts are distinct and nonzero, hence independent, so $A$ takes both values, and on some member $A=c_F(A)$ makes $z$ unused. The total weight is at most $1-2^{-5}$.
+\item If both trees contain gates and two inputs $p,q$ occur in both, then $p,q$ have no other uses and both trees depend on them only through $p+q$. The one-member list $\{p=0\}$ is sound, since $(p,q)\mapsto(0,p+q)$ preserves every signal. Its weight is $\frac12$.
+\end{enumerate}
+Assume none applies.
+
+\emph{One bare input $y$ and a tree $U$ with a gate.} By~\ref{r:enable}, $y\notin U$; by (i) $y$ has degree two. Let $B$ be its other consumer; $B$ reads no private input. Fix $y$. Both outcomes delete $A$ and $B$. On $y=c_A(y)$ the tree $U$ dies and an escape $S_A$ of $A$ at $y$ (Lemma~\ref{lem:escape}), which differs from $B$, is deleted. On the other outcome $A$ becomes a copy of $U$.
+
+If $U$ has at least two gates, it has at least three leaves of degree two, each losing its $U$-wire. If $S_A$ reads a private input, it reads no leaf of $U$, and $B$ reads at most one; hence at least two leaves have their other use at a surviving gate and drop to degree one, earning $2A$, which pays for the loss $A$ at $S_A$. This gives $(2D,\,5D+2E)$, row~3.
+
+If $U=p+q$, then $A$ has three leaves, so by (ii) no successor of $A$ reads a private input. On $y=c_A(y)$ we delete $A,B,U,S_A$. If $A$ has a further successor outside $\{B,S_A\}$, we get $(2D,5D+E)$, row~4. Otherwise, if $p$ or $q$ has its other use at a surviving gate, it earns $A$, giving $(2D,4D+E+A)$, row~5. Otherwise the other uses of $p$ and $q$ lie at $B$ and $S_A$, one each, because each of these gates has only one operand besides $y$ resp.\ $A$. Then $B$ does not read $A$, the only successor of $A$ is $S_A$, and the inputs $y,p,q$ influence the rest of the circuit only through the outputs of $B$ and $S_A$. Keeping one assignment of $(y,p,q)$ for each attainable value of $(B,S_A)$ is a saving projection with at most four members fixing three inputs each.
+
+\emph{Two trees with gates.} By (iii) at most one leaf is common, and by~\ref{r:enable},~\ref{r:guard} each tree has an \emph{exclusive} leaf. Choose the \emph{discarded} tree $T_d$ to have at least two gates if possible, and query the other tree $T_q$ at an exclusive leaf $z$. Both outcomes delete the query XOR and $A$; the controlling outcome also deletes $T_d$ and a successor $S_A$ of $A$. If $T_d$ has at least two gates, it has at least three leaves. Each of them loses its $T_d$-use; the common leaf keeps its occurrence in the rebuilt residual of $T_q$, and the exclusive leaves keep their other uses unless one is read by $S_A$, which then reads no private input. Hence a possible loss at $S_A$ is paid twice over, and we get at least $(2D+E,\,5D+2E)$, row~17. If both trees are single gates, $A$ has at most four leaves, so successors of $A$ read no private input. If $\fo(A)\ge2$, a second successor gives row~17. Otherwise the discarded gate $r+s$ loses both leaves; $S_A$ reads at most one of them, and the other one keeps exactly one use (for the common leaf, this is its occurrence moved by the substitution), earning $A$. This gives $(2D+E,\,4D+2E+A)$, row~6.
+\end{proof}
+
+\section{A first AND on two inputs}\label{sec:firstand}
+
+Now let $A=xy$ (oriented, $c_A(x)=c_A(y)=0$) be a first marked gate on two inputs, which have degree two by~\ref{s:privand}. Let $B$ and $C$ be the other consumers of $x$ and $y$. By~\ref{s:outand}, $A$ is not the output.
+
+\paragraph{Preliminary reductions.}
+\begin{enumerate}[label=(P\arabic*),leftmargin=3em]
+\item\label{p:outxor} If $B$ (or $C$) is the output and XOR-type, the circuit is satisfiable: set $y=0$, so that $A=0$ and the other operand of $B$ no longer depends on $x$, then choose $x$ to make $B=1$.
+\item\label{p:BeqC} If $B=C$, the pair $(A,B)$ is a function of $(x,y)$ alone, and since $A=0$ on three points it takes at most three values. One representative per value is a saving projection with three members fixing two inputs each.
+\item\label{p:succ} If $B$ (say) is a successor of $A$, then by the proof of Lemma~\ref{lem:escape} it computes, as a function of $(x,y)$, a constant, $\pm x$, $\pm A$ or the companion $\pm\widetilde A$. In the first three cases, or if $\fo(A)=1$, rule~\ref{r:shared} applies. In the last case we rewrite $B$ as an AND-type gate on $(x,y)$. This changes neither $s$, $X$ nor $L$ (both inputs already had degree two), so $DH$ is unchanged. Then we apply any newly enabled cleanup and restart; if none applies, $y$ has degree three and we apply~\ref{s:privand},~\ref{s:outand} or Lemma~\ref{lem:highdeg}. The rewrite is followed at once by a strict decrease of $s$ or $n$, so it is never iterated.
+\end{enumerate}
+Hence $B\ne C$, neither reads $A$, and neither is an XOR-type output. Moreover:
+\begin{itemize}[nosep]
+\item $A,B,C$ read no private input (Lemma~\ref{lem:privprod}), and no successor of $A$ reads a private input, by Proposition~\ref{prop:firstxor}(ii) (which applies to any first marked gate with at most four leaves).
+\item For an AND-type $B$, a successor of $B$ that reads a private input is AND-type (Lemma~\ref{lem:privprod}) and is called a \emph{pendant}. A pendant is \emph{neutral} if the constant taken by $B$ on $x=c_B(x)$ is neutral for it, and \emph{controlled} otherwise. Non-pendant successors read no private input.
+\end{itemize}
+
+\begin{lemma}[No shared inputs]\label{lem:noshare}
+If two first marked gates on two inputs share an input, there is a saving projection.
+\end{lemma}
+
+\begin{proof}
+Let $A=xy$ and $A'$ an AND-type gate on $x$ and $w$. If $w=y$ then $B=C=A'$ and~\ref{p:BeqC} applies. Otherwise the list $\{y\ne c_A(y)\}$, $\{y=c_A(y),\,w\ne c_{A'}(w)\}$, $\{y=c_A(y),\,w=c_{A'}(w),\,x=0\}$ is sound, because on the last member $A$ and $A'$ are constant and $x$, whose only uses are $A$ and $A'$, is unused. Its weight is $\frac78$.
+\end{proof}
+
+\begin{lemma}[Knot savings]\label{lem:knots}
+Let $A=xy$ be as above and let all named private inputs be distinct inputs of degree one. Each of the following two-member lists is sound and has weight $\frac34$.
+\begin{enumerate}[label=(K\arabic*),leftmargin=3em]
+\item\label{k:saving} $B=B(x,w)$ is AND-type and every successor of $B$ is a neutral pendant. List: $\{y=1\}$, $\{y=0,\ x=c_B(x)\}$.
+\item\label{k:xor} $C=y+B+\gamma$, $B=B(x,w)$ is AND-type with $c_B(x)=0$, and every successor of $B$ other than $C$ is a neutral pendant. List: $\{x=0\}$, $\{x=1,\ y=1\}$.
+\item\label{k:and} $C=C(y,v)$ is AND-type, $B=B(x,C)$ with $c_B(x)=0$, and every successor of $C$ other than $B$ is a pendant neutral for the constant taken by $C$ on $y=c_C(y)$. List: $\{x=1\}$, $\{x=0,\ y=c_C(y)\}$.
+\item\label{k:sym} $C=C(y,B)$ is AND-type with $c_C(y)=0$, $B=B(x,w)$ is AND-type, and every successor of $B$ other than $C$ is a neutral pendant. List: $\{y=1\}$, $\{y=0,\ x=c_B(x)\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each proof is a reproduction argument: we take a satisfying assignment not covered by the list and modify it inside a window so that every signal leaving the window keeps its value. A pendant $P=P(B,z)$ whose parent becomes the neutral constant is a signed copy of its private input $z$, and choosing $z$ restores the old value of $P$.
+
+\ref{k:saving} An uncovered assignment has $y=0$, so $A=0$ whatever $x$ is. Resetting $x$ to $c_B(x)$ changes only $B$, which becomes constant, and its pendants are restored.
+\ref{k:xor} An uncovered assignment has $x=1$, $y=0$, so $A=0$. Setting $x=0$ keeps $A=0$ and makes $B$ constant; $C$ is restored by choosing $y$, whose only other use is $A$, and the pendants are restored.
+\ref{k:and} An uncovered assignment has $x=0$, so $A=0$ and $B$ is constant independently of $C$. Setting $y=c_C(y)$ keeps $A=0$ and makes $C$ constant; the other successors of $C$ are restored and $B$ is unaffected.
+\ref{k:sym} is~\ref{k:and} with the roles of $(x,B)$ and $(y,C)$ exchanged.
+\end{proof}
+
+If any hypothesis is dropped, each list fails on some instance; for example $\{x=0\},\{x=1,y=1\}$ misses the unique satisfying assignment $(x,y,w)=(1,0,1)$ of $A=xy$, $B=xw$, $C=y+B$, output $\neg A\wedge B\wedge C$, where $B$ has a further non-pendant successor. The verification script checks all four lists exhaustively over all polarities with up to two pendants, and this counterexample.
+
+\begin{proposition}[An AND-type consumer]\label{prop:Band}
+Suppose $B$ or $C$ is AND-type; call an AND-type one $B$, and if both are AND-type and one reads the other, call the reading one $B$. Then there is a saving projection, a terminal outcome, or a full move dominating one of the rows $4$, $5$ and $7$--$16$ of Table~\ref{tab:rows}, or $C$ is AND-type, $\fo(A)=1$ and the successor of $A$ is AND-type. In the last case we call $A$ a \emph{product of type H} and make no move for it.
+\end{proposition}
+
+\begin{proof}
+If $B$ has a controlled pendant, fixing $x$ frees its private input (weights $\frac12+\frac14$). If every successor of $B$ is a neutral pendant,~\ref{k:saving} applies. Hence $B$ has a non-pendant successor $F^*$; likewise $C$, if AND-type, has a non-pendant successor $G^*$. Let $S_A$ denote a successor of $A$. None of $A,B,C$ reads $A$ except as stated, and $S_A\notin\{B,C\}$.
+
+\emph{Case I: $C$ is XOR-type.}
+
+(I.1) \emph{$C$ reads $B$ and $c_B(x)=0$.} If every successor of $B$ other than $C$ is a neutral pendant, use~\ref{k:xor}. Otherwise $B$ has a non-pendant successor $F_2\ne C$. Fix $x$. On $x=1$ we delete $A\equiv y$ and $B$. On $x=0$, $A$ and $B$ are constant, $C$ is a copy of $y$, and $S_A$ and $F_2$ are deleted. If $A$ has a successor other than $F_2$, the five gates $A,B,S_A,F_2,C$ are distinct and we get row~4. Otherwise $\fo(A)=1$ and the successor of $A$ is $F_2$, which reads $A$ and $B$. Then $\fo(C)=1$: if $C$ were branching, its leaf $y$ would be free (a path from $y$ to $B$ through $A$ passes through $F_2$, a successor of $B$, and through $C$ it would need a gate reading $B$ after $C$; both close a cycle), and $C$ would be queryable. So on $x=0$ the input $y$ is left with the single wire into the successor of $C$, earning $A$: row~5.
+
+(I.2) \emph{$C$ reads $B$ and $c_B(x)=1$.} On $x=0$ we delete $A$, $B\equiv\pm w$ and $S_A$, and $y$, now private, absorbs $C$. On $x=1$ we delete $A\equiv y$, the constant $B$ and $C\equiv\pm y$. This is row~7.
+
+(I.3) \emph{$C$ does not read $B$.} Then $F^*\ne C$, and on $x=0$ the private $y$ absorbs $C$. If $c_B(x)=1$, the outcome $x=0$ deletes $A,B,S_A,C$ and $x=1$ deletes $A,B,F^*$: row~8. If $c_B(x)=0$ and some successor of $A$ differs from $F^*$, the outcome $x=0$ deletes $A,B,S_A,F^*,C$: row~4. Otherwise $\fo(A)=1$ and the successor $S$ of $A$ is the only non-pendant successor of $B$. Then $B$ has a pendant, since otherwise $A,B$ would be private, controlled together by $x$ and have the common successor $S$, and~\ref{r:collapse} would apply. Lemma~\ref{lem:I3} below finishes this configuration.
+
+\emph{Case II: $C$ is AND-type.} By the naming convention $C$ does not read $B$, so $F^*\ne C$; also $S_A\ne C$. If $\fo(A)=1$ and the successor of $A$ is AND-type, $A$ is of type H. Otherwise $A$ has two successors or an XOR-type successor, and:
+
+(II.a) \emph{$c_B(x)\ne c_A(x)$.} On $x=0$, $A$ is constant, $B\equiv\pm w$ and $S_A$ are deleted, and $y$ keeps the single use $C$, earning $A$ (if $C$ is deleted instead, it is worth $D\ge A$). On $x=1$, $A\equiv y$, $B$ is constant and $F^*$ is deleted. With an XOR-type $S_A$ this is row~13; with a second successor of $A$, deleted on $x=0$ at full price, it is row~14.
+
+(II.b) \emph{$c_B(x)=c_A(x)=0$ and some successor $S_A$ of $A$ differs from $F^*$.} On $x=0$ we delete $A,B,S_A,F^*$ and $y$ earns $A$; on $x=1$ we delete $A,B$. With an XOR-type $S_A$ this is row~5. With a successor of $A$ outside $\{S_A,F^*\}$ it is row~15 (the vector $(5D+A,2D)$). Otherwise the successors of $A$ are exactly $S_A$ and $F^*$, and $F^*$ reads the two constants $A,B$ on $x=0$. Follow a path from $F^*$ to the output (if none exists outside the constant region, the outcome is terminal). Its first gate outside the constant region is an exit (Lemma~\ref{lem:propagate}), it is not $S_A$ (which would then read two constants), and it is worth at least $D-A\ge E$. If it is $C$, we lose the bonus of $y$ but gain the gate $C$, net $D-A$. This gives the vector $(5D,2D)$ of row~16 or better.
+
+(II.c) \emph{$c_B(x)=c_A(x)$, $\fo(A)=1$ and the successor $S_A$ of $A$ is XOR-type and is the only non-pendant successor of $B$.} Branch on $y$ instead of $x$. As $S_A$ reads $A$ and $B$, it does not read $C$, so $S_A\ne G^*$. If $c_C(y)\ne c_A(y)$, the analysis of (II.a) with $x,y$ exchanged gives row~13 (on $y=1$ the deleted $G^*$ may be $B$, which is still a third gate). If $c_C(y)=c_A(y)$ and $C$ has a non-pendant successor other than $B$, the analysis of (II.b) gives row~5; on $y=0$ the input $x$ earns $A$, or $B$, if it reads $C$, is deleted. Otherwise $B$ reads $C$ and is the only non-pendant successor of $C$, and~\ref{k:and} applies.
+\end{proof}
+
+
+\begin{lemma}[The final configuration of Case I.3]\label{lem:I3}
+Let $A=xy$, $B=B(x,w)$ with $c_B(x)=0$, oriented so that both are $0$ on $x=0$. Let $S=S(A,B)$ be the only successor of $A$ and the only non-pendant successor of $B$, let $B$ have a neutral pendant $P_1$, and let $C=y+T$ be XOR-type, not reading $B$. Then there is a saving projection, a terminal outcome, or a full move dominating row $9$, $10$, $11$ or $12$.
+\end{lemma}
+
+\begin{proof}
+Put $s_0=S(0,0)$, the value of $S$ on $x=0$.
+
+\emph{$S$ is AND-type}, $S(a,b)=(a+\sigma)(b+\tau)+\gamma_S$.
+\begin{itemize}[nosep]
+\item If $s_0=\gamma_S$ (the majority value), put $y^*=\sigma$. Then $\{y\ne y^*\}$, $\{y=y^*,\ x=0\}$ is a saving projection. Indeed, for $y=y^*$ we have $S=\gamma_S$ for both values of $x$: on $x=1$ because $A=y^*=\sigma$ controls $S$, and on $x=0$ because $S=s_0$. So resetting $x$ to $0$ in a satisfying assignment with $y=y^*$ changes only $A$, $B$ and the pendants of $B$; $S$ keeps its value, the pendants are restored through their private inputs, and $C$ is unchanged because $y$ is.
+\item If $s_0\ne\gamma_S$, then $(0,0)$ is the unique minority point, so $S=s_0$ on $x=0$ and $S=\gamma_S$ on $x=y=1$. If $S$ is the output, the circuit is satisfiable. If a successor of $S$ reads a private input, enumerating $\{x=0\},\{x=1,y=0\},\{x=1,y=1\}$ frees it on one member: a saving projection. If $S$ has a successor $J\ne C$, then $J$ reads no private input, and $x=0$ deletes $A,B,S,C,P_1$ (the pendant at cost at most $A$) and $J$ at full price: row~9. Otherwise the only successor of $S$ is $C$, so $C=y+S+\gamma$. On $x=1$, $S$ reads $A\equiv y$, so~\ref{r:shared}(i) merges $S$ and $C$ into one gate on $(y,B)$, computing $y+S(y,b)+\gamma$, which is AND-type in $(y,b)$; the outcome $x=1$ deletes $A$, $B$ and one XOR-type gate net. The input $w$ is not private, since $B$ also reads the input $x$. On $x=0$ we delete $A,B,S,C,P_1$. This is row~10.
+\end{itemize}
+
+\emph{$S$ is XOR-type.} On $x=0$ it reads two constants. If $S$ has a successor other than $C$, or $B$ has a second pendant, this gate is an additional deletion on $x=0$ worth at least $D-A$, and $x=0$ deletes $A,B,S,C,P_1$ and it: row~11. Otherwise $C=y+S+\gamma$ is the only successor of $S$. On $x=1$, rule~\ref{r:shared}(i) merges $S$ and $C$ into $y+(y+B+\gamma_S)+\gamma=\pm B$, deleting at least one further gate, while $x=0$ deletes $A,B,S,C,P_1$: row~12.
+\end{proof}
+
+\begin{proposition}[Two XOR-type consumers]\label{prop:twoxor}
+Let $B=x+\cdots$ and $C=y+T$ be XOR-type, with the preliminary reductions not applicable. Then there is a saving projection or a full move dominating row $6$, $17$ or $18$, or $\fo(A)=1$ and $B,C$ are non-queryable branching XORs that are descendants of the successor $J$ of $A$. In the last case we call $A$ a \emph{product of type X} and make no move for it.
+\end{proposition}
+
+\begin{proof}
+Fix $x$. On $x=1$ we delete $A\equiv y$ and $B$: $2D+E$. On $x=0$ we delete $A$, $B$ and every successor of $A$, and $y$, now private, absorbs $C$. No deleted gate reads a private input. If $\fo(A)\ge2$ this is row~17. Let $J$ be the sole successor of $A$, and suppose $\fo(C)=1$ with sole successor $Q$.
+\begin{itemize}[nosep]
+\item $Q=B$: the only signals leaving $\{A,C,B\}$ are $A$ and $B=x+y+T+\gamma'$, and $(x,y)\mapsto(xy,\,x+y)$ takes three values. The representatives $(1,1),(0,1),(0,0)$ form a saving projection; this holds even if $T$ depends on $A$, since $A$ is preserved.
+\item $Q=J$: on $x=1$, $A\equiv y$ and $J$ becomes a function of $y$ and $T$, so $C$ and $J$ are replaced by one gate that is not XOR-type. This gives row~18. The inputs feeding $C$ and $J$ are $y$ and possibly $T$, and $T$ is not private by~\ref{r:privxor}.
+\item $Q\notin\{B,J\}$: if $Q$ is deleted on $x=0$, the outcome deletes $A,B,C,J,Q$: row~17. Otherwise the fresh input replacing $C$ has the single use $Q$, earning $A$: row~6.
+\end{itemize}
+By symmetry the same applies if $\fo(B)=1$, fixing $y$. Hence $B$ and $C$ are branching XORs. Since $B$ is not queryable, some leaf of its tree depends on $x$; the consumers of $x$ are $A$ and $B$, so that leaf is a descendant of $J$. Similarly for $C$.
+\end{proof}
+
+\begin{lemma}[Representatives]\label{lem:reps}
+The map $(x,y)\mapsto(xy,\,x+y)$ takes exactly three values, and $(x,y)\mapsto(xy,B(x,y))$ takes at most three values for every $B$.
+\end{lemma}
+
+\begin{proof}
+$(0,0)\mapsto(0,0)$, $(0,1),(1,0)\mapsto(0,1)$ and $(1,1)\mapsto(1,0)$. For the second map, $xy=0$ on three points and $=1$ on one.
+\end{proof}
+
+\section{The earliest non-first marked gate}\label{sec:K}
+
+Suppose that none of the moves of Sections~\ref{sec:highdeg}--\ref{sec:firstand} applies. Then every first marked gate is a \emph{first product} $A_i=x_iy_i$ on two inputs of degree two, of type H or of type X, and by Lemma~\ref{lem:noshare} distinct first products have disjoint inputs. A non-first marked gate exists: the successor of a type H product is AND-type, and the consumers $B_i,C_i$ of a type X product are branching XORs below its successor. Fix a topological order and let $K$ be the earliest non-first marked gate. The leaves of the private XOR trees below $K$ are inputs and marked gates earlier than $K$, i.e.\ first products. A type H product never occurs inside an XOR tree, since its only successor is AND-type, so it can only be a bare operand of an AND-type $K$. For a type X product $A_i$ below $K$, its successor lies in the private tree of $K$ or equals $K$, so every path leaving $A_i$ passes through $K$, and $B_i,C_i$ are descendants of $K$. Private XOR trees may be rearranged freely; this changes neither $s$, $X$ nor any degree.
+
+We use repeatedly the following \emph{freeing principle}. If a complete list of restrictions, each fixing at most $19$ inputs, has a member on which some input $z$ becomes unused, then adding $z=0$ to that member gives a saving projection. Indeed $z$ is unused there, so no witness is lost, and the weight drops by at least $2^{-20}$. In particular, if a signal $S$ can be forced to each of its two values by such lists, then no AND-type successor of $S$ reads a private input in a non-saving case.
+
+\begin{lemma}\label{lem:KnotB}
+If $K\in\{B_i,C_i\}$ for a first product $A_i$ below $K$, then fixing the other input of $A_i$ dominates row~$1$. Otherwise no input of a first product below $K$ is a leaf below $K$.
+\end{lemma}
+
+\begin{proof}
+An input $x_i$ that is a leaf below $K$ is read by a gate of the private tree of $K$; its only consumers are $A_i$ and the branching XOR $B_i$, so this gate is $K=B_i$. As $B_i$ does not read $A_i$~\ref{p:succ}, $K=x_i+G$ where the private tree $G$ contains $A_i$, so the tree of $K$ has $m\ge2$ XOR-type gates. Fix $y_i$. On $y_i=0$ we delete $A_i$ and $C_i$, the tree gate reading $A_i$ becomes a wire, and $x_i$, now private, absorbs the remaining $m-1$ gates of the tree by~\ref{r:privxor}: at least $D+3(D+E)$. On $y_i=1$, $A_i\equiv x_i$ is deleted, the two occurrences of $x_i$ in the tree cancel by~\ref{r:cancel}, removing two XOR-type gates, and $C_i$ is deleted: at least $D+3(D+E)$. No deleted gate reads a private input. The case of $C_i$ is symmetric.
+\end{proof}
+
+\subsection{Case 1: \texorpdfstring{$K$}{K} is a branching XOR}
+
+An input leaf $z$ of the tree of $K$ would be free (no other leaf depends on it, by Lemma~\ref{lem:KnotB}) and of degree two, so $K$ would be queryable. Hence all leaves are type X products, $r\ge2$ of them, and $K=A_1+\cdots+A_r$ up to sign. The $2r$ consumers $B_j,C_j$ are distinct: a common one would read two inputs and could not descend from $K$.
+
+\begin{enumerate}[label=(1\alph*),leftmargin=2.6em]
+\item\label{c:1a} \emph{$K$ feeds some $B_i$ or $C_i$}, say $B_1=x_1+K$. Fix $y_1$. On $y_1=0$ we delete $A_1$, $C_1$ and the tree gate reading $A_1$, and $x_1$, now private, absorbs $B_1$. On $y_1=1$ we delete $A_1\equiv x_1$ and $C_1$, rearrange the tree to $K=x_1+T_1$, rule~\ref{r:shared}(ii) replaces $B_1$ by $\pm T_1$, and $x_1$ then absorbs $K$. Both outcomes give at least $4D+3E$: row~1.
+\item\label{c:1b} \emph{An AND-type successor $F$ of $K$ reads a private input $z$.} On $x_1=1$ the input $y_1$ becomes a free leaf of $K=y_1+T_1$. The list $\{x_1=0\}$, $\{x_1=1,\,K=c_F(K)+1\}$, $\{x_1=1,\,K=c_F(K),\,z=0\}$ is a saving projection of weight $\frac78$.
+\item\label{c:1c} \emph{Otherwise} the successors of $K$ avoid all $B_j,C_j$ and read no private input. For an index $i$ consider the three outcomes $\{x_i=0\}$ and $\{x_i=1,\,K=c\}$ for $c\in\F_2$, where on $x_i=1$ the gate $A_i\equiv y_i$ is a free leaf of $K$ and $K$ is queried at $y_i$; that is, $y_i$ is replaced by $c+\sum_{j\ne i}A_j$ (with the appropriate sign) at its other consumer $C_i$. On $x_i=0$ we delete $A_i$, $B_i$, the tree gate reading $A_i$, and $C_i$, which the now private $y_i$ absorbs:
+\[
+h_0=4D+3E=1609 .
+\]
+On $x_i=1,K=c$ we delete $A_i$, $B_i$, one XOR-type gate net, and every successor of the constant $K$. If $\fo(K)\ge3$ each queried outcome has $h\ge6D+2E$, which is row~25. If $\fo(K)=2$ we use the composite move of Section~\ref{sec:composite}.
+\end{enumerate}
+
+\subsection{Case 2: \texorpdfstring{$K$}{K} is AND-type and no type H product feeds it}
+
+Let $T_L,T_R$ be the operand trees of $K$. Their leaves are inputs and type X products, at least one leaf is a product, and an input leaf $z$ of a tree is free and has degree two (it is not an input of a first product by Lemma~\ref{lem:KnotB}).
+
+\begin{enumerate}[label=(2\alph*),leftmargin=2.6em]
+\item\label{c:2a} \emph{Some side has an input leaf and the other side contains a product.} (If one side has an input leaf and only the same side contains products, the other side consists of input leaves, and we exchange the roles.)
+\begin{itemize}[nosep]
+\item If $T_L$ is a bare private input $z$, then $T_R$ is not a bare input~\ref{s:privand}. If $T_R$ has an input leaf, query $T_R$ at it; the outcome controlling $K$ frees $z$. If $T_R$ is a single product, Proposition~\ref{prop:firstxor}(ii) gives a saving. If $T_R=A_1+\cdots+A_r$ with $r\ge2$, the list of~\ref{c:1b} with $T_R$ in place of $K$ frees $z$.
+\item Otherwise $T_L$ has an input leaf $z$ of degree two and $T_R$ contains a product $A'=x'y'$. Query $T_L$ at $z$, or fix $z$ if $T_L=z$. Both outcomes delete $K$ and the query XOR, or $K$ and the other consumer of the bare $z$ (which reads no private input): at least $2D$. On the controlling outcome the tree $T_R$ dies with $A'$, and $x',y'$ become private and absorb $B',C'$. These two gates are distinct and descend from $K$; hence neither is the other consumer of a bare $z$, since a gate reading only $z$ and $x'$ (or $y'$) does not depend on $K$. If $z$ also occurs in $T_R$, its occurrence there is replaced by the residual of $T_L$, which disappears with $T_R$. This gives at least $(2D,\,5D+2E)$, row~3.
+\end{itemize}
+\item\label{c:2b} \emph{Both sides consist of products, and $T_L=A_1+T_1$ contains $r\ge2$ of them.} Use the outcomes $\{x_1=0\}$, $\{x_1=1,\,T_L=c\}$ with $T_L$ queried at $y_1$. On $x_1=0$ we delete $A_1,B_1,C_1$ and one XOR-type gate: $4D+3E$. On the neutral value of $T_L$ we delete $A_1$, $B_1$, one XOR-type gate net and $K$: $4D+2E$. On the controlling value we also delete a product $A'$ of $T_R$ and absorb its consumers $B',C'$: $7D+4E$. This is row~28.
+\item\label{c:2c} \emph{$K=K(A,A')$ for two bare products $A=xy$, $A'=uv$.} Write $B_x,B_y,B_u,B_v$ for the consumers of the four inputs; they are distinct branching XORs descending from $K$.
+\begin{itemize}[nosep]
+\item If $c_K(A)=0$, fix $x$. On $x=1$ we delete $A$ and $B_x$: $2D+E$. On $x=0$ we delete $A$, $B_x$, $K$, the dead $A'$, and the absorbed $B_y,B_u,B_v$: $7D+4E$. This is row~23. The case $c_K(A')=0$ is symmetric.
+\item Otherwise $c_K(A)=c_K(A')=1$. Use the outcomes $\{x=0\}$, $\{x=1,y=0\}$, $\{x=y=1\}$. On the first two $K\equiv\pm A'$ and we delete $A,K,B_x,B_y$: $4D+2E$ each. On $x=y=1$ we delete $A,A',K$ and the four XORs: $7D+4E$. Let $Y_c$ be the set of gates among $K,B_x,B_y$ that are constant on $x=y=1$; it contains $K$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item If $Y_c$ contains the output, $x=y=1$ is terminal and is charged $8D+4E-A$: row~26.
+\item If a gate of $Y_c$ has a successor $W\notin\{B_x,B_y,B_u,B_v\}$, then $W$ is an exit on $x=y=1$, worth at least $D-A$: $8D+4E-A$, row~26.
+\item If $Y_c=\{K\}$ and the successors of $K$ lie in $\{B_u,B_v\}$, then on the first two outcomes $K\equiv\pm uv$ feeds only $B_u,B_v$. Using $u+uv=u\bar v$ and $v+uv=\bar uv$, the gates $A'$ and those of $B_u,B_v$ present are replaced by AND-type gates on $(u,v)$: one gate and at least one XOR-type gate disappear, and no degree changes. This gives $5D+3E$ on both, and row~27.
+\item Otherwise every successor of a gate of $Y_c$ lies in $Y_c\cup\{B_u,B_v\}$ and $Y_c\ne\{K\}$, so $Y_c$ contains $B_x$ or $B_y$, whose other operands then lie in $Y_c$. Let $R^*$ consist of $A$, $A'$, $Y_c$ and those of $B_u,B_v$ that read a gate of $Y_c$. The only inputs of $R^*$ are $x,y,u,v$, and the rest of the circuit sees $R^*$ only through at most three bits: the outputs of $B_u,B_v$ if they belong to $R^*$, the inputs $u$ or $v$ otherwise, and at most one of $x,y$ (the one whose consumer is not in $Y_c$). Keeping one assignment of $(x,y,u,v)$ per attainable value of these bits is a saving projection with at most $8$ members fixing $4$ inputs: weight $\frac12$.
+\end{enumerate}
+\end{itemize}
+\end{enumerate}
+
+The case analysis of~\ref{c:2a}--\ref{c:2c} is exhaustive: if no side has an input leaf, both sides consist of products, and either one side has two of them~\ref{c:2b} or both are single products~\ref{c:2c}.
+
+\subsection{Case 3: a type H product feeds \texorpdfstring{$K$}{K}}
+
+Let a type H product $A=xy$ with consumers $B,C$ (AND-type, with non-pendant successors) be a bare operand of $K$. Then $B,C$ are non-first marked gates, since a first one would share an input with $A$ (Lemma~\ref{lem:noshare}); hence they come after $K$. Up to a free output sign write
+\[
+K=\ell(A)\wedge T,\qquad \ell(A)\in\{A,\bar A\},
+\]
+where $\ell(A)=A$ means that $A=0$ controls $K$. The other operand $T$ is an input, a single product, or a private XOR tree whose leaves are inputs and type X products. It does not depend on $x,y$, because their other consumers $B,C$ come after $K$. An input leaf of $T$ is not an input of a first product (its other use would be an AND or a branching XOR, not a private XOR), so it is free, and the consumers $B_j,C_j$ of a type X product in $T$ descend from $K$.
+
+\emph{Forcing $T$.} Both values of $T$ can be forced by a short complete list, independently of $(x,y)$: query an input leaf of $T$ (fix it if bare); for a sum of products set one factor of one product to $1$ and query the sum at the other factor, which is then free; for a single product fix both inputs. Hence by the freeing principle we may assume: no successor of $K$ reads a private input; $T$ is not a bare private input; and if $K$ is the output it attains both values, so the circuit is satisfiable and the node is terminal. Moreover, if $\ell(A)=\bar A$, no successor of $K$ is $B$ or $C$: if $B=B(x,K)$, set $y=0$ (so $K\equiv T$ up to sign and $A=0$ no longer depends on $x$) and force $T$ so that $K$ controls $B$; then $x$ is unused. Let $J$ denote a successor of $K$.
+
+\begin{enumerate}[label=(H\arabic*),leftmargin=2.6em]
+\item\label{h:leaf} \emph{$T$ has an input leaf $z$.} Query $T$ at $z$, or fix $z$ if $T=z$; let $D_z$ be the other consumer of a bare $z$, which reads no private input and is not $B$ or $C$ (otherwise it would be a first product sharing an input with $A$). By Lemma~\ref{lem:escape}, $K$ has a successor not reading $z$, so $J\ne D_z$ can be chosen. Both outcomes delete $K$ and the query XOR or $D_z$: $2D$. The controlling outcome also deletes the dead $A$ and $J$, and makes $x,y$ private unless their other consumer is $J$.
+\begin{itemize}[nosep]
+\item If $J$ can be chosen outside $\{B,C\}$: $(2D,\,4D+2A)$, row~19.
+\item If $K$ has two successors outside $\{D_z\}$, both in $\{B,C\}$: the controlling outcome deletes $K$, the query XOR or $D_z$, $A$, $B$, $C$: $(5D,\,2D)$, row~16.
+\item If $\fo(K)=1$ with successor $B$: on the neutral outcome $K\equiv\pm A$ feeds only $B=B(x,K)$, and rule~\ref{r:shared}(i) merges $A$ into $B$, which becomes one gate on $(x,y)$; this deletes $A$, and no private input gains a wire. The controlling outcome keeps $y$'s bonus. This gives $(3D,\,4D+A)$, row~20.
+\item Otherwise $T=z$ is bare and the successors of $K$ are exactly $D_z$ and $B$ (or $C$). On the controlling outcome $D_z$ reads two constants, so it is constant; it is the output (terminal) or has a successor $W$, which is an exit and is not $A,B,K,D_z$. If $W=C$, it reads no private input and is worth $D$; otherwise it is worth at least $D-A$ and $y$ keeps its bonus. Either way the controlling outcome has at least $5D$: row~16.
+\end{itemize}
+\item\label{h:prod} \emph{$T$ consists of first products.}
+\begin{itemize}[nosep]
+\item If $\ell(A)=A$, fix $x$. On $x=0$ we delete $A$, $B$, $K$ and a product $A_1$ of the dead $T$; $y$ and the two inputs of $A_1$ become private (their other consumers are not deleted, and are not $B$ by Lemma~\ref{lem:noshare}). On $x=1$ we delete $A\equiv y$ and $B$. This is $(2D,\,4D+3A)$, row~21.
+\item If $T=\pm A'$ for a type H product $A'$ and $\ell(A')=A'$, the previous item applies with $A'$ in place of $A$. If $\ell(A)=\bar A$ and $\ell(A')=\bar A'$, Lemma~\ref{lem:twoH} below applies (row~31).
+\item If $\ell(A)=\bar A$ and $T$ contains $r\ge2$ type X products, choose one of them, $U=uv$, and its orientation so that the consumer $D_u$ of $u$ differs from $J$ (there are at least four inputs with distinct consumers). Use $\{u=0\}$ and $\{u=1,\,T=c\}$ with $T$ queried at $v$. On $u=0$ we delete $U$, the tree gate reading it, $D_u$, and $D_v$ (absorbed by $v$): $4D+3E$. On $u=1$ we delete $U$, $D_u$, one XOR-type gate net and $K$: $4D+2E$; on the value controlling $K$ we also delete the dead $A$ and $J$ (not $B,C$), and $x,y$ become private: $6D+2E+2A$. This is row~29.
+\item If $\ell(A)=\bar A$ and $T=\pm U$ for a single type X product $U=uv$ with consumers $D_u,D_v$: if $U=0$ controls $K$, fix $u$; on $u=0$ we delete $U,D_u,D_v,K,A$ and gain $x,y$, and on $u=1$ we delete $U,D_u$: $(2D+E,\,5D+2E+2A)$, row~22. Otherwise use $\{u=0\}$, $\{u=1,v=0\}$, $\{u=v=1\}$. The first two delete $U,K,D_u,D_v$: $4D+2E$ each. The last deletes $U,D_u,D_v,K,A$, gains $x,y$, and deletes one further gate: a successor $J\notin\{D_u,D_v\}$ of $K$ if one exists; otherwise $K$ feeds only $D_u,D_v$, and a constant one of them, say $D_u=\pm(u+K)$, has a successor $W\ne D_v$. Here $W$ is not $B$ or $C$ and reads no private input, since $D_u$ can be forced to either value with $y=0$ (or $x=0$) and $v=0$, by varying $u$, which would free $x$ (or $y$) or the private input. This gives $6D+2E+2A$: row~30.
+\end{itemize}
+\end{enumerate}
+
+\begin{lemma}[Two products of type H]\label{lem:twoH}
+Let $K=\bar A\wedge\bar A'$ up to output sign, where $A=xy$ and $A'=uv$ are products of type H with consumers $B_x,B_y,B_u,B_v$. Then there is a saving projection, a terminal outcome, or a full move with outcomes $d=(1,2,2)$ whose charges satisfy $2h_0+h_{10}+h_{11}\ge18D+4A=7502$.
+\end{lemma}
+
+\begin{proof}
+The four consumers are distinct and are not first products (Lemma~\ref{lem:noshare}). If $K$ is the output, the circuit is satisfiable. $K$ is forced to $0$ by $x=y=1$ and to $1$ by $x=u=0$, so no successor of $K$ reads a private input. No successor of $K$ is one of the four consumers: if, say, $B_x$ reads $K$ and $c_{B_x}(K)=0$, then $u=v=1$ forces $K=0$ and makes $A$ dead, so $x$ is unused; if $c_{B_x}(K)=1$, then $y=u=0$ forces $K=1$ and $A=0$, so again $x$ is unused. These are savings of weight $\frac78$.
+
+Rename the products and their inputs so that $B_x$ is the latest of the four consumers. Choose a non-pendant successor $F$ of $B_x$ and a successor $J$ of $K$, with $J\ne F$ if possible. Both lie outside the four consumers, read no private input, and read none of $x,y,u,v$ ($F$ comes after all four consumers). Use the outcomes $\{x=0\}$, $\{x=1,y=0\}$, $\{x=y=1\}$. Always delete $A$, $B_x$ and $K$ (a copy of $\bar A'$, or a constant), and $B_y$ when $y$ is fixed. On $x=0$ the input $y$ becomes private; on $x=y=1$ the dead $A'$ is deleted and $u,v$ become private. The base charges are $3D+A$, $4D$, $5D+2A$, with weighted sum $15D+4A$. On the outcome or outcomes where $B_x$ is controlled ($x=0$ if $c_{B_x}(x)=0$, both $x=1$ outcomes otherwise) $F$ is an exit, adding $2D$ to the weighted sum; on $x=y=1$ the gate $J$ is an exit, adding $D$. These additions do not affect the private bonuses. They are distinct unless $F=J$ and $c_{B_x}(x)=1$.
+
+In that collision $F$ reads $B_x$ and $K$, both constant on $x=y=1$, so $F$ is constant there. If it is the output, that outcome is terminal. Otherwise let $W$ be a successor of $F$; it comes after the four consumers and is an exit. If $W$ reads no private input it adds the missing $D$. Otherwise $W$ reads a private input $z$. Let $\kappa$ be the value of $B_x$ on $x=1$. If $F(\kappa,0)\ne F(\kappa,1)$, one of the restrictions $\{x=y=1\}$ (where $K=0$) and $\{x=1,y=0,u=0\}$ (where $K=1$) makes $F$ control $W$ and frees $z$: a saving. If $F(\kappa,\cdot)$ is constant, then $F=J$ is the only successor of $K$ (by the choice of $J$), and on $\{x=1,y=0\}$ the constant $F$ no longer reads $K$, so $K$ and then $A'$ are dead; the deletion of $A'$, which reads no private input, adds the missing $D$ on that outcome. In all cases $2h_0+h_{10}+h_{11}\ge18D+4A$.
+\end{proof}
+
+\section{The composite move for a fan-out-two parity of products}\label{sec:composite}
+
+\subsection{Setting and base charges}
+
+In this section $K=A_1+\cdots+A_r$ ($r\ge2$, up to sign) is as in Case~\ref{c:1c}: a branching XOR whose private tree has the type X products $A_j=x_jy_j$ as its only leaves, with $\fo(K)=2$, successors $G_1,G_2$ (indexed in topological order) that read no private input and avoid the $2r$ distinct branching XORs $B_j,C_j$, and these XORs are strict descendants of $K$. Every input $x_j,y_j$ has degree two. Only these local facts are used, so the section applies verbatim to the smaller parities produced on zero branches below. We write $t\in\{0,1,2\}$ for the number of AND-type gates among $G_1,G_2$; each of them is controlled by exactly one value of $K$, and $b_c$ denotes the number controlled by $K=c$, so $b_0+b_1=t$.
+
+\paragraph{Extras.} For $c\in\F_2$ consider the circuit with $K$ replaced by the constant $c$. For every successor $G$ controlled by $K=c$ select an escape $E_G$ of $G$ at $K$ (Lemma~\ref{lem:escape}); if $G$ is the output, the outcome $K=c$ will be terminal. If both successors are controlled by $c$ and have a common escape $F$, then $F$ reads two constants and is constant; select instead $F$ and the first gate $W$ outside the constant region on a path from $F$ to the output (an exit by Lemma~\ref{lem:propagate}; if there is none the outcome is terminal). The selected gates are the \emph{extras}; there are at most two over both values of $c$. Extras come after $K$, are not $G_1,G_2$ (an escape does not read $K$; the exit $W$ is outside the constant region, which contains the controlled $G$'s), and are not in the tree of $K$.
+
+\begin{lemma}[Base charges]\label{lem:base}
+Fix an index $i$ and an orientation of $A_i$ such that the consumer $B_i$ of the fixed input $x_i$ is not an extra. The outcomes $\{x_i=0\}$, $\{x_i=1,K=0\}$, $\{x_i=1,K=1\}$ have charges at least
+\[
+h_0=4D+3E=1609,\qquad h_c=5D+(4-t)E+(D-A)\,b_c\quad(c\in\F_2),
+\]
+and their mean surplus is $\frac12(h_0-T)+\frac14(h_0'+h_1-4T)=-d_0=-37$, where $h_0'$ denotes the charge of the outcome $K=0$.
+\end{lemma}
+
+\begin{proof}
+$h_0$ was computed in~\ref{c:1c}. On $x_i=1,K=c$ we delete $A_i\equiv y_i$ ($D$), $B_i\equiv\pm$ its other operand ($D+E$), one XOR-type gate net ($D+E$), and $G_1,G_2$ ($2D+(2-t)E$); none of them reads a private input. Every controlled successor $G$ is constant, so its selected extra reads a constant and is deleted; it is worth at least $D-A$ by~\eqref{eq:accounting}. Two controlled successors with a common escape $F$ give $F$ (worth $D$, as it reads two constants) and $W$ (worth at least $D-A$), at least $2(D-A)$. The extras are distinct from the other deleted gates. Finally $h_0'+h_1=10D+(8-2t)E+(D-A)t=10D+8E$ because $D-A=2E$, and $\frac{1609-1236}{2}+\frac{3610+440-4944}{4}=-37$.
+\end{proof}
+
+\paragraph{The escape dichotomy.}
+\begin{itemize}
+\item[($\alpha$)] \emph{Some extra reads no private input.} Choose the fixed input among the $2r\ge4$ inputs $x_j,y_j$ so that its consumer is not one of the at most two extras. That extra is worth at least $D$ instead of the counted $D-A$, a bonus of $A$ on an outcome of probability $\frac14$: the mean surplus is at least $-37+\frac A4=\frac{103}4$. (For a common escape the bonus is $D+(D-A)-2(D-A)=A$.)
+\item[($\beta$)] \emph{Every extra reads a private input.} Then there is no common escape, each extra $E_G$ reads exactly the controlled gate $G$ and a private input $z_G$, and $E_G$ is AND-type by Lemma~\ref{lem:privprod}, so it has a controlling value $c_{E_G}(G)$ at its $G$-pin. No extra is one of the XORs $B_j,C_j$, which read no private input. We choose $i$ and the orientation of $A_i$ so that $C_i$, the consumer of the queried input $y_i$, is the \emph{last} of the $2r$ XORs $B_j,C_j$ in the topological order.
+\end{itemize}
+
+\subsection{Protected candidates and the neutral-branch rescue}
+
+\begin{definition}[Protected configuration]\label{def:protected}
+Let $\mathcal V$ be a set of $p\le7$ XOR-type gates, the \emph{candidates}, in a reduced circuit. Each $V\in\mathcal V$ reads directly an input $v$, its \emph{designated input}, and one other signal $W_v$; the designated inputs are distinct and have degree two, and the other consumer $P(v)$ of $v$, its \emph{product}, is AND-type (two designated inputs may share a product). The configuration is \emph{protected} if
+\begin{enumerate}[label=(\roman*),nosep]
+\item every candidate has at least two distinct consumers, and
+\item no product $P(v)$, $v$ designated, has a directed path to any candidate.
+\end{enumerate}
+\end{definition}
+
+By (ii), each designated input $v$ is free at its candidate: a path from $v$ to $W_v$ would avoid $V$, hence start with $P(v)$, and $P(v)\to\cdots\to W_v\to V$ would contradict (ii). Querying a candidate $U$ at its designated input $u$ is the complete pair $U=\beta$ ($\beta\in\F_2$), with $u\eqdef\beta+W_u+\gamma$ fed to $P(u)$.
+
+\begin{lemma}[Neutral-branch rescue]\label{lem:rescue}
+Let $S$ be a signal and consider a complete pair of outcomes $\{\ldots,S=c\}$ and $\{\ldots,S=c+1\}$ (the dots denote common restrictions). Let $G$ be an AND-type successor of $S$ with $c_G(S)=c$ whose other operand, on the outcome $S=c+1$, is a signed copy of a signal $V=v+W_v+\gamma_V$, where $v$ is an input and $W_v$ is a signal independent of $v$ (or $W_v=0$, i.e.\ $V$ is the input $v$). Let $E$ be an AND-type successor of $G$ that reads $G$ and a private input $z$. Then refining the outcome $S=c+1$ by the pair $V=\beta$ ($\beta\in\F_2$) and fixing $z=0$ on the member with $G=c_E(G)$ yields a saving projection.
+\end{lemma}
+
+\begin{proof}
+On $S=c+1$ the gate $G$ is neutral, so $G=\pm V$, and as $V$ ranges over both values so does $G$. The substitution $v\eqdef\beta+W_v+\gamma_V$ (fixing $v$ if $W_v=0$) is a bijection onto the assignments with $V=\beta$. On the member with $G=c_E(G)$ the gate $E$ is constant, and its private input $z$ has no other use. Moreover $z$ does not occur in any substituted expression: its only consumer $E$ is a descendant of $G$, hence of $S$ and of $V$, so $z$ is an ancestor neither of $W_v$ nor of the signals substituted earlier (which are ancestors of $S$). Hence fixing $z=0$ there loses no witness, and the total weight drops by a dyadic amount.
+\end{proof}
+
+\begin{lemma}[Strong protection]\label{lem:protect}
+Consider one of the following complete pairs in a reduced circuit, together with a set $\mathcal V'$ of at most seven candidates.
+\begin{enumerate}[label=(\Alph*),nosep]
+\item\label{pr:K} (\emph{The $K$-step.}) Case~($\beta$): the pair $\{x_i=1,K=c\}$, $c\in\F_2$, and $\mathcal V'\subseteq\{B_j,C_j:j\ne i\}$, with designated inputs $x_j$ resp.\ $y_j$ and products $A_j$.
+\item\label{pr:Q} (\emph{A candidate query.}) A protected configuration $\mathcal V$, the query of its topologically last candidate $U$ with $\fo(U)=2$, successors reading no private input, and selected escapes that all read private inputs; and $\mathcal V'=\mathcal V\setminus\{U\}$.
+\end{enumerate}
+Let one outcome be non-terminal, let no further cleanup rule apply to it after the counted deletions, and suppose the neutral-branch rescue (Lemma~\ref{lem:rescue}) does not produce a saving projection. Then $\mathcal V'$ is a protected configuration on that outcome. In words: no continuing full move ever loses a candidate use.
+\end{lemma}
+
+\begin{proof}
+Let $c$ be the value of the outcome, and call $G_1<G_2$ the two successors of the queried signal ($K$ or $U$). The counted deletions are: in~\ref{pr:K}, $A_i$, the rebuilt tree gates, $B_i$, $G_1$, $G_2$ and the extras; in~\ref{pr:Q}, $U$, $G_1$, $G_2$ and the selected escapes. We use two order facts. In~\ref{pr:K} every candidate precedes $C_i$ and is a strict descendant of $K$; hence $G_1$ reads no strict descendant of $K$ (such a descendant is reached from $K$ through $G_1$ or $G_2$, so it comes after $G_1$), and $G_2$ has a single pin besides $K$. In~\ref{pr:Q} every candidate precedes $U$, hence precedes $G_1,G_2$ and the escapes.
+
+\emph{Survival.} No candidate is a counted deletion: candidates are XOR-type, while $A_i$, the escapes and the extras are AND-type (Lemma~\ref{lem:privprod}); in~\ref{pr:K}, $G_1,G_2$ avoid the $B_j,C_j$ and tree gates are private; in~\ref{pr:Q}, $G_1,G_2$ come after $U$. If the other operand $W_v$ of a candidate was deleted, the candidate now reads the signal that replaced it; if this is a constant, a private input or $v$ itself, a cleanup rule (\ref{r:degen} or~\ref{r:privxor}) applies, contrary to assumption. So every $V\in\mathcal V'$ is still an XOR-type gate reading $v$.
+
+\emph{Products.} In~\ref{pr:K} the products $A_j$, $j\ne i$, lie in the tree of $K$ and are not deleted. In~\ref{pr:Q} a product $P(v)$ is not a selected escape, since a selected escape reads a private input while $P(v)$ reads the non-private $v$ and one more signal. Suppose $P(v)$ is a direct successor of $U$, so that it reads $U$ and $v$. It is AND-type and controlled on one of the two outcomes, where its selected escape reads a private input; on the other outcome $P(v)\equiv\pm v$. Lemma~\ref{lem:rescue} (with $V=v$) then gives a saving projection, which was excluded. Hence every product survives with its wire from $v$, and every designated input still has degree two.
+
+\emph{Fan-out.} Let $V\in\mathcal V'$ and follow its uses at deleted gates, counting wires at the intermediate graph.
+\begin{itemize}[nosep]
+\item Extras and escapes read a controlled gate and a private input, not $V$. In~\ref{pr:K}, $A_i$ and the tree gates do not read $V$, and $G_1$ reads no candidate and not $B_i$.
+\item In~\ref{pr:Q}, if $U$ reads $V$ (that is, $W_u=V$), the substitution moves this use to $P(u)$. In~\ref{pr:K}, if $B_i$ reads $V$, then $B_i\equiv\pm V$ is forwarded to its at least two consumers, a net gain of at least one use.
+\item \emph{Direct uses.} Let $G\in\{G_1,G_2\}$ read $V$ directly, or, in~\ref{pr:Q}, let $G=P(u)$ read $U$ and $u$ with $W_u=V$ (after the substitution $G$ reads $V$ in place of $u$). If $G$ is AND-type, it is controlled on one outcome, its selected escape there is an AND-type gate reading a private input (escape dichotomy and Lemma~\ref{lem:privprod}), and on the other outcome $G\equiv\pm V$ with $V=v+W_v+\gamma$, $W_v$ independent of $v$ (by (ii), which is proved below and holds on both outcomes). Lemma~\ref{lem:rescue} then gives a saving projection, which was excluded. Hence $G$ is XOR-type, and on both outcomes $G\equiv\pm V$ is forwarded to its consumers, at least one, with no loss. If $G$ is the output, the outcome is decided: the output is $\pm V$ and $V$ has a free input $v$, so it can be made true, and the outcome is terminal.
+\item \emph{Forwarded uses.} If $G_1\equiv\pm V$ (or, in~\ref{pr:K}, $B_i\equiv\pm V$) is forwarded into $G_2$ and $G_2$ is controlled on this outcome, one forwarded copy is lost. In~\ref{pr:Q}, $G_2$ reads $U$ and $G_1$, and $G_1$ reads $U$, so $\fo(G_1)\ge2$, as otherwise rule~\ref{r:shared}(i) would apply; in~\ref{pr:K}, $B_i$ is a branching XOR. So $V$ received at least two forwarded copies, and the net change is at least $0$. Forwarding into the output with no other use is decided as in the previous item.
+\end{itemize}
+Thus $V$ keeps at least two uses. Since no cleanup rule applies, no gate reads $V$ twice (rule~\ref{r:degen}), so $V$ has at least two distinct consumers: (i) holds. This is where we need that a non-reduced outcome is paid by its cleanup credit instead.
+
+\emph{No path.} In~\ref{pr:Q} the only new edge that is not a shortcut of an old path is $W_u\to P(u)$; forwarding a gate $G\equiv\pm Z$ replaces $Z\to G\to Y$ by $Z\to Y$. A path from a product to a candidate that uses the new edge continues from $P(u)$, and its last such segment is an old path from a product to a candidate, which does not exist; a path not using it is an old path. In~\ref{pr:K}, every product $A_j$, $j\ne i$, now has its only outgoing wire into the rebuilt residual tree, whose only exit is $C_i$, and $C_i$ comes after all candidates; old paths through $K$ are cut because $K$ is constant. Hence (ii) holds, on both outcomes.
+\end{proof}
+
+\begin{remark}[Why the escape must be product-type]\label{rem:productescape}
+The rescue needs the escape $E$ to have a \emph{controlling} value. An XOR-type escape would have none. Lemma~\ref{lem:privprod} excludes this: in a reduced circuit an XOR-type gate reading a private input is absorbed by rule~\ref{r:privxor}. Independently, the ledger would absorb such an escape: it would be deleted at worth $D+E-A=165$ instead of the counted $D-A=110$, an excess $E=55\ge q=12$ (Remark~\ref{rem:xorescape}).
+\end{remark}
+
+\begin{lemma}[Continuation]\label{lem:continuation}
+Let $\mathcal V$ be a protected configuration with $p\le7$ candidates. Then querying candidates in reverse topological order, at most $p$ times along any path, yields a saving projection, or a full move whose conditional mean surplus is at least $12p$, in which every outcome is terminal, or is charged an extra cleanup credit, or continues.
+\end{lemma}
+
+\begin{proof}
+Induction on $p$; $p=0$ is trivial. Query the last candidate $U$ at $u$. If $\fo(U)\ge3$ the mean surplus is at least $4D-T=208\ge84$ (Lemma~\ref{lem:query}), and we stop. If a successor reads a private input we have a saving. Otherwise $\fo(U)=2$ and Lemma~\ref{lem:three} gives mean surplus $q=12$ with escapes selected for the controlled successors. If a selected escape reads no private input, or two controlled successors share an escape (followed to one more exit as above), that outcome gains at least $A$ beyond its count, giving $12+\frac A2\ge84$, and we stop both outcomes. Otherwise consider each outcome separately. A terminal outcome is charged the missing amount. If an additional cleanup rule applies, its credit $D-A=110\ge84$ pays for that outcome, which stops there. If an input becomes unused, the freeing principle gives a saving. Otherwise, by Lemma~\ref{lem:protect}\ref{pr:Q}, either the rescue gives a saving or $\mathcal V\setminus\{U\}$ is protected on that outcome, and by induction it continues with conditional mean surplus at least $12(p-1)$. In all cases the mean surplus is at least $12+12(p-1)=12p$, as $110\ge12\cdot6$.
+\end{proof}
+
+\subsection{The composite move}
+
+\begin{proposition}[Composite move]\label{prop:composite}
+In the setting of this section, with $p_r=\min(2r-2,7)$, there is a saving projection, or a full list (a terminal outcome is charged as needed) whose mean surplus is at least $F_r$, where
+\begin{align*}
+F_2&=-37+12+55=30, & F_3&=-37+24+\tfrac12\min\bigl(\tfrac{165}2,F_2\bigr)=2,\\
+F_4&=-37+36+\tfrac12\min\bigl(\tfrac{165}2,F_3\bigr)=0, & F_r&=-37+42=5\quad(r\ge5).
+\end{align*}
+In particular the mean surplus is non-negative.
+\end{proposition}
+
+\begin{proof}
+In case~($\alpha$) the mean surplus is at least $\frac{103}4\ge F_r$ for $r\ge3$, and for $r=2$ we add the zero-branch gain $\frac12\cdot110$ described below, which does not depend on the orientation: $\frac{103}4+55\ge30$.
+
+In case~($\beta$), let $\mathcal V'$ consist of $p_r$ of the XORs $B_j,C_j$, $j\ne i$. On each queried outcome $x_i=1,K=c$: a terminal outcome is charged as needed; an additional cleanup rule gives $110\ge84$; otherwise Lemma~\ref{lem:protect}\ref{pr:K} shows that, unless the rescue gives a saving, $\mathcal V'$ is a protected configuration, and Lemma~\ref{lem:continuation} gives conditional mean surplus at least $12p_r$. The two queried outcomes have probability $\frac14$ each, so they contribute $\frac14\cdot12p_r\cdot2=6p_r$, which is $12,24,36,42$ for $r=2,3,4,\ge5$.
+
+\emph{The case $r=2$.} Here $\mathcal V'=\{B_j,C_j\}$ for the single $j\ne i$, and on $x_i=1,K=c$ the product $A_j$ feeds $C_i$ directly. At the $K$-step, Lemma~\ref{lem:protect}\ref{pr:K} applies to \emph{both} $B_j$ and $C_j$; in particular, if the later successor $G_2$ of $K$ reads one of them and is controlled, the rescue on the opposite value of $K$ either saves or shows the case does not occur. At the first candidate query, of the later of $B_j,C_j$, say $U$ with designated input $u$, the product $A_j$ is not a direct successor of $U$ (it reads two inputs) and is not an escape (it precedes $U$). The substitution $u\eqdef\beta+W_u+\gamma$ feeds $A_j$, and the other candidate $V$ keeps its free designated input. If a controlled successor of $U$ reads $V$ and its escape reads a private input, Lemma~\ref{lem:rescue} on the opposite value of $U$ gives a saving; this is the private-escape case, and it is handled exactly by the rescue. Hence, in a continuing outcome, $V$ is still a branching XOR and the second query is available. The last query need not protect anything. So each queried outcome earns $24$, as used.
+
+\emph{The zero branch.} On $x_i=0$ we have deleted $A_i$, $B_i$, the tree gate reading $A_i$, and $C_i$ (absorbed by $y_i$). If an additional cleanup rule applies, it pays $110$. Otherwise:
+\begin{itemize}[nosep]
+\item If $r=2$, the residual $K$ is a signed copy of $A_j$, which now feeds $G_1,G_2$ and has fan-out two, with inputs $x_j,y_j$ of degree two and consumers $B_j,C_j$ (XOR-type, distinct from $G_1,G_2$). If a successor of $A_j$ reads a private input, enumerating $(x_j,y_j)$ saves. Otherwise fix $x_j$: both outcomes delete $A_j$ and $B_j$, and $x_j=0$ also deletes $G_1,G_2$ and absorbs $C_j$ through $y_j$. This is $(2D+E,\,5D+2E)$, row~17, with mean surplus $b_0=110$. Thus the zero branch gains at least $b_*=\min(b_0,D-A)=110$, contributing $55$.
+\item If $r\in\{3,4\}$ and the absorption of $C_i$ (which removes the use of its other operand) left some $B_j$ or $C_j$ with a single consumer, orient it as $C_j$. If that consumer is $B_j$, the signals leaving $\{A_j,C_j,B_j\}$ are $A_j$ and $B_j=x_j+y_j+\cdots$, so three representatives of $(x_jy_j,x_j+y_j)$ give a saving (Lemma~\ref{lem:reps}). Otherwise fix $x_j$: both outcomes delete $A_j,B_j$; on $x_j=0$ we also delete the tree gate reading $A_j$ and the private $C_j$, absorbed by $y_j$, and the fresh input keeps exactly one use. This is $(2D+E,\,4D+3E+A)$, row~24, of mean surplus $p=\frac{165}2$. (A private input at a successor of $A_j$ or of the residual parity gives a saving by forcing.)
+\item Otherwise every $B_j,C_j$, $j\ne i$, is still a branching XOR. The residual parity $K'=\sum_{j\ne i}A_j$ has the same two successors, its tree and products are private, and every $B_j,C_j$ still descends from $K'$: a path from $K$ to such a gate did not pass through $C_i$ (which comes later), and a path through $B_i=x_i+W$ entered through $W$, so forwarding $B_i$ preserves it. Thus $K'$ satisfies the hypotheses of this section with $r-1$ products, and we apply this proposition recursively, obtaining at least $F_{r-1}$.
+\end{itemize}
+Hence the zero branch contributes $\frac12\min(\frac{165}2,F_{r-1})$ for $r=3,4$ (the cleanup credit $110$ is larger), $55$ for $r=2$, and nothing is needed from it for $r\ge5$. Adding $-37$, the queried contributions $6p_r$ and the zero contribution gives the values $F_r$.
+\end{proof}
+
+\begin{remark}[The protection lemma is load-bearing]\label{rem:loadbearing}
+Because $D-A=2E$, a query earns exactly $q=12$ whatever the number of controlled successors, so there is no slack with which to pay for a lost candidate. If each controlled AND-type successor of $K$ could destroy one candidate, the same recursion would give $(F_2,F_3,F_4,F_5)=(24,-7,-\frac{21}2,-1)$, and a single query at $r=2$ would give $F_2=24$ and then $F_3=-1$. Also $F_4=0$ is attained with equality. The verification script recomputes all of these values.
+\end{remark}
+
+\paragraph{Depth and charges.} Along any path the composite move eliminates at most two inputs on zero branches, two in a three-outcome move, seven in candidate queries and at most four more in a final saving (a rescue eliminates $v$ and $z$; a representative saving fixes at most four inputs), so $1\le d\le15$. Every lower charge used along a path is a sum of at most twelve non-negative terms (zero-branch charges $1609$, base charges with bonus at most $5D+4E+2(D-A)+A=2496$, query charges at most $3D+3E+2(D-A)+A=1719$, rows of Table~\ref{tab:rows}, credits at most $D$), hence $0\le h\le12\cdot2496<100D$. Hence $|W|\le100000$, and Lemma~\ref{lem:uniform}(a) shows that the composite list has mass below $1$; a composite list containing a saving has weight at most $1-2^{-20}$ and is covered by Lemma~\ref{lem:uniform}(b).
+
+\section{Exhaustiveness and the leaf bound}\label{sec:exhaustive}
+
+\begin{lemma}[Some move always applies]\label{lem:exhaustive}
+Let a reduced circuit with more than $64$ inputs be non-terminal. Then one of the moves of Sections~\ref{sec:cleanup}--\ref{sec:composite} applies. It is a saving projection with total weight at most $1-2^{-20}$ and at most $20$ eliminated inputs per member, or the node is decided (terminal), or it is a full list with non-negative mean surplus dominating a row of Table~\ref{tab:rows} or the list of Proposition~\ref{prop:composite}, with $1\le d\le20$ and $0\le h\le100D$ for every outcome.
+\end{lemma}
+
+\begin{proof}
+We follow Table~\ref{tab:cases}. If~\ref{s:privand} or~\ref{s:outand} applies we have a saving. If an input has degree at least three, Lemma~\ref{lem:highdeg} applies; if a branching XOR is queryable, Lemma~\ref{lem:query} applies. Otherwise every input has degree at most two, and since the output is not affine there are marked gates; every first marked gate is AND-type, and it is not the output, since an AND-type output of two affine forms is terminal. If an operand tree of a first marked gate contains an XOR-type gate, Proposition~\ref{prop:firstxor} applies. Otherwise both operands are inputs; a private one triggers~\ref{s:privand}, so both have degree two, and~\ref{p:outxor}--\ref{p:succ}, Lemma~\ref{lem:noshare}, Proposition~\ref{prop:Band} (with Lemmas~\ref{lem:knots} and~\ref{lem:I3}) or Proposition~\ref{prop:twoxor} applies, unless the gate is a product of type H or type X. If every first marked gate is such a product, Section~\ref{sec:K} applies: Lemma~\ref{lem:KnotB}, Case~1 with Proposition~\ref{prop:composite}, Case~2, or Case~3 with Lemma~\ref{lem:twoH}. Every move was shown above to have the stated form. The weights of the saving projections are dyadic and below $1$, hence at most $1-2^{-20}$ since no member eliminates more than $20$ inputs. The charge bounds hold for every row of Table~\ref{tab:rows} and for the composite list by its depth and charge paragraph.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+configuration (in priority order) & handled by & rows / outcome\\
+\midrule
+AND with a private input and an input operand & \ref{s:privand} & saving\\
+output AND with an input operand & \ref{s:outand} & saving\\
+input of degree $\ge3$ & Lem.~\ref{lem:highdeg} & 1, 2\\
+queryable branching XOR & Lem.~\ref{lem:query} & saving; 1, 2\\
+first AND with an XOR-tree operand & Prop.~\ref{prop:firstxor} & saving; 3--6, 17\\
+first AND on two inputs: reductions & \ref{p:outxor}--\ref{p:succ}, Lem.~\ref{lem:noshare} & decided; saving; restart\\
+first AND, an AND-type consumer & Prop.~\ref{prop:Band}, Lem.~\ref{lem:knots}, \ref{lem:I3} & saving; 4, 5, 7--16; type H\\
+first AND, two XOR consumers & Prop.~\ref{prop:twoxor} & saving; 6, 17, 18; type X\\
+earliest non-first mark $K\in\{B_i,C_i\}$ & Lem.~\ref{lem:KnotB} & 1\\
+$K$ a branching XOR & \ref{c:1a}--\ref{c:1c}, Prop.~\ref{prop:composite} & 1; saving; 25; composite\\
+$K$ AND-type, no type H operand & \ref{c:2a}--\ref{c:2c} & saving; 3, 23, 26--28\\
+$K$ AND-type, a type H operand & \ref{h:leaf}, \ref{h:prod}, Lem.~\ref{lem:twoH} & saving; 16, 19--22, 29--31\\
+\bottomrule
+\end{tabular}
+\caption{The exhaustive case division.}
+\label{tab:cases}
+\end{table}
+
+\begin{theorem}[Branching]\label{thm:branching}
+The depth-first search of Section~\ref{sec:measure} with the moves of Lemma~\ref{lem:exhaustive} decides satisfiability of a $B_2$-circuit $\mathcal C$ with $n$ inputs, recovers a satisfying assignment if one exists, uses polynomial space, and runs in time $\Phi(\mathcal C)\poly(n+s)$ for every integer $C\ge16$.
+\end{theorem}
+
+\begin{proof}
+Every move is sound, so $\mathcal C$ is satisfiable if and only if some leaf is. By Lemma~\ref{lem:exhaustive} and Lemma~\ref{lem:uniform}, every move has mass at most $1$ in the sense of Lemma~\ref{lem:leaves}, which bounds the number of leaves by $\Phi(\mathcal C)$. Every move eliminates an input, so the depth is at most $n$; cleanup strictly decreases $s$ or $n$; all tests and edits are polynomial. A witness is recovered in reverse order of the restrictions: fixed inputs take their values, a substituted or absorbed input is recomputed from the signals it was expressed by, an unused input is set arbitrarily, and representative savings select the stored representative.
+\end{proof}
+
+\section{The satisfiability theorems}\label{sec:root}
+
+\begin{lemma}[Root inequality]\label{lem:rootineq}
+For every $B_2$-circuit with $n$ inputs, $s$ gates and $M$ AND-type gates, $DH-Tn\le(D+E)s-EM-Tn=416s-55M-1236n$.
+\end{lemma}
+
+\begin{proof}
+$X\le s-M$ and $L\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:SR}
+For every integer $C\ge16$ we have $S^C<R$, and hence $2^nR^{-2n/C}S^n\le2^{(1-1/(CP))n}$.
+\end{lemma}
+
+\begin{proof}
+By the binomial theorem $S^{CP}\le\sum_{j\ge0}\binom{CP}{j}(\Lambda/P^2)^j\le\sum_{j\ge0}(C\Lambda/P)^j=\sum_{j\ge0}4^{-j}=\frac43<2\le(1+\frac1P)^P=R^P$, so $S^C<R$. Then $R^{-2n/C}S^n<R^{-n/C}\le2^{-n/(CP)}$ because $R^P\ge2$.
+\end{proof}
+
+\begin{lemma}[Few AND-type gates: affine guessing]\label{lem:affine}
+Let $\mathcal C$ be a $B_2$-circuit with $n$ inputs and $M$ AND-type gates. One can compute in polynomial time a circuit $\Gamma$ of polynomial size with $M$ inputs that is satisfiable if and only if $\mathcal C$ is; from a satisfying assignment of $\Gamma$ one computes one of $\mathcal C$ in polynomial time. In particular \CSAT{} for $\mathcal C$ is decidable in time $2^M\poly(n+s)$ and polynomial space.
+\end{lemma}
+
+\begin{proof}
+Let $g_1,\dots,g_M$ be the AND-type gates in topological order, $g_k=(\varphi_k+\alpha_k)(\psi_k+\beta_k)+\gamma_k$. For a guess $e\in\F_2^M$ process the gates in order, attaching to every signal an affine form in $x$ and collecting an affine system $\Sigma_e$: an affine gate gets the corresponding combination of forms; for $g_k$ with operand forms $\varphi_k,\psi_k$, if $e_k=1$ add $\varphi_k=\alpha_k$ to $\Sigma_e$ and give $g_k$ the form $\gamma_k$, and if $e_k=0$ add $\varphi_k=\alpha_k+1$ and give $g_k$ the form $\psi_k+\beta_k+\gamma_k$. Finally add the equation ``output $=1$''. If $x$ satisfies $\mathcal C$, the guess $e_k=[\varphi_k(x)=\alpha_k]$ makes every form agree with its signal at $x$ (induction along the order), so $x$ solves $\Sigma_e$. Conversely every solution $x$ of $\Sigma_e$ satisfies the guessed relations, hence again all forms agree with the signals, and the output is $1$. Consistency of $\Sigma_e$ and a solution are found by Gaussian elimination. Let $\Gamma(e)$ be a circuit performing this polynomial-time computation for the fixed $\mathcal C$; it has polynomial size by the standard simulation of polynomial-time machines by circuits~\cite{Sav72,PF79}.
+\end{proof}
+
+\begin{lemma}[Interval decoding]\label{lem:decode}
+Let $0<\varepsilon<1$ and $N=\lfloor(1-\varepsilon)n\rfloor+1$, and suppose that the search of Theorem~\ref{thm:branching} on $\mathcal C$ satisfies $\Phi(\mathcal C)<2^{(1-\varepsilon)n}$. Then one can compute in polynomial time a circuit $\Gamma$ of polynomial size with $N-1=\lfloor(1-\varepsilon)n\rfloor$ inputs that is satisfiable if and only if $\mathcal C$ is, and from whose satisfying assignments a satisfying assignment of $\mathcal C$ is computed in polynomial time.
+\end{lemma}
+
+\begin{proof}
+Assign half-open intervals to the nodes of the search tree. The root gets $[0,1)$. A node with interval $I$ and a move with children $1,\dots,k$ of assigned masses $\mu_1,\dots,\mu_k$ (the rational numbers of Lemma~\ref{lem:leaves}, $\sum_j\mu_j\le1$) gives child $j\ge2$ a consecutive subinterval of length $\mu_j|I|$ and child $1$ the remaining initial piece, of length at least $\mu_1|I|$. Cleanup does not split. By induction, every non-terminal node $v$ has $|I_v|\ge\Phi(v)/\Phi(\mathcal C)$, since $\Phi(\text{child})\le\mu_{\text{child}}\Phi(v)$. A terminal child $t$ of $v$ has $|I_t|\ge\mu_t|I_v|>2^{-22}\Phi(v)/\Phi(\mathcal C)>1/\Phi(\mathcal C)$, since $v$ has more than $64$ inputs and $\Phi(v)\ge(\frac85)^{65}>2^{22}$. Hence every leaf interval is longer than $2^{-(1-\varepsilon)n}>2^{-N}$ and contains a point $\omega2^{-N}$ with an integer $0\le\omega<2^N$.
+
+The decoder $\mathcal D(\omega)$ walks from the root: at each node it performs cleanup, decides a terminal node directly, and otherwise computes the move and the children's intervals and descends into the child whose interval contains $\omega2^{-N}$. The masses form a fixed finite set of rationals (bounded $d$ and $|W|$, constant $P$), so all endpoints along a path of depth at most $n$ have $O(n)$ bits, and $\mathcal D$ runs in polynomial time. Let $\Gamma(\beta)=\mathcal D(2\beta)\vee\mathcal D(2\beta+1)$ for $\beta\in\{0,1\}^{N-1}$, realized by a polynomial-size circuit with $\mathcal C$ hardwired~\cite{Sav72,PF79}. If $\mathcal C$ is satisfiable, some leaf is satisfiable (every list is sound), and a point of its interval makes $\Gamma$ true. Conversely $\mathcal D$ accepts only at a satisfiable leaf, whose witness lifts to $\mathcal C$ (Theorem~\ref{thm:branching}).
+\end{proof}
+
+\begin{theorem}[Fixed-wire compiler]\label{thm:compiler}
+Let $c<1291/416$. Choose an integer $C\ge16$ with $C(1291-416c)\ge57$ and put $\varepsilon_c=1/(CP)$, $P=4C\Lambda$. Then every $n$-input $B_2$-circuit with at most $cn$ gates is mapped in polynomial time to an equisatisfiable circuit of polynomial size with at most $\lfloor(1-\varepsilon_c)n\rfloor$ inputs, from whose witnesses a witness of the original circuit is computed in polynomial time. Consequently \CSAT{} for such circuits is decidable in time $2^{(1-\varepsilon_c)n}\poly(n)$ and polynomial space.
+\end{theorem}
+
+\begin{proof}
+If $M\le(1-\frac1C)n$, Lemma~\ref{lem:affine} gives a circuit with $M\le\lfloor(1-\varepsilon_c)n\rfloor$ inputs. Otherwise, by Lemma~\ref{lem:rootineq} and $s\le cn$,
+\[
+DH-Tn<(416c-1236)n-55\Bigl(1-\frac1C\Bigr)n=\Bigl(\frac{55}C-(1291-416c)\Bigr)n\le-\frac{2n}C,
+\]
+so $\Phi(\mathcal C)<2^nR^{-2n/C}S^n\le2^{(1-\varepsilon_c)n}$ by Lemma~\ref{lem:SR}, and Lemma~\ref{lem:decode} applies. The running time follows from Theorem~\ref{thm:branching}, or by enumerating the inputs of the compiled circuit.
+\end{proof}
+
+\begin{theorem}[Decision]\label{thm:decision}
+Let $\mu=1406678995/10^9$ and
+\[
+c<\frac{1236+55\mu}{416}=\frac{52534693789}{16640000000}.
+\]
+Choose an integer $C\ge16$ with $C(1236+55\mu-416c)\ge2$. Then satisfiability of $n$-input $B_2$-circuits with at most $cn$ gates is decidable deterministically in polynomial space and time $2^{(1-\varepsilon_c)n}\poly(n)$ with $\varepsilon_c=\min(1-\mu b,\,1/(CP))>0$.
+\end{theorem}
+
+\begin{proof}
+The algorithm makes one test on the input circuit $\mathcal C$. If $M\le\mu n$, it runs the counter of Theorem~\ref{thm:count} on $\mathcal C$ itself, in time $2^{bM}\poly\le2^{\mu bn}\poly$ (note $\mu b<1-10^{-11}$, Lemma~\ref{lem:constants}), and answers whether the count is positive. If $M>\mu n$, then
+\[
+DH-Tn<(416c-1236-55\mu)n\le-\frac{2n}C
+\]
+by Lemma~\ref{lem:rootineq}, so the search of Theorem~\ref{thm:branching} has fewer than $2^{(1-1/(CP))n}$ leaves by Lemma~\ref{lem:SR}. For example, at $c=\frac{3157}{1000}$ one may take $C=37$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:intro-compiler} and~\ref{thm:intro-decision}]
+These are Theorems~\ref{thm:compiler} and~\ref{thm:decision}; note $\frac{1236+55\mu}{416}=\frac{52534693789}{16640000000}>3.15713$ and $\frac{1291}{416}>3.10336$.
+\end{proof}
+
+\paragraph{Why the counter is used only at the root.}
+The branching moves of Part~II are sound for \emph{existence} but do not preserve the number of satisfying assignments: saving projections discard witnesses, representatives keep one assignment per class, and freed inputs are fixed arbitrarily. For example, let $A=x\wedge y$, $C=y+t$, $B=x+C$ and let the output be $\bar A\wedge B$. It has exactly the three witnesses $(x,y,t)\in\{(0,0,1),(0,1,0),(1,0,0)\}$. The representative saving of Proposition~\ref{prop:twoxor} keeps $(x,y)\in\{(1,1),(0,1),(0,0)\}$, and the restricted circuits have $0+1+1=2$ witnesses. A count computed below the root would therefore be meaningless.
+
+The dichotomy of Theorem~\ref{thm:decision} is sound because it is applied exactly once, to the \emph{original} circuit: if $M\le\mu n$ the counter returns the exact count of the input, and otherwise the counter is never called; the search propagates only satisfiability, and its leaves are decided by enumeration or Gaussian elimination. The placement is also necessary. Calling the counter at the nodes of the search with few AND-type gates would multiply a leaf bound of order $2^{(1-1/(CP))n}$ by a per-leaf cost of order $2^{\mu bn}$, an exponent $1-1/(CP)+\mu b>1.99999999998$, far worse than exhaustive search; and the measure $\Phi$ has no term that could pay for such calls. At the root the two costs are added, not multiplied.
+
+\section{The verification script}\label{sec:verify}
+
+The file \texttt{verify.py} accompanies this paper. It uses only the Python standard library (\texttt{fractions}, \texttt{ast}, \texttt{sys}, \texttt{time}) and no floating-point arithmetic: before running, it parses its own source and rejects float and complex literals, true division, negative exponents and the names of floating-point functions and modules. Randomness comes from a fixed integer linear congruential generator. It runs in a few seconds with \texttt{python3 -B -W error verify.py} and checks the following.
+\begin{enumerate}[nosep]
+\item \emph{Part~I constants.} The bracket $\rho_-<\rho<\rho_+$, the series bounds for $\ln2$, $\ln\rho_\pm$ and $\ln u$, the brackets for $b$ and $1/b$, $\mu b<1-10^{-11}$ and $1-\frac1{CP}+\mu b>1.99999999998$; the computation of $k$ in Lemma~\ref{lem:choosek} for $1\le M\le300$; inequality~\eqref{eq:cover}, the rates and margins of Lemma~\ref{lem:rates}, the identities and the convexity step of Lemma~\ref{lem:rank}, the rounding bound of Lemma~\ref{lem:rounding}, and $346009\cdot1445<5\cdot10^8$.
+\item \emph{The counters.} An implementation of Theorem~\ref{thm:count} (normal form, frequency expansion, backward partition tree with the size bound of Lemma~\ref{lem:treesize}, mask selection by conditional expectations, enumeration of small leaves, and Dickson's reduction on large leaves) is compared with brute force on random circuits with nested nonaffine gates and XOR gates of arbitrary depth; the rank estimate of Lemma~\ref{lem:rank} is checked as $N_s^2\,80^R\le16^m41^R$ on random suffix structures.
+\item \emph{Ledger.} The identities~\eqref{eq:identities} and~\eqref{eq:derived}; all rows of Table~\ref{tab:rows} and the family of row~2; the base charges of Lemma~\ref{lem:base} with mean surplus $-37$ for every $(t,b_0,b_1)$; the continuation value $12p$ including all early stops; the values $F_r$ of Proposition~\ref{prop:composite}, the bonus bounds, and the sensitivity values of Remark~\ref{rem:loadbearing}; the thresholds $1291/416$ and $52534693789/16640000000$ and the choices of $C$.
+\item \emph{Exact tilted measure.} The five inequalities of Lemma~\ref{lem:basic}(a) from exact powers of $R=1+1/P$; the binomial bound of Lemma~\ref{lem:uniform} at sample exponents; and the exact masses $\sum_i2^{-d_i}R^{W_i}S^{-d_i}<1$ for $C\in\{16,37\}$ of every row of Table~\ref{tab:rows} and of the composite lists of Proposition~\ref{prop:composite} for $r=2,\dots,5$ in their extreme charge profiles, computed with integers only.
+\item \emph{Finite lemmas.} By exhaustive truth tables: the classification of $B_2$, the escape lemma, the shared-parent rule, the three-gate collapse, enabled-value substitution and the support guard, Lemma~\ref{lem:reps}, the soundness of the saving lists of Lemmas~\ref{lem:noshare}, \ref{lem:knots} and~\ref{lem:I3} for all polarities (by checking that every assignment's exposed signals are reproduced inside the list), the counterexample after Lemma~\ref{lem:knots}, the neutral-branch rescue (Lemma~\ref{lem:rescue}) for all pairs of AND-type gates, and the non-parsimony example of Section~\ref{sec:root}.
+\item \emph{Circuit simulations that do not assume the protection lemma.} On randomly generated circuits the rules~\ref{r:unused}--\ref{r:privxor} are applied exhaustively, and it is checked that every gate reading a private input is AND-type and that satisfiability is preserved; XOR-type gates reading a private input are planted deliberately and are all absorbed. On randomly generated configurations of Case~\ref{c:1c} with random successor and escape types, the step $\{x_i=1,K=c\}$ is executed by substitution and constant propagation. In every outcome whose deletions are exactly the counted ones and to which none of the implemented cleanup detectors applies, each candidate is confirmed to be still an XOR-type gate reading its designated input with at least two distinct consumers. A candidate that loses a use must be covered by a neutral-branch rescue, and then the member that the rescue drops is verified by brute force to leave the output unchanged when its private input is flipped, so that no witness is lost; the alternative is a cleanup credit.
+\end{enumerate}
+
+\section*{Acknowledgments and Provenance}
+\addcontentsline{toc}{section}{Acknowledgments and Provenance}
+
+This work was produced in a collaborative workflow between the author and several AI models, whose contributions we record precisely. GPT-6.3-Astra discovered the arbitrary-depth deterministic polynomial-space exact \SSAT{} algorithm up to $1.406678995\,n$ nonaffine gates, and the tilted-measure, protected-query \CSAT{} price ledger $(D,A,E,T)=(416,306,55,1401)$ from which the ledger used here descends. Gemini~4~Neon developed the upstream $73/24\,n$ fixed-wire reduction framework and the bounded-AND-depth \SSAT{} baseline on which this work builds. Claude Opus~5.5 performed a cold-start hostile referee verification across $270$ adversarial Case~1c configurations and $6{,}000$ reduced circuits, supplied the exact rational power certificate with base $R=1+1/P$, and closed the private-XOR product-escape step (Lemma~\ref{lem:privprod} and Remark~\ref{rem:productescape}) and the neutral-branch rescue at $r=2$ (Lemma~\ref{lem:rescue} and Proposition~\ref{prop:composite}). The author formalized and assembled the final text. All proofs in this paper are complete and self-contained; none relies on external 2026 preprints. Every numerical claim is backed by the accompanying exact, float-free verification script \texttt{verify.py}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Blu84}
+N.~Blum.
+\newblock A {B}oolean function requiring $3n$ network size.
+\newblock \emph{Theoretical Computer Science}, 28(3):337--345, 1984.
+
+\bibitem{CK16}
+R.~Chen and V.~Kabanets.
+\newblock Correlation bounds and \#{SAT} algorithms for small linear-size circuits.
+\newblock \emph{Theoretical Computer Science}, 654:2--10, 2016.
+
+\bibitem{EK90}
+A.~Ehrenfeucht and M.~Karpinski.
+\newblock The computational complexity of ({XOR}, {AND})-counting problems.
+\newblock Technical Report CS-Report 8543, University of Bonn, 1990.
+
+\bibitem{ES73}
+P.~Erd\H{o}s and J.~L. Selfridge.
+\newblock On a combinatorial game.
+\newblock \emph{Journal of Combinatorial Theory, Series A}, 14(3):298--301, 1973.
+
+\bibitem{FGHK16}
+M.~G. Find, A.~Golovnev, E.~A. Hirsch, and A.~S. Kulikov.
+\newblock A better-than-$3n$ lower bound for the circuit complexity of an explicit function.
+\newblock In \emph{Proc.\ 57th FOCS}, pages 89--98, 2016.
+
+\bibitem{FGK09}
+F.~V. Fomin, F.~Grandoni, and D.~Kratsch.
+\newblock A measure \& conquer approach for the analysis of exact algorithms.
+\newblock \emph{Journal of the ACM}, 56(5):25:1--25:32, 2009.
+
+\bibitem{GKST18}
+A.~Golovnev, A.~S. Kulikov, A.~V. Smal, and S.~Tamaki.
+\newblock Gate elimination: circuit size lower bounds and \#{SAT} upper bounds.
+\newblock \emph{Theoretical Computer Science}, 719:46--63, 2018.
+
+\bibitem{LY22}
+J.~Li and T.~Yang.
+\newblock $3.1n-o(n)$ circuit lower bounds for explicit functions.
+\newblock In \emph{Proc.\ 54th STOC}, pages 1180--1193, 2022.
+
+\bibitem{LN97}
+R.~Lidl and H.~Niederreiter.
+\newblock \emph{Finite Fields}, volume~20 of \emph{Encyclopedia of Mathematics and its Applications}.
+\newblock Cambridge University Press, 2nd edition, 1997.
+
+\bibitem{Nur09}
+S.~Nurk.
+\newblock An $O(2^{0.4058m})$ upper bound for Circuit SAT.
+\newblock PDMI Preprint 10/2009, Steklov Institute of Mathematics at St.~Petersburg, 2009.
+
+\bibitem{PF79}
+N.~Pippenger and M.~J. Fischer.
+\newblock Relations among complexity measures.
+\newblock \emph{Journal of the ACM}, 26(2):361--381, 1979.
+
+\bibitem{Rag88}
+P.~Raghavan.
+\newblock Probabilistic construction of deterministic algorithms: approximating packing integer programs.
+\newblock \emph{Journal of Computer and System Sciences}, 37(2):130--143, 1988.
+
+\bibitem{Sav72}
+J.~E. Savage.
+\newblock Computational work and time on finite machines.
+\newblock \emph{Journal of the ACM}, 19(4):660--674, 1972.
+
+\bibitem{Sav14}
+A.~Savinov.
+\newblock Upper bounds for the Boolean circuit satisfiability problem.
+\newblock Master's thesis, St.~Petersburg Academic University of the Russian Academy of Sciences, 2014. In Russian.
+
+\bibitem{ST13}
+K.~Seto and S.~Tamaki.
+\newblock A satisfiability algorithm and average-case hardness for formulas over the full binary basis.
+\newblock \emph{Computational Complexity}, 22(2):245--274, 2013.
+
+\bibitem{Wil13}
+R.~Williams.
+\newblock Improving exhaustive search implies superpolynomial lower bounds.
+\newblock \emph{SIAM Journal on Computing}, 42(3):1218--1244, 2013.
+
+\end{thebibliography}
+
+\end{document}
