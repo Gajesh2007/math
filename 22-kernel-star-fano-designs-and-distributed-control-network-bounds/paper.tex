@@ -1,0 +1,2071 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{thmAp}{Theorem A$'$}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{thmC}{Theorem C}
+\newtheorem*{thmR}{Theorem R}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathrm{N2}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\PermEq}{\mathrm{PermEq}}
+\newcommand{\Lam}{\Lambda^{\mathrm{add}}}
+\newcommand{\hh}{\hat h}
+\newcommand{\sA}{\mathsf{A}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+
+\title{Kernel-Star Fano Designs and Joint Lattice Bounds on $M_3(\mathbb{F}_3)$,\\
+Incompatible Rectangle Flags, and Distributed-Control Network Complexity}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a linear rank inequality $\NN$ on fourteen subobjects (seven ``points'' and
+seven ``lines'') that holds in every $\F_2$-linear abelian category with an additive
+dimension. Its proof combines one instance of the characteristic-two Fano law with
+seventeen modular inequalities. It vanishes on the Fano plane $\PG(2,2)$ and equals $-1$ on
+$\PG(2,3)$. We combine it with a top-cut face lemma, obtained from a quadrangle
+identity in the doubled category $\cA\times\cA^{\op}$, and with an explicit design of
+fourteen matrices in $M_3(\F_3)$ whose kernel star realizes the $\NN$ configuration and
+is covered by thirteen half-faces. The result is a joint inequality
+$26f\ge Q^{[1]}+Q^{[m]}$ for flag placements indexed by $M_3(\F_3)$. At range one it
+reads $24M_1-8M_2-3M_3\ge0$. Hence the additive rigidity constant satisfies
+$\Lambda^{\mathrm{add}}_1\le\frac{32}{11}=3-\frac1{11}$ and $H_3\le32\Delta$, and the
+point $(1,\frac{21}{11},\frac{32}{11})$ shows that these inputs give nothing better.
+At range two we prove the unconditional inequality
+$\frac{12880}{4297}M_1-M_3\ge\frac{16}{4297}(268b+100f-H_2)$; together with the bound
+$H_2\le268b+100f$ from earlier work it gives
+$\Lambda^{\mathrm{add}}_2\le\frac{12880}{4297}=3-\frac{11}{4297}$ and
+$H_3\le\frac{671}{2}\Delta$. At range three it gives $\frac{125484}{41843}$. For
+incompatible rectangle flags, which are tensor-nested flags built from a monotone
+$\Phi\colon\{0,1\}^k\to\{0,\dots,m\}$ and arbitrary row and column projections, a
+Walsh expansion proves $M_3\le\frac{13}{6}M_1$, with equality for affine $\Phi$, and
+only for affine $\Phi$ when the projections are distinct. On the other hand, the histogram relaxation with per-level $\frac{13}{6}$ caps
+still allows $\frac{209300}{69833}$. The $19{,}683$-dimensional regular monoid module
+$\F_2[M_3(\F_3)]$ has the exact ratio $\frac{309013389}{230925617}$. The last part
+studies a permutation-equality predicate with distributed control. We prove an exact
+formula for the entropy of the matched windows. We show that on every graph of maximum
+degree four some permutation costs at least $D(\lfloor\log_3D\rfloor-1)$ bit-hops to
+route by store-and-forward, even when it is known in advance. We show that $\F_2$
+tensor contractions count witnesses only modulo two: $2764$ of the $3360$ width-two
+one-wire implementations of equality are not sound as witness networks. We also prove a pinning lemma, compute the price of control
+entropy in priced-port witness networks, and prove a universal cap
+$\frac{c}{\sqrt2}N\sqrt{\log_2N}$ on certificates of the form $cU\sqrt{\log_2D}$ from
+flat experiment families. Every finite computation is reproduced by a zero-float verification script.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{Placements and the additive rigidity constant}
+
+Let $\cA$ be an $\F_2$-linear abelian category with an additive dimension $|\cdot|$
+(Definition~\ref{def:dimcat}). A \emph{placement of range $m$} assigns to every matrix
+$x\in G:=M_3(\F_3)$ a flag $F^x$ of range $m$ on one fixed object $V$
+(Definition~\ref{def:placement}). The rank metric on $G$ has four shells. They have
+sizes $1,338,8112,11232$ and form the bilinear-forms association scheme of
+Delsarte~\cite{Delsarte}. For $j\in\{1,2,3\}$ let $M_j$ be the average squared flag
+distance $d^2(F^x,F^y)$ over the ordered pairs with $\rk(x-y)=j$, and put
+\[
+ b=M_1+M_2-M_3,\qquad f=2M_1-M_2,\qquad \Delta=3M_1-M_3=b+f .
+\]
+We prove $b\ge0$ and $f\ge0$ below (Proposition~\ref{prop:bf}). Together they give
+$M_3\le M_1+M_2\le3M_1$. The \emph{additive rigidity constant} $\Lam_m$ is the
+supremum of $M_3/M_1$ over all placements of range $m$ with $M_1>0$, in all such
+categories. The constant $\Lambda_m\le\Lam_m$ is the same supremum over flags of
+finite-dimensional $\F_2$-vector spaces. So $\Lam_m\le3$. A placement of range one
+attains the ratio $\frac{13}{6}$ (Proposition~\ref{prop:136}). Hence
+\[
+ \tfrac{13}{6}\le\Lambda_m\le\Lam_m\le3\qquad(m\ge1).
+\]
+An earlier monograph of the author proved the following bound, which we import only for
+the range-two and range-three corollaries in Section~\ref{sec:range23}:
+
+\begin{thmR}[imported]
+For every $m\ge1$ and every placement of range $m$ in an $\F_2$-linear abelian
+category with additive dimension, $H_2\le268\,b+100\,f$. Here $H_2$ is the average,
+over pairs with $\rk(x-y)=2$, of the mass $H(F^x,F^y)$ of the joint histogram off the
+diagonal. Consequently $M_3\le\bigl(3-\frac{2}{268m^2}\bigr)M_1$.
+\end{thmR}
+
+The consequence follows from $M_2\le m^2H_2$: then $2M_1=M_2+f\le m^2(268b+100f)+f\le
+268m^2\Delta$. At ranges $1,2,3$ Theorem~R gives $\frac{401}{134}$, $\frac{1607}{536}$
+and $\frac{3617}{1206}$.
+
+\subsection{Main results on \texorpdfstring{$M_3(\F_3)$}{M3(F3)}}
+
+The new input is a rank inequality that exists only in characteristic two.
+
+\begin{theorem}[Inequality $\NN$; Theorem~\ref{thm:N2}]
+For arbitrary subobjects $A,B,C,D,d,e,f$ (``points'') and $U,V,W,X,Y,Z,T$
+(``lines'') of an object of an $\F_2$-linear abelian category with additive dimension,
+\begin{multline*}
+ \sum_{(p,l)\in\cI}\bigl(|p|-|p\cap l|\bigr)+|f\cap T|+|A\cap D|+|B\cap C|\\
+ +|X|+|W|+|U\cap Z|+|V\cap Y|\ \ge\ |A|+|B|+|C|+|D|+|d|+|e|+|f| ,
+\end{multline*}
+where $\cI$ is the set of twenty incidences of the complete quadrangle $ABCD$ in a
+projective plane, with diagonal points $d,e,f$ and diagonal line $T=de$, the incidence
+$f\in T$ omitted (Section~\ref{sec:N2}). Evaluated on $\PG(2,q)$, the difference of the
+two sides is $0$ for $q=2$ and $-1$ for $q=3$.
+\end{theorem}
+
+Thirteen applications of a face lemma (Lemma~\ref{lem:face}) transfer $\NN$ to the
+kernel star of a design of fourteen matrices (Section~\ref{sec:design}). For $t\in\{1,\dots,m\}$
+let $H^{[t]}_j$ be the average of $|F^x_t+F^y_t|-|F^x_t\cap F^y_t|$ over pairs with
+$\rk(x-y)=j$, and put $Q^{[t]}=2H^{[t]}_1-5H^{[t]}_2+3H^{[t]}_3$.
+
+\begin{thmAp}[Section~\ref{sec:design}]
+For every placement of range $m\ge1$ in an $\F_2$-linear abelian category with
+additive dimension, $26f\ge Q^{[1]}+Q^{[m]}$. For every regrading $c$ with support $S$,
+$26f^{\varphi}\ge Q^{[\min S]}+Q^{[\max S]}$.
+\end{thmAp}
+
+\begin{thmA}
+For every placement of range one, $24M_1-8M_2-3M_3\ge0$, equivalently
+$M_1\le11f+3b$. Hence
+\[
+ \Lam_1\le\tfrac{32}{11}=3-\tfrac1{11},\qquad H_3\le32\,\Delta\quad(m=1).
+\]
+The point $(M_1,M_2,M_3)=(1,\frac{21}{11},\frac{32}{11})$ satisfies $b\ge0$, $f\ge0$,
+Theorem~A and Theorem~R. So $\frac{32}{11}$ is the exact value of the linear program
+formed by these inputs.
+\end{thmA}
+
+\begin{thmB}[Section~\ref{sec:range23}]
+For every placement of range two,
+\[
+ \tfrac{12880}{4297}M_1-M_3\ \ge\ \tfrac{16}{4297}\bigl(268b+100f-H_2\bigr),
+\]
+and $\frac{671}{2}\Delta-H_3\ge\frac54(268b+100f-H_2)$. For range three,
+$\frac{125484}{41843}M_1-M_3\ge\frac{156}{41843}(268b+100f-H_2)$. With Theorem~R,
+\[
+ \Lam_2\le\tfrac{12880}{4297}=3-\tfrac{11}{4297},\qquad H_3\le\tfrac{671}{2}\Delta\
+ \ (m=2),\qquad \Lam_3\le\tfrac{125484}{41843}=3-\tfrac{45}{41843}.
+\]
+\end{thmB}
+
+All three bounds improve Theorem~R's $3-\frac{2}{268m^2}$, and the range-two bound is
+the exact value of its linear program (Remark~\ref{rem:exactB}).
+
+\subsection{Incompatible rectangle flags}
+
+Part~\ref{part:rect} asks whether flags whose levels are cut out by different,
+mutually incompatible $\frac{13}{6}$ constructions can beat $\frac{13}{6}$. Taken as a
+linear program over histograms, the answer is yes. With both levels of a range-two flag
+capped at ratio $\frac{13}{6}$ and every other input imposed at every regrading, the
+exact optimum is $\frac{209300}{69833}\approx2.99715$ (Proposition~\ref{prop:nested}).
+For actual constructions the answer is no:
+
+\begin{thmC}[Section~\ref{sec:rect}]
+Let $\pi_1,\dots,\pi_k$ be row or column projections $M_3(\F_3)\to M_{2\times3}(\F_3)$,
+and let $\Phi\colon\{0,1\}^k\to\{0,\dots,m\}$ be monotone and nonconstant. Then the
+rectangle flag placement $F^x_t=\sum_{\Phi(\alpha)\ge t}\bigotimes_iW_i(\alpha_i)$
+satisfies $M_3\le\frac{13}{6}M_1$. Equality holds if $\Phi$ is affine. If the
+projections are pairwise distinct, it holds only then.
+\end{thmC}
+
+The regular monoid module $\F_2[M_3(\F_3)]$, with its graph placement, has
+$M_3/M_1=\frac{309013389}{230925617}\approx1.33815$ (Proposition~\ref{prop:monoid}).
+
+\subsection{Distributed control}
+
+Part~\ref{part:net} studies the permutation-equality predicate $\PermEq_d$. Its input
+consists of $D=2^d$ data bits, $k=\lfloor D/2d\rfloor$ addresses of $d$ bits each, and
+$kd$ target bits. Each target bit must equal the data bit that its address points
+to. The addresses are part of the input, so the control is \emph{distributed}. We
+prove five things.
+\begin{itemize}[nosep]
+\item The matched windows carry exactly $U=D(1-(1-d/D)^k)\in[\frac34kd,kd]$ bits of
+entropy (Lemma~\ref{lem:window}).
+\item On every graph of maximum degree four, some permutation of $D$ sites costs at
+least $D(\lfloor\log_3D\rfloor-1)$ bit-hops to route by store-and-forward, even when it
+is known to every site in advance (Proposition~\ref{prop:routing}).
+\item $\F_2$ tensor contractions count witnesses only modulo two. Of the $3360$
+one-wire, width-two $\F_2$ implementations of equality, $2764$ have a rejected input
+with at least two witnesses (Proposition~\ref{prop:parity}).
+\item A pinning lemma reduces distributed control to products of equalities
+(Lemma~\ref{lem:pinning}).
+\item In priced-port witness networks we prove four facts
+(Proposition~\ref{prop:ports}). Flatness forces partner min-entropy. A fixed matching
+costs exactly $Z=U$. Direct wires cost at most $kd\sqrt{d+\frac12}$, and a centre at
+most $N\sqrt{1+\lceil\log_2N\rceil/2}$. Finally, every certificate of the form
+$cU\sqrt{\log_2D}$ from a flat experiment family is capped by
+$\frac{c}{\sqrt2}N\sqrt{\log_2N}$ (Proposition~\ref{prop:formcap}).
+\end{itemize}
+
+\subsection{What is proved here}
+
+Everything in this paper is proved in full, from the axioms of an abelian category and
+an additive dimension together with classical results that we cite (the
+Freyd--Mitchell embedding theorem and the chain rule for entropy), with one exception:
+Theorem~R, which is quoted. It is used
+only in the corollaries of Section~\ref{sec:range23} and in the linear-programming
+remarks. Every range-one statement, including $\Lam_1\le\frac{32}{11}$, is
+self-contained (Remark~\ref{rem:Rfree}). Every finite computation is reproduced by the
+accompanying script \texttt{verify.py}. It uses exact integer and rational arithmetic
+only and contains no floating-point operation (Section~\ref{sec:verify}).
+
+\paragraph{Conventions.} Dimensions are values of the additive dimension. All
+histograms are nonnegative measures on $\Z^2$. ``Rank'' of a matrix over $\F_3$ is the
+usual rank. For a statement about every placement we often omit ``in an $\F_2$-linear
+abelian category with additive dimension''.
+
+%======================================================================
+\part{Lattice laws in characteristic two}\label{part:lattice}
+
+\section{Abelian categories with an additive dimension}\label{sec:cat}
+
+\subsection{Definitions and the exact embedding}
+
+\begin{definition}\label{def:dimcat}
+An \emph{$\F_2$-linear abelian category with additive dimension} is an abelian category
+$\cA$ with $2\cdot1_X=0$ for every object $X$, together with a function
+$|\cdot|\colon\operatorname{Ob}\cA\to[0,\infty)$ that is additive on short exact
+sequences: $|X|=|X'|+|X''|$ whenever $0\to X'\to X\to X''\to0$ is exact.
+\end{definition}
+
+Additivity gives $|0|=0$, invariance under isomorphism, and monotonicity on
+subobjects. For subobjects $A,B$ of $V$ the sequence $0\to A\cap B\to A\oplus B\to A+B\to0$
+is exact, which gives the \emph{modular law}
+\begin{equation}\label{eq:modular}
+ |A+B|+|A\cap B|=|A|+|B| .
+\end{equation}
+The subobjects of $V$ form a modular lattice $\mathrm{Sub}(V)$. We write
+\[
+ \delta(A,B)=|A+B|-|A\cap B|,\qquad F(R,S)=|R|-|R\cap S|,\qquad J(R,S)=|R\cap S| .
+\]
+By \eqref{eq:modular}, $F(R,S)=|R+S|-|S|$ and $\delta(A,B)=|A|+|B|-2|A\cap B|$.
+
+\begin{lemma}[Exact embedding]\label{lem:embedding}
+Let $\cA$ be an $\F_2$-linear abelian category and $\mathcal S$ a set of objects.
+There are a small full abelian subcategory $\cA_0\supseteq\mathcal S$, closed in $\cA$
+under finite direct sums, kernels and cokernels, and an exact faithful additive functor
+$\Psi\colon\cA_0\to\F_2\text{-}\mathrm{Vect}$. For subobjects $U,W$ of $E\in\cA_0$,
+$\Psi(U+W)=\Psi U+\Psi W$ and $\Psi(U\cap W)=\Psi U\cap\Psi W$, and $U\subseteq W$ if
+and only if $\Psi U\subseteq\Psi W$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal S_0=\mathcal S$. Let $\mathcal S_{n+1}$ add to $\mathcal S_n$ a chosen
+kernel and cokernel of every morphism between objects of $\mathcal S_n$, and a chosen
+direct sum of every pair of objects of $\mathcal S_n$. The full subcategory $\cA_0$ on
+$\bigcup_n\mathcal S_n$ is small, and it is abelian with the kernels, cokernels and
+sums of $\cA$, so its inclusion is exact. By the Freyd--Mitchell embedding
+theorem~\cite{Freyd,Mitchell} there are a ring $S$ and a fully faithful exact functor
+$\cA_0\to S\text{-}\mathrm{Mod}$. Compose it with the exact, faithful forgetful functor
+to abelian groups. Every value is an abelian group killed by $2$, that is, an
+$\F_2$-vector space, and morphisms become $\F_2$-linear. Exact functors preserve
+images, kernels, pullbacks and pushouts, hence sums and intersections of subobjects. A
+faithful exact functor kills no nonzero object: if $\Psi X=0$ then $\Psi(1_X)=0$, so
+$1_X=0$. Hence it reflects isomorphisms. Finally, $U\subseteq W$ if and only if
+$U\cap W\to U$ is an isomorphism.
+\end{proof}
+
+Consequently every inclusion or equality between subobjects built from finitely many
+given subobjects by sums and intersections can be checked in $\F_2$-vector spaces. We
+call this \emph{pointwise verification}. Dimension identities then follow from
+additivity alone.
+
+\subsection{Opposite categories and orthogonals}\label{sec:opp}
+
+The opposite category $\cA^{\op}$~\cite{MacLane}, with the same dimension, is again an $\F_2$-linear
+abelian category with additive dimension, because a short exact sequence in
+$\cA^{\op}$ is a short exact sequence of $\cA$ read backwards. A subobject of $V$ in
+$\cA^{\op}$ is a quotient $V\to V''$ in $\cA$, that is, the cokernel of a subobject
+$U\subseteq V$. For $U\subseteq V$ in $\cA$ we write $U^\perp$ for the subobject of $V$
+in $\cA^{\op}$ given by the epimorphism $V\to V/U$.
+
+\begin{lemma}\label{lem:perp}
+The map $U\mapsto U^\perp$ is an inclusion-reversing bijection from
+$\mathrm{Sub}_{\cA}(V)$ onto $\mathrm{Sub}_{\cA^{\op}}(V)$. It exchanges sums and
+intersections, $|U^\perp|=|V|-|U|$, and $\delta(U^\perp,W^\perp)=\delta(U,W)$.
+\end{lemma}
+
+\begin{proof}
+Quotients of $V$ correspond bijectively to subobjects, by kernels and cokernels. In
+$\cA^{\op}$ the subobject $V\to V/U_1$ is contained in $V\to V/U_2$ exactly when
+$V\to V/U_1$ factors through $V\to V/U_2$ in $\cA$, that is, when $U_2\subseteq U_1$.
+An order anti-isomorphism of lattices exchanges joins and meets. The object underlying
+$U^\perp$ is $V/U$, of dimension $|V|-|U|$. Finally
+$\delta(U^\perp,W^\perp)=|(U\cap W)^\perp|-|(U+W)^\perp|=|U+W|-|U\cap W|$.
+\end{proof}
+
+The product category $\cA\times\cA^{\op}$ with dimension
+$\|(X_1,X_2)\|=\frac12(|X_1|+|X_2|)$ is again an $\F_2$-linear abelian category with additive dimension. Its subobject
+lattices are products, and all operations are taken componentwise.
+
+\subsection{The Fano law and its dual}
+
+\begin{lemma}[Fano law and dual Fano law]\label{lem:fano}
+For subobjects $A_1,\dots,A_4$ of an object of an $\F_2$-linear abelian category,
+\begin{gather*}
+ (A_1+A_4)\cap(A_2+A_3)\subseteq\bigl[(A_1+A_2)\cap(A_3+A_4)\bigr]+\bigl[(A_1+A_3)\cap(A_2+A_4)\bigr],\\
+ \bigl[(A_1\cap A_2)+(A_3\cap A_4)\bigr]\cap\bigl[(A_1\cap A_3)+(A_2\cap A_4)\bigr]\subseteq(A_1\cap A_4)+(A_2\cap A_3).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+By pointwise verification (Lemma~\ref{lem:embedding}) we may assume that the $A_i$ are
+subspaces of an $\F_2$-vector space. Let $x\in(A_1+A_4)\cap(A_2+A_3)$, say
+$x=a_1+a_4=a_2+a_3$ with $a_i\in A_i$. Since $2=0$, the element
+$y:=a_1+a_2=a_3+a_4$ lies in $(A_1+A_2)\cap(A_3+A_4)$, the element
+$z:=a_1+a_3=a_2+a_4$ lies in $(A_1+A_3)\cap(A_2+A_4)$, and $y+z=a_2+a_3=x$. This proves
+the first inclusion. The second inclusion is the first one applied in the
+$\F_2$-linear abelian category $\cA^{\op}$, where sums and intersections are exchanged
+and inclusions are reversed (Lemma~\ref{lem:perp}).
+\end{proof}
+
+\begin{remark}[Failure in characteristic three]\label{rem:fanoF3}
+Let $A_1,\dots,A_4$ be spanned by $e_1,e_2,e_3,e_1+e_2+e_3$ in $\F_3^3$. The left side
+of the first inclusion is $\langle e_2+e_3\rangle$, and the right side is
+$\langle e_1+e_2\rangle+\langle e_1+e_3\rangle$. The equation
+$e_2+e_3=\alpha(e_1+e_2)+\beta(e_1+e_3)$ forces $\alpha=\beta=1$ and $\alpha+\beta=0$,
+which is impossible in $\F_3$. The dual law fails for the four planes orthogonal to these
+vectors. Both laws are checked on all $16^4$ quadruples of subspaces of $\F_2^3$ and on
+$3000$ random quadruples in $\F_2^5$ (Section~\ref{sec:verify}).
+\end{remark}
+
+%======================================================================
+\section{The fourteen-subobject inequality \texorpdfstring{$\NN$}{N2}}\label{sec:N2}
+
+\subsection{Statement}
+
+Label seven \emph{points} $A,B,C,D,d,e,f$ and seven \emph{lines} $U,V,W,X,Y,Z,T$.
+They may be arbitrary subobjects of one object; no incidence is assumed. Let $\cI$ be
+the following set of twenty pairs (point, line):
+\[
+ U\ni A,B,d;\quad V\ni A,C,e;\quad W\ni B,C,f;\quad X\ni A,D,f;\quad Y\ni B,D,e;\quad
+ Z\ni C,D,d;\quad T\ni d,e .
+\]
+This is the incidence structure of a complete quadrangle with vertices $A,B,C,D$ in a
+projective plane, with the diagonal points $d=AB\cdot CD$, $e=AC\cdot BD$,
+$f=AD\cdot BC$ and the diagonal line $T=de$. The incidence $f\in T$ is deliberately
+left out.
+
+\begin{theorem}[Inequality $\NN$]\label{thm:N2}
+In every $\F_2$-linear abelian category with additive dimension,
+\begin{multline*}
+ \NN:=\sum_{(p,l)\in\cI}F(p,l)+J(f,T)+J(A,D)+J(B,C)\\
+ +|X|+|W|+|U\cap Z|+|V\cap Y|-\sum_{p\in\{A,B,C,D,d,e,f\}}|p|\ \ge\ 0 .
+\end{multline*}
+\end{theorem}
+
+\subsection{Elementary rules}
+
+The proof uses six rules, valid for arbitrary subobjects of one object.
+\begin{enumerate}[label=\textup{(R\arabic*)},nosep]
+\item $F(R,T)\le F(R,S)+F(S,T)$.
+\item $F(R,S)$ is increasing in $R$ and decreasing in $S$.
+\item $F(R_1+R_2,T)\le F(R_1,T)+F(R_2,T)$.
+\item $F(R,S_1\cap S_2)\le F(R,S_1)+F(R,S_2)$.
+\item $F(L,P+Q)\le|L|-|P|-|Q|+F(P,L)+F(Q,L)+J(P,Q)$.
+\item $F(H,d)=|H|-|d|+F(d,H)$.
+\end{enumerate}
+
+\begin{proof}
+(R1) The claim is $|R\cap S|+|S\cap T|\le|S|+|R\cap T|$. By \eqref{eq:modular} the
+left side is $|(R\cap S)+(S\cap T)|+|R\cap S\cap T|$, and $(R\cap S)+(S\cap T)\subseteq S$
+and $R\cap S\cap T\subseteq R\cap T$.
+(R2) $F(R,S)=|R+S|-|S|$ increases with $R$, and $F(R,S)=|R|-|R\cap S|$ decreases as $S$
+grows.
+(R3) Write $F(R,T)=|R+T|-|T|$. The claim is $|R_1+R_2+T|+|T|\le|R_1+T|+|R_2+T|$. This
+is \eqref{eq:modular} for $R_1+T$ and $R_2+T$, together with
+$T\subseteq(R_1+T)\cap(R_2+T)$.
+(R4) $(R\cap S_1)+(R\cap S_2)\subseteq R$ gives
+$|R\cap S_1|+|R\cap S_2|\le|R|+|R\cap S_1\cap S_2|$, which is the claim.
+(R5) $(P\cap L)+(Q\cap L)\subseteq L\cap(P+Q)$ and $|P\cap Q\cap L|\le|P\cap Q|$ give
+$|L\cap(P+Q)|\ge|P\cap L|+|Q\cap L|-|P\cap Q|$. Subtract from $|L|$ and rewrite
+$-|P\cap L|=-|P|+F(P,L)$, and likewise for $Q$.
+(R6) $|H|-|H\cap d|=|H|-|d|+(|d|-|d\cap H|)$.
+\end{proof}
+
+Rule (R1) is the triangle inequality for the ``excess'' $F$. Rules (R2)--(R6) are
+consequences of the modular law alone. They hold in every modular lattice with a
+valuation, in any characteristic.
+
+\subsection{Proof of Theorem~\ref{thm:N2}}
+
+Put
+\[
+ S_1=(A+B)\cap(C+D),\qquad S_2=(A+C)\cap(B+D),\qquad S_3=(A+D)\cap(B+C).
+\]
+The Fano law (Lemma~\ref{lem:fano}) with $(A_1,A_2,A_3,A_4)=(A,B,C,D)$ gives
+$S_3\subseteq S_1+S_2$. Consider the following eighteen inequalities.
+{\small
+\begin{align*}
+&\text{(I1)} & F(f,T)&\le F(f,S_3)+F(S_3,T) &&\text{(R1)}\\
+&\text{(I2)} & F(S_3,T)&\le F(S_1+S_2,T) &&\text{(Fano, R2)}\\
+&\text{(I3)} & F(S_1+S_2,T)&\le F(S_1,T)+F(S_2,T) &&\text{(R3)}\\
+&\text{(I4)} & F(f,S_3)&\le F(f,A+D)+F(f,B+C) &&\text{(R4)}\\
+&\text{(I5)} & F(f,A+D)&\le F(f,X)+F(X,A+D) &&\text{(R1)}\\
+&\text{(I6)} & F(X,A+D)&\le|X|-|A|-|D|+F(A,X)+F(D,X)+J(A,D) &&\text{(R5)}\\
+&\text{(I7)} & F(f,B+C)&\le F(f,W)+F(W,B+C) &&\text{(R1)}\\
+&\text{(I8)} & F(W,B+C)&\le|W|-|B|-|C|+F(B,W)+F(C,W)+J(B,C) &&\text{(R5)}\\
+&\text{(I9)} & F(S_1,T)&\le F(S_1,U\cap Z)+F(U\cap Z,T) &&\text{(R1)}\\
+&\text{(I10)} & F(S_1,U\cap Z)&\le F(A+B,U)+F(C+D,Z) &&\text{(R4, R2)}\\
+&\text{(I11)} & F(A+B,U)+F(C+D,Z)&\le F(A,U)+F(B,U)+F(C,Z)+F(D,Z) &&\text{(R3)}\\
+&\text{(I12)} & F(U\cap Z,T)&\le F(U\cap Z,d)+F(d,T) &&\text{(R1)}\\
+&\text{(I13)} & F(U\cap Z,d)&\le|U\cap Z|-|d|+F(d,U)+F(d,Z) &&\text{(R6, R4)}\\
+&\text{(I14)} & F(S_2,T)&\le F(S_2,V\cap Y)+F(V\cap Y,T) &&\text{(R1)}\\
+&\text{(I15)} & F(S_2,V\cap Y)&\le F(A+C,V)+F(B+D,Y) &&\text{(R4, R2)}\\
+&\text{(I16)} & F(A+C,V)+F(B+D,Y)&\le F(A,V)+F(C,V)+F(B,Y)+F(D,Y) &&\text{(R3)}\\
+&\text{(I17)} & F(V\cap Y,T)&\le F(V\cap Y,e)+F(e,T) &&\text{(R1)}\\
+&\text{(I18)} & F(V\cap Y,e)&\le|V\cap Y|-|e|+F(e,V)+F(e,Y) &&\text{(R6, R4)}
+\end{align*}
+}
+Each line follows from the rule indicated. In (I4), $S_3=(A+D)\cap(B+C)$. In (I10),
+first $F(S_1,U\cap Z)\le F(S_1,U)+F(S_1,Z)$ by (R4), and then $S_1\subseteq A+B$ and
+$S_1\subseteq C+D$ with (R2). In (I13), (R6) gives
+$F(U\cap Z,d)=|U\cap Z|-|d|+F(d,U\cap Z)$, and (R4) splits the last term. Lines (I15),
+(I16) and (I18) are the same as (I10), (I11) and (I13) with $(V,Y,e)$ in place of
+$(U,Z,d)$.
+
+Now chain them. By (I1)--(I3),
+$F(f,T)\le F(f,S_3)+F(S_1,T)+F(S_2,T)$. By (I4)--(I8),
+\begin{multline*}
+ F(f,S_3)\le F(f,X)+F(A,X)+F(D,X)+F(f,W)+F(B,W)+F(C,W)\\
+ +|X|+|W|-|A|-|B|-|C|-|D|+J(A,D)+J(B,C).
+\end{multline*}
+By (I9)--(I13),
+\[
+ F(S_1,T)\le F(A,U)+F(B,U)+F(d,U)+F(C,Z)+F(D,Z)+F(d,Z)+F(d,T)+|U\cap Z|-|d| .
+\]
+By (I14)--(I18) the same holds for $F(S_2,T)$ with $(A,C,e,V)$, $(B,D,e,Y)$ and $F(e,T)$.
+The $F$-terms produced are exactly the twenty terms $F(p,l)$, $(p,l)\in\cI$: three for
+each of the lines $U,V,W,X,Y,Z$ and two for $T$. Hence
+\[
+ F(f,T)\le\sum_{\cI}F(p,l)+|X|+|W|+|U\cap Z|+|V\cap Y|+J(A,D)+J(B,C)
+ -|A|-|B|-|C|-|D|-|d|-|e| .
+\]
+Finally $F(f,T)=|f|-J(f,T)$. Moving $|f|$ and $J(f,T)$ across gives $\NN\ge0$. \qed
+
+The proof uses the Fano law once, in (I2). The other seventeen inequalities are
+consequences of the modular law. Reading the sum backwards, $\NN$ is exactly the sum of
+the eighteen slacks. The script checks this identity, and each of (I1)--(I18), on the
+Fano plane and on $6000$ random binary configurations in dimensions $3$ to $5$.
+
+\subsection{Sharpness and dependence on the characteristic}
+
+\begin{proposition}\label{prop:N2sharp}
+On $\PG(2,q)$, with the points taken as one-dimensional subspaces and the lines as
+two-dimensional subspaces with their true incidences, $\NN=J(f,T)-1$. This equals $0$
+for $q=2$ and $-1$ for $q=3$. In particular $\NN$ is not a consequence of the modular
+law, and the Fano law cannot be removed from its proof.
+\end{proposition}
+
+\begin{proof}
+Take $A,B,C,D=e_1,e_2,e_3,e_1+e_2+e_3$. Then $d=\langle e_1+e_2\rangle$,
+$e=\langle e_1+e_3\rangle$ and $f=\langle e_2+e_3\rangle$. All twenty terms $F(p,l)$
+vanish, and $J(A,D)=J(B,C)=0$. Also $|X|+|W|=4$, $U\cap Z=d$ and $V\cap Y=e$, while the
+points contribute $7$. So $\NN=J(f,T)-1$. Over $\F_2$,
+$(e_1+e_2)+(e_1+e_3)=e_2+e_3$, so $f\subseteq T$ and $\NN=0$. Over $\F_3$, the equation
+$\alpha(e_1+e_2)+\beta(e_1+e_3)=e_2+e_3$ forces $\alpha=\beta=1$ and $\alpha+\beta=0$,
+so $f\not\subseteq T$ and $\NN=-1$. The subspace lattice of $\F_3^3$ is modular with
+valuation $\dim$, so no argument from the modular law alone proves $\NN\ge0$.
+\end{proof}
+
+Thus $\NN$ is a linear rank inequality that expresses Fano's axiom: the diagonal points
+of a complete quadrangle are collinear. The Fano and non-Fano matroids, whose linear
+representability depends on the characteristic, underlie the proof that linear network
+coding is insufficient~\cite{DFZ}; compare also Ingleton's inequality~\cite{Ingleton} and the
+linear-rank inequalities of~\cite{HRSV}. Applying $\NN$ in $\cA^{\op}$ gives a dual
+inequality $\NN^{*}$ on sums. We shall not need it: after normalization the doubled
+placement of Section~\ref{sec:normal} is isomorphic to its own dual, and $\NN^*$ applied
+to bottom cuts reproduces the inequality obtained from $\NN$ on top cuts.
+
+%======================================================================
+\part{Flags, placements and kernel stars on \texorpdfstring{$M_3(\F_3)$}{M3(F3)}}\label{part:flags}
+
+\section{Flag calculus}\label{sec:flags}
+
+\subsection{Flags and two-flag histograms}
+
+\begin{definition}\label{def:flag}
+A \emph{flag of range $M$} on an object $V$ is a family $(F_t)_{t\in\Z}$ of subobjects
+with $F_t\supseteq F_{t+1}$, $F_t=V$ for $t\le0$ and $F_t=0$ for $t>M$. A flag of range
+$M$ is also a flag of every range $M'\ge M$. For flags $F,G$ on $V$ put
+\[
+ m_{xy}(F,G)=|F_x\cap G_y|-|F_{x+1}\cap G_y|-|F_x\cap G_{y+1}|+|F_{x+1}\cap G_{y+1}|
+ \qquad(x,y\in\Z),
+\]
+and write $\int\psi\,dm=\sum_{x,y}\psi(x,y)\,m_{xy}(F,G)$. The \emph{trace} is
+$\tr F=\sum_{t\ge1}|F_t|$ and the \emph{pairing} is $[F,G]=\sum_{s,t\ge1}|F_s\cap G_t|$.
+Further,
+\[
+ d^2(F,G)=\int(x-y)^2\,dm,\qquad \rho(F,G)=\int|x-y|\,dm,\qquad
+ H(F,G)=\int\mathbf 1_{x\ne y}\,dm .
+\]
+For a subobject $U\subseteq V$, $F|U$ denotes the flag $(F_t\cap U)_t$ on $U$.
+\end{definition}
+
+\begin{lemma}[Adapted decompositions]\label{lem:adapted}
+Let $F,G$ be flags of ranges $M_F,M_G$ on a vector space $V$ over a field, of any
+dimension. There are subspaces $C_{x,y}$, zero unless $0\le x\le M_F$ and
+$0\le y\le M_G$, with
+\[
+ V=\bigoplus_{x,y}C_{x,y},\qquad F_s=\bigoplus_{x\ge s}C_{x,y},\qquad
+ G_t=\bigoplus_{y\ge t}C_{x,y}\qquad(s,t\in\Z).
+\]
+Consequently every subspace obtained from the $F_s$ and $G_t$ by sums and intersections
+has the form $C_S:=\bigoplus_{(x,y)\in S}C_{x,y}$. Moreover
+$C_S+C_{S'}=C_{S\cup S'}$ and $C_S\cap C_{S'}=C_{S\cap S'}$, so these subspaces form a
+distributive lattice.
+\end{lemma}
+
+\begin{proof}
+For each $x$ let $p_x\colon F_x\to Q_x:=F_x/F_{x+1}$ be the projection. The subspaces
+$G^{(x)}_y:=p_x(F_x\cap G_y)$ decrease in $y$, equal $Q_x$ for $y\le0$, and vanish for
+$y>M_G$. Choose complements $G^{(x)}_y=Q_{x,y}\oplus G^{(x)}_{y+1}$. Then
+$G^{(x)}_t=\bigoplus_{y\ge t}Q_{x,y}$. Since $p_x$ maps $F_x\cap G_y$ onto
+$G^{(x)}_y\supseteq Q_{x,y}$, there is a linear map $\iota_{x,y}\colon Q_{x,y}\to
+F_x\cap G_y$ with $p_x\iota_{x,y}=1$. Put $C_{x,y}=\iota_{x,y}(Q_{x,y})$.
+
+The map $p_x$ carries $\sum_yC_{x,y}$ isomorphically onto $\bigoplus_yQ_{x,y}=Q_x$, so
+this sum is direct and $F_x=\bigl(\bigoplus_yC_{x,y}\bigr)\oplus F_{x+1}$. Downward
+induction on $s$, starting from $F_s=0$ for $s>M_F$, gives
+$F_s=\bigoplus_{x\ge s}\bigoplus_yC_{x,y}$. In particular $V=F_0=\bigoplus C_{x,y}$.
+
+Clearly $C_{x,y}\subseteq G_y\subseteq G_t$ for $y\ge t$. Conversely, let $0\ne v\in G_t$
+and let $x$ be the largest index with $v\in F_x$. Then $p_x(v)\in G^{(x)}_t=
+\bigoplus_{y\ge t}Q_{x,y}$, so some $c\in\bigoplus_{y\ge t}C_{x,y}$ has
+$p_x(c)=p_x(v)$. Then $v-c\in F_{x+1}\cap G_t$, and downward induction on $x$ shows
+$v\in\sum_{y\ge t}C_{x',y}$. So $G_t=\bigoplus_{y\ge t}C_{x,y}$. The last statements
+hold because the decomposition is direct.
+\end{proof}
+
+\begin{lemma}[Two flags]\label{lem:twoflags}
+Let $F,G$ be flags of ranges $M_F,M_G$ on $V$ in an $\F_2$-linear abelian category with
+additive dimension.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item For every upper set $S\subseteq\Z^2$, meaning one closed under increasing either
+coordinate,
+\[
+ \Bigl|\sum_{(s,t)\in S}F_s\cap G_t\Bigr|=\sum_{(x,y)\in S}m_{xy}(F,G).
+\]
+\item $m_{xy}(F,G)\ge0$, and it vanishes unless $0\le x\le M_F$ and $0\le y\le M_G$.
+Also $\sum_ym_{xy}=|F_x|-|F_{x+1}|$ and $\sum_{x,y}m_{xy}=|V|$.
+\item $\tr F=\int x\,dm$, $[F,G]=\int xy\,dm$, $[F,F]=\int x^2\,dm$,
+$d^2(F,G)=[F,F]+[G,G]-2[F,G]$, and $\rho(F,G)=\sum_{t\ge1}\delta(F_t,G_t)$. Moreover
+$H\le\rho\le d^2$, and $H(F,G)$ is the number $\sum_{x\ne y}m_{xy}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $(s,t)\in S$ then $(\max(s,0),\max(t,0))\in S$ has the same term
+$F_s\cap G_t$, and terms with $s>M_F$ or $t>M_G$ vanish. So both sides involve only
+the finite set $S'=S\cap[0,M_F]\times[0,M_G]$, which is an upper set of the box. List
+$S'$ as $(x_1,y_1),(x_2,y_2),\dots$ in order of decreasing $x_i+y_i$, and let
+$X_i=\sum_{r<i}F_{x_r}\cap G_{y_r}$. We claim
+\[
+ X_i\cap F_{x_i}\cap G_{y_i}=(F_{x_i+1}\cap G_{y_i})+(F_{x_i}\cap G_{y_i+1}).
+\]
+By pointwise verification (Lemma~\ref{lem:embedding}) it suffices to check this in a
+vector space, using the decomposition of Lemma~\ref{lem:adapted}. There
+$X_i=C_{\uparrow E}$, where $\uparrow E$ is the up-closure of
+$E=\{(x_r,y_r):r<i\}$, and $F_{x_i}\cap G_{y_i}=C_{\{(a,b)\ge(x_i,y_i)\}}$. The point
+$(x_i,y_i)$ is not in $\uparrow E$: an earlier point below it would have coordinate sum
+at most $x_i+y_i$, hence equal to $(x_i,y_i)$. Every other $(a,b)\ge(x_i,y_i)$ lies
+above $(x_i+1,y_i)$ or above $(x_i,y_i+1)$. Each of these two points either lies
+outside the box, where the corresponding $C$ vanish, or lies in $S'$ with a larger
+coordinate sum, hence in $E$. This proves the claim. The two subobjects on its right
+side intersect in $F_{x_i+1}\cap G_{y_i+1}$. So the modular law gives
+$|X_{i+1}|-|X_i|=m_{x_iy_i}$. Summing over $i$ proves (a).
+(b) By the modular law, $m_{xy}=|F_x\cap G_y|-|(F_{x+1}\cap G_y)+(F_x\cap G_{y+1})|\ge0$.
+If $x<0$ then $F_x=F_{x+1}=V$, and if $x>M_F$ then $F_x=0$; in both cases $m_{xy}=0$.
+The same holds for $y$. The sums telescope.
+(c) By (a), $|F_s\cap G_t|=\sum_{x\ge s,\,y\ge t}m_{xy}$. Summing over $s,t\ge1$ gives
+$[F,G]=\int xy\,dm$, and $\tr F=\int x\,dm$ in the same way. Since
+$|F_s\cap F_t|=|F_{\max(s,t)}|$ and $\sum_ym_{xy}=|F_x|-|F_{x+1}|$, we get
+$[F,F]=\int x^2\,dm$; this gives the formula for $d^2$. For $x,y\ge0$,
+$|x-y|=\sum_{t\ge1}(\mathbf 1_{x\ge t}+\mathbf 1_{y\ge t}-2\cdot\mathbf 1_{x\ge t}
+\mathbf 1_{y\ge t})$. By (a) this integrates to
+$\sum_t(|F_t|+|G_t|-2|F_t\cap G_t|)=\sum_t\delta(F_t,G_t)$. Finally
+$\mathbf 1_{x\ne y}\le|x-y|\le(x-y)^2$ for integers.
+\end{proof}
+
+In particular $\delta(F_t,G_t)=\sum_{x<t\le y}m_{xy}+\sum_{y<t\le x}m_{xy}$ is the
+histogram mass separated by the threshold $t$.
+
+\subsection{Sum flags}
+
+\begin{definition}\label{def:sumflag}
+The \emph{sum} of flags $F,G$ of ranges $M_F,M_G$ on $V$ is the flag $F+G$ of range
+$M_F+M_G$ with cuts $(F+G)_h=\sum_{s+t=h}F_s\cap G_t$.
+\end{definition}
+
+\begin{lemma}\label{lem:sumflag}
+Let $F,G$ be flags of ranges $M_F,M_G$ on $V$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $|(F+G)_h|=\sum_{x+y\ge h}m_{xy}(F,G)$. Hence $\tr(F+G)=\tr F+\tr G$ and
+$[F+G,F+G]=[F,F]+[G,G]+2[F,G]$.
+\item $(F+G)_k=\bigcap_{i\in\Z}(F_i+G_{k+1-i})$ for every $k$.
+\item $(F+G)_1=F_1+G_1$ and $(F+G)_{M_F+M_G}=F_{M_F}\cap G_{M_G}$.
+\item For $U\subseteq V$, $(F|U)+(G|U)\le(F+G)|U$ cutwise. Hence, for flags $A,A^*$ on
+$V$, the number
+\[
+ \eta_A(U):=\tr\bigl((A+A^*)|U\bigr)-\tr(A|U)-\tr(A^*|U)
+\]
+is nonnegative.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A term $F_s\cap G_t$ with $s+t>h$ lies in $F_{h-t}\cap G_t$. So
+$(F+G)_h=\sum_{s+t\ge h}F_s\cap G_t$, a sum over an upper set, and
+Lemma~\ref{lem:twoflags}(a) applies. Then
+$\tr(F+G)=\sum_{h\ge1}|(F+G)_h|=\int(x+y)\,dm$, and
+$[F+G,F+G]=\sum_{h,h'\ge1}|(F+G)_{\max(h,h')}|=\int(x+y)^2\,dm$. Expand these and use
+Lemma~\ref{lem:twoflags}(c).
+(b) Verify pointwise with Lemma~\ref{lem:adapted}. There $(F+G)_k=C_{\{x+y\ge k\}}$ and
+$F_i+G_{k+1-i}=C_{\{x\ge i\text{ or }y\ge k+1-i\}}$. If $x+y\ge k$ and $x<i$, then
+$y\ge k-x\ge k+1-i$. If $x+y<k$, the index $i=x+1$ excludes $(x,y)$. Only finitely
+many $i$ give a proper subobject.
+(c) In $(F+G)_1$ the terms are $F_1$ (for $t=0$), $G_1$ (for $s=0$), and subobjects of
+these. In $(F+G)_{M_F+M_G}$ only $s=M_F$, $t=M_G$ can give a nonzero term.
+(d) The inclusion $\sum_{s+t=h}(F_s\cap U)\cap(G_t\cap U)\subseteq(F+G)_h\cap U$ is
+clear. By (a), applied on the object $U$,
+$\tr((A|U)+(A^*|U))=\tr(A|U)+\tr(A^*|U)$.
+\end{proof}
+
+\subsection{Reversed flags and duality}
+
+For a flag $F$ of range $M$ on $V$ in $\cA$, the \emph{reversed flag} $F^{\op}$ is the
+flag of range $M$ on $V$ in $\cA^{\op}$ with cuts $F^{\op}_t=(F_{M+1-t})^\perp$
+(Section~\ref{sec:opp}). It is a flag: the cuts decrease in $t$, and
+$F^{\op}_t=0^\perp$ is all of $V$ for $t\le0$, while $F^{\op}_t=V^\perp=0$ for $t>M$.
+
+\begin{lemma}[Duality]\label{lem:duality}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Let $X,Y$ be flags on $V$ of ranges $M_X$ and $M_Y$. Then
+\[
+ m_{xy}(X^{\op},Y^{\op})=m_{M_X-x,\,M_Y-y}(X,Y)\qquad\text{for all }x,y .
+\]
+Hence reversal does not change $d^2$, $\rho$ and $H$ when $M_X=M_Y$.
+\item For flags $F,G$ of range $M$, $(F+G)^{\op}=F^{\op}+G^{\op}$, where $F+G$ is
+reversed at range $2M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:perp} and \eqref{eq:modular},
+$|X^{\op}_x\cap Y^{\op}_y|=|V|-|X_s+Y_t|=|V|-|X_s|-|Y_t|+|X_s\cap Y_t|$ with
+$s=M_X+1-x$ and $t=M_Y+1-y$. In the mixed second difference that defines $m_{xy}$, the
+terms $|V|$, $|X_s|$ and $|Y_t|$ cancel. What remains is
+$m_{M_X-x,M_Y-y}(X,Y)$. The map $(x,y)\mapsto(M-x,M-y)$ preserves $(x-y)^2$, $|x-y|$ and
+$\mathbf 1_{x\ne y}$.
+(b) By Lemma~\ref{lem:sumflag}(b) and Lemma~\ref{lem:perp},
+\[
+ \bigl((F+G)_{2M+1-k}\bigr)^\perp=\sum_i\bigl(F_i+G_{2M+2-k-i}\bigr)^\perp
+ =\sum_iF^{\op}_{M+1-i}\cap G^{\op}_{k-M-1+i}=(F^{\op}+G^{\op})_k ,
+\]
+because the two indices on the right add up to $k$.
+\end{proof}
+
+\subsection{The quadrangle identity}
+
+For flags $A,A^*$ on $V$ write $D_A=A+A^*$, a flag of range $2m$ when $A,A^*$ have
+range $m$. For a flag $G$ put
+\[
+ \eta_A(G)=\sum_{t\ge1}\eta_A(G_t)=[D_A,G]-[A,G]-[A^*,G]\ \ge0 .
+\]
+
+\begin{lemma}[Quadrangle identity]\label{lem:quadrangle}
+For flags $A,A^*,B,B^*$ of range $m$ on one object,
+\begin{multline*}
+ d^2(A,B)+d^2(B,A^*)+d^2(A^*,B^*)+d^2(B^*,A)-d^2(A,A^*)-d^2(B,B^*)\\
+ =d^2(D_A,D_B)+2\bigl(\eta_A(B)+\eta_A(B^*)+\eta_B(D_A)\bigr).
+\end{multline*}
+In particular the left side is at least $d^2(D_A,D_B)\ge\rho(D_A,D_B)$.
+\end{lemma}
+
+\begin{proof}
+Expand every $d^2$ by Lemma~\ref{lem:twoflags}(c), and use
+$[D_A,D_A]=[A,A]+[A^*,A^*]+2[A,A^*]$ (Lemma~\ref{lem:sumflag}(a)) and its analogue for
+$B$. Both sides then equal
+\[
+ [A,A]+[A^*,A^*]+[B,B]+[B^*,B^*]+2[A,A^*]+2[B,B^*]-2\bigl([A,B]+[A,B^*]+[A^*,B]+[A^*,B^*]\bigr),
+\]
+because $\eta_A(B)+\eta_A(B^*)+\eta_B(D_A)=[D_A,D_B]-[A,B]-[A,B^*]-[A^*,B]-[A^*,B^*]$.
+\end{proof}
+
+%======================================================================
+\section{Placements on \texorpdfstring{$M_3(\F_3)$}{M3(F3)}}\label{sec:placements}
+
+\subsection{Definitions and symmetry}
+
+\begin{definition}\label{def:placement}
+Let $m\ge1$ and $G=M_3(\F_3)$. A \emph{placement of range $m$} in $(\cA,|\cdot|)$ is an
+object $V$ with $n=|V|$, together with a flag $F^x$ of range $m$ on $V$ for every
+$x\in G$. For $j\in\{1,2,3\}$ the \emph{averaged histogram} is
+\[
+ h_j(x,y)=\operatorname*{avg}_{\rk(u-v)=j}m_{xy}(F^u,F^v),
+\]
+the average over the ordered pairs $(u,v)$ with $\rk(u-v)=j$. It is symmetric,
+$h_j(x,y)=h_j(y,x)$, because the set of these pairs is closed under exchange. For
+$x<y$ put $\hh_j\{x,y\}=h_j(x,y)+h_j(y,x)$. Then
+\[
+ M_j=\sum_{x<y}(y-x)^2\hh_j\{x,y\},\qquad H_j=\sum_{x<y}\hh_j\{x,y\},\qquad
+ H^{[t]}_j=\sum_{x<t\le y}\hh_j\{x,y\}
+\]
+are the averages of $d^2(F^u,F^v)$, of $H(F^u,F^v)$ and of $\delta(F^u_t,F^v_t)$ over the
+pairs of rank $j$. Further $b=M_1+M_2-M_3$, $f=2M_1-M_2$, $\Delta=3M_1-M_3=b+f$, and
+$Q^{[t]}=2H^{[t]}_1-5H^{[t]}_2+3H^{[t]}_3$.
+\end{definition}
+
+Let $\cG$ be the group of maps $\gamma(x)=uxv+C$ with $u,v\in GL_3(\F_3)$ and
+$C\in M_3(\F_3)$.
+
+\begin{lemma}\label{lem:transitive}
+The rank shells of $M_3(\F_3)$ have sizes $1,338,8112,11232$. The group $\cG$
+preserves $\rk(x-y)$ and acts transitively on the ordered pairs of each difference rank.
+\end{lemma}
+
+\begin{proof}
+There are $\frac{26\cdot26}{2}=338$ matrices $uv^{\mathsf T}$ of rank one and
+$26\cdot24\cdot18=11232$ invertible matrices, and the rank-two shell has the remaining
+$19683-1-338-11232=8112$ elements. Clearly
+$\rk(\gamma x-\gamma y)=\rk(u(x-y)v)=\rk(x-y)$. If $\rk(x-y)=\rk(x'-y')=r$, then by
+row and column reduction both differences are equivalent to $\mathrm{diag}(I_r,0)$, so
+$u(x-y)v=x'-y'$ for some invertible $u,v$. Put $C=x'-uxv$. Then $\gamma x=x'$ and
+$\gamma y=x'-u(x-y)v=y'$.
+\end{proof}
+
+\subsection{Regradings}
+
+\begin{definition}\label{def:regrading}
+A \emph{regrading} of range $m$ is a vector $c\in\Z^m_{\ge0}\setminus\{0\}$, with
+support $S=\{t:c_t>0\}$ and $\varphi(t)=c_1+\dots+c_t$, $\varphi(0)=0$. The regraded
+flag of $F$ is $G_s=F_{t(s)}$ for $s\le\varphi(m)$, with
+$t(s)=\min\{t\in\{0,\dots,m\}:\varphi(t)\ge s\}$, and $G_s=0$ for $s>\varphi(m)$. It has
+range $\varphi(m)$. Applied to every $F^x$ it gives the \emph{regraded placement}, with
+statistics $M_j^\varphi$, $H_j^\varphi$, $b^\varphi$, $f^\varphi$.
+\end{definition}
+
+\begin{lemma}\label{lem:regrading}
+The joint histogram of two regraded flags is the push-forward of the original one under
+$(x,y)\mapsto(\varphi(x),\varphi(y))$. Hence
+\[
+ M^\varphi_j=\sum_{x<y}(\varphi(y)-\varphi(x))^2\,\hh_j\{x,y\},\qquad
+ H^\varphi_j=\sum_{x<y,\ \varphi(x)\ne\varphi(y)}\hh_j\{x,y\}.
+\]
+The bottom cut of the regraded flag is $G_1=F_{\min S}$, and its top cut is
+$G_{\varphi(m)}=F_{\max S}$.
+\end{lemma}
+
+\begin{proof}
+Since $\varphi$ is nondecreasing, for $0\le x\le m$ and $s\le\varphi(m)$ we have
+$x\ge t(s)$ if and only if $\varphi(x)\ge s$, while for $s>\varphi(m)$ no such $x$ has
+$\varphi(x)\ge s$. By
+Lemma~\ref{lem:twoflags}(a), $|G_s\cap G'_{s'}|=\sum_{\varphi(x)\ge s,\,\varphi(y)\ge
+s'}m_{xy}$, and the second difference of this gives the push-forward. Next,
+$t(1)=\min\{t:\varphi(t)\ge1\}=\min S$, and $t(\varphi(m))$ is the least $t$ with
+$c_{t+1}=\dots=c_m=0$, which is $\max S$.
+\end{proof}
+
+\subsection{Normalization}\label{sec:normal}
+
+For a placement put $p_t=\operatorname{avg}_{x\in G}|F^x_t|$ and
+$\tau=\frac12(n+p_m-p_1)$.
+
+\begin{lemma}[Normalization]\label{lem:normalize}
+For every placement $(V,(F^x))$ of range $m$ in $(\cA,|\cdot|)$ there is a placement
+$(\tilde V,(\tilde F^x))$ of range $m$ in $\cA\times\cA^{\op}$, with an additive
+dimension $\|\cdot\|$ and $\|\tilde V\|=n$, such that:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $m_{xy}(\tilde F^u,\tilde F^v)=\frac12\bigl(h_j(x,y)+h_j(m-x,m-y)\bigr)$ with
+$j=\rk(u-v)$. So joint histograms depend only on the difference rank,
+$d^2(\tilde F^u,\tilde F^v)=M_{\rk(u-v)}$, and $M_j,H_j,b,f$ are unchanged;
+\item $\tilde F^x=(E^x,(E^x)^{\op})$ for flags $E^x$ of range $m$ on an object $V'$ of
+$\cA$;
+\item for $\rk(u-v)=r$,
+\[
+ \kappa_r:=\|\tilde F^u_m\cap\tilde F^v_m\|=\tau-\tfrac14\bigl(H^{[1]}_r+H^{[m]}_r\bigr),
+\]
+where $H^{[t]}_r$ are the threshold masses of the original placement.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Homogenization.} Let $V'=\bigoplus_{\gamma\in\cG}V$ and
+$E^x=\bigoplus_\gamma F^{\gamma x}$, with dimension $|\cdot|'=|\cdot|/|\cG|$, again
+additive. Intersections of direct sums of subobjects of the summands are taken
+summandwise. Hence $m_{xy}(E^u,E^v)=|\cG|^{-1}\sum_\gamma m_{xy}(F^{\gamma u},F^{\gamma
+v})$ for the dimension $|\cdot|'$. If $\rk(u-v)=j$, the map
+$\gamma\mapsto(\gamma u,\gamma v)$ covers the ordered pairs of rank $j$ equally often,
+by Lemma~\ref{lem:transitive}. So $m_{xy}(E^u,E^v)=h_j(x,y)$. Likewise
+$|E^x_t|'=p_t$ and $|V'|'=n$.
+
+\emph{Doubling.} Let $\tilde V=(V',V')$ in $\cA\times\cA^{\op}$, with
+$\|(X_1,X_2)\|=\frac12(|X_1|'+|X_2|')$, and let $\tilde F^x=(E^x,(E^x)^{\op})$. Joint
+histograms in a product category are averages of the componentwise ones, so (i)
+follows from Lemma~\ref{lem:duality}(a). Since $(x-y)^2$ and $\mathbf 1_{x\ne y}$ are
+invariant under $(x,y)\mapsto(m-x,m-y)$, the numbers $M_j$ and $H_j$ are unchanged.
+
+For (iii), the first component of $\tilde F^u_m\cap\tilde F^v_m$ is $E^u_m\cap E^v_m$, of
+dimension $p_m-\frac12\delta(E^u_m,E^v_m)=p_m-\frac12H^{[m]}_r$. The second component
+is $(E^u_1)^\perp\cap(E^v_1)^\perp=(E^u_1+E^v_1)^\perp$, of dimension
+$n-|E^u_1+E^v_1|'=n-p_1-\frac12H^{[1]}_r$. Average the two.
+\end{proof}
+
+At range one, $H^{[1]}_r=H_r=M_r$ and $\kappa_r=\frac n2-\frac{M_r}{2}$.
+
+\begin{proposition}\label{prop:bf}
+Every placement has $b\ge0$ and $f\ge0$.
+\end{proposition}
+
+\begin{proof}
+Normalize and apply Lemma~\ref{lem:quadrangle} in $\cA\times\cA^{\op}$. For $f$, take
+$A=\tilde F^{E_{11}}$, $A^*=\tilde F^{E_{22}}$, $B=\tilde F^0$ and
+$B^*=\tilde F^{E_{11}+E_{22}}$. The four differences in $d^2(A,B)$, $d^2(B,A^*)$,
+$d^2(A^*,B^*)$ and $d^2(B^*,A)$ have rank one, and $A-A^*$, $B-B^*$ have rank two. So the
+left side is $4M_1-2M_2=2f\ge0$. For $b$, take $A=\tilde F^0$, $A^*=\tilde F^I$,
+$B=\tilde F^{E_{11}}$ and $B^*=\tilde F^{I-E_{11}}$. The differences have ranks
+$1,2,1,2$, and $3,3$ for $A-A^*=-I$ and $B-B^*=2E_{11}-I$. So the left side is
+$2M_1+2M_2-2M_3=2b\ge0$.
+\end{proof}
+
+\subsection{The top-cut face lemma}
+
+\begin{definition}\label{def:face}
+A \emph{face} is a set $\{x,x+P,x+Q,x+P+Q\}\subseteq G$ with $\rk P=\rk Q=1$ and
+$\rk(P+Q)=\rk(P-Q)=2$.
+\end{definition}
+
+\begin{lemma}[Top-cut face lemma]\label{lem:face}
+In a normalized placement of range $m$, for every face,
+\[
+ \bigl\|\tilde F^{x}_m\cap\tilde F^{x+P}_m\cap\tilde F^{x+Q}_m\cap\tilde F^{x+P+Q}_m\bigr\|
+ \ \ge\ \kappa_2-\tfrac f2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:quadrangle} in $\cA\times\cA^{\op}$ with
+\[
+ A=\tilde F^{x+P},\qquad A^*=\tilde F^{x+Q},\qquad B=\tilde F^{x},\qquad
+ B^*=\tilde F^{x+P+Q}.
+\]
+The differences for $(A,B)$, $(B,A^*)$, $(A^*,B^*)$ and $(B^*,A)$ are $P,-Q,-P,Q$, of
+rank one. The differences for $(A,A^*)$ and $(B,B^*)$ are $P-Q$ and $-(P+Q)$, of rank
+two. By Lemma~\ref{lem:normalize}(i) the left side is $4M_1-2M_2=2f$, so
+$\rho(D_A,D_B)\le2f$.
+
+Write $A=(E,E^{\op})$ and $A^*=(E^*,E^{*\op})$ as in Lemma~\ref{lem:normalize}(ii),
+and let $\Sigma_A=E+E^*$, a flag of range $2m$ in $\cA$; define $\Sigma_B$ likewise. By
+Lemma~\ref{lem:duality}(b), $D_A=(\Sigma_A,\Sigma_A^{\op})$, so its cut at level $h$ is
+$\bigl((\Sigma_A)_h,((\Sigma_A)_{2m+1-h})^\perp\bigr)$. The same holds for $D_B$. Put
+$\delta_h=\delta((\Sigma_A)_h,(\Sigma_B)_h)$. By Lemma~\ref{lem:perp} the distance of
+$D_A$ and $D_B$ at level $h$, measured with $\|\cdot\|$, is
+$\frac12(\delta_h+\delta_{2m+1-h})$. Levels $1$ and $2m$ therefore both contribute
+$\frac12(\delta_1+\delta_{2m})$. By Lemma~\ref{lem:twoflags}(c) all levels contribute
+nonnegatively to $\rho(D_A,D_B)$. So the level-$2m$ distance is at most
+$\frac12\rho(D_A,D_B)\le f$.
+
+By Lemma~\ref{lem:sumflag}(c), $(D_A)_{2m}=A_m\cap A^*_m$ and
+$(D_B)_{2m}=B_m\cap B^*_m$. Their dimensions are $\kappa_{\rk(P-Q)}=\kappa_2$ and
+$\kappa_{\rk(P+Q)}=\kappa_2$. For subobjects $Y,Y'$ we have
+$\|Y\cap Y'\|=\frac12(\|Y\|+\|Y'\|-\delta(Y,Y'))$, with $\delta$ computed from
+$\|\cdot\|$. Hence
+$\|(D_A)_{2m}\cap(D_B)_{2m}\|\ge\frac12(2\kappa_2-f)=\kappa_2-\frac f2$, and the
+intersection is the fourfold intersection of the statement.
+\end{proof}
+
+The factor $\frac12$ comes from the doubling. In $\cA$ alone, the same argument controls
+only $\delta_{2m}\le2f$, which costs a full $f$ per face. Since each application of
+Lemma~\ref{lem:face} costs only $\frac f2$, we also call it a \emph{half-face}; the
+design of Section~\ref{sec:design} is covered by thirteen half-faces, at total cost
+$\frac{13}{2}f$.
+
+%======================================================================
+\section{The kernel-star design and range one}\label{sec:design}
+
+\subsection{The design}
+
+Fix a normalized placement. Write $\tilde U_y=\tilde F^y_m$ for the top cuts and
+$K_y=\tilde U_0\cap\tilde U_y$ for the \emph{kernel star}. By
+Lemma~\ref{lem:normalize}(iii), $\|K_y\|=\kappa_{\rk y}$, and
+$\|\tilde U_y\cap\tilde U_{y'}\|=\kappa_{\rk(y-y')}$ for $y\ne y'$.
+
+The design consists of fourteen matrices $y_p$, one for each point $p$ of $\NN$, and
+$y_l$, one for each line $l$ (Table~\ref{tab:design}). In the $\F_3$-linear graph model
+$U_x=\{(v,xv)\}\subseteq\F_3^3\oplus\F_3^3$ one has $U_0\cap U_y\cong\ker y$. There the
+kernel star of the design \emph{is} the configuration of
+Proposition~\ref{prop:N2sharp} in $\PG(2,3)$: $\ker y_p$ is the point $p$ and $\ker y_l$
+is the line $l$. The design pays for the characteristic-three defect $-1$ of $\NN$
+with faces.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cccc@{\qquad}cccc@{}}
+\toprule
+line & $y_l$ & rk & $\ker y_l$ & point & $y_p$ & rk & $\ker y_p$\\
+\midrule
+$U$ & $\sm{0&0&1\\0&0&0\\0&0&0}$ & 1 & $v_3=0$ & $A$ & $\sm{0&1&2\\0&0&0\\0&2&2}$ & 2 & $\langle100\rangle$\\
+$V$ & $\sm{0&0&0\\0&0&0\\0&1&0}$ & 1 & $v_2=0$ & $B$ & $\sm{2&0&2\\2&0&1\\0&0&0}$ & 2 & $\langle010\rangle$\\
+$W$ & $\sm{0&0&0\\1&0&0\\0&0&0}$ & 1 & $v_1=0$ & $C$ & $\sm{0&0&0\\1&0&0\\0&1&0}$ & 2 & $\langle001\rangle$\\
+$X$ & $\sm{0&1&2\\0&0&0\\0&1&2}$ & 1 & $v_2+2v_3=0$ & $D$ & $\sm{2&0&1\\1&1&1\\1&2&0}$ & 2 & $\langle111\rangle$\\
+$Y$ & $\sm{2&0&1\\2&0&1\\0&0&0}$ & 1 & $v_1+2v_3=0$ & $d$ & $\sm{0&0&1\\2&1&0\\1&2&0}$ & 2 & $\langle110\rangle$\\
+$Z$ & $\sm{0&0&0\\2&1&0\\1&2&0}$ & 1 & $v_1+2v_2=0$ & $e$ & $\sm{1&2&2\\1&2&2\\2&2&1}$ & 2 & $\langle101\rangle$\\
+$T$ & $\sm{1&2&2\\1&2&2\\2&1&1}$ & 1 & $v_1+2v_2+2v_3=0$ & $f$ & $\sm{0&1&2\\1&0&0\\0&1&2}$ & 2 & $\langle011\rangle$\\
+\bottomrule
+\end{tabular}
+\caption{The kernel-star design in $M_3(\F_3)$. Entries are in $\F_3=\{0,1,2\}$.}
+\label{tab:design}
+\end{table}
+
+For each point $p$ let $S_p$ be the set of all lines $l$ with $(p,l)\in\cI$:
+\begin{gather*}
+ S_A=\{X,U,V\},\quad S_B=\{U,W,Y\},\quad S_C=\{V,W,Z\},\quad S_D=\{X,Y,Z\},\\
+ S_d=\{U,Z,T\},\quad S_e=\{V,Y,T\},\quad S_f=\{X,W\},
+\end{gather*}
+and define the \emph{exact point labels}
+$p'=K_{y_p}\cap\bigcap_{l\in S_p}K_{y_l}$.
+
+\begin{lemma}[Design facts]\label{lem:designfacts}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Each $y_l$ has rank one and each $y_p$ has rank two, with the kernels listed in
+Table~\ref{tab:design}.
+\item For every point $p$ there is a \emph{pair face}: two lines $l_1,l_2\in S_p$ with
+$y_{l_1}+y_{l_2}=y_p$, such that $\{0,y_{l_1},y_{l_2},y_p\}$ is a face. For every point
+$p\ne f$ the remaining line $l_3\in S_p$ gives a \emph{single face}
+$\{0,y_{l_3},Q_p,y_p\}$ with $Q_p=y_p-y_{l_3}$ of rank one. These are $13$ faces in all
+(Table~\ref{tab:faces}).
+\item $\rk(y_U-y_Z)=\rk(y_V-y_Y)=2$ and $\rk(y_f-y_T)=\rk(y_A-y_Y)=\rk(y_B-y_V)=3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$p$ & pair $(l_1,l_2)$ & $y_{l_1}-y_{l_2}$ (rk 2) & single $l_3$ & $Q_p=y_p-y_{l_3}$ (rk 1) & $y_{l_3}-Q_p$ (rk 2)\\
+\midrule
+$A$ & $(X,V)$ & $\sm{0&1&2\\0&0&0\\0&0&2}$ & $U$ & $\sm{0&1&1\\0&0&0\\0&2&2}$ & $\sm{0&2&0\\0&0&0\\0&1&1}$\\
+$B$ & $(U,Y)$ & $\sm{1&0&0\\1&0&2\\0&0&0}$ & $W$ & $\sm{2&0&2\\1&0&1\\0&0&0}$ & $\sm{1&0&1\\0&0&2\\0&0&0}$\\
+$C$ & $(V,W)$ & $\sm{0&0&0\\2&0&0\\0&1&0}$ & $Z$ & $\sm{0&0&0\\2&2&0\\2&2&0}$ & $\sm{0&0&0\\0&2&0\\2&0&0}$\\
+$D$ & $(Y,Z)$ & $\sm{2&0&1\\0&2&1\\2&1&0}$ & $X$ & $\sm{2&2&2\\1&1&1\\1&1&1}$ & $\sm{1&2&0\\2&2&2\\2&0&1}$\\
+$d$ & $(U,Z)$ & $\sm{0&0&1\\1&2&0\\2&1&0}$ & $T$ & $\sm{2&1&2\\1&2&1\\2&1&2}$ & $\sm{2&1&0\\0&0&1\\0&0&2}$\\
+$e$ & $(V,T)$ & $\sm{2&1&1\\2&1&1\\1&0&2}$ & $Y$ & $\sm{2&2&1\\2&2&1\\2&2&1}$ & $\sm{0&1&0\\0&1&0\\1&1&2}$\\
+$f$ & $(X,W)$ & $\sm{0&1&2\\2&0&0\\0&1&2}$ & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\caption{The thirteen faces. In a pair face $P=y_{l_1}$, $Q=y_{l_2}$ and $P+Q=y_p$;
+in a single face $P=y_{l_3}$, $Q=Q_p$ and $P+Q=y_p$.}
+\label{tab:faces}
+\end{table}
+
+\begin{proof}
+These are rank computations over $\F_3$ with the explicit matrices of
+Tables~\ref{tab:design} and~\ref{tab:faces}. For example $y_X+y_V=y_A$, and
+$y_X-y_V=\sm{0&1&2\\0&0&0\\0&0&2}$ has rank two. Also $y_f-y_T=\sm{2&2&0\\0&1&1\\1&0&1}$
+has determinant $1$, while $y_U-y_Z=\sm{0&0&1\\1&2&0\\2&1&0}$ and
+$y_V-y_Y=\sm{1&0&2\\1&0&2\\0&1&0}$ have rank two, and
+$y_A-y_Y=\sm{1&1&1\\1&0&2\\0&2&2}$ and $y_B-y_V=\sm{2&0&2\\2&0&1\\0&2&0}$ are invertible.
+All statements are re-checked by the script (Section~\ref{sec:verify}). The script also
+checks that the incidences between the kernels in Table~\ref{tab:design} are exactly
+those of $\PG(2,3)$, with $f\notin T$.
+\end{proof}
+
+\subsection{Transfer of \texorpdfstring{$\NN$}{N2} to the kernel star}
+
+\begin{theorem}[Kernel-star transfer]\label{thm:transfer}
+In a normalized placement of range $m\ge1$,
+\begin{equation}\label{eq:transfer}
+ 2\kappa_1-5\kappa_2+3\kappa_3+\tfrac{13}{2}f\ \ge\ 0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:N2} in $\cA\times\cA^{\op}$, with dimension $\|\cdot\|$, to the
+points $p'$ and the lines $K_{y_l}$. We bound each term.
+\begin{itemize}[nosep]
+\item $F(p',K_{y_l})=0$ for all $(p,l)\in\cI$, since $p'\subseteq K_{y_l}$ for every
+$l\in S_p$.
+\item $\|K_{y_X}\|+\|K_{y_W}\|=2\kappa_1$, since $y_X,y_W$ have rank one.
+\item $\|K_{y_U}\cap K_{y_Z}\|\le\|\tilde U_{y_U}\cap\tilde U_{y_Z}\|=\kappa_2$, and
+likewise $\|K_{y_V}\cap K_{y_Y}\|\le\kappa_2$ (Lemma~\ref{lem:designfacts}(c)).
+\item $J(f',K_{y_T})\le\|\tilde U_{y_f}\cap\tilde U_{y_T}\|=\kappa_3$.
+\item $J(A',D')\le\|\tilde U_{y_A}\cap\tilde U_{y_Y}\|=\kappa_3$, because
+$D'\subseteq K_{y_Y}$ ($Y\in S_D$). Likewise $J(B',C')\le\|\tilde U_{y_B}\cap\tilde
+U_{y_V}\|=\kappa_3$, because $C'\subseteq K_{y_V}$ ($V\in S_C$).
+\item $\|p'\|\ge\kappa_2-\frac f2\cdot(\text{number of faces at }p)$. For the pair
+face, Lemma~\ref{lem:face} with $x=0$ gives
+$R_1=\tilde U_0\cap\tilde U_{y_{l_1}}\cap\tilde U_{y_{l_2}}\cap\tilde U_{y_p}$ with
+$\|R_1\|\ge\kappa_2-\frac f2$. For $p=f$ this is all, since $f'=R_1$. Otherwise the
+single face gives $\|\tilde U_0\cap\tilde U_{y_{l_3}}\cap\tilde U_{Q_p}\cap\tilde
+U_{y_p}\|\ge\kappa_2-\frac f2$, so the larger subobject
+$R_2=\tilde U_0\cap\tilde U_{y_p}\cap\tilde U_{y_{l_3}}$ has $\|R_2\|\ge
+\kappa_2-\frac f2$. Both $R_1$ and $R_2$ lie in $K_{y_p}$, which has dimension
+$\kappa_2$. Hence $\|R_1\cap R_2\|\ge\|R_1\|+\|R_2\|-\kappa_2\ge\kappa_2-f$, and
+$R_1\cap R_2=p'$.
+\end{itemize}
+The thirteen faces give $\sum_p\|p'\|\ge7\kappa_2-\frac{13}{2}f$. Substituting into
+$\NN\ge0$ gives $3\kappa_3+2\kappa_1+2\kappa_2-7\kappa_2+\frac{13}{2}f\ge0$, which is
+\eqref{eq:transfer}.
+\end{proof}
+
+\subsection{Theorems A\texorpdfstring{$'$}{'} and A}
+
+\begin{theorem}[Theorem A$'$]\label{thm:Ap}
+For every placement of range $m\ge1$, $26f\ge Q^{[1]}+Q^{[m]}$. For every regrading $c$
+with support $S$, $26f^\varphi\ge Q^{[\min S]}+Q^{[\max S]}$, where the $Q^{[t]}$ are
+formed from the threshold masses of the original placement.
+\end{theorem}
+
+\begin{proof}
+Normalize; this preserves $f$ (Lemma~\ref{lem:normalize}(i)). Insert
+Lemma~\ref{lem:normalize}(iii) into \eqref{eq:transfer}. The coefficients $2,-5,3$ add
+up to zero, so $\tau$ cancels, and \eqref{eq:transfer} becomes
+$-\frac14(Q^{[1]}+Q^{[m]})+\frac{13}{2}f\ge0$. For a regrading, apply this to the
+regraded placement, of range $\varphi(m)$. Its threshold masses at levels $s$ are the
+original $H^{[t(s)]}_j$, and its bottom and top cuts are $F_{\min S}$ and $F_{\max S}$
+(Lemma~\ref{lem:regrading}).
+\end{proof}
+
+\begin{theorem}[Theorem A]\label{thm:A}
+For every placement of range one,
+\[
+ 24M_1-8M_2-3M_3\ \ge\ 0,\qquad\text{equivalently}\qquad M_1\le11f+3b .
+\]
+\end{theorem}
+
+\begin{proof}
+At range one, $H^{[1]}_j=H_j=M_j$, and Theorem~\ref{thm:Ap} reads
+$26(2M_1-M_2)\ge2(2M_1-5M_2+3M_3)$, that is, $48M_1-16M_2-6M_3\ge0$. Also
+$11f+3b-M_1=24M_1-8M_2-3M_3$.
+\end{proof}
+
+\begin{corollary}\label{cor:3211}
+For every placement of range one,
+\[
+ 32M_1-11M_3=(24M_1-8M_2-3M_3)+8b\ \ge0,\qquad 32\Delta-H_3=3(24M_1-8M_2-3M_3)+24b\ \ge0 .
+\]
+Hence $\Lam_1\le\frac{32}{11}=3-\frac1{11}$, and $H_3\le32\Delta$ at range one.
+\end{corollary}
+
+\begin{proof}
+The identities are immediate, and $H_3=M_3$ at range one. Use Theorem~\ref{thm:A} and
+Proposition~\ref{prop:bf}.
+\end{proof}
+
+\begin{remark}[Exactness at range one]\label{rem:exact1}
+The point $(M_1,M_2,M_3)=(1,\frac{21}{11},\frac{32}{11})$ has $b=0$ and
+$f=\frac1{11}$, and makes Theorem~A an equality. It also satisfies Theorem~R:
+$M_2=\frac{21}{11}\le268b+100f=\frac{100}{11}$. Regradings add nothing at range one.
+A regrading $c=(c_1)$ multiplies $b,f$ by $c_1^2$ and leaves $H_j$ and $Q^{[1]}$
+unchanged. So $\frac{32}{11}$ is the exact optimum of the linear program in
+$(M_1,M_2,M_3)$ given by $b\ge0$, $f\ge0$, Theorem~A$'$ at all regradings and
+Theorem~R.
+\end{remark}
+
+\begin{remark}[Range one is self-contained]\label{rem:Rfree}
+At range one Theorem~A implies Theorem~R, because $H_2=M_2$ and
+\[
+ 268b+100f-M_2=2(24M_1-8M_2-3M_3)+262b+79f .
+\]
+So every range-one statement of this paper is proved without any imported result.
+\end{remark}
+
+\begin{remark}[Consistency checks]\label{rem:sanity}
+The $\frac{13}{6}$ example of Proposition~\ref{prop:136} has
+$M=(\frac{12}{13},\frac{22}{13},2)N$ and $24M_1-8M_2-3M_3=\frac{34}{13}N>0$. The
+$\F_3$-linear graph model has $M_r=2r$, so $f=0$ and $24M_1-8M_2-3M_3=-2<0$. There
+$\kappa_r=3-r$ and $2\kappa_1-5\kappa_2+3\kappa_3=-1$, which is exactly the value of
+$\NN$ on $\PG(2,3)$. This is the defect that the faces pay for over $\F_2$.
+\end{remark}
+
+%======================================================================
+\section{Ranges two and three}\label{sec:range23}
+
+\subsection{Histogram coordinates and cut placements}
+
+By Definition~\ref{def:placement} and Lemma~\ref{lem:regrading}, every statistic of a
+placement of range $m$ and of its regradings is a linear form in the
+$3\binom{m+1}{2}$ nonnegative numbers $\hh_j\{x,y\}$. Write $L=268b+100f$, and
+$L^\varphi=268b^\varphi+100f^\varphi$ for a regrading. For $t\in\{1,\dots,m\}$ the
+\emph{cut placement} $x\mapsto(V\supseteq F^x_t\supseteq0)$ is a placement of range
+one, and its $M_j$ equal $H^{[t]}_j$. Theorem~\ref{thm:A} applied to it gives
+\[
+ \sA^{[t]}:=24H^{[t]}_1-8H^{[t]}_2-3H^{[t]}_3\ \ge\ 0 .
+\]
+Equivalently, $2\sA^{[t]}$ is Theorem~\ref{thm:Ap} at the regrading $c=e_t$. Finally
+\begin{equation}\label{eq:4H3}
+ 4H_3-M_3=\sum_{x<y}\bigl(4-(y-x)^2\bigr)\hh_3\{x,y\}=3\hh_3\{0,1\}+3\hh_3\{1,2\}\ \ge0
+ \qquad(m=2).
+\end{equation}
+
+\subsection{Theorem B}
+
+\begin{theorem}[Theorem B, range two]\label{thm:B}
+For every placement of range two,
+\begin{multline*}
+ \tfrac{12880}{4297}M_1-M_3=\tfrac{16}{4297}\bigl(L-H_2\bigr)
+ +\tfrac{6}{55861}\bigl(\sA^{[1]}+\sA^{[2]}\bigr)\\
+ +\tfrac{72}{55861}\bigl(26f-Q^{[1]}-Q^{[2]}\bigr)
+ +\tfrac{2552}{4297}f+\tfrac{3}{4297}\bigl(4H_3-M_3\bigr),
+\end{multline*}
+where $55861=13\cdot4297$. All terms on the right except the first are nonnegative. In
+particular $\frac{12880}{4297}M_1-M_3\ge\frac{16}{4297}(268b+100f-H_2)$.
+\end{theorem}
+
+\begin{proof}
+The last four terms are nonnegative: $\sA^{[t]}$ by Theorem~\ref{thm:A},
+$26f-Q^{[1]}-Q^{[2]}$ by Theorem~\ref{thm:Ap}, $f$ by Proposition~\ref{prop:bf}, and
+$4H_3-M_3$ by \eqref{eq:4H3}. The identity is checked coefficientwise in the nine
+coordinates $\hh_j\{x,y\}$, using Table~\ref{tab:B}. For example, the coefficient of
+$\hh_1\{0,1\}$ on the right is
+$\frac{16\cdot468}{4297}+\frac{6\cdot24+72\cdot50}{55861}+\frac{2552\cdot2}{4297}
+=\frac{12592}{4297}+\frac{288}{4297}=\frac{12880}{4297}$. The coefficient of
+$\hh_2\{0,1\}$ is $\frac{16\cdot167}{4297}-\frac{6\cdot8+72\cdot21}{55861}-\frac{2552}{4297}
+=\frac{120}{4297}-\frac{120}{4297}=0$, and that of $\hh_3\{0,1\}$ is
+$-\frac{16\cdot268}{4297}-\frac{6\cdot3+72\cdot3}{55861}+\frac{9}{4297}=-1$. The other
+six coordinates are similar.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+form & \multicolumn{3}{c}{$\hh_1\{01\},\{02\},\{12\}$} & \multicolumn{3}{c}{$\hh_2\{01\},\{02\},\{12\}$} & \multicolumn{3}{c}{$\hh_3\{01\},\{02\},\{12\}$}\\
+\midrule
+$M_j$ ($j$-block only) & 1 & 4 & 1 & 1 & 4 & 1 & 1 & 4 & 1\\
+$f$ & 2 & 8 & 2 & $-1$ & $-4$ & $-1$ & 0 & 0 & 0\\
+$L-H_2$ & 468 & 1872 & 468 & 167 & 671 & 167 & $-268$ & $-1072$ & $-268$\\
+$\sA^{[1]}$ & 24 & 24 & 0 & $-8$ & $-8$ & 0 & $-3$ & $-3$ & 0\\
+$\sA^{[2]}$ & 0 & 24 & 24 & 0 & $-8$ & $-8$ & 0 & $-3$ & $-3$\\
+$26f-Q^{[1]}-Q^{[2]}$ & 50 & 204 & 50 & $-21$ & $-94$ & $-21$ & $-3$ & $-6$ & $-3$\\
+$4H_3-M_3$ & 0 & 0 & 0 & 0 & 0 & 0 & 3 & 0 & 3\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients at range two. The row $M_j$ gives the coefficients of $M_j$ in
+the block of $\hh_j$; for example $M_1=\hh_1\{0,1\}+4\hh_1\{0,2\}+\hh_1\{1,2\}$.}
+\label{tab:B}
+\end{table}
+
+\begin{corollary}\label{cor:B}
+With Theorem~R, every placement of range two has
+$M_3\le\frac{12880}{4297}M_1$. Hence $\Lam_2\le\frac{12880}{4297}=3-\frac{11}{4297}$.
+\end{corollary}
+
+This improves $3-\frac{2}{268\cdot4}=\frac{1607}{536}$, since
+$\frac{11}{4297}>\frac1{536}$.
+
+\begin{remark}[Exactness of Theorem~B]\label{rem:exactB}
+Consider the off-diagonal histogram
+\[
+ \hh_1=\bigl(\tfrac{533}{8594},\tfrac{941}{4297},\tfrac{533}{8594}\bigr),\qquad
+ \hh_2=2\hh_1,\qquad \hh_3=\bigl(0,\tfrac{3220}{4297},0\bigr),
+\]
+listing $\hh_j=(\hh_j\{0,1\},\hh_j\{0,2\},\hh_j\{1,2\})$.
+It has $M_1=1$, $M_2=2$ and $M_3=\frac{12880}{4297}$. It satisfies every input of
+Theorem~B at every regrading $c=(c_1,c_2)$. Since $\hh_2=2\hh_1$, we have $f^\varphi=0$
+for all $c$, and one computes $Q^{[1]}=Q^{[2]}=0$, so Theorem~A$'$ holds with equality
+at every regrading. Next,
+$b^\varphi=\frac{805}{8594}(c_1-c_2)^2+\frac{11}{4297}c_1c_2\ge0$. If $c_1,c_2\ge1$, then
+$L^\varphi-H^\varphi_2=\frac{107870}{4297}(c_1-c_2)^2+\frac{2948}{4297}(c_1c_2-1)\ge0$;
+if $c=(k,0)$ or $(0,k)$, then $L^\varphi-H_2^\varphi=\frac{107870k^2-2415}{4297}>0$.
+Diagonal masses can be added so that the three histograms have the common marginal
+$\frac1{4297}(1610,533,1610)$. So no nonnegative combination of $b^\varphi\ge0$,
+$f^\varphi\ge0$, Theorem~R and Theorem~A$'$, at any regradings, proves a better bound
+than $\frac{12880}{4297}$. At this optimum $f=0$, $b=\frac{11}{4297}$ and Theorem~R is
+tight. Any improvement of the constant $268$ at $f=0$ would improve Theorem~B.
+\end{remark}
+
+\subsection{Rank-three mass against \texorpdfstring{$\Delta$}{Delta}}
+
+\begin{theorem}\label{thm:H3}
+For every placement of range two,
+\[
+ \tfrac{671}{2}\Delta-H_3=\tfrac54\bigl(L-H_2\bigr)+\tfrac1{26}\bigl(\sA^{[1]}+\sA^{[2]}\bigr)
+ +\tfrac{795}{4}f+\tfrac{6}{13}\bigl(26f-Q^{[1]}-Q^{[2]}\bigr)+\tfrac14\hh_2\{0,2\}.
+\]
+All terms on the right except the first are nonnegative, so
+$\frac{671}{2}\Delta-H_3\ge\frac54(268b+100f-H_2)$. With Theorem~R,
+$H_3\le\frac{671}{2}\Delta$ at range two.
+\end{theorem}
+
+\begin{proof}
+Compare coefficients with Table~\ref{tab:B}, using $\Delta=3M_1-M_3$ and
+$H_3=\hh_3\{01\}+\hh_3\{02\}+\hh_3\{12\}$. For instance, the coefficient of
+$\hh_1\{0,1\}$ on the right is $585+\frac{24}{26}+\frac{795}{2}+\frac{300}{13}=\frac{2013}{2}$,
+which is $\frac{671}{2}\cdot3$. The coefficient of $\hh_2\{0,2\}$ is
+$\frac54\cdot671-\frac{16}{26}-795-\frac{564}{13}+\frac14=0$, and that of $\hh_3\{0,2\}$
+is $-1340-\frac{6}{26}-\frac{36}{13}=-1343=-4\cdot\frac{671}{2}-1$. The last four terms
+on the right are nonnegative, as in the proof of Theorem~\ref{thm:B}.
+\end{proof}
+
+The bound is again exact for its inputs. The histogram with
+$\hh_1=(\frac{137}2,0,\frac{131}2)$, $\hh_2=2\hh_1$ and
+$\hh_3=(\frac{965}{6},\frac{131}{6},\frac{917}{6})$ has $\Delta=1$ and
+$H_3=\frac{671}{2}$. It has $f^\varphi=0$, $Q^{[1]}=Q^{[2]}=0$ and
+$b^\varphi=\frac{131}{6}(c_1-c_2)^2+c_1^2\ge0$. If $c_1,c_2\ge1$, then
+$L^\varphi-H_2^\varphi=268\bigl(\frac{131}{6}(c_1-c_2)^2+c_1^2-1\bigr)\ge0$. For single
+supports, $L^\varphi-H^\varphi_2$ equals $137(\frac{268}{6}k^2-1)$ or
+$131(\frac{268}{6}k^2-1)$.
+
+\subsection{Range three}
+
+\begin{theorem}[Theorem B, range three]\label{thm:B3}
+For every placement of range three,
+\[
+ \tfrac{125484}{41843}M_1-M_3\ \ge\ \tfrac{156}{41843}\bigl(268b+100f-H_2\bigr).
+\]
+With Theorem~R, $\Lam_3\le\frac{125484}{41843}=3-\frac{45}{41843}$.
+\end{theorem}
+
+\begin{proof}
+Write $g^{\mathrm b}_c=b^\varphi$, $g^{\mathrm f}_c=f^\varphi$ and
+$g^{\mathrm A}_c=26f^\varphi-Q^{[\min S]}-Q^{[\max S]}$ for the regrading $c$. We claim
+\begin{multline*}
+ \tfrac{125484}{41843}M_1-M_3-\tfrac{156}{41843}(L-H_2)
+ =\tfrac{21}{83686}\bigl(g^{\mathrm f}_{001}+g^{\mathrm f}_{100}\bigr)
+ +\tfrac{36}{41843}g^{\mathrm b}_{010}+\tfrac{54}{41843}g^{\mathrm f}_{101}
+ +\tfrac{25011}{41843}f+\tfrac{93}{83686}g^{\mathrm A}_{111}\\
+ +\tfrac{72\,\hh_1\{02\}+72\,\hh_1\{13\}+132\,\hh_2\{12\}+\hh_3\{12\}}{41843}
+ +\tfrac{209\,\hh_3\{01\}+71\,\hh_3\{02\}+71\,\hh_3\{13\}+209\,\hh_3\{23\}}{83686}.
+\end{multline*}
+Every term on the right is nonnegative, by Proposition~\ref{prop:bf} applied to the
+regraded placements and by Theorem~\ref{thm:Ap}. The identity is linear in the eighteen
+coordinates $\hh_j\{x,y\}$, $0\le x<y\le3$. Table~\ref{tab:B3} lists the coefficients of
+every form. For instance, $g^{\mathrm f}_{101}$ is $f$ for the flags $(F_1,F_3)$; with
+$\varphi=(0,1,1,2)$ its $\hh_1$-coefficients are $2(\varphi(y)-\varphi(x))^2$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+form & $j$ & $\{01\}$ & $\{02\}$ & $\{03\}$ & $\{12\}$ & $\{13\}$ & $\{23\}$\\
+\midrule
+$\frac{125484}{41843}M_1-M_3$ & 1 & $\frac{125484}{41843}$ & $4\cdot\frac{125484}{41843}$ & $9\cdot\frac{125484}{41843}$ & $\frac{125484}{41843}$ & $4\cdot\frac{125484}{41843}$ & $\frac{125484}{41843}$\\
+ & 3 & $-1$ & $-4$ & $-9$ & $-1$ & $-4$ & $-1$\\
+$g^{\mathrm f}_{001}$ & 1;\,2 & 0;\,0 & 0;\,0 & 2;\,$-1$ & 0;\,0 & 2;\,$-1$ & 2;\,$-1$\\
+$g^{\mathrm f}_{100}$ & 1;\,2 & 2;\,$-1$ & 2;\,$-1$ & 2;\,$-1$ & 0;\,0 & 0;\,0 & 0;\,0\\
+$g^{\mathrm b}_{010}$ & 1;\,2;\,3 & 0 & $1;1;-1$ & $1;1;-1$ & $1;1;-1$ & $1;1;-1$ & 0\\
+$g^{\mathrm f}_{101}$ & 1;\,2 & 2;\,$-1$ & 2;\,$-1$ & 8;\,$-4$ & 0;\,0 & 2;\,$-1$ & 2;\,$-1$\\
+$f$ & 1;\,2 & 2;\,$-1$ & 8;\,$-4$ & 18;\,$-9$ & 2;\,$-1$ & 8;\,$-4$ & 2;\,$-1$\\
+$L-H_2$ & 1 & 468 & 1872 & 4212 & 468 & 1872 & 468\\
+ & 2 & 167 & 671 & 1511 & 167 & 671 & 167\\
+ & 3 & $-268$ & $-1072$ & $-2412$ & $-268$ & $-1072$ & $-268$\\
+$g^{\mathrm A}_{111}$ & 1 & 50 & 206 & 464 & 52 & 206 & 50\\
+ & 2 & $-21$ & $-99$ & $-224$ & $-26$ & $-99$ & $-21$\\
+ & 3 & $-3$ & $-3$ & $-6$ & 0 & $-3$ & $-3$\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients at range three. An entry ``$a;b$'' in a row marked ``$1;2$''
+gives the coefficients of $\hh_1$ and $\hh_2$, and blocks not shown are zero.}
+\label{tab:B3}
+\end{table}
+
+The optimum of the corresponding linear program, with the inputs imposed at the seven
+regradings $c\in\{0,1\}^3\setminus0$, is exactly $\frac{125484}{41843}$. A histogram
+attaining it is
+\begin{gather*}
+ \hh_1\{01\}=\hh_1\{23\}=\tfrac{1603}{83686},\quad \hh_1\{03\}=\tfrac{4427}{41843},\quad
+ \hh_1\{12\}=\tfrac{397}{41843},\\
+ \hh_2\{01\}=\tfrac{18869}{543959},\quad \hh_2\{02\}=\tfrac{1970}{543959},\quad
+ \hh_2\{03\}=\tfrac{8854}{41843},\quad \hh_2\{13\}=\tfrac{4412}{1631877},\\
+ \hh_2\{23\}=\tfrac{58105}{1631877},\quad \hh_3\{03\}=\tfrac{41828}{125529},
+\end{gather*}
+with all other coordinates zero (checked in Section~\ref{sec:verify}). The bound
+$\frac{125484}{41843}=3-\frac{45}{41843}$ improves Theorem~R's
+$\frac{3617}{1206}=3-\frac1{1206}$.
+
+\subsection{What the inputs cannot do}
+
+\begin{remark}[Theorem~R is indispensable at range two]\label{rem:noR}
+Without Theorem~R, the remaining inputs give nothing beyond the trivial bound $3$. The
+histogram $\hh_1=(\frac1{16},\frac7{32},\frac1{16})$, $\hh_2=2\hh_1$,
+$\hh_3=(0,\frac34,0)$ has $M_1=1$ and $M_3=3$. It has $f^\varphi=0$ and
+$Q^{[1]}=Q^{[2]}=0$ at every regrading, and $b^\varphi=\frac3{32}(c_1-c_2)^2\ge0$.
+\end{remark}
+
+\begin{remark}[The flag-level face lemma is what gains]\label{rem:cuts}
+If Theorem~A$'$ is used only through the cut placements, that is only through
+$\sA^{[1]},\sA^{[2]}\ge0$, then the range-two linear program with Theorem~R has value
+exactly $\frac{1607}{536}$, the bound of Theorem~R alone. A primal point is
+$\hh_1=(\frac1{42},\frac5{21},\frac1{42})$, $\hh_2=(0,\frac12,0)$,
+$\hh_3=\frac{1}{22512}(557,16595,557)$. The program escapes through the jump masses
+$\hh_j\{0,2\}$. The gain in Theorem~B comes from the flag-level quantity $f$ in
+Theorem~A$'$, which is produced by the top-cut face lemma.
+\end{remark}
+
+%======================================================================
+\part{Incompatible rectangle flags and the regular monoid module}\label{part:rect}
+
+\section{Per-level caps do not transfer}\label{sec:nested}
+
+A natural way to beat $\frac{13}{6}$ would be a range-two flag whose two levels come
+from two different $\frac{13}{6}$ constructions. Each level would then have ratio at
+most $\frac{13}{6}$, while the flag might not. The histogram relaxation cannot rule this
+out.
+
+\begin{proposition}\label{prop:nested}
+Consider the range-two histograms that satisfy $b^\varphi\ge0$, $f^\varphi\ge0$,
+$H_2^\varphi\le L^\varphi$ and Theorem~A$'$ at every regrading, together with the
+level caps $H^{[t]}_3\le\frac{13}{6}H^{[t]}_1$ for $t=1,2$. The maximum of $M_3/M_1$
+over them is exactly $\frac{209300}{69833}\approx2.99715$.
+\end{proposition}
+
+\begin{proof}
+\emph{Upper bound.} The identity
+\begin{multline*}
+ \tfrac{209300}{69833}M_1-M_3=\tfrac{41782}{69833}f+\tfrac{260}{69833}\bigl(L-H_2\bigr)
+ +\tfrac{78}{69833}\bigl(26f-Q^{[1]}-Q^{[2]}\bigr)\\
+ +\tfrac{72}{69833}\sum_{t=1}^2\bigl(\tfrac{13}{6}H^{[t]}_1-H^{[t]}_3\bigr)
+ +\tfrac{51}{69833}\bigl(4H_3-M_3\bigr)
+\end{multline*}
+follows from Table~\ref{tab:B}, since $\sum_t H^{[t]}_j$ has coefficients $(1,2,1)$. For
+example, the coefficient of $\hh_1\{0,1\}$ is
+$\frac{83564+121680+3900+156}{69833}=\frac{209300}{69833}$, and that of $\hh_3\{0,1\}$
+is $\frac{-69680-234-72+153}{69833}=-1$. Every term on the right is nonnegative.
+
+\emph{Attainment.} Take
+\[
+ \hh_1=\bigl(\tfrac{26767}{139666},\tfrac{21533}{139666},\tfrac{26767}{139666}\bigr),\quad
+ \hh_2=\bigl(\tfrac{12277}{69833},\tfrac{28778}{69833},\tfrac{12277}{69833}\bigr),\quad
+ \hh_3=\bigl(0,\tfrac{52325}{69833},0\bigr).
+\]
+Then $M_1=1$, $M_2=2$ and $M_3=\frac{209300}{69833}$. Both level caps are tight:
+$H^{[t]}_1=\frac{24150}{69833}$ and $H^{[t]}_3=\frac{52325}{69833}$. Also
+$Q^{[1]}=Q^{[2]}=0$. At a regrading $c$ one finds
+$f^\varphi=\frac{7245}{69833}(c_1-c_2)^2$, so Theorem~A$'$ has slack
+$\frac{188370}{69833}(c_1-c_2)^2$, and
+$b^\varphi=\frac{12880}{69833}(c_1-c_2)^2+\frac{199}{69833}c_1c_2$. If $c_1,c_2\ge1$,
+then $L^\varphi-H^\varphi_2=\frac{4176340}{69833}(c_1-c_2)^2+\frac{53332}{69833}(c_1c_2-1)$;
+for single supports it is $\frac{4176340k^2-41055}{69833}$. All are nonnegative.
+\end{proof}
+
+So no argument that combines the per-level $\frac{13}{6}$ bound with the inputs of this
+paper can keep a nested flag below $2.99715$, let alone below $\frac52$. Both levels
+are tight at $\frac{13}{6}$, and the flag gains through jumps $0\leftrightarrow2$ of
+rank-three pairs. Whether incompatible nesting beats $\frac{13}{6}$ must therefore be
+decided on constructions. Section~\ref{sec:rect} decides it for the natural class.
+
+\section{Binary realization and the \texorpdfstring{$\frac{13}{6}$}{13/6} example}\label{sec:136}
+
+\begin{lemma}[Binary realization of two-valued distances]\label{lem:tworeal}
+Let $\Gamma$ be a finite simple graph on $\{1,\dots,n\}$. There are an integer $N$ and
+subspaces $U_1,\dots,U_n$ of dimension $N$ of an $\F_2$-vector space $W$ of dimension
+$2N$ such that, for $i\ne j$,
+\[
+ N-\dim(U_i\cap U_j)=\begin{cases}N/2,& ij\in E(\Gamma),\\ N,& ij\notin E(\Gamma).\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $K=\F_{2^e}$ with $2^e-1>2n$, and let $c$ generate the cyclic group $K^\times$. Its
+order $o=2^e-1$ is odd and exceeds $2n$. Let $B_{ij}=0$ if $ij\in E(\Gamma)$ and
+$B_{ij}=1$ otherwise, including $i=j$. On $K^{\F_2^n}$, with basis
+$(e_x)_{x\in\F_2^n}$, define
+\[
+ R_ie_x=c^{\,i\,s_i(x)}e_{x+e_i},\qquad s_i(x)=(-1)^{(Bx)_i}.
+\]
+Since $B_{ii}=1$, $s_i(x+e_i)=-s_i(x)$, so $R_i^2=1$. Let $i\ne j$ and $y=x+e_i+e_j$.
+Then $R_iR_j$ preserves the plane $\langle e_x,e_y\rangle$, with $R_iR_je_x=c^te_y$ and
+$R_iR_je_y=c^{t'}e_x$. Using $s_j(x+e_i)=(-1)^{B_{ji}}s_j(x)$ and
+$s_i(x+e_j)=(-1)^{B_{ij}}s_i(x)$, one finds
+$t+t'=js_j(x)(1-(-1)^{B_{ij}})+is_i(x)((-1)^{B_{ij}}-1)$. If $B_{ij}=0$ then
+$t+t'=0$, so $\det(1-R_iR_j)=1-c^{t+t'}=0$ on the plane, and $1-R_iR_j$ has rank one
+there. If $B_{ij}=1$ then $t+t'=2(js_j(x)-is_i(x))$. Here
+$0<|js_j(x)-is_i(x)|\le i+j<2n<o$ and $o$ is odd, so $c^{t+t'}\ne1$ and the rank is
+two. Hence $R_i-R_j=R_i(1-R_iR_j)$ has rank $2^{n-1}$ on edges and $2^n$ on non-edges.
+Let $W=K^{\F_2^n}\oplus K^{\F_2^n}$, regarded over $\F_2$, let $U_i=\{(v,R_iv)\}$, and
+$N=e2^n$. Then $U_i\cap U_j\cong\ker(R_i-R_j)$, so
+$N-\dim_{\F_2}(U_i\cap U_j)=e\rk_K(R_i-R_j)$, which is $\frac N2$ or $N$.
+\end{proof}
+
+For range-one flags $F,F'$ with $F_1=U$, $F'_1=U'$ of the same dimension $N$ we have
+$d^2(F,F')=\delta(U,U')=2(N-\dim(U\cap U'))$. So Lemma~\ref{lem:tworeal} realizes any
+two-valued distance pattern with values $N$ and $2N$.
+
+\begin{proposition}[The $\frac{13}{6}$ example]\label{prop:136}
+For every $m\ge1$ there is a placement of range one, hence of range $m$, of flags of a
+finite-dimensional $\F_2$-vector space with $M=(\frac{12}{13},\frac{22}{13},2)N$, so
+$M_3=\frac{13}{6}M_1>0$. Hence $\Lambda_m\ge\frac{13}{6}$.
+\end{proposition}
+
+\begin{proof}
+Let $\pi\colon M_3(\F_3)\to M_{2\times3}(\F_3)$ delete the third row. Let $\Gamma$ be the
+graph on the $729$ matrices $M_{2\times3}(\F_3)$ in which $w\ne w'$ are adjacent when
+$\rk(w-w')=1$. Take $U_w$ from Lemma~\ref{lem:tworeal}, and let $F^x$ be the flag
+$W\supseteq U_{\pi(x)}\supseteq0$. Then $d^2(F^x,F^y)=N\rk\pi(x-y)$. A rank-one matrix
+$uv^{\mathsf T}$ has $\pi(uv^{\mathsf T})=0$ exactly when $u\in\F_3e_3$; this happens
+for one of the $13$ directions of $u$, and otherwise $\pi(uv^{\mathsf T})$ has rank one.
+A rank-two matrix with column space $P$ has $\rk\pi=1$ if $e_3\in P$, which holds for
+$4$ of the $13$ planes, and $\rk\pi=2$ otherwise. An invertible matrix has
+$\rk\pi=2$. Hence $M_1=\frac{12}{13}N$, $M_2=(2-\frac4{13})N=\frac{22}{13}N$ and
+$M_3=2N$.
+\end{proof}
+
+%======================================================================
+\section{Rectangle flags}\label{sec:rect}
+
+\subsection{Construction}
+
+A \emph{row projection} is a map $z\mapsto Pz$ and a \emph{column projection} is a map
+$z\mapsto Pz^{\mathsf T}$, from $M_3(\F_3)$ to $M_{2\times3}(\F_3)$, where
+$P\in M_{2\times3}(\F_3)$ has rank two. Since $\rk(Pz)$ depends only on the kernel
+$\ell=\ker P$, a line of $\F_3^3$, the relevant projections are indexed by a type (row or
+column) and one of $13$ lines. This gives $26$ projections, including the six maps that
+delete a row or a column.
+
+Fix projections $\pi_1,\dots,\pi_k$. For each $i$, Lemma~\ref{lem:tworeal}, applied
+to the graph $\Gamma$ of Proposition~\ref{prop:136}, gives subspaces
+$U^x_i:=U_{\pi_i(x)}\subseteq W_i$ with $\dim U^x_i=N_i$, $\dim W_i=2N_i$ and
+\[
+ \dim(U^x_i\cap U^y_i)=a_iN_i,\qquad a_i=a_i(x-y)=1-\tfrac12\rk\pi_i(x-y).
+\]
+For a monotone $\Phi\colon\{0,1\}^k\to\{0,\dots,m\}$ define the \emph{rectangle flag}
+\[
+ F^x_t=\sum_{\alpha:\ \Phi(\alpha)\ge t}\ \bigotimes_{i=1}^kW_i(\alpha_i)\ \subseteq\
+ W=\bigotimes_iW_i,\qquad W_i(1)=U^x_i,\ W_i(0)=W_i .
+\]
+It is a flag of range $m$ on $W$, and in general it is nested and not split. For example
+$\Phi=\alpha_1+\alpha_1\alpha_2$ gives $F^x_1=U^x_1\otimes W_2$ and
+$F^x_2=F^x_1\cap(W_1\otimes U^x_2)$. If $\pi_1$ deletes a row and $\pi_2$ deletes a
+column, this is a range-two flag whose levels come from incompatible $\frac{13}{6}$
+constructions.
+
+\subsection{Walsh analysis}
+
+\begin{lemma}\label{lem:recthist}
+For $x,y\in M_3(\F_3)$ put $K_a=\bigl(\begin{smallmatrix}a&1-a\\1-a&a\end{smallmatrix}\bigr)$
+and $a_i=a_i(x-y)$. Then
+\[
+ d^2(F^x,F^y)=\prod_iN_i\sum_{\beta,\gamma\in\{0,1\}^k}\prod_iK_{a_i}(\beta_i,\gamma_i)
+ \bigl(\Phi(\beta)-\Phi(\gamma)\bigr)^2
+ =2^{1-k}\prod_iN_i\sum_{S\ne\emptyset}\hat\Phi(S)^2\bigl(1-\theta_S\bigr),
+\]
+where $\hat\Phi(S)=\sum_\beta\Phi(\beta)(-1)^{\sum_{i\in S}\beta_i}$ and
+$\theta_S=\prod_{i\in S}(2a_i-1)=\prod_{i\in S}(1-\rk\pi_i(x-y))$.
+\end{lemma}
+
+\begin{proof}
+Decompose each $W_i=C^i_{11}\oplus C^i_{10}\oplus C^i_{01}\oplus C^i_{00}$ so that
+$U^x_i=C^i_{11}\oplus C^i_{10}$ and $U^y_i=C^i_{11}\oplus C^i_{01}$. The four pieces have
+dimensions $a_iN_i$, $(1-a_i)N_i$, $(1-a_i)N_i$, $a_iN_i$. For a type vector
+$\tau=((\beta_i,\gamma_i))_i$ the block $C_\tau=\bigotimes_iC^i_{\beta_i\gamma_i}$ lies in
+$\bigotimes_iW_i(\alpha_i)$, for the flag of $x$, exactly when $\alpha\le\beta$.
+Since $\Phi$ is monotone, it lies in $F^x_t$ exactly when $\Phi(\beta)\ge t$. Every
+$\bigotimes_iW_i(\alpha_i)$ is a sum of blocks, so $F^x_t$ is the sum of the blocks with
+$\Phi(\beta)\ge t$. Likewise $F^y_t$ is the sum of the blocks with $\Phi(\gamma)\ge t$.
+So $W=\bigoplus_\tau C_\tau$ is adapted to both flags, and the block $C_\tau$ carries
+histogram mass $\prod_iN_iK_{a_i}(\beta_i,\gamma_i)$ at $(\Phi(\beta),\Phi(\gamma))$.
+This is the first formula. For the second, the characters $\chi_S(\beta)=
+(-1)^{\sum_{i\in S}\beta_i}$ are eigenvectors of $\bigotimes_iK_{a_i}$ with eigenvalues
+$\theta_S$, and the rows of $\bigotimes K_{a_i}$ sum to $1$. Expanding
+$(\Phi(\beta)-\Phi(\gamma))^2$ and using Parseval,
+$\sum_\beta\Phi(\beta)^2=2^{-k}\sum_S\hat\Phi(S)^2$, gives
+$2\cdot2^{-k}\sum_S\hat\Phi(S)^2(1-\theta_S)$, and $\theta_\emptyset=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:projstats}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item If $z$ is invertible then $\rk\pi_i(z)=2$ for every projection.
+\item If $\rk z=1$ then $\rk\pi_i(z)\in\{0,1\}$. For a uniform rank-one $z$,
+$\Pr[\pi_i(z)=0]=\frac{26}{338}=\frac1{13}$.
+\item For two distinct projections, $\Pr[\pi_i(z)=\pi_j(z)=0]\le\frac{2}{338}=\frac1{169}$
+for a uniform rank-one $z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $P$ has rank two and $z$ is invertible. (b) Write $z=uv^{\mathsf T}$. Then
+$Pz=(Pu)v^{\mathsf T}$ vanishes exactly when $u\in\ker P$, and $Pz^{\mathsf
+T}=(Pv)u^{\mathsf T}$ vanishes exactly when $v\in\ker P$. Each of the $13$ points of
+$\PG(2,3)$ is the column space, and the row space, of exactly $26$ rank-one matrices.
+(c) Two row projections with different kernels never vanish together, since $u$ would
+lie in two different lines through the origin; the same holds for two column
+projections. A row projection with kernel $\ell$ and a column projection with kernel
+$\ell'$ vanish together exactly on the $2$ rank-one matrices with column space $\ell$
+and row space $\ell'$.
+\end{proof}
+
+\begin{theorem}[Theorem C]\label{thm:C}
+Every rectangle flag placement with nonconstant $\Phi$ satisfies
+$M_3\le\frac{13}{6}M_1$. Equality holds if $\Phi$ is affine. If
+$\pi_1,\dots,\pi_k$ are pairwise distinct, equality holds only if $\Phi$ is affine.
+\end{theorem}
+
+\begin{proof}
+By Lemmas~\ref{lem:recthist} and~\ref{lem:projstats}(a), an invertible difference has
+$\theta_S=(-1)^{|S|}$. So
+$M_3=2^{1-k}\prod N_i\sum_{|S|\text{ odd}}2\hat\Phi(S)^2$. For a rank-one difference,
+$\theta_S=\mathbf 1[\pi_i(z)=0\ \forall i\in S]$ by Lemma~\ref{lem:projstats}(b), so
+$M_1=2^{1-k}\prod N_i\sum_{S\ne\emptyset}\hat\Phi(S)^2(1-P_S)$ with
+$P_S=\Pr[\pi_i(z)=0\ \forall i\in S]$. For $i\in S$, $P_S\le P_{\{i\}}=\frac1{13}$. So
+each mode with $|S|$ odd contributes to $M_3$ at most
+$\frac{2}{1-1/13}=\frac{13}{6}$ times its contribution to $M_1$, and modes with $|S|$
+even contribute nothing to $M_3$. Summing, $M_3\le\frac{13}{6}M_1$. If $\Phi$ is affine,
+only singletons carry Walsh mass, and each has ratio exactly $\frac{13}{6}$. If the
+projections are pairwise distinct and $|S|\ge2$, then $P_S\le\frac1{169}$ by
+Lemma~\ref{lem:projstats}(c). An even mode then lowers the ratio, and an odd mode has
+ratio at most $\frac{2}{1-1/169}=\frac{169}{84}<\frac{13}{6}$. So equality forces
+$\hat\Phi(S)=0$ for $|S|\ge2$, that is, $\Phi$ affine. Since $\Phi$ is nonconstant,
+$M_1>0$.
+\end{proof}
+
+The distinctness hypothesis is needed. With three copies of one projection, the
+majority function has Walsh mass only on odd sets with $P_S=\frac1{13}$, so it attains
+$\frac{13}{6}$ without being affine.
+
+\begin{example}\label{ex:nested}
+For $\Phi=\alpha_1+\alpha_1\alpha_2$, with $\pi_1$ deleting the third row and $\pi_2$
+deleting the third column, $\hat\Phi(\{1\})=-3$, $\hat\Phi(\{2\})=-1$ and
+$\hat\Phi(\{1,2\})=1$, with $P_{\{1,2\}}=\frac1{169}$. Hence
+$M_3/M_1=\frac{2(9+1)}{10\cdot\frac{12}{13}+\frac{168}{169}}=\frac{845}{432}\approx1.956$.
+The incompatible nested flag is strictly worse than either of its levels.
+\end{example}
+
+\begin{remark}[Genuine placements]\label{rem:genuine}
+Rectangle flags are genuine $\F_2$ placements of ranges two and three. They give an
+independent test of the bookkeeping in Theorem~A$'$: the thresholds, the factor $26$,
+and the flag-level $f$ as opposed to level-wise quantities. The script computes the
+exact histograms of all $208$ rectangle placements in four families. These are
+$\pi_1,\pi_2$ deleting row three and column three, with values at most $3$; row three
+and row one, with values at most $3$; row three, column three and column one, with
+values at most $2$; and row three alone, with values at most $3$. Each satisfies
+Theorem~A$'$, $b,f\ge0$ and Theorem~R. The smallest slack of Theorem~A$'$ is
+$26f-Q^{[1]}-Q^{[m]}=\frac{121}{27}M_1$.
+\end{remark}
+
+%======================================================================
+\section{The regular monoid module}\label{sec:monoid}
+
+Let $\Omega=M_3(\F_3)$, as a set of $3^9=19683$ elements, and let
+$T_x\colon\F_2[\Omega]\to\F_2[\Omega]$ be $T_xe_o=e_{xo}$. The \emph{graph placement}
+of the regular monoid module is the range-one placement $x\mapsto U_x=\{(u,T_xu)\}
+\subseteq\F_2[\Omega]^2$.
+
+\begin{proposition}\label{prop:monoid}
+The graph placement of $\F_2[M_3(\F_3)]$ has
+\[
+ (M_1,M_2,M_3)=\Bigl(\tfrac{461851234}{19683},\tfrac{192945272}{6561},\tfrac{68669642}{2187}\Bigr),
+ \qquad\frac{M_3}{M_1}=\frac{309013389}{230925617}\approx1.33815<\frac{13}{6}.
+\]
+It satisfies Theorem~A strictly.
+\end{proposition}
+
+\begin{proof}
+Here $d^2(U_x,U_y)=2(19683-\dim(U_x\cap U_y))=2\rk_{\F_2}(T_x+T_y)$. The columns of
+$T_x+T_y$ are the vectors $e_{xo}+e_{yo}$. The rank of a family of vectors
+$e_a+e_b$ over $\F_2$ is the number of vertices minus the number of connected
+components of the graph with edges $\{a,b\}$. Equivalently, it is the number of merges
+performed by a union--find pass over the edges $\{xo,yo\}$, $o\in\Omega$. For
+$g,h\in GL_3(\F_3)$ let $P_ge_o=e_{go}$. Then $T_{gxh}=P_gT_xP_h$, so $d^2$ is invariant
+under $(x,y)\mapsto(gxh,gyh)$. Every $x$ of rank $s$ is $gC_sh$ with
+$C_s=\mathrm{diag}(I_s,0)$. Hence
+\[
+ M_r=\frac{1}{3^9v_r}\sum_{s=0}^3v_s\sum_{\rk z=r}d^2(C_s,C_s+z),
+\]
+where $v_r$ is the size of the rank-$r$ shell. The summand $d^2(C_s,C_s+z)$ is constant on
+the orbits of the stabilizer $\{(g,h):gC_sh=C_s\}$ acting by $z\mapsto gzh$. There are $4,15,37,39$
+orbits for $s=0,1,2,3$; the $39$ orbits for $s=3$ are the similarity classes of
+$M_3(\F_3)$. One union--find pass for each orbit gives the stated values (computed
+exactly by the script). Finally $24M_1-8M_2-3M_3>0$.
+\end{proof}
+
+%======================================================================
+\part{Distributed-control network complexity}\label{part:net}
+
+\section{The window regime}\label{sec:window}
+
+\begin{definition}\label{def:permeq}
+Fix $d\ge3$ and put $D=2^d$, $b=d$ and $k=\lfloor D/2d\rfloor\ge1$. The inputs of
+$\PermEq_d$ are:
+\begin{itemize}[nosep]
+\item data bits $X=(X_i)_{i\in\Z_D}$, held at \emph{data sites} $x_i$;
+\item addresses $A=(a_0,\dots,a_{k-1})\in\Z_D^k$, each written with $d$ bits;
+\item target bits $Y=(Y_{j,t})$, $0\le j<k$, $0\le t<b$, held at \emph{target sites}
+$y_{j,t}$.
+\end{itemize}
+Then $\PermEq_d(X,Y,A)=1$ if and only if $Y_{j,t}=X_{a_j+t}$ for all $j,t$. The input
+length is $N=D+kd+kb=D+2kd$. The \emph{window} of $a\in\Z_D$ is
+$W(a)=\{a,a+1,\dots,a+d-1\}\subseteq\Z_D$. The \emph{matched list} is
+$L(A)=\bigl((x_{a_j+t},y_{j,t})\bigr)_{j,t}$. The \emph{accepting law} has $X$ and $A$
+uniform and independent, and $Y_{j,t}=X_{a_j+t}$.
+\end{definition}
+
+The addresses are inputs, so the matching is not known in advance; we say the control
+is \emph{distributed}.
+
+\begin{lemma}[Matched-window entropy]\label{lem:window}
+Under the accepting law:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For fixed $A=a$, the matched vector $X_{\mathrm{match}}=(X_{a_j+t})_{j,t}$ is
+uniform on a set of $2^{|\bigcup_jW(a_j)|}$ values. So
+$H(X_{\mathrm{match}}\mid A=a)=|\bigcup_jW(a_j)|$.
+\item $U:=\E_A\bigl|\bigcup_jW(a_j)\bigr|=D\bigl(1-(1-d/D)^k\bigr)$.
+\item $\frac34kd\le kd-\binom k2\frac{d^2}{D}\le U\le kd$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The map $X\mapsto X_{\mathrm{match}}$ factors as the coordinate projection onto
+$\bigcup_jW(a_j)$, which carries the uniform law to the uniform law, followed by an
+injective map that repeats coordinates.
+(ii) For fixed $i\in\Z_D$, $\Pr[i\notin W(a_j)]=(D-d)/D$, independently over $j$. Sum
+$\Pr[i\in\bigcup_jW(a_j)]=1-(1-d/D)^k$ over the $D$ values of $i$.
+(iii) The upper bound holds because each window has $d$ elements. For the lower bound,
+Bonferroni gives $|\bigcup_jW_j|\ge\sum_j|W_j|-\sum_{j<j'}|W_j\cap W_{j'}|$. For
+independent uniform $a,a'$, $\E|W(a)\cap W(a')|=\sum_i\Pr[i\in W(a)]\Pr[i\in
+W(a')]=d^2/D$. Finally $\binom k2\frac{d^2}{D}=kd\cdot\frac{(k-1)d}{2D}\le\frac{kd}4$,
+because $(k-1)d<kd\le D/2$.
+\end{proof}
+
+For $d=3,4,5$ the values are $U=3,7,\frac{13085}{1024}$, against $kd=3,8,15$.
+Overlapping windows share matched bits, so in general $U<kd$.
+
+\begin{lemma}[Bookkeeping]\label{lem:bookkeeping}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $2D-2d<N\le2D$, $D-2d<2kd\le D$ and $kb\le D/2$. If $d\ge4$, then $N\ge6d$.
+\item For all $j,t,i$, $\Pr[a_j+t\equiv i]=1/D$. So the data partner of every target
+site is uniform on the $D$ data sites.
+\item $D\le3kd$.
+\item $U>\frac3{16}N-\frac38d$, and $U>\frac N8$ if $d\ge4$.
+\item $\phi:=\dfrac{kb\,D}{(D+kb)^2}>\dfrac16$.
+\item The map $A\mapsto L(A)$ is injective.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $k\le D/2d<k+1$ gives $D-2d<2kd\le D$, and $N=D+2kd$. If $d\ge4$ then $D\ge4d$,
+so $N>2D-2d\ge6d$.
+(ii) $a_j$ is uniform.
+(iii) For $d=3,4$: $8\le9$ and $16\le24$. For $d\ge5$, $3kd>\frac32(D-2d)\ge D$,
+because $D=2^d\ge6d$ for $d\ge5$ ($32\ge30$, and $2^{d+1}\ge12d\ge6(d+1)$ inductively).
+(iv) $N=D+2kd<4kd+2d$, so $kd>(N-2d)/4$, and $U\ge\frac34kd$ by
+Lemma~\ref{lem:window}. If $d\ge4$, then $N\ge6d$ gives
+$\frac3{16}N-\frac38d\ge\frac N8$.
+(v) Put $x=kb/D\in(0,\frac12]$. Then $\phi=x/(1+x)^2$, which increases on $[0,1]$. For
+$d=3$, $x=\frac38$ and $\phi=\frac{24}{121}$. For $d=4$, $x=\frac12$ and
+$\phi=\frac29$. For $d\ge5$, $x>\frac12-\frac dD\ge\frac{11}{32}$, so
+$\phi>\frac{352}{1849}>\frac16$.
+(vi) $a_j$ is the index of the data partner of $y_{j,0}$.
+\end{proof}
+
+The number $\phi$ is the probability that a uniform ordered pair of sites, drawn from
+the $D+kb$ data and target sites, consists of a target site followed by a data site.
+
+%======================================================================
+\section{Routing, witness parity and pinning}\label{sec:routing}
+
+\subsection{Store-and-forward routing}
+
+In \emph{store-and-forward routing} bits travel in packets along the edges of a graph.
+Packets may be copied, split and bundled, but bits are never combined by computation.
+The cost of a run is the sum, over all packets and all hops, of the number of bits
+carried. Sorting networks~\cite{Batcher,AKS} and randomized routing~\cite{ValiantBrebner}
+are schemes of this kind.
+
+\begin{proposition}[Routing binds known demands]\label{prop:routing}
+Let $G$ be a finite multigraph in which every vertex has at most four distinct
+neighbours. Let $V'\subseteq V(G)$ with $|V'|=D\ge1$, and put $R=\lfloor\log_3D\rfloor$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For every vertex $u$ and every $\rho\ge0$, at most $2\cdot3^\rho-1$ vertices lie
+within distance $\rho$ of $u$. So for $v$ uniform on $V'$,
+$\Pr[\mathrm{dist}(u,v)\le\rho]\le(2\cdot3^\rho-1)/D$.
+\item $\E\,\mathrm{dist}(u,v)\ge R-(3^R-1-R)/D\ge R-1$.
+\item \emph{(Known permutations.)} For a uniformly random permutation $\pi$ of $V'$,
+$\E\sum_{u\in V'}\mathrm{dist}(u,\pi(u))\ge D(R-1)$. Hence there is a permutation $\pi$
+for which every store-and-forward scheme that delivers the bit of each $u\in V'$ to
+$\pi(u)$ costs at least $D(\lfloor\log_3D\rfloor-1)$ bit-hops, even if $\pi$ is known
+to every site in advance.
+\item \emph{(The window regime.)} Place the data sites of $\PermEq_d$ on distinct
+vertices, and the target sites anywhere. Let $A=a^{(s)}$ with $a^{(s)}_j=s+jb$ and $s$
+uniform on $\Z_D$. Then $\E\sum_{j,t}\mathrm{dist}(x_{s+jb+t},y_{j,t})\ge kb(R-1)$. So
+every scheme that brings each target bit together with its matched data bit at some
+vertex costs at least $kb(R-1)$ bit-hops in expectation, whether or not $A$ is known in
+advance. The lower bound $kb(R-1)$ is of order $N\log N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) At most $4$ vertices lie at distance $1$, and each vertex at distance $i\ge1$ has
+at most $3$ neighbours at distance $i+1$. So the ball has at most
+$1+4\sum_{i<\rho}3^i=2\cdot3^\rho-1$ vertices.
+(ii) $\E\,\mathrm{dist}=\sum_{\rho\ge0}\Pr[\mathrm{dist}>\rho]\ge\sum_{\rho=0}^{R-1}
+\bigl(1-(2\cdot3^\rho-1)/D\bigr)=R-(3^R-1-R)/D$. Since $3^R\le D$, the subtracted term
+is less than $1$.
+(iii) $\pi(u)$ is uniform on $V'$ for each $u$. A copy of the bit of $u$ must travel
+along a walk from $u$ to $\pi(u)$, and the cost counts this bit on each hop of the walk.
+(iv) For fixed $(j,t)$ the position $s+jb+t$ is uniform on $\Z_D$, so (ii) applies. By
+Lemma~\ref{lem:pinning}(i) below, distinct pairs use distinct data bits and distinct
+target bits. A meeting at a vertex $w$ costs at least
+$\mathrm{dist}(x,w)+\mathrm{dist}(w,y)\ge\mathrm{dist}(x,y)$. Finally $kb>\frac
+D2-d$, and $R>\log_3D-1$.
+\end{proof}
+
+Random intermediate destinations~\cite{ValiantBrebner} only lengthen paths. They
+reduce congestion, not this count. So for routing, knowing the demand in advance does
+not help. What can beat routing is coding with cancellations~\cite{ACLY}, and over
+$\F_2$ cancellation changes what a ``witness'' means.
+
+\subsection{Witness parity}
+
+A one-wire $\F_2$ implementation of a predicate $g(u,v)$, $u,v\in\{0,1\}$, with a wire
+of width $w$ between the sites of $u$ and $v$, consists of local tensors
+$F\colon\{0,1\}\times\{0,1\}^w\to\F_2$ and $G\colon\{0,1\}^w\times\{0,1\}\to\F_2$. The
+implemented tensor is $T(u,v)=\sum_\ell F(u,\ell)G(\ell,v)\in\F_2$. A \emph{witness} for
+$(u,v)$ is a label $\ell$ with $F(u,\ell)=G(\ell,v)=1$. The number of witnesses
+$c(u,v)=\sum_\ell F(u,\ell)G(\ell,v)\in\Z$ satisfies $T\equiv c\pmod2$. In the same way,
+contracting $0/1$ local tensors over any network counts consistent internal labellings
+modulo two.
+
+\begin{proposition}[Witness parity]\label{prop:parity}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Let $w=2$, with labels ordered $00,01,10,11$, and let
+\[
+ F(0,\cdot)=(1,1,0,0),\quad F(1,\cdot)=(0,1,1,0),\quad G(\cdot,0)=(1,0,0,0),\quad
+ G(\cdot,1)=(1,1,0,1).
+\]
+Then $(c(u,v))_{u,v}=\bigl(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\bigr)$. So $T$ is
+equality over $\F_2$, but the rejected input $(0,1)$ has two witnesses.
+\item There are exactly $3360=210\cdot16$ pairs $(F,G)$ with $w=2$ that implement
+equality over $\F_2$. Exactly $2764$ of them have a rejected input with at least two
+witnesses.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Direct computation. (b) Viewed as matrices over $\F_2$, the condition is
+$FG=I_2$ with $F$ of size $2\times4$ and $G$ of size $4\times2$. So $F$ has rank two,
+which leaves $(2^4-1)(2^4-2)=210$ choices. For each such $F$, the solutions $G$ form a
+coset of $\{G:FG=0\}$, which has dimension $2\cdot2=4$. The count $2764$ is obtained by
+enumerating all $2^{16}$ pairs (Section~\ref{sec:verify}).
+\end{proof}
+
+An $\F_2$ implementation is an exact tensor identity: there are no false positives in
+the tensor sense. But it is not an existential witness network. A rejected input may
+have an even, positive number of witnesses, so lower-bound arguments for witness
+networks do not transfer to $\F_2$ implementations without further work.
+
+\subsection{Pinning}
+
+For a predicate $g$ on $N$ bits let
+$T_g=\sum_{z\in g^{-1}(1)}e_{z_1}\otimes\dots\otimes e_{z_N}\in(\F_2^2)^{\otimes N}$, with
+one binary leg per input bit. Address bits are legs like any others.
+
+\begin{lemma}[Pinning]\label{lem:pinning}
+For $s\in\Z_D$ let $a^{(s)}_j=s+jb\bmod D$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For fixed $s$, the $kb$ positions $s+jb+t$ ($0\le j<k$, $0\le t<b$) are pairwise
+distinct modulo $D$. So the windows of $a^{(s)}$ are disjoint, and each data site is
+matched at most once.
+\item For fixed $(j,t)$, $s\mapsto s+jb+t$ is a bijection of $\Z_D$. So, over
+$s\in\Z_D$, every ordered pair $(x_i,y_{j,t})$ is matched exactly once.
+\item Fix $A=a^{(s)}$ and fix the data bits outside the windows arbitrarily. Then
+$\PermEq_d$, as a function of the remaining bits, equals
+$\prod_{j,t}[Y_{j,t}=X_{s+jb+t}]$. Equivalently, contracting $T_{\PermEq_d}$ with
+$e^*_{a^{(s)}}$ on the address legs and with fixed dual basis vectors $e^*_\beta$ on the
+data legs outside the windows gives $\bigotimes_{j,t}\mathrm{EQ}(x_{s+jb+t},y_{j,t})$.
+\item Over $\F_2$, free legs must be pinned, not summed. If $T$ does not depend on a
+binary leg, contracting that leg with $e^*_0+e^*_1$ gives $2T'=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $jb+t$ runs through $0,\dots,kb-1$, and $kb\le D/2<D$. (ii) is clear. (iii)
+follows from the definition, since by (i) every window position is matched exactly once.
+(iv) The two terms are equal.
+\end{proof}
+
+\begin{remark}[Fixed control]\label{rem:fixedA}
+For a fixed address vector $A$, the restriction of $\PermEq_d$ is a conjunction of $kb$
+equalities. It is computed by a circuit of $kb$ XNOR gates and $kb-1$ AND gates, that
+is, $2kb-1$ gates. The script checks this circuit against the definition for $d=3$ on
+all inputs, and for $d=4$ on random inputs.
+\end{remark}
+
+%======================================================================
+\section{Priced-port witness networks}\label{sec:ports}
+
+\begin{definition}\label{def:witnessnet}
+A \emph{witness network} $\mathcal N$ consists of a finite graph whose vertices are
+\emph{sites}, an assignment of each input bit to a site, a finite label set for each
+edge, and a \emph{local test} at each site. A local test is a predicate on the input
+bits held at the site and the labels on its incident edges. A labelling of the edges is
+a \emph{witness} for an input $z$ if every local test accepts. $\mathcal N$
+\emph{decides} $g$ if $z$ has a witness exactly when $g(z)=1$. The network has
+\emph{priced ports} if every site $u$ has a finite set $\Pi(u)$ of possible neighbours
+and port lengths $\ell_{uv}\in\Z_{\ge0}$ satisfying the Kraft inequality
+$\sum_{v\in\Pi(u)}2^{-\ell_{uv}}\le1$, and every edge $uv$ has $v\in\Pi(u)$ and
+$u\in\Pi(v)$. The \emph{price} of the edge is $k_e=1+\frac12(\ell_{uv}+\ell_{vu})$.
+\end{definition}
+
+The Kraft inequality says that the port lengths are the codeword lengths of a prefix-free
+code naming the neighbour~\cite{CoverThomas}.
+
+\begin{definition}\label{def:experiment}
+An \emph{experiment family} is a probability distribution on a finite set of
+experiments $\omega$. Each experiment specifies three things. First, a witness network
+$\mathcal N_\omega$ with priced ports; all $\mathcal N_\omega$ have the same sites and
+port lengths, but the edges may depend on $\omega$. Second, a law on pairs $(z,w)$ of an
+input accepted by $\mathcal N_\omega$ and a witness $w$ for $z$; we write $W_e$ for the
+label of $e$, a random variable. Third, a list $L_\omega$ of entries $(x,y)$, with $x$
+in an \emph{$X$-bank} of $D$ sites and $y$ in a disjoint \emph{$Y$-bank}. Each bank site
+holds at most one input bit, and the bits at $x$ and $y$ agree almost surely. The
+\emph{matched vector} $X_\omega$ lists the bits at the $x$-ends of $L_\omega$. Put
+\[
+ Z=\E_\omega\sum_e\sqrt{k_e}\,H_\omega(W_e),\qquad U=\E_\omega H_\omega(X_\omega),\qquad
+ B=\max_{x,y}\E_\omega\,\mathrm{mult}_\omega(x,y),
+\]
+where $\mathrm{mult}_\omega(x,y)$ is the number of entries of $L_\omega$ equal to
+$(x,y)$. For $0\le\varepsilon\le1$ the family is \emph{$\varepsilon$-flat} if
+$D^2B\le D^{\varepsilon}U$.
+\end{definition}
+
+The quantity $Z$ is the \emph{port-weighted entropy}. The accepting law of
+Definition~\ref{def:permeq}, with $\omega=A$ and $L_\omega=L(A)$, is the basic example.
+
+\begin{proposition}[The price of control entropy]\label{prop:ports}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{Flatness forces control entropy.} In an $\varepsilon$-flat family in which
+every $y$ occurs in at most one entry of each $L_\omega$,
+$\Pr_\omega[(x,y)\in L_\omega]\le D^{\varepsilon-1}$ for all $x,y$. So a site $y$ that
+is matched in every experiment has a partner of min-entropy at least
+$(1-\varepsilon)\log_2D$. In the window regime every partner is uniform, with
+min-entropy exactly $d=\log_2D$, and $D^2B/U\le4$.
+\item \emph{A fixed matching costs exactly $U$.} Let $\omega$ be constant with
+$L_\omega=L(a^{(0)})$. The network with one edge $x_{jb+t}y_{j,t}$ per entry, ports of
+length $0$, label equal to the common bit and local tests ``label $=$ own bit'' decides
+the restriction of $\PermEq_d$ to $A=a^{(0)}$. It has $Z=U=kb$. This family is not
+$\varepsilon$-flat for any $\varepsilon\le1$, since $D^2B/U=D^2/kb\ge2D$.
+\item \emph{Direct wires.} Let $\omega=A$ be uniform, and let $\mathcal N_A$ have the
+edges $x_{a_j+t}y_{j,t}$, with $\ell_{x\to y}=\lceil\log_2kb\rceil$ and $\ell_{y\to x}=d$.
+Kraft holds, $\mathcal N_A$ decides $\PermEq_d$ restricted to $A$, $k_e\le d+\frac12$,
+and $Z\le kb\sqrt{d+\frac12}$.
+\item \emph{The centre.} With distributed control, let every one of the $N$ input sites
+have a single edge to a centre $c$, with $\ell_{\cdot\to c}=0$ and
+$\ell_{c\to\cdot}=\lceil\log_2N\rceil$. Each site sends its bit and $c$ tests
+$\PermEq_d$. This single network decides $\PermEq_d$, and every experiment family on it
+has $Z\le N\sqrt{1+\lceil\log_2N\rceil/2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $y$ occurs at most once, $\Pr_\omega[(x,y)\in
+L_\omega]=\E_\omega\mathrm{mult}_\omega(x,y)\le B\le D^{\varepsilon-2}U$. Also
+$H_\omega(X_\omega)$ is at most the number of distinct bit-holding $x$-ends, so $U\le D$.
+Min-entropy is $-\log_2$ of the largest probability. In the window regime
+$B=\frac1D$ by Lemma~\ref{lem:bookkeeping}(ii), and $U\ge\frac34kd\ge\frac D4$ by
+Lemma~\ref{lem:window}(iii) and Lemma~\ref{lem:bookkeeping}(iii).
+(b) The windows of $a^{(0)}$ are disjoint (Lemma~\ref{lem:pinning}(i)), so
+$X_{\mathrm{match}}$ is uniform on $\{0,1\}^{kb}$ and $U=kb$. Each site has one
+possible neighbour, so length $0$ satisfies Kraft, and $k_e=1$. Each label is a uniform
+bit, so $Z=kb$. Finally $B=1$ and $kb\le D/2$.
+(c) An $x$-site has the $kb$ target sites as possible neighbours, and
+$kb\,2^{-\lceil\log_2kb\rceil}\le1$. A $y$-site has the $D$ data sites, and
+$D\,2^{-d}=1$. Since $kb\le D/2$, $\lceil\log_2kb\rceil\le d-1$, so
+$k_e\le1+\frac12(2d-1)$. There are $kb$ edges, each with a one-bit label.
+(d) Kraft at the centre is $N\,2^{-\lceil\log_2N\rceil}\le1$. There are $N$ edges,
+each with $k_e=1+\frac12\lceil\log_2N\rceil$ and a one-bit label.
+\end{proof}
+
+In this model the factor $\sqrt{\log D}$ is the price of addressing a partner among $D$
+possibilities, charged at the square root of the address length. With a fixed matching
+there is nothing to address, and the factor disappears. Making the control an input
+does not change the order of growth: since $kb\le N$ and $d\le\log_2N$, parts (c) and
+(d) both give $Z=O(N\sqrt{\log N})$.
+
+\begin{proposition}[Form cap]\label{prop:formcap}
+Let $\mathcal N$ be a witness network that decides a predicate on $N\ge2$ input bits,
+with each site holding at most one input bit. Consider an experiment family with
+$\mathcal N_\omega=\mathcal N$ for every $\omega$, possibly with some input bits fixed,
+whose list entries join sites that hold input bits.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $U\le N/2$ and $B\ge4U/N^2$.
+\item If the family is $\varepsilon$-flat with $\varepsilon\le1$, then for every
+constant $c>0$,
+\[
+ c\,U\sqrt{\log_2D}\ <\ \frac{c}{\sqrt2}\,N\sqrt{\log_2N}.
+\]
+If moreover $U>0$, then $\log_2D<2\log_2N$.
+\item Refining the experiments to $\omega'=(\omega,R)$, for any random variable $R$,
+gives again such a family, with $U'=U-I(X_\omega;R\mid\omega)\le U$ and
+$\E\,H(W_e\mid\omega,R)\le\E\,H(W_e\mid\omega)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $N_X$ and $N_Y$ be the numbers of input bits held in the two banks. Since the
+banks are disjoint, $N_X+N_Y\le N$. The matched vector is a function of the bits at the
+$x$-ends, and almost surely also of the bits at the $y$-ends. So
+$H_\omega(X_\omega)\le\min(N_X,N_Y)\le N/2$. Also $H_\omega(X_\omega)\le m_\omega:=
+|L_\omega|$, so $\E\,m_\omega\ge U$. All entries lie on at most $N_XN_Y\le N^2/4$ ordered
+pairs of bit-holding sites, so some pair has expected multiplicity at least $4U/N^2$.
+(b) If $U=0$ the left side vanishes and the right side is positive, since $N\ge2$.
+Otherwise flatness and (a) give $4D^2U/N^2\le D^2B\le D^{\varepsilon}U$, so
+$D\le D^{2-\varepsilon}\le N^2/4<N^2$, that is, $\log_2D<2\log_2N$. Hence
+$cU\sqrt{\log_2D}\le c\frac N2\sqrt{\log_2D}<c\frac N2\sqrt{2\log_2N}$.
+(c) This is the chain rule $H(X\mid\omega)=H(X\mid\omega,R)+I(X;R\mid\omega)$, together
+with the fact that conditioning does not increase entropy~\cite{CoverThomas}. The
+conditional laws are again laws on accepted inputs and their witnesses.
+\end{proof}
+
+\begin{remark}[What the cap means]\label{rem:formcap}
+Any lower-bound principle of the form $Z\ge c\,U\sqrt{\log_2D}$ for flat experiment
+families can certify at most $\frac{c}{\sqrt2}N\sqrt{\log_2N}$ on any network, whatever
+the experiments are. This holds whether or not they determine the control, and under
+any law and any conditioning, by Proposition~\ref{prop:formcap}(c). For $\PermEq_d$ the
+cap is attained up to a constant factor. Take $\omega=A$ and $d\ge4$: then $U>\frac N8$
+(Lemma~\ref{lem:bookkeeping}(iv)) and $\log_2D=d\ge\log_2N-1$. By
+Proposition~\ref{prop:ports}(c),(d), port-weighted entropy is $O(N\sqrt{\log N})$ for
+both known and distributed control. So a lower bound of order
+$\omega(N\sqrt{\log N})$ for distributed control cannot come from one flat experiment
+family through a certificate of this form. Its conclusion must contain a term that is
+not of the form $\mathrm{const}\cdot U\sqrt{\log D}$.
+\end{remark}
+
+%======================================================================
+\section{Verification}\label{sec:verify}
+
+The script \texttt{verify.py} uses only the Python standard library. It runs with
+\texttt{python3 -B -W error verify.py} in about twelve seconds and exits with status $0$
+after $1{,}200{,}153$ checks. It uses only \texttt{int}, \texttt{bool} and
+\texttt{Fraction}. Its first section audits the source: there is no division operator
+and no power operator, no floating-point literal, no call to \texttt{float},
+\texttt{round} or \texttt{pow}, and no import outside \texttt{ast}, \texttt{sys},
+\texttt{itertools}, \texttt{fractions} and \texttt{collections}. All pseudo-random
+samples come from fixed integer generators. Table~\ref{tab:verify} lists what each
+section checks.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lp{0.86\textwidth}@{}}
+\toprule
+section & content\\
+\midrule
+{[1]} & shells $1,338,8112,11232$; explicit $u,v$ with $uxv=\mathrm{diag}(I_r,0)$ for all $19683$ matrices (Lemma~\ref{lem:transitive})\\
+{[2]} & Lemma~\ref{lem:fano} on all $16^4$ quadruples in $\F_2^3$ and on $3000$ in $\F_2^5$; Remark~\ref{rem:fanoF3}\\
+{[3]} & $1600$ random binary flag quadruples: histograms, sum flags, duality, the quadrangle identity with $\eta\ge0$, levels in the doubled category, regradings (Section~\ref{sec:flags}, Lemmas~\ref{lem:regrading}, \ref{lem:face})\\
+{[4]} & Theorem~\ref{thm:N2}, with (I1)--(I18) and the slack identity, on $6000$ random configurations; Proposition~\ref{prop:N2sharp}\\
+{[5]} & the design: kernels, incidences, labels, $13$ faces, witnesses (Lemma~\ref{lem:designfacts})\\
+{[6]} & Theorem~\ref{thm:A}, Corollary~\ref{cor:3211}, Remarks~\ref{rem:exact1}--\ref{rem:sanity}\\
+{[7]} & Theorems~\ref{thm:B}, \ref{thm:H3}, \ref{thm:B3}; every primal histogram is feasible at all regradings (Remarks~\ref{rem:exactB}, \ref{rem:noR}, \ref{rem:cuts})\\
+{[8]} & Proposition~\ref{prop:nested}\\
+{[9]} & Lemma~\ref{lem:tworeal} for all $64$ graphs on $4$ vertices, over $\F_{16}$; Proposition~\ref{prop:136};\\
+ & Lemmas~\ref{lem:recthist} and~\ref{lem:projstats}; Theorem~\ref{thm:C}; Example~\ref{ex:nested}\\
+{[9b]} & the $208$ genuine rectangle placements (Remark~\ref{rem:genuine})\\
+{[10]} & Proposition~\ref{prop:monoid}, by orbit sums and union--find\\
+{[11]} & Lemmas~\ref{lem:window} and~\ref{lem:bookkeeping} (exhaustive at $d=3,4,5$; inequalities for $3\le d<400$)\\
+{[12]} & Proposition~\ref{prop:routing} on $15$ explicit graphs; smallest slack $\frac{218}{625}$\\
+{[13]} & Proposition~\ref{prop:parity}\\
+{[14]} & Lemma~\ref{lem:pinning} and Remark~\ref{rem:fixedA}\\
+{[15]}, {[16]} & Propositions~\ref{prop:ports} and~\ref{prop:formcap}\\
+\bottomrule
+\end{tabular}
+\caption{Sections of the verification script.}
+\label{tab:verify}
+\end{table}
+
+%======================================================================
+\clearpage
+\section*{Acknowledgments and Provenance}
+\addcontentsline{toc}{section}{Acknowledgments and Provenance}
+
+This work was carried out with substantial assistance from AI models, and we record
+their roles. \textbf{Claude Opus 5.5} discovered, proved and verified with exact,
+float-free arithmetic the fourteen-subobject characteristic-two Fano inequality $\NN$
+(Theorem~\ref{thm:N2}). It did the same for the thirteen-face kernel-star design and the
+bound $\Lam_1\le\frac{32}{11}$ (Lemma~\ref{lem:designfacts}, Theorems~\ref{thm:Ap}
+and~\ref{thm:A}, Corollary~\ref{cor:3211}), for the range-two and range-three
+certificates (Section~\ref{sec:range23}), for the Walsh analysis of incompatible
+tensor-nested rectangle flags (Theorem~\ref{thm:C}), and for the exact evaluation of the
+$19{,}683$-dimensional regular monoid module (Proposition~\ref{prop:monoid}). It also
+contributed the distributed-control routing, witness-parity and port-entropy theorems
+(Part~\ref{part:net}) and the verification script. \textbf{GPT-6.3-Astra} contributed
+the upstream framework of flags in $\F_2$-linear abelian categories with additive
+dimension. This includes the flag calculus, the normalization, the quadrangle identity,
+the binary realization lemma and the $\frac{13}{6}$ example, all re-proved here, as
+well as Theorem~R, which is quoted from the author's earlier monograph. It also
+contributed the port-weighted transcript model underlying Section~\ref{sec:ports}.
+\textbf{Gemini 4 Neon} contributed problem formulation and independent
+cross-verification. Apart from Theorem~R, every result is proved here from first
+principles and uses no recent preprints, and every finite computation is reproduced by
+\texttt{verify.py}. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACLY} R.~Ahlswede, N.~Cai, S.-Y.~R.~Li and R.~W.~Yeung, Network information
+flow, \emph{IEEE Trans. Inform. Theory} \textbf{46} (2000), 1204--1216.
+
+\bibitem{AKS} M.~Ajtai, J.~Koml\'os and E.~Szemer\'edi, Sorting in $c\log n$ parallel
+steps, \emph{Combinatorica} \textbf{3} (1983), 1--19.
+
+\bibitem{Batcher} K.~E.~Batcher, Sorting networks and their applications, in:
+\emph{Proceedings of the AFIPS Spring Joint Computer Conference} \textbf{32} (1968),
+307--314.
+
+\bibitem{CoverThomas} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information
+Theory}, 2nd ed., Wiley, Hoboken, NJ, 2006.
+
+\bibitem{Delsarte} P.~Delsarte, Bilinear forms over a finite field, with applications
+to coding theory, \emph{J. Combin. Theory Ser. A} \textbf{25} (1978), 226--241.
+
+\bibitem{DFZ} R.~Dougherty, C.~Freiling and K.~Zeger, Insufficiency of linear coding in
+network information flow, \emph{IEEE Trans. Inform. Theory} \textbf{51} (2005),
+2745--2759.
+
+\bibitem{Freyd} P.~Freyd, \emph{Abelian Categories: An Introduction to the Theory of
+Functors}, Harper \& Row, New York, 1964.
+
+\bibitem{HRSV} D.~Hammer, A.~Romashchenko, A.~Shen and N.~Vereshchagin, Inequalities for
+Shannon entropy and Kolmogorov complexity, \emph{J. Comput. System Sci.} \textbf{60}
+(2000), 442--464.
+
+\bibitem{Ingleton} A.~W.~Ingleton, Representation of matroids, in: \emph{Combinatorial
+Mathematics and its Applications} (D.~J.~A.~Welsh, ed.), Academic Press, London, 1971,
+149--167.
+
+\bibitem{MacLane} S.~Mac~Lane, \emph{Categories for the Working Mathematician}, 2nd ed.,
+Graduate Texts in Mathematics 5, Springer, New York, 1998.
+
+\bibitem{Mitchell} B.~Mitchell, \emph{Theory of Categories}, Pure and Applied
+Mathematics 17, Academic Press, New York, 1965.
+
+\bibitem{ValiantBrebner} L.~G.~Valiant and G.~J.~Brebner, Universal schemes for
+parallel communication, in: \emph{Proceedings of the 13th Annual ACM Symposium on
+Theory of Computing} (1981), 263--277.
+
+\end{thebibliography}
+
+\end{document}
