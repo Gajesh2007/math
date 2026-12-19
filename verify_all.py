@@ -26,6 +26,7 @@ PAPERS = [
     "18-nonlinear-parity-wire-networks-k44-plucker-bounds-and-syzygy-barriers",
     "19-geodesic-branching-cascade-barriers-and-markov-type-wire-price-ceilings",
     "20-characteristic-barriers-two-level-flags-and-multiplicative-complexity-of-shifts",
+    "21-exact-regrading-lps-fano-laws-and-nonconvolution-indirect-addressing",
 ]
 
 

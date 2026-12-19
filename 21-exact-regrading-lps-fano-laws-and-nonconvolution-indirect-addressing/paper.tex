@@ -1,0 +1,1455 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Exact Regrading Linear Programs and Fano Laws on M3(F3), Nonlinear Pluecker Packing on 26 Ternary Projections, and Non-Convolution Indirect Addressing},
+  pdfauthor={Gajesh Naik}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\SP}{\mathrm{SP}}
+\newcommand{\BL}{\mathrm{BL}}
+\newcommand{\PE}{\mathrm{PermEq}}
+\newcommand{\vt}[1]{\textup{[V:\,#1]}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+
+\title{Exact Regrading Linear Programs and Fano Laws on $M_3(\mathbb{F}_3)$, Nonlinear Pl\"ucker Packing on 26 Ternary Projections, and Non-Convolution Indirect Addressing}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove three groups of unconditional results; every finite computation in the proofs is reproduced by an exact verification script that uses no floating-point arithmetic.
+
+\emph{Regrading linear programs on $M_3(\F_3)$.} Placements of flags on the $3^9$ matrices over $\F_3$ have shell histograms, and every integer regrading $c\in\Z_{\ge0}^m\setminus\{0\}$ of a placement is again a placement. We determine exactly the linear programme $\LP_m(\kappa)$ that imposes $b\ge0$, $f\ge0$ and $H_2\le\kappa_b b+\kappa_f f$ on all regradings, with the exact squared score differences and no Cauchy relaxation: for $\kappa_b,\kappa_f\ge1$ its value is $3-2/(m^2\max(\kappa_b,\kappa_f+m^{-2}))$, certified by explicit primal histograms and dual multipliers. For $\kappa=(268,100)$ this is $3-\frac1{134m^2}$ (Theorem~1). For every pair with $8\kappa_b+2\kappa_f\ge22$ (the condition imposed by the first-two-rows rank metric) and $\kappa_f\ge-\frac57$, in particular for all nonnegative pairs, the value is at least $3-\frac{10}{11m^2+1}$, equal to $\frac{13}6,\frac{25}9,\frac{29}{10},\frac{521}{177}$ for $m=1,2,3,4$ and attained (Theorem~2). The sign condition cannot be removed: the admissible pair $(\frac{13}4,-2)$ has exact value $\frac{1333}{481}<\frac{25}9$ at $m=2$. An input $H_3\le\kappa_3\Delta$ gives exactly $3-\frac3{m^2\kappa_3+1}$, for instance $\frac{52}{19}$ at $m=2$, $\kappa_3=\frac{13}5$. We also prove a characteristic-two Fano lattice law that fails over $\F_3$, an exact flag identity showing that induced exterior powers never raise $M_3/M_1$ above $\max(M_3/M_1,\frac{13}9)$, the bound $\frac{13/12}{1-2^{-j}}$ for pure exterior powers, and exact optima for eighteen two-level coset families and three monoid permutation modules.
+
+\emph{Pl\"ucker packing on $26$ ternary projections.} For binary networks whose sites are $26$ projections of $\F_3^3$, priced by the square root of the rank of differences, we compute the exact shortest-path price $3336+2868\sqrt2$ of the demand $D'$, prove that two-level and cut certificates cannot certify more than $6204$ and $5046+1158\sqrt2$, show that isolated Pl\"ucker rectangles save nothing while every term of an unmerged $2^{1464}$-term expansion costs at most $408+2868\sqrt2$, and construct one admissible network from $50$ Pl\"ucker gadgets with $n=15$ (flattening rank $r(15)=3{,}572{,}224$, label width $22$) of price $3586+2668\sqrt2$, which beats shortest-path routing by $200\sqrt2-250>32.84$ (Theorem~3).
+
+\emph{Indirect addressing.} Block lookup and permutation equality on $N$ input bits have sort-and-scan circuits of exact size $G(d)$ and $G_{\rm II}(d)$, which is $O(N\log^2N)$ with Batcher's network and $O(N\log N)$ with the Ajtai--Koml\'os--Szemer\'edi network; selector-only circuits for multi-output block lookup need $(\frac14-o(1))N\log_2N$ gates. The routing operators span a space of dimension exactly $k(D-1)+1$, so every reduction of block lookup to products with address-independent linear data encodings has total length at least $N^2/(16\log_2N)$, whereas cyclic bank shifts need only length $O(N)$. Finally, single-letter control information is not cut-additive, metric prices of any test are capped by a center, Kraft center relaxations stay $O(N\sqrt{\log N})$, an explicit bounded-degree linear-size DAG meets every cut requirement of every Boolean function, and for distributed permutations every cut is served by $2\min(|P|,|P^c|)+1$ bits with no address bit ever crossing it.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+This monograph collects three groups of results. They share a method: in each, a quantity that is a priori defined by an infinite or astronomically large family of objects (all regradings of a flag placement, all branch choices of a Pl\"ucker expansion, all circuits for a Boolean function) is pinned down exactly by an explicit primal object and a matching certificate, and every finite computation that the proofs use is reproduced in exact arithmetic.
+
+\subsection{Regrading linear programs on \texorpdfstring{$M_3(\F_3)$}{M3(F3)}}
+
+Let $G=M_3(\F_3)$ and let $x\mapsto F^x$ assign to every matrix a flag of range $m$ in a fixed vector space. Averaging the joint position of two flags over the ordered pairs $(x,y)$ with $\rk(x-y)=r$ gives three \emph{shell histograms} $h_1,h_2,h_3$ on $\{0,\dots,m\}^2$ and the shell moments $M_r=\sum h_r(i,j)(i-j)^2$; the ratio $M_3/M_1$ measures how far rank-three pairs are from each other compared with rank-one pairs. A nondecreasing integer reparametrisation of the scores, a \emph{regrading}, turns a placement into another placement whose histograms are push-forwards of the original ones (Lemma~\ref{lem:relax}). Hence any linear inequality between shell moments that holds for all placements of all ranges imposes infinitely many constraints on the histograms of a single placement, one for each regrading.
+
+The programme $\LP_m(\kappa)$ (Definition~\ref{def:lp}) maximises $M_3/M_1$ subject to $b\ge0$, $f\ge0$ and $H_2\le\kappa_bb+\kappa_ff$ on all regradings, where $b=M_1+M_2-M_3$, $f=2M_1-M_2$ and $H_2$ is the off-diagonal mass of $h_2$. The programme uses the exact squared differences $(\varphi(i)-\varphi(j))^2$; the pointwise inequality $(i-j)^2\le m^2\mathbf 1_{i\ne j}$ appears only inside the dual certificate.
+
+\begin{mainthm}[Corollary~\ref{cor:thm1}]\label{main:1}
+For every $m\ge1$ the exact optimal value of $\LP_m(268,100)$ is $3-\dfrac1{134m^2}$: $\frac{401}{134},\frac{1607}{536},\frac{3617}{1206},\frac{6431}{2144}$ for $m=1,2,3,4$. An explicit histogram family attains it on all regradings, and the dual certificate uses the multipliers $m^2$, $m^2$ and $168m^2-1$.
+\end{mainthm}
+
+Theorem~\ref{main:1} is the case $\kappa=(268,100)$ of an exact formula valid for all $\kappa_b,\kappa_f\ge1$ (Theorem~\ref{thm:exactvalue}). The constants of an inequality of this shape are constrained by the \emph{first-two-rows rank metric} $\delta(x,y)=\rk\pi(x-y)$, where $\pi$ deletes the third row: the inequality holds at its moment vector if and only if $8\kappa_b+2\kappa_f\ge22$. We call such pairs \emph{admissible}.
+
+\begin{mainthm}[Theorem~\ref{thm:nogo}]\label{main:2}
+Let $m\ge1$ and let $\kappa$ be admissible. If $m=1$, or $\kappa_f\ge\frac{11}5-\frac4{5m^2}$, or $\kappa_b+2\kappa_f\ge\frac{2(m+1)}{m^2}$ (which holds whenever $\kappa_f\ge-\frac57$, in particular whenever $\kappa_b,\kappa_f\ge0$), then
+\[
+ \val\LP_m(\kappa)\ \ge\ 3-\frac{10}{11m^2+1},
+\]
+with equality for $\kappa=(\frac{11}5+\frac1{5m^2},\frac{11}5-\frac4{5m^2})$. The floors are $\frac{13}6,\frac{25}9,\frac{29}{10},\frac{521}{177}$ for $m=1,2,3,4$.
+\end{mainthm}
+
+The sign condition is necessary: at $m=2$ the admissible pair $(\frac{13}4,-2)$ has $\val\LP_2=\frac{1333}{481}<\frac{25}9$, with an explicit primal and an explicit dual identity (Proposition~\ref{prop:counter}). For $H_3$-shaped inputs $H_3\le\kappa_3\Delta$ the value is exactly $3-\frac3{m^2\kappa_3+1}$ (Proposition~\ref{prop:h3}); the first-two-rows metric forces $\kappa_3\ge\frac{13}5$, and at range one such an input is equivalent to $M_3\le\frac{3\kappa_3}{\kappa_3+1}M_1$.
+
+Sections~\ref{sec:fano}--\ref{sec:primal} prove the characteristic-two Fano law
+\[
+ (A_1+A_4)\cap(A_2+A_3)\subseteq\big[(A_1+A_2)\cap(A_3+A_4)\big]+\big[(A_1+A_3)\cap(A_2+A_4)\big]
+\]
+and its failure over $\F_3$ (Lemma~\ref{lem:fano}); the exterior-power flag identity
+\[
+ d^2_{\wedge^j}=\binom{N-2}{j-1}\sum_ew_e^2+\binom{N-2}{j-2}\Big(\sum_ew_e\Big)^2,
+\]
+which shows that induced exterior powers never exceed $\max(M_3/M_1,\frac{13}9)$ (Proposition~\ref{prop:ext}); the bound $\frac{13/12}{1-2^{-j}}$ for pure exterior powers (Proposition~\ref{prop:pureext}); an exact rational Dinkelbach table for two-level coset functions of eighteen subspaces of $G$, with maximum $\frac{13}6$ (Proposition~\ref{prop:cosets}); and the exact ratios $\frac{435321}{242357}$, $\frac{102753}{59545}$, $\frac{205533}{130249}$ of three monoid permutation modules (Proposition~\ref{prop:monoid}).
+
+\subsection{Pl\"ucker packing on twenty-six ternary projections}
+
+Part~II concerns binary tensor networks: sites exchange bond bits, a network implements a product of equality (parity) tensors demanded between pairs of sites, and a pair of sites is priced per bond bit. A \emph{Pl\"ucker rectangle} rewrites $\epsilon_{ab}\epsilon_{cd}$ as $\epsilon_{ac}\epsilon_{bd}+\epsilon_{ad}\epsilon_{bc}$; grouping the $2^n$ words of an $n$-bit rectangle into two halves of small flattening rank across two different cuts, and merging the halves with one selector bit per tree edge, can save supply against shortest-path routing. We work on the $26$ projections of $\F_3^3$ (twelve onto points, twelve onto planes, zero and identity) with the square-root rank price $\pr(e)=\sqrt{\rk(A_U-A_V)}$, and a supply $S'$ and demand $D'$ that pass every cut test with slack while $\pr(D')-\pr(S')=2868\sqrt3-924\sqrt2-3657\in(3,4)$ (Proposition~\ref{prop:p26cut}).
+
+\begin{mainthm}[Theorem~\ref{thm:network}]\label{main:3}
+There is a single admissible network implementing $T_{D'}$, built from $50$ Pl\"ucker gadgets with $n=15$ bits per demand pair (flattening rank $r(15)=3{,}572{,}224$, label width $w=22$), whose price is
+\[
+ 3586+2668\sqrt2\approx7359.12,
+\]
+below the exact shortest-path price $\SP(D')=3336+2868\sqrt2$ (Lemma~\ref{lem:sp}) by $200\sqrt2-250>32.84$.
+\end{mainthm}
+
+Around Theorem~\ref{main:3} we prove: two-level and cut certificates are capped at $6204$ and $5046+1158\sqrt2$ (Lemma~\ref{lem:ceil}); the $306$ rectangles fall into $9$ orbits and an isolated rectangle saves nothing (Proposition~\ref{prop:census}, Lemma~\ref{lem:isolated}); and an explicit packing of $1464$ one-bit rectangles yields a $2^{1464}$-term identity each of whose terms costs at most $408+2868\sqrt2<\pr(S')<\pr(D')$ (Proposition~\ref{prop:unmerged}), so that the whole difficulty lies in merging.
+
+\subsection{Indirect addressing and permutation equality}
+
+Part~III studies the block lookup $\BL_d(X,A)=(X_{a_j+t})_{j,t}$ and the predicates $\PE_d$ (block lookups) and $\PE^{\rm II}_d$ (one-bit lookups, in particular permutation equality $Y_i=X_{\pi(i)}$). We prove exact sort-and-scan gate formulas (Theorem~\ref{thm:sortscan}), a switching lower bound $kb(d-\beta-1)=(\frac14-o(1))N\log_2N$ (Theorem~\ref{thm:switching}), and the span theorem: the routing operators $S_A$ of $\BL_d$ span a space of dimension exactly $k(D-1)+1$, so every bilinear reduction with address-independent linear data encodings has total product length at least $k(D-1)+1\ge N^2/(16\log_2N)$ (Theorem~\ref{thm:span}, Corollary~\ref{cor:nonconv}), while cyclic bank shifts admit such a reduction of length equal to their input size (Proposition~\ref{prop:shiftconv}). The barrier results of Section~\ref{sec:barriers} delimit what information-flow arguments can prove: single-letter control information is not cut-additive (Theorem~\ref{thm:masking}); metric prices of any test, with any number of control legs, are capped by a center (Theorem~\ref{thm:center}); Kraft center relaxations stay $O(N\sqrt{\log N})$ (Theorem~\ref{thm:kraft}); an explicit bounded-degree DAG with $O(N)$ nodes meets every two-sided, one-sided and multiparty cut requirement of every Boolean function on $N$ bits (Theorem~\ref{thm:cutbarrier}); and on a graph of sites, independent addresses force $\lceil\log_2D\rceil$ bits across every site boundary, whereas for permutations the \emph{complement protocol} serves every cut $(P,P^c)$ with at most $2\min(|P|,|P^c|)+1$ bits and never sends an address bit (Theorem~\ref{thm:addresses}).
+
+\subsection{What is not claimed}\label{sec:scope}
+
+\begin{enumerate}[leftmargin=*]
+\item The linear programmes of Part~I are studied as linear programmes. We do not prove that the inequalities $b\ge0$, $f\ge0$, $H_2\le268b+100f$ or $H_3\le\kappa_3\Delta$ hold for placements, and we prove no upper bound on $M_3/M_1$ for actual placements; every implication for placements is stated conditionally on such inputs (Remark~\ref{rem:lpmeaning}).
+\item Theorem~\ref{main:2} carries a sign condition, and Proposition~\ref{prop:counter} shows that admissibility alone does not suffice.
+\item On the $26$ projections we do not determine the minimum price of affine networks; Lemma~\ref{lem:ceil} only shows which certificates cannot decide whether the network of Theorem~\ref{main:3} beats all affine networks. We prove no lower bound above the cut bound for nonlinear networks.
+\item No superlinear lower bound for an explicit function in the full binary basis is claimed. Theorem~\ref{thm:switching} is restricted to the switching model, Corollary~\ref{cor:nonconv} concerns one reduction pattern, and the results of Section~\ref{sec:barriers} are statements about classes of arguments.
+\end{enumerate}
+
+\subsection{Conventions and verification}\label{sec:conventions}
+
+Logarithms are binary unless written $\ln$. All tensors in Part~II take values in $\F_2$. Every theorem is proved in the text. Where a proof uses a finite computation (an enumeration, an exact rank over a finite field, an exact rational optimum, or a sign of an element of $\Z[\sqrt2,\sqrt3]$), the computation is described in the proof and reproduced by the accompanying script \texttt{verify.py}; the tag \vt{II.3}, say, refers to the section of the script listed in Appendix~\ref{app:verify}. The script uses only integers, Booleans, rationals and exact elements $a+b\sqrt2$ of $\Q(\sqrt2)$, whose signs (and those of $a+b\sqrt2+c\sqrt3$) are decided by comparing squares of rationals.
+
+\part*{Part I.\quad Regrading linear programs on \texorpdfstring{$M_3(\F_3)$}{M3(F3)}}
+\addcontentsline{toc}{part}{Part I. Regrading linear programs on M3(F3)}
+
+\section{Flags, placements and regradings}\label{sec:flags}
+
+Throughout Part~I, $G=M_3(\F_3)$ is the additive group of $3\times3$ matrices over $\F_3$, $|G|=3^9=19683$, and $G_r=\{z\in G:\rk z=r\}$ is the rank-$r$ shell. Its sizes are
+\begin{gather*}
+ v_0=1,\qquad v_1=\frac{(3^3-1)^2}{3-1}=338,\\
+ v_3=|\mathrm{GL}_3(\F_3)|=26\cdot24\cdot18=11232,\qquad v_2=3^9-1-338-11232=8112 .
+\end{gather*}
+
+\subsection{Flags and histograms}
+
+\begin{definition}[flags and histograms]\label{def:flag}
+Let $V$ be a finite-dimensional vector space over a field $\Bbbk$. A \emph{flag of range $m$} on $V$ is a chain $V=F_0\supseteq F_1\supseteq\dots\supseteq F_m\supseteq F_{m+1}=0$. For two flags $F,F'$ of range $m$ on $V$ put $G_{ij}=F_i\cap F'_j$ ($0\le i,j\le m+1$) and define the \emph{histogram}
+\[
+ \eta_{F,F'}(i,j)=\dim G_{ij}-\dim G_{i+1,j}-\dim G_{i,j+1}+\dim G_{i+1,j+1}\qquad(0\le i,j\le m),
+\]
+and the \emph{squared distance} $d^2(F,F')=\sum_{i,j}\eta_{F,F'}(i,j)(i-j)^2$.
+\end{definition}
+
+\begin{lemma}[common adapted bases]\label{lem:adapted}
+For two flags $F,F'$ of range $m$ on $V$ there are a basis $\mathcal B$ of $V$ and maps $s,s'\colon\mathcal B\to\{0,\dots,m\}$ such that $F_i$ is spanned by $\{e\in\mathcal B:s(e)\ge i\}$ and $F'_j$ by $\{e\in\mathcal B:s'(e)\ge j\}$ for all $i,j$. For every such basis $\eta_{F,F'}(i,j)=\#\{e:s(e)=i,\,s'(e)=j\}$. In particular $\eta_{F,F'}\ge0$, $\sum_j\eta_{F,F'}(i,j)=\dim F_i-\dim F_{i+1}$, and $d^2(F,F')=\sum_{e\in\mathcal B}(s(e)-s'(e))^2$.
+\end{lemma}
+
+\begin{proof}
+For each $(i,j)$ choose a set $B_{ij}\subseteq G_{ij}$ whose span is a complement of $G_{i+1,j}+G_{i,j+1}$ in $G_{ij}$. Note that $G_{i+1,j}\cap G_{i,j+1}=G_{i+1,j+1}$, and that the sets $B_{ij}$ are pairwise disjoint: a vector of $B_{ij}\cap B_{i'j'}$ lies in $G_{\max(i,i'),\max(j,j')}$, and if $(i',j')\ne(i,j)$ this index pair differs from one of the two, say from $(i,j)$, so the vector lies in $G_{i+1,j}+G_{i,j+1}$, which no vector of $B_{ij}$ does. We show by downward induction on $a+b$ that $U_{ab}=\bigcup_{i\ge a,\,j\ge b}B_{ij}$ is a basis of $G_{ab}$; for $a=m+1$ or $b=m+1$ both sides are empty. In general $U_{a+1,b}$ and $U_{a,b+1}$ are bases of $G_{a+1,b}$ and $G_{a,b+1}$, and their intersection $U_{a+1,b+1}$ is a basis of $G_{a+1,b+1}=G_{a+1,b}\cap G_{a,b+1}$. Hence $U_{a+1,b}\cup U_{a,b+1}$ spans $G_{a+1,b}+G_{a,b+1}$ and has $\dim G_{a+1,b}+\dim G_{a,b+1}-\dim G_{a+1,b+1}=\dim(G_{a+1,b}+G_{a,b+1})$ elements, so it is a basis of that sum, and adjoining $B_{ab}$ gives a basis $U_{ab}$ of $G_{ab}$. For $(a,b)=(0,0)$ this gives $\mathcal B=U_{00}$; put $s=i$ and $s'=j$ on $B_{ij}$. Then $F_i=G_{i0}$ has basis $U_{i0}=\{e:s(e)\ge i\}$, and likewise for $F'_j$. For any adapted basis, $G_{ij}$ is spanned by $\{e:s(e)\ge i,\,s'(e)\ge j\}$, so $\dim G_{ij}$ counts these vectors and the inclusion--exclusion in Definition~\ref{def:flag} counts those with $s(e)=i$, $s'(e)=j$.
+\end{proof}
+
+\begin{definition}[placements and shell moments]\label{def:placement}
+A \emph{placement of range $m$} on $G$ is a family $(F^x)_{x\in G}$ of flags of range $m$ on a common space $V$. Its \emph{shell histograms} and \emph{score marginal} are
+\[
+ h_r(i,j)=\frac1{|G|\,v_r}\sum_{\substack{(x,y)\in G^2\\ \rk(x-y)=r}}\eta_{F^x,F^y}(i,j)\quad(r=1,2,3),\qquad p(i)=\frac1{|G|}\sum_{x\in G}\dim\gr_iF^x ,
+\]
+with $\gr_iF=F_i/F_{i+1}$. For a map $\varphi\colon\{0,\dots,m\}\to\Z$ put
+\[
+ M^\varphi_r=\sum_{i,j}h_r(i,j)\big(\varphi(i)-\varphi(j)\big)^2,\qquad H^\varphi_r=\sum_{\varphi(i)\ne\varphi(j)}h_r(i,j),
+\]
+\[
+ b^\varphi=M^\varphi_1+M^\varphi_2-M^\varphi_3,\qquad f^\varphi=2M^\varphi_1-M^\varphi_2,\qquad \Delta^\varphi=b^\varphi+f^\varphi=3M^\varphi_1-M^\varphi_3 ,
+\]
+and write $M_r,H_r,b,f,\Delta$ for $\varphi=\mathrm{id}$. Thus $M_r$ is the mean of $d^2(F^x,F^y)$ over the ordered pairs with $\rk(x-y)=r$. The \emph{ratio} of the placement is $M_3/M_1$ when $M_1>0$.
+\end{definition}
+
+\begin{definition}[regradings]\label{def:regrading}
+A \emph{regrading} of range $m$ is a vector $c\in\Z_{\ge0}^m\setminus\{0\}$; it defines $\varphi_c(0)=0$ and $\varphi_c(t)=c_1+\dots+c_t$. The \emph{derived flag} of a flag $F$ of range $m$ is the flag $F^{c}$ of range $C=\varphi_c(m)$ with $F^c_k=F_{t(k)}$, $t(k)=\min\{t:\varphi_c(t)\ge k\}$, for $0\le k\le C$. We write $C=\sum_tc_t$, $Q=\sum_tc_t^2$ and $s=\#\{t:c_t>0\}$.
+\end{definition}
+
+\begin{lemma}[the histogram relaxation]\label{lem:relax}
+For every placement of range $m$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $h_r\ge0$ and $h_r(i,j)=h_r(j,i)$;
+\item both marginals of every $h_r$ equal $p$;
+\item for every regrading $c$, the derived placement $(F^{x,c})_x$ has shell histograms $(\varphi_c\times\varphi_c)_*h_r$; hence its moments are $M_r^{\varphi_c}$ and $H_r^{\varphi_c}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Lemma~\ref{lem:adapted} gives $\eta\ge0$; also $\eta_{F',F}(j,i)=\eta_{F,F'}(i,j)$, and the set of ordered pairs with $\rk(x-y)=r$ is invariant under exchanging $x$ and $y$. (ii) Each $x$ is the first coordinate of exactly $v_r$ such pairs, and $\sum_j\eta_{F^x,F^y}(i,j)=\dim\gr_iF^x$ by Lemma~\ref{lem:adapted}. (iii) Let $\mathcal B,s,s'$ be adapted to $(F,F')$. A vector $e$ lies in $F^c_k=F_{t(k)}$ if and only if $t(k)\le s(e)$, if and only if $\varphi_c(s(e))\ge k$, because $\varphi_c$ is nondecreasing. So $\mathcal B$ is adapted to $(F^c,F'^c)$ with scores $\varphi_c\circ s$ and $\varphi_c\circ s'$, and Lemma~\ref{lem:adapted} gives $\eta_{F^c,F'^c}=(\varphi_c\times\varphi_c)_*\eta_{F,F'}$. Average over pairs.
+\end{proof}
+
+\subsection{Characters of the rank graphs}
+
+For $Y\in G$ let $\chi_Y(z)=\omega^{\langle Y,z\rangle}$, with $\omega=e^{2\pi i/3}$ and $\langle Y,z\rangle=\sum_{i,j}Y_{ij}z_{ij}$, and put $\lambda_r(Y)=\sum_{z\in G_r}\chi_Y(z)$, the eigenvalue of the Cayley graph of $G_r$ on $\chi_Y$.
+
+\begin{lemma}[rank-graph spectra]\label{lem:chars}
+$\lambda_r(Y)$ is an integer depending only on $h=\rk Y$, given by
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & $h=0$ & $h=1$ & $h=2$ & $h=3$\\
+\midrule
+$\lambda_1$ & $338$ & $95$ & $14$ & $-13$\\
+$\lambda_2$ & $8112$ & $336$ & $-69$ & $39$\\
+$\lambda_3$ & $11232$ & $-432$ & $54$ & $-27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+For invertible $g,k$ the map $z\mapsto gzk$ permutes $G_r$ and $\langle Y,gzk\rangle=\langle g^{\mathsf T}Yk^{\mathsf T},z\rangle$, so $\lambda_r(Y)$ is constant on the orbits $\{g^{\mathsf T}Yk^{\mathsf T}\}$, which are the rank classes. It is real because $z\mapsto-z$ preserves $G_r$, and then $\lambda_r(Y)=n_0-n_1$, where $n_t$ counts $z\in G_r$ with $\langle Y,z\rangle=t$ (and $n_1=n_2$). The table is the direct count with $Y=\mathrm{diag}(1^h,0^{3-h})$, for which $\langle Y,z\rangle=z_{11}+\dots+z_{hh}$ \vt{I.1}; it agrees with the eigenvalues of the bilinear forms scheme~\cite{Delsarte}. As a check, $\sum_{r=0}^3\lambda_r(Y)=\sum_{z\in G}\chi_Y(z)=0$ for $Y\ne0$.
+\end{proof}
+
+\begin{proposition}[one-dimensional kernels]\label{prop:kernel}
+Let $g\colon G\to\R$ and $K_r=\frac1{|G|v_r}\sum_{\rk(x-y)=r}(g(x)-g(y))^2$. Then $K_3\le\frac{13}9K_1$. More precisely
+\[
+ K_r=\frac2{v_r}\sum_{Y\ne0}|\hat g(Y)|^2\big(v_r-\lambda_r(Y)\big),\qquad
+ \frac{(v_3-\lambda_3(h))/v_3}{(v_1-\lambda_1(h))/v_1}=\frac{13}9,\ \frac{299}{288},\ \frac{139}{144}\quad(h=1,2,3),
+\]
+where $g=\sum_Y\hat g(Y)\chi_Y$.
+\end{proposition}
+
+\begin{proof}
+$g(x)-g(x+z)=\sum_Y\hat g(Y)\chi_Y(x)(1-\chi_Y(z))$, so by Parseval $\sum_x|g(x)-g(x+z)|^2=|G|\sum_Y|\hat g(Y)|^2|1-\chi_Y(z)|^2$. Summing over $z\in G_r$ and using $\sum_{z\in G_r}|1-\chi_Y(z)|^2=2v_r-2\lambda_r(Y)$ gives the formula. The three ratios follow from Lemma~\ref{lem:chars} \vt{I.1}; for instance at $h=1$ they read $\frac{11664/11232}{243/338}=\frac{13}9$. Since $v_1-\lambda_1(h)>0$ for $h\ge1$, $K_3/K_1$ is a mediant of the three ratios, hence at most $\frac{13}9$.
+\end{proof}
+
+\begin{corollary}[split placements]\label{cor:split}
+If a single basis $\mathcal B$ of $V$ is adapted to every flag $F^x$ of a placement, then $M_3\le\frac{13}9M_1$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:adapted}, $d^2(F^x,F^y)=\sum_{e\in\mathcal B}(s_e(x)-s_e(y))^2$, where $s_e(x)$ is the score of $e$ in $F^x$. Apply Proposition~\ref{prop:kernel} to each $g=s_e$ and add.
+\end{proof}
+
+\section{Shell linear programmes on all regradings}\label{sec:lp}
+
+\subsection{The programme}
+
+\begin{definition}[the programme $\LP_m(\kappa)$]\label{def:lp}
+Let $m\ge1$ and $\kappa=(\kappa_b,\kappa_f)\in\R^2$. The variables of $\LP_m(\kappa)$ are a function $p\colon\{0,\dots,m\}\to\R_{\ge0}$ and three symmetric functions $h_1,h_2,h_3$ on $\{0,\dots,m\}^2$ with values in $\R_{\ge0}$, whose row sums all equal $p$. With the moments of Definition~\ref{def:placement}, the constraints are
+\[
+ b^{\varphi_c}\ge0,\qquad f^{\varphi_c}\ge0,\qquad H_2^{\varphi_c}\le\kappa_b\,b^{\varphi_c}+\kappa_f\,f^{\varphi_c}\qquad\text{for every regrading }c\in\Z_{\ge0}^m\setminus\{0\},
+\]
+together with the normalisation $M_1=1$; the objective is to maximise $M_3$. Its value $\val\LP_m(\kappa)$ is the supremum of $M_3$ over feasible points. Since all constraints are homogeneous, $\val\LP_m(\kappa)$ is also the supremum of $M_3/M_1$ over feasible points with $M_1>0$. The identity $\varphi=\mathrm{id}$ is the regrading $c=(1,\dots,1)$.
+\end{definition}
+
+\begin{remark}\label{rem:lpmeaning}
+The programme uses the exact squared differences $(\varphi(i)-\varphi(j))^2$; no relaxation of the form $(i-j)^2\le m^2\mathbf 1_{i\ne j}$ is imposed, and that inequality enters only the dual certificates below. If the three inequalities $b\ge0$, $f\ge0$, $H_2\le\kappa_bb+\kappa_ff$ held for every placement of every range (over a fixed field), then by Lemma~\ref{lem:relax} the normalised histograms of every placement of range $m$ with $M_1>0$ would be feasible, so every such placement would satisfy $M_3/M_1\le\val\LP_m(\kappa)$. This paper does not prove any such inequality for placements; all statements about $\LP_m(\kappa)$ are statements about the programme.
+\end{remark}
+
+\subsection{Two-ray histogram families}
+
+\begin{lemma}[two-ray families]\label{lem:tworay}
+Let $m\ge1$ and let $u=(u_1,u_2,u_3)$, $e=(e_1,e_2,e_3)$ be real vectors with $u,e\ge0$ if $m\ge2$, and $u+e\ge0$ if $m=1$. Let $h_r$ put mass $u_r/2$ on each of $(0,m),(m,0)$ and mass $e_r/2$ on each of $(t-1,t),(t,t-1)$ for $1\le t\le m$ (masses on the same cell add), and fill the diagonal so that all row sums equal a common $p$ with $p(0)=p(m)=\max_r(u_r+e_r)$ and $p(t)=\max_re_r$ for $0<t<m$. Then $h_1,h_2,h_3$ satisfy the variable constraints of Definition~\ref{def:lp}, and for every regrading $c$
+\[
+ M_r^{\varphi_c}=u_rC^2+e_rQ,\qquad H_r^{\varphi_c}=u_r+e_rs ,
+\]
+where $(C^2,Q)$ lies in $P_s=\{(X,Y)\in\R^2:\ Y\ge s,\ Y\le X\le sY\}$.
+\end{lemma}
+
+\begin{proof}
+The off-diagonal row sums are at most $(u_r+e_r)/2\le p(0)$ at the ends and $e_r\le p(t)$ inside, so the diagonal masses are nonnegative. Diagonal cells contribute nothing to $M_r^\varphi$ or $H_r^\varphi$; the extreme pair contributes $u_r(\varphi(m)-\varphi(0))^2=u_rC^2$, and the link $\{t-1,t\}$ contributes $e_rc_t^2$, giving $M^{\varphi_c}_r$; the same count with $\mathbf 1_{\varphi(i)\ne\varphi(j)}$ gives $H^{\varphi_c}_r$, because $C>0$ and exactly $s$ links have $c_t>0$. Finally $Q\ge s$ since every nonzero $c_t$ is at least $1$; $C^2\ge Q$ since the cross terms of $C^2$ are nonnegative; and $C^2\le sQ$ by the Cauchy--Schwarz inequality on the support of $c$. For $m=1$ the extreme pair and the unique link coincide and $Q=C^2$, so only $u_r+e_r$ enters.
+\end{proof}
+
+All inequalities below are verified on $P_s$ through the following elementary facts: on $P_s$ one has $C^2\le sQ\le mQ$, $Q\ge s$, and
+\begin{equation}\label{eq:bracket}
+ \frac2m\big((m+1)Q-C^2\big)-2\ \ge\ \frac2m(m+1-s)Q-2\ \ge\ \frac2m\,s(m+1-s)-2=\frac2m(s-1)(m-s)\ \ge\ 0 .
+\end{equation}
+
+\subsection{The exact value}
+
+\begin{theorem}[exact value]\label{thm:exactvalue}
+Let $m\ge1$ and $\kappa_b,\kappa_f\ge1$, and put $t=\max(\kappa_b,\kappa_f+m^{-2})$. Then
+\[
+ \val\LP_m(\kappa)=3-\frac2{m^2t},
+\]
+and the value is attained.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} Let $(p,h)$ be feasible. On $\{0,\dots,m\}^2$ one has $(i-j)^2\le m^2\mathbf 1_{i\ne j}$, so $M_2\le m^2H_2$. With the constraints at $\varphi=\mathrm{id}$,
+\[
+ 2M_1=M_2+f\le m^2H_2+f\le m^2\kappa_bb+(m^2\kappa_f+1)f\le m^2t\,(b+f)=m^2t\,\Delta ,
+\]
+using $b,f\ge0$. Hence $\Delta\ge\frac{2M_1}{m^2t}$ and $M_3=3M_1-\Delta\le\big(3-\frac2{m^2t}\big)M_1$.
+
+\emph{Primal family F.} Let $K=\kappa_b+2\kappa_f\ge3$, $\varepsilon=\frac{2(m+1)}{mK}$, and take the two-ray family with
+\[
+ u=\Big(1-\frac\varepsilon m,\ 2,\ 3-\frac2{\kappa_bm^2}\Big),\qquad e=(\varepsilon,0,0).
+\]
+For $m\ge2$, $2(m+1)\le3m^2\le Km^2$ gives $\varepsilon\le m$, so $u,e\ge0$; for $m=1$, $u+e=(1,2,3-2/\kappa_b)\ge0$. By Lemma~\ref{lem:tworay}, for every regrading $H_2^\varphi=2$ and
+\[
+ f^\varphi=2\varepsilon\Big(Q-\frac{C^2}m\Big)\ge0,\qquad
+ b^\varphi=\Big(\frac2{\kappa_bm^2}-\frac\varepsilon m\Big)C^2+\varepsilon Q\ge0,
+\]
+the first because $C^2\le mQ$, the second because it is affine in $C^2\in[0,mQ]$ with values $\varepsilon Q\ge0$ and $\frac{2Q}{\kappa_bm}\ge0$ at the ends. Moreover $\kappa_bb^\varphi+\kappa_ff^\varphi-H_2^\varphi=\big(\frac2{m^2}-\frac{K\varepsilon}m\big)C^2+K\varepsilon Q-2=\frac2m\big((m+1)Q-C^2\big)-2\ge0$ by~\eqref{eq:bracket}. At $\varphi=\mathrm{id}$ ($C=Q=s=m$) we get $M_1=m^2$ and $M_3=3m^2-\frac2{\kappa_b}$, i.e.\ ratio $3-\frac2{m^2\kappa_b}$.
+
+\emph{Primal family B.} If $\kappa_f\ge\frac1m$, let $\varepsilon=\frac{m+1}{m\kappa_f}$, $u_1=1-\frac1{m\kappa_f}\ge0$ and take
+\[
+ u=(u_1,\ 2,\ u_1+2),\qquad e=(\varepsilon,0,\varepsilon).
+\]
+Then $b^\varphi=0$, $H_2^\varphi=2$, $f^\varphi=\frac2{m\kappa_f}\big((m+1)Q-C^2\big)\ge0$ and $\kappa_bb^\varphi+\kappa_ff^\varphi-H_2^\varphi=\frac2m\big((m+1)Q-C^2\big)-2\ge0$ by~\eqref{eq:bracket}, for every $\kappa_b$. At $\varphi=\mathrm{id}$, $M_1=m^2+\frac1{\kappa_f}$ and $M_3=M_1+2m^2$, so the ratio is $3-\frac2{m^2\kappa_f+1}$.
+
+If $t=\kappa_b$, family F attains $3-\frac2{m^2t}$; otherwise $t=\kappa_f+m^{-2}$ and family B attains $3-\frac2{m^2\kappa_f+1}=3-\frac2{m^2t}$.
+\end{proof}
+
+\begin{corollary}[Theorem~\ref{main:1}]\label{cor:thm1}
+For every $m\ge1$, $\val\LP_m(268,100)=3-\frac1{134m^2}$. The dual certificate is
+\[
+ m^2\big(H_2-m^{-2}M_2\big)+m^2\big(268\,b+100\,f-H_2\big)+(168m^2-1)\,f\ \ge\ 0,
+\]
+whose left side equals $268m^2\Delta-2M_1$ identically, and every step of the chain is tight on the primal family F, which has $f=0$, $M_2=m^2H_2$ and $H_2=268\,b$ at $\varphi=\mathrm{id}$.
+\end{corollary}
+
+\begin{proof}
+Here $t=\max(268,100+m^{-2})=268$, so Theorem~\ref{thm:exactvalue} gives $3-\frac2{268m^2}$. The identity is direct: the left side is $-M_2+268m^2b+(100m^2+168m^2-1)f=268m^2(b+f)-(M_2+f)=268m^2\Delta-2M_1$, and the first term is nonnegative because $(i-j)^2\le m^2\mathbf 1_{i\ne j}$ pointwise. In family F with $K=468$ one has $e_2=e_3=0$, so $M_2=2m^2=m^2H_2$, $f=0$, and $b=\frac2{268}$ at $\varphi=\mathrm{id}$ \vt{I.2}.
+\end{proof}
+
+For $m=1,2,3,4$ the values are $\frac{401}{134}$, $\frac{1607}{536}$, $\frac{3617}{1206}$, $\frac{6431}{2144}$. The script checks the histograms of family F, the two-ray inequalities for every $m\le64$, every regrading $c\in\{0,\dots,3\}^m$ directly for $m\le4$, and the tightness of the dual chain \vt{I.2}.
+
+\subsection{The first-two-rows metric and admissible constants}
+
+Let $\pi\colon G\to M_{2\times3}(\F_3)$ delete the third row, and let $\delta(x,y)=\rk\pi(x-y)\in\{0,1,2\}$.
+
+\begin{lemma}[the data point]\label{lem:datapoint}
+The means of $\delta$ over the three shells are $\frac{12}{13}$, $\frac{22}{13}$ and $2$. Consequently, the range-one moment vector $M_r=H_r$ equal to these means has $b=\frac8{13}$, $f=\frac2{13}$, $\Delta=\frac{10}{13}$, $M_3/M_1=\frac{13}6$ and $H_3/\Delta=\frac{13}5$.
+\end{lemma}
+
+\begin{proof}
+Of the $338$ rank-one matrices, exactly $26$ have only the third row nonzero; the others have $\rk\pi(z)=1$, giving mean $\frac{312}{338}=\frac{12}{13}$. A rank-two matrix has $\rk\pi(z)=2$ exactly when $\pi(z)$ has rank two ($624$ choices) and the third row lies in its row space ($9$ choices), and $\rk\pi(z)=1$ exactly when $\pi(z)$ has rank one ($104$ choices) and the third row lies outside its row space ($24$ choices); the mean is $\frac{2496+2\cdot5616}{8112}=\frac{22}{13}$. An invertible matrix has independent first two rows. The rest is arithmetic \vt{I.3}.
+\end{proof}
+
+A range-one placement $V\supseteq U_x\supseteq0$ has $d^2(F^x,F^y)=\dim U_x+\dim U_y-2\dim(U_x\cap U_y)$ and $H_r=M_r$. If its squared distances are proportional to $\delta$, its moments are proportional to those of Lemma~\ref{lem:datapoint}, and $H_2\le\kappa_bb+\kappa_ff$ holds there if and only if $\frac{22}{13}\le\frac{8\kappa_b+2\kappa_f}{13}$.
+
+\begin{definition}[admissible constants]\label{def:admissible}
+A pair $\kappa=(\kappa_b,\kappa_f)$ is \emph{admissible} if $8\kappa_b+2\kappa_f\ge22$. For $m\ge1$ put
+\[
+ \sigma_m=\frac{11}5+\frac1{5m^2},\qquad \tau_m=\frac{11}5-\frac4{5m^2}.
+\]
+\end{definition}
+
+\subsection{The no-go theorem for \texorpdfstring{$H_2$}{H2}-shaped inputs}
+
+\begin{theorem}[Theorem~\ref{main:2}]\label{thm:nogo}
+Let $m\ge1$ and let $\kappa$ be admissible. Suppose that $m=1$, or $\kappa_f\ge\tau_m$, or $K=\kappa_b+2\kappa_f\ge\frac{2(m+1)}{m^2}$. Then
+\[
+ \val\LP_m(\kappa)\ge3-\frac{10}{11m^2+1},
+\]
+with equality for $\kappa=(\sigma_m,\tau_m)$. For $m\ge2$ the last hypothesis holds whenever $\kappa_f\ge-\frac57$; in particular the conclusion holds for every admissible $\kappa$ with $\kappa_f\ge-\frac57$, hence for every admissible $\kappa\ge0$.
+\end{theorem}
+
+\begin{proof}
+If $\kappa_f\ge\tau_m$, then $\kappa_f\ge\tau_m\ge\tau_1=\frac75\ge\frac1m$, so family B of Theorem~\ref{thm:exactvalue} is feasible (its verification used no condition on $\kappa_b$), with ratio
+\[
+ 3-\frac2{m^2\kappa_f+1}\ \ge\ 3-\frac2{m^2\tau_m+1}=3-\frac2{(11m^2-4)/5+1}=3-\frac{10}{11m^2+1}.
+\]
+If $\kappa_f<\tau_m$, admissibility gives $8\kappa_b\ge22-2\kappa_f>22-2\tau_m=8\sigma_m$, so $\kappa_b>\sigma_m>2$. For $m\ge2$ the hypothesis is $K\ge\frac{2(m+1)}{m^2}>0$; then $\varepsilon=\frac{2(m+1)}{mK}\le m$, the masses of family F are nonnegative ($u_3=3-\frac2{\kappa_bm^2}>0$), and its verification in the proof of Theorem~\ref{thm:exactvalue} used nothing else about $\kappa$ besides $\kappa_b>0$. For $m=1$ only $u+e=(1,2,3-\frac2{\kappa_b})$ enters (Lemma~\ref{lem:tworay}); then $M_1=C^2$, $M_2=2C^2$, $M_3=(3-\frac2{\kappa_b})C^2$ and $H_2=2$, so $f^\varphi=0$, $b^\varphi=\frac{2C^2}{\kappa_b}\ge0$ and $\kappa_bb^\varphi+\kappa_ff^\varphi-H_2^\varphi=2C^2-2\ge0$ for every $\kappa_f$. In both cases the ratio is $3-\frac2{m^2\kappa_b}>3-\frac2{m^2\sigma_m}=3-\frac{10}{11m^2+1}$.
+
+The pair $(\sigma_m,\tau_m)$ is admissible, since $8\sigma_m+2\tau_m=22$, and has $\tau_m\ge\frac75$ and $\sigma_m=\tau_m+m^{-2}$, so Theorem~\ref{thm:exactvalue} gives exactly $3-\frac2{m^2\sigma_m}=3-\frac{10}{11m^2+1}$. Finally, for admissible $\kappa$ with $\kappa_f\ge-\frac57$ and $m\ge2$, $K\ge\frac{22-2\kappa_f}8+2\kappa_f=\frac{11}4+\frac74\kappa_f\ge\frac32\ge\frac{2(m+1)}{m^2}$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+$m$ & $1$ & $2$ & $3$ & $4$ & $8$ & $16$ & $32$\\
+\midrule
+$3-\frac{10}{11m^2+1}$ & $\frac{13}6$ & $\frac{25}9$ & $\frac{29}{10}$ & $\frac{521}{177}$ & $\frac{421}{141}$ & $\frac{8441}{2817}$ & $\frac{6757}{2253}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $m=1$ the floor $\frac{13}6$ is the ratio of the data point itself: at range one every input of this shape is a bound on $M_3/M_1$, and the best admissible one is exactly the data point. The script checks the extremal pairs for $m\le32$ and a grid of $391$ admissible pairs of both signs of $\kappa_f$ for $m\le10$ \vt{I.3}.
+
+\begin{proposition}[the sign condition is necessary]\label{prop:counter}
+The pair $\kappa=(\frac{13}4,-2)$ is admissible, and $\val\LP_2(\kappa)=\frac{1333}{481}<\frac{25}9$.
+\end{proposition}
+
+\begin{proof}
+Admissibility: $8\cdot\frac{13}4-4=22$. \emph{Primal.} Take the two-ray family with $m=2$, $u=(403,806,1333)$, $e=(156,312,0)$. Then $M_2^\varphi=2M_1^\varphi$, so $f^\varphi=0$; $b^\varphi=3M_1^\varphi-M_3^\varphi=468Q-124C^2\ge(468-248)Q>0$; and
+\[
+ \kappa_bb^\varphi+\kappa_ff^\varphi-H_2^\varphi=1521Q-403C^2-806-312s ,
+\]
+which equals $1118Q-1118\ge0$ when $s=1$ (then $C^2=Q\ge1$) and is at least $715Q-1430\ge0$ when $s=2$ (then $C^2\le2Q$, $Q\ge2$). At $\varphi=\mathrm{id}$, $M_1=4\cdot403+2\cdot156=1924$ and $M_3=4\cdot1333=5332$, so the ratio is $\frac{1333}{481}$.
+
+\emph{Dual.} For $m=2$ write $x_r,y_r,z_r$ for the total symmetric masses of $h_r$ on the pairs $\{0,1\}$, $\{1,2\}$, $\{0,2\}$. The regradings $(1,0)$ and $(0,1)$ give $\varphi=(0,1,1)$ and $\varphi=(0,0,1)$, under which $M_r=H_r=x_r+z_r$, resp.\ $y_r+z_r$; at the identity $M_r=x_r+y_r+4z_r$ and $H_r=x_r+y_r+z_r$. Let $\Theta^\varphi=\kappa_bb^\varphi+\kappa_ff^\varphi-H^\varphi_2\ge0$. Then, identically in the variables,
+\[
+ 1333M_1-481M_3=713f^{\rm id}+124\,\Theta^{\rm id}+18\big(f^{(1,0)}+f^{(0,1)}\big)+48\big(\Theta^{(1,0)}+\Theta^{(0,1)}\big)+78\,(x_3+y_3).
+\]
+Indeed, the right side has coefficients $1426-93+36-36=1333$ on $x_1+y_1$, $5704-372+72-72=5332$ on $z_1$, $-713+527-18+204=0$ on $x_2+y_2$, $-2852+2480-36+408=0$ on $z_2$, $-403-156+78=-481$ on $x_3+y_3$ and $-1612-312=-1924$ on $z_3$ \vt{I.3}. Every term on the right is nonnegative at a feasible point, so $M_3/M_1\le\frac{1333}{481}$.
+\end{proof}
+
+Here $K=-\frac34$ and $\kappa_f=-2<\tau_2=2$, so neither hypothesis of Theorem~\ref{thm:nogo} holds.
+
+\subsection{\texorpdfstring{$H_3$}{H3}-shaped inputs}
+
+\begin{proposition}[$H_3$-shaped inputs]\label{prop:h3}
+Let $\LP^{(3)}_m(\kappa_3)$ be $\LP_m(268,100)$ with the additional constraints $H_3^{\varphi_c}\le\kappa_3\Delta^{\varphi_c}$ for every regrading $c$. For every $m\ge1$ and $1\le\kappa_3\le234$,
+\[
+ \val\LP^{(3)}_m(\kappa_3)=3-\frac3{m^2\kappa_3+1}.
+\]
+At $\kappa_3=\frac{13}5$ the values for $m=1,2,3,4$ are $\frac{13}6,\frac{52}{19},\frac{351}{122},\frac{208}{71}$. At the data point of Lemma~\ref{lem:datapoint}, $H_3/\Delta=\frac{13}5$, so an input of this shape that holds there has $\kappa_3\ge\frac{13}5$. At range one, $H_3\le\kappa_3\Delta$ is equivalent to $M_3\le\frac{3\kappa_3}{\kappa_3+1}M_1$; in particular, if it held for all range-one placements, every range-one placement would have ratio at most $\frac{3\kappa_3}{\kappa_3+1}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Upper bound.} $M_3\le m^2H_3\le m^2\kappa_3\Delta=m^2\kappa_3(3M_1-M_3)$, so $M_3\le\frac{3m^2\kappa_3}{m^2\kappa_3+1}M_1$.
+
+\emph{Primal.} Take the two-ray family with $e=(1,0,0)$ and
+\[
+ u_3=\frac{3m\kappa_3}{m+1},\qquad u_1=\frac{m\kappa_3-1}{m+1},\qquad u_2=2u_1+\frac2m ,
+\]
+all nonnegative as $m\kappa_3\ge1$. Then $\Delta^\varphi=3\big(Q-\frac{C^2}{m+1}\big)$ because $3u_1-u_3=-\frac3{m+1}$, and
+\[
+ \kappa_3\Delta^\varphi-H_3^\varphi=\frac{3\kappa_3}{m+1}\big((m+1)Q-C^2-m\big)\ge0
+\]
+by~\eqref{eq:bracket}. Next, $u_1+u_2-u_3=\frac{2-m}{m(m+1)}$ and $2u_1-u_2=-\frac2m$, so $f^\varphi=2(Q-\frac{C^2}m)\ge0$ and $b^\varphi=\frac{2-m}{m(m+1)}C^2+Q\ge\min\big(1,\frac3{m+1}\big)Q\ge0$ (use $C^2\le mQ$ when $m>2$). Finally
+\[
+ 268b^\varphi+100f^\varphi-H_2^\varphi=\alpha C^2+468Q-u_2,\qquad \alpha=\frac{336-468m}{m(m+1)}<0 .
+\]
+On $P_s$ this is at least $(\alpha s+468)Q-u_2$, and $\alpha s+468\ge\alpha m+468=\frac{804}{m+1}>0$, so it is at least $(\alpha s+468)s-u_2$, a concave function of $s\in[1,m]$. With $u_2=\frac{2m^2\kappa_3+2}{m(m+1)}$, its values at $s=1$ and $s=m$ are $\frac{468m^2+334-2m^2\kappa_3}{m(m+1)}$ and $\frac{804m^2-2m^2\kappa_3-2}{m(m+1)}$, both nonnegative for $\kappa_3\le234$ \vt{I.3}. At $\varphi=\mathrm{id}$, $M_1=u_1m^2+m$ and $M_3=u_3m^2$, whose ratio is $\frac{3m^3\kappa_3}{m^3\kappa_3+m}=3-\frac3{m^2\kappa_3+1}$.
+
+The data-point value is Lemma~\ref{lem:datapoint}. At range one $(i-j)^2=\mathbf 1_{i\ne j}$, so $H_3=M_3$ and $H_3\le\kappa_3\Delta$ reads $(\kappa_3+1)M_3\le3\kappa_3M_1$.
+\end{proof}
+
+\section{The Fano law}\label{sec:fano}
+
+\begin{lemma}[the Fano law]\label{lem:fano}
+Let $A_1,A_2,A_3,A_4$ be subspaces of a vector space over a field of characteristic two. Then
+\begin{equation}\label{eq:fano}
+ (A_1+A_4)\cap(A_2+A_3)\subseteq\big[(A_1+A_2)\cap(A_3+A_4)\big]+\big[(A_1+A_3)\cap(A_2+A_4)\big],
+\end{equation}
+and consequently
+\[
+ \dim\big((A_1+A_4)\cap(A_2+A_3)\big)\le\dim\big((A_1+A_2)\cap(A_3+A_4)\big)+\dim\big((A_1+A_3)\cap(A_2+A_4)\big).
+\]
+Over $\F_3$ the inclusion~\eqref{eq:fano} fails for the four points of a projective frame of $\mathrm{PG}(2,3)$.
+\end{lemma}
+
+\begin{proof}
+Let $v\in(A_1+A_4)\cap(A_2+A_3)$ and write $v=a_1+a_4=a_2+a_3$ with $a_i\in A_i$. Then $a_1+a_2+a_3+a_4=0$ because $-1=1$, so
+\[
+ u=a_1+a_2=a_3+a_4\in(A_1+A_2)\cap(A_3+A_4),\qquad u'=a_1+a_3=a_2+a_4\in(A_1+A_3)\cap(A_2+A_4),
+\]
+and $u+u'=a_2+a_3=v$. The dimension bound follows from $\dim(X+Y)\le\dim X+\dim Y$.
+
+Over $\F_3$ let $A_1=\langle e_1\rangle$, $A_2=\langle e_2\rangle$, $A_3=\langle e_3\rangle$ and $A_4=\langle e_1+e_2+e_3\rangle$. A vector $\alpha e_1+\beta(e_1+e_2+e_3)$ lies in $\langle e_2,e_3\rangle$ only if $\alpha=-\beta$, so $(A_1+A_4)\cap(A_2+A_3)=\langle e_2+e_3\rangle$; in the same way $(A_1+A_2)\cap(A_3+A_4)=\langle e_1+e_2\rangle$ and $(A_1+A_3)\cap(A_2+A_4)=\langle e_1+e_3\rangle$. If $\alpha(e_1+e_2)+\beta(e_1+e_3)=e_2+e_3$, then $\alpha=\beta=1$ and $\alpha+\beta=0$, which is impossible in characteristic three. The script also checks~\eqref{eq:fano} for all $16^4$ quadruples of subspaces of $\F_2^3$ and for $3000$ pseudo-random quadruples of subspaces of $\F_2^5$ \vt{I.4}.
+\end{proof}
+
+When the $A_i$ are four points in general position in a projective plane, the three intersections in~\eqref{eq:fano} are the diagonal points of the complete quadrangle, and the lemma is the lattice form of Fano's axiom: in characteristic two the diagonal points are collinear, otherwise they are not.
+
+\begin{remark}
+Applied to four subspaces $F^{x_1}_{i_1},\dots,F^{x_4}_{i_4}$ of a placement over a field of characteristic two, \eqref{eq:fano} gives inequalities that hold for every such placement and fail for configurations representable over $\F_3$. Inequalities of this kind are therefore able to separate placements over $\F_2$ from configurations over $\F_3$. They involve the joint position of four flags, however, which the pairwise shell histograms do not record; so they cannot be imposed in the programmes of Section~\ref{sec:lp}, and we do not attempt to formulate a four-point programme here.
+\end{remark}
+
+\section{Exterior powers, coset metrics and monoid modules}\label{sec:primal}
+
+This section computes the ratio $M_3/M_1$ for several explicit classes of placements and two-valued metrics. None of them exceeds $\frac{13}6$, the ratio of the data point of Lemma~\ref{lem:datapoint}.
+
+\subsection{Exterior powers}
+
+Let $F$ be a flag of range $m$ on $V$ and $1\le j\le\dim V$. The \emph{induced flag} $\wedge^jF$ of range $jm$ on $\wedge^jV$ is
+\[
+ (\wedge^jF)_k=\sum_{\substack{0\le k_1,\dots,k_j\le m\\ k_1+\dots+k_j\ge k}}F_{k_1}\wedge\dots\wedge F_{k_j}\qquad(0\le k\le jm).
+\]
+Let $\mathcal B$ be adapted to $F$ with scores $s$, and for $S\subseteq\mathcal B$ with $|S|=j$ let $e_S$ be the wedge product of the elements of $S$ in a fixed order and $s(S)=\sum_{e\in S}s(e)$. Every product $F_{k_1}\wedge\dots\wedge F_{k_j}$ is spanned by wedges of basis vectors $e_1\wedge\dots\wedge e_j$ with $s(e_i)\ge k_i$, so each $(\wedge^jF)_k$ is spanned by the $e_S$ with $s(S)\ge k$; conversely such an $e_S$ lies in the term with $k_i=s(e_i)$. Hence $\{e_S\}$ is a basis of $\wedge^jV$ adapted to $\wedge^jF$ with scores $s(S)$, and a common adapted basis of two flags induces a common adapted basis of their exterior powers.
+
+\begin{proposition}[induced exterior powers]\label{prop:ext}
+Let $F,F'$ be flags of range $m$ on $V$ with $N=\dim V\ge2$, let $\mathcal B,s,s'$ be a common adapted basis, and put $w_e=s(e)-s'(e)$. For $1\le j\le N$,
+\begin{align*}
+ d^2(\wedge^jF,\wedge^jF')&=\binom{N-2}{j-1}\sum_{e\in\mathcal B}w_e^2+\binom{N-2}{j-2}\Big(\sum_{e\in\mathcal B}w_e\Big)^2\\
+ &=\binom{N-2}{j-1}d^2(F,F')+\binom{N-2}{j-2}\big(g(F)-g(F')\big)^2,
+\end{align*}
+where $g(F)=\sum_{t\ge1}\dim F_t$ and binomial coefficients with a negative lower index vanish. Consequently, for every placement $(F^x)_{x\in G}$ on $V$ and every $j$ such that the induced placement $(\wedge^jF^x)_x$ has $M_1>0$,
+\[
+ \frac{M_3(\wedge^j)}{M_1(\wedge^j)}\ \le\ \max\Big(\frac{M_3}{M_1},\frac{13}9\Big).
+\]
+If all flags $F^x$ have the same dimensions $\dim F^x_t$ and $j<N$, the two ratios are equal.
+\end{proposition}
+
+\begin{proof}
+By the discussion above and Lemma~\ref{lem:adapted}, $d^2(\wedge^jF,\wedge^jF')=\sum_{|S|=j}\big(\sum_{e\in S}w_e\big)^2$. Expanding the square, each $w_e^2$ occurs for $\binom{N-1}{j-1}$ sets $S$ and each product $w_ew_{e'}$ with $e\ne e'$ for $\binom{N-2}{j-2}$ sets, so the sum is $\binom{N-1}{j-1}\sum w_e^2+\binom{N-2}{j-2}\big((\sum w_e)^2-\sum w_e^2\big)$, and $\binom{N-1}{j-1}-\binom{N-2}{j-2}=\binom{N-2}{j-1}$. Moreover $\sum_es(e)=\sum_{t\ge1}\#\{e:s(e)\ge t\}=g(F)$, so $\sum_ew_e=g(F)-g(F')$, and $\sum_ew_e^2=d^2(F,F')$ by Lemma~\ref{lem:adapted}. The script checks the identity for all $w\in\{-2,\dots,2\}^N$ with $N\le5$ and on samples with $N\le9$ \vt{I.5}.
+
+For a placement, averaging over the pairs with $\rk(x-y)=r$ gives $M_r(\wedge^j)=\binom{N-2}{j-1}M_r+\binom{N-2}{j-2}K_r$, where $K_r$ are the moments of Proposition~\ref{prop:kernel} for the function $x\mapsto g(F^x)$. By that proposition $K_3\le\frac{13}9K_1$, and $K_1=0$ forces $g$ to be constant and $K_3=0$. Likewise $M_1=0$ forces $F^x=F^{x+z}$ for every rank-one $z$, hence a constant placement (rank-one matrices generate $G$) and $M_3=0$. So in the quotient $\frac{\alpha M_3+\beta K_3}{\alpha M_1+\beta K_1}$, with $\alpha,\beta\ge0$ and positive denominator, every summand of the numerator whose denominator summand vanishes is itself zero, and the quotient is at most the larger of $\frac{M_3}{M_1}$ and $\frac{K_3}{K_1}$ over the summands with positive denominators. This proves the bound. If all dimensions agree, $g$ is constant, $K_r=0$, and $M_r(\wedge^j)=\binom{N-2}{j-1}M_r$ with $\binom{N-2}{j-1}>0$ for $j<N$.
+\end{proof}
+
+Thus an exterior power of a placement never has a larger ratio than the placement itself, unless that ratio is below $\frac{13}9$.
+
+\begin{proposition}[pure exterior powers]\label{prop:pureext}
+Let $n\ge2$ be even, and let $(W\supseteq U_x\supseteq0)_{x\in G}$ be a range-one placement with $\dim U_x=n$ and $\dim(U_x\cap U_y)=n-\frac n2\,\delta(x,y)$ for all $x,y$, where $\delta$ is the first-two-rows metric. Its ratio is $\frac{13}6$. For $2\le j\le n$ the placement $(\wedge^jW\supseteq\wedge^jU_x\supseteq0)_x$ has ratio
+\[
+ \frac{13}{12}\cdot\frac{\binom nj}{\binom nj-\binom{n/2}j}\ \le\ \frac{13/12}{1-2^{-j}}\ \le\ \frac{13}9,
+\]
+which tends to $\frac{13/12}{1-2^{-j}}$ as $n\to\infty$; for $j=2,3$ the limits are $\frac{13}9$ and $\frac{26}{21}$.
+\end{proposition}
+
+\begin{proof}
+For subspaces $U,U'\subseteq W$ choose a basis of $W$ adapted to the two range-one flags $W\supseteq U\supseteq0$ and $W\supseteq U'\supseteq0$ (Lemma~\ref{lem:adapted}); then $U$, $U'$ and $U\cap U'$ are spanned by subsets $B$, $B'$ and $B\cap B'$ of it. The wedges $e_S$ with $|S|=j$ are linearly independent, and $\wedge^jU$, $\wedge^jU'$, $\wedge^j(U\cap U')$ are spanned by those with $S\subseteq B$, $S\subseteq B'$, $S\subseteq B\cap B'$. Hence $\wedge^jU\cap\wedge^jU'=\wedge^j(U\cap U')$ and
+\[
+ d^2(\wedge^jU_x,\wedge^jU_y)=2\binom nj-2\binom{\dim(U_x\cap U_y)}j\in\Big\{0,\ 2\binom nj-2\binom{n/2}j,\ 2\binom nj\Big\}\quad\text{for }\delta(x,y)=0,1,2 .
+\]
+By the proof of Lemma~\ref{lem:datapoint}, a rank-one difference has $\delta=1$ with probability $\frac{12}{13}$ and $\delta=0$ otherwise, and a rank-three difference always has $\delta=2$. So $M_1=\frac{12}{13}\big(2\binom nj-2\binom{n/2}j\big)$ and $M_3=2\binom nj$, which gives the ratio ($j=1$ gives $\frac{13}6$). For $0\le i<j$ one has $n-i\ge2(\frac n2-i)$, so $\binom nj\ge2^j\binom{n/2}j$ and the ratio is at most $\frac{13/12}{1-2^{-j}}$, which is at most $\frac{13}9$ for $j\ge2$. As $n\to\infty$, $\binom{n/2}j/\binom nj\to2^{-j}$. The script checks the bound for $j\le4$ and even $n\le200$ \vt{I.5}.
+\end{proof}
+
+We do not address whether placements with $\dim(U_x\cap U_y)=n-\frac n2\delta(x,y)$ exist; the proposition says that if one exists, its pure exterior powers have smaller ratio.
+
+\subsection{Two-valued coset metrics}
+
+For a subspace $Z\le G$ and a coset $c$ of $Z$ let $n_r(c)=\#\{z\in c:\rk z=r\}$.
+
+\begin{proposition}[coset metrics]\label{prop:cosets}
+Let $Z$ be one of the eighteen subspaces of $G$ in Table~\ref{tab:cosets}. Let $D$ be a symmetric function on pairs of cosets of $Z$ with $D(a,a)=0$ and $1\le D(a,b)\le2$ for $a\ne b$, put $d(x,y)=D(x+Z,y+Z)$, and let $M_r(d)$ be the mean of $d(x,y)$ over the ordered pairs with $\rk(x-y)=r$. Then $M_3(d)/M_1(d)$ is at most the value $\lambda^*(Z)$ listed in the table, and equality holds for the translation-invariant function $D^*(a,b)=g^*(a-b)$ with $g^*(c)=2$ if $\frac{n_3(c)}{v_3}>\lambda^*(Z)\frac{n_1(c)}{v_1}$ and $g^*(c)=1$ otherwise. The largest value is $\frac{13}6$; for $Z=\{z:\operatorname{im}z\subseteq\langle e_3\rangle\}$, the image of the first subspace of the table under conjugation by a permutation matrix, the maximiser $D^*$ is the first-two-rows metric $\delta$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rlcc}
+\toprule
+ & subspace $Z$ & $\dim Z$ & $\lambda^*(Z)$\\
+\midrule
+1 & $\operatorname{im}z\subseteq\langle e_1\rangle$ & $3$ & $\frac{13}6$\\
+2 & $ze_1=ze_2=0$ & $3$ & $\frac{13}6$\\
+3 & $ze_1,ze_2\in\langle e_1\rangle$ & $5$ & $\frac{143}{72}$\\
+4 & alternating & $3$ & $\frac{43}{24}$\\
+5 & diagonal & $3$ & $\frac{32045}{17928}$\\
+6 & $\operatorname{im}z\subseteq\langle e_1,e_2\rangle$ & $6$ & $\frac{13}9$\\
+7 & $ze_1=0$ & $6$ & $\frac{13}9$\\
+8 & $ze_1\in\langle e_1\rangle$ & $7$ & $\frac{13}9$\\
+9 & $ze_1\in\langle e_1,e_2\rangle$ & $8$ & $\frac{13}9$\\
+10 & $ze_1,ze_2\in\langle e_1,e_2\rangle$ & $7$ & $\frac{13}9$\\
+11 & upper triangular & $6$ & $\frac{13}9$\\
+12 & $\operatorname{im}z\subseteq\langle e_1,e_2\rangle$ and $ze_1=0$ & $4$ & $\frac{13}9$\\
+13 & first row and first column zero & $4$ & $\frac{13}9$\\
+14 & $z_{13}=z_{31}=0$ & $7$ & $\frac{13}9$\\
+15 & supported on the upper left $2\times2$ block & $4$ & $\frac{13}9$\\
+16 & $z_{13}=z_{23}=0$ & $7$ & $\frac{13}9$\\
+17 & symmetric & $6$ & $\frac{299}{288}$\\
+18 & trace zero & $8$ & $\frac{139}{144}$\\
+\bottomrule
+\end{tabular}
+\caption{Exact maxima of $M_3/M_1$ for two-valued metrics constant on the cosets of $Z$ (Proposition~\ref{prop:cosets}).}
+\label{tab:cosets}
+\end{table}
+
+\begin{proof}
+For cosets $a\ne b$, the number of pairs $(x,y)\in a\times b$ with $\rk(x-y)=r$ is $|Z|\,n_r(a-b)$, since $x-y$ runs over the coset $a-b$ and each of its elements arises from $|Z|$ pairs. Hence
+\[
+ \frac{M_3(d)}{M_1(d)}=\frac{\mathcal N(D)}{\mathcal D(D)},\qquad \mathcal N(D)=\sum_{a\ne b}D(a,b)\frac{n_3(a-b)}{v_3},\quad \mathcal D(D)=\sum_{a\ne b}D(a,b)\frac{n_1(a-b)}{v_1},
+\]
+and $\mathcal D(D)>0$ because $Z\ne G$ and the rank-one matrices span $G$. Write $\lambda^*=\lambda^*(Z)$. Since $\mathcal N-\lambda^*\mathcal D$ is a sum of terms $D(a,b)\big(\frac{n_3(a-b)}{v_3}-\lambda^*\frac{n_1(a-b)}{v_1}\big)$ and $D(a,b)\in[1,2]$, each term is maximised by $D^*(a,b)$; so $\mathcal N(D)-\lambda^*\mathcal D(D)\le\mathcal N(D^*)-\lambda^*\mathcal D(D^*)$ for every admissible $D$. The script computes the counts $n_r(c)$ for every coset of every $Z$ in the table and checks $\mathcal N(D^*)=\lambda^*\mathcal D(D^*)$ \vt{I.6}. Therefore $\mathcal N(D)\le\lambda^*\mathcal D(D)$ for all $D$, with equality at $D^*$. (The values were found by Dinkelbach's iteration~\cite{Dinkelbach}; the proof uses only the termwise maximality and the attainment.)
+
+For $Z=\{z:\operatorname{im}z\subseteq\langle e_3\rangle\}$, a coset $c$ is determined by $\pi(c)$, the common first two rows of its elements. If $\rk\pi(c)=2$, then $n_1(c)=0<n_3(c)$, so $g^*(c)=2$; if $\rk\pi(c)=1$, every element of $c$ has rank at most two, so $n_3(c)=0$ and $g^*(c)=1$. Thus $D^*(x+Z,y+Z)=\rk\pi(x-y)=\delta(x,y)$.
+\end{proof}
+
+If a range-one placement $(U_x)$ with $\dim U_x=n$ satisfies $\dim(U_x\cap U_y)=n-\frac n2d(x,y)$ for a metric $d$ as in Proposition~\ref{prop:cosets}, its ratio is $M_3(d)/M_1(d)\le\lambda^*(Z)$. Two-level placements that are constant on the cosets of one of the eighteen subspaces therefore have ratio at most $\frac{13}6$.
+
+\subsection{Monoid permutation modules}
+
+Let $\Omega$ be a finite set on which the multiplicative monoid of $G$ acts, so that $(xy)\cdot o=x\cdot(y\cdot o)$ and $1\cdot o=o$. Over $\F_2$ let $T_x\colon\F_2^\Omega\to\F_2^\Omega$ be the linear map $e_o\mapsto e_{x\cdot o}$, and consider the range-one \emph{graph placement}
+\[
+ V=\F_2^\Omega\oplus\F_2^\Omega\ \supseteq\ U_x=\{(u,T_xu):u\in\F_2^\Omega\}\ \supseteq\ 0 .
+\]
+Since $U_x\cap U_y\cong\ker(T_x-T_y)$, its squared distances are $d^2(U_x,U_y)=2|\Omega|-2\dim\ker(T_x-T_y)=2\rk(T_x-T_y)$.
+
+\begin{proposition}[monoid modules]\label{prop:monoid}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\rk_{\F_2}(T_x-T_y)=|\Omega|-c(x,y)$, where $c(x,y)$ is the number of connected components of the graph on $\Omega$ with edges $\{x\cdot o,y\cdot o\}$, $o\in\Omega$.
+\item $\rk(T_{gxh}-T_{gyh})=\rk(T_x-T_y)$ for all invertible $g,h$.
+\item For the actions of $G$ on $\F_3^3$ by $v\mapsto xv$, on the $13$ points of $\mathrm{PG}(2,3)$ together with the zero subspace by $\langle v\rangle\mapsto\langle xv\rangle$, and on the $28$ subspaces of $\F_3^3$ by $S\mapsto xS$, the graph placements have ratio
+\[
+ \frac{435321}{242357},\qquad \frac{102753}{59545},\qquad \frac{205533}{130249},
+\]
+respectively; all three lie between $\frac{13}9$ and $\frac{13}6$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Over $\F_2$, $T_x-T_y=T_x+T_y$ maps $e_o$ to $e_{x\cdot o}+e_{y\cdot o}$, so its image is spanned by the edge vectors $e_a+e_b$ of the graph. The edge vectors of a spanning forest are linearly independent (a leaf of the forest occurs in only one of them) and span all edge vectors (sum along the path), and a spanning forest has $|\Omega|-c(x,y)$ edges. (b) $T_{gxh}=T_gT_xT_h$, and $T_g$, $T_h$ are permutation matrices because $g$, $h$ act bijectively. (c) The map $(x,y)\mapsto(gxh,gyh)$ preserves $\rk(x-y)$ and, by (b), $\rk(T_x-T_y)$; its orbits on first coordinates are the rank classes. Hence the sum of $\rk(T_x-T_y)$ over the ordered pairs with $\rk(x-y)=r$ equals $\sum_{r_0=0}^3v_{r_0}\sum_{y:\,\rk(x_{r_0}-y)=r}\rk(T_{x_{r_0}}-T_y)$ with $x_{r_0}=\mathrm{diag}(1^{r_0},0^{3-r_0})$. The script evaluates these sums by union--find, using (a), for all three actions \vt{I.7}.
+\end{proof}
+
+These placements are not split (Corollary~\ref{cor:split}), since their ratios exceed $\frac{13}9$.
+
+\part*{Part II.\quad Pl\"ucker packing on twenty-six ternary projections}
+\addcontentsline{toc}{part}{Part II. Pluecker packing on twenty-six ternary projections}
+
+\section{Binary networks}\label{sec:networks}
+
+\subsection{Networks, demands and prices}
+
+All tensors in Part~II are functions on finite products of binary variables with values in $\F_2$. A \emph{site set} is a finite set $\mathcal V$; a \emph{boundary} assigns to each site a finite set of binary \emph{legs}.
+
+\begin{definition}[networks]\label{def:network}
+A \emph{network} on $\mathcal V$ consists of a \emph{supply array} $s=(s_e)$ of nonnegative integers indexed by the unordered pairs $e$ of distinct sites, and of a \emph{local tensor} $M_v$ at each site. For each pair $e=\{u,v\}$ there are $s_e$ binary \emph{bond variables} seen by $u$ and $v$; each site may also carry finitely many \emph{hidden variables} seen by it alone. The local tensor $M_v$ is a function of the legs, bond variables and hidden variables seen by $v$, and the \emph{value} of the network on a boundary assignment $x$ is
+\[
+ N(x)=\sum_y\prod_{v\in\mathcal V}M_v(x_v,y_v)\in\F_2,
+\]
+where $y$ ranges over all assignments of bond and hidden variables and $x_v,y_v$ are the restrictions to the variables seen by $v$. For a symmetric nonnegative table $\pi$ on pairs, the \emph{price} of the network is $\pi\cdot s=\sum_e\pi_es_e$.
+\end{definition}
+
+We identify the $s_e$ bond variables of a pair with a label in $[0,2^{s_e})$, padding a label range to the next power of two by zero entries where convenient.
+
+\begin{definition}[demands]\label{def:demand}
+A \emph{demand array} $D=(D_e)$ prescribes $D_e$ \emph{demanded bits} on each pair; a demanded bit on $\{u,v\}$ consists of one leg at $u$ and one leg at $v$, and different demanded bits have different legs. The \emph{target} is $T_D=\prod_e\prod_{\text{bits on }e}[x_u=x_v]$. A network \emph{implements} $D$ if its value is $T_D$, and an \emph{$h$-term identity} for $D$ is an equality $T_D=N_1+\dots+N_h$ of networks with the boundary of $D$.
+\end{definition}
+
+For a cut $\mathcal V=I\sqcup J$ write $s(I,J)$ for the sum of $s_e$ over the pairs $e$ crossing the cut, and $D(I,J)$ likewise.
+
+\begin{lemma}[flattening]\label{lem:flat}
+Viewed as a matrix with rows indexed by the legs at $I$ and columns by the legs at $J$, a network has rank at most $2^{s(I,J)}$ over $\F_2$, while $T_D$ has rank exactly $2^{D(I,J)}$. Hence every network implementing $D$ has $s(I,J)\ge D(I,J)$ for every cut.
+\end{lemma}
+
+\begin{proof}
+For a fixed value of the crossing bond variables, summing the remaining variables on each side separately leaves a product of a function of the legs at $I$ and a function of the legs at $J$, a matrix of rank at most one; there are $2^{s(I,J)}$ such values. The matrix of $T_D$ is the Kronecker product of the identity matrix of size $2^{D(I,J)}$ (the crossing equalities) with two nonzero rank-one factors (the equalities on each side).
+\end{proof}
+
+\begin{lemma}[tensor products, local changes and routing]\label{lem:tensor}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $N$ implements $D$ with supply $s$ and $N'$ implements $D'$ with supply $s'$, on disjoint sets of legs, then $N\otimes N'$ implements $D+D'$ with supply $s+s'$.
+\item Composing a local tensor with an invertible affine map of the legs of its own site changes no supply.
+\item A demanded bit on $\{u,v\}$ is implemented by a path $u=p_0,p_1,\dots,p_k=v$ of distinct sites with supply one on each pair $\{p_{i-1},p_i\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Take the union of the variables and multiply the local tensors site by site. (b) is clear. (c) Put one bond variable $y_i$ on $\{p_{i-1},p_i\}$, the local tensors $[x_u=y_1]$ at $u$, $[y_i=y_{i+1}]$ at $p_i$ and $[y_k=x_v]$ at $v$; the only nonzero term of the sum has all $y_i$ equal to $x_u$, and it is nonzero exactly when $x_u=x_v$.
+\end{proof}
+
+\begin{lemma}[index sharing]\label{lem:share}
+Let $N_1,\dots,N_K$ be networks with the same boundary and the same supply array, whose local tensors agree at every site outside a set $W$, and let $\tau$ be a spanning tree on $W$. Then $N_1+\dots+N_K$ is a single network whose supply is the common array plus $\lceil\log_2K\rceil$ on every edge of $\tau$.
+\end{lemma}
+
+\begin{proof}
+Put a label $\sigma_e\in[0,2^{\lceil\log_2K\rceil})$ on each tree edge $e$. At $v\in W$ use the local tensor $[\sigma_e=\sigma\text{ for all }e\ni v,\ \sigma<K]\cdot M^{(\sigma+1)}_v$, where $M^{(i)}_v$ is the local tensor of $N_i$, and keep the common tensors outside $W$. As $\tau$ is connected and spans $W$, the constraints force a common value $\sigma$ of all tree labels, and each $\sigma<K$ contributes the term $N_{\sigma+1}$.
+\end{proof}
+
+Every demanded bit may be complemented at one end: $[x=y]=\epsilon(x,y+1)$ with the \emph{parity tensor} $\epsilon(x,y)=x+y\in\F_2$. By Lemma~\ref{lem:tensor}(b) this costs nothing, so we may work with parity tensors in place of equalities.
+
+\subsection{Pl\"ucker rectangles}
+
+Let $a,b,c,d$ be four sites, with $n$ demanded bits on each of $\{a,b\}$ and $\{c,d\}$. Write $a,b,c,d\in\F_2^n$ also for the corresponding legs and $\epsilon^{(k)}_{uv}=\epsilon(u_k,v_k)$. After complementing one end of every bit the target is the \emph{rectangle tensor} $R_n=\prod_{k=1}^n\epsilon^{(k)}_{ab}\epsilon^{(k)}_{cd}$.
+
+\begin{lemma}[Pl\"ucker relation]\label{lem:plucker}
+For $a,b,c,d\in\F_2$, $(a+b)(c+d)=(a+c)(b+d)+(a+d)(b+c)$. Hence $\epsilon_{ab}\epsilon_{cd}=P+Q$ with $P=\epsilon_{ac}\epsilon_{bd}$ and $Q=\epsilon_{ad}\epsilon_{bc}$, and
+\[
+ R_n=\sum_{T\subseteq[n]}W_T,\qquad W_T=\prod_{k\in T}P^{(k)}\prod_{k\notin T}Q^{(k)} .
+\]
+\end{lemma}
+
+\begin{proof}
+The right side is $ab+ad+bc+cd+ab+ac+bd+cd=ac+ad+bc+bd$, the left side. Expand the product over $k$.
+\end{proof}
+
+\begin{definition}[the two branches]\label{def:groups}
+Let $\mathcal G_n\subseteq2^{[n]}$ consist of the sets $T$ with $2|T|>n$, or with $2|T|=n$ and $1\in T$. Put $\Sigma_1=\sum_{T\in\mathcal G_n}W_T$ and $\Sigma_2=\sum_{T\notin\mathcal G_n}W_T$, so that $R_n=\Sigma_1+\Sigma_2$, and let $r(n)$ be the rank of $\Sigma_1$ across $\{a,c\}\,|\,\{b,d\}$.
+\end{definition}
+
+\begin{lemma}[swap]\label{lem:swap}
+For every $T\subseteq[n]$ exactly one of $T$ and $[n]\setminus T$ lies in $\mathcal G_n$, and exchanging the names $c\leftrightarrow d$ maps $W_T$ to $W_{[n]\setminus T}$, hence $\Sigma_1$ to $\Sigma_2$. In particular $\Sigma_2$ has rank $r(n)$ across $\{a,d\}\,|\,\{b,c\}$.
+\end{lemma}
+
+\begin{proof}
+If $2|T|\ne n$, exactly one of $T$ and its complement has more than $n/2$ elements; if $2|T|=n$, exactly one contains $1$. The exchange maps $P$ to $Q$ and $Q$ to $P$ in every coordinate.
+\end{proof}
+
+\begin{theorem}[rank formula]\label{thm:rankformula}
+For $S\subseteq[n]$ let $A_S=\F_2[x_i:i\in S]/(x_i^2:i\in S)$ and $g_S=\sum_{T\subseteq S,\,T\in\mathcal G_n}x^T$. Then
+\[
+ r(n)=\sum_{\emptyset\ne S\subseteq[n]}2^{\,n-|S|}\dim_{\F_2}(g_SA_S),
+\]
+and the summand depends only on $|S|$ and on whether $1\in S$. In particular $r(1),\dots,r(8)=1,4,8,30,66,256,576,2062$, $r(11)=44528$, $r(13)=377496$ and
+\[
+ r(15)=3{,}572{,}224,\qquad 2^{21}<r(15)\le2^{22}.
+\]
+\end{theorem}
+
+\begin{proof}
+On one coordinate, flatten across $\{a,c\}\,|\,\{b,d\}$ with rows $(a,c)\in\F_2^2$ and columns $(b,d)\in\F_2^2$. Then $P=\eta\eta^{\mathsf T}$ with $\eta(a,c)=a+c$, and $Q$ is the permutation matrix of $(a,c)\mapsto(b,d)=(c+1,a+1)$. Since $Q^{-1}=Q^{\mathsf T}$ and $\eta(c+1,a+1)=\eta(a,c)$, we have $Q\eta=\eta$, so $N=PQ^{-1}=\eta(Q\eta)^{\mathsf T}=\eta\eta^{\mathsf T}$ has rank one and $N^2=\eta(\eta^{\mathsf T}\eta)\eta^{\mathsf T}=0$, because $\eta$ has two nonzero entries. Choose a basis $f_1=\eta$, $f_2$ with $\eta^{\mathsf T}f_2=1$, and $f_3,f_4\in\ker\eta^{\mathsf T}$; then $Nf_2=f_1$ and $N$ kills $f_1,f_3,f_4$.
+
+Multiplying by the invertible matrix $\bigotimes_kQ$, the rank of $\Sigma_1$ equals the rank of $\sum_{T\in\mathcal G_n}\bigotimes_{k\in T}N\otimes\bigotimes_{k\notin T}\mathrm{Id}$. Decompose each factor $\F_2^4$ as the plane $\langle f_1,f_2\rangle$ plus the lines $\langle f_3\rangle,\langle f_4\rangle$, and expand the tensor product: a summand is determined by the set $S$ of positions in the plane and a choice of one of the two lines at every other position, so the summand with plane set $S$ occurs $2^{n-|S|}$ times and is invariant under the operator. On a line position $N$ acts by zero, so only words with $T\subseteq S$ act on that summand. Index its basis by $J\subseteq S$, the positions carrying $f_2$; then $N^{\otimes T}\otimes\mathrm{Id}$ sends $J$ to $J\setminus T$ if $T\subseteq J$ and to zero otherwise. After relabelling $J\mapsto S\setminus J$ this is multiplication by $x^T$ on $A_S$, since $x^Kx^T=x^{K\cup T}$ if $K\cap T=\emptyset$ and $0$ otherwise. Thus the operator acts on the summand as multiplication by $g_S$, whose rank is $\dim(g_SA_S)$; $S=\emptyset$ contributes nothing because $\emptyset\notin\mathcal G_n$. Membership in $\mathcal G_n$ depends only on $|T|$ and $[1\in T]$, which gives the last claim.
+
+The values are exact $\F_2$-eliminations of the matrices of multiplication by $g_S$, one for each size $|S|$ and each value of $[1\in S]$, weighted by the $\binom{n-1}{|S|-1}$ and $\binom{n-1}{|S|}$ sets of each kind. For $n\le3$ they agree with direct elimination of the $4^n\times4^n$ flattenings of $\Sigma_1$ across $\{a,c\}\,|\,\{b,d\}$ and of $\Sigma_2$ across $\{a,d\}\,|\,\{b,c\}$, and the Pl\"ucker expansion is checked pointwise \vt{II.6}. Finally $2^{21}=2097152$ and $2^{22}=4194304$.
+\end{proof}
+
+\begin{proposition}[factorisation]\label{prop:factor}
+Let $\Sigma$ be a tensor on legs $a,b,c,d\in\F_2^n$ at the sites $a,b,c,d$ whose rank across $\{a,c\}\,|\,\{b,d\}$ is $r$, and let $w=\lceil\log_2r\rceil$. Then $\Sigma$ is implemented by a network with supplies $n$ on $\{a,c\}$, $n$ on $\{b,d\}$ and $w$ on $\{a,d\}$, and also by one with supplies $n$ on $\{a,c\}$, $n$ on $\{b,d\}$ and $w$ on $\{b,c\}$.
+\end{proposition}
+
+\begin{proof}
+Write $\Sigma=\sum_{z<r}X_z(a,c)Y_z(b,d)$ and set $X_z=Y_z=0$ for $r\le z<2^w$. For the first network, site $c$ copies $c$ onto the $n$ bond bits $y$ of $\{a,c\}$ by the factor $[y=c]$, site $b$ copies $b$ onto the bond bits $y'$ of $\{b,d\}$, the label $z$ lives on $\{a,d\}$, and the sites $a$ and $d$ carry $X_z(a,y)$ and $Y_z(y',d)$. For the second, site $a$ copies $a$ onto $\{a,c\}$, site $d$ copies $d$ onto $\{b,d\}$, the label lives on $\{b,c\}$, and the sites $c$ and $b$ carry $X_z(y,c)$ and $Y_z(b,y')$. Contracting gives $\sum_zX_z(a,c)Y_z(b,d)=\Sigma$ in both cases.
+\end{proof}
+
+By Lemma~\ref{lem:swap}, $\Sigma_2$ is implemented in the same way with supplies $n$ on $\{a,d\}$, $n$ on $\{b,c\}$ and $w$ on $\{a,c\}$ or on $\{b,d\}$.
+
+\begin{lemma}[merged gadgets]\label{lem:gadget}
+Let $a,b,c,d$ be distinct sites, $n\ge1$, $w=\lceil\log_2r(n)\rceil$, let $H$ be a set of further sites, $W=\{a,b,c,d\}\cup H$, and let $E$ be a demand array on pairs inside $W$. Suppose that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item branch A routes every bit of $E$ along a path of distinct sites of $W$ and has supply array $s^A=n\mathbf 1_{ac}+n\mathbf 1_{bd}+w\mathbf 1_{\ell_A}+(\text{its routes})$ with $\ell_A\in\{ad,bc\}$;
+\item branch B routes every bit of $E$ along a path of distinct sites of $W$ and has supply array $s^B=n\mathbf 1_{ad}+n\mathbf 1_{bc}+w\mathbf 1_{\ell_B}+(\text{its routes})$ with $\ell_B\in\{ac,bd\}$;
+\item $s^A=s^B=:s$, and $\tau$ is a spanning tree on $W$.
+\end{enumerate}
+Then there is a single network implementing the demand $n\mathbf 1_{ab}+n\mathbf 1_{cd}+E$ with supply $s+\mathbf 1_\tau$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:factor}, Lemma~\ref{lem:swap} and Lemma~\ref{lem:tensor}, branch A is a network implementing $\Sigma_1\otimes T_E$ and branch B one implementing $\Sigma_2\otimes T_E$, both with supply array $s$, the same boundary, and all local tensors at sites of $W$. By Lemma~\ref{lem:share} with $K=2$, their sum $(\Sigma_1+\Sigma_2)\otimes T_E=R_n\otimes T_E$ (Lemma~\ref{lem:plucker}) is a single network with supply $s+\mathbf 1_\tau$. Complementing one end of each rectangle bit (Lemma~\ref{lem:tensor}(b)) turns $R_n$ into the equalities of the $2n$ rectangle bits.
+\end{proof}
+
+\subsection{Affine networks and placements}
+
+\begin{definition}[affine networks]\label{def:affine}
+A network is \emph{affine} if every local tensor is the indicator of an affine subspace of the space of variables seen by its site.
+\end{definition}
+
+The value of an affine network at $x$ is the parity of the number of solutions of the global affine system that extend $x$. The solutions form an affine space; its projection $P$ to the boundary is affine and all nonempty fibres have a common dimension $\ell$. Since $T_D$ is the indicator of the linear space $X$ of boundary assignments satisfying all demanded equalities, an affine network implements $D$ if and only if $P=X$ and $\ell=0$.
+
+\begin{theorem}[affine lifting]\label{thm:lifting}
+Let $(V_v)_{v\in\mathcal V}$ be subspaces of $\F_2^L$ of a common dimension $\nu$, and put $\delta(u,v)=\nu-\dim(V_u\cap V_v)$. Every affine network implementing a demand array $D$, with supplies on arbitrary pairs, satisfies $\delta\cdot s\ge\delta\cdot D$.
+\end{theorem}
+
+\begin{proof}
+\emph{Linearisation.} Give each site its own copy $y^{(u)}$, $y^{(v)}$ of every bond bit $y$ on $\{u,v\}$, and let $\varphi_y=y^{(u)}+y^{(v)}$. The unique solution over the zero boundary assignment restricts to a point of every local affine space; translating by it, each local solution set becomes a linear space $\mathrm{Sol}_v$ of assignments of the variables of $v$. Let $\Sigma=\bigoplus_v\mathrm{Sol}_v$ and $\mathcal S=\Sigma\cap\bigcap_y\ker\varphi_y$, the global solutions. The boundary map is injective on $\mathcal S$ with image $X$, so $\dim\mathcal S=p$, the number of demanded bits. Choose a set $\mathcal E$ of $e$ bond bits whose functionals $\varphi_y|_\Sigma$ form a basis of the span of all of them; then $\mathcal S=\Sigma\cap\bigcap_{y\in\mathcal E}\ker\varphi_y$ and $\dim\Sigma=p+e$.
+
+\emph{Lifting.} Let $\Lambda=\bigoplus_v\mathrm{Sol}_v\otimes V_v\subseteq\Sigma\otimes\F_2^L$, so that every variable of site $v$ takes values in $V_v$ on $\Lambda$, and $\dim\Lambda=\nu(p+e)$. For $y\in\mathcal E$ on $\{u,v\}$ the map $\varphi_y\otimes\mathrm{id}$ sends $\Lambda$ into $V_u+V_v$, of dimension $\nu+\delta(u,v)$. Hence the common kernel $\Lambda_{\mathcal E}\subseteq\Lambda$ of these maps has dimension at least $\nu(p+e)-\sum_{y\in\mathcal E}(\nu+\delta(y))=\nu p-\sum_{y\in\mathcal E}\delta(y)$. Every $\varphi_{y'}|_\Sigma$ is a combination of the $\varphi_y|_\Sigma$ with $y\in\mathcal E$, so every $\varphi_{y'}\otimes\mathrm{id}$ vanishes on $\Lambda_{\mathcal E}$, whence $\Lambda_{\mathcal E}\subseteq\mathcal S\otimes\F_2^L$, on which the boundary map is injective. On $\mathcal S$ the two legs of a demanded bit between $u$ and $v$ agree, and on $\Lambda$ they take values in $V_u$ and $V_v$; so on $\Lambda_{\mathcal E}$ their common value lies in $V_u\cap V_v$. The boundary image of $\Lambda_{\mathcal E}$ is determined by these values, so
+\[
+ \nu p-\sum_{y\in\mathcal E}\delta(y)\le\dim\Lambda_{\mathcal E}\le\sum_{\text{demanded bits}}(\nu-\delta)=\nu p-\delta\cdot D .
+\]
+Since $\delta\ge0$, $\delta\cdot s\ge\sum_{y\in\mathcal E}\delta(y)\ge\delta\cdot D$.
+\end{proof}
+
+A \emph{placement} here is a family $(V_v)$ as in Theorem~\ref{thm:lifting}; its metric $\delta$ is additive under direct sums. Two examples matter below. For a side $C\subseteq\mathcal V$, the placement $V_v=\langle e_1\rangle$ for $v\in C$ and $V_v=\langle e_2\rangle$ otherwise has the \emph{cut metric} $\delta_C(u,v)=[\,|\{u,v\}\cap C|=1\,]$. A placement is \emph{two-level} if $\nu$ is even and $\dim(V_u\cap V_v)\in\{\frac\nu2,0\}$ for all $u\ne v$; its metric takes only the values $\frac\nu2$ and $\nu$ on distinct sites.
+
+\section{Twenty-six ternary projections}\label{sec:p26}
+
+\subsection{The instance}
+
+Let $K=\begin{psmallmatrix}1&0&1\\0&1&0\\-1&0&0\end{psmallmatrix}$ over $\F_3$, with $K^{-1}=\begin{psmallmatrix}0&0&-1\\0&1&0\\1&0&1\end{psmallmatrix}$. For a subspace $U\subseteq\F_3^3$ let $U^\perp=\{y:x^{\mathsf T}Ky=0\ \forall x\in U\}$, so $\dim U^\perp=3-\dim U$, and when $U\cap U^\perp=0$ let $A_U$ be the projection onto $U$ along $U^\perp$. For a point $U=\langle x\rangle$ this is $A_U=xx^{\mathsf T}K/(x^{\mathsf T}Kx)$ with $x^{\mathsf T}Kx=x_1^2+x_2^2$; for a plane $U=\{y:a^{\mathsf T}y=0\}$ one has $U^\perp=\langle K^{-1}a\rangle$ and $A_U=I-K^{-1}aa^{\mathsf T}/(a^{\mathsf T}K^{-1}a)$ with $a^{\mathsf T}K^{-1}a=a_2^2+a_3^2$; finally $A_0=0$ and $A_{\F_3^3}=I$. Since $-1$ is not a square in $\F_3$, these projections exist for all $28$ subspaces except the point $\langle e_3\rangle$ and the plane $x_1=0$. The $26$ \emph{sites} occupy slots:
+\begin{itemize}[leftmargin=*]
+\item $0$--$11$: the points with representatives $(0,1,z)$, $z=0,1,2$, then $(1,y,z)$ in lexicographic order;
+\item $12$--$23$: the planes whose normals are these twelve triples reversed, in the same order;
+\item $24$: the zero subspace; $25$: the whole space.
+\end{itemize}
+The first three points and the first three planes are \emph{near}, the other eighteen \emph{far}; the \emph{middle coordinate} of a point or plane is the middle entry of its representative or normal. For instance slot $3$ is the point $(1,0,0)$, slot $5$ the point $(1,0,2)$, slot $16$ the plane $x_1+x_3=0$ and slot $18$ the plane $x_2+x_3=0$.
+
+\begin{lemma}[projection ranks]\label{lem:projrank}
+For two sites $U,V$, $\rk(A_U-A_V)=\dim U+\dim V-2\dim(U\cap V)$.
+\end{lemma}
+
+\begin{proof}
+If $A_Uy=A_Vy=z$, then $z\in U\cap V$ and $y-z\in U^\perp\cap V^\perp$; conversely $U\cap V$ and $U^\perp\cap V^\perp$ lie in $\ker(A_U-A_V)$. Since $(U\cap V)\cap(U^\perp\cap V^\perp)\subseteq U\cap U^\perp=0$ and $U^\perp\cap V^\perp=(U+V)^\perp$ has dimension $3-\dim(U+V)$, the kernel has dimension $\dim(U\cap V)+3-\dim(U+V)$.
+\end{proof}
+
+The \emph{price} of a pair $e=\{U,V\}$ is $\pr(e)=\sqrt{\rk(A_U-A_V)}$, and the price of an array $s$ is $\pr(s)=\sum_e\pr(e)s_e$. Since rank is subadditive, $\rk$ satisfies the triangle inequality on the sites. Define the integer table $\theta$ on pairs by Table~\ref{tab:p26}, let $\theta'$ be $\theta$ increased by one on the nine pairs
+\[
+ \{3,24\},\ \{15,25\},\ \{3,15\},\ \{4,24\},\ \{7,24\},\ \{13,25\},\ \{5,24\},\ \{1,24\},\ \{3,18\},
+\]
+and put $S'=\max(\theta',0)$ (the \emph{supply}) and $D'=\max(-\theta',0)$ (the \emph{demand}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+\multicolumn{2}{@{}l}{same layer (point--point or plane--plane)} & \multicolumn{2}{l@{}}{point--plane}\\
+\midrule
+both near & $36$ & incident, one near & $62$\\
+one near, one far & $-3$ & incident, both far & $70$\\
+both far, equal middle coordinate & $15$ & not incident, both near & $-10$\\
+both far, different middle coordinate & $11$ & not incident, one near & $-29$\\
+ & & not incident, both far & $-32$\\
+\midrule
+\multicolumn{4}{@{}l}{zero--point and whole--plane: $32$ near, $25$ far;\qquad zero--plane and whole--point: $13$ near, $-4$ far;}\\
+\multicolumn{4}{@{}l}{zero--whole: $-6$}\\
+\bottomrule
+\end{tabular}
+\caption{The signed table $\theta$ on the $325$ pairs of sites (a near point and a near plane are never incident).}
+\label{tab:p26}
+\end{table}
+
+For a side $C$ of the sites let $\delta_C$ be the indicator of the pairs crossing $C$; a side is \emph{nontrivial} if $\emptyset\ne C\ne\{0,\dots,25\}$.
+
+\begin{proposition}[the instance]\label{prop:p26cut}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Among the $325$ pairs, $69$, $156$ and $100$ have rank $1$, $2$ and $3$. The entries of $\theta$ of rank $1,2,3$ sum to $3648$, $924$ and $-2868$; its positive entries sum to $4806$ and its negative ones to $-3102$, and no entry vanishes.
+\item $\theta\cdot\delta_C\ge0$ for every side $C$, with equality for exactly $431$ nontrivial cuts \textup{(}a cut and its complement counted once\textup{)}, and $\theta'\cdot\delta_C=S'(C)-D'(C)\ge1$ for every nontrivial side $C$.
+\item $S'$ carries $4815$ bits on $153$ pairs \textup{(}$3657$ bits on the $69$ rank-one pairs and $1158$ bits on $84$ rank-two pairs\textup{)}, and $D'$ carries $3102$ bits on the other $172$ pairs \textup{(}$2868$ bits on the $100$ rank-three pairs and $234$ bits on $72$ rank-two pairs\textup{)}. Thus $\pr(S')=3657+1158\sqrt2$, $\pr(D')=2868\sqrt3+234\sqrt2$, and
+\[
+ 3<\pr(D')-\pr(S')=2868\sqrt3-924\sqrt2-3657<4 .
+\]
+\item The $108$ maps $g\colon(x,y,z)\mapsto(x,\,g_{21}x+g_{22}y,\,g_{31}x+g_{32}y+g_{33}z)$ with $g_{22},g_{33}\ne0$ form a group $\mathcal H$ that permutes the sites \textup{(}$\langle p\rangle\mapsto\langle gp\rangle$, $U\mapsto gU$, slots $24,25$ fixed\textup{)} and preserves ranks, $\theta$, $\Gamma=\supp S'$ and $D'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) and (c) are direct computations from the definitions and Lemma~\ref{lem:projrank} \vt{II.1}; the signs of the elements $2868\sqrt3-924\sqrt2-3657-c$ ($c=3,4$) of $\Z[\sqrt2,\sqrt3]$ are decided exactly by comparing squares.
+
+(d) Each $g$ fixes $\langle e_3\rangle$ and the plane $x_1=0$, so it permutes the remaining $12$ points and $12$ planes; it preserves dimensions and intersections, hence ranks by Lemma~\ref{lem:projrank}. The script builds the $108$ permutations, checks that they are distinct and closed under inverses, and checks the invariance of $\theta$, $\Gamma$ and $D'$ pair by pair \vt{II.1}.
+
+(b) Every cut has a side $C$ avoiding slot $24$, determined by a set $P$ of point slots, a set $Q$ of plane slots and whether $25\in C$. As $\mathcal H$ fixes slots $24$ and $25$ and preserves $\theta$ and $\theta'$, the value $\theta\cdot\delta_C$ is constant on $\mathcal H$-orbits of sides. The point sets fall into $120$ orbits under $\mathcal H$; for one representative $P$ of each orbit, both choices for slot $25$ and all $4096$ sets $Q$, the script evaluates $\theta\cdot\delta_C$ and $\theta'\cdot\delta_C$, using that $\theta\cdot\delta_C=\sum_{u\in C}\deg_\theta(u)-2\sum_{\{u,v\}\subseteq C}\theta_{uv}$. Weighting the number of zeros by the orbit sizes gives $431$ tight nontrivial cuts for $\theta$; the minimum of $\theta'\cdot\delta_C$ over nontrivial sides is $1$ \vt{II.2}.
+\end{proof}
+
+By (c), every pair carries either supply or demand, never both. We call a network \emph{admissible} if its supply array is supported on $\Gamma=\supp S'$; admissible pairs have rank one or two, so admissible prices are $1$ or $\sqrt2$. Without this restriction, routing every demanded bit directly would implement $D'$ at price $\pr(D')$, and the question below would be empty. By (b) and Lemma~\ref{lem:flat}, no cut argument separates $S'$ from $D'$: the supply $S'$, which is admissible and cheaper than $\pr(D')$, satisfies every cut constraint of $D'$ with slack at least one.
+
+\subsection{Shortest paths}
+
+\begin{lemma}[shortest paths]\label{lem:sp}
+In the graph $(\{0,\dots,25\},\Gamma)$ with edge lengths $\pr$, every admissible pair is its own shortest path, every rank-three demand pair has distance $1+\sqrt2$, and every rank-two demand pair has distance $2$. Consequently the cheapest network that routes every demanded bit of $D'$ along an admissible path has price
+\[
+ \SP(D')=2868(1+\sqrt2)+234\cdot2=3336+2868\sqrt2,
+\]
+and it uses $6204=2\cdot3102$ bits, $3336$ on rank-one and $2868$ on rank-two pairs.
+\end{lemma}
+
+\begin{proof}
+A path of admissible pairs whose ranks are $r_1,\dots,r_k\in\{1,2\}$ joins two sites whose rank is at most $r_1+\dots+r_k$, by the triangle inequality, and it has length $\sum_i\sqrt{r_i}$. An admissible pair of rank two cannot be joined by a path of length below $\sqrt2$ other than itself, since every other path has at least two edges. A demand pair is not admissible, so its paths have at least two edges. For a rank-three demand pair, a path with two edges has ranks $\{1,2\}$ or $\{2,2\}$ and length $1+\sqrt2$ or $2\sqrt2$, and a longer path has length at least $3>1+\sqrt2$; for a rank-two demand pair every path has length at least $2$. The script finds, for every demand pair, a two-edge admissible path attaining these bounds, and confirms the distances by an exact Dijkstra computation in $\Z[\sqrt2]$ \vt{II.3}.
+\end{proof}
+
+Routing is affine, so the minimum price of admissible affine networks implementing $D'$ is at most $\SP(D')$. The numerical ladder is
+\begin{multline*}
+ \pr(S')\approx5294.66\ <\ \pr(D')\approx5298.45\ <\ 6204\ <\ 5046+1158\sqrt2\approx6683.66\\
+ <\ 3586+2668\sqrt2\approx7359.12\ <\ \SP(D')\approx7391.96,
+\end{multline*}
+each inequality being checked exactly \vt{II.3}.
+
+\subsection{What two-level and cut certificates can prove}
+
+Theorem~\ref{thm:lifting} turns a placement $(V_v)$ with metric $\delta$ and a scale $c>0$ with $c\,\delta_e\le\pr(e)$ for all $e\in\Gamma$ into the lower bound $\pr(s)\ge c\,\delta\cdot s\ge c\,\delta\cdot D'$ for every admissible affine network implementing $D'$. Let $\mathcal T$ be the set of tables $\tau$ on pairs for which some $t\ge0$ satisfies $t\le\tau_e\le2t$ for every pair (\emph{two-level tables}), and $\mathcal C$ the set of nonnegative combinations of cut metrics. A positive multiple of the metric of a two-level placement lies in $\mathcal T$, a direct sum of placements has the sum of their metrics, and $\mathcal T$ is closed under sums.
+
+\begin{lemma}[certificate ceilings]\label{lem:ceil}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\tau\in\mathcal T$ with parameter $t$ satisfies $\tau_e\le\pr(e)$ on $\Gamma$, then $\tau\cdot D'\le6204\,t\le6204$, with equality for $\tau=\mathbf 1+\mathbf 1_{\Gamma^c}$.
+\item If $\pi=\tau+\mu$ with $\tau\in\mathcal T$ \textup{(}parameter $t$\textup{)} and $\mu\in\mathcal C$ satisfies $\pi_e\le\pr(e)$ on $\Gamma$, then $\pi\cdot D'\le\pr(S')+1389\,t\le5046+1158\sqrt2$.
+\item The cut constraints $s(C)\ge D'(C)$ of Lemma~\ref{lem:flat}, which hold for every network implementing $D'$, affine or not, are all satisfied by the admissible array $S'$ of price $\pr(S')$; so no lower bound derived from them alone exceeds $\pr(S')$.
+\end{enumerate}
+In particular, no lower bound on the price of admissible affine networks implementing $D'$ that is obtained from Theorem~\ref{thm:lifting} with a direct sum of two-level placements and cut placements exceeds $5046+1158\sqrt2<3586+2668\sqrt2$.
+\end{lemma}
+
+\begin{proof}
+(a) $\Gamma$ contains rank-one pairs, on which $t\le\tau_e\le1$; so $t\le1$, and $\tau\cdot D'\le2t\,|D'|=6204\,t$. The table $\mathbf 1+\mathbf 1_{\Gamma^c}$ is $1$ on $\Gamma$ and $2$ on all demand pairs.
+
+(b) By Proposition~\ref{prop:p26cut}(b), $\mu\cdot D'\le\mu\cdot S'$ for every $\mu\in\mathcal C$. On $\Gamma$, $\mu_e\le\pr(e)-\tau_e\le\pr(e)-t$, so $\mu\cdot S'\le\pr(S')-t|S'|=\pr(S')-4815\,t$. With $\tau\cdot D'\le6204\,t$ this gives $\pi\cdot D'\le\pr(S')+1389\,t$, and $t\le1$ as in (a). Finally $\pr(S')+1389=5046+1158\sqrt2$.
+
+(c) is Proposition~\ref{prop:p26cut}(b). The last statement combines (b) with the remark preceding the lemma.
+\end{proof}
+
+The table $\mathbf 1+\mathbf 1_{\Gamma^c}$ would be a certificate if there were a two-level placement over $\F_2$ whose distances are $\frac\nu2$ on $\Gamma$ and $\nu$ on all other pairs; it would show that every admissible affine network implementing $D'$ has price at least $6204$. We do not know whether such a placement exists. The minimum price of admissible affine networks is therefore not determined here; it is at most $\SP(D')$, and the certificates of Lemma~\ref{lem:ceil} cannot decide whether it exceeds the price of the network of Theorem~\ref{thm:network}.
+
+\section{Pl\"ucker rectangles on the projections}\label{sec:rectangles}
+
+A \emph{rectangle} is a pair of disjoint demand pairs $\{a,b\}$, $\{c,d\}$ whose four cross pairs $\{a,c\}$, $\{b,d\}$, $\{a,d\}$, $\{b,c\}$ are admissible; its two \emph{matchings} are $\{ac,bd\}$ and $\{ad,bc\}$. By Lemma~\ref{lem:plucker}, a rectangle carrying $n$ bits on each demand pair can be expanded into words supported on its cross pairs.
+
+\begin{proposition}[census]\label{prop:census}
+There are exactly $306$ rectangles. In $252$ of them both demand pairs have rank three, and then one matching consists of two rank-one pairs and the other of two rank-two pairs. In the other $54$ both demand pairs have rank two and all four cross pairs have rank one. The rectangles form $9$ orbits under $\mathcal H$.
+\end{proposition}
+
+\begin{proof}
+Enumeration of the $\binom{172}2$ pairs of demand pairs \vt{II.4}.
+\end{proof}
+
+\begin{lemma}[isolated rectangles save nothing]\label{lem:isolated}
+Let a single network on the sites $a,b,c,d$ of a rectangle be supported on its four cross pairs and implement $n$ bits on $\{a,b\}$ and $n$ bits on $\{c,d\}$. Then its price is at least the shortest-path price of these $2n$ bits: $2n(1+\sqrt2)$ for a rectangle of rank three, $4n$ for one of rank two.
+\end{lemma}
+
+\begin{proof}
+The cut $\{a,c\}\,|\,\{b,d\}$ is crossed by $2n$ demanded bits and, among the cross pairs, only by $\{a,d\}$ and $\{b,c\}$; by Lemma~\ref{lem:flat}, $s_{ad}+s_{bc}\ge2n$. Likewise the cut $\{a,d\}\,|\,\{b,c\}$ gives $s_{ac}+s_{bd}\ge2n$. Hence the price is at least $2n$ times the sum of the minimum prices on the two matchings. By Proposition~\ref{prop:census} this sum is $1+\sqrt2$ for rectangles of rank three and $1+1$ for rectangles of rank two, which by Lemma~\ref{lem:sp} is the shortest-path price of one bit of each demand pair \vt{II.4}.
+\end{proof}
+
+Consequently, tensor products of networks each supported on the cross pairs of one rectangle, together with shortest-path routes for the other bits, never beat $\SP(D')$; savings require sites outside the rectangle. Without merging, by contrast, rectangles are very effective.
+
+\begin{proposition}[the unmerged expansion]\label{prop:unmerged}
+There is a family of $1464$ rectangles \textup{(}of $82$ distinct types, listed with multiplicities in Appendix~\ref{app:data}\textup{)} which, with one bit on each of its demand pairs, fits inside $D'$. Expanding each of them by Lemma~\ref{lem:plucker} and routing all other bits along shortest paths gives a $2^{1464}$-term identity $T_{D'}=\sum_iN_i$ of admissible networks, each of price at most
+\[
+ 408+2868\sqrt2\ \approx4463.96\ <\ \pr(S')\ <\ \pr(D').
+\]
+\end{proposition}
+
+\begin{proof}
+For one bit on each demand pair, the two words are $P=\epsilon_{ac}\epsilon_{bd}$ and $Q=\epsilon_{ad}\epsilon_{bc}$, implemented by one bit on each pair of the corresponding matching. For a rectangle of rank three they cost $2$ and $2\sqrt2$, against $2+2\sqrt2$ for shortest paths; for a rectangle of rank two both cost $2$, against $4$. So every choice saves at least $2$ per rectangle, and exactly $2$ for the costlier branch. The script checks that the family fits inside $D'$ and that the term choosing the costlier branch everywhere costs $\SP(D')-2\cdot1464=408+2868\sqrt2$ \vt{II.5}. Distributivity and Lemma~\ref{lem:tensor} give the identity.
+\end{proof}
+
+The terms of this identity are cheaper than $\pr(D')$, but merging them into one network by Lemma~\ref{lem:share} would cost $1464$ bits on every edge of a spanning tree. The difficulty is entirely in the merging; the gadgets below merge two branches at a time and pay for one tree.
+
+\section{A single network below shortest paths}\label{sec:network}
+
+\subsection{One gadget}
+
+Take the rectangle $a=3$, $b=16$, $c=5$, $d=18$ (both demand pairs of rank three; the matching $\{ad,bc\}$ is of rank one and $\{ac,bd\}$ of rank two), the helpers $10$ (the point $(1,2,1)$) and $22$ (the plane $x_1+2x_2+x_3=0$), $n=15$ and $w=22$. Branch A carries $\Sigma_1$ with $15$ bits on $\{3,5\}$ and $\{16,18\}$ and its label on $\{3,18\}$; branch B carries $\Sigma_2$ with $15$ bits on $\{3,18\}$ and $\{5,16\}$ and its label on $\{3,5\}$. Both branches route the same extra demand of $19$ bits as follows.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+extra demand & branch A routes & branch B routes\\
+\midrule
+$\{3,16\}$: $11$ bits & $3$--$5$--$16$ & $3$--$18$--$16$\\
+$\{3,22\}$: $4$ bits & $3$--$18$--$10$--$22$ & $3$--$5$--$10$--$22$\\
+$\{10,16\}$: $4$ bits & $10$--$5$--$16$ & $10$--$18$--$16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both branches then have the supply array
+\[
+ \{3,5\}{:}\,26,\quad\{3,18\}{:}\,26,\quad\{5,10\}{:}\,4,\quad\{5,16\}{:}\,15,\quad\{10,18\}{:}\,4,\quad\{10,22\}{:}\,4,\quad\{16,18\}{:}\,15 ,
+\]
+with $\{3,5\}$, $\{5,10\}$, $\{16,18\}$ of rank two and the others of rank one; for instance, in branch A the pair $\{3,5\}$ carries $15$ rectangle bits and $11$ routed bits, and in branch B it carries the $22$ label bits and $4$ routed bits. The price is $49+45\sqrt2$. With the rank-one spanning tree with edges $\{3,18\}$, $\{10,18\}$, $\{10,22\}$, $\{5,22\}$, $\{5,16\}$, Lemma~\ref{lem:gadget} gives one network of price $54+45\sqrt2$ implementing $26$ bits on $\{3,16\}$, $15$ on $\{5,18\}$, $4$ on $\{3,22\}$ and $4$ on $\{10,16\}$: $49$ bits of rank three, whose shortest-path price is $49+49\sqrt2$. The gadget saves $4\sqrt2-5\approx0.657$ \vt{II.7}. It is the base gadget G11 of Appendix~\ref{app:data}; the network of Theorem~\ref{thm:network} uses its image under the element $(2,2,1,2,2)$ of $\mathcal H$.
+
+The saving comes from the rectangle: each branch implements its $2n=30$ rectangle bits with $2n+w=52$ bond bits, where shortest paths would use $4n=60$; balancing the two branches by the extra routes and paying $5$ for the tree leaves $4\sqrt2-5$. With $w=\lceil\log_2r(n)\rceil$, the margin $2n-w$ is $4$ at $n=8$, $6$ at $n=11$ and $8$ at $n=15$ (Theorem~\ref{thm:rankformula}).
+
+\subsection{The network}
+
+\begin{theorem}[Theorem~\ref{main:3}]\label{thm:network}
+There is a single admissible network implementing $T_{D'}$ with price
+\[
+ 3586+2668\sqrt2\approx7359.12 ,
+\]
+consisting of $3586$ rank-one and $2668$ rank-two bond bits. It is built from $50$ merged gadgets with $n=15$ \textup{(}$r(15)=3{,}572{,}224$, $w=22$\textup{)} and shortest-path routes, and it beats shortest-path routing by
+\[
+ \SP(D')-\big(3586+2668\sqrt2\big)=200\sqrt2-250\in(32.84,\,32.85).
+\]
+\end{theorem}
+
+\begin{proof}
+Appendix~\ref{app:data} lists $25$ base gadgets and, for each, the elements of $\mathcal H$ by which it is placed, $50$ placed gadgets in all. For every placed gadget the script checks: its six sites are distinct; its rectangle consists of two demand pairs with four admissible cross pairs; the label pairs lie in the correct matchings; every route is a simple path of admissible pairs inside the six sites joining the ends of a demand pair; both branches serve the same extra demand; both branches use exactly the same supply array; and the tree has five admissible edges spanning the six sites. By Lemma~\ref{lem:gadget} with $n=15$ and $w=22$ (Theorem~\ref{thm:rankformula}), each placed gadget is a single admissible network implementing $49$ demanded bits, and the script checks that its price is the shortest-path price of these bits minus $4\sqrt2-5$ \vt{II.7}. Twenty gadgets serve $49$ bits of rank three at price $54+45\sqrt2$; thirty serve $46$ bits of rank three and $3$ of rank two at price $57+42\sqrt2$.
+
+Summed over the $50$ gadgets, the demand served on each pair is at most $D'$; in total the gadgets serve $2360$ bits of rank three and $90$ of rank two. Route the remaining $508$ bits of rank three and $144$ bits of rank two along shortest paths (Lemma~\ref{lem:sp}). The demanded bits are distinct legs, so by Lemma~\ref{lem:tensor} the tensor product of the $50$ gadgets and the routes is a single admissible network implementing $T_{D'}$, of price
+\[
+ 20(54+45\sqrt2)+30(57+42\sqrt2)+508(1+\sqrt2)+144\cdot2=3586+2668\sqrt2=\SP(D')-50(4\sqrt2-5).
+\]
+Finally $200\sqrt2-250>32.84$ because $200^2\cdot2=80000>282.84^2$, and $200\sqrt2-250<32.85$ because $80000<282.85^2$ \vt{II.7}.
+\end{proof}
+
+\begin{remark}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Each gadget uses one bond bit more than the shortest-path routing of its demand, so the network carries $6204+50=6254$ bond bits; it is cheaper because it trades rank-two bits for rank-one bits.
+\item The branches $\Sigma_1$ and $\Sigma_2$ are not affine tensors: the flattening of the indicator of an affine subspace has as its nonzero rows the indicators of the cosets of one subspace, so its rank is a power of two, while $r(15)=2^9\cdot6977$. Whether some admissible affine network matches the price of Theorem~\ref{thm:network} is open; by Lemma~\ref{lem:ceil}, two-level and cut certificates cannot decide it.
+\item Taking $B$ disjoint copies implements $B$ copies of $D'$ at price $B(3586+2668\sqrt2)$, so the saving of $200\sqrt2-250$ per copy persists under disjoint repetition.
+\end{enumerate}
+\end{remark}
+
+\part*{Part III.\quad Indirect addressing and permutation equality}
+\addcontentsline{toc}{part}{Part III. Indirect addressing and permutation equality}
+
+\section{Setting}\label{sec:setting3}
+
+\subsection{Block lookups and permutation equality}
+
+\emph{Regime I.} Fix $d\ge3$ and put $D=2^d$, $b=d$, $\beta=\lceil\log_2d\rceil$, $B=2^\beta$ (so $d\le B\le2d-1$) and $k=\lfloor D/(2d)\rfloor\ge1$. The inputs are data $X\in\{0,1\}^D$ indexed by $\Z_D$, addresses $A=(a_1,\dots,a_k)\in\Z_D^k$ given by $d$ bits each, and targets $Y=(Y_1,\dots,Y_k)$ with $Y_j\in\{0,1\}^b$. With indices modulo $D$, the \emph{block lookup} and its predicate are
+\[
+ \BL_d(X,A)=\big(X_{a_j+t}\big)_{j\in[k],\,0\le t<b}\in\{0,1\}^{kb},\qquad \PE_d(X,Y,A)=\big[\,Y=\BL_d(X,A)\,\big].
+\]
+
+\emph{Regime II.} Put $D=2^d$. The inputs are $X,Y\in\{0,1\}^D$ and $a=(a_0,\dots,a_{D-1})\in\Z_D^D$ with $d$ bits per address, so the input length is $N=D(d+2)$, and
+\[
+ \PE^{\rm II}_d(X,Y,a)=\textstyle\bigwedge_{i\in\Z_D}\big[\,Y_i=X_{a_i}\,\big].
+\]
+\emph{Permutation equality} is the restriction to address tuples that are permutations $\pi$ of $\Z_D$. For uniform $\pi$ the control entropy is $\log_2D!=Dd-O(D)$.
+
+\begin{lemma}[bit accounting]\label{lem:accounting}
+In Regime~I the input length $N=D+2kd$ satisfies $D-2d<2kd\le D$, $2D-2d<N\le2D$ and $N<4kb+4d$; under uniform $A$ the control entropy is $kd\in(\frac D2-d,\frac D2]$. Moreover $kB\le D$, $\beta+b\le2B$ and $(B-1)+b\le2B-1$.
+\end{lemma}
+
+\begin{proof}
+$k=\lfloor D/(2d)\rfloor$ gives $D/(2d)-1<k\le D/(2d)$, whence the first three claims, using $b=d$. Further $kB\le k\cdot2d\le D$ and $b=d\le B$. The script checks these relations for $3\le d<200$ \vt{P}.
+\end{proof}
+
+\subsection{Models}
+
+A \emph{$B_2$ circuit} has fan-in two gates computing arbitrary binary Boolean functions and unbounded fan-out; its size $s$ is the number of gates. A circuit with inputs $(X,A)$ is \emph{switching} if for every fixed value of $A$ every node computes, as a function of $X$, a constant, a literal $x_i$ or a negated literal $\bar x_i$. A \emph{comparator network} on $n$ wires is a sequence of compare--exchange operations on pairs of wires; we write $C(n)$ for the number of comparators of a fixed comparator network that sorts $n$ keys. Batcher's odd--even merge sort~\cite{Batcher} gives, for $n=2^p$,
+\begin{equation}\label{eq:batcher}
+ C(2^p)=S(p)=(p^2-p+4)2^{p-2}-1,
+\end{equation}
+since $S(1)=1$ and $S(p)=2S(p-1)+(p-1)2^{p-1}+1$, the last two terms counting the odd--even merge of two sorted halves; and the Ajtai--Koml\'os--Szemer\'edi network~\cite{AKS} gives $C(n)=O(n\log n)$.
+
+\section{Circuits, a switching bound and the span theorem}\label{sec:circuits3}
+
+\subsection{Sort and scan}
+
+A multiplexer $s\,?\,p:q=(s\wedge p)\vee(q\wedge\bar s)$ costs three gates.
+
+\begin{theorem}[sort and scan]\label{thm:sortscan}
+Let $C(n)$ be the size of a comparator network sorting $n$ keys.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Put $w=2B$, $\kappa=d-\beta+2$, $n_{\rm rec}=D/B+k$ and $n_2=2^{\lceil\log_2n_{\rm rec}\rceil}$. Then $\PE_d$ has a $B_2$ circuit with exactly
+\[
+ G(d)=2+C(n_2)\,(7\kappa+4w-2)+n_2\,(3w\beta+2b+3w)+(n_2-1)
+\]
+gates. With Batcher's network $G(d)=O(N\log^2N)$, and with the Ajtai--Koml\'os--Szemer\'edi network $G(d)=O(N\log N)$.
+\item $\PE^{\rm II}_d$ \textup{(}for arbitrary address tuples\textup{)} has a $B_2$ circuit with exactly
+\[
+ G_{\rm II}(d)=2+C(2D)\,(7d+9)+12D-1
+\]
+gates, which is $O(N\log^2N)$ with Batcher's network and $O(N\log N)$ with the Ajtai--Koml\'os--Szemer\'edi network.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) \emph{Records.} A record consists of $\kappa$ key bits and $w$ payload bits; keys are compared lexicographically by (dummy flag, block index, $\tau$), the dummy flag being most significant and $\tau$ least significant. For each $c\in\{0,\dots,D/B-1\}$ there is a \emph{data record} with key $(0,c,0)$, where $c$ has $d-\beta$ bits, and payload $(X_{cB},X_{cB+1},\dots,X_{cB+2B-1})$ (indices mod $D$). For each $j\in[k]$ there is a \emph{request} with key $(0,\lfloor a_j/B\rfloor,1)$, whose block bits are the top $d-\beta$ bits of $a_j$, and payload $(\mathrm{off}_j,Y_j,0,\dots,0)$, where $\mathrm{off}_j=a_j\bmod B$ has $\beta$ bits; this fits because $\beta+b\le2B$. \emph{Dummies} pad the list to $n_2$ records, with key $(1,1\cdots1,0)$ and zero payload. The constants $0=x_0\oplus x_0$ and $1=\overline{x_0\oplus x_0}$ cost two gates.
+
+\emph{Comparator.} Let $u,v$ be records with key bits $u_0,\dots,u_{\kappa-1}$, least significant first. Put $g_0=u_0\wedge\bar v_0$, and for $1\le i<\kappa$ put $e_i=u_i\oplus v_i$ and $g_i=e_i\,?\,u_i:g_{i-1}$. By induction $g_i=[u_{\le i}>v_{\le i}]$: if $u_i\ne v_i$ bit $i$ decides, otherwise the lower bits do. So $g=g_{\kappa-1}$ costs $1+4(\kappa-1)$ gates. The exchange computes, for each of the $L=\kappa+w$ record bits, $\delta_i=g\wedge e_i$, $u_i\leftarrow u_i\oplus\delta_i$, $v_i\leftarrow v_i\oplus\delta_i$, reusing $e_i$ for $1\le i<\kappa$ and computing a fresh $e_i$ otherwise: $4L-(\kappa-1)$ gates. In total $7\kappa+4w-2$ gates, and the two records are exchanged exactly when $g=1$.
+
+\emph{Sort.} Apply the comparator network to the $n_2$ records; afterwards the keys are nondecreasing.
+
+\emph{Scan.} Keep a register $R\in\{0,1\}^w$, initially $0$. At each sorted position, with record $(\tau,\text{payload})$: let $\mathrm{off}$ be the first $\beta$ payload bits and compute $\mathrm{cur}=R\gg\mathrm{off}$, i.e.\ $\mathrm{cur}_i=R_{i+\mathrm{off}}$ if $i+\mathrm{off}<w$ and $0$ otherwise, by $\beta$ layers of $w$ multiplexers ($3w\beta$ gates); compute the bit $\mathrm{ok}$, which is $1$ exactly when $\mathrm{cur}_0,\dots,\mathrm{cur}_{b-1}$ equal the next $b$ payload bits, with $b$ equivalences and $b-1$ conjunctions; and $\mathrm{chk}=\bar\tau\vee\mathrm{ok}$ (one gate); and update $R\leftarrow\tau\,?\,R:\text{payload}$ ($3w$ gates). The output is the conjunction of all $\mathrm{chk}$ values ($n_2-1$ gates). Adding up gives $G(d)$.
+
+\emph{Correctness.} Fix a request $j$ with block $c=\lfloor a_j/B\rfloor$. Its key $(0,c,1)$ exceeds the key $(0,c,0)$ of data record $c$, every other data record has key $(0,c',0)$ outside the interval $[(0,c,0),(0,c,1)]$, and dummies are larger than all other records. So after sorting, data record $c$ precedes request $j$ and only requests lie between them; requests leave $R$ unchanged. At request $j$ therefore $R=(X_{cB},\dots,X_{cB+2B-1})$ and $\mathrm{cur}_t=X_{cB+\mathrm{off}_j+t}=X_{a_j+t}$ for $t<b$, the index $\mathrm{off}_j+t\le(B-1)+(b-1)\le2B-1$ being in range (Lemma~\ref{lem:accounting}). So $\mathrm{chk}=[Y_j=(X_{a_j+t})_{t<b}]$ at requests, and $\mathrm{chk}=1$ at data records and dummies, where $\tau=0$.
+
+\emph{Size.} $n_2<2n_{\rm rec}\le2(D/d+D/(2d))=3D/d$, $\kappa\le d+2$ and $w\le4d-2$, so a comparator costs at most $23d+4$ gates and the scan costs $n_2(3w\beta+2b+3w)=O(D\log d)$. The Ajtai--Koml\'os--Szemer\'edi network gives $C(n_2)=O(n_2\log n_2)=O(D)$, hence $G(d)=O(Dd)=O(N\log N)$ as $D\le N$ and $d\le\log_2N$. For Batcher's network, \eqref{eq:batcher} gives $C(n_2)\le(p^2+4)n_2/4$ with $p=\log_2n_2<d$, so $C(n_2)=O(Dd)$ and $G(d)=O(Dd^2)=O(N\log^2N)$.
+
+(b) For each position $i\in\Z_D$ take a data record with key $(i,0)$ and payload $X_i$, and for each $i$ a request with key $(a_i,1)$ and payload $Y_i$, the position being the most significant part of the key. Sort the $2D$ records with comparators of cost $7(d+1)+4-2=7d+9$, scan with a one-bit register ($\mathrm{chk}=\bar\tau\vee[R=\text{payload}]$ and $R\leftarrow\tau\,?\,R:\text{payload}$, five gates per position), and take the conjunction of the $2D$ checks; with the two constants this gives $G_{\rm II}(d)$. Correctness is the argument of (a) with blocks of size one: each position has exactly one data record, which precedes all requests addressing it. With $N=D(d+2)$ the size bounds follow as in (a).
+
+The script builds these circuits gate by gate and compares them with the definitions: for $d=3$ on all $2^{14}$ inputs of $\PE_3$, for $d=4,5,6$ on $10240$, $15300$ and $9600$ inputs, and for $\PE^{\rm II}_d$ on all $2^{16}$ inputs at $d=2$ and $15000$ inputs at $d=3$; the built sizes equal $G(d)$ and $G_{\rm II}(d)$. It also checks that the Batcher networks sort all $0$--$1$ inputs for $n\le16$ and that their comparator counts agree with~\eqref{eq:batcher} up to $n=2^{12}$ \vt{B,\,S,\,S2}.
+\end{proof}
+
+For instance $G(3)=572$, $G(4)=1751$, $G(5)=3335$ and $G(6)=9392$ with Batcher's network, and $G(d)\le10Nd^2$ for $7\le d<300$ \vt{S}.
+
+\subsection{A switching lower bound}
+
+\begin{theorem}[switching circuits for block lookup]\label{thm:switching}
+Let $d\ge3$. Every switching $B_2$ circuit computing all $kb$ outputs of $\BL_d$ has size
+\[
+ s\ \ge\ kb\,(d-\beta-1)+kb\,2^{-(d-\beta)} .
+\]
+For $d\ge6$ this is at least $\frac N4(d-\beta-2)\ge\frac N4\big(\log_2N-\log_2\log_2N-4\big)=\big(\tfrac14-o(1)\big)N\log_2N$.
+\end{theorem}
+
+\begin{proof}
+\emph{Aligned injective addresses.} Put $q=d-\beta$ and $n_0=D/B=2^q\ge2$. Let $\mathcal S$ be the set of address tuples with $a_j=c_jB$ for pairwise distinct $c_1,\dots,c_k\in\{0,\dots,n_0-1\}$; it is nonempty because $k\le n_0$ (Lemma~\ref{lem:accounting}). For $A\in\mathcal S$ the output $(j,t)$ equals $x_{c_jB+t}$, and these $kb$ indices are pairwise distinct, because $b\le B$ makes the windows $[c_jB,c_jB+b-1]$ disjoint.
+
+\emph{Disjoint paths.} Fix $A\in\mathcal S$ and an output $(j,t)$ with target $i=c_jB+t$. Walk backwards from the output node. A gate computing $\pm x_i$ has a predecessor computing $\pm x_i$, since otherwise, by the switching property, both predecessors compute constants or literals of other variables and the gate does not depend on $x_i$. The walk ends at an input node computing $\pm x_i$, which is the node $x_i$, as address inputs are constants once $A$ is fixed. The resulting path has at least $\dist(x_i,\mathrm{out}_{j,t})$ gates, where $\dist$ is the directed distance. Every gate on it computes $\pm x_{c_jB+t}$, and the targets are distinct, so the $kb$ paths share no gates and $s\ge\sum_{j,t}\dist(x_{c_jB+t},\mathrm{out}_{j,t})$.
+
+\emph{Ball bound.} At most $2^\delta$ input nodes lie within directed distance $\delta$ of a fixed node $o$: unfolding the predecessors of $o$ to depth $\delta$ gives a tree in which every node has at most two children and every input within distance $\delta$ appears as a leaf. Hence among any $n$ distinct input nodes, the $r$-th closest to $o$ has distance at least $\lceil\log_2r\rceil$.
+
+\emph{Averaging.} Let $A$ be uniform on $\mathcal S$. For fixed $j$, $c_j$ is uniform on $\{0,\dots,n_0-1\}$, because the number of injective tuples with $c_j=c$ is $(n_0-1)!/(n_0-k)!$ for every $c$. Applying the ball bound to the $n_0$ distinct inputs $x_{cB+t}$ and the fixed node $\mathrm{out}_{j,t}$,
+\[
+ \E\,\dist(x_{c_jB+t},\mathrm{out}_{j,t})\ \ge\ \frac1{n_0}\sum_{r=1}^{n_0}\lceil\log_2r\rceil=\frac{(q-1)n_0+1}{n_0},
+\]
+by the identity $\sum_{r=1}^n\lceil\log_2r\rceil=n\lceil\log_2n\rceil-2^{\lceil\log_2n\rceil}+1$; it holds for $n=1$, and from $n-1$ to $n$ both sides increase by $\lceil\log_2n\rceil$, also when $n-1$ is a power of two. Averaging the path bound over $A$ gives the first claim.
+
+\emph{In terms of $N$.} By Lemma~\ref{lem:accounting}, $kb=kd>\frac D2-d\ge\frac N4-d$, so $kd(d-\beta-1)\ge\frac N4(d-\beta-2)$ as soon as $d(d-\beta-1)\le\frac N4$. Since $N>2D-2d$, it suffices that $d(d-\beta-\frac12)\le2^{d-1}$, which follows from $d^2\le2^{d-1}$ for $d\ge7$ (true at $d=7$, and $(d+1)^2\le2d^2$ for $d\ge3$), and holds at $d=6$ since $6\cdot\frac52\le32$. Finally $\log_2N-1\le d<\log_2N$ and $\beta\le\log_2d+1\le\log_2\log_2N+1$. The script checks these inequalities for $6\le d<400$, the identity for $n\le5000$, and the uniform marginals for $n_0\le8$ \vt{W}.
+\end{proof}
+
+\begin{proposition}[switching upper bound]\label{prop:switchingupper}
+$\BL_d$ has a switching $B_2$ circuit with $O(C(n_2)\,d+n_2\,d\log d)$ gates. This is $O(N\log N)$ with the Ajtai--Koml\'os--Szemer\'edi network and $O(N\log^2N)$ with Batcher's network. Hence the switching complexity of $\BL_d$ is $\Theta(N\log N)$.
+\end{proposition}
+
+\begin{proof}
+Modify the circuit of Theorem~\ref{thm:sortscan}(a) as follows. Requests carry their index $j$ (a constant) in place of $Y_j$, in $\lceil\log_2k\rceil$ extra payload bits that are zero for the other records. Comparators exchange by multiplexers, $u_i\leftarrow g\,?\,v_i:u_i$ and $v_i\leftarrow g\,?\,u_i:v_i$. In the scan, the shift selects are gated by $\tau$, $\mathrm{off}_l:=\tau\wedge\mathrm{pay}_l$, and each position emits a record with key $(\bar\tau,j)$, $\bar\tau$ most significant, and payload $\mathrm{cur}_{0..b-1}$. A second sort brings the $k$ requests to the front in the order of $j$, and their payloads are the outputs; correctness is as in Theorem~\ref{thm:sortscan}.
+
+Fix $A$. The keys of the first sort are constants or address bits, hence constants, so every comparator outcome $g$ is a constant; every $\tau$ is a key bit; and every gated select $\tau\wedge\mathrm{pay}_l$ is a constant, being $0$ where $\tau=0$ and an address bit where $\tau=1$. (Without the gate, the first payload bits of a data record, which are data bits, would select.) The keys of the second sort are built from $\bar\tau$ and the index bits, all constants. So every multiplexer has a constant select and outputs one of its data inputs, and by induction every node computes a constant or a literal. The size is $O(C(n_2)(\kappa+w+\log k))$ for the sorts plus $O(n_2w\beta)$ for the scan. The script builds the circuit for $d=3,4$ and checks, for every address tuple at $d=3$ and for $37$ tuples at $d=4$ and for all $2^D$ values of $X$ at once, that every gate computes a constant or a literal and every output is correct \vt{SW}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:switching} concerns the switching model and the multi-output function $\BL_d$; the circuit of Theorem~\ref{thm:sortscan} is not switching (its comparators exclusive-or payload bits), and the predicate $\PE_d$ compares $X$ with $Y$. In Regime~II the same argument applied to switching circuits for $(X_{\pi(i)})_{i\in\Z_D}$ with a uniform permutation $\pi$ gives only $s\ge\sum_{r=1}^D\lceil\log_2r\rceil=D(d-1)+1=(1-o(1))N$: moving the data is linear in $N$, and the switching argument does not charge for computing the routing decisions from the addresses.
+\end{remark}
+
+\subsection{The span theorem}
+
+Write $\BL_d(X,A)=S_AX$ with $S_A\in\F_2^{kb\times D}$, $(S_A)_{(j,t),i}=[\,i=a_j+t\,]$.
+
+\begin{theorem}[span of the routing operators]\label{thm:span}
+Let $D\ge2$, $k\ge1$ and $1\le b\le D$, and let $S_A$ be defined as above for all $A\in\Z_D^k$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $A_0$, $\dim_{\F_2}\spn\{S_A-S_{A_0}:A\}=k(D-1)$ and $\dim_{\F_2}\spn\{S_A:A\}=k(D-1)+1$.
+\item If $S_A=M_0+\sum_{r=1}^R\varphi_r(A)M_r$ for all $A$, with fixed matrices $M_r$ and arbitrary functions $\varphi_r\colon\Z_D^k\to\F_2$, then $R\ge k(D-1)$.
+\item For $k$ banks of $m\ge2$ blocks of $b$ bits, each bank cyclically shifted by its own amount $s_j\in\Z_m$, the shift operators span a space of dimension $k(m-1)+1$, which is at most the input size $kmb$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $E_j(a)$ be the matrix whose rows $(j,t)$, $t<b$, are $e_{a+t}^{\mathsf T}$ and whose other rows vanish; then $S_A=\sum_jE_j(a_j)$. Row $(j,0)$ of $\sum_a\lambda_aE_j(a)$ is $\sum_a\lambda_ae_a^{\mathsf T}$, so the $D$ matrices $E_j(a)$ are linearly independent and $V_j=\spn\{E_j(a)-E_j(a_{0,j}):a\}$ has dimension $D-1$. Changing only coordinate $j$ of $A_0$ produces every generator of $V_j$, and conversely $S_A-S_{A_0}=\sum_j\big(E_j(a_j)-E_j(a_{0,j})\big)\in\bigoplus_jV_j$; the $V_j$ live on disjoint row blocks, so the sum is direct, of dimension $k(D-1)$. The functional ``sum of the entries of row $(1,0)$'' is $1$ on every $E_1(a)$, hence vanishes on $V_1$; it vanishes on $V_j$ for $j\ne1$; and it is $1$ on $S_{A_0}$. So $S_{A_0}\notin\bigoplus_jV_j$, which proves (i). For (ii), $S_A-S_{A_0}=\sum_r(\varphi_r(A)-\varphi_r(A_0))M_r\in\spn\{M_1,\dots,M_R\}$. (iii) is the same argument with blocks in place of bits. The script confirms the dimensions for nine lookup instances with $D\le16$ and six shift layers \vt{L}.
+\end{proof}
+
+\begin{corollary}[no single-product reduction]\label{cor:nonconv}
+Suppose that for all $X$ and $A$
+\[
+ \BL_d(X,A)=\sum_{r=1}^{\rho}\Lambda_r\Big(\big(L_rX+\psi_r(A)\big)\cdot\varphi_r(A)\Big),
+\]
+where $L_r\colon\F_2^D\to\F_2[x]_{<n_r}$ is linear and independent of $A$, $\psi_r,\varphi_r\colon\Z_D^k\to\F_2[x]_{<n_r}$ are arbitrary, $\cdot$ is multiplication in $\F_2[x]$, and $\Lambda_r$ is linear. Then
+\[
+ \sum_{r=1}^\rho n_r\ \ge\ k(D-1)+1,
+\]
+which is at least $N^2/(16d)\ge N^2/(16\log_2N)$.
+\end{corollary}
+
+\begin{proof}
+Write $\varphi_r(A)=\sum_{t<n_r}\varphi_{r,t}(A)x^t$. Then $\Lambda_r\big((L_rX)\cdot\varphi_r(A)\big)=\sum_t\varphi_{r,t}(A)M_{r,t}X$ with the fixed matrices $M_{r,t}=\Lambda_r\circ(x^t\,\cdot)\circ L_r$. The remaining terms $\Lambda_r(\psi_r(A)\varphi_r(A))$ do not involve $X$, and setting $X=0$ shows that they sum to $\BL_d(0,A)=0$. Hence every $S_A$ lies in the span of the $\sum_rn_r$ matrices $M_{r,t}$, and Theorem~\ref{thm:span}(i) gives the bound. For the size, $2dk>D-2d$ gives $16dk(D-1)>8(D-2d)(D-1)$, and $8(D-2d)(D-1)\ge4D^2\ge N^2$ is equivalent to $D^2-(4d+2)D+4d\ge0$, which holds once $D\ge4d+2$, that is for $d\ge5$. For $d=3$ and $d=4$ one has $(N,k,D)=(14,1,8)$ and $(32,2,16)$, so that $k(D-1)+1=8>\frac{196}{48}$ and $k(D-1)+1=31>\frac{1024}{64}$. So $k(D-1)+1>N^2/(16d)$ for every $d\ge3$, and $d\le\log_2N$. The script checks $16dk(D-1)\ge N^2$ for $3\le d<400$ \vt{L}.
+\end{proof}
+
+\begin{proposition}[cyclic bank shifts]\label{prop:shiftconv}
+The shift layer of Theorem~\ref{thm:span}(iii) admits a reduction of the form of Corollary~\ref{cor:nonconv} with total length $\sum_rn_r=kmb$, its input size.
+\end{proposition}
+
+\begin{proof}
+For bank $j$ and bit position $t<b$, let $P_{j,t}(x)=\sum_{l<m}Z_{j,l,t}x^l$ be the bitplane polynomial of the input $Z$, which is linear in $Z$ and independent of the shifts, multiply it by $x^{(m-s_j)\bmod m}$, and fold the product modulo $x^m-1$, which is linear. The coefficient of $x^{l}$ in the folded product is $Z_{j,(l+s_j)\bmod m,t}$, the shifted bit. This uses $kb$ products with $n_r=m$.
+\end{proof}
+
+Thus cyclic shifts, which move data by an amount controlled by a few bits, reduce to address-independent linear encodings followed by products of total length linear in the input, whereas block lookups need total length $\Omega(N^2/\log N)$.
+
+\begin{remark}
+Theorem~\ref{thm:span} concerns depth-one control: the data enter linearly and independently of $A$, and $A$ enters through scalar coefficients. Products of several $A$-dependent layers escape it entirely; for instance a Bene\v{s} network~\cite{Benes} consists of $2\log_2D-1$ layers of $D/2$ switches and realises every permutation. Corollary~\ref{cor:nonconv} is therefore an exact statement about one reduction pattern and not a circuit lower bound.
+\end{remark}
+
+\section{Barriers for information-flow arguments}\label{sec:barriers}
+
+This section delimits what arguments based on the flow of information through a circuit can prove about indirect addressing. Throughout, $W_e$ denotes the bit carried by a wire $e$ under a law of the inputs; the \emph{accepting law} has $X$ and $A$ uniform and independent and $Y=\BL_d(X,A)$.
+
+\subsection{Control information on wires}
+
+For every law and every circuit with $s$ gates, the chain rule $H(W_e)=I(W_e;A)+H(W_e\mid A)$ gives
+\[
+ \sum_eI(W_e;A)+\sum_eH(W_e\mid A)=\sum_eH(W_e)\le2s,
+\]
+the sums running over the $2s$ gate inputs. This splitting into control delivered and data matched is exact, but it is a sum of independent per-wire terms; a lower bound obtained through it must bound $\sum_eH(W_e)$ from below, and a mechanism forcing many wires to carry control information individually must come from elsewhere. The next theorem shows that lookups do not provide one.
+
+\begin{theorem}[single-letter control information is not cut-additive]\label{thm:masking}
+The following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $a_1,\dots,a_m$ and $x_1,\dots,x_m$ be independent uniform bits, and put $A=(a_1,\dots,a_m)$. Each of the $2m$ wires $a_i\oplus x_i$ and $x_i$ is independent of $A$, so the sum of their single-letter informations $I(W_e;A)$ is $0$; yet $A$ is a function of these $2m$ values, so their joint information with $A$ is $H(A)=m$.
+\item If $X$ is uniform on $\{0,1\}^D$ and the address $a\in\Z_D$ is independent of $X$, then the routed literal $X_a$ is uniform and independent of $a$. Hence every wire that carries a routed data literal under the accepting law has single-letter information $I(W_e;A)=0$.
+\item For every circuit, every node set $U$ and every random variable $Z$ that is a function of the inputs outside $U$,
+\[
+ I\big(Z;W_U\mid\text{inputs in }U\big)\le H\big(W_{\delta^-(U)}\big)\le|\delta^-(U)|,
+\]
+where $W_U$ are the values of the nodes of $U$ and $\delta^-(U)$ is the set of wires entering $U$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For every value of $A$, $a_i\oplus x_i$ is uniform; and $a_i=(a_i\oplus x_i)\oplus x_i$. (b) For every value of $a$, $X_a$ is a uniform bit. (c) By induction in topological order, $W_U$ is a function of the inputs in $U$ and $W_{\delta^-(U)}$, since every node of $U$ computes from predecessors in $U$ or through wires of $\delta^-(U)$. By data processing, conditionally on the inputs in $U$, $I(Z;W_U\mid\cdot)\le I(Z;W_{\delta^-(U)}\mid\cdot)\le H(W_{\delta^-(U)})$, and entropy is subadditive with at most one bit per wire. The script confirms (a) for $m\le4$ and (b) for $D=2,4,8$ by exact counting \vt{M}.
+\end{proof}
+
+Masking of type (a) occurs inside lookup circuits: in the circuit of Theorem~\ref{thm:sortscan} for $d=3$ ($572$ gates, $1144$ wires) under the accepting law, exactly $850$ wires have $I(W_e;A)=0$, of which $524$ are constant and $326$ are not; $294$ wires have $I(W_e;A)>0$; and $608$ wires are functions of $A$ alone, $84$ of them non-constant \vt{M}. The usable form (c) is a single-cut capacity statement, in which control and data compete for the same $|\delta^-(U)|$ bits, and such statements are capped at $O(N)$ for every function by Theorem~\ref{thm:cutbarrier} below.
+
+\subsection{Metric prices and centers}
+
+\begin{definition}[metric prices of tests]\label{def:metricprice}
+Let $(\mathcal Y,\rho)$ be a metric space and $f\colon\{0,1\}^N\to\{0,1\}$ any Boolean function, whose $N$ inputs (data, targets or control bits alike) are placed at points $x_1,\dots,x_N\in\mathcal Y$. A \emph{network for $f$ in $\mathcal Y$} is a network in the sense of Definition~\ref{def:network} whose sites are located at points of $\mathcal Y$, with input $i$ a leg of a site located at $x_i$, and whose value is $f$; its price is $\sum_e\rho(e)s_e$, where $\rho(e)$ is the distance between the locations of the two sites of $e$. The \emph{metric price} $P_{\mathcal Y}(f;x)$ is the least price of such a network.
+\end{definition}
+
+\begin{theorem}[center cap]\label{thm:center}
+For every $f$ and every placement of its inputs,
+\[
+ P_{\mathcal Y}(f;x)\ \le\ J_{\mathcal Y}(x)=\inf_{z\in\mathcal Y}\sum_{i=1}^N\rho(x_i,z),
+\]
+whatever the nature and number of control inputs. If $\mathcal Y$ is a Hilbert space with $\rho(y,y')=\|y-y'\|$, then $J_{\mathcal Y}(x)\le N\sqrt{v(x)}$, where $v(x)=\frac1N\sum_i\|x_i-\bar x\|^2$ and $\bar x=\frac1N\sum_ix_i$.
+\end{theorem}
+
+\begin{proof}
+For $z\in\mathcal Y$ take a site $c$ at $z$ and, for each input $i$, a site at $x_i$ holding the leg $x_i$ with local tensor $[x_i=y_i]$, where $y_i$ is one bond bit shared with $c$; the local tensor of $c$ is $f(y_1,\dots,y_N)$. The value is $\sum_y\prod_i[x_i=y_i]f(y)=f(x)$, and the price is $\sum_i\rho(x_i,z)$. In a Hilbert space take $z=\bar x$ and apply the Cauchy--Schwarz inequality: $\sum_i\|x_i-\bar x\|\le\sqrt N\big(\sum_i\|x_i-\bar x\|^2\big)^{1/2}=N\sqrt{v(x)}$.
+\end{proof}
+
+Hence a lower-bound argument that prices the legs of a test by their positions in a metric space cannot exceed $J_{\mathcal Y}(x)$, and adding control legs of arbitrary entropy only adds their own distances to the center. The same construction bounds relaxations that weight bits by prefix-code lengths.
+
+\begin{definition}[Kraft-weighted networks]\label{def:kraft}
+A \emph{Kraft-weighted network} for $f\colon\{0,1\}^T\to\{0,1\}$ is a network whose value is $f$, in which each input bit is the leg of its own \emph{input site}, together with numbers $\ell_{uv}\ge0$ for the ordered pairs of sites joined by a bond, satisfying Kraft's inequality $\sum_v2^{-\ell_{uv}}\le1$ at every site $u$ (the sum over the sites $v$ bonded to $u$). Its \emph{cost} is $Z=\sum_e\sqrt{k_e}\,s_e$ with $k_e=1+(\ell_{uv}+\ell_{vu})/2$ for $e=\{u,v\}$.
+\end{definition}
+
+\begin{theorem}[Kraft centers]\label{thm:kraft}
+Every Boolean function of $T\ge2$ input bits, in particular $\PE_d$ and $\PE^{\rm II}_d$ with every input bit, control bits included, held at its own input site \textup{(}$T=N$\textup{)}, has a Kraft-weighted network of cost
+\[
+ Z\ \le\ T\sqrt{1+\lceil\log_2T\rceil/2}=O(N\sqrt{\log N}).
+\]
+Since a bond bit carries at most one bit of entropy, the same bound holds for the entropy-weighted cost $\sum_e\sqrt{k_e}\,H(W_e\mid\cdot)$ under every law of the inputs, whether or not the control is conditioned on.
+\end{theorem}
+
+\begin{proof}
+Use the network of Theorem~\ref{thm:center}: every input site $t$ sends its bit to one center $c$, which evaluates $f$ locally. Put $\ell_{tc}=0$, so Kraft's inequality holds at each input site, whose only neighbour is $c$; and put $\ell_{ct}=\lceil\log_2T\rceil$, so that $\sum_t2^{-\ell_{ct}}=T\,2^{-\lceil\log_2T\rceil}\le1$ at $c$. Every bond then has $k_e=1+\lceil\log_2T\rceil/2$ and carries one bit. The script checks Kraft's inequality and $2^{\lceil\log_2T\rceil}<2T$ for $2\le T<2^{14}$ \vt{F}.
+\end{proof}
+
+For $\PE_d$ only $kb\asymp N/4$ of the legs are data-matching legs (Lemma~\ref{lem:accounting}), and for $\PE^{\rm II}_d$ only $D=N/(d+2)$; so a price that charges only data-matching pairs loses a factor $4+o(1)$, respectively $d+2$, against the number of legs \vt{A}.
+
+\subsection{A universal cut barrier}
+
+In this subsection a circuit is viewed as a directed acyclic graph whose nodes are its $N$ input nodes and its gates, with one designated node, the \emph{sink}, computing the output. An \emph{edge} is an ordered pair $(p,q)$ of distinct nodes such that $p$ is an input of the gate $q$; parallel gate inputs from the same node count once. For a node set $S$, $I_S$ is the set of inputs in $S$, $\delta(S)$ the set of edges with exactly one end in $S$, and $\delta^+(S)$ the set of edges leaving $S$.
+
+\begin{definition}[cut requirements]\label{def:cutreq}
+Let $f\colon\{0,1\}^N\to\{0,1\}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A \emph{two-sided requirement} of $f$ is a function $R(I,\sigma)$ of $I\subseteq[N]$ and $\sigma\in\{\text{in},\text{out}\}$ such that, in every circuit computing $f$, every node set $S$ with $I_S=I$ and the sink inside $S$ (if $\sigma=\text{in}$) or outside $S$ (if $\sigma=\text{out}$) has $|\delta(S)|\ge R(I,\sigma)$.
+\item A \emph{one-sided requirement} $R^\to(I)$ bounds $|\delta^+(S)|$ in the same way, over the node sets $S$ that are closed under predecessors and do not contain the sink.
+\item A \emph{multiparty requirement} $R_m(I_1,\dots,I_m;i_0)$, for a partition of $[N]$ into $m\ge2$ sets and an index $i_0$, bounds the number of edges joining different parts, over the partitions $S_1,\dots,S_m$ of the nodes with $I_{S_i}=I_i$ and the sink in $S_{i_0}$.
+\end{enumerate}
+A directed acyclic graph with $N$ sources and one sink \emph{meets} a requirement if the same inequality holds for all its node sets, respectively partitions.
+\end{definition}
+
+A circuit can be simulated across a cut with one bit per crossing edge, so these requirements include every bound obtained by applying a deterministic, nondeterministic, randomised, information-theoretic or number-in-hand communication bound~\cite{Yao} to one cut or one partition of a circuit, and every bound of the form $\sum_{e\in\delta(S)}H(W_e)\ge R$.
+
+\begin{lemma}[trivial witnesses]\label{lem:witness}
+Every two-sided requirement satisfies $R(I,\text{out})\le\min(|I|,|I^c|+1)$ and $R(I,\text{in})\le\min(|I^c|,|I|+1)$; every one-sided requirement satisfies $R^\to(I)\le|I|$ and $R^\to([N])\le1$; and every multiparty requirement satisfies $R_m(I_1,\dots,I_m;i_0)\le N-\max_i|I_i|+1$, and $R_m\le N-\max_i|I_i|$ if $|I_{i_0}|=\max_i|I_i|$.
+\end{lemma}
+
+\begin{proof}
+Take any circuit $C_0$ for $f$. For each input $u$ insert two identity gates $x_u\to c_u\to c'_u$ and let $C_0$ read $c'_u$ instead of $x_u$; append an identity gate after the output of $C_0$ and make it the sink. The result $C_1$ computes $f$, so every requirement is bounded by the cuts of $C_1$.
+
+For $\sigma=\text{out}$: the set $I\cup\{c_u:u\in I\}$ has $\delta=\{(c_u,c'_u):u\in I\}$, of size $|I|$; the set consisting of $I$, the $c_u$ with $u\in I$, all $c'_u$ and all gates of $C_0$, which leaves out the sink and the $c_u$ with $u\notin I$, has $\delta=\{(c_u,c'_u):u\notin I\}\cup\{(\text{output},\text{sink})\}$, of size $|I^c|+1$. For $\sigma=\text{in}$, apply this to the complement. For the one-sided case, $I\cup\{c_u:u\in I\}$ is closed under predecessors with $\delta^+=\{(c_u,c'_u):u\in I\}$, and for $I=[N]$ the set of all nodes but the sink has $\delta^+$ of size one. For a partition, choose a part $i^*$ with $|I_{i^*}|=\max_i|I_i|$, equal to $i_0$ if possible; put every $c'_u$ and all gates of $C_0$ into part $i^*$, every $c_u$ into the part of $x_u$, and the sink into part $i_0$. The edges between parts are the $(c_u,c'_u)$ with $u\notin I_{i^*}$ and possibly the edge into the sink.
+\end{proof}
+
+\begin{lemma}[bounded-degree expanders]\label{lem:expander}
+There are absolute constants $\Delta_0$ and $h_0>0$ such that for every $N\ge2$ there is a loopless multigraph $H_N$ on $[N]$ of maximum degree at most $\Delta_0$ with
+\[
+ e_{H_N}(T,[N]\setminus T)\ \ge\ h_0\min(|T|,N-|T|)\qquad\text{for all }T\subseteq[N],
+\]
+and $H_N$ can be constructed in time polynomial in $N$.
+\end{lemma}
+
+\begin{proof}
+\emph{Spectral gap gives expansion} (the easy half of the discrete Cheeger inequality~\cite{AlonMilman}). Let $A$ be a symmetric nonnegative integer matrix on $n$ vertices with all row sums equal to $\Delta$, whose eigenvalues on the space orthogonal to the constant vector are at most $\lambda<\Delta$; it is the adjacency matrix of a $\Delta$-regular multigraph, possibly with loops. For $T$ of size $t$ put $g=\mathbf 1_T-\frac tn\mathbf 1$. Then $g\perp\mathbf 1$ and
+\begin{align*}
+ e(T,T^c)&=\tfrac12\sum_{u,v}A_{uv}(g_u-g_v)^2=g^{\mathsf T}(\Delta I-A)g\\
+ &\ge(\Delta-\lambda)\|g\|^2=(\Delta-\lambda)\frac{t(n-t)}n\ \ge\ \frac{\Delta-\lambda}2\min(t,n-t),
+\end{align*}
+loops contributing nothing.
+
+\emph{An explicit family.} Margulis~\cite{Margulis} constructed, and Gabber and Galil~\cite{GabberGalil} made quantitative, an explicit family of $8$-regular multigraphs on $\Z_m\times\Z_m$, defined by eight affine maps of $\Z_m^2$, whose eigenvalues orthogonal to the constants are bounded by an absolute constant $\lambda_0<8$ for all $m$; see~\cite[Section~8]{HLW}. By the first step they have edge expansion at least $h_1=(8-\lambda_0)/2$ in the above sense.
+
+\emph{Folding.} Given $N\ge2$, let $m=\lceil\sqrt N\rceil$, so that $N\le m^2<4N$, and let $\phi\colon\Z_m^2\to[N]$ be a surjection with fibres of size at most $4$. Let $H_N$ have an edge $\{\phi(p),\phi(q)\}$ for each edge $\{p,q\}$ of the graph on $\Z_m^2$ with $\phi(p)\ne\phi(q)$. Its maximum degree is at most $32$. For $T\subseteq[N]$ with $|T|\le N/2$, every edge leaving $\phi^{-1}(T)$ gives an edge of $H_N$ leaving $T$, and $\min(|\phi^{-1}(T)|,|\phi^{-1}(T^c)|)\ge\min(|T|,|T^c|)=|T|$ because $\phi$ is surjective; so $H_N$ has edge expansion at least $h_1$. Take $\Delta_0=32$ and $h_0=h_1$.
+\end{proof}
+
+\begin{theorem}[universal cut barrier]\label{thm:cutbarrier}
+There is an absolute constant $\Delta_*$ such that for every $N\ge2$ there is an explicit directed acyclic graph $G_N$ with $N$ sources and one sink, $O(N)$ nodes, maximum degree at most $\Delta_*$, and exactly two distinct in-neighbours at every non-source node, which meets every two-sided, one-sided and multiparty cut requirement of every Boolean function $f\colon\{0,1\}^N\to\{0,1\}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Construction.} The nodes $x_1,\dots,x_N$ are the sources. Two opposite chains: $a_1=G(x_1,x_2)$ and $a_i=G(a_{i-1},x_{i+1})$ for $2\le i\le N-1$; $b_1=G(x_N,x_{N-1})$ and $b_i=G(b_{i-1},x_{N-i})$ for $2\le i\le N-1$. An expander layer: with $H_N$ and $h_0$ from Lemma~\ref{lem:expander} and $m_0=\lceil3/h_0\rceil$, add for each edge $\{u,v\}$ of $H_N$ (with multiplicity) $m_0$ gates $G(x_u,x_v)$. An output tree: a binary tree of gates that combines $a_{N-1}$, $b_{N-1}$ and all expander gates into the sink. Every gate has two distinct in-neighbours, each source has degree at most $2+m_0\Delta_0$ and every other node degree at most $3$, and there are $O(N)$ nodes.
+
+\emph{Two-sided.} Let $S$ be a node set with $I_S=I$ and $\mu=\min(|I|,|I^c|)$. If $\mu\ge1$, at least $h_0\mu$ edges of $H_N$ join $I$ to $I^c$, and each of their $m_0$ gates has one in-neighbour on each side of $S$, so it is the head of an edge of $\delta(S)$, whether it lies in $S$ or not; distinct gates give distinct edges. Hence $|\delta(S)|\ge m_0h_0\mu\ge3\mu\ge\mu+1$, which dominates both bounds of Lemma~\ref{lem:witness}. If $\mu=0$, those bounds are positive only when the sink is separated from all sources, and then some path from a source to the sink crosses $\delta(S)$.
+
+\emph{One-sided.} Let $S$ be closed under predecessors, without the sink, with $\emptyset\ne I\ne[N]$. For $u\in I$, the chain-$a$ gate reading $x_u$ depends on $x_1,\dots,x_{\max(u,2)}$, and the chain-$b$ gate reading $x_u$ depends on $x_{\min(u,N-1)},\dots,x_N$. If both lay in $S$, closure would put all these sources in $S$, and their union is $[N]$. So one of them lies outside $S$, and the edge from $x_u$ to it leaves $S$; edges with distinct tails are distinct, so $|\delta^+(S)|\ge|I|$. If $I=[N]$, the sink is reachable from $S$, so $|\delta^+(S)|\ge1$.
+
+\emph{Multiparty.} For a partition $S_1,\dots,S_m$ with input sets $I_i$, the two-sided estimate gives $|\delta(S_i)|\ge3\min(|I_i|,N-|I_i|)$, and each edge between parts is counted twice in $\sum_i|\delta(S_i)|$. Moreover
+\[
+ \sum_i\min(|I_i|,N-|I_i|)\ \ge\ N-\max_i|I_i| :
+\]
+if some part has at least $N/2$ inputs the other parts contribute their full sizes, and otherwise the sum is $N$. So at least $\frac32(N-\max_i|I_i|)$ edges join different parts, which is at least $N-\max_i|I_i|+1$ when $N-\max_i|I_i|\ge1$, edge counts being integers. If $N-\max_i|I_i|=0$, one part contains all sources, and Lemma~\ref{lem:witness} requires at most one edge, needed only if the sink lies in another part; a path from a source to the sink provides it. Together with Lemma~\ref{lem:witness} this proves the theorem.
+
+The script checks the chain property for all $N\le10$ and all proper input sets, and builds $G_N$ for $N=2,\dots,6$ with $H=K_N$ and for $N=8$ with $H$ the $3$-cube; for every input set and both sink positions it computes the minimum of $|\delta(S)|$ by integer max-flow, and the minimum of $|\delta^+(S)|$ over closed sets by max-flow with infinite reverse arcs, and confirms that they dominate the bounds of Lemma~\ref{lem:witness} \vt{C}.
+\end{proof}
+
+Consequently, an argument that uses a circuit only through the fact that it is a fan-in-two directed acyclic graph of bounded degree meeting all cut requirements of $f$ cannot prove more than $s=O(N)$. This includes every argument of the form ``a region that knows many control bits must also receive the matched data bits'', which is one cut requirement.
+
+\begin{remark}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item If cuts count gate-input slots instead of node pairs, the identity gates of Lemma~\ref{lem:witness} contribute two slots, so the witness values at most double. Since no gate of $G_N$ reads a node twice, its slot cuts equal its node-pair cuts, and domination is restored by taking $m_0=\lceil8/h_0\rceil$ and two disjoint copies of each chain; in the case $\mu=0$ the sink has two in-neighbours in disjoint subtrees of the output tree, each reachable from the sources.
+\item We do not claim maximum degree three: replacing a high-degree source by a fan-out tree can create a single edge whose removal cuts all expander gates of that source.
+\item Outside this barrier lie arguments that couple many overlapping cuts through one jointly distributed computation (Shannon-type inequalities across cuts, as in network coding~\cite{ACLY}), arguments that use the gate functions (such as gate elimination), and the metric and prefix-weighted prices of the previous subsection, which are governed instead by Theorems~\ref{thm:center} and~\ref{thm:kraft}.
+\end{enumerate}
+\end{remark}
+
+\subsection{Distributed addresses}
+
+Let $\mathcal G=(\Z_D,E)$ be a connected graph of maximum degree $\Delta$, and let site $i$ hold $(X_i,a_i,Y_i)$. A \emph{protocol} with budget $W\colon E\to\Z_{\ge0}$ is a fixed schedule of transmissions $u_t\to v_t$ along edges, $t=1,\dots,\mathcal T$, in which every edge $e$ is used $W_e$ times in total (in both directions); the $t$-th bit is a function of the input of $u_t$ and the bits received by $u_t$ before step $t$, and a designated site outputs a function of its input and the bits it has received. For a cut $(P,P^c)$, the two parties holding the inputs of $P$ and of $P^c$ can run such a protocol by simulating the sites on their sides and exchanging exactly the bits sent along $\delta(P)$; this is a deterministic two-party protocol with $\sum_{e\in\delta(P)}W_e$ bits, in which the party holding the output site outputs.
+
+\begin{theorem}[distributed addresses]\label{thm:addresses}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Independent addresses.)} Every protocol computing $\PE^{\rm II}_d$ for all address tuples satisfies $\sum_{e\ni i}W_e\ge\lceil\log_2D\rceil$ for every site $i$. Hence $\sum_eW_e\ge\frac D2\lceil\log_2D\rceil$ and $\max_eW_e\ge\lceil\log_2D\rceil/\Delta$.
+\item \textup{(Permutations; the complement protocol.)} For every cut $(P,P^c)$ there is a deterministic two-party protocol that decides permutation equality \textup{(}under the promise that $a$ is a permutation $\pi$\textup{)} with at most $2\min(|P|,|P^c|)+1$ bits, none of which is an address bit.
+\item If $\mathcal G$ has edge expansion at least $h>0$, the uniform budget $W\equiv\lceil3/h\rceil$ satisfies $\sum_{e\in\delta(P)}W_e\ge2\min(|P|,|P^c|)+1$ for every nontrivial cut. Consequently, no lower bound derived from two-party communication across individual cuts forces more than $O(1)$ bits per edge for permutation equality, i.e.\ $O(D)=O(N/\log N)$ bits in total on a bounded-degree expander.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Fix $i$ and restrict the inputs: $X_i=0$, $a_i$ ranges over $\Z_D\setminus\{i\}$, and for $j\ne i$ fix $a_j$ arbitrarily and put $Y_j=X_{a_j}$, which the rest of the graph can compute from its own inputs. Then the protocol, simulated across $(\{i\},\Z_D\setminus\{i\})$, decides $[Y_i=X_{a_i}]$ between a party holding $(a_i,Y_i)$ and a party holding $X_{-i}$. In the communication matrix, with rows $(a,y)$ and columns $X_{-i}\in\{0,1\}^{D-1}$, the row $(a,1)$ is the coordinate function $X_a$ and the row $(a,0)$ is $1-X_a$. The $D-1$ coordinate functions and the constant function $1$ are linearly independent, and they span all rows, so the rank over $\Q$ is $D$ \vt{E}. The leaves of a deterministic protocol with $c$ bits partition the inputs into at most $2^c$ rectangles, on each of which the output depends only on the input of the outputting party, so the restricted matrix has rank at most one; hence the rank is at most $2^c$ and $c\ge\log_2D$~\cite{MehlhornSchmidt}. Summing over the $D$ sites counts every edge twice.
+
+(b) Let Alice hold $P$ and Bob hold $Q=P^c$. Bob knows $\pi(Q)$, hence $\pi(P)=\Z_D\setminus\pi(Q)$, and sends the bits $X_j$ for $j\in\pi(P)\cap Q$ in increasing order of $j$, at most $|P|$ bits. Alice knows $\pi(P)$ and $Q$, hence these positions and their order; she learns $X_{\pi(i)}$ for every $i\in P$ and checks her sites. She then sends the bits $X_j$ for $j\in\pi(Q)\cap P$ in increasing order, at most $|P|$ bits, which Bob decodes in the same way, and finally her verdict; Bob outputs the conjunction. Since $|\pi(P)\cap Q|=|\pi(Q)\cap P|\le\min(|P|,|Q|)$, the cost is at most $2\min(|P|,|Q|)+1$, and only data bits and one verdict bit are sent. The script simulates the protocol with restricted views, each party computing only from its own sites and the messages received, exhaustively for $D\le4$, for all permutations and cuts with $18$ assignments of $(X,Y)$ each at $D=5$, and on sampled permutations at $D=6$ \vt{E}.
+
+(c) $\sum_{e\in\delta(P)}W_e\ge\lceil3/h\rceil h\min(|P|,|P^c|)\ge3\min\ge2\min+1$; by (b), every cut lower bound for permutation equality is at most $2\min(|P|,|P^c|)+1$.
+\end{proof}
+
+\begin{remark}
+On a graph of maximum degree $\Delta\ge3$, at most $1+\Delta\sum_{i<\rho}(\Delta-1)^i\le2\Delta^\rho$ vertices lie within distance $\rho$ of a vertex, so for a uniform permutation $\Pr[\dist(i,\pi(i))\le\rho]\le2\Delta^\rho/D$ and $\E\,\dist(i,\pi(i))\ge\lfloor\log_\Delta D\rfloor-\frac2{\Delta-1}\ge\log_\Delta D-2$. Shipping the $d$ address bits of every site $i$ to the site $\pi(i)$ that they address therefore costs at least $Dd(\log_\Delta D-2)$ bit-hops in expectation, which is $\Omega(D\log^2D)$ for bounded $\Delta$; by Theorem~\ref{thm:addresses}(b) this is the cost of one scheme and not a lower bound.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[leftmargin=*]
+\item Do the inequalities $b\ge0$, $f\ge0$ and $H_2\le\kappa_bb+\kappa_ff$, for some admissible $\kappa$, hold for all placements over $\F_2$? By Theorems~\ref{thm:exactvalue} and~\ref{thm:nogo}, even a positive answer would bound $M_3/M_1$ only by $3-\frac{10}{11m^2+1}$ or more for nonnegative $\kappa$; inputs of $H_3$ shape (Proposition~\ref{prop:h3}) or four-point inputs such as Lemma~\ref{lem:fano} are needed to go lower.
+\item Is there a placement over $\F_2$ with $M_3/M_1>\frac{13}6$? Is there a range-one placement over $\F_2$ whose squared distances are proportional to the first-two-rows metric $\delta$?
+\item Determine the minimum price of admissible affine networks implementing $D'$ on the $26$ projections; in particular, decide whether some two-level placement over $\F_2$ has distances $\frac\nu2$ on $\Gamma$ and $\nu$ on the demand pairs, which would give the bound $6204$ (Lemma~\ref{lem:ceil}).
+\item Prove a lower bound above the cut bound for nonlinear admissible networks implementing $D'$, or improve the packing of Theorem~\ref{thm:network}, for instance with more helpers, asymmetric branch families or larger $n$.
+\item Find a $B_2$ circuit for $\PE_d$ or $\PE^{\rm II}_d$ with $o(N\log N)$ gates, or prove an $\omega(N)$ lower bound in a model that allows the payload bits to be combined, unlike Theorem~\ref{thm:switching}.
+\item Bound the total length of reductions of $\BL_d$ that use two or more $A$-dependent product layers; Corollary~\ref{cor:nonconv} covers one layer, while compositions of $O(\log D)$ controlled layers, as in a Bene\v{s} network, are not covered.
+\end{enumerate}
+
+\appendix
+
+\section{The verification script}\label{app:verify}
+
+The script \texttt{verify.py} uses only the Python standard library, and its arithmetic is restricted to integers, Booleans, rationals (\texttt{fractions.Fraction}) and exact pairs $(a,b)$ representing $a+b\sqrt2$ with rational $a,b$; the sign of $a+b\sqrt2+c\sqrt3$ is decided by comparing squares of rationals. It audits its own syntax tree before running and fails if it finds a floating-point literal, a division or power operator, or an import outside a fixed list. Run as \texttt{python3 -B -W error verify.py}, it performs about $2.55$ million checks in under ten seconds on a laptop and exits with status $0$ exactly when all of them pass. The tags used in the text refer to the following sections.
+
+\begin{description}[leftmargin=2.6em,style=nextline,itemsep=1pt]
+\item[{[0]}] Self-audit of the syntax tree.
+\item[{[I.1]}] Shell sizes $1,338,8112,11232$; the character table of Lemma~\ref{lem:chars} by direct summation; the kernel ratios of Proposition~\ref{prop:kernel}.
+\item[{[I.2]}] Theorem~\ref{thm:exactvalue} and Corollary~\ref{cor:thm1}: the histograms of family F for $m\le64$, the two-ray inequalities, every regrading $c\in\{0,\dots,3\}^m$ for $m\le4$, the tightness of the dual chain, and the exact value on a grid of $648$ pairs $(m,\kappa)$ with $\min(\kappa_b,\kappa_f)\ge1$.
+\item[{[I.3]}] Lemma~\ref{lem:datapoint} by enumeration of $G$; Theorem~\ref{thm:nogo} for the extremal pairs ($m\le32$) and $391$ admissible pairs ($m\le10$); Proposition~\ref{prop:counter} (primal family and the dual identity coefficient by coefficient); Proposition~\ref{prop:h3} for $\kappa_3\in\{1,2,\frac{13}5,3,10,74,234\}$ and $m\le64$, and its boundary conditions.
+\item[{[I.4]}] Lemma~\ref{lem:fano}: all $16^4$ quadruples of subspaces of $\F_2^3$, $3000$ pseudo-random quadruples in $\F_2^5$, and the frame of $\mathrm{PG}(2,3)$.
+\item[{[I.5]}] Proposition~\ref{prop:ext} ($20110$ cases) and Proposition~\ref{prop:pureext}.
+\item[{[I.6]}] Table~\ref{tab:cosets}: counts $n_r(c)$, maximisers $D^*$ and attainment.
+\item[{[I.7]}] Proposition~\ref{prop:monoid}.
+\item[{[II.1]}] The $26$ projections, Lemma~\ref{lem:projrank}, Table~\ref{tab:p26} and Proposition~\ref{prop:p26cut}(a), (c), (d).
+\item[{[II.2]}] Proposition~\ref{prop:p26cut}(b): all $2^{25}-1$ nontrivial cuts through $120$ orbits.
+\item[{[II.3]}] Lemma~\ref{lem:sp}, the price ladder and Lemma~\ref{lem:ceil}.
+\item[{[II.4]}] Proposition~\ref{prop:census} and Lemma~\ref{lem:isolated}.
+\item[{[II.5]}] Proposition~\ref{prop:unmerged}.
+\item[{[II.6]}] Theorem~\ref{thm:rankformula}, including direct flattening for $n\le3$.
+\item[{[II.7]}] The gadget of Section~\ref{sec:network} and all $50$ gadgets of Theorem~\ref{thm:network}.
+\item[{[P]}] Lemma~\ref{lem:accounting} for $3\le d<200$.
+\item[{[B]}] Batcher networks: sorting of all $0$--$1$ inputs for $n\le16$ and the count~\eqref{eq:batcher} up to $2^{12}$ wires.
+\item[{[S], [S2]}] The circuits of Theorem~\ref{thm:sortscan}, built gate by gate and compared with the definitions; $G(d)\le10Nd^2$ for $7\le d<300$ and $G_{\rm II}(d)\le6Nd^2$ for $4\le d<200$.
+\item[{[SW]}] The switching circuits of Proposition~\ref{prop:switchingupper} for $d=3,4$.
+\item[{[W]}] The arithmetic of Theorem~\ref{thm:switching}.
+\item[{[L]}] Theorem~\ref{thm:span} and Corollary~\ref{cor:nonconv}.
+\item[{[M]}] Theorem~\ref{thm:masking} and the wire census of the $d=3$ circuit.
+\item[{[A]}] The leg counts after Theorem~\ref{thm:kraft}.
+\item[{[F]}] Theorem~\ref{thm:kraft}.
+\item[{[C]}] Theorem~\ref{thm:cutbarrier} for $N\le8$ by exact max-flow.
+\item[{[E]}] Theorem~\ref{thm:addresses}: ranks over $\Q$ for $D\le7$ and simulations of the complement protocol for $D\le6$.
+\end{description}
+
+\section{Data for Part II}\label{app:data}
+
+\subsection{The fifty gadgets of Theorem~\ref{thm:network}}
+
+Sites are the slots of Section~\ref{sec:p26}. A placement $(g_{21},g_{22},g_{31},g_{32},g_{33})$ is the element $g\colon(x,y,z)\mapsto(x,\,g_{21}x+g_{22}y,\,g_{31}x+g_{32}y+g_{33}z)$ of $\mathcal H$; it maps the point slot $\langle p\rangle$ to $\langle gp\rangle$ and the plane slot with normal $\nu$ to the plane slot with normal $g^{-\mathsf T}\nu$, and fixes slots $24$ and $25$. Each placed gadget is the image of a base gadget below under one of its placements; the fifty placed gadgets are distinct. In base gadget $(a,b\,|\,c,d)$, branch A carries $n=15$ bits on $\{a,c\}$ and on $\{b,d\}$ and its $w=22$ label bits on the listed pair, branch B carries $15$ bits on $\{a,d\}$ and on $\{b,c\}$ and its label bits on the listed pair, and each route $u_0$--$u_1$--$\cdots$--$u_\ell$ ($\times k$) carries $k$ demanded bits between $u_0$ and $u_\ell$.
+
+{\footnotesize\raggedright
+\begin{enumerate}[label=\textup{G\arabic*.},leftmargin=*,itemsep=2pt]
+\item $(a,b\,|\,c,d)=(0,18\,|\,2,15)$, helpers $6,20$; tree 0\,15, 6\,15, 6\,20, 2\,20, 2\,18; placed by $(0,2,0,0,2)$, $(0,2,2,0,1)$, $(2,2,2,1,1)$.\\
+A: label 0\,15; 0--2--18 ($\times11$); 0--15--20 ($\times4$); 6--20--2--18 ($\times4$).\\
+B: label 0\,2; 0--15--18 ($\times11$); 0--2--20 ($\times4$); 6--20--15--18 ($\times4$).
+\item $(a,b\,|\,c,d)=(0,18\,|\,2,15)$, helpers $8,16$; tree 0\,15, 0\,16, 8\,16, 8\,18, 2\,18; placed by $(0,1,0,1,2)$.\\
+A: label 0\,15; 0--2--18 ($\times11$); 2--18--16 ($\times4$); 8--16--0--15 ($\times4$).\\
+B: label 0\,2; 0--15--18 ($\times11$); 2--0--16 ($\times4$); 8--16--18--15 ($\times4$).
+\item $(a,b\,|\,c,d)=(0,18\,|\,2,15)$, helpers $3,19$; tree 0\,15, 3\,15, 3\,18, 2\,18, 2\,19; placed by $(0,1,0,1,1)$, $(0,1,1,1,1)$, $(0,2,1,1,2)$, $(0,2,2,1,2)$, $(1,1,1,0,1)$.\\
+A: label 2\,18; 0--15--3 ($\times3$); 0--15--18 ($\times8$); 0--15--19 ($\times4$); 3--18--2--19 ($\times4$).\\
+B: label 15\,18; 0--2--18--3 ($\times3$); 0--2--18 ($\times8$); 0--2--19 ($\times4$); 3--18--15--19 ($\times1$); 3--15--19 ($\times3$).
+\item $(a,b\,|\,c,d)=(3,13\,|\,9,12)$, helpers $4,15$; tree 3\,12, 3\,15, 4\,12, 9\,15, 9\,13; placed by $(0,2,1,0,2)$, $(1,1,2,2,2)$, $(1,2,1,0,2)$, $(1,2,2,2,1)$, $(2,2,2,0,2)$.\\
+A: label 3\,12; 3--9--13 ($\times8$); 4--9--13 ($\times4$); 4--12--3--15 ($\times4$); 13--9--15 ($\times3$).\\
+B: label 3\,9; 3--12--13 ($\times8$); 4--12--13 ($\times4$); 4--9--3--15 ($\times1$); 4--9--15 ($\times3$); 13--12--3--15 ($\times3$).
+\item $(a,b\,|\,c,d)=(3,13\,|\,9,12)$, helpers $10,18$; tree 3\,12, 3\,18, 10\,18, 10\,13, 9\,13; placed by $(1,1,0,1,1)$, $(2,1,2,2,1)$, $(2,2,0,2,2)$.\\
+A: label 3\,12; 3--9--13 ($\times11$); 9--13--10--18 ($\times4$); 10--3--12 ($\times1$); 12--3--18 ($\times3$).\\
+B: label 3\,9; 3--12--13 ($\times11$); 9--3--10--18 ($\times1$); 9--3--18 ($\times3$); 10--13--12 ($\times1$); 12--13--10--18 ($\times3$).
+\item $(a,b\,|\,c,d)=(3,13\,|\,12,9)$, helpers $4,23$; tree 3\,12, 4\,12, 4\,23, 9\,23, 9\,13; placed by $(0,1,0,2,2)$.\\
+A: label 3\,9; 3--12--13 ($\times11$); 3--9--4--23 ($\times4$); 4--12--13 ($\times4$).\\
+B: label 3\,12; 3--9--13 ($\times11$); 3--12--4--23 ($\times4$); 4--9--13 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,5,15)$, helpers $8,12$; tree 3\,15, 3\,12, 5\,12, 5\,16, 8\,16; placed by $(0,2,2,1,2)$, $(1,1,2,2,1)$, $(2,2,2,1,2)$.\\
+A: label 5\,16; 5--3--15 ($\times8$); 8--16--5--12 ($\times4$); 8--3--15 ($\times4$); 12--3--15 ($\times3$).\\
+B: label 3\,5; 5--16--15 ($\times8$); 8--3--5--12 ($\times1$); 8--3--12 ($\times3$); 8--16--15 ($\times4$); 12--5--16--15 ($\times3$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,5,15)$, helpers $0,19$; tree 3\,15, 0\,15, 0\,16, 5\,16, 5\,19; placed by $(1,2,1,1,1)$, $(2,1,0,1,1)$, $(2,2,1,0,2)$, $(2,2,1,2,1)$.\\
+A: label 5\,16; 0--15--3 ($\times3$); 0--16--5--19 ($\times4$); 3--15--16 ($\times8$); 3--15--19 ($\times4$).\\
+B: label 15\,16; 0--16--5--3 ($\times3$); 0--16--15--19 ($\times1$); 0--15--19 ($\times3$); 3--5--16 ($\times8$); 3--5--19 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,5,18)$, helpers $0,15$; tree 3\,18, 3\,15, 0\,15, 0\,16, 5\,16; placed by $(0,1,1,0,2)$.\\
+A: label 3\,18; 0--15--3--18 ($\times4$); 3--5--16 ($\times11$); 5--16--15 ($\times4$).\\
+B: label 3\,5; 0--15--16--18 ($\times4$); 3--18--16 ($\times11$); 5--3--15 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,5,18)$, helpers $10,12$; tree 3\,18, 10\,18, 3\,12, 5\,12, 5\,16; placed by $(0,1,0,1,2)$, $(0,1,1,1,2)$, $(1,1,0,1,1)$, $(1,2,1,2,1)$, $(2,1,0,2,2)$, $(2,2,1,1,1)$, $(2,2,2,2,1)$.\\
+A: label 3\,18; 3--5--16 ($\times8$); 10--18--3--12 ($\times4$); 10--5--16 ($\times4$); 12--5--16 ($\times3$).\\
+B: label 3\,5; 3--18--16 ($\times8$); 10--5--3--12 ($\times1$); 10--5--12 ($\times3$); 10--18--16 ($\times4$); 12--3--18--16 ($\times3$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,5,18)$, helpers $10,22$; tree 3\,18, 10\,18, 10\,22, 5\,22, 5\,16; placed by $(2,2,1,2,2)$.\\
+A: label 3\,18; 3--5--16 ($\times11$); 3--18--10--22 ($\times4$); 10--5--16 ($\times4$).\\
+B: label 3\,5; 3--18--16 ($\times11$); 3--5--10--22 ($\times4$); 10--18--16 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,5,18)$, helpers $11,12$; tree 3\,18, 3\,12, 5\,12, 5\,16, 11\,16; placed by $(1,2,1,0,1)$, $(2,1,0,0,1)$.\\
+A: label 3\,18; 3--5--16 ($\times11$); 11--16--5--12 ($\times4$); 11--3--18 ($\times4$).\\
+B: label 3\,5; 3--18--16 ($\times11$); 11--3--5--12 ($\times4$); 11--16--18 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,5,18)$, helpers $11,21$; tree 3\,18, 3\,21, 11\,21, 11\,16, 5\,16; placed by $(1,2,2,0,1)$.\\
+A: label 3\,18; 3--5--16 ($\times11$); 5--16--21 ($\times4$); 11--21--3--18 ($\times4$).\\
+B: label 3\,5; 3--18--16 ($\times11$); 5--3--21 ($\times4$); 11--21--16--18 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,5,18)$, helpers $11,12$; tree 3\,18, 3\,12, 5\,12, 5\,16, 11\,16; placed by $(0,2,2,1,2)$.\\
+A: label 3\,18; 5--16--18 ($\times11$); 11--16--5--12 ($\times4$); 11--3--18 ($\times4$).\\
+B: label 16\,18; 5--3--18 ($\times11$); 11--3--5--12 ($\times4$); 11--16--18 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,15)$, helpers $0,21$; tree 3\,15, 3\,21, 0\,15, 0\,16, 8\,16; placed by $(0,2,0,0,2)$.\\
+A: label 3\,15; 0--15--3--21 ($\times4$); 3--8--16 ($\times11$); 8--16--21 ($\times4$).\\
+B: label 3\,8; 0--15--16--21 ($\times4$); 3--15--16 ($\times11$); 8--3--21 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,15)$, helpers $0,23$; tree 3\,15, 0\,15, 0\,16, 8\,16, 8\,23; placed by $(1,1,2,1,1)$.\\
+A: label 3\,15; 0--16--8--23 ($\times4$); 3--8--16 ($\times11$); 3--15--23 ($\times4$).\\
+B: label 3\,8; 0--16--15--23 ($\times4$); 3--15--16 ($\times11$); 3--8--23 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,15)$, helpers $9,18$; tree 3\,15, 3\,18, 8\,18, 8\,16, 9\,15; placed by $(1,2,0,0,2)$.\\
+A: label 3\,15; 3--8--16 ($\times7$); 3--18--8--16 ($\times4$); 9--8--16 ($\times4$); 9--15--18 ($\times4$).\\
+B: label 3\,8; 3--15--16 ($\times7$); 3--18--15--16 ($\times4$); 9--15--16 ($\times4$); 9--8--18 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,15)$, helpers $9,23$; tree 3\,15, 9\,15, 9\,23, 8\,23, 8\,16; placed by $(2,1,2,2,1)$.\\
+A: label 3\,15; 3--8--16 ($\times11$); 3--15--9--23 ($\times4$); 9--8--16 ($\times4$).\\
+B: label 3\,8; 3--15--16 ($\times11$); 3--8--9--23 ($\times4$); 9--15--16 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,15)$, helpers $11,21$; tree 3\,15, 3\,21, 11\,21, 11\,16, 8\,16; placed by $(0,1,2,0,1)$, $(1,2,2,1,2)$.\\
+A: label 3\,15; 3--8--16 ($\times11$); 8--16--11--21 ($\times4$); 11--3--15 ($\times4$).\\
+B: label 3\,8; 3--15--16 ($\times11$); 8--3--11--21 ($\times4$); 11--16--15 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,15)$, helpers $6,14$; tree 3\,15, 6\,15, 6\,14, 8\,14, 8\,16; placed by $(0,1,2,1,1)$.\\
+A: label 3\,15; 3--15--6--14 ($\times4$); 6--8--16 ($\times4$); 8--16--15 ($\times11$).\\
+B: label 15\,16; 3--8--6--14 ($\times4$); 6--15--16 ($\times4$); 8--3--15 ($\times11$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,15)$, helpers $0,23$; tree 3\,15, 0\,15, 0\,16, 8\,16, 8\,23; placed by $(0,1,0,0,1)$.\\
+A: label 8\,16; 0--15--3 ($\times3$); 0--16--8--23 ($\times4$); 3--15--16 ($\times8$); 3--15--23 ($\times4$).\\
+B: label 15\,16; 0--16--8--3 ($\times3$); 0--16--15--23 ($\times1$); 0--15--23 ($\times3$); 3--8--16 ($\times8$); 3--8--23 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,21)$, helpers $0,15$; tree 3\,21, 3\,15, 0\,15, 0\,16, 8\,16; placed by $(0,1,2,1,2)$.\\
+A: label 3\,21; 0--15--3--21 ($\times4$); 3--8--16 ($\times11$); 8--16--15 ($\times4$).\\
+B: label 3\,8; 0--15--16--21 ($\times4$); 3--21--16 ($\times11$); 8--3--15 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,21)$, helpers $5,12$; tree 3\,21, 3\,12, 5\,12, 5\,16, 8\,16; placed by $(1,2,0,0,1)$.\\
+A: label 3\,21; 3--8--16 ($\times11$); 5--3--21 ($\times1$); 8--16--5--12 ($\times4$); 12--3--21 ($\times3$).\\
+B: label 3\,8; 3--21--16 ($\times11$); 5--16--21 ($\times1$); 8--3--5--12 ($\times1$); 8--3--12 ($\times3$); 12--5--16--21 ($\times3$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,21)$, helpers $5,18$; tree 3\,21, 3\,18, 8\,18, 8\,16, 5\,16; placed by $(2,1,2,0,2)$.\\
+A: label 3\,21; 3--8--16 ($\times11$); 5--16--8--18 ($\times4$); 5--3--21 ($\times4$).\\
+B: label 3\,8; 3--21--16 ($\times11$); 5--3--8--18 ($\times4$); 5--16--21 ($\times4$).
+\item $(a,b\,|\,c,d)=(3,16\,|\,8,21)$, helpers $7,14$; tree 3\,21, 7\,21, 7\,14, 8\,14, 8\,16; placed by $(0,1,1,2,2)$.\\
+A: label 3\,21; 3--21--7--14 ($\times4$); 3--8--16 ($\times11$); 7--8--16 ($\times1$); 14--8--16 ($\times3$).\\
+B: label 3\,8; 3--8--7--14 ($\times1$); 3--8--14 ($\times3$); 3--21--16 ($\times11$); 7--21--16 ($\times1$); 14--7--21--16 ($\times3$).
+\end{enumerate}
+}
+
+\subsection{The packing of Proposition~\ref{prop:unmerged}}
+
+Each entry $a\,b\,|\,c\,d$ is a rectangle with demand pairs $\{a,b\}$ and $\{c,d\}$, with its multiplicity if it is larger than one; the $82$ entries have total multiplicity $1464$.
+
+{\footnotesize\raggedright\noindent
+$0\,6\,|\,15\,24$; $0\,7\,|\,17\,24$; $0\,8\,|\,16\,24$; $0\,9\,|\,15\,24$\,($\times3$); $0\,10\,|\,17\,24$\,($\times3$); $0\,11\,|\,16\,24$\,($\times3$); $0\,18\,|\,2\,15$\,($\times29$); $0\,19\,|\,2\,16$\,($\times29$); $0\,20\,|\,2\,17$\,($\times29$); $0\,21\,|\,1\,16$\,($\times29$); $0\,22\,|\,1\,15$\,($\times29$); $0\,23\,|\,1\,17$\,($\times29$); $1\,6\,|\,22\,24$; $1\,7\,|\,21\,24$; $1\,8\,|\,23\,24$; $1\,9\,|\,23\,24$\,($\times3$); $1\,10\,|\,22\,24$\,($\times3$); $1\,11\,|\,21\,24$\,($\times3$); $1\,18\,|\,2\,22$\,($\times29$); $1\,19\,|\,2\,23$\,($\times29$); $1\,20\,|\,2\,21$\,($\times29$); $2\,6\,|\,20\,24$; $2\,7\,|\,19\,24$; $2\,8\,|\,18\,24$; $2\,9\,|\,19\,24$\,($\times3$); $2\,10\,|\,18\,24$\,($\times3$); $2\,11\,|\,20\,24$\,($\times3$); $2\,14\,|\,24\,25$\,($\times6$); $3\,13\,|\,11\,12$\,($\times29$); $3\,14\,|\,6\,12$\,($\times29$); $3\,16\,|\,11\,18$\,($\times32$); $3\,17\,|\,4\,18$\,($\times32$); $3\,19\,|\,5\,15$\,($\times32$); $3\,20\,|\,4\,15$\,($\times32$); $3\,22\,|\,10\,21$\,($\times32$); $3\,23\,|\,9\,21$\,($\times32$); $3\,25\,|\,12\,18$; $3\,25\,|\,12\,21$\,($\times3$); $4\,13\,|\,9\,12$\,($\times29$); $4\,14\,|\,7\,12$\,($\times29$); $4\,16\,|\,5\,23$\,($\times32$); $4\,19\,|\,5\,20$\,($\times32$); $4\,21\,|\,7\,23$\,($\times32$); $4\,22\,|\,10\,23$\,($\times32$); $4\,25\,|\,12\,20$; $4\,25\,|\,12\,23$\,($\times3$); $5\,13\,|\,10\,12$\,($\times29$); $5\,14\,|\,8\,12$\,($\times29$); $5\,17\,|\,7\,22$\,($\times32$); $5\,18\,|\,10\,16$\,($\times32$); $5\,21\,|\,11\,22$\,($\times32$); $5\,25\,|\,12\,19$; $5\,25\,|\,12\,22$\,($\times3$); $6\,13\,|\,10\,14$\,($\times29$); $6\,16\,|\,8\,22$\,($\times32$); $6\,17\,|\,10\,20$\,($\times32$); $6\,18\,|\,8\,15$\,($\times32$); $6\,19\,|\,7\,15$\,($\times32$); $6\,21\,|\,11\,15$\,($\times32$); $6\,23\,|\,8\,20$\,($\times32$); $6\,25\,|\,14\,20$; $6\,25\,|\,14\,22$\,($\times3$); $7\,13\,|\,11\,14$\,($\times29$); $7\,16\,|\,8\,21$\,($\times32$); $7\,18\,|\,8\,17$\,($\times32$); $7\,20\,|\,11\,17$\,($\times32$); $7\,25\,|\,14\,19$; $7\,25\,|\,14\,21$\,($\times3$); $8\,13\,|\,9\,14$\,($\times29$); $8\,19\,|\,9\,18$\,($\times32$); $8\,25\,|\,14\,18$; $8\,25\,|\,14\,23$\,($\times3$); $9\,16\,|\,11\,19$\,($\times32$); $9\,17\,|\,10\,15$\,($\times32$); $9\,20\,|\,11\,23$\,($\times32$); $9\,22\,|\,10\,19$\,($\times32$); $9\,25\,|\,13\,19$; $9\,25\,|\,13\,23$\,($\times3$); $10\,25\,|\,13\,18$; $10\,25\,|\,13\,22$\,($\times3$); $11\,25\,|\,13\,20$; $11\,25\,|\,13\,21$\,($\times3$).
+\par}
+
+\section*{Acknowledgments and Provenance}
+\addcontentsline{toc}{section}{Acknowledgments and Provenance}
+
+This work was carried out with substantial contributions from AI models. Claude Opus 5.5 contributed the discovery, the proofs and the zero-float verification of the exact linear programmes over all regradings, the no-go theorem for $H_2$-shaped inputs and the window for $H_3$-shaped inputs, the theorems on exterior-power and monoid placements, the fifty-gadget nonlinear network on the twenty-six projections with $n=15$ and flattening rank $3{,}572{,}224$, the exact sort-and-scan $B_2$ circuits, the operator-span theorem with its $N^2/(16\log_2N)$ bound on single-product reductions, the universal bounded-degree cut barrier, and the complement protocol for permutations, in which no address bit crosses any cut. GPT-6.3-Astra contributed the upstream framework of regradings and quadrangles on $M_3(\F_3)$, the construction of the twenty-six ternary projections, and the Pl\"ucker rank formula. Gemini 4 Neon contributed to the formulation of the problems and to cross-verification.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACLY}
+R.~Ahlswede, N.~Cai, S.-Y.~R. Li and R.~W. Yeung, Network information flow, \emph{IEEE Trans.\ Inform.\ Theory} \textbf{46} (2000), 1204--1216.
+
+\bibitem{AKS}
+M.~Ajtai, J.~Koml\'os and E.~Szemer\'edi, Sorting in $c\log n$ parallel steps, \emph{Combinatorica} \textbf{3} (1983), 1--19.
+
+\bibitem{AlonMilman}
+N.~Alon and V.~D. Milman, $\lambda_1$, isoperimetric inequalities for graphs, and superconcentrators, \emph{J.\ Combin.\ Theory Ser.\ B} \textbf{38} (1985), 73--88.
+
+\bibitem{Batcher}
+K.~E. Batcher, Sorting networks and their applications, in \emph{Proc.\ AFIPS Spring Joint Computer Conference} \textbf{32} (1968), 307--314.
+
+\bibitem{Benes}
+V.~E. Bene\v{s}, Optimal rearrangeable multistage connecting networks, \emph{Bell System Tech.\ J.} \textbf{43} (1964), 1641--1656.
+
+\bibitem{Delsarte}
+P.~Delsarte, Bilinear forms over a finite field, with applications to coding theory, \emph{J.\ Combin.\ Theory Ser.\ A} \textbf{25} (1978), 226--241.
+
+\bibitem{Dinkelbach}
+W.~Dinkelbach, On nonlinear fractional programming, \emph{Management Sci.} \textbf{13} (1967), 492--498.
+
+\bibitem{GabberGalil}
+O.~Gabber and Z.~Galil, Explicit constructions of linear-sized superconcentrators, \emph{J.\ Comput.\ System Sci.} \textbf{22} (1981), 407--420.
+
+\bibitem{HLW}
+S.~Hoory, N.~Linial and A.~Wigderson, Expander graphs and their applications, \emph{Bull.\ Amer.\ Math.\ Soc.} \textbf{43} (2006), 439--561.
+
+\bibitem{Margulis}
+G.~A. Margulis, Explicit constructions of concentrators, \emph{Problems Inform.\ Transmission} \textbf{9} (1973), 325--332.
+
+\bibitem{MehlhornSchmidt}
+K.~Mehlhorn and E.~M. Schmidt, Las Vegas is better than determinism in VLSI and distributed computing, in \emph{Proc.\ 14th ACM Symposium on Theory of Computing} (1982), 330--337.
+
+\bibitem{Yao}
+A.~C.-C. Yao, Some complexity questions related to distributive computing, in \emph{Proc.\ 11th ACM Symposium on Theory of Computing} (1979), 209--213.
+
+\end{thebibliography}
+
+\end{document}
