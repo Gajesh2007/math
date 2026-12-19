@@ -1,0 +1,1165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\GHZ}{\mathrm{GHZ}_2}
+\newcommand{\WW}{\mathrm{W}}
+\newcommand{\ShiftEq}{\mathrm{ShiftEq}}
+\newcommand{\Shift}{\mathrm{Shift}}
+\newcommand{\STL}{\mathrm{STL}}
+\newcommand{\Mand}{M_{\wedge}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\lgs}{\log^{*}}
+\newcommand{\T}{\mathsf{T}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Sol}{Sol}
+
+\title{Characteristic Barriers and Two-Level Extremals on $M_3(\mathbb{F}_3)$, Two-Level Affine Network Tests, and Multiplicative Complexity of Shifted Equality}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study three linear-algebraic ways of charging for information flow and determine what each of them can and cannot see.
+
+\emph{Flags on $M_3(\F_3)$.} A placement assigns a flag of subspaces $F^x$ to every $3\times3$ matrix $x$ over $\F_3$, and $M_j$ is the mean squared flag distance over pairs with $\rk(x-y)=j$. For every field, $M_3\le3M_1$. We prove that over $\F_3$ the graph placement $x\mapsto\{(v,xv)\}$ satisfies $d^2(F^x,F^y)=2m^2\rk(x-y)$ at every range $m$, so $M_3=3M_1$ exactly. Consequently no relaxation whose constraints hold over every field, such as modular-lattice identities, polymatroid and Ingleton inequalities, the quadrangle inequality, or Fourier positivity of characteristic-blind kernels, can certify a ratio below $3$: improving $3$ over $\F_2$ needs a characteristic-two input. In the other direction, every placement whose squared distance is of negative type has $M_3\le\frac{13}{9}M_1$, sharply; this covers coordinate placements, Hamming and one-hot codes, threshold roundings of arbitrary Hilbert-space vectors, and graph placements of all representations of $(M_3(\F_3),+)$ in characteristic $\ne3$, while the rank kernel itself is not of negative type (a rank-two Fourier coefficient equals $-76/3$). For two-level placements, whose nonzero squared distances lie in $[\kappa,2\kappa]$, we prove $M_3\le\frac{26}{9}M_1$, and the sharp bound $M_3\le\frac{13}{6}M_1$ whenever at most a $\frac1{13}$ fraction of rank-one pairs is collapsed, in particular whenever all fibres are rank-one cliques (which have at most $27$ elements); the general case reduces to a single-set inequality that we verify exactly on $64$ subspaces.
+
+\emph{Affine networks.} Every family of equal-dimensional subspaces of an $\F_2$-space gives a valid price for affine binary tensor networks. Combined with a realisation of every $\{1,2\}$-valued metric by such subspaces, this yields the two-level test $W^+\ge2W^-$ for the positive and negative parts of supply minus demand. A $26$-site instance on projections of $\F_3^3$ passes all $2^{25}-1$ cut tests with slack at least $1$ and has square-root rank price gap $2868\sqrt3-924\sqrt2-3657\in(3,4)$, yet has $W^+=4815<6204=2W^-$; hence it has no affine realisation, and every decomposition into $h$ polynomial-affine networks within its supply has a term of net degree at least $695-2(h-1)$.
+
+\emph{Boolean circuits.} For tensor prices that are monotone under local images, all eight AND-type binary gates are locally equivalent to $\GHZ$, XOR and XNOR to the $\WW$-tensor, and every nondegenerate gate on sites $x,y,z$ is priced between the longest side and twice the longest side of the triangle; XOR is never priced above AND. For shifted equality on $D=2^k$ bits we prove $D+k-1\le\Mand(\ShiftEq_D)\le\min\{kD,\,2D+28\cdot16^{\lgs D}D\}$, using an elementary bilinear algorithm for binary polynomial multiplication of rank at most $28\cdot16^{\lgs n}n$; every selector-only (switching) circuit for the cyclic shift has at least $(k-1)D+1$ gates; and a multi-bank shifted table lookup on $N$ input bits is computed by $qb$ products of binary polynomials plus $O(N)$ gates, so superlinear lower bounds for it would give superlinear lower bounds for binary polynomial multiplication. All results are unconditional, and every finite computation is reproduced by an exact, float-free verification script.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+This monograph collects three groups of results that share one theme: a lower-bound method that charges for information flow through linear algebra sees some features of a computation and is provably blind to others. In each group we prove a sharp positive statement about what the method yields and a matching barrier showing where it must stop. All theorems are unconditional and proved in full.
+
+\subsection{Flags on \texorpdfstring{$M_3(\F_3)$}{M3(F3)} and the characteristic barrier}
+
+Let $G=M_3(\F_3)$, a group of order $3^9$ under addition, whose nonzero elements fall into the rank shells of sizes $v_1,v_2,v_3=338,8112,11232$. Fix a field $\kk$ and an integer $m\ge1$. A \emph{placement} of range $m$ assigns to each $x\in G$ a flag $F^x=(F^x_1\supseteq\dots\supseteq F^x_m)$ of subspaces of one finite-dimensional $\kk$-space $V$. Two flags $F,F'$ admit a common adapted basis; if a basis vector lies in level $s$ of $F$ and level $t$ of $F'$, it contributes $(s-t)^2$ to the squared distance $d^2(F,F')$ (Section~\ref{sec:flags}). Let $M_j$ be the mean of $d^2(F^x,F^y)$ over ordered pairs with $\rk(x-y)=j$, and let $\Lambda_m(\kk)$ be the supremum of $M_3/M_1$ over all placements of range $m$ over $\kk$ with $M_1>0$. A quadrangle inequality for flags gives $M_3\le M_1+M_2$ and $M_2\le2M_1$, hence $\Lambda_m(\kk)\le3$ for every field (Corollary~\ref{cor:three}).
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Theorem~\ref{thm:A} (characteristic-three isometric placement).} Over any field of characteristic $3$ the graph placement $\Gamma_x=\{(v,xv):v\in\kk^3\}\subseteq\kk^6$, repeated to range $m$, satisfies $d^2(F^x,F^y)=2m^2\rk(x-y)$ and $H(F^x,F^y)=2\rk(x-y)$, so $b=M_1+M_2-M_3=0$, $f=2M_1-M_2=0$ and $M_3=3M_1$. Thus $\Lambda_m(\F_3)=3$ at every range.
+\item \textbf{Corollary~\ref{cor:barrier} (characteristic barrier).} Any family of constraints that holds for every placement over $\F_3$ (modular-lattice identities, polymatroid and Ingleton inequalities, linear rank inequalities valid over all fields, the quadrangle inequality, positivity of Fourier coefficients of kernels that are positive semidefinite or conditionally negative definite for all placements) admits the placement of Theorem~\ref{thm:A}; no linear or semidefinite relaxation built from such constraints can certify $\Lambda_m<3$.
+\item \textbf{Theorem~\ref{thm:B} (the $13/9$ ceiling).} If $(x,y)\mapsto d^2(F^x,F^y)$ is conditionally negative definite, then $M_3\le\frac{13}{9}M_1$. This applies to every coordinate placement (all flags spanned by subsets of one basis), hence to Hamming and one-hot codes and to multi-threshold roundings of arbitrary Hilbert-space vectors, and to graph placements $x\mapsto\{(w,\rho(x)w)\}$ of arbitrary representations $\rho$ of $(G,+)$ over fields of characteristic $\ne3$, including the regular representation over $\F_2$ and all tensor, exterior and symmetric powers. The bound is attained by the one-hot code of the third row. The kernel $1-\frac23\rk(x-y)$ is not positive semidefinite: its Fourier coefficient at a rank-two character is $-76/3$.
+\end{itemize}
+
+\subsection{Two-level placements}
+
+A placement is \emph{two-level} with unit $\kappa>0$ if $\kappa\le d^2(F^x,F^y)\le2\kappa$ whenever $F^x\ne F^y$. Every $\{0,1,2\}$-valued pseudometric on $G$ arises in this way from $\F_2$-subspaces of equal dimension (Lemma~\ref{lem:tworeal} and Corollary~\ref{cor:realize}), and one such placement reaches $M_3=\frac{13}{6}M_1$ (Proposition~\ref{prop:136}). Let $p_1$ be the fraction of ordered rank-one pairs $(x,y)$ with $F^x=F^y$.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Lemma~\ref{lem:clique} (rank-one cliques).} A set $S\subseteq G$ with $\rk(s-s')\le1$ for all $s,s'\in S$ is contained in a coset of $\{uv^\T:v\in\F_3^3\}$ for a fixed $u$, or of $\{uv^\T:u\in\F_3^3\}$ for a fixed $v$; in particular $|S|\le27$.
+\item \textbf{Theorem~\ref{thm:C} (two-level placements).} Every two-level placement satisfies $M_3\le\frac{26}{9}M_1$. If $p_1\le\frac1{13}$, for instance whenever every fibre $\{y:F^y=F^x\}$ is a rank-one clique, then $M_3\le\frac{13}{6}M_1$, and this is sharp.
+\item \textbf{Proposition~\ref{prop:oneset} and Proposition~\ref{prop:survey}.} The bound $\frac{13}6$ for all two-level placements follows from a single inequality (S) about one subset $A\subseteq G$ at a time. For each of $64$ subspaces $Z$ (structured families, pseudo-random subspaces of dimensions $1$ to $6$, and spans of rank-one matrices) we verify (S) for every coset of $Z$ and compute the exact optimum of $M_3/M_1$ over all two-level placements with fibres the cosets of $Z$ by Dinkelbach's method in exact rational arithmetic; the maximum is exactly $\frac{13}{6}$.
+\end{itemize}
+
+\subsection{A two-level test for affine networks}
+
+A binary tensor network on a finite set of sites implements a product of demanded equality bits by contracting local tensors along bonds; its supply on a pair of sites is the number of bond bits between them (Section~\ref{sec:networks}). Flattening across a cut gives the classical cut test. We prove that affine networks, whose local tensors are indicators of affine subspaces, must also respect every price coming from equal-dimensional $\F_2$-subspaces.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Theorem~\ref{thm:D} (affine price).} If $(E_v)$ are subspaces of an $\F_2$-space, all of dimension $N$, and $\pi(u,v)=N-\dim(E_u\cap E_v)$, then every affine network implementing a demand $D$ with supply $s$ satisfies $\pi\cdot s\ge\pi\cdot D$.
+\item \textbf{Theorem~\ref{thm:E} (two-level test).} With $w=s-D$, $W^+=\sum_e\max(w_e,0)$ and $W^-=\sum_e\max(-w_e,0)$, every affine network satisfies $W^+\ge2W^-$.
+\item \textbf{Theorem~\ref{thm:F} (an exclusion beyond all cuts).} For an explicit supply and demand on $26$ projections of $\F_3^3$ that passes all $2^{25}-1$ nontrivial cut tests with slack at least $1$, and whose demand exceeds its supply by $2868\sqrt3-924\sqrt2-3657\in(3,4)$ in the square-root rank price, we have $W^+=4815<6204=2W^-$. No affine network realises it, and every decomposition into $h$ polynomial-affine networks has a term of net degree at least $695-2(h-1)$.
+\end{itemize}
+
+\subsection{Gate-type blindness of tensor prices}
+
+A tensor price assigns a nonnegative number to each nonzero tensor whose legs are placed at sites of a space $Y$; it is additive under tensor products, does not increase under local maps with nonzero output, obeys a soft-max sum rule, and vanishes on product vectors (Definition~\ref{def:price}). Such prices underlie many lower-bound arguments that charge each gate of a circuit the price of its truth array.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Theorem~\ref{thm:G} (gate blindness).} Under $\GL_2(\F_2)^3$ the truth arrays of the eight AND-type gates are equivalent to $\GHZ=e_0^{\otimes3}+e_1^{\otimes3}$ and those of XOR and XNOR to $\WW=e_1e_0e_0+e_0e_1e_0+e_0e_0e_1$; neither of $\GHZ,\WW$ is a local image of the other. For every nondegenerate gate $g$ placed on sites $x,y,z$, with $\Delta=\max\{d(x,y),d(x,z),d(y,z)\}$,
+\[
+ \Delta\le P(T_{\mathrm{XOR}})\le P(T_g)\le P(T_{\mathrm{AND}})\le J_Y(x,y,z)\le2\Delta,
+\]
+where $d$ is the price of a wire and $J_Y$ the cheapest star. No such price separates AND from XOR by more than a factor of $2$.
+\end{itemize}
+
+\subsection{Shifted equality, switching circuits and polynomial multiplication}
+
+Let $D=2^k$ and let $\ShiftEq_D(x,y,a)=1$ if and only if $x_i=y_{(i+a)\bmod D}$ for all $i$. Let $\Mand(f)$ be the multiplicative complexity of $f$, the least number of AND gates in a circuit over $\{\wedge,\oplus,1\}$, and $R(n)$ the bilinear rank of multiplying binary polynomials with $n$ coefficients.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Lemma~\ref{lem:degree} and Corollary~\ref{cor:schnorr}.} $\deg_{\F_2}\ShiftEq_D=D+k$, with an explicit formula for every top coefficient, and hence $\Mand(\ShiftEq_D)\ge D+k-1$.
+\item \textbf{Theorem~\ref{thm:H}.} $R(n)\le7\cdot4^{L(n)}n\le28\cdot16^{\lgs n}n$, where $L(n)\le1$ for $n\le2^{11}$ and $L(n)\le2$ for $n\le2^{1024}$, by an elementary recursion through segmentation and evaluation over $\F_{2^{2\lceil\log_2n\rceil-1}}$. Consequently
+\[
+ D+k-1\le\Mand(\ShiftEq_D)\le\min\{kD,\ 2D+28\cdot16^{\lgs D}D\}.
+\]
+With the classical linear bounds for multiplication in finite fields obtained from algebraic curves~\cite{CC88,STV92} this becomes $\Mand(\ShiftEq_D)=\Theta(D)$; our proof does not use them.
+\item \textbf{Theorem~\ref{thm:I} (switching lower bound).} Every circuit for the cyclic shift in which, for each fixed shift, every gate computes a constant or a literal of the data has at least $\sum_{r=1}^{D}\lceil\log_2r\rceil=(k-1)D+1$ gates. Circuits with fewer gates must code, that is, compute XOR combinations of distinct data bits.
+\item \textbf{Theorem~\ref{thm:J} (reduction to polynomial multiplication).} A multi-bank shifted table lookup on $N$ input bits with $q$ banks of $m$ blocks of $b$ bits has circuit size at most $qb\,S(m)+(9+4b/t)N$ and multiplicative complexity at most $(28\cdot16^{\lgs N}+8+b/t)N$, where $S(m)$ is the Boolean circuit size of multiplying binary polynomials with $m$ coefficients and $t$ is the chunk width. Thus superlinear lower bounds for shifted table lookup imply superlinear lower bounds for binary polynomial multiplication.
+\end{itemize}
+
+\subsection{Conventions and verification}
+
+All vector spaces are finite-dimensional, and $|U|=\dim U$ for a subspace $U$. For a finite set $X$, $\one_X$ is its indicator. Theorems labelled by letters are the main results. Every proof is complete in the text. Where a proof uses a finite computation (an enumeration over $M_3(\F_3)$, an exact rank, a cut enumeration, an exact rational optimisation, or the exhaustive evaluation of a small circuit), the computation is described in the proof and reproduced by the accompanying script \texttt{verify.py}. The script uses only the Python standard library with integer, Boolean and exact rational arithmetic; it audits its own syntax tree to exclude floating-point literals, true division and exponentiation, and it finishes in a few seconds (Appendix~\ref{app:verify}).
+
+\paragraph{Organisation.} Part~\ref{part:flags} treats flags: the flag calculus (Section~\ref{sec:flags}), harmonic analysis on $M_3(\F_3)$ (Section~\ref{sec:harmonic}), the characteristic barrier (Section~\ref{sec:barrier}), negative-type placements (Section~\ref{sec:negtype}) and two-level placements (Section~\ref{sec:twolevel}). Part~\ref{part:networks} treats affine networks: the model (Section~\ref{sec:networks}), the affine price and the two-level test (Section~\ref{sec:affine}), degree extraction (Section~\ref{sec:extract}) and the $26$-projection instance (Section~\ref{sec:p26}). Part~\ref{part:circuits} treats circuits: tensor prices (Section~\ref{sec:prices}), circuit preliminaries (Section~\ref{sec:circuits}), shifted equality (Section~\ref{sec:shifteq}), switching circuits (Section~\ref{sec:switching}) and shifted table lookup (Section~\ref{sec:stl}). Section~\ref{sec:open} lists open problems.
+
+\part{Flags on \texorpdfstring{$M_3(\F_3)$}{M3(F3)}}\label{part:flags}
+
+\section{Flags, distances and placements}\label{sec:flags}
+
+Throughout this part $\kk$ is a field and $V$ is a finite-dimensional $\kk$-vector space.
+
+\begin{definition}[flags]\label{def:flag}
+A \emph{flag of range $m$} in $V$ is a chain of subspaces $F=(F_1\supseteq F_2\supseteq\dots\supseteq F_m)$. We put $F_0=V$ and $F_{m+1}=0$. For two flags $F,F'$ of range $m$ in $V$ and $0\le s,t\le m$, the \emph{joint counts} are
+\[
+ \nu_{st}(F,F')=|F_s\cap F'_t|-|F_{s+1}\cap F'_t|-|F_s\cap F'_{t+1}|+|F_{s+1}\cap F'_{t+1}|.
+\]
+The \emph{squared distance} and the \emph{Hamming count} are
+\[
+ d^2(F,F')=\sum_{s,t}(s-t)^2\,\nu_{st}(F,F'),\qquad H(F,F')=\sum_{s\ne t}\nu_{st}(F,F'),
+\]
+and the \emph{bracket} is $[F,F']=\sum_{s,t\ge1}|F_s\cap F'_t|$.
+\end{definition}
+
+The definition extends verbatim to flags of different ranges by padding the shorter flag with zero subspaces.
+
+\begin{lemma}[adapted bases]\label{lem:adapted}
+Let $F,F'$ be flags of range $m$ in $V$. There are subspaces $C_{st}\subseteq V$ $(0\le s,t\le m)$ with $\dim C_{st}=\nu_{st}(F,F')$ such that
+\[
+ F_s\cap F'_t=\bigoplus_{s'\ge s,\ t'\ge t}C_{s't'}\qquad(0\le s,t\le m+1).
+\]
+In particular $\nu_{st}\ge0$, and concatenating bases of the $C_{st}$ gives a basis $\mathcal B$ of $V$ such that every $F_s$ and every $F'_t$ is spanned by a subset of $\mathcal B$. If $\sigma(e)$ and $\tau(e)$ denote the largest $s$ with $e\in F_s$ and the largest $t$ with $e\in F'_t$, then $\nu_{st}=\#\{e\in\mathcal B:\sigma(e)=s,\ \tau(e)=t\}$ and
+\begin{equation}\label{eq:coord}
+ d^2(F,F')=\sum_{e\in\mathcal B}\bigl(\sigma(e)-\tau(e)\bigr)^2,\qquad H(F,F')=\#\{e\in\mathcal B:\sigma(e)\ne\tau(e)\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0\le s,t\le m$ let $Q_{st}=F_{s+1}\cap F'_t+F_s\cap F'_{t+1}$, a subspace of $F_s\cap F'_t$, and choose a complement $C_{st}$ with $F_s\cap F'_t=C_{st}\oplus Q_{st}$. Since $F_{s+1}\subseteq F_s$ and $F'_{t+1}\subseteq F'_t$, the intersection of the two summands of $Q_{st}$ is $F_{s+1}\cap F'_{t+1}$, so $\dim C_{st}=|F_s\cap F'_t|-|F_{s+1}\cap F'_t|-|F_s\cap F'_{t+1}|+|F_{s+1}\cap F'_{t+1}|=\nu_{st}$. By downward induction on $s+t$ (with the convention that the claim is trivial when $s=m+1$ or $t=m+1$), $F_s\cap F'_t=C_{st}+Q_{st}$ equals the sum of the $C_{s't'}$ with $s'\ge s$, $t'\ge t$. The sum is direct because the dimensions add up: summing the defining expression of $\nu_{s't'}$ over the quadrant $s'\ge s$, $t'\ge t$ telescopes to $|F_s\cap F'_t|$, since $F_{m+1}=F'_{m+1}=0$. For $s=t=0$ this gives $V=\bigoplus_{s,t}C_{st}$. A basis vector taken from $C_{st}$ lies in $F_{s'}$ exactly when $s'\le s$ and in $F'_{t'}$ exactly when $t'\le t$, which gives the remaining claims.
+\end{proof}
+
+\begin{lemma}[bracket identities]\label{lem:bracket}
+For flags $F,F'$ in $V$ with an adapted basis as in Lemma~\ref{lem:adapted},
+\[
+ [F,F']=\sum_{e\in\mathcal B}\sigma(e)\tau(e),\qquad d^2(F,F')=[F,F]+[F',F']-2[F,F'].
+\]
+\end{lemma}
+
+\begin{proof}
+$|F_s\cap F'_t|$ is the number of $e\in\mathcal B$ with $\sigma(e)\ge s$ and $\tau(e)\ge t$, and each $e$ is counted for exactly $\sigma(e)\tau(e)$ pairs $s,t\ge1$. Applying this to $(F,F)$ and $(F',F')$ with the same basis gives $[F,F]=\sum\sigma^2$ and $[F',F']=\sum\tau^2$, and the second identity is $\sum(\sigma-\tau)^2=\sum\sigma^2+\sum\tau^2-2\sum\sigma\tau$.
+\end{proof}
+
+In particular $d^2(F,F')=0$ if and only if $F=F'$. For flags of range $1$, $F=(F_1)$ and $F'=(F'_1)$, one has $d^2(F,F')=H(F,F')=|F_1|+|F'_1|-2|F_1\cap F'_1|$; when $|F_1|=|F'_1|=N$ this is $2(N-|F_1\cap F'_1|)$.
+
+\begin{definition}[sum flag and restriction]\label{def:sumflag}
+For flags $F,F'$ of range $m$ in $V$ the \emph{sum flag} of range $2m$ is $(F+F')_h=\sum_{s+t=h}F_s\cap F'_t$ for $1\le h\le2m$ (with $F_0=F'_0=V$). For a subspace $U\subseteq V$ the \emph{restriction} $F|_U=(F_s\cap U)_s$ is a flag in $U$, and the \emph{score} of $F$ on $U$ is $\langle F\rangle_U=\sum_{s\ge1}|F_s\cap U|$.
+\end{definition}
+
+In an adapted basis for $(F,F')$, $(F+F')_h$ is spanned by the basis vectors with $\sigma+\tau\ge h$: such a vector lies in $F_{s}\cap F'_{h-s}$ with $s=\min(\sigma,h)$. Hence the levels of $F+F'$ in this basis are $\sigma+\tau$, and by Lemma~\ref{lem:bracket}
+\begin{equation}\label{eq:parallelogram}
+ [F+F',F+F']+d^2(F,F')=\sum_e\bigl((\sigma+\tau)^2+(\sigma-\tau)^2\bigr)=2[F,F]+2[F',F'].
+\end{equation}
+
+\begin{lemma}[superadditivity]\label{lem:superadd}
+For flags $F,F',F''$ in $V$, $[F+F',F'']\ge[F,F'']+[F',F'']$.
+\end{lemma}
+
+\begin{proof}
+Since $[X,F'']=\sum_{t\ge1}\langle X\rangle_{F''_t}$, it suffices to show $\langle F+F'\rangle_U\ge\langle F\rangle_U+\langle F'\rangle_U$ for every subspace $U$. The sum flag of the restrictions satisfies $(F|_U+F'|_U)_h=\sum_{s+t=h}F_s\cap F'_t\cap U\subseteq(F+F')_h\cap U$. In a basis of $U$ adapted to $F|_U$ and $F'|_U$ the levels of $F|_U+F'|_U$ are $\sigma+\tau$, so $\sum_h|(F|_U+F'|_U)_h|=\sum(\sigma+\tau)=\langle F\rangle_U+\langle F'\rangle_U$; here we used that the total level of a flag in an adapted basis is $\sum_{s\ge1}|F_s|$.
+\end{proof}
+
+\begin{lemma}[quadrangle inequality]\label{lem:quadrangle}
+For flags $A,B,C,D$ of range $m$ in $V$,
+\[
+ d^2(A,C)+d^2(B,D)\le d^2(A,B)+d^2(B,C)+d^2(C,D)+d^2(D,A).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:bracket} applied to flags of range $2m$, $0\le d^2(A+C,B+D)=[A+C,A+C]+[B+D,B+D]-2[A+C,B+D]$. By \eqref{eq:parallelogram}, $[A+C,A+C]=2[A,A]+2[C,C]-d^2(A,C)$ and similarly for $B+D$. By Lemma~\ref{lem:superadd}, applied in each argument (the bracket is symmetric), $[A+C,B+D]\ge[A,B]+[A,D]+[C,B]+[C,D]$. Hence
+\[
+ d^2(A,C)+d^2(B,D)\le2\bigl([A,A]+[B,B]+[C,C]+[D,D]\bigr)-2\bigl([A,B]+[B,C]+[C,D]+[D,A]\bigr),
+\]
+and the right side is the sum of the four sides by Lemma~\ref{lem:bracket}.
+\end{proof}
+
+\begin{definition}[placements]\label{def:placement}
+Let $G=M_3(\F_3)$ and, for $0\le j\le3$, let $v_j$ be the number of matrices of rank $j$; thus $(v_0,v_1,v_2,v_3)=(1,338,8112,11232)$. A \emph{placement} of range $m$ over $\kk$ is a family $(F^x)_{x\in G}$ of flags of range $m$ in one $\kk$-space $V$. For $j=0,\dots,3$ let $M_j$ and $H_j$ be the averages of $d^2(F^x,F^y)$ and of $H(F^x,F^y)$ over the $3^9v_j$ ordered pairs with $\rk(x-y)=j$, and put
+\[
+ b=M_1+M_2-M_3,\qquad f=2M_1-M_2.
+\]
+Let $\Lambda_m(\kk)$ be the supremum of $M_3/M_1$ over all placements of range $m$ over $\kk$ with $M_1>0$.
+\end{definition}
+
+If $M_1=0$ then $F^x=F^y$ whenever $\rk(x-y)=1$; since rank-one matrices generate $G$, the placement is constant and $M_3=0$. A placement of range $1$ becomes a placement of range $m$ by repeating its single subspace $m$ times; every squared distance is multiplied by $m^2$, so ratios $M_3/M_1$ are preserved.
+
+Let $\mathcal A$ be the group of affine maps $x\mapsto AxB+t$ of $G$ with $A,B\in\GL_3(\F_3)$ and $t\in G$. It preserves $\rk(x-y)$, and it acts transitively on the ordered pairs of each rank: if $\rk(y-x)=\rk(y'-x')$, choose $A,B$ with $A(y-x)B=y'-x'$ and $t=x'-AxB$.
+
+\begin{corollary}[the trivial ceiling]\label{cor:three}
+Every placement over every field satisfies $b\ge0$ and $f\ge0$. Hence $M_3\le M_1+M_2\le3M_1$ and $\Lambda_m(\kk)\le3$.
+\end{corollary}
+
+\begin{proof}
+Let $\mu(z)$ be the mean of $d^2(F^x,F^{x+z})$ over $x\in G$; then $\mu(-z)=\mu(z)$, and $M_j$ is the mean of $\mu$ over the matrices of rank $j$. Apply Lemma~\ref{lem:quadrangle} to $F^x,F^{x+u},F^{x+u+v},F^{x+v}$ and average over $x$: $\mu(u+v)+\mu(v-u)\le2\mu(u)+2\mu(v)$. Replace $(u,v)$ by $(AuB,AvB)$ and average over $A,B\in\GL_3(\F_3)$; since $(A,B)\mapsto AzB$ covers the matrices of rank $\rk z$ uniformly, each $\mu(\cdot)$ becomes $M_{\rk(\cdot)}$. With $u=E_{11}$, $v=E_{22}+E_{33}$ we have ranks $1,2$ and $\rk(u+v)=\rk(v-u)=3$, so $2M_3\le2M_1+2M_2$. With $u=E_{11}$, $v=E_{22}$ we have $\rk(u\pm v)=2$, so $2M_2\le4M_1$.
+\end{proof}
+
+\section{Harmonic analysis on \texorpdfstring{$M_3(\F_3)$}{M3(F3)}}\label{sec:harmonic}
+
+Let $\zeta=e^{2\pi i/3}$ and, for $Y\in G$, let $\chi_Y(z)=\zeta^{\tr(Y^\T z)}$. The $\chi_Y$ are the $3^9$ characters of $(G,+)$.
+
+\begin{lemma}[character table]\label{lem:table}
+For $0\le j,r\le3$ the sum $P_j(r)=\sum_{\rk z=j}\chi_Y(z)$ depends only on $r=\rk Y$, and its values are
+\[
+\begin{array}{c|rrrr}
+ j\backslash r & 0 & 1 & 2 & 3\\ \hline
+ 0 & 1 & 1 & 1 & 1\\
+ 1 & 338 & 95 & 14 & -13\\
+ 2 & 8112 & 336 & -69 & 39\\
+ 3 & 11232 & -432 & 54 & -27
+\end{array}
+\]
+In particular $\sum_jP_j(r)=0$ for $r\ge1$, and $\sum_jjP_j(r)=-529,\,38,\,-16$ for $r=1,2,3$.
+\end{lemma}
+
+\begin{proof}
+For $A,B\in\GL_3(\F_3)$ we have $\tr((AYB)^\T z)=\tr(Y^\T A^\T zB^\T)$, and $z\mapsto A^\T zB^\T$ permutes the matrices of each rank; so $P_j$ depends only on $\rk Y$. Write $y_c,z_c$ for the columns of $Y,z$, so that $\tr(Y^\T z)=\sum_cy_c\cdot z_c$, and let $W^\perp$ denote orthogonal complements for the dot product. For a subspace $W\subseteq\F_3^3$, the columns of the matrices $z$ whose column space lies in $W$ range independently over $W$, so
+\[
+ \sum_{\mathrm{col}(z)\subseteq W}\chi_Y(z)=\prod_{c=1}^3\sum_{w\in W}\zeta^{y_c\cdot w}=3^{3\dim W}\,\one\bigl[W\subseteq\mathrm{col}(Y)^\perp\bigr].
+\]
+The M\"obius function of the lattice of subspaces of $\F_3^3$ is $\mu(W,U)=(-1)^e3^{\binom e2}$ with $e=\dim U-\dim W$~\cite{Rot64}, so M\"obius inversion gives $\sum_{\mathrm{col}(z)=U}\chi_Y(z)=\sum_{W\subseteq U}\mu(W,U)\,3^{3\dim W}\one[W\subseteq\mathrm{col}(Y)^\perp]$. Since $\rk z=\dim\mathrm{col}(z)$, summing over the subspaces $U$ of dimension $j$ and counting the pairs $W\subseteq U$ with $\dim W=i$ and $W$ inside the $(3-r)$-dimensional space $\mathrm{col}(Y)^\perp$ gives
+\[
+ P_j(r)=\sum_{i=0}^{j}(-1)^{j-i}\,3^{3i+\binom{j-i}{2}}\binom{3-r}{i}_{\!3}\binom{3-i}{j-i}_{\!3},
+\]
+with Gaussian binomial coefficients; this is Delsarte's formula for the bilinear forms scheme~\cite{Del78}, and evaluating it gives the table. For example, for $j=1$ it reads $P_1(r)=27\binom{3-r}{1}_3-13$, which is $338,95,14,-13$. The script also computes the table by enumeration: for $Y=E_{11}$, $E_{11}+E_{22}$, $I$ and each $j$ it counts the matrices $z$ of rank $j$ with $\tr(Y^\T z)=0,1,2$; the last two counts $n_1,n_2$ coincide, so $P_j(r)=n_0+n_1(\zeta+\zeta^2)=n_0-n_1$. The last two claims are column sums of the table (the first also follows from orthogonality of the characters).
+\end{proof}
+
+For $0\le j\le3$ let $A_j$ be the adjacency operator of the rank-$j$ Cayley graph, $(A_j\phi)(x)=\sum_{\rk(y-x)=j}\phi(y)$. Since $(A_j\chi_Y)(x)=\chi_Y(x)\sum_{\rk z=j}\chi_Y(z)$, Lemma~\ref{lem:table} gives $A_j\chi_Y=P_j(\rk Y)\chi_Y$ (compare~\cite{Bab79,Del78}). Thus the Laplacian $L_j=v_jI-A_j$ has eigenvalue $v_j-P_j(\rk Y)$ on $\chi_Y$.
+
+\begin{lemma}[averaging]\label{lem:averaging}
+Let $K$ be a real symmetric kernel on $G$ and let $k_j$ be its average over the ordered pairs $(x,y)$ with $\rk(x-y)=j$.
+\begin{enumerate}[label=(\alph*)]
+\item If $K$ is positive semidefinite, then $\sum_jk_jP_j(r)\ge0$ for $r=0,1,2,3$.
+\item If $K$ is conditionally negative definite, that is $\sum_{x,y}c_xc_yK(x,y)\le0$ whenever $\sum_xc_x=0$, and vanishes on the diagonal, then $\sum_jk_jP_j(r)\le0$ for $r=1,2,3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The kernel $\bar K(x,y)=|\mathcal A|^{-1}\sum_{g\in\mathcal A}K(gx,gy)$ is again positive semidefinite, respectively conditionally negative definite, and by transitivity $\bar K(x,y)=k_{\rk(x-y)}$. Let $\rk Y=r$ and $\alpha_x=\chi_Y(x)$. Then
+\[
+ \sum_{x,y}\alpha_x\overline{\alpha_y}\bar K(x,y)=\sum_{x,y}\chi_Y(x-y)\,k_{\rk(x-y)}=3^9\sum_jk_jP_j(r).
+\]
+Because $\bar K$ is real and symmetric, the left side equals $Q(\Real\alpha)+Q(\operatorname{Im}\alpha)$, where $Q$ is the real quadratic form of $\bar K$. In case (a) this is nonnegative. In case (b) we have $Y\ne0$, so $\sum_x\alpha_x=0$; then $\Real\alpha$ and $\operatorname{Im}\alpha$ have coordinate sum zero and both terms are nonpositive.
+\end{proof}
+
+\section{The characteristic-three placement and the characteristic barrier}\label{sec:barrier}
+
+\begin{maintheorem}[characteristic-three isometric placement]\label{thm:A}
+Let $\kk$ be a field of characteristic $3$, so that $G=M_3(\F_3)\subseteq M_3(\kk)$, let $V=\kk^6$ and $\Gamma_x=\{(v,xv):v\in\kk^3\}$. Fix $m\ge1$ and let $F^x$ be the flag of range $m$ with $F^x_1=\dots=F^x_m=\Gamma_x$. Then for all $x,y\in G$, with $r=\rk(x-y)$,
+\[
+ d^2(F^x,F^y)=2m^2r,\qquad H(F^x,F^y)=2r.
+\]
+Consequently $M_j=2m^2j$ and $H_j=2j$ for all $j$, $b=f=0$, and $M_3=3M_1$. In particular $\Lambda_m(\kk)=3$ for every $m\ge1$.
+\end{maintheorem}
+
+\begin{proof}
+$(v,xv)\in\Gamma_y$ if and only if $(x-y)v=0$, so $\Gamma_x\cap\Gamma_y\cong\ker(x-y)$ has dimension $3-r$ (the rank of an $\F_3$-matrix does not change over $\kk$), and $|\Gamma_x+\Gamma_y|=3+r$. In the notation of Lemma~\ref{lem:adapted}, every basis vector has level $0$ or $m$ in each flag, and
+\[
+ \nu_{mm}=3-r,\qquad\nu_{m0}=\nu_{0m}=r,\qquad\nu_{00}=6-(3+r)=3-r.
+\]
+Hence $d^2=2rm^2$ and $H=2r$. Averaging gives $M_j=2m^2j$ and $H_j=2j$, so $b=2m^2(1+2-3)=0$ and $f=2m^2(2-2)=0$. The last claim follows from Corollary~\ref{cor:three}.
+\end{proof}
+
+The script checks $|\ker z|=3^{3-\rk z}$ for all $3^9$ matrices and the resulting histograms for $m\in\{1,2,3,4,6,8,12,16\}$.
+
+\begin{corollary}[characteristic barrier]\label{cor:barrier}
+Let $\mathcal I$ be any family of statements about placements that holds for every placement of flags in finite-dimensional $\F_3$-vector spaces. Examples are:
+\begin{enumerate}[label=(\roman*)]
+\item identities and inequalities among dimensions of lattice expressions (sums and intersections) of the flag subspaces that hold in every modular lattice of subspaces, such as the modular law and the identities of Lemmas~\ref{lem:adapted} and~\ref{lem:bracket};
+\item Shannon-type (polymatroid) inequalities, the Ingleton inequality~\cite{Ing71}, and every linear rank inequality valid for subspace arrangements over all fields~\cite{HRSV00};
+\item the quadrangle inequality of Lemma~\ref{lem:quadrangle} and its consequences;
+\item the Fourier inequalities of Lemma~\ref{lem:averaging} for kernels built from the flags that are positive semidefinite, or conditionally negative definite and zero on the diagonal, for every placement (for instance the fibre kernel $\one[F^x=F^y]$).
+\end{enumerate}
+Then $\mathcal I$ does not imply $M_3\le\lambda M_1$ for any $\lambda<3$, at any range $m$. Consequently every linear, semidefinite or submodular relaxation of $\Lambda_m$ whose constraints are drawn from such a family has value at least $3$, and exactly $3$ if it contains the two quadrangle constraints $b\ge0$, $f\ge0$.
+\end{corollary}
+
+\begin{proof}
+The placement of Theorem~\ref{thm:A} over $\kk=\F_3$ satisfies every member of $\mathcal I$ and has $M_3=3M_1>0$. Corollary~\ref{cor:three} gives the matching upper bound.
+\end{proof}
+
+\begin{remark}[characteristic two is essential]\label{rem:chartwo}
+In Theorem~\ref{thm:A}, $H_2=4$ while $b=f=0$. Hence no inequality of the form $H_2\le\alpha b+\beta f$ holds over $\F_3$, and any proof of $\Lambda_m(\F_2)\le3-\varepsilon$ must use an inequality that fails for some $\F_3$-representable configuration, such as the rank inequalities separating the Fano and non-Fano matroids~\cite{DFZ05}. The barrier is not an artefact of a particular relaxation: Theorem~\ref{thm:A} shows that the value $3$ is attained by honest linear algebra over $\F_3$. Over $\F_2$ the best ratio we know is $\frac{13}{6}$ (Proposition~\ref{prop:136}).
+\end{remark}
+
+\section{Negative-type placements: the \texorpdfstring{$13/9$}{13/9} ceiling}\label{sec:negtype}
+
+\begin{maintheorem}[negative-type placements]\label{thm:B}
+\leavevmode
+\begin{enumerate}[label=\textup{(B\arabic*)},start=0]
+\item If the kernel $(x,y)\mapsto d^2(F^x,F^y)$ of a placement is conditionally negative definite, then $M_3\le\frac{13}{9}M_1$.
+\item \emph{Coordinate placements are of negative type.} Suppose there is a basis $e_1,\dots,e_n$ of $V$ such that every $F^x_t$ is spanned by a subset of it, that is $F^x_t=\spn\{e_i:s_x(i)\ge t\}$ for score functions $s_x:\{1,\dots,n\}\to\{0,\dots,m\}$. Then $d^2(F^x,F^y)=\sum_i(s_x(i)-s_y(i))^2$, which is conditionally negative definite. This covers Hamming and one-hot codes and every rounding of arbitrary vectors $u_x$ of a real Hilbert space by thresholds, $s_x(i)=\#\{\ell\le m:\langle g_i,u_x\rangle\ge\theta_{i\ell}\}$.
+\item \emph{Representation placements are of negative type.} Let $\rho:(G,+)\to\GL(E)$ be a representation on a finite-dimensional vector space $E$ over a field $\kk$ of characteristic $\ne3$, and let $F^x$ be the flag of range $m$ with all levels equal to $U_x=\{(w,\rho(x)w):w\in E\}\subseteq E\oplus E$. Then $d^2(F^x,F^y)=2m^2\rk(\rho(x)-\rho(y))$, and this kernel is conditionally negative definite.
+\item The bound of \textup{(B0)} is attained by a coordinate placement: the one-hot code of the third row ($n=27$, $m=1$, $s_x(i)=1$ exactly when $i$ is the third row of $x$) has $M_1=\frac{18}{13}$ and $M_3=2$.
+\item For every constant $c$, the kernel $c-\frac23\rk(x-y)$ is not positive semidefinite: its Fourier coefficient at a character of rank $2$ equals $-\frac{76}{3}$. In particular there are no vectors $u_x$ in a real Hilbert space with $\langle u_x,u_y\rangle=1-\frac23\rk(x-y)$, and $\rk(x-y)$ is not conditionally negative definite.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{proof}
+(B0) By Lemma~\ref{lem:averaging}(b) with $k_j=M_j$ at $r=2$ and $r=3$,
+\[
+ 14M_1-69M_2+54M_3\le0,\qquad-13M_1+39M_2-27M_3\le0.
+\]
+Adding $39$ times the first to $69$ times the second eliminates $M_2$ and gives $-351M_1+243M_3\le0$, that is $M_3\le\frac{351}{243}M_1=\frac{13}{9}M_1$.
+
+(B1) The basis $e_1,\dots,e_n$ is adapted to every pair of flags, with levels $s_x(i)$ and $s_y(i)$, so \eqref{eq:coord} gives the formula. A squared Euclidean distance is conditionally negative definite: if $\sum_xc_x=0$ then $\sum_{x,y}c_xc_y\|p_x-p_y\|^2=-2\|\sum_xc_xp_x\|^2\le0$ (compare~\cite{Sch38}). Threshold roundings are coordinate placements with the indicated scores.
+
+(B2) The map $w\mapsto(w,\rho(x)w)$ identifies $U_x\cap U_y$ with $\ker(\rho(x)-\rho(y))$, so exactly as in the proof of Theorem~\ref{thm:A}, $d^2=2m^2\rk(\rho(x)-\rho(y))$. Let $\omega$ be a primitive cube root of unity in an extension field; it exists because $X^3-1$ is separable in characteristic $\ne3$. Each $\rho(z)$ satisfies $\rho(z)^3=\rho(3z)=1$, so it is diagonalisable over $\kk(\omega)$, and the commuting operators $\rho(z)$ are simultaneously diagonalisable: $E\otimes\kk(\omega)=\bigoplus_{\lambda}E_\lambda$, where $\lambda$ runs over homomorphisms $(G,+)\to\langle\omega\rangle$. Every such homomorphism is $z\mapsto\omega^{\tr(Y^\T z)}$ for a unique $Y\in G$; write $E_Y$ for the corresponding summand. Since $\rho(x)-\rho(y)=\rho(y)(\rho(x-y)-1)$ and ranks do not change under field extension,
+\[
+ \rk(\rho(x)-\rho(y))=\sum_{Y\in G}\dim E_Y\cdot\one\bigl[\tr(Y^\T(x-y))\ne0\bigr].
+\]
+Each indicator equals $\frac23\bigl(1-\Real\chi_Y(x-y)\bigr)=\frac13|\chi_Y(x)-\chi_Y(y)|^2$, a squared Euclidean distance in $\C\cong\R^2$. A nonnegative combination of conditionally negative definite kernels is conditionally negative definite.
+
+(B3) A rank-one matrix $uv^\T$ has nonzero third row if and only if $u_3\ne0$; there are $18\cdot26/2=234$ of them among the $338$ rank-one matrices, and every invertible matrix has nonzero third row. Here $d^2(F^x,F^y)=2\cdot\one[\text{third rows differ}]$, so $M_1=2\cdot\frac{234}{338}=\frac{18}{13}$, $M_3=2$, and $M_3/M_1=\frac{13}{9}$.
+
+(B4) The kernel is translation invariant, so its Fourier coefficient at a character of rank $r$ is $\sum_j(c-\frac23j)P_j(r)$. For $r=2$ this is $c\cdot0-\frac23\cdot38=-\frac{76}{3}$ by Lemma~\ref{lem:table}. If $\rk(x-y)$ were conditionally negative definite, Lemma~\ref{lem:averaging}(b) would give $\sum_jjP_j(2)\le0$, but this sum is $38$.
+\end{proof}
+
+\begin{remark}[scope]\label{rem:Bscope}
+Representations of $(G,+)$ in characteristic $\ne3$ are closed under tensor products, exterior and symmetric powers and Frobenius twists, so (B2) covers graph placements built from all of them; for $\kk=\F_2$ it covers the regular representation. Coordinate placements include apartments, in which all flags are spanned by subsets of one basis. The other Fourier coefficients of $1-\frac23\rk$ are $\frac{1058}{3}$, $\frac{32}{3}$ (ranks $1,3$) and $-\frac{41467}{3}$ (the trivial character), and the rank-two coefficient $-\frac{76}{3}$ does not depend on the additive constant. The placement of Theorem~\ref{thm:A} has $d^2=2m^2\rk(x-y)$, which by (B4) is not of negative type; this is how it escapes the ceiling $\frac{13}{9}$. Translation-invariant placements that are not graphs of representations also escape it: the two-level example of Proposition~\ref{prop:136} has $d^2$ depending only on $x-y$ and reaches $\frac{13}{6}>\frac{13}{9}$.
+\end{remark}
+
+\section{Two-level placements}\label{sec:twolevel}
+
+\begin{definition}[two-level placements]\label{def:twolevel}
+Let $\kappa>0$. A placement is \emph{two-level} with unit $\kappa$ if $\kappa\le d^2(F^x,F^y)\le2\kappa$ whenever $F^x\ne F^y$. Its \emph{fibres} are the classes of the relation $F^x=F^y$. For $0\le j\le3$ let $p_j$ be the fraction of the ordered pairs $(x,y)$ with $\rk(x-y)=j$ that satisfy $F^x=F^y$; in particular $p_0=1$.
+\end{definition}
+
+\subsection{Realisation over \texorpdfstring{$\F_2$}{F2}}
+
+\begin{lemma}[binary realisation of two-valued costs]\label{lem:tworeal}
+Let $\Gamma$ be a simple graph on $\{1,\dots,n\}$. There are an $\F_2$-vector space $W$, an integer $N$ and subspaces $U_1,\dots,U_n\subseteq W$ of dimension $N$, with $\dim W=2N$, such that for $i\ne j$
+\[
+ N-\dim(U_i\cap U_j)=\begin{cases}N/2,& ij\in E(\Gamma),\\ N,& ij\notin E(\Gamma).\end{cases}
+\]
+One may take $W=K^{\F_2^n}\oplus K^{\F_2^n}$ for any finite field $K$ of characteristic two containing an element of odd multiplicative order $o>2n$, with $N=[K:\F_2]\,2^n$.
+\end{lemma}
+
+\begin{proof}
+Let $c\in K$ have odd order $o>2n$ (a generator of $K^\times$ works when $|K|-1>2n$). Let $B$ be the symmetric $\{0,1\}$-matrix with $B_{ij}=0$ if $ij\in E(\Gamma)$ and $B_{ij}=1$ otherwise, including $B_{ii}=1$. On $K^{\F_2^n}$ with basis $(e_x)_{x\in\F_2^n}$ define
+\[
+ R_ie_x=c^{\,i\,s_i(x)}e_{x+e_i},\qquad s_i(x)=(-1)^{(Bx)_i}.
+\]
+Since $B_{ii}=1$ we have $s_i(x+e_i)=-s_i(x)$, hence $R_i^2=1$. Let $i\ne j$, $x\in\F_2^n$ and $y=x+e_i+e_j$. Using $s_i(x+e_j)=(-1)^{B_{ij}}s_i(x)$ one finds $R_iR_je_x=c^{\,t}e_y$ and $R_iR_je_y=c^{\,t'}e_x$ with
+\[
+ t=js_j(x)+(-1)^{B_{ij}}is_i(x),\qquad t'=-(-1)^{B_{ij}}js_j(x)-is_i(x).
+\]
+So $1-R_iR_j$ preserves each plane $\langle e_x,e_y\rangle$, where its determinant is $1-c^{\,t+t'}$. If $B_{ij}=0$ then $t+t'=0$ and $1-R_iR_j$ has rank one on the plane. If $B_{ij}=1$ then $t+t'=2(js_j(x)-is_i(x))$ with $0<|js_j(x)-is_i(x)|\le i+j<2n<o$; as $o$ is odd, $c^{\,t+t'}\ne1$ and the rank on the plane is two. The $2^{n-1}$ planes decompose the space, so $R_i-R_j=R_i(1-R_iR_j)$ has $K$-rank $2^{n-1}$ on edges and $2^n$ on non-edges. Put $U_i=\{(v,R_iv)\}$, regarded over $\F_2$. Then $U_i\cap U_j\cong\ker(R_i-R_j)$, and $N-\dim_{\F_2}(U_i\cap U_j)=[K:\F_2]\rk_K(R_i-R_j)$, which is $N/2$ or $N$.
+\end{proof}
+
+The script verifies the rank statement for all $8$ graphs on $3$ vertices over $\F_8$ and all $64$ graphs on $4$ vertices over $\F_{16}$.
+
+\begin{corollary}[every two-valued pseudometric occurs]\label{cor:realize}
+Let $\phi:G\to\{1,\dots,n\}$ be any map and $\Gamma$ any graph on $\{1,\dots,n\}$. With $U_i$ as in Lemma~\ref{lem:tworeal}, the flags $F^x=(U_{\phi(x)})$ of range $1$ in $W$ form a two-level placement with unit $\kappa=N$: $d^2(F^x,F^y)$ equals $0$ if $\phi(x)=\phi(y)$, $N$ if $\phi(x)\phi(y)\in E(\Gamma)$, and $2N$ otherwise.
+\end{corollary}
+
+\begin{proof}
+For range-one flags of equal dimension $N$, $d^2=2(N-|U\cap U'|)$ (Section~\ref{sec:flags}).
+\end{proof}
+
+\begin{proposition}[a two-level placement with ratio $13/6$]\label{prop:136}
+Let $\pi:G\to M_{2\times3}(\F_3)$ keep the first two rows and let $\Gamma$ be the graph on the $729$ matrices of $M_{2\times3}(\F_3)$ in which $y\ne y'$ are adjacent when $\rk(y-y')=1$. The placement of Corollary~\ref{cor:realize} with $\phi=\pi$ satisfies $d^2(F^x,F^y)=N\rk\pi(x-y)$ and
+\[
+ (M_1,M_2,M_3)=\Bigl(\tfrac{12}{13},\tfrac{22}{13},2\Bigr)N,\qquad b=\tfrac8{13}N,\qquad f=\tfrac2{13}N,\qquad\frac{M_3}{M_1}=\frac{13}{6}.
+\]
+It is translation invariant, its fibres are the cosets of the third-row subspace $\{e_3v^\T:v\in\F_3^3\}$, and $p_1=\frac1{13}$. Hence $\Lambda_m(\F_2)\ge\frac{13}{6}$ for every $m$.
+\end{proposition}
+
+\begin{proof}
+$d^2(F^x,F^y)$ is $0,N,2N$ according as $\rk\pi(x-y)=0,1,2$. Among the $338$ rank-one matrices, the $26$ of the form $e_3v^\T$ have $\pi=0$ and the other $312$ have $\rk\pi=1$; so $M_1=\frac{312}{338}N=\frac{12}{13}N$ and $p_1=\frac{26}{338}=\frac1{13}$. Among the $8112$ rank-two matrices, $2496$ have $\rk\pi=1$ and $5616$ have $\rk\pi=2$, so $M_2=\frac{2496+2\cdot5616}{8112}N=\frac{22}{13}N$. An invertible matrix has two independent first rows, so $M_3=2N$.
+\end{proof}
+
+\subsection{Rank-one cliques}
+
+\begin{lemma}[rank-one cliques]\label{lem:clique}
+Let $S\subseteq G$ satisfy $\rk(s-s')\le1$ for all $s,s'\in S$, and let $x\in S$. Then $S-x$ is contained in $\{uv^\T:v\in\F_3^3\}$ for some $u\ne0$, or in $\{uv^\T:u\in\F_3^3\}$ for some $v\ne0$. In particular $|S|\le27$, and each $x\in S$ has at most $26$ elements $y\in S$ with $\rk(y-x)=1$.
+\end{lemma}
+
+\begin{proof}
+Every nonzero element of $S-x$ has rank one; write it as $a\alpha^\T$ with \emph{column line} $\langle a\rangle$ and \emph{row line} $\langle\alpha\rangle$. If $A=a\alpha^\T$ and $B=b\beta^\T$ have $a\notin\langle b\rangle$ and $\alpha\notin\langle\beta\rangle$, choose $y$ with $\alpha\cdot y=1$, $\beta\cdot y=0$ and $y'$ with $\alpha\cdot y'=0$, $\beta\cdot y'=1$; then $(A-B)y=a$ and $(A-B)y'=-b$ are independent, so $\rk(A-B)=2$. Since $A-B$ is a difference of two elements of $S$, any two nonzero elements of $S-x$ share their column line or their row line. Suppose that neither all column lines nor all row lines coincide. Choose $A,B$ with different column lines; they share a row line $\ell$. Choose $C$ whose row line is not $\ell$. Then $C$ shares the column line of $A$ and also that of $B$, which differ; a contradiction.
+\end{proof}
+
+The script checks, for all $338^2$ ordered pairs of rank-one matrices, that $\rk(A-B)\le1$ exactly when they share a column line or a row line, and that each of the $26$ maximal cliques through $0$ (one for each of the $13$ projective points, as a column line or as a row line) has $26$ nonzero elements.
+
+\subsection{The two-level theorem}
+
+\begin{maintheorem}[two-level placements]\label{thm:C}
+Let a two-level placement have $M_1>0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $M_3\le\frac{26}{9}M_1$.
+\item If $p_1\le\frac1{13}$, then $M_3\le\frac{13}{6}M_1$. Equality holds for the placement of Proposition~\ref{prop:136}.
+\item The hypothesis of \textup{(ii)} holds whenever every fibre is a rank-one clique, that is $\rk(y-y')\le1$ whenever $F^y=F^{y'}$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{proof}
+Since $d^2=0$ within fibres and $\kappa\le d^2\le2\kappa$ across fibres, $M_1\ge\kappa(1-p_1)$ and $M_3\le2\kappa(1-p_3)$.
+
+(i) The fibre kernel $\tau(x,y)=\one[F^x=F^y]=\sum_{\text{fibres }A}\one_A(x)\one_A(y)$ is positive semidefinite, with averages $p_j$. Lemma~\ref{lem:averaging}(a) at $r=3$ and $r=2$ gives
+\[
+ 1-13p_1+39p_2-27p_3\ge0,\qquad1+14p_1-69p_2+54p_3\ge0.
+\]
+Adding $69$ times the first to $39$ times the second gives $108-351p_1+243p_3\ge0$, that is $13p_1\le4+9p_3$, or $1-p_1\ge\frac9{13}(1-p_3)$. If $p_3=1$ then $M_3=0$. Otherwise $M_3\le2\kappa(1-p_3)\le\frac{26}{9}\kappa(1-p_1)\le\frac{26}{9}M_1$.
+
+(ii) $M_1\ge\frac{12}{13}\kappa$ and $M_3\le2\kappa$.
+
+(iii) By Lemma~\ref{lem:clique} every $x$ has at most $26$ rank-one neighbours in its fibre, so $p_1\le\frac{26}{338}=\frac1{13}$.
+\end{proof}
+
+\begin{remark}[how good is $26/9$]\label{rem:2690}
+The two Delsarte inequalities used in (i) are both tight for the partition of $G$ into the cosets of the $2\times3$ block $\{z:\text{third row }0\}$, for which $p=(1,\frac4{13},\frac1{13},0)$: this block contains $104$ rank-one and $624$ rank-two matrices. However, the best two-level ratio for that partition is only $\frac{13}{9}$ (Proposition~\ref{prop:survey}), so we do not know whether $\frac{26}{9}$ is sharp. Since $\frac{26}{9}<3$, any family of placements with $M_3/M_1\to3$ must contain pairs of nonzero squared distances whose ratio exceeds $2$.
+\end{remark}
+
+\subsection{Reduction to a single set}
+
+For $A\subseteq G$ and $w\in G$ let $a_A(w)$ and $b_A(w)$ be the numbers of $y\in A$ with $\rk(w-y)=1$ and with $\rk(w-y)=3$, and put
+\[
+ e(A)=\sum_{w\in A}\Bigl(a_A(w)-26-\frac{b_A(w)}{36}\Bigr).
+\]
+
+\begin{proposition}[one-set reduction]\label{prop:oneset}
+Suppose that
+\[
+ \textup{(S)}\qquad e(A)\le\sum_{w\notin A}\min\Bigl(a_A(w),\frac{b_A(w)}{72}\Bigr)\qquad\text{for every }A\subseteq G.
+\]
+Then every two-level placement satisfies $M_3\le\frac{13}{6}M_1$. More precisely, it suffices that \textup{(S)} hold for every fibre of the placement.
+\end{proposition}
+
+\begin{proof}
+Scale so that $\kappa=1$. Let $\Sigma_j$ be the sum of $d^2(F^x,F^y)$ over ordered pairs of rank $j$, so that $M_j=\Sigma_j/(3^9v_j)$. Because $13\cdot11232=72\cdot6\cdot338$, the inequality $6M_3\le13M_1$ is equivalent to $\Sigma_3\le72\Sigma_1$.
+
+For distinct fibres $A,B$ let $n_j(A,B)$ be the number of ordered pairs in $A\times B$ of rank $j$; it is symmetric in $A,B$. The squared distance between $A$ and $B$ is a constant $c\in[1,2]$, and with $g=n_3-72n_1$ we have $cg\le g+\max(g,0)=2n_3-72n_1-72\min(n_1,n_3/72)$. Summing over ordered pairs of distinct fibres,
+\[
+ \Sigma_3-72\Sigma_1\le\sum_{A\ne B}\Bigl(2n_3(A,B)-72n_1(A,B)-72\min\bigl(n_1(A,B),\tfrac{n_3(A,B)}{72}\bigr)\Bigr).
+\]
+Let $\Sigma^\tau_j$ be the number of ordered rank-$j$ pairs within fibres, so $\sum_{A\ne B}n_j(A,B)=3^9v_j-\Sigma^\tau_j$. Since $2\cdot11232-72\cdot338=-72\cdot26$, the right side equals
+\[
+ 72\Bigl(\Sigma^\tau_1-26\cdot3^9-\tfrac1{36}\Sigma^\tau_3-\sum_{A\ne B}\min\bigl(n_1(A,B),\tfrac{n_3(A,B)}{72}\bigr)\Bigr).
+\]
+Now $\Sigma^\tau_1-26\cdot3^9-\frac1{36}\Sigma^\tau_3=\sum_Ae(A)$. For a fixed fibre $A$ we have $n_1(A,B)=\sum_{w\in B}a_A(w)$ and $n_3(A,B)=\sum_{w\in B}b_A(w)$, and $\min$ is superadditive, $\min(a+a',c+c')\ge\min(a,c)+\min(a',c')$; hence
+\[
+ \sum_{B\ne A}\min\Bigl(n_1(A,B),\frac{n_3(A,B)}{72}\Bigr)\ge\sum_{w\notin A}\min\Bigl(a_A(w),\frac{b_A(w)}{72}\Bigr).
+\]
+Therefore (S) for every fibre gives $\Sigma_3\le72\Sigma_1$.
+\end{proof}
+
+\begin{remark}[structure of (S)]\label{rem:S}
+Write $e(A)=\one_A^\T\mathcal M\one_A$ with $\mathcal M=A_1-\frac1{36}A_3-26I$. Every row sum of $\mathcal M$ is $338-\frac{11232}{36}-26=0$, so $\mathcal M\one=0$ and $e(G\setminus A)=e(A)$. Inequality (S) is an equality for $A=\emptyset$ and $A=G$. For a subspace $Z$ (and then for each of its cosets, since rank is translation invariant), write $n_j(\bar z)$ for the number of rank-$j$ matrices in the coset $\bar z$ of $Z$, and $n_j(Z)=n_j(\bar0)$. Then $a_Z(w)=n_1(\bar w)$ and $b_Z(w)=n_3(\bar w)$, and using $\min(a,c)=c-(c-a)_+$ and $\sum_{\bar z}n_3(\bar z)=11232$, (S) for $A=Z$ becomes the coset inequality
+\[
+ \sum_{\bar z\ne\bar0}\Bigl(\frac{n_3(\bar z)}{72}-n_1(\bar z)\Bigr)_+\le182-n_1(Z)+\frac{n_3(Z)}{72}.
+\]
+For the third-row subspace both sides equal $156$: its $624$ cosets with $\rk\pi=2$ contain no rank-one and $18$ invertible matrices each, contributing $\frac14$ each, while its $104$ cosets with $\rk\pi=1$ contain no invertible matrix.
+\end{remark}
+
+\begin{proposition}[exact survey of coset partitions]\label{prop:survey}
+For a subspace $Z\subseteq G$, consider the two-level placements whose fibres are the cosets of $Z$. Let $64$ subspaces $Z$ be: the two $27$-element cliques (third-row and first-column subspaces), the $2\times3$ and $2\times2$ blocks, the diagonal, strictly upper triangular, upper triangular and symmetric matrices, the lines spanned by $E_{11}$ and by $I$, the planes $\langle E_{11},E_{22}\rangle$ and $\langle E_{11},E_{21}\rangle$, $40$ pseudo-random subspaces with $1$ to $6$ generators, and $12$ spans of pseudo-random rank-one matrices. For each of them, the coset inequality of Remark~\ref{rem:S} holds, and the exact maximum of $M_3/M_1$ over all two-level placements with fibres the cosets of $Z$ is at most $\frac{13}{6}$. The overall maximum is exactly $\frac{13}{6}$, attained by the third-row subspace (and, by transposition and the action of $\GL_3(\F_3)\times\GL_3(\F_3)$, by every $27$-element clique subspace); the $2\times3$ block gives exactly $\frac{13}{9}$.
+\end{proposition}
+
+\begin{proof}
+Two observations make the computation exact. First, let the fibres be the cosets of $Z$ and let $c(\bar x,\bar y)\in[1,2]$ be the squared distance between distinct cosets (with $\kappa=1$). Translating $c$ by $\bar t\in G/Z$ does not change any $M_j$, because rank is translation invariant, and $M_j$ is linear in $c$; so the average $\bar c$ over all translations has the same $M_j$, still takes values in $[1,2]$, and depends only on $\bar y-\bar x$. Thus $M_3/M_1$ is a ratio of two linear functions of the vector $(\bar c(\bar z))_{\bar z\ne\bar0}$ ranging over a box (with $\bar c(\bar z)=\bar c(-\bar z)$), with positive denominator, and such a ratio attains its maximum at a vertex, $\bar c(\bar z)\in\{1,2\}$. Dinkelbach's iteration~\cite{Din67} (alternately maximise numerator minus $\lambda$ times denominator over vertices, which separates over $\bar z$, and update $\lambda$ to the ratio) terminates at the exact maximum in rational arithmetic. Second, by Corollary~\ref{cor:realize} every vertex is realised by an actual $\F_2$-placement with these fibres. The script computes the coset counts $n_j(\bar z)$ for each listed $Z$ (the pseudo-random generators come from a fixed linear congruential sequence), checks the coset inequality and runs Dinkelbach's iteration. The equivalences in the last sentence hold because $x\mapsto x^\T$ and $x\mapsto AxB$ preserve rank differences and map cosets of a subspace to cosets of its image.
+\end{proof}
+
+\begin{conjecture}\label{conj:136}
+Every two-level placement satisfies $M_3\le\frac{13}{6}M_1$. By Proposition~\ref{prop:oneset} it suffices to prove \textup{(S)}; by Theorem~\ref{thm:C}(ii) a counterexample must have $p_1>\frac1{13}$.
+\end{conjecture}
+
+\part{Affine networks}\label{part:networks}
+
+\section{Binary tensor networks}\label{sec:networks}
+
+A \emph{site set} is a finite set $\mathcal V$. A \emph{boundary} assigns to each site a finite set of binary \emph{legs}. All tensors take values in $\F_2$ unless stated otherwise.
+
+\begin{definition}[networks]\label{def:network}
+A \emph{network} $\mathcal N$ on $\mathcal V$ consists of a \emph{supply array} $s=(s_{uv})$ of nonnegative integers indexed by unordered pairs of distinct sites, and a local tensor $M_v$ at each site. For each pair $\{u,v\}$ there are $s_{uv}$ binary \emph{bond variables} seen by $u$ and by $v$; each site may also carry finitely many \emph{hidden variables} seen by it alone. $M_v$ is a function of the legs, bond variables and hidden variables at $v$. The value of $\mathcal N$ at a boundary assignment $x$ is
+\[
+ \mathcal N(x)=\sum_{y}\ \prod_{v\in\mathcal V}M_v(x_v,y_v),
+\]
+where $y$ ranges over all assignments of bond and hidden variables and $x_v,y_v$ are the restrictions to the variables seen by $v$. For a symmetric array $\pi$ on pairs, the \emph{$\pi$-price} of $\mathcal N$ is $\pi\cdot s=\sum\pi_{uv}s_{uv}$; the \emph{total supply} is $S=\sum s_{uv}$.
+\end{definition}
+
+\begin{definition}[demands]\label{def:demand}
+A \emph{demand array} $D=(D_{uv})$ prescribes $D_{uv}$ \emph{demanded bits} on each pair; each demanded bit consists of one leg at $u$ and one leg at $v$, and all legs are distinct. The \emph{target} is $T_D=\prod_{\{u,v\}}\prod_{\text{bits on }uv}[x_u=x_v]$, and a network \emph{implements} $D$ if its value is $T_D$.
+\end{definition}
+
+\begin{lemma}[flattening; the cut test]\label{lem:flat}
+Let $\mathcal V=I\sqcup J$ and write $s(I,J)=\sum_{u\in I,v\in J}s_{uv}$ and $D(I,J)$ for the number of demanded bits crossing the cut. Viewed as a matrix with rows indexed by the legs at $I$ and columns by the legs at $J$, a network has rank at most $2^{s(I,J)}$ and $T_D$ has rank exactly $2^{D(I,J)}$. Hence every network implementing $D$ satisfies $s(I,J)\ge D(I,J)$ for every cut.
+\end{lemma}
+
+\begin{proof}
+Fix the values of the bond variables crossing the cut. The remaining sum factors into a function of the legs at $I$ times a function of the legs at $J$, a matrix of rank at most one; summing over the $2^{s(I,J)}$ crossing values gives the first claim. The target is the Kronecker product of the identity matrix of size $2^{D(I,J)}$, formed by the crossing equalities, with nonzero rank-one factors formed by the equalities inside $I$ and inside $J$.
+\end{proof}
+
+We say that a pair $(s,D)$ \emph{passes the cut test with slack $\sigma$} if $s(I,J)-D(I,J)\ge\sigma$ for every cut with $I,J\ne\emptyset$.
+
+\begin{definition}[affine networks]\label{def:affinenet}
+A network is \emph{affine} if every local tensor is the indicator of an affine subspace of the space of variables seen by its site. The global solutions (assignments of all variables satisfying every local constraint) then form an affine space, if nonempty; let $P$ be its projection to the boundary and $\ell$ the dimension of its fibres. The value at $x$ is the parity of the number of solutions extending $x$, so the network equals $\one_P$ if $\ell=0$ and vanishes if $\ell>0$. In particular an affine network implements $D$ if and only if $P$ is the demanded space $X=\{x:\text{the two legs of every demanded bit agree}\}$ and $\ell=0$.
+\end{definition}
+
+Routing networks, in which each demanded bit travels along a path of bonds with equality constraints at intermediate sites, are affine.
+
+\section{The affine price and the two-level test}\label{sec:affine}
+
+\begin{maintheorem}[affine price of equal-dimensional binary placements]\label{thm:D}
+Let $\mathcal V$ be a site set and $(E_v)_{v\in\mathcal V}$ subspaces of a finite-dimensional $\F_2$-space $E$, all of the same dimension $N$, and put $\pi(u,v)=N-\dim(E_u\cap E_v)$. Then every affine network on $\mathcal V$ implementing a demand array $D$, with supply $s$ on arbitrary pairs, satisfies
+\[
+ \pi\cdot s\ge\pi\cdot D.
+\]
+\end{maintheorem}
+
+\begin{proof}
+\emph{Linearisation.} Give each site its own copy $y^{(u)}$, $y^{(v)}$ of every incident bond bit $y$ on $\{u,v\}$, so that site $v$ constrains only its own variables, and introduce the \emph{discrepancy functional} $\varphi_y=y^{(u)}+y^{(v)}$. The global solutions are the tuples of local solutions on which every $\varphi_y$ vanishes. Since the network implements $D$ and $0\in X$, there is a unique solution over the zero boundary; translating all variables by it, each local solution set becomes a linear space $\Sol_v$. Let $\Sigma=\bigoplus_v\Sol_v$ and $\Sigma_0=\Sigma\cap\bigcap_y\ker\varphi_y$. The boundary projection maps $\Sigma_0$ bijectively onto $X$, whose dimension $p$ is the number of demanded bits. Choose a set $\mathcal B$ of $e$ bond bits whose functionals $\varphi_y|_\Sigma$ form a basis of the span of all of them; then $\Sigma_0=\Sigma\cap\bigcap_{y\in\mathcal B}\ker\varphi_y$ and $\dim\Sigma=p+e$.
+
+\emph{Lifting.} Let $\Lambda=\bigoplus_v\Sol_v\otimes E_v\subseteq\Sigma\otimes E$; thus every variable of site $v$ now takes values in $E_v$, and $\dim\Lambda=N(p+e)$. For $y\in\mathcal B$ on $\{u,v\}$ the map $\varphi_y\otimes\mathrm{id}_E$ sends $\Lambda$ into $E_u+E_v$, of dimension $N+\pi(u,v)$. So the common kernel $\Lambda_{\mathcal B}$ of these maps satisfies
+\[
+ \dim\Lambda_{\mathcal B}\ge N(p+e)-\sum_{y\in\mathcal B}\bigl(N+\pi(y)\bigr)=Np-\sum_{y\in\mathcal B}\pi(y).
+\]
+Since $\ker(\varphi\otimes\mathrm{id}_E)=\ker\varphi\otimes E$ and intersections of such spaces are taken coordinatewise in a basis of $E$, we get $\Lambda_{\mathcal B}\subseteq\Sigma_0\otimes E$, which maps injectively to $X\otimes E$ under the boundary projection. For a demanded bit between $u$ and $v$, the lifted values of its two legs coincide (they coincide on $\Sigma_0$) and lie in $E_u$ and in $E_v$; so they lie in $E_u\cap E_v$, of dimension $N-\pi(u,v)$. Hence $\dim\Lambda_{\mathcal B}\le\sum_{\text{demanded bits}}(N-\pi)=Np-\pi\cdot D$.
+
+\emph{Comparison.} The two bounds give $\pi\cdot D\le\sum_{y\in\mathcal B}\pi(y)\le\pi\cdot s$, since $\pi\ge0$ and $\mathcal B$ contains at most $s_{uv}$ bits on each pair.
+\end{proof}
+
+\begin{remark}[special cases]\label{rem:Dspecial}
+(a) Taking $E=\F_2^2$, $E_v=\langle e_1\rangle$ for $v\in I$ and $E_v=\langle e_2\rangle$ for $v\in J$ gives $\pi=$ the indicator of pairs crossing the cut, and Theorem~\ref{thm:D} reduces to the cut test of Lemma~\ref{lem:flat} (for affine networks). (b) If $(U_x)$ is a placement of range one by subspaces of dimension $N$, then $d^2(U_x,U_y)=2\pi(x,y)$; so every equal-dimensional range-one $\F_2$-placement in the sense of Part~\ref{part:flags} is a valid price for affine networks on the indexing set. (c) The proof uses only $\dim E_v=N$, $\dim(E_u+E_v)=N+\pi(u,v)$ and $\dim(E_u\cap E_v)=N-\pi(u,v)$, and it uses linearity of the local constraints in an essential way; we make no claim about nonlinear networks.
+\end{remark}
+
+\begin{maintheorem}[two-level test for affine networks]\label{thm:E}
+Let an affine network implement a demand array $D$ with supply $s$, put $w=s-D$ (on all pairs), and let
+\[
+ W^+=\sum_{e}\max(w_e,0),\qquad W^-=\sum_e\max(-w_e,0).
+\]
+Then $W^+\ge2W^-$.
+\end{maintheorem}
+
+\begin{proof}
+Number the sites $1,\dots,n$ and let $\Gamma=\{e:w_e>0\}$. Lemma~\ref{lem:tworeal} provides $\F_2$-subspaces of equal dimension $N$ with $\pi=\frac N2(2-\one_\Gamma)$. By Theorem~\ref{thm:D}, $0\le\pi\cdot w=\frac N2\bigl(\sum_{w_e>0}w_e+2\sum_{w_e\le0}w_e\bigr)=\frac N2(W^+-2W^-)$.
+\end{proof}
+
+Since $\sum_e(2-\one_\Gamma(e))w_e\ge\sum_e\min(w_e,2w_e)=W^+-2W^-$ for every graph $\Gamma$, the graph $\{w>0\}$ is the best choice among all prices of Lemma~\ref{lem:tworeal}.
+
+\begin{example}[$K_{4,4}$]\label{ex:k44}
+Let $\mathcal V$ consist of two parts of four sites, let $D$ demand $2B$ bits on each of the $28$ pairs, and allow supply only on the $16$ cross pairs. Then the $12$ pairs inside the parts have $w=-2B$, so $W^-\ge24B$, and $W^+-W^-=\sum_ew_e=S-56B$. Theorem~\ref{thm:E} gives $S-56B\ge W^-\ge24B$, that is, every such affine network has total supply $S\ge80B$. Routing each bit inside a part through a common neighbour on the other side shows that $80B$ is attained; for even $B$, spreading these bits evenly over the four common neighbours gives the uniform supply $5B$ on every cross pair, with $W^+=48B=2W^-$.
+\end{example}
+
+\section{Degree extraction}\label{sec:extract}
+
+\begin{definition}[polynomial-affine networks]\label{def:polyaffine}
+A \emph{polynomial-affine network} of degree at most $\delta$ has local tensors $\one[\text{local affine constraints}]\cdot f_v$, where the $f_v$ are polynomials, with coefficients in a common field of characteristic two, in the variables seen by $v$, and $\sum_v\deg f_v\le\delta$. Its \emph{affine shadow} is the affine network obtained by deleting the factors $f_v$; let $P$ and $\ell$ be the boundary projection and the fibre dimension of the shadow's solution space. The \emph{net degree} is $\delta-\ell$. Degrees of functions on $\F_2^r$ are degrees of their multilinear representatives; invertible affine changes of coordinates preserve them.
+\end{definition}
+
+\begin{theorem}[degree extraction]\label{thm:extract}
+Suppose the product of $p$ demanded equalities on $2p$ distinct legs equals a sum $\mathcal N_1+\dots+\mathcal N_h$ of nonzero polynomial-affine networks, $\mathcal N_i$ of degree at most $\delta_i$ with shadow data $(P_i,\ell_i)$. Then for some $i$ the shadow of $\mathcal N_i$, after pinning some legs to constants, forgetting some legs (turning them into hidden variables) and pinning some internal variables, is an affine network with the same supplies implementing a subproduct of at least
+\[
+ p-(\delta_i-\ell_i)-2(h-1)
+\]
+of the demanded equalities.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (fibre summation).} Choose affine coordinates $(t,\kappa)$ on the shadow's solution space, with $t$ parametrising $P_i$ and $\kappa\in\F_2^{\ell_i}$ along the fibres. Every variable is an affine function of $(t,\kappa)$, so the product of the factors $f_v$ is a polynomial of degree at most $\delta_i$ in $(t,\kappa)$. Summing over $\kappa$ kills every multilinear monomial not divisible by all $\kappa$-coordinates, as it is counted an even number of times. Hence $\mathcal N_i$ is supported on $P_i$ and has degree at most $\delta_i-\ell_i$ in the coordinates $t$.
+
+\emph{Step 2 (extension by zero).} If $g$ has degree at most $\eta$ on an affine flat $F$ of codimension $c$ in an affine space $Y$, its extension by zero to $Y$ has degree at most $\eta+c$: in affine coordinates with $F=\{u_1=\dots=u_c=0\}$ it equals $\prod_{j\le c}(1+u_j)\cdot g$. The indicator of a nonempty flat of codimension $c$ has degree exactly $c$.
+
+\emph{Step 3 (restriction).} Let $X\subseteq\F_2^{2p}$ be the demanded space, of dimension $p$. Start with $Y=\F_2^{2p}$ and all branches alive. While some live branch $i$ has $X\cap Y\not\subseteq P_i$: if $P_i\cap Y=\emptyset$, declare $i$ dead; otherwise pick $x_0\in(X\cap Y)\setminus P_i$ and an affine function $\lambda$ constant on $P_i\cap Y$ with $\lambda(x_0)$ different from that constant, replace $Y$ by the hyperplane $\{\lambda=\lambda(x_0)\}$ of $Y$, and declare $i$ dead. Dead branches vanish on $Y$, and $X\cap Y\ne\emptyset$ throughout. Since $\one_{X\cap Y}=\sum_{\text{live}}\mathcal N_i|_Y\ne0$, some branch stays alive, so $\codim Y\le h-1$. At the end $X':=X\cap Y\subseteq P_i$ for every live $i$.
+
+\emph{Step 4 (degree comparison).} On $Y$ the indicator of $X'$ has degree $\dim Y-\dim X'$, while by Steps 1--2 each live $\mathcal N_i|_Y$ has degree at most $\delta_i-\ell_i+\dim Y-\dim(P_i\cap Y)$. Degree is subadditive, so some live $i$ satisfies $\dim(P_i\cap Y)-\dim X'\le\delta_i-\ell_i$. Using $\dim(P_i\cap Y)\ge\dim P_i-\codim Y$, $\dim X'\le\dim(P_i\cap X)$ and $\dim X'\ge p-\codim Y$, we obtain
+\[
+ \dim P_i+p-2\dim(P_i\cap X)\le\delta_i-\ell_i+2\codim Y\le\delta_i-\ell_i+2(h-1).
+\]
+
+\emph{Step 5 (pin and forget).} Let $\Delta:\F_2^{2p}\to\F_2^p$ take the $p$ pair differences, so $X=\ker\Delta$. Since $P_i\cap X\supseteq X'\ne\emptyset$, $\Delta(P_i)$ is a linear space of dimension $\rho=\dim P_i-\dim(P_i\cap X)$. Choose $\rho$ pairs on whose differences $\Delta(P_i)$ projects injectively, and pin both legs of each of them to their values at a fixed point of $P_i\cap X$. The pinned part of $P_i$ then lies in $X$ and has dimension at least $\dim(P_i\cap X)-\rho$. Choose an information set of that many unpinned pairs, forget both legs of every other unpinned pair, and pin to zero a set of internal variables forming coordinates on the fibre directions, so that every boundary value has exactly one extension. The result is an affine network with unchanged supplies implementing the product of the kept equalities, and their number is at least $2\dim(P_i\cap X)-\dim P_i\ge p-(\delta_i-\ell_i)-2(h-1)$.
+\end{proof}
+
+\section{An instance beyond all cut tests}\label{sec:p26}
+
+\subsection{Twenty-six projections}
+
+Let
+\[
+ K=\begin{pmatrix}1&0&1\\0&1&0\\-1&0&0\end{pmatrix},\qquad K^{-1}=\begin{pmatrix}0&0&-1\\0&1&0\\1&0&1\end{pmatrix}\qquad\text{over }\F_3.
+\]
+For a subspace $U\subseteq\F_3^3$ put $U^\perp=\{y:x^\T Ky=0\ \forall x\in U\}$, so $\dim U^\perp=3-\dim U$. When $U\cap U^\perp=0$ let $A_U$ be the projection onto $U$ along $U^\perp$. For a point $U=\langle x\rangle$ this is $A_U=xx^\T K/(x^\T Kx)$ with $x^\T Kx=x_1^2+x_2^2$; for a plane $U=\{y:a^\T y=0\}$ it is $A_U=I-K^{-1}aa^\T/(a^\T K^{-1}a)$ with $a^\T K^{-1}a=a_2^2+a_3^2$; and $A_0=0$, $A_{\F_3^3}=I$. These projections exist for all $28$ subspaces except the point $\langle e_3\rangle$ and the plane $\{x_1=0\}$. The $26$ \emph{labels} occupy slots as follows:
+\begin{itemize}[leftmargin=*]
+\item $0$--$11$: the points with representatives $(0,1,z)$ for $z=0,1,2$, then $(1,y,z)$ in lexicographic order;
+\item $12$--$23$: the planes whose normals are these twelve triples reversed, in the same order;
+\item $24$: the zero subspace; $25$: the whole space.
+\end{itemize}
+The first three points and the first three planes are \emph{near}, the other eighteen \emph{far}; the \emph{middle coordinate} of a point or a plane is the middle entry of its representative or normal.
+
+\begin{lemma}[rank of differences]\label{lem:projrank}
+For two labels $U,V$, $\rk(A_U-A_V)=\dim U+\dim V-2\dim(U\cap V)$.
+\end{lemma}
+
+\begin{proof}
+If $A_Uy=A_Vy=z$ then $z\in U\cap V$ and $y-z\in U^\perp\cap V^\perp$; conversely both spaces lie in $\ker(A_U-A_V)$. Since $(U\cap V)\cap(U^\perp\cap V^\perp)\subseteq U\cap U^\perp=0$ and $U^\perp\cap V^\perp=(U+V)^\perp$ has dimension $3-\dim(U+V)$, the kernel has dimension $\dim(U\cap V)+3-\dim(U+V)$.
+\end{proof}
+
+Among the $325$ pairs of labels, $69$, $156$ and $100$ have rank $1$, $2$ and $3$. Define the integer array $w$ on pairs by Table~\ref{tab:p26}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+\multicolumn{2}{@{}l}{same layer (point--point or plane--plane)} & \multicolumn{2}{l@{}}{point--plane}\\
+\midrule
+both near & $36$ & incident, one near & $62$\\
+one near, one far & $-3$ & incident, both far & $70$\\
+both far, equal middle coordinate & $15$ & not incident, both near & $-10$\\
+both far, different middle coordinates & $11$ & not incident, one near & $-29$\\
+ & & not incident, both far & $-32$\\
+\midrule
+\multicolumn{4}{@{}l}{zero--point and whole--plane: $32$ near, $25$ far;\qquad zero--plane and whole--point: $13$ near, $-4$ far;}\\
+\multicolumn{4}{@{}l}{zero--whole: $-6$.}\\
+\bottomrule
+\end{tabular}
+\caption{The signed array $w$ on the $26$ labels (a near point and a near plane are never incident).}
+\label{tab:p26}
+\end{table}
+
+For a side $C$ (a set of labels) let $\delta_C$ be the indicator of the pairs crossing $C$. For a supply or demand array $a$ write $a(C)=a\cdot\delta_C$. The \emph{square-root rank price} of an array $a$ is $\pr(a)=\sum_{\{U,V\}}a_{UV}\sqrt{\rk(A_U-A_V)}$.
+
+\begin{proposition}[cut slack and price gap]\label{prop:p26}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $w\cdot\delta_C\ge0$ for every side $C$, and exactly $431$ nontrivial cuts (a cut and its complement counted once) attain equality. The sums of $w$ over the pairs of rank $1,2,3$ are $3648$, $924$ and $-2868$; its positive entries sum to $4806$ and its negative entries to $-3102$.
+\item Let $w'$ be $w$ increased by one on the nine rank-one pairs $(3,24)$, $(15,25)$, $(3,15)$, $(4,24)$, $(7,24)$, $(13,25)$, $(5,24)$, $(1,24)$, $(3,18)$, all of which have $w>0$, and put $S'=\max(w',0)$ and $D'=\max(-w',0)$. Then $S'(C)-D'(C)=w'\cdot\delta_C\ge1$ for every side $C$ with $\emptyset\ne C\ne$ all labels.
+\item $\pr(D')-\pr(S')=2868\sqrt3-924\sqrt2-3657$, which lies strictly between $3$ and $4$.
+\end{enumerate}
+Thus $(S',D')$ passes every cut test with slack at least $1$, while its demand exceeds its supply in the square-root rank price.
+\end{proposition}
+
+\begin{proof}
+The script rebuilds the projections from $K$, $K^{-1}$ and the slot conventions, checks Lemma~\ref{lem:projrank} on all $325$ pairs and the rank counts, builds $w$ from Table~\ref{tab:p26}, and checks the sums. For (a) and (b) it enumerates all $2^{25}$ sides avoiding slot $24$ by a meet-in-the-middle scan: for each of the $2^{12}$ sets of points it combines precomputed cut values over the $2^{13}$ sets of planes and the whole space, finding minimum $0$ with exactly $431$ tight nontrivial cuts for $w$, and minimum at least $1$ for $w'$. For (c), the rank sums of $w'$ are $3657$, $924$, $-2868$, so $\pr(D')-\pr(S')=-\sum_ew'_e\sqrt{\rk e}=2868\sqrt3-924\sqrt2-3657$, and the integer enclosures $1732050^2<3\cdot10^{12}<1732051^2$ and $1414213^2<2\cdot10^{12}<1414214^2$ place it in $(3,4)$.
+\end{proof}
+
+\subsection{Exclusion of affine and low-degree realisations}
+
+\begin{maintheorem}[a cut-feasible instance with no affine realisation]\label{thm:F}
+For the arrays $(S',D')$ of Proposition~\ref{prop:p26},
+\[
+ W^+=4815,\qquad W^-=3102,\qquad W^+-2W^-=-1389.
+\]
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item No affine network implements $D'$ with a supply $s\le S'$ (entrywise).
+\item If $T_{D'}=\mathcal N_1+\dots+\mathcal N_h$ with polynomial-affine networks $\mathcal N_i$ whose supplies are all at most $S'$ entrywise, then some $i$ has net degree $\delta_i-\ell_i\ge695-2(h-1)$. In particular a single polynomial-affine network realising $D'$ within $S'$ has net degree at least $695$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{proof}
+The values of $W^\pm$ follow from Proposition~\ref{prop:p26}: the positive entries of $w'$ sum to $4806+9=4815$ and the negative ones to $-3102$. Let $g(t)=\max(t,0)-2\max(-t,0)$, so that $W^+-2W^-=\sum_eg(w_e)$; $g$ is nondecreasing and $g(t+a)\le g(t)+2a$ for $a\ge0$.
+
+(i) If $s\le S'$ then $s-D'\le w'$ entrywise, so $\sum_eg(s_e-D'_e)\le\sum_eg(w'_e)=-1389<0$, contradicting Theorem~\ref{thm:E}.
+
+(ii) By Theorem~\ref{thm:extract}, some $\mathcal N_i$ yields an affine network with supply $s_i\le S'$ implementing a subproduct $D''\le D'$ of the demanded bits that omits $L\le(\delta_i-\ell_i)+2(h-1)$ bits. Then $S'-D''=w'+(D'-D'')$, and $\sum_eg(s_{i,e}-D''_e)\le\sum_eg(w'_e)+2L=-1389+2L$. Theorem~\ref{thm:E} makes the left side nonnegative, so $L\ge695$.
+\end{proof}
+
+\begin{remark}\label{rem:Fscope}
+The instance passes every cut test with slack at least $1$, yet the two-level prices of Lemma~\ref{lem:tworeal} exclude it for affine networks by a margin of $1389$ against $3102$ demanded bits. Its rank price is also negative: $\sum_ew'_e\rk(e)=3657+2\cdot924-3\cdot2868=-3099$. We draw no conclusion from this, because on these labels $\rk(A_U-A_V)$ is realised by the $\F_3$-placement $U\mapsto\{(v,A_Uv)\}$ and not by $\F_2$-subspaces, while Theorem~\ref{thm:D} needs $\F_2$. For the two-level prices themselves, Lemma~\ref{lem:tworeal} applies with $K=\F_{64}$, which has an element of odd order $63>2\cdot26$, and $N=6\cdot2^{26}$.
+\end{remark}
+
+\subsection{Uniform widths on the full matrix space}
+
+\begin{corollary}[uniform widths]\label{cor:widths}
+Take the site set $G=M_3(\F_3)$, let $r\in\{2,3\}$, demand one bit on every unordered pair $\{x,y\}$ with $\rk(x-y)=r$, and supply $\omega$ bits on every pair with $\rk(x-y)=1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The arrays pass every cut test if $\omega\ge48$ (for $r=3$), respectively $\omega\ge32$ (for $r=2$).
+\item The supply is cheaper than the demand in the square-root rank price $\sum a_{xy}\sqrt{\rk(x-y)}$ if and only if $\omega\le57$ (for $r=3$), respectively $\omega\le33$ (for $r=2$).
+\item An affine network with this supply and demand exists only if $\omega\ge67$ (for $r=3$), respectively $\omega\ge48$ (for $r=2$).
+\end{enumerate}
+Hence for $48\le\omega\le57$ $(r=3)$ and for $\omega\in\{32,33\}$ $(r=2)$ the arrays pass every cut test and save price, but have no affine realisation.
+\end{corollary}
+
+\begin{proof}
+(a) For a side $C$, $\one_C^\T L_j\one_C$ is the number of rank-$j$ pairs crossing $C$, where $L_j$ is the Laplacian of Section~\ref{sec:harmonic}. Its eigenvalue on $\chi_Y$ with $\rk Y=h$ is $v_j-P_j(h)$, and Lemma~\ref{lem:table} gives $v_3-P_3(h)\le48(v_1-P_1(h))$ and $v_2-P_2(h)\le32(v_1-P_1(h))$ for $h=0,1,2,3$, with equality at $h=0,1$. Hence $L_3\preceq48L_1$ and $L_2\preceq32L_1$, and the crossing demand is at most $48$, respectively $32$, times the number of crossing rank-one pairs.
+
+(b) Per site there are $338$ rank-one pairs and $v_r$ demanded pairs, so the saving condition is $338\omega<11232\sqrt3$, respectively $338\omega<8112\sqrt2$. Since $57\cdot338=19266$, $58\cdot338=19604$, $33\cdot338=11154$, $34\cdot338=11492$, and $11232^2\cdot3$ and $8112^2\cdot2$ lie strictly between the squares of the respective pairs, the thresholds are $57$ and $33$.
+
+(c) Here $W^+=3^9\cdot338\omega/2$ and $W^-=3^9v_r/2$, so Theorem~\ref{thm:E} requires $338\omega\ge2v_r$, that is $\omega\ge67$ for $v_3=11232$ (as $338\cdot66<22464\le338\cdot67$) and $\omega\ge48$ for $v_2=8112$ (as $338\cdot48=16224$).
+\end{proof}
+
+\part{Circuits}\label{part:circuits}
+
+\section{Local tensor prices are blind to gate type}\label{sec:prices}
+
+\subsection{Placed tensors and prices}
+
+Let $Y$ be a set of \emph{sites}. A \emph{placed tensor} on $Y$ is a tensor $T\in\bigotimes_{\ell}\F_2^{n_\ell}$ together with a site $y(\ell)\in Y$ for each leg $\ell$; grouping legs by sites, $T\in\bigotimes_{y\in Y}H_y$ with $H_y$ the tensor product of the legs at $y$. A \emph{local map} is a family $(\Phi_y)$ of linear maps $\Phi_y:H_y\to H'_y$, and $(\bigotimes_y\Phi_y)T$ is a \emph{local image} of $T$; the target spaces are arbitrary, so a local map may add, remove or merge legs at a site, and $H'_y=\F_2$ removes all legs at $y$. The tensor product of placed tensors keeps all legs at their sites. A \emph{product vector} is a nonzero tensor of the form $\bigotimes_yh_y$; in particular every nonzero tensor all of whose legs sit at one site is a product vector, and so is the scalar $1$.
+
+\begin{definition}[local-image-monotone tensor price]\label{def:price}
+Let $\lambda>0$. A \emph{tensor price} at scale $\lambda$ on $Y$ assigns a real number $P(T)$ to every nonzero placed tensor on $Y$ such that:
+\begin{enumerate}[label=\textup{(P\arabic*)}]
+\item $P(T\otimes T')=P(T)+P(T')$;
+\item $P\bigl((\bigotimes_y\Phi_y)T\bigr)\le P(T)$ for every local map with $(\bigotimes_y\Phi_y)T\ne0$;
+\item $P\bigl(\sum_jT_j\bigr)\le\lambda\log_2\sum_j2^{P(T_j)/\lambda}$ whenever the $T_j$ and their sum are nonzero;
+\item $P(T)=0$ for every product vector $T$.
+\end{enumerate}
+For sites $u,v$ the \emph{distance} $d(u,v)$ is the price of the wire $e_0\otimes e_0+e_1\otimes e_1$ with one leg at $u$ and one at $v$, and the \emph{star cost} of $x,y,z\in Y$ is
+\[
+ J_Y(x,y,z)=\inf_{c\in Y}\bigl(d(c,x)+d(c,y)+d(c,z)\bigr).
+\]
+\end{definition}
+
+Every nonzero tensor has a nonzero scalar as a local image (apply suitable functionals at every site), so (P2) and (P4) give $P\ge0$. A wire with both legs at one site is a product vector, so $d(u,u)=0$; and $d(u,v)=d(v,u)$.
+
+\begin{example}[prices satisfying the axioms]\label{ex:prices}
+(a) Fix a partition $Y=Y_1\sqcup Y_2$ and let $P(T)=\log_2$ of the rank of $T$ as a matrix from the legs at $Y_1$ to the legs at $Y_2$. Rank is multiplicative under $\otimes$, does not increase under local maps (which act on one side at a time), is subadditive, and equals $1$ on product vectors; so (P1)--(P4) hold with $\lambda=1$, and $d(u,v)=1$ or $0$ according as $u,v$ are separated or not. (b) For the $k$-party tensors obtained by grouping legs by sites, the logarithms $\log_2\phi$ of Strassen's spectral points $\phi$~\cite{Str88,Str91} are monotone under restriction, multiplicative under $\otimes$, normalised on the unit tensor and satisfy $\phi(T+T')\le\phi(T)+\phi(T')$, because $T+T'$ is a restriction of the direct sum; so they are prices at scale $\lambda=1$.
+\end{example}
+
+For a binary gate $g:\F_2^2\to\F_2$ its \emph{truth array} is $T_g=\sum_{x,y\in\F_2}e_x\otimes e_y\otimes e_{g(x,y)}\in(\F_2^2)^{\otimes3}$; a gate with inputs at sites $x,y$ and output at site $z$ is charged $P(T_g)$ with the three legs at $x,y,z$. Write
+\[
+ \GHZ=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1,\qquad\WW=e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1,
+\]
+and $u=e_0+e_1$, $e_c=e_0+cu$ for $c\in\F_2$.
+
+\subsection{Classification of gate arrays}
+
+Write a binary gate as $g(x,y)=\alpha+\beta x+\gamma y+\delta xy$ over $\F_2$. It is \emph{AND-type} if $\delta=1$ (eight gates), \emph{XOR-type} if $\delta=0$ and $\beta=\gamma=1$ (XOR and XNOR), and \emph{degenerate} otherwise (the two constants and the four literals).
+
+\begin{lemma}[gate arrays]\label{lem:gates}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For an AND-type gate $g=(x+\gamma)(y+\beta)+c$, $T_g=u\otimes u\otimes e_c+e_{1+\gamma}\otimes e_{1+\beta}\otimes u=(A\otimes B\otimes C)\GHZ$ with invertible $A,B,C$.
+\item For an XOR-type gate $g=x+y+\alpha$, $T_g=(A\otimes A\otimes C)\WW$ with the invertible maps $A:(e_0,e_1)\mapsto(u,e_1)$ and $C:(e_0,e_1)\mapsto(u,e_\alpha)$.
+\item The array of every degenerate gate is a local image of $\GHZ$.
+\item $\WW$ has tensor rank $3$ over every field, so it is not a local image of $\GHZ$; and $\GHZ$ is not a local image of $\WW$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $e_{g}=e_0+g\,u$, every gate satisfies $T_g=u\otimes u\otimes e_0+F_g\otimes u$ with $F_g=\sum_{x,y}g(x,y)e_x\otimes e_y$.
+
+(a) Here $F_g=e_{1+\gamma}\otimes e_{1+\beta}+c\,u\otimes u$, which gives the displayed formula. On each leg the two vectors that occur ($u$ and $e_{1+\gamma}$; $u$ and $e_{1+\beta}$; $e_c$ and $u$) are linearly independent, so the maps sending $e_0,e_1$ to them are invertible.
+
+(b) $(A\otimes A\otimes C)\WW=e_1\otimes u\otimes u+u\otimes e_1\otimes u+u\otimes u\otimes e_\alpha=(e_1\otimes e_0+e_0\otimes e_1)\otimes u+u\otimes u\otimes e_\alpha$. For $\alpha=0$ this is $T_g$ directly; for $\alpha=1$ it differs from $T_g=u\otimes u\otimes e_0+(e_0\otimes e_0+e_1\otimes e_1)\otimes u$ by $u\otimes u\otimes u+u\otimes u\otimes u=0$.
+
+(c) A constant $c$ has $T_g=u\otimes u\otimes e_c$, the image of $\GHZ$ under rank-one maps; the literal $x+c$ has $T_g=\sum_xe_x\otimes u\otimes e_{x+c}$, the image of $\GHZ$ under $\mathrm{id}$, $e_i\mapsto u$ and $e_x\mapsto e_{x+c}$; and $y+c$ is symmetric.
+
+(d) Suppose $\WW=\sum_{t=1}^2a_t\otimes b_t\otimes c_t$ over a field. For a functional $\psi$ on the third leg let $\WW(\psi)$ be the contracted $2\times2$ matrix; then $\WW(\psi)=\psi(e_0)(e_1\otimes e_0+e_0\otimes e_1)+\psi(e_1)\,e_0\otimes e_0$, with determinant $-\psi(e_0)^2$. If $c_1,c_2$ were dependent, all $\WW(\psi)$ would be multiples of one matrix, but $\WW(e_0^*)$ and $\WW(e_1^*)$ are not proportional. So choose $\psi$ with $\psi(c_1)=0,\psi(c_2)=1$ and $\psi'$ with $\psi'(c_1)=1,\psi'(c_2)=0$: both contractions have rank at most one, so $\psi(e_0)=\psi'(e_0)=0$; but then $\psi,\psi'$ are independent functionals vanishing on $e_0$, impossible in dimension two. Hence $\WW$ has rank $3$. A local image of $\GHZ$ is a sum of two simple tensors, so $\WW$ is not one. If $\GHZ=(A\otimes B\otimes C)\WW$, then all three maps have rank $2$, since every flattening of $\GHZ$ has rank $2$; then they are invertible and $\WW=(A^{-1}\otimes B^{-1}\otimes C^{-1})\GHZ$, a contradiction.
+\end{proof}
+
+The script confirms (a)--(c) by exhaustive search over $\GL_2(\F_2)^3$ and over all local maps, checks that no sum of at most two of the $27$ nonzero simple tensors equals $\WW$, and checks over all $16^3$ triples of maps that $\GHZ$ is not a local image of $\WW$.
+
+\begin{lemma}[$\WW$ is never more expensive than $\GHZ$]\label{lem:WvsGHZ}
+For every tensor price and every placement of the three legs, $P(\WW)\le P(\GHZ)$.
+\end{lemma}
+
+\begin{proof}
+Over $\F_2[\theta]$ we have $(e_0+\theta e_1)^{\otimes3}+e_0^{\otimes3}=\theta\,(\WW+\theta\WW'+\theta^2e_1^{\otimes3})$, where $\WW'=e_0\otimes e_1\otimes e_1+e_1\otimes e_0\otimes e_1+e_1\otimes e_1\otimes e_0$. Take the $r$-th tensor power and expand: grouping legs by sites,
+\[
+ \sum_{S\subseteq\{1,\dots,r\}}a_S(\theta)\otimes a_S(\theta)\otimes a_S(\theta)=\theta^r\bigl(\WW+\theta\WW'+\theta^2e_1^{\otimes3}\bigr)^{\otimes r},\qquad a_S(\theta)=\bigotimes_{s=1}^r\bigl(e_0+\theta\,\one[s\in S]\,e_1\bigr).
+\]
+Write $a_S(\theta)=\sum_ia_S^{(i)}\theta^i$, where $a_S^{(i)}$ is the sum of the basis vectors $e_{\one_B}$ over $B\subseteq S$ with $|B|=i$. Comparing coefficients of $\theta^r$ gives the exact identity over $\F_2$
+\[
+ \WW^{\otimes r}=\sum_{i+j+k=r}T_{ijk},\qquad T_{ijk}=\sum_{S\subseteq\{1,\dots,r\}}a_S^{(i)}\otimes a_S^{(j)}\otimes a_S^{(k)}.
+\]
+Each $T_{ijk}$ is a sum of $2^r$ simple tensors, hence a local image of the diagonal tensor of size $2^r$, which is $\GHZ^{\otimes r}$ with legs grouped by sites. By (P1), (P2) and (P3), applied to the at most $\binom{r+2}{2}$ nonzero terms,
+\[
+ rP(\WW)=P(\WW^{\otimes r})\le\lambda\log_2\Bigl(\tbinom{r+2}{2}\,2^{rP(\GHZ)/\lambda}\Bigr)=\lambda\log_2\tbinom{r+2}{2}+rP(\GHZ).
+\]
+Divide by $r$ and let $r\to\infty$.
+\end{proof}
+
+The script checks the identity $\WW^{\otimes r}=\sum T_{ijk}$ for $r\le3$, with at most $\binom{r+2}{2}$ nonzero pieces.
+
+\subsection{The sandwich}
+
+\begin{maintheorem}[gate-type blindness]\label{thm:G}
+Let $P$ be a tensor price at any scale $\lambda$ on a site set $Y$, let $x,y,z\in Y$, and place each truth array with its input legs at $x,y$ and its output leg at $z$. Write $\Delta=\max\{d(x,y),d(x,z),d(y,z)\}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item All eight AND-type gates have the price $P(\GHZ)$, XOR and XNOR have the price $P(\WW)$, and degenerate gates have price at most $P(\GHZ)$.
+\item For every nondegenerate gate $g$,
+\[
+ \Delta\le P(T_{\mathrm{XOR}})\le P(T_g)\le P(T_{\mathrm{AND}})\le J_Y(x,y,z)\le d(x,y)+d(x,z)\le2\Delta.
+\]
+\item For any two nondegenerate gates $g,g'$, $P(T_g)\le2P(T_{g'})$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{proof}
+(a) By (P2), invertible local maps preserve prices in both directions, and local images do not increase them; apply Lemma~\ref{lem:gates}.
+
+(b) By (a), $P(T_g)$ equals $P(\WW)=P(T_{\mathrm{XOR}})$ or $P(\GHZ)=P(T_{\mathrm{AND}})$, so the second and third inequalities follow from Lemma~\ref{lem:WvsGHZ}. \emph{Lower bound.} Contract the leg at $x$ with a functional $\varphi$; this is a local map, and it produces a matrix on the legs at $y,z$. For $\GHZ$ take $\varphi=e_0^*+e_1^*$, which gives the identity matrix; for $\WW$ take $\varphi=e_0^*$, which gives $e_1\otimes e_0+e_0\otimes e_1$. Both are invertible, and by Lemma~\ref{lem:gates} the same holds for every nondegenerate gate after composing $\varphi$ with the inverse of the invertible map on the contracted leg. An invertible matrix $M$ and the wire are local images of each other, so $P(M)=d(y,z)$, and (P2) gives $P(T_g)\ge d(y,z)$. The same argument on the other legs gives $P(T_g)\ge\Delta$. \emph{Upper bound.} Let $c\in Y$. The tensor $\mathrm{wire}(c,x)\otimes\mathrm{wire}(c,y)\otimes\mathrm{wire}(c,z)$ has price $d(c,x)+d(c,y)+d(c,z)$ by (P1). Apply at $c$ the functional $e_i\otimes e_j\otimes e_k\mapsto(T_g)_{ijk}$ on its three legs at $c$, and the identity elsewhere; the result is $T_g$ itself, which is nonzero. By (P2), $P(T_g)\le d(c,x)+d(c,y)+d(c,z)$; take the infimum over $c$, and note that $c=x$ gives $d(x,y)+d(x,z)$ because $d(x,x)=0$.
+
+(c) Immediate from (a) and (b): $P(T_g)\le2\Delta\le2P(T_{g'})$.
+\end{proof}
+
+\begin{corollary}[no grade-sensitive local price]\label{cor:blind}
+Consider any lower-bound argument that charges each gate of a circuit the price of its truth array at the sites of its wires, for a price satisfying \textup{(P1)--(P4)}, and combines the charges monotonically. Replacing any nondegenerate gate by any other changes its charge by a factor in $[\frac12,2]$, and XOR is never charged more than AND. In particular no such price is sensitive to algebraic degree: the invertible local maps of Lemma~\ref{lem:gates}, such as $e_0\mapsto u$, identify every AND-type gate with the copy tensor $\GHZ$ and every XOR-type gate with $\WW$.
+\end{corollary}
+
+\begin{remark}
+The last step $J_Y\le2\Delta$ uses only $d(x,x)=0$. By the triangle inequality $J_Y\ge\frac12(d(x,y)+d(x,z)+d(y,z))$, but for a general metric a centre achieving half the perimeter need not exist: for the Euclidean equilateral triangle of side $1$ the best centre costs $\sqrt3>\frac32=\frac32\Delta$. Theorem~\ref{thm:G} concerns prices of local truth arrays; it does not apply to potentials defined on the functions carried by wires, such as their $\F_2$-degree. The non-equivalence of $\GHZ$ and $\WW$ under invertible local maps is the binary analogue of the two inequivalent classes of genuinely tripartite three-qubit states~\cite{DVC00}, and the identity of Lemma~\ref{lem:WvsGHZ} is a border-rank decomposition in the sense of~\cite{BCRL79}.
+\end{remark}
+
+\section{Circuits, multiplicative complexity and polynomial multiplication}\label{sec:circuits}
+
+A \emph{$B_2$ circuit} uses all sixteen binary Boolean gates, with fan-in two and unbounded fan-out; $C(f)$ is the least number of gates of a circuit computing $f$. The \emph{multiplicative complexity} $\Mand(f)$ is the least number of AND-type gates in a circuit for $f$ in which XOR-type and degenerate gates are free, equivalently the least number of $\wedge$-gates of a circuit over the basis $\{\wedge,\oplus,1\}$~\cite{Sch89,BPP00}.
+
+\begin{lemma}[normal form]\label{lem:normal}
+A $B_2$ circuit with $M$ AND-type and $X$ XOR-type gates can be rewritten as a straight-line program $w_t=a_t\cdot b_t$ $(1\le t\le M)$ in which every $a_t$, $b_t$ and every output is an affine function of the inputs and of $w_1,\dots,w_{t-1}$, and all affine parts together use at most $X$ two-input additions; conversely, such a program is computed by a circuit with $M$ AND-type gates, at most $X$ XOR-type gates and at most one negation per output, since constants can be absorbed into the consuming gates. In particular $\Mand(f)$ is the least $M$ in such a program.
+\end{lemma}
+
+\begin{proof}
+Substitute $g(x,y)=(x+\gamma)(y+\beta)+c$ for AND-type gates and $x+y+\alpha$ for XOR-type gates; degenerate gates are wires or constants.
+\end{proof}
+
+\begin{definition}[polynomial multiplication]\label{def:polymult}
+$R(n)$ is the \emph{bilinear rank} of the multiplication map $\F_2[X]_{<n}\times\F_2[X]_{<n}\to\F_2[X]_{<2n-1}$: the least $R$ for which there are linear forms $\alpha_t,\beta_t$ and vectors $\gamma_t$ with $fg=\sum_{t\le R}\alpha_t(f)\beta_t(g)\gamma_t$. $\mu(m)$ is the bilinear rank of multiplication in $\F_{2^m}$ over $\F_2$. $S(n)$ is the $B_2$ circuit size of computing all $2n-1$ coefficients of $fg$ from the $2n$ coefficients of $f$ and $g$. $U(n)$ is the Karatsuba count: $U(1),U(2),U(3)=1,3,6$ and $U(n)=2U(\lceil n/2\rceil)+U(\lfloor n/2\rfloor)$ for $n\ge4$.
+\end{definition}
+
+Clearly $\Mand(fg)\le R(n)$, and $R$ is monotone (pad with zeros). The splitting $f=f_0+X^{\lceil n/2\rceil}f_1$ and $fg=f_0g_0+X^{\lceil n/2\rceil}\bigl((f_0+f_1)(g_0+g_1)-f_0g_0-f_1g_1\bigr)+X^{2\lceil n/2\rceil}f_1g_1$ of Karatsuba and Ofman~\cite{KO62}, together with the six-product formula for $n=3$ (products $a_ib_i$ and $(a_i+a_j)(b_i+b_j)$), gives $R(n)\le U(n)$. For $n=1,\dots,22$,
+\[
+ U(n)=1,3,6,9,15,18,24,27,39,45,51,54,66,72,78,81,105,117,129,135,147,153,
+\]
+so $\max_{n\le22}U(n)/n=7$, attained at $n=21$. The script builds these bilinear algorithms explicitly and checks them on all pairs of basis vectors for $n\le24$, $n=32$ and $n=64$.
+
+\section{Multiplicative complexity of shifted equality}\label{sec:shifteq}
+
+Throughout, $D=2^k$ with $k\ge1$, indices of $x,y\in\F_2^D$ are taken in $\Z_D$, and $a=\sum_{j<k}a_j2^j$ with bits $a_j$. Define
+\[
+ \ShiftEq_D(x,y,a)=\prod_{i\in\Z_D}\bigl(1+x_i+y_{i+a}\bigr),\qquad\Shift_D(y,a)=(y_{i+a})_{i\in\Z_D},
+\]
+so $\ShiftEq_D(x,y,a)=1$ if and only if $x_i=y_{(i+a)\bmod D}$ for all $i$. Let $\mathsf P$ be the cyclic shift $(\mathsf Pz)_i=z_{i+1}$, so that $\Shift_D(y,a)=\mathsf P^ay$.
+
+\subsection{The lower bound}
+
+\begin{lemma}[degree]\label{lem:degree}
+$\deg_{\F_2}\ShiftEq_D=D+k$. More precisely, for $S,T\subseteq\Z_D$ with $|S|+|T|=D$, the coefficient of $a_0\cdots a_{k-1}\,x_Sy_T$ in the algebraic normal form of $\ShiftEq_D$ is
+\[
+ \#\bigl\{v\in\Z_D:T=(\Z_D\setminus S)+v\bigr\}\bmod2.
+\]
+In particular the coefficient of $a_0\cdots a_{k-1}x_0y_1\cdots y_{D-1}$ is $1$, while that of $a_0\cdots a_{k-1}x_0\cdots x_{D-1}$ is $D\bmod2=0$.
+\end{lemma}
+
+\begin{proof}
+The events $\{a=v\}$, $v\in\Z_D$, partition the cube, so $\ShiftEq_D=\sum_v\mathrm{sel}_v(a)E_v(x,y)$ with $\mathrm{sel}_v=\prod_j(a_j+1+v_j)$ and $E_v=\prod_i(1+x_i+y_{i+v})$, where $v_j$ are the bits of $v$. Every term has degree at most $k+D$. The variables of $\mathrm{sel}_v$ and $E_v$ are disjoint, so the normal form of the product is the product of the normal forms. The monomial $a_0\cdots a_{k-1}$ has coefficient $1$ in every $\mathrm{sel}_v$. In $E_v$ the monomials of degree $D$ arise by choosing $x_i$ for $i\in S$ and $y_{i+v}$ for $i\notin S$, giving $x_Sy_{(\Z_D\setminus S)+v}$, and distinct choices give distinct monomials. Summing over $v$ gives the formula. For $S=\{0\}$ and $T=\Z_D\setminus\{0\}$ only $v=0$ qualifies; for $S=\Z_D$ all $D$ values do.
+\end{proof}
+
+\begin{corollary}[Schnorr-type bound]\label{cor:schnorr}
+For every Boolean function $f$, $\Mand(f)\ge\deg_{\F_2}f-1$. Hence $\Mand(\ShiftEq_D)\ge D+k-1$.
+\end{corollary}
+
+\begin{proof}
+This is a form of Schnorr's degree bound~\cite{Sch89}; we include the short proof. Use Lemma~\ref{lem:normal} and induct on the number $M$ of products. If $M=0$, $f$ is affine. Otherwise the first product multiplies two affine forms $L_1,L_2$ of the inputs. If $L_1$ is constant, the product is affine and can be removed. Otherwise, after an invertible affine change of coordinates (which preserves degree), $L_1$ is a coordinate $z$, and $f=z\,g(w)+h(w)$ with $g,h$ not depending on $z$, so $\deg f=\max(1+\deg g,\deg h)$. The restrictions $z=0$ and $z=1$ give $h$ and $g+h$, and each is computed with at most $M-1$ products, because the first product becomes affine. One of them has degree at least $\deg f-1$: if $\deg h\ge\deg f-1$ take $h$; otherwise $\deg h<\deg f-1$, so $\deg f=1+\deg g$ and $\deg(g+h)=\deg g=\deg f-1$. By induction $M-1\ge\deg f-2$.
+\end{proof}
+
+\subsection{Upper bounds by barrels and by polynomial products}
+
+\begin{proposition}[barrel shifter in rank form]\label{prop:barrel}
+$\Mand(\ShiftEq_D)\le kD$.
+\end{proposition}
+
+\begin{proof}
+For $c\mid D$ with $c<D$, $\rk_{\F_2}(I+\mathsf P^c)=D-c$: the kernel consists of the $c$-periodic vectors. Stage $j=0,\dots,k-1$ replaces $z$ by $z+a_j(I+\mathsf P^{2^j})z$, which is $z$ if $a_j=0$ and $\mathsf P^{2^j}z$ if $a_j=1$; starting from $z=y$, the stages produce $\mathsf P^ay$. The $D$ forms $((I+\mathsf P^c)z)_i=z_i+z_{i+c}$ span a space of dimension $D-c$; multiplying $a_j$ by $D-c$ of them that form a basis costs $D-c$ AND gates, and the other products are XOR combinations of these. Finally compute $1+x_i+z_i$ for free and multiply the $D$ results with $D-1$ AND gates. The total is $\sum_{j<k}(D-2^j)+D-1=kD$.
+\end{proof}
+
+With Corollary~\ref{cor:schnorr} this gives $\Mand(\ShiftEq_2)=2$, $5\le\Mand(\ShiftEq_4)\le8$ and $10\le\Mand(\ShiftEq_8)\le24$. The stage count is exact for each stage taken alone: the bilinear map $(a_j,z)\mapsto a_j(I+\mathsf P^{2^j})z$ has bilinear rank equal to the matrix rank $D-2^j$. It is not exact for the whole shift, because after XOR-mixing different stages can share products; this is what the next construction exploits.
+
+\begin{lemma}[a shift is a product with a one-hot polynomial]\label{lem:cyclic}
+For $m\ge1$, $s\in\{0,\dots,m-1\}$ and $z\in\F_2^m$, with $z(X)=\sum_iz_iX^i$, the coefficient of $X^i$ in $X^{(m-s)\bmod m}z(X)\bmod(X^m-1)$ is $z_{(i+s)\bmod m}$.
+\end{lemma}
+
+\begin{proof}
+Multiplication by $X^{(m-s)\bmod m}$ modulo $X^m-1$ sends $X^{i'}$ to $X^{(i'-s)\bmod m}$; take $i'=(i+s)\bmod m$.
+\end{proof}
+
+\begin{proposition}[polynomial route]\label{prop:polyroute}
+$\Mand(\ShiftEq_D)\le(D-k-1)+R(D)+(D-1)$.
+\end{proposition}
+
+\begin{proof}
+Let $\epsilon=X^{(D-a)\bmod D}$, a one-hot vector: $\epsilon_v=[a\equiv-v]=\prod_j(a_j+1+w_j)$, where $w_j$ are the bits of $(-v)\bmod D$. Expanding, each $\epsilon_v$ is an $\F_2$-combination of monomials in $a_0,\dots,a_{k-1}$. The $2^k-k-1$ monomials of degree at least $2$ cost one AND gate each, by extending a monomial of smaller degree by one variable, and the others are free. By Lemma~\ref{lem:cyclic}, $\Shift_D(y,a)$ is obtained from the $2D-1$ coefficients of $\epsilon\cdot y$ by folding modulo $X^D-1$, which is linear; a bilinear algorithm of rank $R(D)$ computes these coefficients with $R(D)$ products. Finally compare with $x$ by free XNORs and $D-1$ AND gates.
+\end{proof}
+
+The script evaluates the rank-form barrel and the polynomial route (with Karatsuba's algorithm) on all $2^{2D+k}$ inputs for $D=2,4,8$, with $kD=2,8,24$ and $(D-k-1)+U(D)+(D-1)=4,13,38$ AND gates; it also checks $\rk(I+\mathsf P^{2^j})=D-2^j$ for all $D\le128$ and Lemma~\ref{lem:cyclic} for all $m\le11$.
+
+\subsection{An elementary near-linear bilinear algorithm}
+
+\begin{lemma}[segmentation and evaluation]\label{lem:kronecker}
+Let $n\ge2$ and $b\ge1$ with $\ell=\lceil n/b\rceil\ge2$, and put $b_\infty=n-(\ell-1)b\in[1,b]$. Let $m\ge2b-1$ satisfy $2^m\ge2\ell-2$. Then
+\[
+ R(n)\le(2\ell-3)\,\mu(m)+R(b)+R(b_\infty),\qquad\mu(m)\le R(m).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $f=\sum_{j<\ell}F_jX^{jb}$ and $g=\sum_{j<\ell}G_jX^{jb}$ with blocks $F_j,G_j$ of length $b$ (the last of length $b_\infty$), and put $H_r=\sum_{i+j=r}F_iG_j$ for $0\le r\le2\ell-2$. Then $\deg H_r\le2b-2<m$ and $fg=\sum_rH_rX^{rb}$, an overlapping sum that is linear in the $H_r$. Let $\Pi_m$ be an irreducible polynomial of degree $m$ over $\F_2$ (one exists for every $m$, since the number of monic irreducibles of degree $m$ is $\frac1m\sum_{d\mid m}\mu_{\mathrm{M\ddot ob}}(d)2^{m/d}>0$), $\mathbb K=\F_2[X]/(\Pi_m)\cong\F_{2^m}$, and $\iota:\F_2[X]\to\mathbb K$ the quotient map; it is a ring homomorphism and injective on polynomials of degree $<m$. Put $\hat F(Z)=\sum_j\iota(F_j)Z^j$, $\hat G$ likewise, and $\hat H=\hat F\hat G=\sum_r\iota(H_r)Z^r\in\mathbb K[Z]$. Choose distinct points $\theta_0=0,\theta_1,\dots,\theta_{2\ell-3}\in\mathbb K$, possible since $2^m\ge2\ell-2$, and let $\Pi=\prod_s(Z-\theta_s)$, monic of degree $2\ell-2$, with Lagrange basis $(L_s)$. The polynomial $\hat H-\iota(H_{2\ell-2})\Pi$ has degree at most $2\ell-3$ and agrees with $\hat H$ at every $\theta_s$, so
+\[
+ \hat H=\iota(F_{\ell-1}G_{\ell-1})\,\Pi+\sum_{s=0}^{2\ell-3}\hat F(\theta_s)\hat G(\theta_s)\,L_s.
+\]
+For $s\ge1$, $\hat F(\theta_s)$ and $\hat G(\theta_s)$ are elements of $\mathbb K$ whose coordinates are $\F_2$-linear in the coefficients of $f$ and $g$, and their product costs $\mu(m)$ bilinear products. At $\theta_0=0$ the value is $\iota(F_0G_0)$, which costs $R(b)$ products, and the leading term $F_{\ell-1}G_{\ell-1}$ costs $R(b_\infty)$. Reading off the coefficients $\iota(H_r)$, inverting $\iota$ on degree $<m$ and forming $\sum_rH_rX^{rb}$ are linear. Finally $\mu(m)\le R(m)$: multiply representatives of degree $<m$ and reduce modulo $\Pi_m$.
+\end{proof}
+
+The script builds six instances of Lemma~\ref{lem:kronecker} explicitly, $(n,b,m)=(64,4,7)$, $(30,4,7)$, $(23,5,9)$, $(12,2,5)$, $(20,3,5)$, $(9,2,3)$, with Karatsuba inner algorithms and the irreducible polynomials $X^3+X+1$, $X^5+X^2+1$, $X^7+X+1$, $X^9+X+1$, and checks each on all pairs of basis vectors; for $n=64$ it uses $714$ products, against $729$ for Karatsuba alone.
+
+For $n\ge1$ let $g(n)=2\lceil\log_2n\rceil-1$, let $L(n)$ be the least $i\ge0$ with $g^{(i)}(n)\le22$, and let $\lgs n$ be the number of iterations of $n\mapsto\lceil\log_2n\rceil$ needed to reach $1$. Since $g(n)<n$ for $n\ge7$, $L(n)$ is well defined, and since $g$ is nondecreasing, so is $L$.
+
+\begin{maintheorem}[elementary bilinear multiplication]\label{thm:H}
+For all $n\ge1$,
+\[
+ R(n)\le7\cdot4^{L(n)}\,n\le28\cdot16^{\lgs n}\,n.
+\]
+Moreover $L(n)\le1$ for $n\le2^{11}$, $L(n)\le2$ for $n\le2^{1024}$, and $L(n)\le2\lgs n+1$ for all $n$.
+\end{maintheorem}
+
+\begin{proof}
+Put $\rho(n)=R(n)/n$.
+
+\emph{Base.} For $n\le22$, $\rho(n)\le U(n)/n\le7$ by the table of Section~\ref{sec:circuits}.
+
+\emph{Step.} Let $n\ge23$, $b=\lceil\log_2n\rceil\ge5$ and $m=2b-1$. Then $\ell=\lceil n/b\rceil\ge2$ and $2^m\ge n^2/2\ge2n\ge2\ell-2$, so Lemma~\ref{lem:kronecker} applies. Using monotonicity of $R$, $\mu(m)\le R(m)$ and $b,b_\infty\le2b-1$, we get $R(n)\le(2\ell-1)R(2b-1)$. Since $2\ell-1\le2n/b+1$,
+\[
+ R(n)\le\Bigl(\frac{2n}{b}+1\Bigr)(2b-1)\,\rho(2b-1)=\Bigl(4n-\frac{2n}{b}+2b-1\Bigr)\rho(2b-1),
+\]
+which is at most $4n\,\rho(2b-1)$ if and only if $b(2b-1)\le2n$. For $b=5$, that is $17\le n\le32$, this reads $45\le2n$ and holds for $n\ge23$ (it fails at $n=22$). For $b\ge6$ we have $n\ge2^{b-1}+1$, and $b(2b-1)\le2^b+2$ by induction: equality holds at $b=6$, and $(b+1)(2b+1)-b(2b-1)=4b+1\le2^b$ for $b\ge5$. Hence $\rho(n)\le4\rho(g(n))$ for all $n\ge23$.
+
+\emph{Iteration.} If $L(n)=0$ then $n\le22$ and $\rho(n)\le7$. Otherwise $n\ge23$ and $L(g(n))=L(n)-1$, so by induction $\rho(n)\le4\cdot7\cdot4^{L(n)-1}=7\cdot4^{L(n)}$.
+
+\emph{Bounds on $L$.} Since $g(2^{11})=21$, $L(n)\le1$ for $n\le2^{11}$; since $g(2^{1024})=2047\le2^{11}$, $L(n)\le2$ for $n\le2^{1024}$. Let $c=\lceil\log_2n\rceil\ge9$ and $e=\lceil\log_2c\rceil\ge4$. Then $\lceil\log_2(2c-1)\rceil\le1+e$, so $g(g(n))\le2e+1$; and $2e+1\le2^{e-1}+1\le c$ because $4e\le2^e$ for $e\ge4$ and $c>2^{e-1}$. So $g(g(n))\le\lceil\log_2n\rceil$ and $L(n)\le2+L(\lceil\log_2n\rceil)$ for $n>2^8$. Now induct: for $n\le2^{11}$, $L(n)\le1\le2\lgs n+1$; for $n>2^{11}$, $L(n)\le2+2\lgs\lceil\log_2n\rceil+1=2\lgs n+1$. Finally $7\cdot4^{2\lgs n+1}=28\cdot16^{\lgs n}$.
+\end{proof}
+
+The script checks the base table, $b(2b-1)\le2n$ for $23\le n<2^{13}$, the inductive inequalities for $6\le b<600$, the field-size condition for $4\le n<2^{13}$, $2\lceil\log_2c\rceil+1\le c$ for $9\le c<20000$, the values $L(2^{11})=1$ and $L(2^{1024})=2$, and $L(n)\le2\lgs n+1$ on a sample.
+
+\begin{corollary}[multiplicative complexity of shifted equality]\label{cor:shifteq}
+\[
+ D+k-1\ \le\ \Mand(\ShiftEq_D)\ \le\ \min\bigl\{kD,\ 2D+28\cdot16^{\lgs D}D\bigr\}=D\cdot2^{O(\lgs D)}.
+\]
+\end{corollary}
+
+\begin{proof}
+Combine Corollary~\ref{cor:schnorr}, Proposition~\ref{prop:barrel}, Proposition~\ref{prop:polyroute} and Theorem~\ref{thm:H}.
+\end{proof}
+
+\begin{remark}[classical linear bounds]\label{rem:linear}
+Embedding polynomials of degree $<n$ into $\F_{2^{2n-1}}$ gives $R(n)\le\mu(2n-1)$, and the algebraic-curve constructions of Chudnovsky and Chudnovsky~\cite{CC88} and of Shparlinski, Tsfasman and Vl\u{a}du\c{t}~\cite{STV92} give $\mu(m)=O(m)$ over $\F_2$. With these classical results, Corollary~\ref{cor:shifteq} sharpens to $\Mand(\ShiftEq_D)=\Theta(D)$. Nothing else in this paper depends on them; Theorem~\ref{thm:H} is self-contained.
+\end{remark}
+
+\begin{remark}[numerics and discrete Fourier transforms]\label{rem:numerics}
+Minimising the recursion of Lemma~\ref{lem:kronecker} numerically over $b\le200$ and over Karatsuba splits gives, in exact integer arithmetic, $R(2^{20})\le27053040\approx25.8\cdot2^{20}$ and $R(2^{60})\le50959130503622635284\approx44.2\cdot2^{60}$; the polynomial route first uses fewer AND gates than the barrel's $kD$ at $k=32$. So the elementary bound is asymptotic rather than practical. A discrete Fourier transform does not help directly: for $D=2^k$, $X^D-1=(X+1)^D$ over $\F_2$, so no extension field contains a nontrivial $D$-th root of unity, and evaluation at a single point is not injective. What works is segmentation together with evaluation at many points of a small field.
+\end{remark}
+
+\begin{remark}[what the AND count does and does not see]\label{rem:andcount}
+The schemes of Lemma~\ref{lem:kronecker} use many XOR gates as written, so Corollary~\ref{cor:shifteq} says nothing about $C(\ShiftEq_D)$. Any lower-bound argument that charges only AND-type gates is capped by Corollary~\ref{cor:shifteq} on shifted equality, and by Theorem~\ref{thm:J}(c) below on shifted table lookup; an argument that charges only XOR gates is capped by $0$, since $\{\wedge,\neg\}$ is complete. A superlinear lower bound must therefore weigh both kinds of gates, and Theorem~\ref{thm:G} shows that local tensor prices cannot tell them apart beyond a factor of $2$.
+\end{remark}
+
+\section{Switching circuits need \texorpdfstring{$\Omega(D\log D)$}{Omega(D log D)} gates}\label{sec:switching}
+
+\begin{proposition}[selector barrel]\label{prop:selector}
+$C(\Shift_D)\le3kD$ and $C(\ShiftEq_D)\le3kD+2D-1$.
+\end{proposition}
+
+\begin{proof}
+Stage $j=0,\dots,k-1$ replaces $z_i$ by $(\bar a_j\wedge z_i)\vee(a_j\wedge z_{i+2^j})$, three gates per position. For $\ShiftEq_D$ add $D$ XNOR gates and an AND tree of $D-1$ gates.
+\end{proof}
+
+The script evaluates these circuits on all inputs for $D=2,4,8$; they have $9$, $31$ and $87$ gates.
+
+\begin{definition}[switching circuits]\label{def:switching}
+A circuit for $\Shift_D$, with data inputs $y_0,\dots,y_{D-1}$ and shift inputs $a_0,\dots,a_{k-1}$, is \emph{switching} if for every fixed value of $a$ every gate computes, as a function of $y$, a constant or a literal $y_j$ or $\bar y_j$.
+\end{definition}
+
+The selector barrel is switching: for fixed $a$, each gate of stage $j$ computes $0$ or the value of one wire of the previous stage.
+
+\begin{maintheorem}[switching lower bound]\label{thm:I}
+Every switching circuit for $\Shift_D$, $D=2^k\ge2$, has at least
+\[
+ \sum_{r=1}^{D}\lceil\log_2r\rceil=(k-1)D+1
+\]
+gates.
+\end{maintheorem}
+
+\begin{proof}
+Let the circuit have $\Gamma$ gates, and for nodes $p,q$ let $\mathrm{dist}(p,q)$ be the least number of edges on a directed path from $p$ to $q$.
+
+\emph{A path for each output.} Fix $a$. Output $i$ computes $y_j$ with $j=i+a$; since $D\ge2$, the function $(y,a)\mapsto y_{i+a}$ is not an input, so output $i$ is a gate. A gate computing $\pm y_j$ has a predecessor computing $\pm y_j$, since otherwise, its predecessors computing constants or other literals, its function would not depend on $y_j$. Walking backwards we reach an input computing $\pm y_j$, which must be $y_j$ itself, because the shift inputs are constants. This gives a path $P_{i,a}$ from $y_{i+a}$ to output $i$ all of whose gates compute $\pm y_{i+a}$.
+
+\emph{Disjointness.} For fixed $a$, distinct outputs carry distinct literals, so the paths $P_{i,a}$, $i\in\Z_D$, share no gate, and $\sum_i|P_{i,a}|\le\Gamma$, where $|P_{i,a}|\ge\mathrm{dist}(y_{i+a},\mathrm{out}_i)$ is the number of gates on the path.
+
+\emph{Averaging over shifts.} Summing over $a\in\Z_D$, $D\Gamma\ge\sum_i\sum_j\mathrm{dist}(y_j,\mathrm{out}_i)$.
+
+\emph{Fan-in.} For every node $q$ and $t\ge0$, at most $2^t$ inputs $p$ satisfy $\mathrm{dist}(p,q)\le t$: this is clear for inputs, and for a gate with predecessors $q_1,q_2$ the set in question is contained in the union of the corresponding sets for $q_1,q_2$ at radius $t-1$ (and is empty for $t=0$). Hence, ordering the data inputs by their distance to $\mathrm{out}_i$, the $r$-th one is at distance at least $\lceil\log_2r\rceil$, and $\sum_j\mathrm{dist}(y_j,\mathrm{out}_i)\ge\sum_{r=1}^D\lceil\log_2r\rceil$. Dividing by $D$ gives the bound. Finally, $\lceil\log_2r\rceil=e$ for the $2^{e-1}$ values $2^{e-1}<r\le2^e$, so the sum is $\sum_{e=1}^ke2^{e-1}=(k-1)2^k+1$.
+\end{proof}
+
+\begin{corollary}[coding is necessary]\label{cor:coding}
+If a circuit computes $\Shift_D$ with fewer than $(k-1)D+1$ gates, then for some shift $a$ some gate computes a function of $y$ that depends on at least two data bits. The same holds for the shifting part of any circuit for $\ShiftEq_D$ that first computes $\Shift_D(y,a)$.
+\end{corollary}
+
+\begin{proof}
+A function of $y$ that depends on at most one data bit is a constant or a literal; so a circuit without such gates is switching, and Theorem~\ref{thm:I} applies.
+\end{proof}
+
+Theorem~\ref{thm:I} is the circuit form of the familiar fact that routing through selectors costs a logarithmic factor; compare the shifting graphs of Pippenger and Yao~\cite{PY82}. Coding, in the sense of network coding~\cite{ACLY00}, means mixing payload bits by XOR, and Corollary~\ref{cor:coding} shows that any circuit beating the switching bound must code. The polynomial-route circuits of Proposition~\ref{prop:polyroute} do code: for $D=4$ their shifting part has $12,11,12,11$ gates computing functions of at least two data bits for $a=0,1,2,3$, and for $D=8$ between $52$ and $61$ such gates for every shift, as the script checks. Classical algorithms for binary polynomial multiplication, such as Sch\"onhage's $O(n\log n\log\log n)$ method~\cite{Sch77}, do not by themselves give circuits for $\Shift_D$ with $o(D\log D)$ gates, and the methods of this paper do not address whether such circuits exist.
+
+\section{Shifted table lookup reduces to polynomial multiplication}\label{sec:stl}
+
+\begin{definition}[multi-bank shifted table lookup]\label{def:stl}
+Fix integers $q\ge1$ (banks), $t\ge1$ (chunk width) and a multiple $b$ of $t$ (block length); put $\beta=b/t$ and $D_{\mathrm{tab}}=2^{qt}$. For $m\ge2$ let $h=\lceil\log_2m\rceil$. The function $\STL_m=\STL_{q,b,t,m}$ has $N=qbm+mD_{\mathrm{tab}}+qh$ input bits:
+\begin{itemize}[leftmargin=*]
+\item bank bits $B_j[\ell][c]$ for $j<q$, $\ell<m$, $c<b$ (bank $j$ consists of $m$ blocks of $b$ bits);
+\item tables $T_i\in\F_2^{D_{\mathrm{tab}}}$ for $i<m$;
+\item shift codes $s_j\in\{0,\dots,2^h-1\}$ for $j<q$, of $h$ bits each.
+\end{itemize}
+It accepts if and only if $s_j<m$ for all $j$ and, for all $i<m$ and $\alpha<\beta$, $T_i[\mathrm{addr}(i,\alpha)]=1$, where
+\[
+ \mathrm{addr}(i,\alpha)=\sum_{j<q}\sum_{u<t}B_j\bigl[(i+s_j)\bmod m\bigr]\bigl[\alpha t+u\bigr]\,2^{jt+u}
+\]
+is the address formed by concatenating the $\alpha$-th $t$-bit chunks of the blocks $(i+s_j)\bmod m$ of all banks.
+\end{definition}
+
+\begin{maintheorem}[reduction to binary polynomial multiplication]\label{thm:J}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $C(\ShiftEq_D)\le S(D)+5D$ and $C(\Shift_D)\le S(D)+3D$.
+\item $C(\STL_m)\le qb\,S(m)+qb(m-1)+q2^{h+1}+3qh+3m\beta(D_{\mathrm{tab}}-1)+m\beta+q-1\le qb\,S(m)+(9+4\beta)N$.
+\item $\Mand(\STL_m)\le qb\,R(m)+q2^{h+1}+3qh+m\beta D_{\mathrm{tab}}+q-1\le\bigl(28\cdot16^{\lgs N}+8+\beta\bigr)N$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{proof}
+Negations of inputs are absorbed into the consuming gates throughout.
+
+(a) Compute all $D$ minterms of $a$ by prefix extension, with at most $2D$ AND-type gates; they are the coefficients of $\epsilon=X^{(D-a)\bmod D}$. Multiply $\epsilon\cdot y$ with $S(D)$ gates and fold modulo $X^D-1$ with $D-1$ XOR gates; by Lemma~\ref{lem:cyclic} this is $\Shift_D(y,a)$. For $\ShiftEq_D$ add $D$ XNOR gates and an AND tree of $D-1$ gates.
+
+(b) For each bank $j$: a comparator for $s_j<m$, scanning the bits of $s_j$ from the top and maintaining ``equal so far'' and ``already smaller'', costs at most $3h$ gates; all $2^h$ minterms of $s_j$ cost at most $2^{h+1}$ gates and give the one-hot polynomial $\epsilon^{(j)}=X^{(m-s_j)\bmod m}$ when $s_j<m$. For each of the $b$ bit positions $c$, multiply $\epsilon^{(j)}$ by the bit plane $\sum_\ell B_j[\ell][c]X^\ell$ with $S(m)$ gates and fold modulo $X^m-1$ with $m-1$ gates; by Lemma~\ref{lem:cyclic} coefficient $i$ of the result is $B_j[(i+s_j)\bmod m][c]$. Each of the $m\beta$ lookups $T_i[\mathrm{addr}(i,\alpha)]$ is a tree of $D_{\mathrm{tab}}-1$ multiplexers $u_0\oplus\bigl(\sigma\wedge(u_0\oplus u_1)\bigr)$ of three gates each, with select bits taken from the folded products. A final AND tree of $q+m\beta-1$ gates combines the $q$ comparator outputs and the $m\beta$ lookups. This gives the first bound. For the second use $qb(m-1)\le N$, $2^{h+1}<4m$ (as $2^{h-1}<m$) so $q2^{h+1}\le4N$, $3qh\le3N$, $3m\beta(D_{\mathrm{tab}}-1)+m\beta\le4\beta mD_{\mathrm{tab}}\le4\beta N$ and $q-1\le N$.
+
+(c) In the same circuit, count only AND-type gates: the products cost $R(m)$ each when computed by a bilinear algorithm, the folds are free, each multiplexer has one AND gate, the comparators and minterms are as before, and the final tree has $q+m\beta-1$ gates. For the second bound use $q2^{h+1}\le4N$, $3qh\le3N$, $m\beta D_{\mathrm{tab}}\le\beta N$, $q-1\le N$, and $qb\,R(m)\le qb\cdot28\cdot16^{\lgs m}m\le28\cdot16^{\lgs N}N$ by Theorem~\ref{thm:H}.
+\end{proof}
+
+The script builds the circuit of (b) for $(q,m,b,t,h)=(2,3,2,1,2)$, $(2,5,1,1,3)$ (including the invalid shift codes $5,6,7$) and $(3,3,1,1,2)$, with Karatsuba products, and compares it with Definition~\ref{def:stl} on all bank and shift inputs for nine table patterns each. The circuits have $159$, $247$ and $152$ gates, within the bounds $173$, $265$, $173$ of (b) (with the actual product circuits in place of $S(m)$), and $63$, $83$, $65$ AND gates, within the bounds $77$, $101$, $86$ of (c) (with $U(m)$ in place of $R(m)$). For (a) it builds the decoder route for $D=2,4,8$ and checks it on all inputs: $11=7+4$, $55=41+14$ and $245=211+34$ gates (product plus the rest), each within $S(D)+5D$ for the product circuit used.
+
+\begin{corollary}[transfer of lower bounds]\label{cor:transfer}
+Fix $q,b,t$. Then $N\le(qb+D_{\mathrm{tab}}+q)\,m$, and for every $m\ge2$
+\[
+ S(m)\ \ge\ \frac{C(\STL_m)-(9+4\beta)N}{qb}.
+\]
+Hence, if $C(\STL_m)/N\to\infty$ along a sequence of values of $m$, then $S(m)/m\to\infty$ along the same sequence: a superlinear lower bound for shifted table lookup is a superlinear lower bound for Boolean circuits multiplying binary polynomials. In the other direction, Sch\"onhage's algorithm~\cite{Sch77} gives $C(\STL_m)=O(N\log N\log\log N)$, while $\Mand(\STL_m)=N\cdot2^{O(\lgs N)}$ by \textup{(c)}.
+\end{corollary}
+
+\begin{proof}
+The first claim uses $h\le m$. The displayed inequality is Theorem~\ref{thm:J}(b) rearranged, and the rest follows since $N=\Theta(m)$ for fixed $q,b,t$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:J} is a reduction in one direction: shifted table lookup is no harder than $qb$ independent binary polynomial multiplications of size $m$, up to an additive $O(N)$. We do not claim a reduction in the opposite direction. Corollary~\ref{cor:transfer} explains why lower bounds for shifted table lookup are hard: any argument proving $C(\STL_m)=\omega(N)$ would also prove a superlinear lower bound for $S(m)$, that is, a superlinear lower bound for general Boolean circuits computing an explicit polynomial-time function; no such bound is currently known.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[leftmargin=*]
+\item Prove inequality (S) for all $A\subseteq G$, which would settle two-level placements at exactly $\frac{13}{6}$ (Conjecture~\ref{conj:136}), or find a two-level placement above $\frac{13}{6}$; it must have $p_1>\frac1{13}$. Decide whether $\frac{26}{9}$ is sharp.
+\item Find a characteristic-two inequality that is violated by the placement of Theorem~\ref{thm:A}, for instance of non-Fano type, and use it to determine $\Lambda_1(\F_2)$. By Corollary~\ref{cor:barrier}, no relaxation can improve on $3$ without such an input.
+\item Decide whether a nonlinear network realises the arrays $(S',D')$ of Theorem~\ref{thm:F}, and more generally how far nonlinear networks can fall below the prices of Theorem~\ref{thm:D}.
+\item Determine $\Mand(\ShiftEq_4)\in[5,8]$ and $\Mand(\ShiftEq_8)\in[10,24]$.
+\item Close the gap between $(k-1)D+1$ and $3kD$ for switching circuits.
+\item Find a lower-bound method that sees gate type. By Theorem~\ref{thm:G} it cannot be a local tensor price, and by Remark~\ref{rem:andcount} it cannot charge AND gates alone.
+\end{enumerate}
+
+\appendix
+
+\section{The verification script}\label{app:verify}
+
+The script \texttt{verify.py} accompanies this paper. It is run as \texttt{python3 -B -W error verify.py}, uses only the Python standard library, and finishes in about five seconds on a laptop, ending with the lines \texttt{checks passed: 136458} and \texttt{ALL CHECKS PASSED} and exit status $0$. All arithmetic is exact: integers, Booleans, and rationals from the \texttt{fractions} module. Before doing anything else, the script parses its own source and rejects floating-point and complex literals, the true-division and power operators, and calls of floating-point or transcendental functions. Its sections are:
+\begin{enumerate}[label={[\arabic*]},start=0,leftmargin=*]
+\item the self-audit;
+\item rank shells of $M_3(\F_3)$, the character table of Lemma~\ref{lem:table} by enumeration and by Delsarte's formula, column sums and self-duality;
+\item Theorem~\ref{thm:A}: the kernels of all $3^9$ matrices, and the histograms, $b=f=0$ and $H_2=4$ for every range $m\in\{1,2,3,4,6,8,12,16\}$;
+\item Theorem~\ref{thm:B}: the certificate $(-351,0,243)$, the values $M_1=\frac{18}{13}$ and $M_3=2$ of the one-hot example, and the Fourier coefficients of $c-\frac23\rk$;
+\item Section~\ref{sec:twolevel}: Lemma~\ref{lem:tworeal} on all graphs with $3$ and $4$ vertices, the certificate $(108,-351,0,243)$ and its tightness, Lemma~\ref{lem:clique} on all $338^2$ pairs, Proposition~\ref{prop:136}, and the survey of Proposition~\ref{prop:survey};
+\item Section~\ref{sec:p26}: the projections and Lemma~\ref{lem:projrank}, Table~\ref{tab:p26}, all $2^{25}-1$ cuts for $w$ and $w'$, the price gap, $W^\pm$, the deficit $1389$ and the bound $695$, Corollary~\ref{cor:widths}, and Example~\ref{ex:k44};
+\item Lemma~\ref{lem:gates} and Lemma~\ref{lem:WvsGHZ}: all sixteen gate arrays, $\rk\WW=3$, $\GHZ$ not an image of $\WW$, contractions, and $\WW^{\otimes r}$ for $r\le3$;
+\item Lemma~\ref{lem:degree}: the full algebraic normal form of $\ShiftEq_D$ for $D=2,4,8$ and all $6+70+12870$ top coefficients;
+\item Propositions~\ref{prop:barrel}, \ref{prop:polyroute}, \ref{prop:selector} and Theorem~\ref{thm:J}(a) on all inputs for $D=2,4,8$;
+\item Karatsuba algorithms, the fields $\F_{2^m}$ for $m=3,5,7,9$, and six instances of Lemma~\ref{lem:kronecker} on all pairs of basis vectors;
+\item the numerical inequalities in the proof of Theorem~\ref{thm:H} and the table of Remark~\ref{rem:numerics};
+\item Lemma~\ref{lem:cyclic} for all $m\le11$;
+\item Theorem~\ref{thm:I}: the sum identity, the switching property of the selector barrel for $D=4,8$, coded gates of the polynomial route, and $\rk(I+\mathsf P^{2^j})=D-2^j$ for $D\le128$;
+\item Theorem~\ref{thm:J}(b),(c) on three toy parameter sets, exhaustively.
+\end{enumerate}
+The script does not check the general proofs, which are given in full in the text, and it certifies nothing about the classical results cited in Remark~\ref{rem:linear}.
+
+\section*{Acknowledgments and Provenance}
+\addcontentsline{toc}{section}{Acknowledgments and Provenance}
+
+This work was carried out with substantial assistance from AI models, and we record their roles. \textbf{Claude Opus 5.5} discovered, proved and verified with exact, float-free arithmetic the characteristic-three isometric placement and the characteristic barrier (Theorem~\ref{thm:A}, Corollary~\ref{cor:barrier}); the $\frac{13}{9}$ ceiling for coordinate, code, rounding and representation placements (Theorem~\ref{thm:B}); the $\frac{26}{9}$ and $\frac{13}{6}$ two-level theorems, the clique lemma and the one-set reduction (Theorem~\ref{thm:C}, Lemma~\ref{lem:clique}, Proposition~\ref{prop:oneset}); the affine price for equal-dimensional binary placements, the two-level test $W^+\ge2W^-$ and the deficit-$1389$ exclusion (Theorems~\ref{thm:D}, \ref{thm:E}, \ref{thm:F}); the gate-type blindness of local tensor prices (Theorem~\ref{thm:G}); the elementary $28\cdot16^{\lgs n}n$ bilinear algorithm for binary polynomial multiplication and the bounds on the multiplicative complexity of shifted equality (Theorem~\ref{thm:H}, Corollary~\ref{cor:shifteq}); the $(k-1)D+1$ switching lower bound (Theorem~\ref{thm:I}); the reduction of shifted table lookup to polynomial multiplication (Theorem~\ref{thm:J}); and the verification script. \textbf{GPT-6.3-Astra} contributed the upstream framework of flag placements on $M_3(\F_3)$ and their rigidity, including the binary realisation lemma and the $\frac{13}{6}$ example (Lemma~\ref{lem:tworeal}, Proposition~\ref{prop:136}), and the $26$-projection cut-slack construction (Proposition~\ref{prop:p26}); the lifting argument of Theorem~\ref{thm:D} and the degree-extraction theorem adapt arguments developed earlier in the same programme and are proved here in full. \textbf{Gemini 4 Neon} contributed problem formulation and independent cross-verification. All results are unconditional and use no recent preprints; every finite computation is reproduced by \texttt{verify.py}. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACLY00} R.~Ahlswede, N.~Cai, S.-Y.~R.~Li and R.~W.~Yeung, Network information flow, \emph{IEEE Trans. Inform. Theory} \textbf{46} (2000), 1204--1216.
+
+\bibitem{Bab79} L.~Babai, Spectra of Cayley graphs, \emph{J. Combin. Theory Ser. B} \textbf{27} (1979), 180--189.
+
+\bibitem{BCRL79} D.~Bini, M.~Capovani, F.~Romani and G.~Lotti, $O(n^{2.7799})$ complexity for $n\times n$ approximate matrix multiplication, \emph{Inform. Process. Lett.} \textbf{8} (1979), 234--235.
+
+\bibitem{BPP00} J.~Boyar, R.~Peralta and D.~Pochuev, On the multiplicative complexity of Boolean functions over the basis $(\wedge,\oplus,1)$, \emph{Theoret. Comput. Sci.} \textbf{235} (2000), 43--57.
+
+\bibitem{CC88} D.~V.~Chudnovsky and G.~V.~Chudnovsky, Algebraic complexities and algebraic curves over finite fields, \emph{J. Complexity} \textbf{4} (1988), 285--316.
+
+\bibitem{Del78} P.~Delsarte, Bilinear forms over a finite field, with applications to coding theory, \emph{J. Combin. Theory Ser. A} \textbf{25} (1978), 226--241.
+
+\bibitem{Din67} W.~Dinkelbach, On nonlinear fractional programming, \emph{Management Sci.} \textbf{13} (1967), 492--498.
+
+\bibitem{DFZ05} R.~Dougherty, C.~Freiling and K.~Zeger, Insufficiency of linear coding in network information flow, \emph{IEEE Trans. Inform. Theory} \textbf{51} (2005), 2745--2759.
+
+\bibitem{DVC00} W.~D\"ur, G.~Vidal and J.~I.~Cirac, Three qubits can be entangled in two inequivalent ways, \emph{Phys. Rev. A} \textbf{62} (2000), 062314.
+
+\bibitem{HRSV00} D.~Hammer, A.~Romashchenko, A.~Shen and N.~Vereshchagin, Inequalities for Shannon entropy and Kolmogorov complexity, \emph{J. Comput. System Sci.} \textbf{60} (2000), 442--464.
+
+\bibitem{Ing71} A.~W.~Ingleton, Representation of matroids, in: \emph{Combinatorial Mathematics and its Applications} (D.~J.~A.~Welsh, ed.), Academic Press, London, 1971, 149--167.
+
+\bibitem{KO62} A.~Karatsuba and Yu.~Ofman, Multiplication of multidigit numbers on automata, \emph{Soviet Physics Doklady} \textbf{7} (1963), 595--596; Russian original in \emph{Dokl. Akad. Nauk SSSR} \textbf{145} (1962), 293--294.
+
+\bibitem{PY82} N.~Pippenger and A.~C.-C.~Yao, Shifting graphs and their applications, \emph{J. ACM} \textbf{29} (1982), 619--633.
+
+\bibitem{Rot64} G.-C.~Rota, On the foundations of combinatorial theory I. Theory of M\"obius functions, \emph{Z. Wahrscheinlichkeitstheorie und Verw. Gebiete} \textbf{2} (1964), 340--368.
+
+\bibitem{Sch38} I.~J.~Schoenberg, Metric spaces and positive definite functions, \emph{Trans. Amer. Math. Soc.} \textbf{44} (1938), 522--536.
+
+\bibitem{Sch77} A.~Sch\"onhage, Schnelle Multiplikation von Polynomen \"uber K\"orpern der Charakteristik~2, \emph{Acta Inform.} \textbf{7} (1977), 395--398.
+
+\bibitem{Sch89} C.-P.~Schnorr, The multiplicative complexity of Boolean functions, in: \emph{Applied Algebra, Algebraic Algorithms and Error-Correcting Codes (AAECC-6)}, Lecture Notes in Comput. Sci. \textbf{357}, Springer, Berlin, 1989, 45--58.
+
+\bibitem{STV92} I.~E.~Shparlinski, M.~A.~Tsfasman and S.~G.~Vl\u{a}du\c{t}, Curves with many points and multiplication in finite fields, in: \emph{Coding Theory and Algebraic Geometry (Luminy, 1991)}, Lecture Notes in Math. \textbf{1518}, Springer, Berlin, 1992, 145--169.
+
+\bibitem{Str88} V.~Strassen, The asymptotic spectrum of tensors, \emph{J. Reine Angew. Math.} \textbf{384} (1988), 102--152.
+
+\bibitem{Str91} V.~Strassen, Degeneration and complexity of bilinear maps: some asymptotic spectra, \emph{J. Reine Angew. Math.} \textbf{413} (1991), 127--180.
+
+\end{thebibliography}
+
+\end{document}
