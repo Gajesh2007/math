@@ -2,19 +2,19 @@
 
 This page tracks new manuscripts, result-family expansions, adversarial verification milestones, and proof repairs in [`Gajesh2007/math`](https://github.com/Gajesh2007/math).
 
-For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 17.70 million` exact checks** across `42/42` manuscripts).
+For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 18.03 million` exact checks** across `43/43` manuscripts).
 
 ---
 
 ## December 19, 2026
 
-**New Results Added (30 Manuscripts across 6 Result Families)**
+**New Results Added (31 Manuscripts across 6 Result Families)**
 
-We have added thirty new self-contained manuscripts ([`13`](13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas/) through [`42`](42-universal-double-centralizer-rigidity-lagrangian-sliver-parity-closures-and-ternary-triad-defect-ceilings/)), expanding the catalog to **42 manuscripts across 7 result families** and pushing automated exact-arithmetic verification past **17.70 million zero-float checks**.
+We have added thirty-one new self-contained manuscripts ([`13`](13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas/) through [`43`](43-partial-transpose-complement-duality-noncommutative-projective-plane-groups-and-symplectic-cocycle-rigidity/)), expanding the catalog to **43 manuscripts across 7 result families** and pushing automated exact-arithmetic verification past **18.03 million zero-float checks**.
 
 ### *Nonlinear parity wire networks, metric cones, Jordan–Wigner $\mathrm{CAT}(0)$ collapse, and circuit dichotomies* ([Family 07](CONTENTS.md#family-07))
 
-Twenty-one new manuscripts develop an exact algebraic and geometric theory of binary tensor-network coding, metric admissibility cones, and Boolean circuit sparsity—answering *when* nonlinear parity cancellation beats linear network coding, *why* characteristic $2$ is uniquely required for such gains, and *how* finite geometric or algebraic threshold crossings compile into superlinear unrestricted Boolean circuit lower bounds.
+Twenty-two new manuscripts develop an exact algebraic and geometric theory of binary tensor-network coding, metric admissibility cones, and Boolean circuit sparsity—answering *when* nonlinear parity cancellation beats linear network coding, *why* characteristic $2$ is uniquely required for such gains, and *how* finite geometric or algebraic threshold crossings compile into superlinear unrestricted Boolean circuit lower bounds.
 
 - **Why this is useful and what it changes:**
   1. **Nonlinear coding strictly beats linear coding on symmetric demands:** Classical multicommodity flow and affine network coding treat parity cancellation over $\mathbb{F}_2$ as either linear subspace routing or cut capacity. Paper 18 exhibits explicit single-term (`478 < 480` bits) and two-term (`473 < 480` bits) nonlinear parity-cancelling $\mathbb{F}_2$ wire networks on $K_{4,4}$—and Paper 21/25 extend this to 26 ternary projections (`2086` bits vs. `2940` cut optimum; `3586 + 2668\sqrt{2} < \mathrm{SP}(D')`)—proving that nonlinear Boolean interference strictly outperforms all affine network codes even on simple bipartite demands.
@@ -42,6 +42,7 @@ Twenty-one new manuscripts develop an exact algebraic and geometric theory of bi
 - [Super-$\frac{\pi}{2}$ Projective Non-Incidence Ranks, Four-Row Centralizer Impossibility, and Symplectic Mixture Closures](40-super-pi-over-two-projective-ranks-four-row-centralizer-impossibility-and-symplectic-mixture-closures/paper.pdf) ([`verify.py`](40-super-pi-over-two-projective-ranks-four-row-centralizer-impossibility-and-symplectic-mixture-closures/verify.py) — `511,426` checks)
 - [Intrinsic Projective-Plane Flag Obstructions, Five-Site Balanced Concavity, and Quadratic-RAM Circuit Bounds](41-intrinsic-projective-plane-flag-obstructions-five-site-balanced-concavity-and-quadratic-ram-circuit-bounds/paper.pdf) ([`verify.py`](41-intrinsic-projective-plane-flag-obstructions-five-site-balanced-concavity-and-quadratic-ram-circuit-bounds/verify.py) — `974,170` checks)
 - [Universal Double-Centralizer Rigidity, Lagrangian Sliver Parity Closures, and Ternary Triad-Defect Ceilings](42-universal-double-centralizer-rigidity-lagrangian-sliver-parity-closures-and-ternary-triad-defect-ceilings/paper.pdf) ([`verify.py`](42-universal-double-centralizer-rigidity-lagrangian-sliver-parity-closures-and-ternary-triad-defect-ceilings/verify.py) — `330,854` checks)
+- [Partial-Transpose Complement Duality, Noncommutative Projective-Plane Groups, and Symplectic Cocycle Rigidity](43-partial-transpose-complement-duality-noncommutative-projective-plane-groups-and-symplectic-cocycle-rigidity/paper.pdf) ([`verify.py`](43-partial-transpose-complement-duality-noncommutative-projective-plane-groups-and-symplectic-cocycle-rigidity/verify.py) — `337,111` checks)
 
 ### *Kernel-star Fano designs, multi-center projectors, and all-depth affine bounds on ternary projections* ([Family 06](CONTENTS.md#family-06))
 

@@ -1,0 +1,1785 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Partial-Transpose Complement Duality, Noncommutative Projective-Plane Groups, and Symplectic Cocycle Rigidity},
+  pdfauthor={Gajesh Naik}
+}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nnz}{\operatorname{nnz}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vt}[1]{\textup{[V:\,#1]}}
+
+\title{Partial-Transpose Complement Duality, Noncommutative Projective-Plane\\
+Groups, and Symplectic Cocycle Rigidity}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This monograph proves three families of exact, field- and
+characteristic-explicit theorems advancing the partial-transpose rank,
+intrinsic $\PG(2,3)$ flag-obstruction, and characteristic-$2$ symplectic
+$M_3(\F_3)$ sliver program of Naik~(2026), Papers~15--42. We state explicitly
+upfront that \emph{no unconditional superlinear full-$B_2$ Boolean circuit
+lower bound strictly above $\Omega(N\sqrt{\log N})$ and no unconditional
+refutation of $E_2$ or $E_3$ is claimed anywhere in this work}, and
+containment $\ell_2\subseteq\cH_{\F_2}$ is never assumed; every theorem,
+explicit finite-field witness, exhaustive matching and partition audit,
+group-theoretic elimination, Gaussian rational-interval enclosure, and barrier
+construction is proved with its exact hypotheses and remaining open
+frontier.\par
+
+\textbf{Part~I} investigates the all-field partial-trace versus
+partial-transpose rank inequality
+$\rk_\F(\Tr_2 X)^2\le\rk_\F(X)\rk_\F(X^\Gamma)$ (Paper~39, Theorem~9.4) and
+multi-copy octahedral cut-rank functionals (Paper~35, Theorems~4.4--4.5). An
+elementary $6$-line involution $\mathbf{\Omega}^2=I_{K^2 r}$ establishes the
+exact complement-duality identity
+$\rk_\F(X^\Gamma)-d^2/r=\rk_\F(\mathbf{M}^\Gamma)-(Kr-d)^2/r$ over every
+field~$\F$ (including characteristic~$2$), unconditionally proving the
+inequality for $K\le 2$, extending the partially symmetric theorem
+($X^\Gamma=X$) from $K=2$ to $K\le 4$ over every field, and deriving the
+minimal compression threshold $m^*(X)\ge\lceil 2d/\min(r,s)\rceil$. A $4\times 4$
+block-lower-triangular decomposition and Max-Rank Tangent Lemma resolve the
+Zariski-open locus $\det([v^\top B_i A_j u]_{i,j=1}^r)\not\equiv 0$ and prove
+the inequality unconditionally for $\min(r,s)\le 2$ (with explicit boundary
+witnesses showing why the $1$-step bound fails when $\tilde c<c$). Combining
+characteristic-free determinant-preserver rigidity ($m^*(X)=d$) with a
+self-contained classification of $8$-dimensional singular subspaces in
+$M_4(\overline{\F})$, we prove the inequality unconditionally for all $d\le 4$
+over every field~$\F$, pinning any counterexample to $d\ge 5$,
+$\min(r,s)\ge 3$, $K\in[\lceil 2d/\min(r,s)\rceil,d-1]$, and the singular
+determinant variety. We also prove the diagonal case via a stronger harmonic
+bound $\sum_{i=1}^d 1/d_i^{\mathrm{out}}\le\rk_\F(M)$ (recovering Meshulam's
+support-rank bound for every finite group), give an explicit $3\times 3\times
+2\times 2$ non-submodular separation ($8<9$ while $4\le 8$), and resolve
+multi-copy octahedral separation: Lov\'asz extension and LP minimax eliminate
+\emph{all} submodular cut-rank functionals of every degree $h\ge 1$ on every
+$1$-copy-covered family, while exact AC-3/MRV enumeration yields global $2$-copy
+max gaps of $+8$ bits ($g=9$ UNSAT) on $(16,16,4)$ and $+34$ bits ($g=35$
+UNSAT) on $(54,54,54)$, with optimal $3$-cut witnesses reducing even for
+arbitrary non-factored $14$-leg tensors to violating the $3$-shore hierarchy
+or the $2$-shore inequality alone (and an $h$-copy hierarchy saturating at
+$+24$ bits for $h\ge 7$).\par
+
+\textbf{Part~II} attacks the sole surviving constant-pole exact $K=3$
+$\PG(2,3)\cup\{E_\pm\}$ family~(iv) of Paper~41, Theorem~2.7
+($m=(2r,t,2r)$, $n=6r+t$, $a_0=2r/n\in(0,\frac{1}{3}]$), eliminates all
+non-constant-pole exact $K=2$ models, and constructs two exact
+characteristic-$2$ realizability barriers for the multi-threshold filtration
+$(\star_3)$. Identifying the canonical $\F_3$ realizations
+$\End(\F_3^3)$, $\mathfrak{sl}_3(\F_3)$, and $\mathfrak{pgl}_3(\F_3)$, we
+exclude $a_0\in(\frac{220}{679},\frac{1}{3}]$ via Paper~26, Theorem~2.4
+(where $\frac{220}{679}\in(0.32400,0.32401)$). Using all three point pairs on
+each of the four lines $h_4,\ell_2,\ell_3,\ell_4$, we eliminate all $P$- and
+$s$-parameters without commutativity, reducing every $M_r(\F_2)$ realization
+to a representation of the $3$-generator group
+$\Gamma=\langle a,b,m\mid mam^{-1}=ba^{-1}b^{-1},\,m^2=b^{-1}aba^{-1},\,
+abmbam=1\rangle$ with $I+m,I+abm,I+m^{-1}b^{-1}\in\GL_r(\F_2)$ plus a linear
+compatibility system~(L1)--(L2). This yields unconditional kills in every
+commutative-field-homomorphic unital $\F_2$-algebra, for scalar
+$A_d=A_e=A_f=I$, exhaustively across all of $\GL_2(\F_2)$ ($r=2$), $\GL_3(\F_2)$
+($r=3$), and $\F_8\rtimes C_3$, and whenever $z:=M_d^2$ commutes with
+$A_d,A_e$ (forcing $z^3=I$ and refuting (L1)--(L2) via a $(-1,-2)$ eigenmode
+for every semisimple $A_f$, including $H_3(\Z/p\Z)\rtimes C_2$ for all primes
+$p$ and an explicit $M_3(\F_4)\le M_6(\F_2)$ rank-$24/36$ contradiction;
+Todd--Coxeter further gives $\Gamma/\langle m^k=1\rangle\cong C_2^2$ for
+$k\in\{1,3,5,7\}$). We also prove unconditionally that no $K=2$ flag family in
+$\cF_{\F_2,2}$ with \emph{arbitrary non-constant} poles realizes exact $R_3^2$
+on $\PG(2,3)\cup\{E_\pm\}$. On $(\star_3)$, exact rational Gaussian enclosures
+verify that known inequalities fail to refute it, while
+$\bigwedge^2(\F_8^4)\cong\F_2^{18}$ achieves a $100\%$-regular $S=\{0\}$ model
+(all $325$ pairs, $78+78$ four-pod inclusions, $234$ zero triple
+intersections) and a $C_{13}$-equivariant $4$-edge-coloring constructs
+$(\F_8^4\otimes\F_8^{4t})\oplus((\F_8^4)^*\otimes\F_8^{4t})\oplus\F_8^K$
+realizing $S=\{-s,+s\}$ for all $s\ge 2$ (verified on $\F_8^{32}$ and
+$\F_8^{65}$).\par
+
+\textbf{Part~III} extends the characteristic-$2$ symplectic $M_3(\F_3)$ sliver
+analysis of Paper~42, Part~II to $17$ matrices
+$\cM_{17}=\{0,7\text{ pts},7\text{ lines},I_3,E_{12}\}\subset M_3(\F_3)$ and
+all $19{,}683$ matrices of $M_3(\F_3)$. We construct an explicit
+nondegenerate ($\rk G_{30}=30$, $\rk B_{38}=38$) totally isotropic
+$4$-subspace model of $(1,0,3),(0,1,3),(0,4,0)$ in $\F_8^{38}$ realizing all
+$136/136$ pairs of $\cM_{17}$ (proving also that any extension with
+$\det([u_V,u_W,u_X,u_Y])\ne 0$ forces $w_A=0$ or $w_B=0$). For the sole
+surviving $k=10,(5,2,3)$ candidate $(2,5,3)$ with $u=0$, four universal
+all-characteristic-$2$ lemmas eliminate $20/20$ edges at $|S_1|=1,S_2=\emptyset$,
+$0/320$ survivors at $(|S_1|=1,|S_2|\le 1)$, and $16/20$ edges
+($O_1,O_2,O_4,O_5$) for \emph{all} matchings $S_2$ among all $2{,}767$
+non-Fano matchings (leaving $704$ pairs in $O_3$ with the opposite $h$-edge in
+$S_2$, and killing $28/152$ at $|S_1|=2,S_2=\emptyset$). On the five matrices
+$\{0,A,B,E_{12},I_3\}$, we prove $2\lceil r_1/2\rceil\le a_2+3r_1-k$ for all
+$p_1=0$, arbitrary $p_2\ge 0$, arbitrary $W'\ne 0$, and zero homogeneity
+(killing odd $r_1$ whenever $2r_1+a_2=k$, adding $6$ new $k\le 35$ Lagrangian
+kills, slashing $k=13,(8,5,0)$ to the single candidate $(4,8,1)$, and bringing
+$M_3(\F_3)$ kills in the $227$-sliver scan to $24/227$ whole slivers and
+$3{,}624/5{,}515$ candidates, $>65.71\%$). Finally, we establish the exact
+$V_X\oplus V_Z$ decomposition across all $19{,}683$ matrices (isolating the
+$57$-matrix idempotent family $S_{57}$ with $24$ orthogonal frames), recover
+$s,t$ even in two lines, and tighten zero-slack even-$m$ $k=31m$ rigidity to
+an exact direct sum $E'=A\oplus B\oplus C$ ($m$ each), $H_T\oplus H_h=U$, and
+cocycle law $f_U=f_Z$, $f_V=f_Y$, $f_W=f_X$, $f_W\circ f_U=f_V$ (matching both
+symmetric and asymmetric $\GL_3(\F_3)^2$-translates). Every claim is certified
+in exact zero-float arithmetic by \texttt{verify.py} ($337{,}111$ checks,
+$0$ failures).
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Overview}\label{sec:intro}
+% ==============================================================================
+
+This monograph continues the author's investigation of characteristic-free
+partial-transpose rank inequalities, intrinsic $\PG(2,3)$ flag obstructions,
+and characteristic-$2$ symplectic $M_3(\F_3)$ sliver closures (Naik,~2026,
+Papers~15--42). Every theorem is stated with its exact hypotheses, every
+decimal bound is outward-rounded and verified in exact integer or rational
+arithmetic by the standalone zero-float script \texttt{verify.py}, and no
+unproven assumption is left implicit. In particular, we never assume
+$\ell_2\subseteq\cH_{\F_2}$, and \emph{no unconditional superlinear full-$B_2$
+Boolean circuit lower bound strictly above $\Omega(N\sqrt{\log N})$ and no
+unconditional refutation of $E_2$ or $E_3$ is claimed anywhere in this
+monograph}.
+
+Table~\ref{tab:overview} summarizes the main results across Parts~I--III.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Headline statement & Status\\
+\midrule
+Thm.~\ref{thm:comp-dual} & Complement duality involution $\mathbf{\Omega}^2=I_{K^2 r}$ (all $\F$, all $d,r,K$) & Uncond.\ \vt{I.1}\\
+Cors.~\ref{cor:k2-pt}--\ref{cor:psym-k4} & PT inequality for $K\le 2$, $m^*$-threshold, $X^\Gamma=X$ ($K\le 4$) & Uncond.\ \vt{I.1}\\
+Thm.~\ref{thm:blt4} & $4\times 4$ block-lower-tri.\ decomposition, generic locus, $\min(r,s)\le 2$ & Uncond.\ \vt{I.1}\\
+Thm.~\ref{thm:d-le-4} & Determinant preservers ($m^*=d$), $M_4$ singular subspaces, all $d\le 4$ & Uncond.\ \vt{I.2}\\
+Thm.~\ref{thm:struct-pt} & Harmonic $\sum 1/d_i^{\mathrm{out}}\le\rk(M)$, Meshulam, $8<9$ non-submod.\ sep. & Uncond.\ \vt{I.2}\\
+Thm.~\ref{thm:3shore} & $3$-shore MPS, $r_4=1$, cond.\ $2$-step, all-$h$ submodular $(4.1_h)$ & Partial \vt{I.3}\\
+Thm.~\ref{thm:submod-bar} & All-degree ($h\ge 1$) submodular barrier via Lov\'asz + LP minimax & Uncond.\ \vt{I.3}\\
+Thm.~\ref{thm:2copy-gaps} & Exact $2$-copy gaps $+8$ ($g=9$ UNSAT) and $+34$; pure-$(4.2)$ Wit.~II & Uncond.\ \vt{I.3}\\
+Thm.~\ref{thm:fam-iv-n23} & Canonical $\F_3$ models and $a_0\in(\frac{220}{679},\frac{1}{3}]$ kill for Family~(iv) & Uncond.\ \vt{II.1}\\
+Thm.~\ref{thm:gamma-red} & $T$-free noncomm.\ reduction to $\Gamma$ + linear system~(L1)--(L2) & Uncond.\ \vt{II.1}\\
+Thms.~\ref{thm:gamma-comm}--\ref{thm:gamma-central} & Comm., $A=I$, $\GL_2$, $\GL_3$, $\F_8\rtimes C_3$, $M_d^2$-central ($H_3\rtimes C_2$) kills & Uncond.\ \vt{II.1}\\
+Thm.~\ref{thm:k2-nonconst} & Non-constant-pole exact $K=2$ exclusion $R_3^2\notin\cF_{\F_2,2}$ & Uncond.\ \vt{II.2}\\
+Thms.~\ref{thm:bar-wedge}--\ref{thm:bar-konig} & $(\star_3)$ audit; $\bigwedge^2(\F_8^4)$ ($S=\{0\}$) and $\F_8^{32t+K}$ ($s\ge 2$) barriers & Witness \vt{II.2}\\
+Thm.~\ref{thm:f8-38} & Explicit $17$-matrix $\F_8^{38}$ symplectic $(1,0,3)$ model ($136/136$ pairs) & Witness \vt{III.1}\\
+Thm.~\ref{thm:253-u0} & $(2,5,3)$ $u=0$ Lemmas~T, Z, A, D: $16/20$ edges killed all $S_2$ & Partial \vt{III.1}\\
+Thm.~\ref{thm:abe12-par} & $\{0,A,B,E_{12},I_3\}$ parity: $2\lceil r_1/2\rceil\le a_2+3r_1-k$ ($+6$ Lag.\ kills) & Uncond.\ \vt{III.2}\\
+Thm.~\ref{thm:vxvz} & Exact $V_X\oplus V_Z$ decomp.\ ($19{,}683$ mats), $S_{57}$, $24$ frames & Uncond.\ \vt{III.2}\\
+Thm.~\ref{thm:cocycle} & Zero-slack $E'=A\oplus B\oplus C$, $H_T\oplus H_h=U$, $f_W\circ f_U=f_V$ & Uncond.\ \vt{III.2}\\
+Prop.~\ref{prop:scan227} & $227$-sliver scan: $M_3$ $24/227$ whole, $3{,}624/5{,}515$ cands, $14/31$ Lag. & Uncond.\ \vt{III.2}\\
+\bottomrule
+\end{tabular}
+\caption{Summary of results in Monograph~43. Tags \vt{$\cdot$} refer to \texttt{verify.py} (Appendix~\ref{sec:verify}).}
+\label{tab:overview}
+\end{table}
+
+\paragraph{Conventions.}
+In Part~I, $\F$ is an arbitrary field with algebraic closure $\overline{\F}$,
+and for $X\in\F^{D_1K\times D_2K}$ with blocks $X_{c_1,c_2}\in\F^{D_1\times D_2}$
+($1\le c_1,c_2\le K$), the partial trace is
+$\Tr_2 X:=\sum_{c=1}^K X_{c,c}\in\F^{D_1\times D_2}$ and the partial transpose
+is $(X^\Gamma)_{c_1,c_2}:=X_{c_2,c_1}$. We write
+$d:=\rk_\F(\Tr_2 X)$, $r:=\rk_\F(X)$, $s:=\rk_\F(X^\Gamma)$, and consider
+\begin{equation}\label{eq:pt-target}
+  \rk_\F(\Tr_2 X)^2 \;\le\; \rk_\F(X)\,\rk_\F(X^\Gamma).
+\end{equation}
+Because rank is invariant under field extension, we may pass to $\overline{\F}$.
+Choosing $P\in\F^{d\times D_1}$, $Q\in\F^{D_2\times d}$ with
+$P(\Tr_2 X)Q=I_d$ and replacing $X$ by
+$\widetilde X:=(P\otimes I_K)X(Q\otimes I_K)$ enforces $\Tr_2\widetilde X=I_d$
+without increasing $r$ or $s$ (since multiplication on the first factor
+commutes with $\Gamma$). Factoring $X=UV^\top$ with
+$U_1,\dots,U_K,V_1,\dots,V_K\in\F^{d\times r}$ gives
+$\sum_{c=1}^K U_c V_c^\top=I_d$ and $(X^\Gamma)_{c_1,c_2}=U_{c_2}V_{c_1}^\top$;
+equivalently, writing $X=\sum_{k=1}^r\mathrm{vec}(A_k)\mathrm{vec}(B_k^\top)^\top$
+($A_k\in\F^{d\times K}$, $B_k\in\F^{K\times d}$) gives
+$\Tr_2 X=\sum_{k=1}^r A_k B_k$, $X^\Gamma\cong\sum_{k=1}^r B_k\otimes A_k$, and
+associated Choi map $\Psi:M_K(\overline{\F})\to M_d(\overline{\F})$,
+$\Psi(P):=\sum_{k=1}^r A_k P B_k$ (satisfying $\Psi(I_K)=I_d$, with
+$r=\rk_{\mathrm{Choi}}(\Psi)$). Note that $(X^\Gamma)^\Gamma=X$ and
+$\Tr_2(X^\Gamma)=\Tr_2 X$ make~\eqref{eq:pt-target} completely symmetric in
+$(r,s)$, so any counterexample satisfies $\min(r,s)<d$.
+
+In Part~II, $\F_4=\F_2[z]/(z^2+z+1)$, $\F_8=\F_2[z]/(z^3+z+1)$,
+$\F_{16}=\F_2[z]/(z^4+z+1)$, $\Phi$ and $J_\rho(s,t):=\Pr[G_1\ge s,G_2\ge t]$
+denote the standard normal CDF and bivariate Gaussian quadrant probability at
+correlation~$\rho$, and $R_3^2$ denotes the squared $\PG(2,3)\cup\{E_\pm\}$
+metric of Paper~39, Table~1 (same-layer $2$, incident $\frac{2}{3}$,
+nonincident $\frac{8}{3}$, $d^2(o,E_\pm)=\frac{4}{3}$, $d^2(P_p,E_\pm)=2$,
+$d^2(E_+,E_-)=\frac{16}{3}$). In Part~III, $K$ is a field of
+characteristic~$2$,
+$R_{\mathrm{tgt}}:=\pi/\arccos(1/3)\in(2.5521496560,2.5521496561)$ with
+$\alpha:=R_{\mathrm{tgt}}-2$ and $\rho_*:=\frac{1}{3}-\frac{1}{48378}$, and
+$\cM_{17}:=\{0,A,B,C,D,d,e,h,U,V,W,X,Y,Z,T,I_3,E_{12}\}\subset M_3(\F_3)$
+adjoins $E_{12}=e_1 e_2^\top$ to the $16$ symmetric matrices of Paper~42,
+Section~5.
+
+% ==============================================================================
+\part{Partial-Transpose Complement Duality, Singular Subspaces, and
+All-Degree Submodular Barriers}
+% ==============================================================================
+
+\section{Exact Complement Duality and Block-Lower-Triangular Rigidity}\label{sec:pt-duality}
+
+\begin{theorem}[Exact partial-transpose complement duality \vt{I.1}]\label{thm:comp-dual}
+Let $\F$ be any field, $d,r,K\ge 1$, and
+$U_1,\dots,U_K,V_1,\dots,V_K\in\F^{d\times r}$ satisfy
+$\sum_{c=1}^K U_c V_c^\top=I_d$ (so $t:=Kr-d\ge 0$). Put
+$\mathcal{U}:=[U_1,\dots,U_K]$ and $\mathcal{V}:=[V_1,\dots,V_K]$ in
+$\F^{d\times Kr}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\F^{Kr}=\im(\mathcal{U}^\top)\oplus\ker(\mathcal{V})
+=\im(\mathcal{V}^\top)\oplus\ker(\mathcal{U})$, and the dot pairing
+$(\ell,n)\mapsto\ell^\top n$ restricts to a nondegenerate bilinear pairing on
+$\ker(\mathcal{U})\times\ker(\mathcal{V})$ over every field~$\F$ (including
+characteristic~$2$).
+\item Choosing dual bases $L=[L_1,\dots,L_K]\in\F^{t\times Kr}$ (rows spanning
+$\ker\mathcal{U}$) and $N=[N_1,\dots,N_K]\in\F^{t\times Kr}$ (rows spanning
+$\ker\mathcal{V}$) with $NL^\top=I_t$, the $tK\times tK$ dual matrix
+$\mathbf{M}$ with blocks $\mathbf{M}_{c_1,c_2}:=L_{c_1}N_{c_2}^\top$ obeys
+$\rk_\F(\mathbf{M})\le r$, $\Tr_2(\mathbf{M})=I_t$, and
+\begin{equation}\label{eq:comp-dual}
+  \rk_\F(X^\Gamma)-\rk_\F(\mathbf{M}^\Gamma)=2Kd-K^2 r
+  \quad\Longleftrightarrow\quad
+  \rk_\F(X^\Gamma)-\frac{d^2}{r}=\rk_\F(\mathbf{M}^\Gamma)-\frac{(Kr-d)^2}{r}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Since $\mathcal{U}\mathcal{V}^\top=I_d$, the matrix
+$\mathcal{V}^\top\mathcal{U}$ is an idempotent of rank~$d$ with image
+$\im(\mathcal{V}^\top)$ and kernel $\ker(\mathcal{U})$, while
+$\mathcal{U}^\top\mathcal{V}$ is an idempotent with image
+$\im(\mathcal{U}^\top)$ and kernel $\ker(\mathcal{V})$. Hence
+$\dim\ker(\mathcal{U})=\dim\ker(\mathcal{V})=Kr-d=t$ and
+$\F^{Kr}=\im(\mathcal{V}^\top)\oplus\ker(\mathcal{U})$. If
+$\ell\in\ker(\mathcal{U})$ satisfies $\ell^\top n=0$ for all
+$n\in\ker(\mathcal{V})$, then
+$\ell\in\ker(\mathcal{V})^\perp=\im(\mathcal{V}^\top)$, so
+$\ell\in\im(\mathcal{V}^\top)\cap\ker(\mathcal{U})=\{0\}$.
+
+\emph{(2)} Set $\mathbf{P}:=\binom{\mathcal{U}}{N}$ and
+$\mathbf{Q}:=\binom{\mathcal{V}}{L}$ in $\F^{Kr\times Kr}$. Then
+$\mathbf{P}\mathbf{Q}^\top=\begin{psmallmatrix}\mathcal{U}\mathcal{V}^\top & \mathcal{U}L^\top\\ N\mathcal{V}^\top & NL^\top\end{psmallmatrix}=I_{Kr}$,
+so $\mathbf{Q}^\top=\mathbf{P}^{-1}$. Moreover
+$\rk_\F(\mathbf{M})\le r$ via
+$\mathbf{M}=[L_1;\dots;L_K][N_1^\top,\dots,N_K^\top]$, and
+$\Tr_2(\mathbf{M})=LN^\top=(NL^\top)^\top=I_t$. Let
+$\mathbf{W}\in\GL_{K^2 r}(\F)$ be the block swap matrix with $(c_1,c_2)$-block
+$E_{c_2,c_1}\otimes I_r$ ($\mathbf{W}^2=I_{K^2 r}$), and set
+$\mathbf{\Omega}:=(I_K\otimes\mathbf{P})\mathbf{W}(I_K\otimes\mathbf{Q}^\top)$.
+Partitioning $\mathbf{P}=[\mathbf{P}_1,\dots,\mathbf{P}_K]$ and
+$\mathbf{Q}=[\mathbf{Q}_1,\dots,\mathbf{Q}_K]$, the $(c_1,c_2)$-block of
+$\mathbf{\Omega}$ is
+\[
+  \mathbf{\Omega}_{c_1,c_2}=\mathbf{P}_{c_2}\mathbf{Q}_{c_1}^\top
+  =\begin{pmatrix}U_{c_2}V_{c_1}^\top & U_{c_2}L_{c_1}^\top\\
+  N_{c_2}V_{c_1}^\top & N_{c_2}L_{c_1}^\top\end{pmatrix}.
+\]
+Grouping the $d$-blocks before the $t$-blocks yields
+$\mathbf{\Omega}\cong\begin{psmallmatrix}X^\Gamma & A\\ B & (\mathbf{M}^\Gamma)^\top\end{psmallmatrix}$.
+Because $\mathbf{Q}^\top=\mathbf{P}^{-1}$ and $\mathbf{W}^2=I_{K^2 r}$, we
+have $\mathbf{\Omega}^{-1}=\mathbf{\Omega}$. For any $v\in\ker(X^\Gamma)$,
+$\mathbf{\Omega}\binom{v}{0}=\binom{0}{Bv}$ and
+$\mathbf{\Omega}^2\binom{v}{0}=\binom{ABv}{(\mathbf{M}^\Gamma)^\top Bv}=\binom{v}{0}$,
+so $B$ injects $\ker(X^\Gamma)$ into $\ker((\mathbf{M}^\Gamma)^\top)$ with
+left inverse~$A$, and symmetrically $A$ injects
+$\ker((\mathbf{M}^\Gamma)^\top)$ into $\ker(X^\Gamma)$. Thus
+$Kd-\rk_\F(X^\Gamma)=Kt-\rk_\F(\mathbf{M}^\Gamma)$. Substituting $t=Kr-d$
+gives~\eqref{eq:comp-dual}.
+\end{proof}
+
+\begin{corollary}[Universal resolution for $K\le 2$ \vt{I.1}]\label{cor:k2-pt}
+For every field~$\F$, $K\in\{1,2\}$, and all $D,r\ge 1$,
+inequality~\eqref{eq:pt-target} holds unconditionally.
+\end{corollary}
+
+\begin{proof}
+For $K=1$, $X=X^\Gamma=\Tr_2 X$. For $K=2$, induct on $d=\rk_\F(\Tr_2 X)\ge 0$
+(base $d=0$ trivial). Normalize to $\Tr_2 X=I_d$; if $\min(r,s)\ge d$, then
+$rs\ge d^2$. Otherwise, by $(X\leftrightarrow X^\Gamma)$ symmetry assume $r<d$.
+Since $d\le 2r$, $t:=2r-d$ satisfies $0\le t<d$. Applying
+Theorem~\ref{thm:comp-dual} and the induction hypothesis on $\mathbf{M}$
+($\rk_\F(\mathbf{M})\le r$) yields
+$s=\rk_\F(\mathbf{M}^\Gamma)+(d^2-t^2)/r\ge t^2/r+(d^2-t^2)/r=d^2/r$.
+(Sharpness at $(d,r,K)=(4,3,2)$ over~$\F_2$: $\rk(X^\Gamma)=6=\lceil 16/3\rceil$
+is verified in~\vt{I.1}.)
+\end{proof}
+
+\begin{corollary}[Compression threshold $m^*(X)$ \vt{I.1}]\label{cor:mstar}
+For normalized $X\in\overline{\F}^{dK\times dK}$ with Choi map
+$\Psi(P)=\sum_{k=1}^r A_k P B_k$, put
+$m^*(X):=\min\{\rk(P):P\in M_K(\overline{\F}),\,\det(\Psi(P))\ne 0\}$. Then
+$m^*(X)\le d$ always holds; moreover, any minimal-$d$ counterexample
+to~\eqref{eq:pt-target} satisfies $m^*(X)\cdot\min(r,s)\ge 2d$.
+\end{corollary}
+
+\begin{proof}
+The homogeneous degree-$d$ polynomial
+$g(t_1,\dots,t_K):=\det(\sum\nolimits_{c=1}^K t_c U_c V_c^\top)$ equals~$1$ at
+$(1,\dots,1)$, so it contains a nonzero monomial supported on a subset
+$S\subseteq[K]$ of size $|S|\le d$; taking $P=\diag(\mathbf{1}_S\cdot t)$
+for generic~$t$ gives $\det(\Psi(P))\ne 0$ and $\rk(P)\le d$. Next, suppose
+$P=FG^\top$ has rank $m=m^*(X)$ with $F,G\in\overline{\F}^{K\times m}$ and
+$M_P:=\Psi(P)\in\GL_d(\overline{\F})$. Replacing each $(A_k,B_k)$ by
+$(M_P^{-1}A_k F,\allowbreak G^\top B_k)$ produces an $m$-block matrix
+$\widetilde X$ with $\Tr_2\widetilde X=I_d$, $\rk\widetilde X\le r$, and
+$\rk\widetilde X^\Gamma\le s$. If $mr<2d$, then $t:=mr-d<d$, and Theorem~\ref{thm:comp-dual} sends any
+violation at~$d$ to a violation at~$t<d$, contradicting minimality; symmetry
+yields $m\cdot\min(r,s)\ge 2d$.
+\end{proof}
+
+\begin{corollary}[Partially symmetric $X^\Gamma=X$ for $K\le 4$ \vt{I.1}]\label{cor:psym-k4}
+For every field~$\F$, $K\in\{1,2,3,4\}$, and every $X\in\F^{DK\times DK}$ with
+$X^\Gamma=X$, we have $\rk_\F(\Tr_2 X)\le\rk_\F(X)$.
+\end{corollary}
+
+\begin{proof}
+Characteristic~$2$ holds for all $K\ge 1$ by Paper~39, Theorem~9.4. For
+$\operatorname{char}\F\ne 2$, pick $i\in\overline{\F}$ with $i^2=-1$. Because
+$X_{c_1,c_2}=X_{c_2,c_1}$, every skew-symmetric
+$\Omega=-\Omega^\top\in M_K(\overline{\F})$ satisfies
+$\Psi(I_K+\Omega)=\Psi(I_K)=\Tr_2 X$. Setting
+$\Omega=\begin{psmallmatrix}0&i\\-i&0\end{psmallmatrix}\oplus 0$ ($K=3$) or
+$\Omega=\begin{psmallmatrix}0&i\\-i&0\end{psmallmatrix}\oplus
+\begin{psmallmatrix}0&i\\-i&0\end{psmallmatrix}$ ($K=4$) yields
+$P:=I_K+\Omega$ of rank~$2$. Factoring $P=FG^\top$ ($F,G\in\overline{\F}^{K\times 2}$)
+compresses $K\to 2$ without decreasing $\rk(\Tr_2 X)$ or increasing $\rk(X)$
+and $\rk(X^\Gamma)$, so Corollary~\ref{cor:k2-pt} gives
+$\rk(\Tr_2 X)^2\le\rk(X)^2$. (Explicitly verified over~$\F_5$ with $i=2$
+in~\vt{I.1}.)
+\end{proof}
+
+\begin{theorem}[$4\times 4$ block-lower-triangular decomposition, generic locus, and $\min(r,s)\le 2$ \vt{I.1}]\label{thm:blt4}
+Let $X\in\overline{\F}^{dK\times dK}$ satisfy
+$\Tr_2 X=\sum_{c=1}^K U_c V_c^\top=I_d$ ($U_c,V_c\in\overline{\F}^{d\times r}$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Block-lower-triangular bound.)} For any $u,v\in\overline{\F}^K$
+with $v^\top u=1$, change basis on $\overline{\F}^K$ so $u=v=e_K$
+($U_K=\sum_c u_c U_c$, $V_K=\sum_c v_c V_c$) and put
+$a:=\rk U_K$, $b:=\rk V_K$, $c:=\rk(U_K V_K^\top)$, $\tilde c:=\rk(V_K^\top U_K)$.
+Choose full-rank $P_L\in\overline{\F}^{(d-a)\times d}$ spanning $\ker U_K^\top$,
+$P_R\in\overline{\F}^{d\times(d-b)}$ spanning $\ker V_K^\top$, and complements
+$Q_L\in\overline{\F}^{a\times d}$, $Q_R\in\overline{\F}^{d\times b}$. Ordering rows as $((P_L,K),\allowbreak(P_L,{<}K),\allowbreak(Q_L,K),\allowbreak(Q_L,{<}K))$
+and columns as $((Q_R,{<}K),\allowbreak(P_R,{<}K),\allowbreak(Q_R,K),\allowbreak(P_R,K))$
+puts $X^\Gamma$ into strict $4\times 4$ block-lower-triangular form with
+diagonal blocks $A_{23}:=[P_L U_j V_K^\top Q_R]_{j<K}$,
+$\widetilde X^\Gamma:=[P_L U_{c_2}V_{c_1}^\top P_R]_{c_1,c_2<K}$,
+$D_{44}:=Q_L U_K V_K^\top Q_R$ (of rank~$c$), and
+$B_{32}:=[Q_L U_K V_j^\top P_R]_{j<K}$, so that
+\[
+  \rk(X^\Gamma)\ge\rk(\widetilde X^\Gamma)+\rk(A_{23})+\rk(B_{32})+c,
+  \qquad
+  d':=\rk(\Tr_2\widetilde X)=\rk(P_L P_R)=d-a-b+\tilde c.
+\]
+\item \emph{(Max-Rank Tangent Lemma and generic locus.)} If $(u,v)$ maximizes
+$\rk(U(u)V(v)^\top)$ over $\{v^\top u=1\}$ and satisfies $a=b=c=\tilde c$, then
+$\rk\widetilde X\le c$, $\rk A_{23}=d-c$, and $\rk B_{32}=d-c$. In particular,
+\eqref{eq:pt-target} holds over every field~$\F$ on any normalized tensor
+admitting such a max-rank pair---hence on the Zariski-open dense locus
+$\det([v^\top B_i A_j u]_{i,j=1}^r)\not\equiv 0$.
+\item \emph{(Universal $\min(r,s)\le 2$.)} For every field~$\F$, all
+$d,K\ge 1$, and every $X\in\F^{DK\times DK}$ with
+$\min(\rk_\F X,\rk_\F X^\Gamma)\le 2$, inequality~\eqref{eq:pt-target} holds
+unconditionally.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Since $P_L U_K=0$ and $V_K^\top P_R=0$, all six strictly
+upper-triangular blocks vanish identically: row~$1$ vanishes against col~$2$
+($V_K^\top P_R=0$) and cols~$3,4$ ($P_L U_K=0$); row~$2$ vanishes against
+cols~$3,4$ ($P_L U_K=0$); row~$3$ vanishes against col~$4$ ($V_K^\top P_R=0$).
+Clearly $\rk D_{44}=\rk(U_K V_K^\top)=c$, and
+$\Tr_2\widetilde X=P_L(I_d-U_K V_K^\top)P_R=P_L P_R$ has rank
+$(d-b)-\dim(\ker V_K^\top\cap\im U_K)=(d-b)-(a-\tilde c)=d-a-b+\tilde c$.
+
+\emph{(2)} Assume $(e_K,e_K)$ maximizes $\rk(U(u)V(v)^\top)=c$ with
+$a=b=c=\tilde c$. Then $\overline{\F}^d=\im U_K\oplus\ker V_K^\top$ (so we may
+set $P_L P_R=I_{d-c}$) and $\overline{\F}^r=\im V_K^\top\oplus\ker U_K$.
+Changing the inner $\overline{\F}^r$-basis via $(U_j,V_j)\mapsto(U_j G,V_j(G^{-1})^\top)$
+writes $U_K=[U_K^{(1)},0]$, $V_K=[V_K^{(1)},0]$ with
+$U_K^{(1)},V_K^{(1)}\in\overline{\F}^{d\times c}$ of full column rank~$c$ (the
+last $r-c$ columns of $(G^{-1})^\top$ lie in $(\im V_K^\top)^\perp=\ker V_K$).
+For any $i,j<K$ and $t,s\in\overline{\F}$ with $1+ts\delta_{ij}\ne 0$, scaling
+$(e_K+se_i)$ by $(1+ts\delta_{ij})^{-1}$ preserves $v^\top u=1$ and rank
+$\le c$, so all $(c+1)\times(c+1)$ minors of $M(t,s):=(U_K+tU_j)(V_K+sV_i)^\top$
+vanish identically as polynomials in $(t,s)$. Over $\overline{\F}[[t,s]]$,
+$Q_L M Q_R=Q_L U_K V_K^\top Q_R+O(t,s)$ is invertible, and extracting the
+$ts$-coefficient of the vanishing Schur complement
+$P_L M P_R-(P_L M Q_R)(Q_L M Q_R)^{-1}(Q_L M P_R)=0$ yields
+\[
+  P_L U_j V_i^\top P_R
+  -(P_L U_j V_K^\top Q_R)(Q_L U_K V_K^\top Q_R)^{-1}(Q_L U_K V_i^\top P_R)=0.
+\]
+Since $Q_L U_K^{(1)}$ and $(V_K^{(1)})^\top Q_R$ are invertible $c\times c$
+matrices, the second term equals $P_L U_j^{(1)}(V_i^{(1)})^\top P_R$, forcing
+$P_L U_j^{(2)}(V_i^{(2)})^\top P_R=0$ for all $i,j<K$. Hence
+$\widetilde X_{c_1,c_2}=P_L U_{c_1}^{(1)}(V_{c_2}^{(1)})^\top P_R$, giving
+$\rk\widetilde X\le c$, and summing over $i=j<K$ gives
+$I_{d-c}=\sum_{j<K}P_L U_j^{(1)}(V_j^{(1)})^\top P_R$, so
+$\rk A_{23}=\rk B_{32}=d-c$. Now if $X$ were a minimal-$d$ counterexample
+admitting such a max-rank pair (in particular, if
+$\det([v^\top B_i A_j u]_{i,j=1}^r)\not\equiv 0$, forcing $a=b=c=\tilde c=r$
+generically), then $d'=d-c<d$ implies $\rk\widetilde X^\Gamma\ge(d-c)^2/c$,
+giving $\rk X^\Gamma\ge(d-c)^2/c+2(d-c)+c=d^2/c\ge d^2/r$, contradiction.
+
+\emph{(3)} By symmetry assume $r\le 2$. For $r=1$,
+$d=\rk(A_1 B_1)\le\min(\rk A_1,\rk B_1)$ so $d^2\le\rk A_1\rk B_1=\rk(B_1\otimes A_1)$.
+For $r=2$, take a minimal-$d$ counterexample over $\overline{\F}$ with
+$A_1 B_1+A_2 B_2=I_d$; necessarily $d\ge 3$. By~(2), writing $M_{ij}:=B_i A_j$,
+the polynomial
+$(v^\top M_{11}u)(v^\top M_{22}u)-(v^\top M_{12}u)(v^\top M_{21}u)$ vanishes
+identically in the UFD $\overline{\F}[u,v]$, while
+$\mathbf{E}:=\begin{psmallmatrix}M_{11}&M_{12}\\M_{21}&M_{22}\end{psmallmatrix}
+=\binom{B_1}{B_2}(A_1,A_2)$ is an idempotent ($\mathbf{E}^2=\mathbf{E}$) of
+rank~$d\ge 3$. If some $M_{ij}$ has rank~$\ge 2$ (say $M_{11}$), the
+irreducible bilinear form $v^\top M_{11}u$ divides $v^\top M_{12}u$ or
+$v^\top M_{21}u$. In the first case $M_{12}=\lambda M_{11}$ and
+$M_{22}=\lambda M_{21}$, so $B_1(A_2-\lambda A_1)=B_2(A_2-\lambda A_1)=0$,
+whence $I_d(A_2-\lambda A_1)=0$ and $r\le 1$, contradiction; the second case
+gives $B_2=\lambda B_1$ symmetrically. Otherwise every $\rk M_{ij}\le 1$. None
+can vanish (else at most two rank-$1$ blocks remain and $\rk\mathbf{E}\le 2<d$).
+Writing $M_{ij}=x_{ij}y_{ij}^\top\ne 0$, unique factorization matches linear
+factors: if $x_{11}\parallel x_{12},x_{22}\parallel x_{21}$ (or
+$y_{11}\parallel y_{21},y_{22}\parallel y_{12}$), then $\rk\mathbf{E}\le 2<d$.
+The sole remaining matching gives $M_{11}=x_1y_1^\top$,
+$M_{12}=\alpha x_2y_1^\top$, $M_{21}=\beta x_1y_2^\top$,
+$M_{22}=\alpha\beta x_2y_2^\top$ with $x_1\not\parallel x_2$,
+$y_1\not\parallel y_2$, and $\alpha,\beta\in\overline{\F}^\times$. Enforcing
+$\mathbf{E}^2=\mathbf{E}$ on block $(1,1)$ yields
+$x_1y_1^\top=(y_1^\top x_1)x_1y_1^\top+\alpha\beta(y_1^\top x_1)x_2y_2^\top$;
+linear independence of $x_1y_1^\top,x_2y_2^\top$ forces $y_1^\top x_1=0$,
+hence $M_{11}=0$, contradiction.
+\end{proof}
+
+\begin{remark}[Honest boundary witnesses when $\tilde c<c$ \vt{I.1}]\label{rem:blt-wit}
+The $1$-step lower bound $b_4:=\rk\widetilde X^\Gamma+\rk A_{23}+\rk B_{32}+c$
+of Theorem~\ref{thm:blt4}(1) alone cannot prove~\eqref{eq:pt-target} when
+$\tilde c<c$. Over~$\F_{101}$, taking
+$U_1=[e_2,e_3,e_4]$, $V_1=[e_2-e_3,e_3,e_4]$,
+$U_2=V_2=[e_5,e_6,0]$, $U_3=[e_0,e_1,e_2]$, $V_3=[e_0,e_1,e_3]$
+(\texttt{nilp\_W(7,3,3)}) gives $(a,b,c,\tilde c,d')=(3,3,3,2,3)$ and
+$b_4=16<\frac{49}{3}\in(16.333,16.334)$, while true $\rk X^\Gamma=19\ge 17$.
+Likewise \texttt{2blk\_nilp(8,4,3)} gives $(a,b,c,\tilde c,d')=(4,4,4,2,2)$
+with $(d')^2/r+2d'+c=9<16=64/4$, while true $\rk X^\Gamma=20$.
+\end{remark}
+
+% ==============================================================================
+\section{Universal \texorpdfstring{$d\le 4$}{d<=4} Proof and Structural Regimes}\label{sec:d4-struct}
+% ==============================================================================
+
+\begin{theorem}[Determinant preservers, $M_4$ singular subspaces, and universal $d\le 4$ \vt{I.2}]\label{thm:d-le-4}
+Over \emph{every field}~$\F$ (including characteristic~$2$):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Characteristic-free determinant preservers and $m^*(X)=d$.)} For
+$K\ge 2$, every linear map $\Psi:M_K(\overline{\F})\to M_K(\overline{\F})$
+with $\det(\Psi(P))=\det(P)$ identically has the form $\Psi(P)=LPR$ or
+$\Psi(P)=LP^\top R$ for some $L,R\in\GL_K(\overline{\F})$. Consequently, every
+$X$ with $m^*(X)=d\ge 2$ satisfies~\eqref{eq:pt-target} with equality
+$(r,s)\in\{(1,d^2),(d^2,1)\}$.
+\item \emph{(Singular subspaces in $M_3$ and $M_4$.)} Every $6$-dimensional
+singular subspace $\cS\subset M_3(\overline{\F})$ is a $1$-compression space
+($R_u=\{Q:u^\top Q=0\}$ or $C_v=\{Q:Qv=0\}$). Every $8$-dimensional singular
+subspace $\cS\subset M_4(\overline{\F})$ containing a rank-$3$ matrix is a
+compression space (having a $4\times 1$, $3\times 2$, $2\times 3$, or
+$1\times 4$ zero block after equivalence in $\GL_4(\overline{\F})^2$).
+\item \emph{(Universal $d\le 4$.)} Whenever $\rk_\F(\Tr_2 X)\le 4$,
+inequality~\eqref{eq:pt-target} holds unconditionally for all $r,K\ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} If $\Psi(Q)=0$ with $Q_{ji}\ne 0$, pick rank-$(K-1)$ $P$ with
+$(i,j)$-cofactor $\pm 1$; the $t^1$-coefficient of
+$\det(P+tQ)=\det(\Psi(P))=0$ is $\tr(\adj(P)Q)=\pm Q_{ji}\ne 0$, so $\Psi$ is
+bijective. In every characteristic,
+$\rk P=\max_{Y\in M_K}\deg_t\det(Y+tP)$, so $\Psi$ preserves rank. Every
+maximal rank-$\le 1$ subspace of $M_K(\overline{\F})$ has dimension~$K$ and is
+either a row space $R(u)=\{uv^\top\}$ or a column space $C(v)=\{uv^\top\}$.
+Since $R(e_i)\cap R(e_j)=\{0\}$ ($i\ne j$) while $\dim(R(u)\cap C(v))=1$,
+after transposing if needed, $\Psi(R(e_i))=R(u_i)$ for a basis $\{u_i\}$;
+left-multiplying by $L^{-1}$ ($Le_i=u_i$) gives $\Psi'(e_iv^\top)=e_i\phi_i(v)^\top$,
+and $\rk((e_i+e_j)v^\top)=1$ forces $\phi_i=\alpha_i\phi_1$
+($\alpha_i\in\overline{\F}^\times$), yielding $\Psi(P)=LPR$. If $m^*(X)=d$,
+compress to $K=d$: $\det(\Psi(P))$ is homogeneous of degree~$d$, vanishes on
+the irreducible hypersurface $\{\det P=0\}$, and equals~$1$ at $I_d$, so
+$\det(\Psi(P))=\det(P)$ by the Nullstellensatz, giving $(r,s)=(1,d^2)$ or
+$(d^2,1)$ (Choi matrix $(L\otimes R^\top)\mathrm{SWAP}_d$ of rank~$d^2$,
+certified in~\vt{I.2}).
+
+\emph{(2)} For $M_3$ ($\dim\cS=6$), Dieudonn\'e's theorem~\cite{Dieudonne}
+(see also Flanders~\cite{Flanders} and Meshulam~\cite{Meshulam} for general
+bounded-rank subspace methods) applies directly; for completeness, put $X_0=I_2\oplus 0\in\cS$ and write
+$X=\begin{psmallmatrix}A&c\\r^\top&s\end{psmallmatrix}$. Then
+$\det(X_0+tX)\equiv 0$ gives $s\equiv 0$, $r^\top c\equiv 0$ (alternating),
+and $r^\top\adj(A)c\equiv 0$. If $d_c:=\dim\im(c)=2$, then $r=Mc$ with
+$M=\alpha(E_{12}-E_{21})$; if $\alpha\ne 0$, $(A,c)$ is surjective, and
+$A=E_{11},c=(1,1)^\top$ gives $r^\top\adj(A)c=-\alpha\ne 0$. By transpose
+$d_r=2$ fails. If $d_c=d_r=1$, put $c_0=e_1,r_0=e_2$; surjectivity of
+$(A,\lambda_c,\lambda_r)$ with $A=E_{21}$ gives $r^\top\adj(A)c=-1\ne 0$.
+Hence $d_c=0$ or $d_r=0$.
+
+For $M_4$ ($\dim\cS=8$), change basis so $X_0=I_3\oplus 0\in\cS$ and write
+$X=\begin{psmallmatrix}A&c\\r^\top&s\end{psmallmatrix}$ ($A\in M_3$). From
+$\det(X_0+tX)=-t^2r^\top\adj(I_3+tA)c+ts\det(I_3+tA)\equiv 0$ (valid in every
+characteristic), we get
+\[
+  s\equiv 0,\qquad r^\top c\equiv 0,\qquad r^\top Ac\equiv 0,\qquad
+  r^\top\adj(A)c\equiv 0.
+\]
+Put $V_c:=\im c$ ($d_c=\dim V_c$), $V_r:=\im r$ ($d_r=\dim V_r$),
+$q:=\dim\im(c,r)$, and $\cK_{cr}:=\ker(c,r)\hookrightarrow M_3$
+($\dim\cK_{cr}=8-q$). Polarizing with $Y\in\cK_{cr}$ gives
+$r(X)^\top A(Y)c(X)=0$ and $r(X)^\top\adj(A(Y))c(X)=0$ for all $X\in\cS$.
+\begin{itemize}
+\item $d_c=0$ or $d_r=0$: immediate $1$-compression.
+\item $d_c=3$ (symm.\ $d_r=3$): $r=Mc$ with alternating $M\ne 0$ (rank~$2$),
+say $M=E_{12}-E_{21}$ ($q=3,\dim\cK_{cr}=5$). Alternatingness of $M^\top A(Y)$
+forces $a_{12}=a_{21}=a_{13}=a_{23}=0$, $a_{11}=a_{22}$, leaving dimension
+$4<5$ (verified in $\F_2,\F_{101}$ in~\vt{I.2}).
+\item $(d_c,d_r)=(1,1)$: put $V_c=\overline{\F}e_1$, $V_r=\overline{\F}e_2$
+($q\le 2,\dim\cK_{cr}\ge 6$). On $\cK_{cr}$, $a_{21}(Y)=0$ and
+$(\adj A(Y))_{2,1}=a_{23}(Y)a_{31}(Y)=0$; assume WLOG $a_{23}\equiv 0$ on
+$\cK_{cr}$. For generic $X\in\cS$, the $s^1$-coefficient of
+$(\adj(A(X)+sA(Y)))_{2,1}=0$ gives $-a_{21}(X)a_{33}(Y)+a_{23}(X)a_{31}(Y)=0$.
+If $(a_{31},a_{33})|_{\cK_{cr}}$ is surjective, then $a_{21}=a_{23}\equiv 0$
+on $\cS$ ($3$-compression); else (since $I_3\in\cK_{cr}$ has $(0,1)$)
+$a_{31}\equiv 0$ on $\cK_{cr}$, forcing $a_{21}\equiv 0$ on $\cS$, $q=2$, and
+$a_{23}a_{31}\equiv 0$ on $\cS$, giving a $3$- or $2$-compression.
+\item $(d_c,d_r)=(1,2)$ (symm.\ $(2,1)$): $V_c=\overline{\F}e_1$,
+$V_r=\operatorname{span}(e_2,e_3)$, $q\in\{2,3\}$, $\dim\cK_{cr}\ge 5$.
+From $r^\top Ac\equiv 0$, $a_{21}=a_{31}=0$ on $\cK_{cr}$ and
+$a_{21}=\beta u_3,a_{31}=-\beta u_2$ on the complement ($r=u_2e_2+u_3e_3$).
+If $\beta=0$, cols~$1,4$ vanish in rows~$2,3,4$ ($2$-compression). If
+$\beta\ne 0$, the $s^1$-coefficient of $r^\top\adj(A(X)+sA(Y))e_1=0$ yields
+$\beta(-u_2^2a_{23}(Y)+u_3^2a_{32}(Y)+u_2u_3(a_{22}(Y)-a_{33}(Y)))\equiv 0$,
+leaving only $4<5$ free entries on $\cK_{cr}$ (\vt{I.2}).
+\item $(d_c,d_r)=(2,2)$: the pairing $V_r\times V_c\to\overline{\F}$ has
+rank~$1$ or~$2$. Rank~$1$ ($V_c=\langle e_1,e_2\rangle,V_r=\langle e_1^*,e_3^*\rangle$)
+gives $r_1(X)c_1(X)\equiv 0$, contradicting $d_c=d_r=2$. Rank~$2$
+($V_c=V_r=\langle e_1,e_2\rangle$) gives $r=Mc$, $M=\alpha(E_{12}-E_{21})$,
+$\alpha\ne 0$, $q=2$, $\dim\cK_{cr}=6$; alternatingness of
+$M^\top A(Y)|_{\langle e_1,e_2\rangle}$ cuts out a space of exact dimension~$6$,
+so $Y$ with $A(Y)=E_{13}+E_{31}$ ($\adj A(Y)=-E_{22}$) lies in $\cK_{cr}$, and
+$c=e_1+e_2,r=\alpha(e_1-e_2)$ gives $r^\top\adj(A(Y))c=\alpha\ne 0$
+(\vt{I.2}).
+\end{itemize}
+
+\emph{(3)} For $d\le 3$, any counterexample has $\min(r,s)<d\le 3$, ruled out
+by Theorem~\ref{thm:blt4}(3). For $d=4$, by Theorem~\ref{thm:blt4}(3),
+Corollary~\ref{cor:k2-pt}, and Corollary~\ref{cor:mstar}, any counterexample
+has WLOG $r=3$, $s\le 5$, and $m^*(X)\in\{3,4\}$. Part~(1) excludes
+$m^*(X)=4$. For $m^*(X)=3$, compress to $\Psi:M_3(\overline{\F})\to M_4(\overline{\F})$
+with $\Psi(I_3)=I_4$ and $\rk_{\mathrm{Choi}}\Psi=3$. Irreducibility of
+$\det P$ yields a linear functional $\ell:M_3(\overline{\F})\to\overline{\F}$
+($\ell(I_3)=1$) with $\det(\lambda I_4-\Psi(P))=(\lambda-\ell(P))\det(\lambda I_3-P)$.
+Set $\cS:=\{\Psi(Q):Q\in\ker\ell\}\subset M_4(\overline{\F})$. Then $\cS$ is
+singular, $\dim\cS=8$ (by the cofactor test), and contains a rank-$3$ matrix
+(any $Q_0\in\ker\ell$ with $\det Q_0\ne 0$ gives $\lambda^1$-coeff
+$-\det Q_0\ne 0$). Apply~(2):
+\begin{itemize}
+\item \emph{$2$-compression (symm.\ $3$-compression):} $\cS$ sends a $2$-space
+$W$ into a $1$-space $L$. If $L\subseteq W$, $\det(\lambda I_4-\Psi(Q))$ splits
+off a linear factor $\lambda-\alpha(Q)$, forcing $\det|_{\ker\ell}$ to be
+reducible and producing a $7$-dim singular subspace of $M_3$, contradicting~(2).
+If $L\not\subseteq W$, put $e_1\in L$ and $W=\langle e_2,e_3\rangle$ so cols
+$2,3$ of $X=\Psi(Q)$ vanish outside row~$1$. Direct expansion (certified
+in~\vt{I.2} over $\F_2,\F_{101}$) yields
+$\det(\lambda I_4-X)=\lambda[\lambda^3-(b_1+c_{44})\lambda^2+(b_1c_{44}-b_2c_{41}-a_1c_{21}-a_2c_{31})\lambda+(a_1c_{21}+a_2c_{31})c_{44}-(a_1c_{24}+a_2c_{34})c_{41}]$.
+Put $H_0:=\{Q\in\ker\ell:a_1=a_2=0\}$ and
+$H_1:=\{Q\in\ker\ell:c_{41}=c_{44}=0\}$. Both have dimension $\ge 6$ and
+satisfy $\det Q=0$, so by~(2) each has dimension~$6$ and equals $R_u$ or
+$C_v$. Moreover $\dim(H_0\cap H_1)\ge 4$ and $e_2(Q)\equiv 0$ on $H_0\cap H_1$.
+If $H_0=H_1$, it contains a conjugate of $\diag(0,1,1)$ ($e_2=1\ne 0$). Distinct
+$R_u,R_{u'}$ (or $C_v,C_{v'}$) intersect in dimension $3<4$. Finally, if
+$H_0=R_u,H_1=C_v$ (or vice versa), then $\ker\ell=R_u+C_v=\{u^\top Qv=0\}$,
+so $\ell(I_3)=1$ forces $u^\top v\ne 0$; putting $u=v=e_1$ places
+$0\oplus I_2\in H_0\cap H_1$ with $e_2=1\ne 0$, contradiction.
+\item \emph{$1$-compression (symm.\ $4$-compression):} WLOG $\Psi(Q)v_0=0$ for
+all $Q\in\ker\ell$, so $\Psi(P)v_0=\ell(P)v_0$. In a basis starting with~$v_0$,
+$\Psi(P)=\begin{psmallmatrix}\ell(P)&w(P)^\top\\0&\widetilde\Psi(P)\end{psmallmatrix}$
+with $\det(\widetilde\Psi(P))=\det(P)$. By~(1), $\widetilde\Psi(P)=LP^\top R$
+(giving $r\ge 3^2=9>3$) or $\widetilde\Psi(P)=LPR$ (giving $s\ge 3^2=9>5$),
+contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Exact minimal open window for~\eqref{eq:pt-target}]\label{rem:pt-open}
+By Corollaries~\ref{cor:k2-pt}--\ref{cor:mstar} and
+Theorems~\ref{thm:blt4}--\ref{thm:d-le-4}, any counterexample
+to~\eqref{eq:pt-target} must satisfy $d\ge 5$, $\min(r,s)\ge 3$,
+$m^*(X)\in[\lceil 2d/\min(r,s)\rceil,d-1]$, and
+$\det([v^\top B_i A_j u]_{i,j=1}^r)\equiv 0$ (with $\tilde c<c$ at every
+max-rank pair). At $d=5$, only $(d,r,K,s\le\cdot)\in\{(5,3,4,s\le 8),
+(5,4,3,s\le 6),(5,4,4,s\le 6)\}$ remain open; targeted checks over $\F_2,\F_3$
+in~\vt{I.2} find zero counterexamples.
+\end{remark}
+
+\begin{theorem}[Diagonal harmonic bound, finite groups, and non-submodular separation \vt{I.2}]\label{thm:struct-pt}
+Let $\F$ be any field.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Diagonal family and harmonic bound.)} Every $M\in\F^{d\times d}$
+with $M_{i,i}\ne 0$ for all~$i$ and row-support sizes
+$d_i^{\mathrm{out}}:=|\{j:M_{i,j}\ne 0\}|$ satisfies
+$\sum_{i=1}^d 1/d_i^{\mathrm{out}}\le\rk_\F(M)$, and hence
+$\rk_\F(M)\cdot\nnz(M)\ge d^2$. Consequently, \eqref{eq:pt-target} holds
+whenever all $A_k,B_k$ are simultaneously diagonalizable.
+\item \emph{(Finite groups.)} For every finite group~$G$ and every
+$M=\sum_{g\in S}\alpha_g L_g$ in the left-regular representation with
+$\alpha_1\ne 0$, $\rk_\F(M)\cdot|S|\ge|G|$ (recovering Meshulam's support-rank
+bound~\cite{Meshulam} over every field~$\F$).
+Moreover, \eqref{eq:pt-target} holds for every abelian group-algebra tensor
+with $A_k,B_k\in\overline{\F}[G]$ whenever $\operatorname{char}\F\nmid|G|$.
+\item \emph{(Explicit non-submodular separation.)} Inequality~\eqref{eq:pt-target}
+is strictly weaker than cut-rank submodularity over every field~$\F$: the
+$3\times 3\times 2\times 2$ tensor $X=UV^\top$ with
+$U_1=\begin{psmallmatrix}1&0\\0&1\\0&0\end{psmallmatrix}$,
+$U_2=\begin{psmallmatrix}0&0\\0&0\\1&0\end{psmallmatrix}$,
+$V_1=\begin{psmallmatrix}0&1\\0&0\\0&0\end{psmallmatrix}$,
+$V_2=\begin{psmallmatrix}0&0\\1&0\\0&1\end{psmallmatrix}$ obeys
+$\rk_{Rp|Cm}\rk_{Rm|Cp}=2\cdot 4=8<9=3\cdot 3=\rk_R\rk_C$, yet
+$\rk(\Tr_2 X)^2=2^2=4\le 8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Sample a uniformly random permutation $\pi\in S_d$. Call $i\in[d]$ a
+\emph{leader} if $M_{i,j}=0$ for every~$j$ appearing strictly after~$i$ in~$\pi$.
+Since $M_{i,i}\ne 0$, $\Pr[i\text{ is a leader}]=1/d_i^{\mathrm{out}}$. Ordering
+the leader set $S(\pi)$ by~$\pi$ makes $M_{S(\pi),S(\pi)}$ lower-triangular
+with nonzero diagonal, hence invertible, so
+$\rk_\F(M)\ge\E_\pi[|S(\pi)|]=\sum_{i=1}^d 1/d_i^{\mathrm{out}}$.
+Cauchy--Schwarz gives $\rk_\F(M)\cdot\nnz(M)\ge d^2$. (An independent
+deterministic peeling induction on $r=\rk_\F(M)$ yields the same bound: take
+$i^*$ minimizing $m:=d_{i^*}^{\mathrm{out}}$, set $Z:=\{j:M_{i^*,j}=0\}$, and
+eliminate col~$i^*$ on~$Z$ without changing $M_{Z,Z}$, giving
+$\nnz(M)\ge(d-m)^2/(r-1)+m^2\ge d^2/r$.) For diagonal $A_k,B_k$, setting
+$M_{i,j}:=\sum_k a_{k,i}b_{k,j}$ gives $M_{i,i}=1$, $\rk M\le r$, and
+$X^\Gamma=\diag(M_{i,j})$ of rank $\nnz(M)$.
+
+\emph{(2)} Every row of $M=\sum_{g\in S}\alpha_g L_g$ has support size $\le|S|$
+and diagonal entry $\alpha_1\ne 0$, so~(1) yields $\rk_\F(M)\cdot|S|\ge|G|$
+(tested on~$S_3$ over $\F_2,\F_3,\F_5$ in~\vt{I.2}). Abelian $\overline{\F}[G]$
+with $\operatorname{char}\F\nmid|G|$ simultaneously diagonalizes into~(1).
+
+\emph{(3)} Direct calculation gives $\Tr_2 X=E_{21}+E_{32}$ (rank~$2$),
+$\rk[U_1,U_2]=\rk[V_1,V_2]=3$, $\rk X=2$, and $\rk X^\Gamma=4$ over every
+field~$\F$ (verified over $\F_2,\F_3,\F_5,\Q$ in~\vt{I.2}).
+\end{proof}
+
+% ==============================================================================
+\section{Three-Shore Hierarchy and All-Degree Submodular Octahedral Barriers}\label{sec:submod-2copy}
+% ==============================================================================
+
+For any $h\ge 1$, let $F$ be a $(2h+2)$-leg tensor on
+$(R,C,p_1,m_1,\dots,p_h,m_h)$ with trace
+$M_{r,c}:=\sum_{x_1,\dots,x_h}F_{r,c;x_1,x_1;\dots;x_h,x_h}$ ($d:=\rk_\F M$)
+and cuts
+$C_t:=\{R,p_1,m_1,\dots,p_{t-1},m_{t-1},p_t\}\mid\{C,m_t,p_{t+1},m_{t+1},\dots,p_h,m_h\}$
+($1\le t\le h$) and $C_{h+1}:=\{R,m_1,\dots,m_h\}\mid\{C,p_1,\dots,p_h\}$. The
+$(h+1)$-shore hierarchy asks whether
+\begin{equation}\label{eq:h-shore}
+  \rk_\F(M)^{h+1}\;\le\;\prod_{a=1}^{h+1}\rk_{C_a}(F).
+\end{equation}
+At $h=1$ this is~\eqref{eq:pt-target}. At $h=2$, writing
+$r_1:=\rk_{\{R,p_1,m_1,p_2\}|\{C,m_2\}}(F)$,
+$r_2:=\rk_{\{R,p_1\}|\{C,m_1,p_2,m_2\}}(F)$, and
+$r_4:=\rk_{\{R,m_1,m_2\}|\{C,p_1,p_2\}}(F)$ (matching Paper~39, Section~9.4),
+this reads $d^3\le r_1r_2r_4$.
+
+\begin{theorem}[$3$-shore MPS, unconditional $r_4=1$, conditional $2$-step, and all-$h$ submodular~\eqref{eq:h-shore} \vt{I.3}]\label{thm:3shore}
+Over every field~$\F$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Every $6$-leg tensor with cut ranks $(r_1,r_2)$ factors as a $3$-site
+matrix product state:
+\[
+  F_{r,c;p_1,m_1;p_2,m_2}
+  =\sum_{t=1}^{r_2}\sum_{u=1}^{r_1}A^{(t)}_{r,p_1}B^{(u,t)}_{m_1,p_2}C^{(u)}_{m_2,c}.
+\]
+\item If $r_4=1$, then $d^3\le r_1r_2r_4$ holds unconditionally, sharp at
+$(d,d^2,d,1)$. If $\min(r_1,r_2,K_1,K_2)=1$, it reduces directly
+to~\eqref{eq:pt-target}.
+\item Conditional on~\eqref{eq:pt-target}, every $6$-leg tensor satisfies
+$r_1r_2^2r_4 K_1\ge d^4$ and $r_1^2r_2r_4 K_2\ge d^4$, proving $d^3\le r_1r_2r_4$
+whenever $\min(K_1r_2,K_2r_1)\le d$ (sharp at $(4,2,2,2,2,16)$ and
+$(2,2,2,2,2,2)$; \vt{I.3}).
+\item For every $h\ge 1$ and every tensor~$F$ whose cut log-rank
+$f(A):=\log_2\rk_{A\cup\{R\}|A^c\cup\{C\}}(F)$ on
+$A\subseteq\{p_1,m_1,\dots,p_h,m_h\}$ is submodular (wiring, linear code,
+stabilizer, or holographic), \eqref{eq:h-shore} holds.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Factor across $C_2$ (rank~$r_2$), then factor the right tensor
+across $C_1$ (rank~$r_1$). \emph{(2)} When $r_4=1$, write
+$F=U_{r,m_1,m_2}V_{c,p_1,p_2}$, and put $a_1:=\rk_{R|m_1m_2}(U)$,
+$a_2:=\rk_{Rm_1|m_2}(U)$, $b_1:=\rk_{p_1|Cp_2}(V)$, $b_2:=\rk_{p_1p_2|C}(V)$.
+Then $r_2=a_1b_1$, $r_1=a_2b_2$, $a_1\ge d$, $b_2\ge d$, and factoring $U$
+across $Rm_1|m_2$ and $V$ across $p_1|Cp_2$ expresses $M$ as a sum of $a_2b_1$
+rank-$1$ matrices, so $a_2b_1\ge d$; hence
+$r_1r_2r_4=a_1b_2(a_2b_1)\ge d^3$. The reductions for
+$\min(r_1,r_2,K_1,K_2)=1$ are immediate. \emph{(3)} Put
+$G_{r,c;p_2,m_2}:=\sum_{x_1}F_{r,c;x_1,x_1;p_2,m_2}$. Applying~\eqref{eq:pt-target}
+to~$G$ on $(p_2,m_2)$ gives
+$d^2\le\rk_{\{R,p_2\}|\{C,m_2\}}(G)\cdot\rk_{\{R,m_2\}|\{C,p_2\}}(G)\le r_1\cdot\rk_{\{R,m_2\}|\{C,p_2\}}(G)$.
+Applying~\eqref{eq:pt-target} to~$F$ on $((R,m_2),p_1)\times((C,p_2),m_1)$
+gives $\rk_{\{R,m_2\}|\{C,p_2\}}(G)^2\le(K_2r_2)r_4$; squaring yields
+$d^4\le r_1^2r_2r_4K_2$, and tracing $(p_2,m_2)$ first yields
+$d^4\le r_1r_2^2r_4K_1$. \emph{(4)} Put $S_0:=\{m_1,\dots,m_h\}$,
+$A_k:=\{p_1,m_1,\dots,p_k,m_k\}$, and $S_t:=A_t\cup\{m_{t+1},\dots,m_h\}$.
+Since $S_{t-1}\cap C_t=A_{t-1}$ and $S_{t-1}\cup C_t=S_t$, telescoping
+$f(S_{t-1})+f(C_t)\ge f(S_t)+f(A_{t-1})$ over $t=1,\dots,h$ gives
+$\sum_{a=1}^{h+1}f(C_a)\ge\sum_{k=0}^h f(A_k)\ge(h+1)\log_2 d$, because each
+$A_k$ is pair-closed (verified for $h=1..10$ in~\vt{I.3}).
+\end{proof}
+
+\begin{theorem}[All-degree submodular octahedral barrier \vt{I.3}]\label{thm:submod-bar}
+Let $\{G_0,\dots,G_{r-1}\}$ be any $6$-site supply family with opposite demands
+$w=(w_1,w_2,w_3)$ whose cut-capacity polyhedra cover the $1$-copy demand
+polytope: $\cB(w)\subseteq\bigcup_{j=0}^{r-1}P(G_j)$ (e.g.\ Paper~35,
+Theorems~4.4--4.5). Then for \emph{every} $h\ge 1$ and \emph{every} submodular
+function $h_g:2^{V_1\cup\dots\cup V_h}\to\R$ (including every wiring,
+linear-code, stabilizer, matroid, or von Neumann entropy cut-rank functional of
+degree~$h$),
+\[
+  \min_{A\subseteq U}\bigl(h_g(A)+\mathrm{cap}_{D^{\otimes h}}(A)\bigr)
+  \;\le\;
+  \max_{(j_1,\dots,j_h)\in\{0,\dots,r-1\}^h}
+  \min_{A\subseteq U}\Bigl(h_g(A)+\sum_{t=1}^h\mathrm{cap}_{G_{j_t}}(A_t)\Bigr),
+\]
+where $U:=V_1\cup\dots\cup V_h$. Thus no submodular functional of any degree
+$h\ge 1$ achieves a strictly positive gap on any $1$-copy-covered family.
+\end{theorem}
+
+\begin{proof}
+Let $\hat h_g:[0,1]^U\to\R$ be the Lov\'asz extension~\cite{Lovasz} of~$h_g$,
+which is convex and piecewise linear by submodularity. The Lov\'asz extension
+of $\mathrm{cap}_{D^{\otimes h}}(A)$ is
+$\sum_{t=1}^h\sum_{i=1}^3 w_i|y_{i_t^+}-y_{i_t^-}|
+=\max_{x\in\cB(w)^h}\langle d(x),y\rangle$ where $d(x)_{i_t^\pm}:=\pm x_{t,i}$.
+Because $A\mapsto h_g(A)+\mathrm{cap}_{D^{\otimes h}}(A)$ is submodular, its
+Lov\'asz extension attains its minimum on $[0,1]^U$ at a vertex
+$\mathbf{1}_A\in\{0,1\}^U$. By LP strong duality (equivalently Sion's minimax
+theorem on compact convex $[0,1]^U\times\cB(w)^h$),
+\[
+  \min_{A\subseteq U}\bigl(h_g(A)+\mathrm{cap}_{D^{\otimes h}}(A)\bigr)
+  =\max_{x\in\cB(w)^h}\min_{y\in[0,1]^U}\bigl(\hat h_g(y)+\langle d(x),y\rangle\bigr).
+\]
+Let $x^*=(x_1^*,\dots,x_h^*)\in\cB(w)^h$ achieve the outer maximum. Since
+$\cB(w)\subseteq\bigcup_j P(G_j)$, each $x_t^*$ lies in some $P(G_{j_t})$, so
+$\langle d(x_t^*),\mathbf{1}_{A_t}\rangle\le\mathrm{cap}_{G_{j_t}}(A_t)$ for
+all $A_t\subseteq V_t$. Minimizing the submodular function
+$A\mapsto h_g(A)+\langle d(x^*),\mathbf{1}_A\rangle$ back on $\{0,1\}^U$
+completes the proof without invoking Gale's flow-rerouting
+criterion~\cite{Gale}. (Directly checked on five non-wiring $\F_2$ linear codes
+across all $4{,}096$ subsets of $2$ copies in~\vt{I.3}.)
+\end{proof}
+
+\begin{theorem}[Exact $2$-copy octahedral gaps, pure-\eqref{eq:pt-target} kill, and $h$-copy hierarchy \vt{I.3}]\label{thm:2copy-gaps}
+Put $S_L=000000$, $S_R=111111$, $S_A=101010$, and $S_B=100110$ on
+$\{1^+,1^-,2^+,2^-,3^+,3^-\}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Exact $2$-copy maximum gaps.)} For the $n=4,w=(16,16,4)$
+$4$-profile family of Paper~35, Theorem~4.5, exact AC-3/MRV enumeration over
+all $729$ points of $\{-1,0,+1\}^6$ proves that the global maximum odd
+$W$-Lipschitz gap is exactly $+8$ bits ($g=9$ UNSAT, $g=8$ SAT, doubling
+Paper~39, Theorem~9.4's $4$-cut $+4$-bit gap with only $3$ cuts). For the
+$S_3$-symmetric $n=54,w=(54,54,54)$ family of Paper~35, Theorem~4.4, the
+exact global maximum $2$-copy gap is $+34$ bits ($g=35$ UNSAT, $g=34$ SAT).
+\item \emph{(Two optimal $3$-cut $+8$-bit witnesses and non-factored obstructions.)}
+On $(16,16,4)$, \emph{Witness~I} takes $C_1=(S_L,S_A)$, $C_2=(S_A,S_R)$,
+$C_3=(S_B,S_B)$ with $f=(36,36,40)$ or $(28,28,48)$; \emph{Witness~II} takes
+$C_1=(S_A,S_A)$, $C_2=(S_A,S_B)$, $C_3=(S_B,S_R)$ with $f=(48,48,28)$. For
+\emph{any} (possibly non-factored, non-submodular) $14$-leg tensor~$F$ on
+$\{R,C\}\cup V_1\cup V_2$ with
+$f(S):=\log_2\rk F(D,D)-\log_2\rk_S F$:
+\begin{itemize}
+\item realizing Witness~I at any gap $g>0$ requires violating the $3$-shore
+inequality $f_1+f_2+f_3\le 80$ or one of the $2$-shore inequalities
+$f_1+f_3\le 76$, $f_2+f_3\le 76$, $f_1+f_2\le 72$;
+\item realizing Witness~II at any gap $g>0$ requires violating~\eqref{eq:pt-target}
+\emph{alone}, via $f_1+f_2\le 112$, $f_1+f_3\le 76$, $f_2+f_3\le 76$, or the
+$2$-step bound $f_1+f_2+2f_3\le 120$.
+\end{itemize}
+\item \emph{($h$-copy $(h+1)$-cut hierarchy.)} For every $h\ge 2$ on
+$(16,16,4)$, the $(h+1)$ cuts
+$C_t=(S_L,\dots,S_L,S_A,S_R,\dots,S_R)$ ($S_A$ in copy~$t$) and
+$C_{h+1}=(S_B,\dots,S_B)$ with $f(C_t)=f_A$ and $f(C_{h+1})=f_B$
+($f_A\le 36$, $f_B\le 36h$, $f_A+f_B\le 36h+4$) achieve exact gaps
+$+8,\allowbreak +16,\allowbreak +16,\allowbreak +16,\allowbreak +20,\allowbreak +24$
+bits for $h=2,\dots,7$, saturating at $+24$ bits for all $h\ge 7$ via
+$(36,36h-32)$, while contracting Pairs~$1$ and~$3$ of every copy reduces any
+non-factored $(6h+2)$-leg realization to violating~\eqref{eq:h-shore}
+(ceiling~$40h$, violation $+(32h-32)$ bits for $h\ge 7$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All feasibility/infeasibility certificates, McShane--Whitney odd $1$-Lipschitz
+checks, and $h=2..8$ gap evaluations are exhaustively verified in~\vt{I.3}. For
+Witness~II's $2$-step bound: contracting Copy~$2$ Pairs~$1,3$ (cost $20$ bits
+each in $C_1,C_2$ and $0$ in $C_3$) and applying~\eqref{eq:pt-target} to
+Copy~$2$ Pair~$2$ bounds the traced tensor~$H'$ (with Copy~$1$ at $S_A$) by
+$\rk_{C'_1}(H')^2\le 2^{40}\rk_{C_1}(F)\rk_{C_2}(F)$ while
+$\rk_{C'_3}(H')\le\rk_{C_3}(F)$ (Copy~$1$ at $S_B$). Contracting Copy~$1$
+Pairs~$1,3$ (cost $20$ bits each) and applying~\eqref{eq:pt-target} to
+Copy~$1$ Pair~$2$ gives
+$\rk(M)^2\le 2^{40}\rk_{C'_1}(H')\rk_{C'_3}(H')$; squaring yields
+$\rk(M)^4\le 2^{120}\rk_{C_1}(F)\rk_{C_2}(F)\rk_{C_3}(F)^2$, i.e.\
+$f_1+f_2+2f_3\le 120$.
+\end{proof}
+
+% ==============================================================================
+\part{Noncommutative Projective-Plane Groups, Non-Constant-Pole Exclusion,
+and Multi-Threshold Barriers}
+% ==============================================================================
+
+\section{Noncommutative Reduction of \texorpdfstring{$K=3$}{K=3} Family~(iv) to the Group \texorpdfstring{$\Gamma$}{Gamma}}\label{sec:fam-iv}
+
+In Paper~41, Theorem~2.7, the sole surviving constant-pole exact-distortion-$1$
+$K=3$ realization of $R_3^2$ on all $28$ labels of $\PG(2,3)\cup\{E_\pm\}$ is
+Family~(iv): symmetric scores $(+1,0,-1)$ on $3$-level $\F_2$-flags
+$0\subset A_p\subset B_p\subset V$ and dual $0\subset C_h\subset D_h\subset V$
+with multiplicities $m=(2r,t,2r)$, $n=6r+t$, and
+$a_0:=\frac{2r}{6r+t}\in(0,\frac{1}{3}]$ ($r\ge 1,t\ge 0$). Scaling squared
+distances by $\frac{1}{6r}$ matches $R_3^2$ with poles $E_\pm=\pm 2\sqrt{r/n}$.
+
+\begin{theorem}[Canonical $\F_3$ models and density-window kill \vt{II.1}]\label{thm:fam-iv-n23}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item On $V=\End(\F_3^3)$ ($\dim 9$), defining
+$A_p:=\langle p\rangle\otimes p^\perp$ ($\dim 2$),
+$B_p:=\{T:T(p)\subseteq\langle p\rangle\}$ ($\dim 7$),
+$C_h:=\ker h\otimes\langle h\rangle$ ($\dim 2$), and
+$D_h:=\{T:T(\ker h)\subseteq\ker h\}$ ($\dim 7$) yields an exact Family~(iv)
+$\F_3$-realization of $R_3^2$ with $(r,t,a_0)=(1,3,\frac{2}{9})$. Since all
+$A_p,C_h\subset\mathfrak{sl}_3(\F_3)$ avoid $\langle I\rangle$ while
+$I\in B_p\cap D_h$, restricting to $\mathfrak{sl}_3(\F_3)$ and quotienting to
+$\mathfrak{pgl}_3(\F_3)$ yield $(1,2,\frac{1}{4})$ and $(1,1,\frac{2}{7})$.
+\item No Family~(iv) $\F_2$-realization exists with
+$a_0\in(\frac{220}{679},\frac{1}{3}]$ (where
+$\frac{220}{679}\in(0.32400,0.32401)$) for any $r\ge 1$ and $t\ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is checked directly on all $169$ cross-layer and $78+78$ same-layer
+pairs in~\vt{II.1} (with intersection profile $(r,2r,2r,4r+t)$ on incidences
+and $(0,0,0,2r+t)$ on nonincidences). For~(2), apply Paper~26, Theorem~2.4 to
+$(A_p,D_h)$: $\kappa_1=4r+t$, $\kappa_2=2r+t$, $\delta_p=\kappa_2-|A_p|=t$
+($\sum w_p=220$), and for every non-concurrent triple $(h_1,h_2,h_3)$ with
+$p_{12}=h_1\cap h_2\notin h_3$, $A_{p_{12}}\subseteq D_{h_1}\cap D_{h_2}$ and
+$A_{p_{12}}\cap D_{h_3}=\{0\}$ force
+$t=n-6r\le|D_{h_1}\cap D_{h_2}\cap D_{h_3}|\le(2r+t)-2r=t$, so $\kappa_3=t$.
+Hence $0\le 37(4r+t)-93(2r+t)+56t+220t=-38r+220t$, giving
+$t\ge\frac{19}{110}r$ and $a_0\le\frac{2}{6+19/110}=\frac{220}{679}$.
+(Note $\frac{2}{9}<\frac{1}{4}<\frac{2}{7}<\frac{220}{679}<\frac{1}{3}$.)
+\end{proof}
+
+Exact distance matching in Family~(iv) enforces $A_p\oplus D_h=B_p\oplus C_h=V$
+for $p\notin h$, $E_{p,h}:=A_p\cap C_h$ of dimension~$r$ for $p\in h$,
+$A_p\cap A_q=C_h\cap C_g=\{0\}$, $A_p\cap B_q=E_{p,\overline{pq}}$,
+$C_h\cap D_g=E_{h\cap g,h}$, $A_p=E_{p,h}\oplus E_{p,g}$ ($h\ne g\ni p$), and
+$C_h=E_{p,h}\oplus E_{q,h}$ ($p\ne q\in h$). Fix the $3$-frame
+$p_1=(1,0,0),p_2=(0,1,0),p_3=(0,0,1)$ with dual lines $h_i=e_i^\top$, put
+$V_{ij}:=E_{p_i,h_j}$ ($i\ne j$), $T:=\bigcap_{i=1}^3(B_{p_i}\cap D_{h_i})$
+($\dim t$), and $V_6:=V_{12}\oplus V_{21}\oplus V_{13}\oplus V_{31}\oplus V_{23}\oplus V_{32}$,
+so $V=V_6\oplus T$. The projection $\pi:V\to V_6$ dropping~$T$ is injective on
+every non-frame $A_p$ and $C_h$ (each avoids some frame line or point, and for
+$d\in h_1\setminus\{p_2,p_3\}$,
+$A_d\cap T\subseteq E_{d,h_1}\cap T\subseteq C_{h_1}\cap B_{p_1}=\{0\}$).
+
+Label $d=(0,1,1),d'=(0,1,2)$, $e=(1,0,1),e'=(1,0,2)$, $f=(1,1,0),f'=(1,2,0)$,
+$x=(1,1,1),y=(1,1,2),z=(1,2,1),w=(1,2,2)$, with lines
+$g_d=(0,1,2),g_{d'}=(0,1,1),g_e=(1,0,2),g_{e'}=(1,0,1),g_f=(1,2,0),g_{f'}=(1,1,0)$,
+$h_4=(1,1,1),\ell_2=(1,1,2),\ell_3=(1,2,1),\ell_4=(1,2,2)$ (\vt{II.1}).
+Identifying all six $V_{ij}\cong\F_2^r$ and gauge-fixing five bases sets
+$\alpha_f=\psi_d=\alpha_e=\psi_f=\psi_e=I_r$, and the $x$-triangle forces
+$\alpha_d=I_r$. Writing $A_d,A_e,A_f,M_d,M_e,M_f,P_d,P_{d'},P_e,P_{e'},P_f,P_{f'}\in\GL_r(\F_2)$
+(with $I+M_d,I+M_e,I+M_f$ and $P_d+P_{d'},P_e+P_{e'},P_f+P_{f'}$ invertible),
+the triple intersections at $y,z,w$ give
+$(y)\;M_e=A_d A_e M_d$, $(z)\;A_f=A_d M_f M_d$, $(w)\;M_f A_e=M_e A_f$, and
+\begin{align*}
+  \pi E_{x,h_4}&=(u,\,s_x u,\,(I+s_x)u,\,s_x u,\,(I+s_x)u,\,u),\\
+  \pi E_{y,\ell_2}&=(u,\,s_y u,\,M_d(I+s_y)u,\,A_e M_d s_y u,\,M_e(I+s_y)u,\,A_e M_d u),\\
+  \pi E_{z,\ell_3}&=(u,\,A_f s_z u,\,M_d(I+s_z)u,\,M_d s_z u,\,A_f(I+s_z)u,\,M_f M_d u),\\
+  \pi E_{w,\ell_4}&=(u,\,A_f s_w u,\,(I+s_w)u,\,A_e s_w u,\,M_f A_e(I+s_w)u,\,M_f A_e u),
+\end{align*}
+with $s_\star,I+s_\star\in\GL_r(\F_2)$ ($\star\in\{x,y,z,w\}$). In
+$\End(\F_3^3)$ after gauge-fixing,
+$(A_d,A_e,A_f,\allowbreak M_d,M_e,M_f)=(1,1,1,2,2,2)$ and
+$(P_d,P_{d'},P_e,P_{e'},P_f,P_{f'})=(2,1,2,1,2,1)$ in~$\F_3$ (\vt{II.1}).
+
+\begin{theorem}[Exact $T$-free noncommutative reduction to $\Gamma$ + \textup{(L1)--(L2)} \vt{II.1}]\label{thm:gamma-red}
+Every Family~(iv) $\F_2$-realization in $M_r(\F_2)$ (all $r\ge 1,t\ge 0$)
+satisfies $A_f=A_e A_d$, $M_e=A_d A_e M_d$, $M_f=M_d^{-1}A_e^{-1}$, and
+\[
+  (w')\;\;A_d A_e M_d A_e A_d M_d=I,\qquad
+  (Y')\;\;M_d^2=A_e^{-1}A_d A_e A_d^{-1},\qquad
+  (W')\;\;M_d A_d M_d^{-1}=A_e A_d^{-1}A_e^{-1},
+\]
+with $I+M_d,I+M_e,I+M_f\in\GL_r(\F_2)$. Thus $(a,b,m)\mapsto(A_d,A_e,M_d)$ is a
+homomorphism from
+\[
+  \Gamma:=\bigl\langle a,b,m\;\big|\;mam^{-1}=ba^{-1}b^{-1},\;
+  m^2=b^{-1}aba^{-1},\;abmbam=1\bigr\rangle
+\]
+into $\GL_r(\F_2)$ with $I+m,I+abm,I+m^{-1}b^{-1}\in\GL_r(\F_2)$. Moreover,
+$(P_e,P_{e'})\in\GL_r(\F_2)^2$ satisfy the linear compatibility system
+\begin{align*}
+  \textup{(L1)}\quad & M_d A_d P_e + A_f P_{e'} A_f^{-1} = I + M_d A_d M_d^{-1},\\
+  \textup{(L2)}\quad & P_e + (A_d A_e)(A_e M_d)A_f^{-1}P_{e'}A_f
+  = A_e M_d + (A_d A_e)(A_e M_d)A_f^{-1}M_f M_d A_f.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+On each line $L=\{p,q,q',\mathrm{pt}\}\in\{h_4,\ell_2,\ell_3,\ell_4\}$, we have
+$E_{\mathrm{pt},L}\subseteq C_L\subseteq A_a\oplus A_b$ for all three pairs
+$\{a,b\}\subset\{p,q,q'\}$, and $\pi$ is injective on $A_a\oplus A_b$. Working
+in characteristic~$2$ with zero commutativity:
+\begin{itemize}
+\item \emph{Line $h_4=\{d',e',f',x\}$:} $(d'+e')$ gives
+$P_{d'}s_x+A_e(I+s_x)=s_x$ and $A_d(I+P_{e'})=I+s_x$; $(d'+f')$ gives
+$P_{d'}(s_x+A_f)=s_x$ and $(I+P_{f'})(I+s_x)=A_d$; $(e'+f')$ gives
+$P_{e'}(I+A_f^{-1}s_x)=I$. Adding the first and third yields
+$P_{d'}A_f=A_e A_d(I+P_{e'})$, hence
+$s_x=P_{d'}A_f P_{e'}^{-1}=A_e A_d(I+P_{e'}^{-1})$. Equating with
+$s_x=A_f(I+P_{e'}^{-1})$ and cancelling the unit $I+P_{e'}^{-1}$ on the right
+gives $A_f=A_e A_d$ and $P_{d'}=A_f(I+P_{e'})A_f^{-1}$.
+\item \emph{Line $\ell_2=\{d,e,f',y\}$:} $(d+e)$ gives
+$P_d s_y+M_d(I+s_y)=A_e M_d s_y$ and $M_e(I+s_y)=P_e+A_e M_d$; $(d+f')$ gives
+$P_d(s_y+A_f)=A_e M_d s_y$; $(e+f')$ gives $P_e(I+A_f^{-1}s_y)=A_e M_d$. Adding
+and cancelling the unit $I+P_e^{-1}A_e M_d$ gives
+$(A_e M_d)A_f=M_d M_e^{-1}(A_e M_d)=(A_d A_e)^{-1}(A_e M_d)$ and
+$P_d=(A_d A_e)^{-1}(P_e+A_e M_d)A_f^{-1}$.
+\item \emph{Line $\ell_3=\{d,e',f,z\}$:} $(d+e')$ gives
+$P_d A_f s_z+A_e M_d(I+s_z)=M_d s_z$ and $M_f M_d+P_{e'}=A_f(I+s_z)$; $(d+f)$
+gives $P_d(A_f s_z+I)=M_d s_z$; $(e'+f)$ gives $P_{e'}(I+A_f s_z)=M_f M_d$.
+Adding and cancelling the unit $A_f s_z$ yields
+$M_d A_f^{-1}=A_e M_d A_f^{-1}M_f M_d=A_e M_d A_d^{-1}$, so
+$M_f=M_d^{-1}A_e^{-1}$ (using $A_f=A_d M_f M_d$) and
+$P_d=A_e M_d A_f^{-1}(M_f M_d+P_{e'})$.
+\item \emph{Line $\ell_4=\{d',e,f,w\}$:} $(d'+e)$ gives
+$P_{d'}A_f s_w+(I+s_w)=A_e s_w$ and $A_d(M_f A_e+P_e)=M_f A_e(I+s_w)$; $(d'+f)$
+gives $P_{d'}(A_f s_w+I)=A_e s_w$; $(e+f)$ gives $P_e(I+A_f s_w)=M_f A_e$.
+Adding and cancelling $A_f s_w$ gives
+$A_e A_f^{-1}=(M_f A_e)^{-1}A_d(M_f A_e)$ and
+$P_{d'}=(M_f A_e)^{-1}A_d(M_f A_e+P_e)$.
+\end{itemize}
+Since $M_f A_e=M_d^{-1}$, substituting into $(w)$, $\ell_4$, and $\ell_2$ yields
+$(w')$, $(W')$, and $(Y')$. Equating the two expressions for $P_{d'}$ gives
+(L1), and equating those for $P_d$ (multiplying left by $A_d A_e$ and right by
+$A_f$) gives~(L2).
+\end{proof}
+
+\begin{theorem}[Commutative, scalar-$A$, $r=2$, $r=3$, and $\F_8\rtimes C_3$ kills \vt{II.1}]\label{thm:gamma-comm}
+No Family~(iv) $\F_2$-realization exists (for any $t\ge 0$, $0<a_0\le\frac{1}{3}$) if:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $(A_d,A_e,M_d)$ lie in a unital $\F_2$-algebra admitting a unital
+homomorphism to a characteristic-$2$ field~$\mathbb{K}$ (all $r=1$, all
+commuting, diagonalizable, triangularizable, and solvable subgroups of
+$\GL_r(\overline{\F}_2)$), or if $A_d=A_e=A_f=I$ over any unital $\F_2$-algebra;
+\item $r=2$ ($\GL_2(\F_2)$), $r=3$ ($\GL_3(\F_2)$), or $(A_d,A_e,M_d)$ lie in
+the Frobenius group $\F_8\rtimes C_3$ (order~$21$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} In~$\mathbb{K}^\times$, $(Y')$ gives $M_d^2=1\implies(1+M_d)^2=0$,
+contradicting $1+M_d\in\mathbb{K}^\times$; the same holds directly for
+$A_d=A_e=A_f=I$ (checked over $\F_4,\F_8,\F_{16}$ in~\vt{II.1}).
+\emph{(2)} Exhaustive enumeration in~\vt{II.1} checks every conjugacy class of
+$A_d$, every $A_e$, and every conjugating $M_d$:
+\begin{itemize}
+\item $\GL_2(\F_2)\cong S_3$ ($|G|=6$, $3$ conjugacy classes, $2$ elements
+with $I+M\in\GL_2(\F_2)$): $29$ $\Gamma$-solutions (all with
+$\ord(M_d)\in\{1,2\}$), $0$ with $\{M_d,M_e,M_f\}$ all good.
+\item $\GL_3(\F_2)$ ($|G|=168$, $6$ conjugacy classes, $48$ good elements,
+all of order~$7$): $551$ $\Gamma$-solutions (all with $\ord(M_d)\in\{1,2,4\}$),
+$0$ with $\{M_d,M_e,M_f\}$ all good.
+\item $\F_8\rtimes C_3$ ($|G|=21$): all $6$ good elements have Frobenius degree
+$e=0$, and the $e$-grading forces $e_{A_d}=e_{A_e}=e_{A_f}=0$, giving $0$
+solutions. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[$M_d^2$-central kill, incl.\ $H_3(\Z/n\Z)\rtimes C_2$, and odd-order quotients \vt{II.1}]\label{thm:gamma-central}
+Suppose $z:=M_d^2$ commutes with $A_d$ and $A_e$ (hence is central in
+$\F_2[A_d,A_e,M_d]$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Theorem~\ref{thm:gamma-red} and $(z)$ force $z^3=I$ (killing every
+$H_3(\Z/n\Z)\rtimes C_2$ with $n\nmid 3$; verified for $p=5,7,11,13$
+in~\vt{II.1}).
+\item If $A_f$ is semisimple (in particular, for every finite-dimensional
+$\F_2$-representation of $H_3(\Z/3\Z)\rtimes C_2$, even though
+$I+M_d,I+M_e,I+M_f$ are invertible in $\GL_3(\F_4)\le\GL_6(\F_2)$ with
+$\det=1$), then \textup{(L1)--(L2)} has no solution
+$(P_e,P_{e'})\in M_r(\F_2)^2$.
+\item Iterative Todd--Coxeter~\cite{ToddCoxeter} proves
+$\Gamma/\langle m^k=1\rangle\cong C_2\times C_2$ (order~$4$) for all
+$k\in\{1,3,5,7\}$ (and $\Gamma/\langle m^2=1\rangle\cong\Z^2\rtimes_{-1}C_2$
+follows directly from $m^2=1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} From $(Y')$, $A_d A_e=z A_f$; from $(W')$,
+$M_d A_d M_d^{-1}=z A_d^{-1}$; from $(w')$, $M_d A_f M_d^{-1}=z^{-2}A_f^{-1}$.
+Hence $M_d A_e M_d^{-1}=(z^{-2}A_f^{-1})(z^{-1}A_d)=z^{-2}A_e^{-1}$, so
+$M_d^{-1}A_e^{-1}M_d=z^2 A_e$. Substituting into $(z)+(Z)$
+($A_f=A_d M_d^{-1}A_e^{-1}M_d$) gives $A_f=z^3 A_f$, hence $z^3=I$
+($z^{-2}=z,z^2=z^{-1}$).
+
+\emph{(2)} Eliminating $P_e$ via~(L1) into~(L2) gives
+$A_1 P_{e'}B_1+A_2 P_{e'}B_2=R_K$ with $A_1=(M_d A_d)^{-1}A_f$, $B_1=A_f^{-1}$,
+$A_2=(A_d A_e)(A_e M_d)A_f^{-1}$, $B_2=A_f$. Multiplying left by $A_1^{-1}$ and
+right by $B_1^{-1}$ yields $XP_{e'}Y+P_{e'}=t_1+t_2+t_3+t_4$, where (using
+$z^3=I$ and $A_d A_e M_d=M_d^{-1}A_f^{-1}$):
+$X=A_f^{-4}$, $Y=A_f^2$, $t_1=A_f^{-1}$, $t_2=z^{-1}A_d^{-1}A_f^{-1}$,
+$t_3=I$, $t_4=A_d^{-1}$ (verified in~\vt{II.1}). Since $I+M_d$ is invertible,
+$I+z=(I+M_d)^2\ne 0$, so $z\ne I$ has a primitive cube-root-of-unity eigenvalue
+$\zeta\in\F_4\setminus\F_2$ ($\zeta^2+\zeta+1=0$). On the right $z$-eigenspace
+$V_\zeta$, $A_d A_f=\zeta A_f A_d$ and $M_d A_f M_d^{-1}=\zeta A_f^{-1}$ force
+the eigenvalues of $A_f$ to form cosets of $\{1,\zeta,\zeta^2\}$ with
+$\alpha^2=\zeta^k$, hence $\alpha\in\{1,\zeta,\zeta^2\}$ (as
+$\operatorname{char}=2$). Since $A_f$ is semisimple, pick $0\ne v\in V_\zeta$
+with $A_f v=\zeta^{-2}v$. Then $0\ne A_d^{-1}v\in V_\zeta$ satisfies
+$A_f(A_d^{-1}v)=\zeta^{-1}(A_d^{-1}v)$. Choose a left eigenvector $w^\top$ of
+$(z,A_f)$ with eigenvalues $(\zeta,\zeta^{-1})$ and $w^\top(A_d^{-1}v)\ne 0$.
+Then $w^\top(A_f^{-4}P_{e'}A_f^2+P_{e'})v=(1+1)w^\top P_{e'}v=0$, whereas
+$w^\top(t_1+t_3)v=(\zeta+1)w^\top v=0$ and
+$w^\top(t_2+t_4)v=(\zeta+1)w^\top(A_d^{-1}v)=\zeta^2 w^\top(A_d^{-1}v)\ne 0$,
+contradiction. (Explicitly verified for the irreducible $3$-dim
+$\F_4$-representation of $H_3(\Z/3\Z)\rtimes C_2$ in~\vt{II.1}: inconsistent at
+rank $12/18$ in $M_3(\F_4)$ and rank $24/36$ in $M_6(\F_2)$. Part~(3) is
+verified by iterative Todd--Coxeter in~\vt{II.1}, alongside an $S_4$ witness
+with $\ord(m)=4$.)
+\end{proof}
+
+% ==============================================================================
+\section{Non-Constant-Pole \texorpdfstring{$K=2$}{K=2} Exclusion and
+\texorpdfstring{$(\star_3)$}{(*3)} Realizability Barriers}\label{sec:k2-barriers}
+% ==============================================================================
+
+\begin{theorem}[Non-constant-pole exact $K=2$ exclusion \vt{II.2}]\label{thm:k2-nonconst}
+No $2$-level weighted $\F_2$-flag family $\{P_p,H_h\}\subset\cF_{\F_2,2}$ with
+\emph{arbitrary (possibly non-constant)} poles
+$E_\pm\in\cF_{\F_2,K_{\mathrm{pole}}}$ (any $K_{\mathrm{pole}}\ge 1$, any
+$n=\dim V\ge 1$) realizes exact $R_3^2$ on all $28$ labels of
+$\PG(2,3)\cup\{E_\pm\}$.
+\end{theorem}
+
+\begin{proof}
+Write $P_p=(\alpha_p,\beta_p)$ on $(U_p,V/U_p)$ ($\alpha_p>\beta_p$) and
+$H_h=(\gamma_h,\delta_h)$ on $(W_h,V/W_h)$ ($\gamma_h>\delta_h$), and set
+$o:=\operatorname{mid}(E_+,E_-)$. On every nonincidence $p\notin h$, the
+$\mathrm{CAT}(0)$ midpoint identity
+$d^2(P_p,o)=d^2(H_h,o)=\frac{2}{3}=\frac{1}{4}d^2(P_p,H_h)$ forces
+$o=\operatorname{mid}(P_p,H_h)$, so on a common Jordan--H\"older refinement of
+$(U_p,W_h)$ each nonempty cell among $\{ag,ad,bg,bd\}$ (representing
+$\frac{1}{2}(\alpha_p+\gamma_h)$, etc.) equals the eigenvalue of~$o$ on that
+cell. Exhausting all $2^4-1=15$ nonempty subsets and all ordered partitions
+respecting $\alpha>\beta,\gamma>\delta$ and transitivity $ag>bd$ (\vt{II.2}):
+\begin{itemize}
+\item $19$ partitions have $P_p$ or $H_h$ constant on every $o$-eigenspace,
+propagating across the connected $26$-vertex, $117$-edge bipartite
+nonincidence graph (\vt{II.2}) to force $d^2(P_p,P_q)=0$ or $d^2(H_h,H_g)=0$;
+\item exactly $4$ partitions ($\{ad,bg\}$, $\{ag,ad,bg\}$, $\{ad,bg,bd\}$,
+$\{ag,ad,bg,bd\}$) have a unique non-constant $o$-eigenspace, namely
+$\{ad,bg\}$.
+\end{itemize}
+Since the distinct eigenvalues of~$o$ are independent of $(p,h)$, all $117$
+nonincidences share the same partition type, giving a $3$-step flag
+$0\subseteq V_1\subset V_2\subseteq V$ with $V_{\mathrm{mid}}:=V_2/V_1$ of
+dimension $n'=rn$ ($r\in(0,1]$) where $U_p,W_h$ are constant ($0$ or full) on
+$V_1,V/V_2$ and $U'_p\oplus W'_h=V_{\mathrm{mid}}$ on all $117$ nonincidences.
+Connectedness of the bipartite nonincidence graph locks constant dimensions
+$\dim U'_p=\theta n'$, $\dim W'_h=(1-\theta)n'$, and constant eigenvalues
+$\alpha_p=\alpha,\beta_p=\beta,\gamma_h=\gamma,\delta_h=\delta$ with
+$\Delta:=\alpha-\beta=\gamma-\delta>0$ and
+$\mu:=\alpha-\gamma=\beta-\delta=:m\Delta$. Putting
+$d_0 n':=\dim(U'_p\cap W'_h)$ on incidences gives
+$\dim(U'_p\cap U'_q)=(\theta-d_0)n'$ and $\dim(W'_h\cap W'_g)=(1-\theta-d_0)n'$.
+
+From $d^2_{\mathrm{non}}-d^2_{\mathrm{inc}}=2\Delta^2 d_0 n'=2n$, we get
+$\Delta^2 r=1/d_0$. From
+$d^2_{\mathrm{non}}=\mu^2 n+\Delta^2 n'+2\mu\Delta(2\theta-1)n'=\frac{8}{3}n$,
+dividing by $\Delta^2 rn=n/d_0$ and completing the square in~$m$ (with
+$r\in(0,1]$) yields
+\[
+  d_0=\frac{3}{8}\Bigl(1+\frac{m^2}{r}+2m(2\theta-1)\Bigr)
+  \ge\frac{3}{8}\bigl(1-r(2\theta-1)^2\bigr)
+  \ge\frac{3}{8}\bigl(1-(2\theta-1)^2\bigr)
+  =\frac{3}{2}\theta(1-\theta).
+\]
+Furthermore, $d_0\le\frac{1}{3}$ (Paper~41, Theorem~2.6 at $\epsilon=0$;
+self-contained $4$-line proof: pick $p_0\notin h_0$ and two points
+$p_*,p\in h_*\setminus h_0$ on a line $h_*\not\ni p_0$, represent $U'_p$ as the
+graph of $X_p:U'_{p_0}\to W'_{h_0}$ and $W'_{h_*}$ as the graph of
+$Y_{h_*}:W'_{h_0}\to U'_{p_0}$ of rank $k=d_0 n'$, adapt bases to $U'_{p_0}=\pi_1(K_*)\oplus\ker X_{p_*}$ and
+$W'_{h_0}=\pi_2(K_*)\oplus\ker Y_{h_*}$ (where $K_*:=U'_{p_*}\cap W'_{h_*}$,
+identifying $\pi_2(K_*)$ with $\pi_1(K_*)$ via $Y_{h_*}$) so
+$X_{p_*}=Y_{h_*}=I_k\oplus 0$, then $Y_{h_*}X_p=\id$ on $U'_p\cap W'_{h_*}$
+forces $X_p=\begin{psmallmatrix}I_k&B\\C&CB\end{psmallmatrix}$, whence
+$k=\rk(X_p-X_{p_*})=\rk\begin{psmallmatrix}0&B\\C&0\end{psmallmatrix}\le n'-2k$,
+checked in~\vt{II.2}). Assuming WLOG $\theta\le\frac{1}{2}$ by duality,
+$\frac{3}{2}\theta(1-\theta)\le\min(\theta,\frac{1}{3})$ forces
+$\theta=\frac{1}{3}$, $d_0=\frac{1}{3}$, $r=1$ ($o$ is constant on~$V$!), and
+$m=\pm\frac{1}{3}$. Applying Paper~26, Theorem~2.4 to $(\kappa_1,\kappa_2,\kappa_3,|p|)=(2,1,0,1)$
+yields $37(2)-93(1)+56(0)+220(0)=-19<0$, contradiction.
+\end{proof}
+
+By Paper~39, Theorem~3.1 (Steps~2--5 on all $28$ labels of
+$\PG(2,3)\cup\{E_\pm\}$), $R_3^2\in\overline{\cF_{\F_2}}$ implies the
+multi-threshold filtration property~$(\star_3)$: for every finite symmetric
+$S=-S\subset\R$, there exist finite-dimensional $\F_2$-spaces $W_r$ and
+monotone-decreasing filtrations $U_{p,s},W_{h,t}\le W_r$ with
+$U_{p,s}\cap W_{h,t}=\{0\}$ on all $117$ nonincidences whenever $s+t\ge 0$,
+$\dim U_{p,s}/\dim W_r\to\Phi(-s)$, $\dim W_{h,t}/\dim W_r\to\Phi(-t)$,
+$\dim(U_{p,s}\cap W_{h,t})/\dim W_r\to J_{+1/2}(s,t)$ on all $52$ incidences,
+and same-layer limits $J_{-1/2}(s,t)$ on all $78+78$ pairs.
+
+Using rigorous zero-float rational interval enclosures for $\Phi$ and $J_\rho$
+(Machin's formula, alternating Taylor brackets, Mills' ratio, and monotone
+quadrature with tail bounds in~\vt{II.2}), every tested known
+characteristic-$2$ inequality fails to refute~$(\star_3)$:
+\begin{itemize}
+\item Paper~26, Theorem~2.4 on $(U_{p,s},W_{h,t})$: exact $+3$ at $(0,0)$ and
+strictly positive lower bounds at
+$(\frac{1}{2},0),(1,0),(\frac{1}{2},-\frac{1}{2}),(1,-\frac{1}{2}),(2,-2),(1,1),(2,2)$;
+\item Paper~32, Lemma~2.1(b) ($20J_{+1/2}(s,t)-11\Phi(-s)-4\Phi(-t)\le 0$):
+exact $-\frac{5}{6}<0$ at $(0,0)$ and strictly negative at
+$(\frac{1}{10},-\frac{1}{10}),(\frac{1}{2},-\frac{1}{2}),(1,-1),(1,0),(2,-2)$;
+\item Paper~31, Theorem~7.1 ($\mathrm{Proj24}$ core transfer $38M_1\le 639f+310b$):
+$38<\frac{3157}{3}$ at $S=\{0\}$;
+\item the $16$-label non-Fano functionals $F_{\mathrm{basic}}$ and $F_*$
+($L_1$-norm~$67$, defined in~\vt{II.2} on the $7$ points, $7$ lines, full
+space~$O$, and zero space~$I$ with matching $\{AD,BC,UZ,VY,fT\}$): exact $+3$
+at $(0,0)$ and strictly positive at $(\frac{1}{2},\frac{1}{2}),(1,1),(2,2)$;
+\item $3J_{+1/2}(s,-s)\le 1$ (exact~$1$ at $s=0$, strictly $<1$ for
+$s\in\{\frac{1}{2},1,2\}$; indeed
+$\frac{d}{ds}J_{+1/2}(s,-s)=\phi(s)(\Phi(-\sqrt{3}s)-\Phi(\sqrt{3}s))<0$ for
+$s>0$); and $Q_x:=U_{x,+s}\cap\bigcap_{h\ni x}W_{h,0}$ is nonempty at both
+$(\rho=\frac{1}{2},s=2)$ and $(\rho=\frac{1}{3},s=3)$.
+\end{itemize}
+Two explicit $\F_2$-realizability barriers explain this systematically.
+
+\begin{theorem}[Barrier~1: exact $100\%$-regular $S=\{0\}$ model in $\bigwedge^2(\F_8^4)\cong\F_2^{18}$ \vt{II.2}]\label{thm:bar-wedge}
+Let $C_{i,j}=c_{(i+j)\bmod 13}$ be the $13/13$-regular $C_{13}$-circulant
+$\PG(2,3)\to\F_8^4$ matrix of Paper~41, Theorem~3.6 with
+$c=[0,0,1,0,3,1,1,2,4,0,7,6,5]$ factoring as $C_{i,j}=u_i\cdot v_j$ (all $13$
+$u_i$ and all $13$ $v_j$ pairwise linearly independent). Inside
+$V:=\bigwedge^2(\F_8^4)\cong\F_8^6\cong\F_2^{18}$, setting
+$U_p:=u_p\wedge\F_8^4$ and $W_h:=\bigwedge^2(\ker v_h)$ yields:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\dim_{\F_8}U_p=\dim_{\F_8}W_h=3=\frac{1}{2}\dim_{\F_8}V$ for all $13$
+points and $13$ lines;
+\item exact intersections across all $325$ pairs: $\dim_{\F_8}(U_p\cap W_h)=2$
+($\frac{1}{3}D$) on all $52$ incidences, $0$ on all $117$ nonincidences, and
+$\dim_{\F_8}(U_p\cap U_q)=\dim_{\F_8}(W_h\cap W_g)=1$ ($\frac{1}{6}D$) on all
+$78+78$ same-layer pairs;
+\item all $78+78$ four-pod inclusions $U_p\cap U_q\subseteq W_{\overline{pq}}$
+and $W_h\cap W_g\subseteq U_{h\cap g}$, and all $234$ zero non-collinear
+triple intersections $U_{p_1}\cap U_{p_2}\cap U_{p_3}=\{0\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Barrier~2: exact $S=\{-s,+s\}$ model for all $s\ge 2$ \vt{II.2}]\label{thm:bar-konig}
+In Singer coordinates on $\PG(2,3)$ with difference set $T_{13}=[0,1,3,9]$,
+assigning $\mathrm{color}(p,h):=T_{13}.\mathrm{index}((p+h)\bmod 13)\in\{0,1,2,3\}$
+gives a $C_{13}$-equivariant proper $4$-edge-coloring of the $52$-edge
+incidence graph ($4$ disjoint perfect matchings). For any integers
+$t\ge t_0\ge 0$ ($t\ge 1$) and $K\ge 0$, set $r:=4t$,
+$V:=(\F_8^4\otimes\F_8^{4t})\oplus((\F_8^4)^*\otimes\F_8^{4t})\oplus\F_8^K$
+($D:=32t+K$), split $\F_8^t=\F_8^{t_0}\oplus\F_8^{t-t_0}$, put
+$E_{p,h}:=\{(u_p\otimes e_{c(p,h)}(z,0),\,v_h\otimes e_{c(p,h)}(z,0),\,0):z\in\F_8^{t_0}\}$,
+and define
+\begin{align*}
+  A_p&:=\bigoplus_{h\ni p}E_{p,h}\oplus\bigoplus_{c=0}^3\{(u_p\otimes e_c(0,w_c),0,0)\}, &
+  B_h&:=\bigoplus_{p\in h}E_{p,h}\oplus\bigoplus_{c=0}^3\{(0,v_h\otimes e_c(0,w_c),0)\},\\
+  D_p&:=(\F_8^4\otimes\F_8^{4t})\oplus(\ker u_p\otimes\F_8^{4t})\oplus\F_8^K, &
+  C_h&:=(\ker v_h\otimes\F_8^{4t})\oplus((\F_8^4)^*\otimes\F_8^{4t})\oplus\F_8^K.
+\end{align*}
+Putting $\varepsilon:=\frac{4t}{32t+K}\in(0,\frac{1}{8}]$ and
+$\iota:=\frac{t_0}{32t+K}\in[0,\frac{\varepsilon}{4}]$ (matching
+$\varepsilon=\Phi(-s),\iota=J_{+1/2}(s,s)$ for all $s\ge 2$, since \vt{II.2}
+certifies $4J_{+1/2}(2,2)<\Phi(-2)$), we have $\dim A_p=\dim B_h=\varepsilon D$,
+$\dim C_h=\dim D_p=(1-\varepsilon)D$, $A_p\subseteq D_p$, $B_h\subseteq C_h$,
+on incidences $A_p\subseteq C_h$, $B_h\subseteq D_p$, and
+$A_p\cap B_h=E_{p,h}$ ($\dim=\iota D$), on nonincidences
+$A_p\cap C_h=B_h\cap D_p=A_p\cap B_h=\{0\}$, and on distinct same-layer pairs
+$A_p\cap A_q=B_h\cap B_g=\{0\}$. (Verified on all $325$ pairs for both
+$\F_8^{32}$ at $(t,t_0,K)=(1,1,0)$ and $\F_8^{65}$ at $(2,1,1)$ in~\vt{II.2},
+alongside the $3$-threshold mixture identities $\frac{1}{3}-\frac{2\varepsilon}{3}$
+and $\frac{1}{3}-\frac{\varepsilon}{6}$.)
+\end{theorem}
+
+Consequently, any refutation of~$(\star_3)$ must genuinely couple at least
+three thresholds $S=\{-s,0,+s\}$ in the bulk regime $s\in(0,2)$.
+
+% ==============================================================================
+\part{Seventeen-Matrix Symplectic Extension, \texorpdfstring{$(2,5,3)$}{(2,5,3)}
+Elimination, and Even-\texorpdfstring{$m$}{m} \texorpdfstring{$k=31m$}{k=31m}
+Cocycle Rigidity}
+% ==============================================================================
+
+\section{Seventeen-Matrix \texorpdfstring{$\F_8^{38}$}{F8\textasciicircum 38}
+Model of \texorpdfstring{$(1,0,3)$}{(1,0,3)} and
+\texorpdfstring{$(2,5,3)$}{(2,5,3)} Elimination}\label{sec:17mat-253}
+
+Adjoining the single asymmetric rank-$1$ matrix $E_{12}=e_1 e_2^\top$ to the
+$16$ symmetric matrices $\{0,A,B,C,D,d,e,h,U,V,W,X,Y,Z,T,I_3\}\subset\Sym_3(\F_3)$
+yields the $17$-matrix set $\cM_{17}\subset M_3(\F_3)$ with $136$-pair rank
+histogram $\{1:33,2:63,3:40\}$ and exact $E_{12}$ rank profile: rank~$1$ on
+$\{0,A,B\}$, rank~$2$ on $\{C,D,d,e,h,U,V,W,X,Y\}$, and rank~$3$ on
+$\{Z,T,I_3\}$ (\vt{III.1}). The non-Fano incidence graph has $|\mathrm{Aut}|=8$
+and self-duality $(A,B,C,D,d,e,h)\leftrightarrow(U,V,Y,Z,X,W,T)$, splitting the
+$20$ incidences into five orbits: $O_1(A,U)$ (size~$8$, self-dual),
+$O_2(d,U)\leftrightarrow O_3(B,W)$ (size~$4$ each), and
+$O_4(h,W)\leftrightarrow O_5(d,T)$ (size~$2$ each).
+
+\begin{theorem}[Explicit $17$-matrix $\F_8^{38}$ symplectic $(1,0,3)$ model \vt{III.1}]\label{thm:f8-38}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Extend the $26\times 26$ alternating Gram matrix $G_{26}$ on $W'_{26}$
+of Paper~42, Theorem~5.5 (unchanged) by two orthogonal symplectic pairs
+$(e_{26},e_{27})$ and $(e_{28},e_{29})$ with $G_{30}[26,27]=G_{30}[28,29]=1$
+and explicit pairings $f_{p_1},g_{p_2}\in\F_8^{26}$ listed in \texttt{verify.py},
+forming $W:=V_0\oplus V_{I_3}\oplus W'_{30}=\F_8^{38}$. Setting
+\[
+  V_{E_{12}}:=\operatorname{span}\bigl\{e_A,\;e_B+s_{BU},\;x_3+e_{26},\;x_4+e_{28}\bigr\}
+\]
+with $x_3=(0,1,1,0)$, $x_4=(0,0,1,1)$, yields a nondegenerate alternating form
+($\rk G_{30}=30$, $\rk B_{38}=38$) and $17$ totally isotropic $4$-subspaces
+realizing $(1,0,3),(0,1,3),(0,4,0)$ across \emph{all} $136/136$ pairs of
+$\cM_{17}$. Here $V_{E_{12}}\cap V_0=V_{E_{12}}\cap V_A=\langle e_A\rangle$
+and $V_{E_{12}}\cap V_B=\langle e_B+s_{BU}\rangle$.
+\item Suppose $V_{E_{12}}$ extends any $16$-matrix $(1,0,3)$ model with
+arbitrary complement $W'_{\mathrm{ext}}$ satisfying
+$\det([u_V,\allowbreak u_W,\allowbreak u_X,\allowbreak u_Y])\ne 0$ (verified
+for Paper~42's model in~\vt{III.1}). Write
+\[
+  V_{E_{12}}\cap V_0=\langle x_{12}\rangle,\qquad
+  V_{E_{12}}\cap V_A=\langle\alpha e_A+w_A\rangle,\qquad
+  V_{E_{12}}\cap V_B=\langle\beta e_B+w_B\rangle,
+\]
+with $w_A\in P_A$ and $w_B\in P_B$. Then $w_A=0$ or $w_B=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is certified across all $136$ pairs, all $17$ isotropy matrices, and
+both Gram determinants in~\vt{III.1}. For~(2), if $l\in\{W,Y\}$, then
+$(A,l)\in I^c$ makes $B|_{V_A\times V_l}$ block lower-triangular with $(1,1)$
+entry $u_l(e_A)\ne 0$ and nonsingular lower-right $3\times 3$ block
+$B'|_{P_A\times L_l}$. Thus $w_A\ne 0$ makes $B(\alpha e_A+w_A,V_l)$ nonzero
+on~$L_l$, whereas $B(x_{12},V_l)$ vanishes on~$L_l$ and equals $u_l(x_{12})$ on
+the $u_l$-basis vector; since $\rk(B|_{V_{E_{12}}\times V_l})=1$, this forces
+$u_W(x_{12})=u_Y(x_{12})=0$. Symmetrically, $w_B\ne 0$ forces
+$u_V(x_{12})=u_X(x_{12})=0$. If both $w_A,w_B\ne 0$, then
+$\det([u_V,u_W,u_X,u_Y])\ne 0$ forces $x_{12}=0$, contradiction.
+\end{proof}
+
+Hence adjoining $E_{12}$ alone does not kill the $(1,0,3)$ summand of
+$k=10,(5,2,3),(2,5,3)$. We next analyze $(2,5,3),(0,10,0)$ directly on the $16$
+symmetric matrices over any characteristic-$2$ field~$K$ (following Paper~42,
+Proposition~5.6): $\dim E_i=5,\dim\widetilde E_i=8,\dim F_l=2,\dim\widetilde F_l=5$,
+$\dim(E_i\cap\widetilde F_l)\ge 3$ on all $20$ incidences,
+$E_i\oplus\widetilde F_l=\widetilde E_i\oplus F_l=V_0$ on all $29$
+nonincidences, and $\dim(E_i\cap E_j)\le 2$ ($i\ne j$). Put
+$S_1:=\{(i,l)\in I:F_l\not\subseteq E_i\}$ and
+$S_2:=\{(i,l)\in I:\widetilde F_l\not\subseteq\widetilde E_i\}$; when
+$u_{il}=0$ everywhere, $S_1\sqcup S_2$ is a matching in the $20$-edge non-Fano
+graph ($2{,}767$ total matchings; \vt{III.1}).
+
+\begin{theorem}[Universal $u=0$ matching elimination on $(2,5,3)$ \vt{III.1}]\label{thm:253-u0}
+Let $K$ be any characteristic-$2$ field.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Lemma~T; all $S_2$, all $u_{il}\in\{0,1\}$.)} If $S_1$ avoids
+$\{(d,U),(e,V),(A,U),(A,V)\}$ (or symmetrically
+$\{(d,Z),(e,Y),(D,Z),(D,Y)\}$), then $E_d\cap E_e\subseteq\widetilde F_T$.
+\item \emph{(Lemmas~Z, A, D; $u_{il}=0$.)} Under the matching law
+$S_1\sqcup S_2$, no model exists in any of the following three cases (up to
+$\mathrm{Aut}$ and exact duality):
+\begin{itemize}
+\item \textup{(Z)} $S_1$ avoids the $14$ edges
+$(A,U)$, $(A,V)$, $(B,U)$, $(C,V)$, $(A,X)$, $(B,Y)$, $(C,Z)$, $(D,X)$,
+$(D,Y)$, $(D,Z)$, $(d,U)$, $(d,Z)$, $(e,V)$, and $(e,Y)$,
+and either $(d,T),(e,T)\notin S_1$ and $(h,W),(h,X)\notin S_2$, or else
+Lemma~T holds and $(h,W),(h,X),(B,W),(C,W)\notin S_1$;
+\item \textup{(A)} $(A,U)\in S_1$ and $S_1$ avoids the $17$ edges
+$(A,V)$, $(B,U)$, $(B,W)$, $(C,V)$, $(C,W)$, $(A,X)$, $(B,Y)$, $(C,Z)$,
+$(D,X)$, $(D,Y)$, $(D,Z)$, $(d,U)$, $(d,Z)$, $(e,V)$, $(e,Y)$, $(d,T)$, and
+$(e,T)$;
+\item \textup{(D)} $(d,U)\in S_1$ and $S_1$ avoids the $17$ edges
+$(A,U)$, $(A,V)$, $(B,U)$, $(B,W)$, $(C,V)$, $(C,W)$, $(A,X)$, $(B,Y)$,
+$(C,Z)$, $(D,X)$, $(D,Y)$, $(D,Z)$, $(d,Z)$, $(e,V)$, $(e,Y)$, $(d,T)$, and
+$(e,T)$.
+\end{itemize}
+\item \emph{(Exact sweep of all $2{,}767$ matchings.)} For $|S_1|=1$: $20/20$
+edges are killed at $S_2=\emptyset$, $0/320$ pairs survive for $|S_2|\le 1$,
+and $16/20$ edges ($O_1,O_2,O_4,O_5$) are killed for \emph{all} matchings
+$S_2$ (sizes $0..6$), leaving exactly $704$ surviving pairs---all in $O_3$
+carrying the opposite $h$-edge ($(h,X)$ for $(B,W),(C,W)$; $(h,W)$ for
+$(A,X),(D,X)$) inside~$S_2$ (and duals for $|S_2|=1$). At $|S_1|=2,S_2=\emptyset$,
+$28/152$ shapes are killed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Since $F_U\subseteq E_d\cap E_A$, $F_V\subseteq E_e\cap E_A$, and
+$E_A\cap\widetilde F_T=0$, we have
+$E_d=(E_d\cap\widetilde F_T)\oplus F_U$ and
+$E_e=(E_e\cap\widetilde F_T)\oplus F_V$. If $t_1+f_U=t_2+f_V\in E_d\cap E_e$,
+then $f_U-f_V\in E_A\cap\widetilde F_T=0$, so
+$f_U=f_V\in E_d\cap\widetilde F_V=0$, giving $t_1\in\widetilde F_T$.
+
+\emph{(2) Frame helper.} When $S_1$ avoids $\{(A,U),(A,V),(B,U),(C,V)\}$, pick
+$0\ne x_A\in E_A\cap\widetilde F_U\cap\widetilde F_V$ (giving
+$E_A=F_U\oplus F_V\oplus\langle x_A\rangle$), $0\ne x_C\in E_C\cap\widetilde F_V\cap\widetilde F_W$,
+and $0\ne x_B\in E_B\cap\widetilde F_U\cap\widetilde F_W$; if $(B,W)\in S_1$
+with $E_B\cap F_W=\langle w_0\rangle$, pick
+$y_B\in(E_B\cap\widetilde F_W)\setminus\langle w_0,x_B\rangle$. Then
+$N_9:=F_U\oplus F_V\oplus F_W\oplus\langle x_A,x_B,x_C\rangle$ is a direct sum
+of dimension~$9$ (killing components sequentially via
+$E_C\cap\widetilde F_U=E_B\cap\widetilde F_V=E_A\cap\widetilde F_W=0$; if
+$(A,U)\in S_1$, use $E_d\cap\widetilde F_W=0$), and writing
+$V_0=N_9\oplus\langle r_0\rangle$ yields
+$\widetilde F_U=F_U\oplus\langle x_A,x_B,r_U\rangle$,
+$\widetilde F_V=F_V\oplus\langle x_A,x_C,r_V\rangle$,
+$\widetilde F_W=F_W\oplus\langle x_B,x_C,r_W\rangle$ with nonzero
+$r_0$-coordinates. Whenever $S_2$ avoids both edges of $\{U,V,W\}$ at a point
+$i\in\{A,B,C\}$, $\dim(\widetilde F_l\cap\widetilde F_{l'})\ge 2$ lets us align
+$r_l=r_{l'}$.
+
+Since $F_X+F_Y+F_Z\subseteq E_D$ ($6>5$), pick nonzero
+$(u_X,u_Y,u_Z)\in F_X\times F_Y\times F_Z$ with $u_X+u_Y+u_Z=0$ in
+characteristic~$2$.
+\begin{itemize}
+\item \emph{Lemma~Z:} If $(B,W),(C,W)\notin S_1$, $N_9$-coordinates give
+$u_X=a_U+a_V$, $u_Y=a_U+b_W$, $u_Z=a_V+b_W$; then $z:=a_U+a_V+b_W\ne 0$ lies in
+$E_d\cap E_e$ and $F_X+F_W$, contradicting $F_T\cap\widetilde E_h=0$ (Way~1) or
+$\widetilde F_T\cap E_h=0$ (Way~2, via Lemma~T). If $(B,W)\in S_1$ (Way~1;
+$(C,W)$ is symmetric), writing $u_Y=b_U+\beta_0 w_0+\beta_B x_B+\beta_y y_B$
+either forces $\beta_y=0$ (if $y_B\notin N_9$, setting $r_{UV}=y_B$) or puts
+$y_B\in\langle w_1,x_B,x_C\rangle$ (via $E_A\cap\widetilde F_W=0$); in both
+cases $z:=a_U+a_V+c_W+\gamma x_C\ne 0$ lies in
+$(E_d\cap E_e)\cap(F_X+\widetilde F_W)\subseteq F_T\cap\widetilde E_h=0$.
+\item \emph{Lemma~A:} Write $F_U=\langle f_0,f_1\rangle$ with
+$E_A\cap F_U=\langle f_0\rangle$ and pick
+$y_A\in(E_A\cap\widetilde F_U)\setminus\langle f_0,x_A\rangle$, with
+$y_A$-coeff~$b_0$ in $u_X$. If $b_0=0$, $z:=a_0f_0+a_V+b_W\ne 0$ lies in
+$F_T\cap(F_X+F_W)$, contradicting either $F_T\cap E_h=0$ or
+$F_T\cap\widetilde E_h=0$ (since $S_1\sqcup S_2$ is a matching, $(h,W),(h,X)$
+cannot split). If $b_0\ne 0$, then $y_A\in N_9$ (else set $r_{UV}=y_A$), so
+$E_C\cap\widetilde F_U=0$ normalizes $y_A=f_1+x_B$, giving
+$u_X=f_1+v_1+x_B$, $u_Y=f_1+w_1+x_B$, $u_Z=v_1+w_1$ ($v_1,w_1\ne 0$). Because
+$(A,U)\in S_1$ blocks $S_2$ at~$A$, we have $r_U=r_V=:r_0$. Expanding
+$E_d=F_U\oplus F_Z\oplus\langle s_d\rangle$ ($s_d=d_A x_A+d_B x_B+d_R r_0$,
+$(d_A,d_R)\ne(0,0)$ via $E_d\cap\widetilde F_W=0$) and
+$E_e=F_V\oplus F_Y\oplus\langle s_e\rangle$ ($s_e=e_A x_A+e_C x_C+e_R r_0$,
+$e_C\ne 0$ via $E_e\cap\widetilde F_U=0$), with
+$p_Z=a_0v_0+b'_0w_0+b'_1w_1+c_C x_C$ and
+$p_Y=p_0f_0+p_1f_1+w_0+q_B x_B$ (nonzero $w_0$-coeff via
+$F_Y\cap\widetilde F_U=0$), any $t\in E_d\cap E_e$ injects into
+$(\alpha_d,\alpha_e,\mu_Z,\lambda_Z)\in K^4$ subject to
+$d_A\alpha_d+e_A\alpha_e=0$, $d_R\alpha_d+e_R\alpha_e=0$,
+$e_C\alpha_e+c_C\mu_Z=0$, and $d_B\alpha_d+(b'_1+q_B b'_0)\mu_Z+\lambda_Z=0$.
+A $3\times 3$ minor on $(\alpha_d,\alpha_e,\lambda_Z)$ equals $d_A e_C$ or
+$d_R e_C\ne 0$, forcing $\dim(E_d\cap E_e)\le 1<2=\dim F_T$.
+\item \emph{Lemma~D:} Here $u_X=u_U+u_V$, $u_Y=u_U+u_W$, $u_Z=u_V+u_W$ in~$N_9$.
+If $u_U\in E_d\cap F_U=\langle f_0\rangle$, then
+$z:=u_U+u_V+u_W\in F_T\cap(F_X+F_W)$ gives the same contradiction as Lemma~A
+($b_0=0$). Otherwise normalize $u_U=f_1,u_V=v_1,u_W=w_1$,
+$p_Z=\alpha_0 v_0+\beta_0 w_0+\beta_1 w_1+c_C^{(Z)}x_C$ ($\alpha_0\ne 0$), and
+$p_Y=p_0f_0+p_1f_1+w_0+c_B x_B$. By pigeonhole on $\{A,B,C\}$ (since $S_2$
+avoids~$U$), at least one of (i)~$r_U=r_V=:r_0$, (ii)~$r_U=r_W=:r_0$, or
+(iii)~$r_V=r_W=:r_0$ holds. In (i)--(ii) (with $r_V=r_0+c_Uf+c_Ww+c'_Bx_B$),
+$E_d\cap\widetilde F_V=E_d\cap\widetilde F_W=0$ normalizes
+$E_d=\langle f_0\rangle\oplus F_Z\oplus\langle s_{d1},s_{d2}\rangle$ to
+$(f_1+a_1x_A+r_1r_0,\,x_B+a_2x_A+r_2r_0)$ with $(a_1,r_1)\ne(0,0)$ or
+$(f_1+b_1x_B+r_1r_0,\,x_A+r_2r_0)$ with $(b_1,r_1)\ne(0,0)$, while
+$E_e=F_V\oplus F_Y\oplus\langle s_e\rangle$ has $s_e=e_Ax_A+e_Cx_C+e_Rr_V$ with
+$e_C\ne 0$ (via $E_e\cap\widetilde F_U=0$). Every $t\in E_d\cap E_e$ injects
+into $(\tau_e,\mu_Z,\lambda_Z)\in K^3$ with two independent constraints
+($e_C\ne 0$ and $(a_1,r_1)\ne(0,0)$ resp.\ $(b_1,r_1)\ne(0,0)$), forcing
+$\dim(E_d\cap E_e)\le 1<2$. In~(iii) ($r_U=r_0+c_{V0}v_0+c_{V1}v_1+c_{W0}w_0+c_{W1}w_1+c_Cx_C$),
+reducing $r_U$ modulo $F_Z\subseteq E_d$ yields
+$r'_U=r_0+c'_{W0}w_0+c'_{W1}w_1+c''_Cx_C\in\widetilde F_W$ with
+$(e_C+c''_Ce_R,c_C^{(Z)})\ne(0,0)$ (via $E_e\cap\widetilde F_U=0$); the same
+three coordinates give rank~$\ge 2$ on $(\tau_e,\mu_Z,\lambda_Z)$, forcing
+$\dim(E_d\cap E_e)\le 1<2$.
+\end{itemize}
+Part~(3) and explicit $\F_4^{10}$ core checks of Lemmas~A and~D are certified
+in~\vt{III.1}.
+\end{proof}
+
+% ==============================================================================
+\section{Five-Matrix Parity, \texorpdfstring{$V_X\oplus V_Z$}{VX(+)VZ}
+Decomposition, Cocycle Law, and \texorpdfstring{$227$}{227}-Sliver Scan}\label{sec:cocycle-scan}
+% ==============================================================================
+
+\begin{theorem}[Five-matrix $\{0,A,B,E_{12},I_3\}$ parity theorem \vt{III.2}]\label{thm:abe12-par}
+Over every field~$K$ (in particular every characteristic-$2$ field), every
+symplectic isotropic $k$-subspace model on $\{0,A,B,E_{12},I_3\}\subset M_3(\F_3)$
+with $p_1=0,a_3=0,r_3=k$, \emph{arbitrary} $p_2\ge 0$, \emph{arbitrary}
+$W'\ne 0$, and zero homogeneity satisfies
+\[
+  2\Bigl\lceil\frac{r_1}{2}\Bigr\rceil\;\le\; a_2+3r_1-k.
+\]
+In particular, whenever $2r_1+a_2=k$, $r_1$ must be even. This kills the
+infinite odd-$r_1$ family $p_1=p_2=0$, $(a_2,r_2)=(s,2s+2t)$, $k=3s+2t$
+(independent of $s\le 2t$; $300$ cases verified in~\vt{III.2}) and yields
+$6$ new Lagrangian kills for $k\le 35$:
+$(13,8,5,0)/(3,10,0)$, $(18,11,7,0)/(4,14,0)$, $(23,14,9,0)/(5,18,0)$,
+$(24,15,9,0)/(6,18,0)$, $(29,18,11,0)/(7,22,0)$, and $(34,21,13,0)/(8,26,0)$
+(reducing $k=13,(8,5,0)$ to the single candidate $(4,8,1)$).
+\end{theorem}
+
+\begin{proof}
+The pairwise ranks on $\{0,A=E_{11},B=E_{22},E_{12},I_3\}$ are
+$\rk A=\rk B=\rk E_{12}=\rk(A-E_{12})=\rk(B-E_{12})=1$,
+$\rk(A-B)=\rk(I_3-A)=\rk(I_3-B)=2$, and $\rk I_3=\rk(I_3-E_{12})=3$
+(\vt{III.2}). Because $p_1=0$, each $p\in\{A,B,E_{12}\}$ has
+$V_p\cap V_0^\perp=E_p=H_p^\perp$ ($\dim E_p=a_1,\dim H_p=r_1,H_p:=\pi^*(V_p)$).
+Put $h(p,q):=\dim(H_p\cap H_q)$, so $\dim(E_p\cap E_q)=k-2r_1+h(p,q)$. For
+$p\in\{A,B\}$, projecting $V_p\cap V_{E_{12}}\to H_p\cap H_{E_{12}}$ via
+$\pi^*$ has kernel $E_p\cap E_{E_{12}}$, giving
+$a_1\le k-2r_1+2h(p,E_{12})$, hence
+$h(p,E_{12})\ge\lceil r_1/2\rceil$ (using $a_1+r_1=k$). From
+$E_A\cap E_B\subseteq V_A\cap V_B$ ($\dim a_2$),
+$h(A,B)\le a_2+2r_1-k$. Inside $H_{E_{12}}$ ($\dim r_1$),
+$h(A,E_{12})+h(B,E_{12})\le r_1+h(A,B)\le a_2+3r_1-k$.
+\end{proof}
+
+\begin{theorem}[Exact $V_X\oplus V_Z$ decomposition and $S_{57}$ frames \vt{III.2}]\label{thm:vxvz}
+Let $W=V_X\oplus V_Z\oplus W'$ be any symplectic isotropic $k$-subspace model
+on $M_3(\F_3)$ with $b=0$ ($a_1+a_2=r_1+r_2=k$, $p_1=p_2\ge 0$, $a_3=0,r_3=k$,
+any field~$K$) and $\rk(X-Z)=3$. Put
+$\cS(X,Z):=\{Y\in M_3(\F_3):\rk(Y-X)+\rk(Y-Z)=3\}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Every $Y\in\cS(X,Z)$ lies strictly in $V_X\oplus V_Z$ with zero
+$W'$-component: $V_Y=A_Y\oplus A_Y^\perp$, where $A_Y:=V_Y\cap V_X$
+($\dim a_{\rk(Y-X)}$) and $A_Y^\perp:=V_Y\cap V_Z$ ($\dim a_{\rk(Y-Z)}$).
+\item For all $Y,Y'\in\cS(X,Z)$ with $\rk(Y-Y')=j\in\{1,2,3\}$ ($a_3=0$),
+\[
+  \dim(A_Y\cap A_{Y'})=\frac{\dim A_Y+\dim A_{Y'}+a_j-k}{2}\;\in\;\Z_{\ge 0}.
+\]
+\item \emph{($2$-line parity recovery.)} For $b=0,p_1=p_2=0$
+($k=3s+2t,a_1=2s+t,a_2=s+t$), taking $(X,Z)=(E_{11},E_{22}+E_{33})$ places
+$0,E_{12}\in\cS_{12}$ ($\rk=1$) and $E_{22},E_{33}\in\cS_{21}$ ($\rk=2$),
+yielding $(3s+t)/2,t/2\in\Z$, hence $s$ and $t$ both even.
+\item \emph{(Idempotent family $S_{57}$ on even-$m$ $k=31m,(20m,11m,0)$.)}
+Exhausting all $3^9=19{,}683$ matrices of $M_3(\F_3)$ (\vt{III.2}),
+$\cS(0,I_3)=\cI_1\sqcup\cI_2$ consists of all $117$ rank-$1$ and $117$
+rank-$2$ idempotents (histograms $\{1:936,2:5850\}$ within,
+$\{1:1404,2:5616,3:6669\}$ cross). The subset
+$S_{57}:=\{P\in\cI_1:\rk(P+E_{11}-I_3)=3\}$ has size~$57$ (rank-$1$ degree
+distribution $\{10:40,13:16,16:1\}$, pair histogram
+$\{(1,3):312,(2,1):132,(2,2):600,(2,3):552\}$) and contains $24$ full
+orthogonal frames $P_1+P_2+P_3=I_3$. Setting $E:=A_{E_{11}}$ ($\dim 20m$) and
+$F:=A_{I_3-E_{11}}$ ($\dim 11m$), each $A_P^\perp\subseteq F^*\oplus E^*=V_{I_3}$
+is the graph of a unique map $T_P:F^*(11m)\to E^*(20m)$ ($T_{E_{11}}=0$) with
+$\rk(T_P-T_Q)=11m/2$ ($\rk(P-Q)=1$) or $10m$ ($\rk(P-Q)=2$) and
+$\ker(T_{P_1}-T_{P_2})\cap\ker(T_{P_1}-T_{P_3})\cong H_{P_1}\cap H_{P_2}\cap H_{P_3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Since $V_X\cap V_Z=0$, $(V_Y\cap V_X)\oplus(V_Y\cap V_Z)\subseteq V_Y$
+has dimension $a_r+a_{3-r}=k=\dim V_Y$, giving equality; isotropy and equal
+dimensions ($k-a_r=a_{3-r}$) give $V_Y\cap V_Z=(V_Y\cap V_X)^\perp$.
+\emph{(2)} $V_Y\cap V_{Y'}=(A_Y\cap A_{Y'})\oplus(A_Y+A_{Y'})^\perp$ has
+dimension $k-\dim A_Y-\dim A_{Y'}+2\dim(A_Y\cap A_{Y'})$.
+\emph{(3)} Immediate from~(2).
+\emph{(4)} For $P,Q\in S_{57}$,
+$\ker(T_P-T_Q)\cong A_P^\perp\cap A_Q^\perp=H_P\cap H_Q$ has dimension
+$31m-40m+(9m+a_j)/2=(a_j-9m)/2\in\{11m/2,m\}$, so
+$\rk(T_P-T_Q)=11m-\dim\ker\in\{11m/2,10m\}$.
+\end{proof}
+
+\begin{theorem}[Zero-slack even-$m$ $k=31m$ cocycle rigidity \vt{III.2}]\label{thm:cocycle}
+At zero slack $(d_0,t_0,h_0)=(0,m,9m)$, $(x,y,z)=(11m,20m,31m)$ (following
+Paper~32, Theorem~4.1 and Paper~42, Theorem~6.5) on any $15$-matrix non-Fano
+design inside a $b=0$ $M_3(\F_3)$ model:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $H:=H_U\cap(H_Z+H_C)=H_U\cap H_Z$ and
+$L:=H_V\cap(H_Y+H_B)=H_V\cap H_Y$ both have dimension~$10m$, and the maps
+$h(e):=i+j=t+k\in H$ and $l(e):=i+k=t+j\in L$ on $E'$ ($\dim 3m$) are
+injective with $h(e)+l(e)=z(e)$.
+\item Setting $A:=h^{-1}(H_d\cap H\cap H_T)$, $B:=l^{-1}(H_e\cap L\cap H_T)$,
+and $C:=z^{-1}(z(E')\cap Q)$ (where $Q:=(H_h\cap H_d)+(H_h\cap H_e)=H_h\cap(H_d+H_e)$),
+we have the exact direct sum $E'=A\oplus B\oplus C$ with
+$\dim A=\dim B=\dim C=m$.
+\item We have $U=H_T\oplus H_h$; letting $\pi_h:U\to H_h$ project along~$H_T$,
+\begin{align*}
+  \pi_h(H_U\cap H_Z)&=\im(f_U)\oplus z(B),\qquad
+  \pi_h(H_V\cap H_Y)=\im(f_V)\oplus z(A),\\
+  z(E')&=\im(f_U+f_V)\oplus z(A)\oplus z(B)\subseteq H_h\cap H_X\cap H_W,
+\end{align*}
+and the unique isomorphisms $f_W,f_X:H_d\cap H_h\xrightarrow{\sim}H_e\cap H_h$
+($v+f_W(v)\in H_W$, $v+f_X(v)\in H_X$) satisfy the exact cocycle law
+\[
+  f_U=f_Z,\qquad f_V=f_Y,\qquad f_W=f_X,\qquad f_W\circ f_U=f_V.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} By Theorem~\ref{thm:vxvz}(2) at $\rk(U-Z)=2$,
+$\dim(A_U\cap A_Z)=(11m+11m+11m-31m)/2=m$, so $\dim(H_U\cap H_Z)=10m$. Since
+$H_U\cap H_Z\subseteq H$ and $\dim H\le h_0+t_0=10m$, we get $H=H_U\cap H_Z$
+(and symmetrically $L=H_V\cap H_Y$). If $h(e)=0$, then
+$i=j\in H_B\cap H_X=0$ and $t=k\in H_C\cap H_X=0$, proving injectivity;
+$h(e)+l(e)=j+k=z(e)$ in characteristic~$2$.
+
+\emph{(2)} From $\dim(H_d+H_e)=21m$, $\dim((H_d\cap H_T)+(H_e\cap H_T))=19m$,
+and $H_h\cap H_T=0$, we obtain $\dim(H_h\cap(H_d+H_e))\le 2m=\dim Q$, hence
+equality. By Paper~42, Theorem~6.5, $\dim C=m$; zero slack gives
+$\dim(H_d\cap H)=\dim(H_e\cap L)=9m$ and
+$\dim(H_d\cap H\cap H_T)=\dim(H_e\cap L\cap H_T)=8m$, whence
+$\dim h^{-1}(H_d\cap H),\dim l^{-1}(H_e\cap L)\ge 2m$ and
+$\dim A,\dim B\ge m$. Because
+$h^{-1}(H_d\cap H)\cap l^{-1}(H_e\cap L)\subseteq C$ has dimension
+$\ge 2m+2m-3m=m=\dim C$, equality holds throughout. If $e\in A\cap C$ with
+$z(e)=v_d+v_e\in Q$, then $h(e)-v_d=v_e-l(e)\in X_1\cap X_2\subseteq H_T$,
+giving $v_d\in H_h\cap H_d\cap H_T=0$ and $z(e)=v_e\in H_W\cap H_e=0$;
+symmetrically $B\cap C=0$. If $a+b\in C$ ($a\in A,b\in B$), then
+$h(b)\in H_d$ and $l(b)\in H_e\cap H_T$, so $b\in B\cap C=0$ and $a=0$. Thus
+$E'=A\oplus B\oplus C$ ($\dim=m$ each).
+
+\emph{(3)} $\dim H_T+\dim H_h=31m$ and $H_T\cap H_h=0$ give $U=H_T\oplus H_h$.
+Since $H=h(B)\oplus(H_d\cap H)$, $\pi_h(H_d\cap H)=\im(f_U)=H_d\cap H_h$, and
+$\pi_h(h(b))=z(b)$ for $b\in B$, the three formulas follow (using
+$H_d\cap H_X=H_e\cap H_W=0$). For every $w\in H_d\cap H_e$,
+$f_U(w)+f_V(w)\in z(C)\subseteq H_W\cap H_X$, forcing $f_W=f_X$ and
+$f_W\circ f_U=f_V$ (combined with $f_U=f_Z,f_V=f_Y$ from Paper~42,
+Theorem~6.5). (Verified for even $m=2,4,\dots,20$ in~\vt{III.2}, together with
+the $(E_{11},E_{22},E_{33})$ normal form
+$U,Z=E_{11}+(e_2\mp e_3)(e_2\mp e_3)^\top$, etc., and its asymmetric
+$\GL_3(\F_3)^2$-translate $g_L=I_3,g_R=\diag(1,1,-1)$ preserving the exact
+$(1,3,3)$ rank profile against $(E_{11},E_{22},h_{\mathrm{asym}})$.)
+\end{proof}
+
+\begin{proposition}[Upgraded $227$-sliver scan for $k\le 35$ \vt{III.2}]\label{prop:scan227}
+Across all $227$ $e=0$ slivers with $k\le 35$, $3s\le k-1$, $s/k\le\rho_*$,
+and $s/(k-a_1)>\alpha$ ($5{,}515$ Base Lemma candidates, $922$ with $d=1$,
+$31$ Lagrangian with $p_1=0$), certified identically at both rational
+endpoints of $R_{\mathrm{tgt}}\in(2.5521496560,2.5521496561)$, the exact
+comparison between $\Sym_3(\F_3)$ and $M_3(\F_3)$ is given in
+Table~\ref{tab:scan227}. The $13$ extra $M_3(\F_3)$ candidate kills comprise
+$7$ from $r_1$-parity (Paper~42, Theorem~6.3) and $6$ from
+Theorem~\ref{thm:abe12-par}. The $3$ extra whole slivers killed on $M_3(\F_3)$
+are $(19,12,7,0)$, $(25,16,9,0)$, and $(31,20,11,0)$.
+\end{proposition}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & $\Sym_3(\F_3)$ ($16$ mats) & $M_3(\F_3)$ ($17$ mats incl.\ $E_{12}$)\\
+\midrule
+Whole slivers killed ($/227$) & $21/227$ ($206$ open) & $24/227$ ($203$ open)\\
+Base Lemma cands killed ($/5{,}515$) & $3{,}611/5{,}515$ ($>65.47\%$, $1{,}904$ surv.) & $3{,}624/5{,}515$ ($>65.71\%$, $1{,}891$ surv.)\\
+$d=1$ cands killed ($/922$) & $871/922$ ($>94.46\%$; $38$ $(0,0)$, $13$ $(0,1)$) & $871/922$ ($>94.46\%$; $38$ $(0,0)$, $13$ $(0,1)$)\\
+Lagrangian $p_1=0$ killed ($/31$) & $11/31$ ($20$ open) & $14/31$ ($17$ open; $k=13\to[(4,8,1)]$)\\
+\bottomrule
+\end{tabular}
+\caption{Upgraded $227$-sliver scan ($k\le 35$) comparing $\Sym_3(\F_3)$ and $M_3(\F_3)$ (\vt{III.2}).}
+\label{tab:scan227}
+\end{table}
+
+% ==============================================================================
+\section{Unified Open Frontier}\label{sec:open}
+% ==============================================================================
+
+We record explicitly what remains open after Monograph~43:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Part~I (general partial-transpose and $3$-shore inequalities).}
+Inequality~\eqref{eq:pt-target} remains open inside the singular variety
+where $d\ge 5$, $\min(r,s)\ge 3$, $m^*(X)\in[\lceil 2d/\min(r,s)\rceil,d-1]$,
+and $\det([v^\top B_i A_j u]_{i,j=1}^r)\equiv 0$ (minimal cases:
+$(5,3,4,s\le 8)$ and $(5,4,\{3,4\},s\le 6)$); non-submodular~\eqref{eq:h-shore}
+remains open for $h\ge 2$ with $r_4\ge 2$ and $\min(K_1r_2,K_2r_1)>d$.
+\item \emph{Part~II (all-level $R_3^2\notin\overline{\cF_{\F_2}}$).}
+Family~(iv) remains open for noncommutative $M_r(\F_2)$ at $r\ge 4$ (and the
+Jordan-block size~$\ge 6$ edge case of Theorem~\ref{thm:gamma-central}(2) at
+$z^3=I$), as do non-constant-pole / distortion-$(1+\epsilon)$ $K=3$ models,
+$K\ge 4$, and three-threshold bulk ($s\in(0,2)$) refutations of~$(\star_3)$.
+\item \emph{Part~III ($(2,5,3)$, even-$m$ $k=31m$, and $k\le 35$ slivers).}
+On $k=10,(5,2,3),(2,5,3)$, the $704$ surviving $(|S_1|=1,S_2)$ pairs (in
+$O_3$ with opposite $h$-edge in~$S_2$) and their duals, pairs with
+$|S_1|,|S_2|\ge 2$, and $u_{il}=1$ cases remain open. Non-homogeneous even-$m$
+$k=31m,(20m,11m,0)$ ($m=2,4,\dots$; constrained by Theorem~\ref{thm:cocycle}),
+$17/31$ Lagrangian slivers ($k\le 35$, incl.\ $k=13\to[(4,8,1)]$), $51/922$
+$d=1$ candidates, and $203/227$ whole slivers on $M_3(\F_3)$ ($206/227$ on
+$\Sym_3(\F_3)$) remain open.
+\end{enumerate}
+
+% ==============================================================================
+\section*{Acknowledgments and Provenance}
+% ==============================================================================
+
+This monograph was directed by Gajesh Naik and developed with substantial
+assistance from AI models:
+\begin{itemize}
+\item \textbf{Gemini 4 Neon} contributed Part~I (the exact partial-transpose
+complement-duality involution $\mathbf{\Omega}^2=I_{K^2 r}$, universal $K\le 2$,
+$m^*$-threshold, and partially symmetric $K\le 4$ corollaries, the $4\times 4$
+block-lower-triangular decomposition, Max-Rank Tangent Lemma, generic locus,
+and $\min(r,s)\le 2$ proof with boundary witnesses, characteristic-free
+determinant-preserver and $M_4$ singular-subspace proofs resolving all $d\le 4$,
+the diagonal harmonic bound, finite-group Meshulam bound, and $3\times 3\times
+2\times 2$ non-submodular separation, the $3$-shore MPS and all-$h$ submodular
+hierarchy, the Lov\'asz/LP-minimax all-degree submodular barrier, and the exact
+$2$-copy $+8/+34$ gaps, Witnesses~I--II, and $h$-copy saturation hierarchy).
+\item \textbf{Gemini 4 Helium} contributed Part~II (the canonical $\F_3$
+realizations and $a_0\in(\frac{220}{679},\frac{1}{3}]$ kill for Family~(iv),
+the $T$-free noncommutative reduction to~$\Gamma$ plus~(L1)--(L2), the
+commutative, scalar-$A$, $\GL_2(\F_2)$, $\GL_3(\F_2)$, $\F_8\rtimes C_3$,
+$M_d^2$-central / $H_3(\Z/n\Z)\rtimes C_2$, and Todd--Coxeter $C_2^2$ theorems,
+the unconditional non-constant-pole $K=2$ exclusion, the zero-float Gaussian
+interval audit of~$(\star_3)$, and the $\bigwedge^2(\F_8^4)$ and
+$\F_8^{32t+K}$ realizability barriers) and Part~III (the explicit $17$-matrix
+$\F_8^{38}$ symplectic $(1,0,3)$ model and $w_A=0\lor w_B=0$ dichotomy, the
+universal $u=0$ Lemmas~T, Z, A, D eliminating $16/20$ edges across all $2{,}767$
+matchings, the five-matrix $\{0,A,B,E_{12},I_3\}$ parity theorem adding $6$
+Lagrangian kills, the $19{,}683$-matrix $V_X\oplus V_Z$ decomposition and
+$S_{57}$ frames, the zero-slack $E'=A\oplus B\oplus C$ and $f_W\circ f_U=f_V$
+cocycle law, and the upgraded $227$-sliver scan), synthesized this monograph
+(fixing the $\GL_2(\F_2)\cong S_3$ conjugacy-class count to~$3$, supplying the
+$4$-line exact $d_0\le\frac{1}{3}$ proof in Theorem~\ref{thm:k2-nonconst},
+tightening Theorem~\ref{thm:struct-pt}(2) to its exact proved scope, and
+outward-rounding all decimal bounds), and engineered the unified standalone
+zero-float verification script \texttt{verify.py}.
+\end{itemize}
+Only classical pre-$2026$ published mathematics is cited in the bibliography
+below; earlier results in the author's series (Naik,~2026, Papers~15--42) are
+recalled in prose where used. No unconditional superlinear full-$B_2$ circuit
+lower bound strictly above $\Omega(N\sqrt{\log N})$ and no unconditional
+refutation of $E_2$ or $E_3$ is claimed, and containment
+$\ell_2\subseteq\cH_{\F_2}$ is never assumed. The author takes full
+responsibility for the content.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Dieudonne} J.~Dieudonn\'e, Sur une g\'en\'eralisation du groupe
+orthogonal \`a quatre variables, \emph{Arch.\ Math.} \textbf{1} (1949),
+282--287.
+
+\bibitem{Flanders} H.~Flanders, On spaces of linear transformations with
+bounded rank, \emph{J.\ London Math.\ Soc.} \textbf{37} (1962), 10--16.
+
+\bibitem{Gale} D.~Gale, A theorem on flows in networks, \emph{Pacific J.\
+Math.} \textbf{7} (1957), 1073--1082.
+
+\bibitem{Lovasz} L.~Lov\'asz, Submodular functions and convexity, in
+\emph{Mathematical Programming: The State of the Art}, Springer, Berlin, 1983,
+235--257.
+
+\bibitem{Meshulam} R.~Meshulam, On the maximal rank in a subspace of matrices,
+\emph{Quart.\ J.\ Math.\ Oxford Ser.\ (2)} \textbf{36} (1985), 225--229.
+
+\bibitem{ToddCoxeter} J.~A.~Todd and H.~S.~M.~Coxeter, A practical method for
+enumerating cosets of a finite abstract group, \emph{Proc.\ Edinburgh Math.\
+Soc.\ (2)} \textbf{5} (1936), 26--34.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Verification Script Map}\label{sec:verify}
+
+The standalone script \texttt{verify.py} runs under
+\texttt{python3 -B -W error verify.py} using only the Python~3 standard library
+modules \texttt{ast}, \texttt{collections}, \texttt{fractions}, \texttt{io},
+\texttt{itertools}, \texttt{sys}, \texttt{time}, and \texttt{tokenize}, with
+zero floating-point or complex literals/constants, zero \texttt{/},
+\texttt{/=}, \texttt{**}, \texttt{**=}, \texttt{@}, or \texttt{@=} operators,
+zero decorators, zero banned calls or imports, zero forbidden jargon tokens,
+and an automatic AST, token, character, decorator, and jargon self-audit in
+section~\vt{0} ($46{,}203$ AST nodes, $66$ unique top-level definitions,
+$24{,}824$ operator and numeric tokens). On Python~3 it completes in
+$7.68\text{ s}$ ($7{,}683\text{ ms}$) with $337{,}111$ checks run and $0$
+failures. Table~\ref{tab:verify-map43} lists the exact check count for every
+section.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Tag & Checks & Claims verified\\
+\midrule
+\vt{0} & $78{,}929$ & AST, token, character, decorator, and jargon self-audit ($46{,}203$ nodes, $66$ defs)\\
+\vt{I.1} & $4{,}389$ & Thm.~\ref{thm:comp-dual}, Cors.~\ref{cor:k2-pt}--\ref{cor:psym-k4}, Thm.~\ref{thm:blt4}, Rem.~\ref{rem:blt-wit} ($\mathbf{\Omega}^2=I$, $K\le 4$, BLT, $r=2$)\\
+\vt{I.2} & $4{,}524$ & Thms.~\ref{thm:d-le-4}--\ref{thm:struct-pt}, Rem.~\ref{rem:pt-open} ($\mathrm{SWAP}_d$, $M_4$, open window, harmonic, $S_3$, $8<9$)\\
+\vt{I.3} & $3{,}325$ & Thms.~\ref{thm:3shore}--\ref{thm:2copy-gaps} (MPS, $r_4=1$, all-$h$ submod., $+8/+34$, Wit.~I--II, $h=2..8$)\\
+\vt{II.1} & $32{,}230$ & Thms.~\ref{thm:fam-iv-n23}--\ref{thm:gamma-central} ($\F_3$ models, $\frac{220}{679}$, $\F_{4,8,16}$, $\GL_{2,3}$, $H_3\rtimes C_2$, TC $C_2^2$)\\
+\vt{II.2} & $198{,}088$ & Thms.~\ref{thm:k2-nonconst}--\ref{thm:bar-konig} ($K=2$ non-const.\ pole, Gauss audit, $\bigwedge^2(\F_8^4)$, $\F_8^{32,65}$)\\
+\vt{III.1} & $1{,}818$ & Thms.~\ref{thm:f8-38}--\ref{thm:253-u0} ($17$-mat $\F_8^{38}$ $136/136$, $2{,}767$ matchings, $\F_4^{10}$ checks)\\
+\vt{III.2} & $13{,}808$ & Thms.~\ref{thm:abe12-par}--\ref{thm:cocycle}, Prop.~\ref{prop:scan227} ($E_{12}$ parity, $19{,}683$ $M_3$, $S_{57}$, cocycle, $227$ slivers)\\
+\midrule
+Total & $337{,}111$ & $0$ failures ($7.68\text{ s}$ wall time)\\
+\bottomrule
+\end{tabular}
+\caption{Exact section-by-section summary of \texttt{verify.py}.}
+\label{tab:verify-map43}
+\end{table}
+
+\end{document}
