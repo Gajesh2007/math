@@ -44,6 +44,7 @@ PAPERS = [
     "36-dual-annihilator-gaussianization-seven-site-column-rigidity-and-index-coding-circuit-anatomy",
     "37-shifted-exterior-spin-ceilings-spike-free-gaussianization-and-catalan-lookup-circuit-rank",
     "38-seven-site-global-syzygies-ternary-three-cycle-ceilings-and-five-site-kernel-restriction-bounds",
+    "39-projective-three-space-non-embeddability-symplectic-sliver-closures-and-partial-transpose-rank-floors",
 ]
 
 
