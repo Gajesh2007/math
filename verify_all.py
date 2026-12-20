@@ -58,6 +58,7 @@ PAPERS = [
     "50-bipartite-star-laurent-separations-sub-ten-ternary-ray-ceilings-and-infinite-dihedral-group-closures",
     "51-four-relator-projective-plane-closures-eight-site-cube-cascades-and-squared-tree-metric-cones",
     "52-graph-quadratic-multiplicative-laws-stationary-tangent-hulls-and-lagrangian-witness-barriers",
+    "53-group-ring-nullstellensatz-stability-five-point-tree-product-separations-and-symplectic-family-closures",
 ]
 
 
