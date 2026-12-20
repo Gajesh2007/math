@@ -73,6 +73,7 @@ PAPERS = [
     "65-three-block-sliver-barriers-boolean-cycle-quadratic-reductions-and-staircase-transpose-multiplicities",
     "66-four-level-morita-rigidity-three-dimensional-cube-spillage-and-zorn-octonion-transpose-splittings",
     "67-all-graph-quadratic-complexity-closures-symplectic-fourteen-profile-kills-and-nonantipodal-garland-gaps",
+    "68-octahedral-multiplicity-floors-symplectic-thirteen-profile-closures-and-symmetry-free-masking-compilers",
 ]
 
 
