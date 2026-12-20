@@ -1,0 +1,1941 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Eight-Site Cube Duals Past Edge Potentials, Surjective GL7(F2) Reductions, and Garland Wire-Cone Dichotomies},
+  pdfauthor={Gajesh Naik}
+}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CAT}{\mathrm{CAT}}
+\newcommand{\Cone}{\mathrm{Cone}}
+\newcommand{\barop}{\operatorname{bar}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\vt}[1]{\textup{[V:\,#1]}}
+
+\title{Eight-Site Cube Duals Past Edge Potentials,\\
+Surjective $\mathrm{GL}_7(\mathbb{F}_2)$ Reductions,\\
+and Garland Wire-Cone Dichotomies}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This monograph resolves three interlocking frontiers across multilinear
+tensor factorization, noncommutative projective-plane groups and subspace
+rigidity, and binary-wire $\CAT(0)$ metric geometry, advancing Naik~(2026),
+Papers~15, 19, 24, 25, 32, 41, and~45--48. We state explicitly upfront
+that \emph{no unconditional superlinear full-$B_2$ Boolean circuit lower
+bound strictly above $\Omega(N\sqrt{\log N})$ and no unconditional
+refutation of $E_2$ or $E_3$ is claimed anywhere in this work}, and
+containment $\ell_2\subseteq\cH_{\F_2}$ is never assumed; every theorem,
+proof, exact integer dual certificate, finite-field rank computation,
+coset-enumeration table, auxiliary search qualification, and open
+frontier is stated with its exact hypotheses.\par
+
+\textbf{Part~I} breaks two long-standing barriers in uniform two-term
+binary tensor factorization. On the eight-site cube
+$Q_3=K_{4,4}\setminus M$ ($T_8$, rate~$26/36$), a two-stage
+topology-sensitive refutation---combining $\Aut(Q_3)$-reduced coarse
+edge-potential pruning ($W_y$ plus critical tightened keys) with
+box-specific $12$-edge Farkas potentials $f[12][8]$ and an exact
+$O(65)$ upper-concave-hull plus jump-compressed $n_h$-copy dynamic
+program---shatters the $14$-vertex edge-potential barrier $G_{14}$
+($752/7\approx 107.43$) and lowers $d_{\max}$ from $112$ through $97$ to
+$d_{\max}\le 89$ ($0$ survivors), yielding $v_{\max}\le 5$,
+$\mathrm{CAP\_C\_LE}[89]=261$, $\min(\max_A d,\max_B d)\le 89$,
+$\max_A d+\max_B d\le 178$, and all eight ranks~$\ge 423/512$. On the
+five-site fold tensor $I_n\tr(XYZ)$ ($n=2^m$), a two-pass fixpoint
+propagation, a uniform $\frac{4}{9}$ Path~I/Path~II theorem replacing
+the earlier $\frac{3}{7}$ barrier, exact $t_{\mathrm{lo}}$ quadratic
+feasibility, a sound box-local Regime~$3$ enclosure ($N_0=10^{18}$,
+$m\ge 60$), and a $145$-leaf Regime~$4$ split tree raise the asymptotic
+floor strictly past $\frac{3}{7}$ to
+$\liminf_{m\to\infty} d/n\ge \frac{43}{100}=0.430$.\par
+
+\textbf{Part~II} advances the characteristic-$2$ classification of the
+projective-plane group~$\Gamma$ and the coupled three-threshold
+rigidity program~$(\star_3)$ on $\PG(2,3)$. By Jordan--H\"older
+composition factors, every $\Gamma+\textup{GOOD}$ representation
+$\rho:\Gamma\to\GL_r(\F_2)$ is irreducible over~$\F_2$ for all
+$r\in\{7,8,9,10,11\}$ (and absolutely irreducible over~$\overline{\F}_2$
+for prime $r\in\{7,11\}$), while every reducible $r=12$ representation
+splits as $(6,6)$ and factors through $Q_{a,6}+\langle b^6\rangle$
+(with $(C_1,C_1)$ obeying $m^{12}=I$ and already eliminated for all~$r$).
+In $\GL_7(\F_2)=\PSL_7(2)$ (order $163{,}849{,}992{,}929{,}280$),
+exactly two mutually inverse mixed-order \textup{GOOD} classes survive
+($C_1,C_2=C_1^{-1}$, $\ord(m)=42$, $|C(m)|=84$, $z_0=m^2$ semisimple of
+odd order~$21$, $\rk(m^{21}+I_7)=2$), $\operatorname{charpoly}(a)$ is
+palindromic and divisible by $x+1$, and the maximal-subgroup
+classification forces unconditional surjectivity
+$\rho(\Gamma)=\rho(\Gamma_0)=\GL_7(\F_2)$. A normal $2$-subgroup
+fixed-point reduction eliminates $Q_{a,6}+\langle m^{2k}\rangle$ for
+all $k=1,\dots,13$ and all $r\ge 1,t\ge 0$---including the previously
+open $Q_{a,6}+\langle m^{12}\rangle$ of order $5{,}184$
+($P\cong D_4\trianglelefteq G$, $G/P\cong Q_{12}$, with larger coset
+tables transparently documented via an auxiliary C enumerator)---together
+with three mixed $3/6$ families. On~$(\star_3)$, reformulating
+cross-layer rigidity as the pure span ceiling
+$\overline{s}_{\mathrm{pt},i}+\overline{s}_{\mathrm{ln},i}\le
+1+4\overline{\iota}_i$ yields a universal characteristic-$2$ elimination
+of $(\varepsilon_i=\frac{1}{6},\iota_i=0)$ with quantitative stability
+$\varepsilon_i\le\frac{41}{252}<\frac{1}{6}$ (contrasting sharply with
+$\F_3^3\oplus(\F_3^3)^*$ in characteristic~$3$), an $\End(V)$
+non-collapse lemma, and complete elimination of five additional core
+characteristic-$2$ products: $\mathfrak{sl}_7(\F_{64})^{\otimes 2}$,
+$\End(\F_{64}^7)^{\otimes 2}$,
+$\mathfrak{sl}_7(\F_{64})\otimes(\F_{64}^7\oplus(\F_{64}^7)^*)$,
+$(\F_{64}^7\oplus(\F_{64}^7)^*)^{\otimes 2}$, and
+$\mathfrak{sl}_7(\F_{64})\otimes\bigwedge^2(\F_8^4)$ (both score
+conventions), passing all seven sanity-filter checks.\par
+
+\textbf{Part~III} determines the exact metric-geometric dichotomy
+separating finite degree-$4$ comparison families ($\Gamma<\infty$) from
+$\Gamma=\infty$ on the binary-wire spaces $\cF_{\F_2}$,
+$\overline{\cF_{\F_2}}$, and~$\cH_{\F_2}$. Every finite weighted metric
+tree $(T,w)$ with $\sum_{e\in E}w_e\le 1$ is scale-$1$ admissible in
+$\cF_{\F_2}$ (via partition-rank induction and Behrend $m$-cycle
+broadcast along $P_{xy}$-anchored DFS tours), while unscaled gluing
+fails on the $3$-star at $c=\frac{1}{2}$. Letting $E_2$ assert that
+$\R^2\subset\cH_{\F_2}$, we prove the exact real-tree collapse
+$\neg E_2\iff\overline{\cF_{\F_2}}=\{\text{complete }\R\text{-trees}\}$,
+$\ell_2$-product non-closure, universal girth-$g\ge 4$ Buneman defects
+and $\Omega(\log_2 M)$ distortion of $\Cone(G_M,2\pi/g)$ under
+$\neg E_2$, and zero-violation status of $\Cone(G,2\pi/g)$ under~$E_2$
+($3$-Helly, $\mathrm{Star}_m\times_{\ell_2}\mathrm{Star}_m$ isometry,
+and exact tangent-cone saturation~$=1$). On~$C_4$, the homogeneous
+simultaneous-diagonal limit satisfies the zero-gap dichotomy
+$c_{\mathrm{diag}}^*\in\{2,2\sqrt{2}\}$ ($2\sqrt{2}\iff E_2$,
+$2\iff\neg E_2$) with stabilization on $(0,\frac{1}{2}]$ and
+unconditional strict sub-optimality
+$g_{C_4,c}<\min(2,2\sqrt{2}\,c)$ on $(\frac{1}{2},1)$ via submodular
+box tiling (in particular $g_{C_4,1/\sqrt{2}}<2$), while
+$C_4((2,2),(2,2))$ admits no exact $k=1$ realization over~$\F_2$ (all
+$18{,}496$ pairs) yet an explicit $(n+1)$-term ordinary $\F_2$ Laurent
+extraction of cost~$4c$. Finally, the Planar Polygon Lemma proves the
+exact $\R$-tree gap identity $\lambda_1^{\R\text{-tree}}(G)=\lambda_1^{\ell_2}(G)$
+and $\gamma_{\R\text{-tree}}(G)\le 2\gamma_{\R}(G)$ (so $\neg E_2$
+forces $\Gamma<\infty$ on classical degree-$4$ expanders); universal
+$\CAT(0)$ Garland--barycenter contraction proves
+$\lambda_1^{\cC}(L)>\frac{1}{2}\implies\gamma_{\cC}(X^{(1)})\le
+\frac{2\lambda_1}{(\sqrt{2\lambda_1}-1)^2}<\infty$, pinpointing the
+exact $\PG(2,q)$ zero-gap wall ($\lambda_1^{\ell_2}=1-\frac{\sqrt{q}}{q+1}>\frac{1}{2}$
+versus $\lambda_1^{\Cone}=\frac{1}{2}$) and positive-gap topological
+finiteness rigidity; and the universal $\log_2 M$ bootstrap dichotomy
+reduces $\Gamma<\infty$ on $\overline{\cF_{\F_2}}$ (absent Hadamard
+expanders) to three explicit finite-comparison criteria. All claims
+reproducible in pure Python are certified in exact zero-float arithmetic
+by \texttt{verify.py} ($321{,}381$ checks, $0$ failures, $16.03\text{ s}$).
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Overview}\label{sec:intro}
+% ==============================================================================
+
+This monograph synthesizes three advances in the research series of
+Naik~(2026), resolving concrete barriers left open in Papers~15, 19, 24,
+25, 32, 41, and~45--48 while isolating with precision the exact finite
+problems that remain open. As stated in the abstract, \emph{no
+unconditional superlinear full-$B_2$ Boolean circuit lower bound strictly
+above $\Omega(N\sqrt{\log N})$ and no unconditional refutation of $E_2$
+or $E_3$ is claimed anywhere in this monograph}, and containment
+$\ell_2\subseteq\cH_{\F_2}$ is never assumed.
+
+\textbf{Part~I (Sections~\ref{sec:t8}--\ref{sec:5site})} breaks two
+barriers in uniform two-term binary factorization. In Paper~46,
+Theorem~6.1, three sequential rounds of antisymmetric single-edge
+Farkas potentials on the bipartite cube $Q_3=K_{4,4}\setminus M$
+established $d_{\max}\le 112$, $d_{\min}\le 24$,
+$\sum_{i=1}^8 d_i\le 468$, and $\min(\max_A d,\max_B d)\le 97$, while
+Theorem~6.2 exhibited a $14$-vertex $3$-regular bipartite obstruction
+$G_{14}$ proving that \emph{every} pure single-edge potential dual has
+value at least $752/7\approx 107.43$ and therefore cannot push
+$d_{\max}$ below~$108$. Section~\ref{sec:t8} bypasses $G_{14}$ by
+combining $\Aut(Q_3)$-reduced edge-potential pruning with box-specific
+$12$-edge Farkas duals $f[12][8]$ and an exact concave-hull plus
+jump-compressed $n_h$-copy dynamic program, driving $d_{\max}$ from
+$112$ through $97$ down to $d_{\max}\le 89$ ($0$ survivors). On the
+five-site fold tensor $I_n\tr(XYZ)$ ($n=2^m$), Paper~46, Theorem~5.4
+established $\liminf_{m\to\infty} d/n\ge\frac{41}{100}=0.410$ (with
+finite floors $d\ge 219$ at $m=9$ and $d\ge 3{,}521$ at $m=13$), but
+its Regime~$1$--$2$ polynomial $M(q)=(1-q)(3-7q)/4$ changed sign at
+$q=\frac{3}{7}\approx 0.42857$. Section~\ref{sec:5site} replaces that
+$\frac{3}{7}$ barrier with a uniform $\frac{4}{9}$ Path~I/Path~II
+theorem, paired with two-pass fixpoint propagation, exact
+$t_{\mathrm{lo}}$ quadratic feasibility, a sound box-local Regime~$3$
+enclosure ($N_0=10^{18}$, $m\ge 60$), and a $145$-leaf Regime~$4$ split
+tree, raising the asymptotic floor strictly past $\frac{3}{7}$ to
+$\liminf_{m\to\infty} d/n\ge\frac{43}{100}=0.430$.
+
+\textbf{Part~II (Sections~\ref{sec:gl7}--\ref{sec:spanfloor})} extends
+both the noncommutative projective-plane group analysis and the coupled
+three-threshold rigidity theorem of Paper~48. Paper~48, Theorem~4.2 and
+Remark~4.3 eliminated every rank $r\le 6$ representation of~$\Gamma$
+satisfying \textup{GOOD}, leaving $r=7$ as the minimum surviving rank
+and leaving $Q_{a,6}+\langle m^{12}\rangle$ (without $b^6=1$) open
+past $250{,}000$ cosets (Paper~48, Remark~4.5). Section~\ref{sec:gl7}
+proves Jordan--H\"older irreducibility for all $r\in\{7,\dots,11\}$
+(absolute irreducibility for $r\in\{7,11\}$), characterizes the unique
+$(6,6)$ reducible split at $r=12$, reduces $\GL_7(\F_2)=\PSL_7(2)$ to
+exactly two mutually inverse mixed-order classes with semisimple~$z_0$
+of order~$21$, deduces unconditional surjectivity
+$\rho(\Gamma)=\rho(\Gamma_0)=\GL_7(\F_2)$, and establishes a normal
+$2$-subgroup fixed-point reduction eliminating
+$Q_{a,6}+\langle m^{2k}\rangle$ for all $k=1,\dots,13$---including
+$Q_{a,6}+\langle m^{12}\rangle$ of order $5{,}184$
+($P\cong D_4\trianglelefteq G$, $G/P\cong Q_{12}$)---plus three mixed
+$3/6$ families. Section~\ref{sec:spanfloor} reformulates Paper~48,
+Theorem~5.1(3) as the pure span ceiling
+$\overline{s}_{\mathrm{pt},i}+\overline{s}_{\mathrm{ln},i}\le
+1+4\overline{\iota}_i$, proves universal characteristic-$2$
+impossibility of $(\varepsilon_i=\frac{1}{6},\iota_i=0)$ with stability
+$\varepsilon_i\le\frac{41}{252}<\frac{1}{6}$, establishes an $\End(V)$
+non-collapse lemma from Paper~15, Theorem~A, and eliminates five core
+characteristic-$2$ tensor products across all $13$ points and $13$
+lines for all multiplicities $m\ge 1$ and arbitrary non-equivariant
+$\F_2$-linear middle layers.
+
+\textbf{Part~III (Sections~\ref{sec:trees}--\ref{sec:garland})}
+resolves the geometric dichotomy left open in Paper~48, Remark~3.5 and
+Open Problem~2 for the binary-wire spaces $\cF_{\F_2}$,
+$\overline{\cF_{\F_2}}$, and~$\cH_{\F_2}$ (Naik~2026, Papers~19, 24,
+25, and~48). Recall that Paper~25's entropy-comparison dichotomy theorem
+links the existence of a bounded-degree comparison family of unbounded
+dyadic orders with uniformly bounded comparison constant $\Gamma<\infty$
+on $\overline{\cF_{\F_2}}$ to the superlinear full-$B_2$ comparison
+bridge, while Paper~48, Theorem~3.4 showed that $\CAT(0)$ axioms alone
+yield $\gamma_{\CAT(0)}(G_M)=\Theta((\log_2 M)^2)$ on high-girth
+expander cones $\Cone(G_M,2\pi/g)$. Here we establish:
+(i)~scale-$1$ admissibility of every finite weighted metric tree with
+$\sum w_e\le 1$ in $\cF_{\F_2}$, the exact real-tree collapse
+$\neg E_2\iff\overline{\cF_{\F_2}}=\{\text{complete }\R\text{-trees}\}$,
+and the exact separation status of $\Cone(G,2\pi/g)$ under both
+$\neg E_2$ and~$E_2$ (Section~\ref{sec:trees});
+(ii)~the zero-gap $C_4$ simultaneous-diagonal dichotomy
+$c_{\mathrm{diag}}^*\in\{2,2\sqrt{2}\}$, strict sub-optimality on
+$(\frac{1}{2},1)$, and $C_4((2,2),(2,2))$ exact versus ordinary $\F_2$
+Laurent extraction (Section~\ref{sec:c4diag}); and
+(iii)~the exact $\R$-tree spectral-gap identity
+$\lambda_1^{\R\text{-tree}}(G)=\lambda_1^{\ell_2}(G)$ with
+$\gamma_{\R\text{-tree}}(G)\le 2\gamma_{\R}(G)$, universal $\CAT(0)$
+Garland--barycenter contraction isolating the exact $\PG(2,q)$ zero-gap
+wall ($\lambda_1^{\Cone}=\frac{1}{2}$), and the universal $\log_2 M$
+bootstrap dichotomy reducing $\Gamma<\infty$ on $\overline{\cF_{\F_2}}$
+(absent Hadamard expanders) to three explicit finite-comparison criteria
+(Section~\ref{sec:garland}).
+
+\paragraph{Verification convention.}
+Tags of the form \vt{I.1}--\vt{III.5} point to the corresponding
+sections of the standalone zero-float verification script
+\texttt{verify.py}, summarized in Appendix~\ref{sec:verify}
+($321{,}381$ checks, $0$ failures, $16.03\text{ s}$ wall time under
+\texttt{python3 -B -W error verify.py}). Every arithmetic operation is
+exact over $\Z$, $\Q$, finite fields ($\F_2,\F_3,\F_8,\F_{64}$), or
+quadratic fields $\Q(\sqrt{D})$ ($D\in\{2,3,5,6\}$).
+
+
+% ==============================================================================
+\part{Eight-Site Cube Duals Past \texorpdfstring{$G_{14}$}{G14} and Five-Site Fold Bounds Past \texorpdfstring{$3/7$}{3/7}}
+% ==============================================================================
+
+% ==============================================================================
+\section{Breaking \texorpdfstring{$G_{14}$}{G14} on \texorpdfstring{$Q_3=K_{4,4}\setminus M$}{Q3 = K4,4 minus M}: Exact Cube-Topology Refutation to \texorpdfstring{$d_{\max}\le 89$}{dmax <= 89}}\label{sec:t8}
+% ==============================================================================
+
+We recall the exact integer-parameter setup for two-term binary
+factorizations of the eight-site tensor $T_8$ at rate~$26/36$ ($K=2$)
+from Naik~(2026), Papers~41 and~46 (Theorems~6.1 and~6.2). The
+underlying bipartite interaction graph is the $3$-cube
+$Q_3=K_{4,4}\setminus M$ on shores $A=\{0,1,2,3\}$ and $B=\{4,5,6,7\}$,
+with missing matching $\{(0,4),(1,5),(2,6),(3,7)\}$ and $12$ edges
+$e=(u_e,v_e)$ ($u_e\in A$, $v_e\in B$). Each edge carries complementary
+branch-count parameters $n_{uv},n_{vu}\in\{1,\dots,7\}$ satisfying
+$n_{uv}+n_{vu}\le 8$. Each vertex~$v$ carries an integer defect
+$d_v\ge 4$ and multiplicity $v_v\in\{0,\dots,\lfloor d_v/15\rfloor\}$,
+with residual $f_v:=d_v-15v_v\ge 0$, $m_v:=128-4v_v\ge 0$, and capacity
+\[
+  c(d,v) \;:=\; \min\!\Bigl(512-d,\;
+    v+\sum_{j=0}^{3}\min\bigl(m,\max(0,f-j)\bigr)-f,\;
+    v+C_{\mathrm{ex}}(f)\Bigr),
+\]
+where $C_{\mathrm{ex}}(f)=0,1,3$ for $f\le 1,f=2,f=3$ and
+$C_{\mathrm{ex}}(f)=3f-6$ for $f\ge 4$. Put $\mathrm{CAP\_C}[d]:=\max_{0\le v\le\lfloor d/15\rfloor}(c(d,v)+v)$
+(for $d\ge 4$, and $0$ for $d<4$) and
+$\mathrm{CAP\_C\_LE}[d]:=\max_{0\le d'\le d}\mathrm{CAP\_C}[d']$.
+For a vertex~$i$ with incident branch counts $a\le b\le g$
+($a,b,g\in\{1,\dots,7\}$), $r=8-a$, $s=8-b$, $t=8-g$, the local upper
+bound function $U(a,b,g;d)$ maximizes over
+$0\le v\le\lfloor d/15\rfloor$ the quantity
+\[
+  \min\!\bigl(3c+21v,\; 2c+rst+19v,\;
+    c+8(rs+rt+st)-rst+20v,\; 64(r+s+t)+21v\bigr),
+\]
+with $c=c(d,v)$, and the lower-bound subtraction term over all six
+permutations $(p_0,p_1,p_2)$ of the three incident edges obeying
+$n_{p_0}\le n_{p_1}\le n_{p_2}$ subtracts
+\[
+  \frac{\begin{aligned}
+    &64d(n_{p_0}+n_{p_1})
+    + (n_{p_2}-n_{p_0})\max\bigl(0,\,64d-n_{p_1}n_{p_2}\mathrm{cap}_{p_0}\bigr)\\
+    &\qquad + (n_{p_2}-n_{p_1})\max\bigl(0,\,64d-n_{p_0}n_{p_2}\mathrm{cap}_{p_1}\bigr)
+  \end{aligned}}{n_{p_0}n_{p_1}n_{p_2}}.
+\]
+Let $U_{\mathrm{row}}(v):=U(a,b,g;d_v)-L_v$ denote the resulting
+per-vertex local surplus, so any feasible $Q_3$ realization satisfies
+$\sum_{v=0}^7 U_{\mathrm{row}}(v)\ge 0$. From Paper~46, Theorem~6.1
+(requiring no circularity beyond $n_{uv}+n_{vu}\le 8$), every feasible
+realization satisfies the unconditional prerequisites
+\begin{equation}\label{eq:t8-prereq}
+  d_{\max}\le 112,\;\; d_{\min}\le 24,\;\; \sum_{v=0}^7 d_v\le 468,
+  \;\; \max_{u\in A} d_u,\,\max_{w\in B} d_w\ge 41,
+  \;\; D_{\max}=\{1:42,\,2:84,\,3\text{--}7:d_{\mathrm{cap}}\}.
+\end{equation}
+By Paper~46, Theorem~6.2, the $14$-vertex $3$-regular bipartite graph
+$G_{14}$ consisting of $8$ vertices $(4,4,6,d=66)$ ($U-L=+64$),
+$4$ vertices $(2,2,6,d=24)$ ($U-L=-58$), and $2$ vertices
+$(2,2,4,d=4)$ ($U-L=-46$) satisfies
+$\sum_{v\in G_{14}}(U_v-L_v)=8(64)+4(-58)+2(-46)=188$ (\vt{I.3}), so
+every pure antisymmetric single-edge potential $y_e(n,b_i,m,b_h)$
+forces $8y_0\ge\frac{8\cdot 188}{14}=\frac{752}{7}\approx 107.43$ and
+therefore stalls strictly above~$107$.
+
+\subsection{Two-Stage \texorpdfstring{$Q_3$}{Q3}-Topology Refutation and Concave-Hull DP}
+
+To break past $G_{14}$, we replace a single global edge potential with
+an exact two-stage refutation that directly encodes the $8$-vertex cube
+topology $Q_3=K_{4,4}\setminus M$.
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Coarse $\Aut(Q_3)$-reduced vertex-bucket pruning ($W_y$ plus
+  critical tightened keys).}
+  Fix integer scaling $S=100$, a threshold $T_{\max}$ to refute
+  ($d_{\max}\ge T_{\max}$), and $N_B=11$ contiguous buckets
+  $B_b=[\mathrm{lo}_b,\mathrm{hi}_b]$ partitioning $[4,d_{\mathrm{cap}}]$
+  with boundaries aligned to $41$, $d_{\min}^*+1=25$, and $T_{\max}$.
+  Given an antisymmetric integer half-edge potential
+  $y_e(n,b_i,m,b_j)=-y_e(m,b_j,n,b_i)$ ($y_e(n,b_i,n,b_i)=0$), set
+  \[
+    \widetilde{M}(n,b_i,b_j)
+    \;:=\; \min\bigl\{y_e(n,b_i,m,b_j) : 1\le m\le 8-n,\;
+      \mathrm{lo}_{b_j}\le D_{\max}[m]\bigr\}.
+  \]
+  For each bucket signature $(b_i;b_0\le b_1\le b_2)$, compute an exact
+  integer upper bound $W_y(b_i;b_0,b_1,b_2)$ on
+  $\max\bigl(S\cdot U_{\mathrm{row}}(v)-\sum_{r=0}^2\widetilde{M}(n_r,b_i,b_r)\bigr)$
+  over all valid edge-count triples $(n_0,n_1,n_2)\in\{1,\dots,7\}^3$
+  and $d_v\in B_{b_i}$ (first via a zero-DP envelope, then tightening
+  only a minimal embedded list of critical keys using the exact
+  concave-hull/DP bound \texttt{hull\_dp\_ub} below, and popping
+  infeasible keys marked \texttt{None}). By $A\leftrightarrow B$
+  symmetry of $Q_3$, assume without loss of generality that
+  $\max_{w\in B} d_w\ge T_{\max}$; by simultaneous $S_4$ permutations of
+  the four missing-matching pairs $(A_i,B_{4+i})$, assume
+  $a_0\le a_1\le a_2\le a_3$ with tie-breaking
+  $a_i=a_{i+1}\implies b_{4+i}\le b_{4+i+1}$. Retaining only
+  $8$-bucket boxes $(a_0,a_1,a_2,a_3\mid b_4,b_5,b_6,b_7)$ obeying
+  $\mathrm{hi}_{a_3}\ge 41$, $\mathrm{hi}_{\max_B}\ge T_{\max}$,
+  $d_{\min}\le 24$, $\sum_{v=0}^7\mathrm{lo}_v\le 468$, and
+  $\sum_{v=0}^7 W_y(b_v;N_{Q_3}(v))\ge 0$ captures \emph{every}
+  feasible $Q_3$ realization with $d_{\max}\ge T_{\max}$, because
+  $\sum_{v=0}^7\sum_{r=0}^2 y_e=0$ cancels across all $12$ edges.
+
+\item \emph{Exact box-specific $12$-edge Farkas dual $f[12][8]$.}
+  For each surviving $8$-bucket box
+  $\prod_{v=0}^7[\mathrm{lo}_v,\mathrm{hi}_v]$ (or its sub-boxes after
+  splitting), supply an explicit integer array $f[e][n]$
+  ($e\in\{0,\dots,11\}$, $n\in\{1,\dots,7\}$). Assign $f[e][n_e]$ to
+  the Shore-$A$ endpoint $u_e\in A$, and define on the Shore-$B$
+  endpoint $v_e\in B$ the complementary potential
+  \[
+    g_B[e][m] \;:=\; \max\bigl\{-f[e][n] : 1\le n\le 8-m,\;
+      \mathrm{lo}_{u_e}\le D_{\max}[n]\bigr\}.
+  \]
+  Then $f[e][n_e]+g_B[e][m_e]\ge 0$ holds automatically on every edge
+  $e\in E(Q_3)$. Computing at each vertex~$v$ an exact integer upper
+  bound $\mathrm{vb}[v]$ on $S\cdot U_{\mathrm{row}}(v)$ plus the sum of
+  its three incident potentials over \emph{all full unordered} triples
+  $(n_0,n_1,n_2)\in\{1,\dots,7\}^3$ (crucially without tie-permutation
+  skipping, since distinct incident edges $e_0\ne e_1$ carry distinct
+  potentials $f[e_0]\ne f[e_1]$!), the inequality
+  $\sum_{v=0}^7\mathrm{vb}[v]<0$ unconditionally refutes the entire box
+  on~$Q_3$.
+
+\item \emph{Exact concave-hull upper bound and jump-compressed $n_h$-copy DP.}
+  For a triple of branch counts $(n_0,n_1,n_2)$ and neighbor capacities
+  $(c_h,v_h)$ ($h=0,1,2$), let $T:=128-(v_0+v_1+v_2)$, and for each
+  cyclic ordering $(h,k,\ell)$ define the non-decreasing integer
+  function $f(x)$ ($0\le x\le 64$) as the minimum of
+  $\mathrm{pair\_eb}(n_k,n_\ell,c_k,c_\ell,\max(64-v_h,T-x))$,
+  $n_\ell\lfloor c_k/(64-v_\ell-x)\rfloor$ (when $x<64-v_\ell$), and
+  $n_k\lfloor c_\ell/(64-v_k-x)\rfloor$ (when $x<64-v_k$), with budget
+  $\mathrm{cap}:=\min(c_h,64n_h)$. If $H:[0,64]\to\R$ is the exact upper
+  concave envelope of $\{(x,f(x))\}_{x=0}^{64}$ (built in $O(65)$
+  exact integer cross products), then for any integers
+  $x_1,\dots,x_{n_h}\in\{0,\dots,64\}$ summing to at most $\mathrm{cap}$
+  we have
+  \[
+    \sum_{j=1}^{n_h} f(x_j) \;\le\; \sum_{j=1}^{n_h} H(x_j)
+    \;\le\; n_h\,H\!\left(\frac{\mathrm{cap}}{n_h}\right),
+  \]
+  and taking the integer floor is strictly sound because the left-hand
+  side is an integer. Whenever this $O(65)$ bound does not already
+  clear the threshold, \texttt{hull\_dp\_ub} falls back to an exact
+  jump-compressed $n_h$-copy dynamic program over
+  $\{0\}\cup\{x\ge 1:f(x)>f(x-1)\}$ (sharpening Paper~46's conservative
+  $(n_h+1)$-copy DP loop to the exact $n_h$ copies). Correctness
+  $\texttt{hull\_dp\_ub}\ge\texttt{naive\_true\_dp}$ is verified directly
+  in~\vt{I.3}.
+\end{enumerate}
+
+\begin{theorem}[Breaking $G_{14}$: $d_{\max}\le 89$ on $Q_3=K_{4,4}\setminus M$ \vt{I.3}]\label{thm:t8-89}
+Every feasible two-term binary factorization of $T_8$ ($26/36$, $K=2$)
+on $Q_3=K_{4,4}\setminus M$ satisfies
+\[
+  d_{\max}\;\le\; 89
+\]
+($-23$ below Paper~46, Theorem~6.1, and strictly below the $G_{14}$
+edge-potential floor $752/7\approx 107.43$). Consequently:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $v_{\max}\le\lfloor 89/15\rfloor=5$ (down from~$7$);
+\item $\mathrm{CAP\_C\_LE}[89]=261$ (down from~$330$);
+\item $\min(\max_A d,\max_B d)\le 89$ (down from~$97$);
+\item $\max_A d+\max_B d\le 178$ (down from~$209$);
+\item all eight site ranks are at least $512-89=423$ (rate $\ge 423/512$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllrrrc@{}}
+\toprule
+Rd & Step & Prerequisite & $N_B=11$ bucket intervals ($S=100$) & Tight & $W_y$ survs & $f[12][8]$ killed\\
+\midrule
+I.3b & $112\to 97$ & \eqref{eq:t8-prereq} & $[4,7],[8,14],[15,24],[25,34],[35,40],[41,54],$ & $113$ & $13$ & $12+4/4$\\
+     &             &                      & $[55,64],[65,72],[73,85],[86,97],[98,112]$     &       &      & ($0$ left)\\
+I.3c & $97\to 89$  & I.3b + \eqref{eq:t8-prereq} & $[4,7],[8,14],[15,24],[25,40],[41,54],[55,64],$ & $242$ & $108$ & $107+4/4$\\
+     &             &                      & $[65,72],[73,74],[75,85],[86,89],[90,97]$      &       &       & ($0$ left)\\
+\bottomrule
+\end{tabular}
+\caption{Exact two-round $Q_3$-topology refutation chain from $d_{\max}\le 112$ to $d_{\max}\le 89$, breaking the $G_{14}=752/7$ barrier (\vt{I.3}).}
+\label{tab:t8-rounds}
+\end{table}
+
+\begin{proof}
+Both exact integer certificates summarized in Table~\ref{tab:t8-rounds}
+are embedded verbatim (with sparse nonzero encoding for each
+$f[12][8]$) in \texttt{verify.py} (\vt{I.3}). For each round, the
+verifier checks bucket contiguity, alignment at $41$, $25$, and
+$T_{\max}$, strict antisymmetry and zero diagonal of~$y_e$, exact
+soundness of every tightened key via \texttt{hull\_dp\_ub}, exhaustive
+$\Aut(Q_3)$-reduced enumeration of all $W_y$ survivors, and complete
+elimination of every survivor via $f[12][8]$ over full unordered triples
+$(n_0,n_1,n_2)\in\{1,\dots,7\}^3$. In both rounds, the \emph{sole}
+$W_y$ survivor requiring a split is $(0,2,8,8\mid 8,10,0,2)$ (where
+bucket~$2=[15,24]$ and bucket~$8=[73,85]$ in Round~I.3b or $[75,85]$ in
+Round~I.3c). Partitioning $(d_1,d_7)\in[15,24]^2$ into
+$\{[15,19],[20,24]\}^2$ yields three empty sub-boxes
+($\mathrm{vb}[v]=-\infty$) and one sub-box $[20,24]^2$ refuted by
+$f[12][8]$ with integer upper bounds $-187$ (Round~I.3b) and $-96$
+(Round~I.3c). Corollaries~(1)--(5) follow immediately by integer
+evaluation (\vt{I.3}).
+\end{proof}
+
+\begin{remark}[Unchanged bounds and open $Q_3$ items]
+The Paper~46 bounds $d_{\min}\le 24$ and $\sum_{v=0}^7 d_v\le 468$ are
+unchanged here. Pushing $d_{\max}\le 85$ and unconditional full exclusion
+($T=0$) on $Q_3=K_{4,4}\setminus M$ remain open
+(Open Problem~\ref{prob:t8}).
+\end{remark}
+
+
+% ==============================================================================
+\section{Five-Site Fold Tensor \texorpdfstring{$I_n\tr(XYZ)$}{In tr(XYZ)} Strictly Past \texorpdfstring{$3/7$}{3/7}: \texorpdfstring{$\liminf d/n\ge 43/100$}{liminf d/n >= 43/100}}\label{sec:5site}
+% ==============================================================================
+
+Consider any uniform two-term binary factorization
+$A(X,Y,Z)+B(X,Y,Z)=I_n\tr(XYZ)$ with $n=2^m$, defect~$d$, parameter
+$q=d/n$, rank-balance parameters $b_1,b_2\in[0,d]$, crossing
+$u\in[0,n^2]$, and normalized variables $v:=u/n^2$, $c,e\in[0,1]$ as in
+Naik~(2026), Papers~41 and~46 (Section~5). Paper~46, Theorems~5.1--5.3
+established the $q_2\le q_1$ symmetry in $\ell=1$ kernel-restriction
+transfer, the $r_k$-detector support lemma via $\cB_k^{\mathrm{full}}$,
+and the halved-$D_2$ quadratic coupling inequality, yielding
+$\liminf_{m\to\infty} d/n\ge\frac{41}{100}=0.410$ (Paper~46,
+Theorem~5.4(3)). Pushing past $\frac{3}{7}\approx 0.42857$ requires
+replacing Paper~41/46's $M(q)=(1-q)(3-7q)/4$ expression (which turns
+negative above $\frac{3}{7}$) by a uniform $\frac{4}{9}$ bound.
+
+\subsection{Two-Pass Fixpoint, Uniform \texorpdfstring{$4/9$}{4/9} Theorem, and Sound Regime 3}
+
+We combine three exact strengthenings (all implemented in pure integer
+arithmetic at scale $S=10^{10}$ with upward-rounded \texttt{cdiv} in
+\vt{I.1}--\vt{I.2}):
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Two-pass fixpoint propagation (\texttt{build\_cv\_w1\_v2}).}
+  Proving $\tr(LW_{j,s}V_k^{\mathrm{full}})=0$ with denominator $n-b_k$
+  (table $\mathrm{cv}_b$) requires only $\tr(LW_{j,s-1}W_{k,1})=0$, so
+  $\mathrm{cv}_b[s-1]$ and $w_{1,b}[s-1]$ may pull from
+  $\mathrm{pre}_{w1}:=\max(\mathrm{cv}_b[s-2],\mathrm{cv}_r[s-2],w_{1,b}[s-2],w_{1,r}[s-2])$.
+  By contrast, denominator $n-r_k$ ($\mathrm{cv}_r,w_{1,r}$) still pulls
+  strictly from $\mathrm{pre}_{\mathrm{cv}}:=\max(\mathrm{cv}_b[s-2],\mathrm{cv}_r[s-2])$.
+  Because $W_{j,s}\subseteq W_{j,s+1}$, back-propagating
+  $\mathrm{arr}[t]\leftarrow\max(\mathrm{arr}[t],\mathrm{arr}[t+1])$
+  across two passes preserves soundness and yields monotonicity
+  $\mathrm{cv}_b\le\mathrm{cv}_r\le w_{1,r}$ and
+  $\mathrm{cv}_b\le w_{1,b}\le w_{1,r}$, together with the tightened cap
+  $r_{2,h}:=\min(B_{2,H},\,Q-B_{2,L},\,\lfloor Q/2\rfloor)$ (since
+  $\min(y,q-y)\le q/2$).
+
+\item \emph{Uniform $\frac{4}{9}$ Path~I + Path~II theorem (replacing the
+  $\frac{3}{7}$ barrier).}
+  For any rational $x<\frac{4}{9}\approx 0.4444$ (applied at
+  $q_{\mathrm{eff}}=\frac{4301}{10000}$ and at
+  $u_{\mathrm{cut}}=\frac{440}{1000}$), split $b_2\in[0,x]$ at
+  $\frac{1}{3}$:
+  \begin{itemize}
+  \item \emph{Path~I ($b_2\le\frac{1}{3}$):} at $\ell=1$, the exact
+    integer predicate
+    $\mathtt{kr\_valid\_rc\_int}(Q_x,Q_x,r_{2,h},\allowbreak y_1,1,c_K)$
+    unlocks $w_{1,r}[1]\ge c_K$; for every $\ell\ge 2$, using
+    $\frac{\ell+1}{\ell}\le\frac{3}{2}$ gives
+    $g_{\mathrm{I}}:=\frac{2}{3}(1-y_1)-x\ge\frac{4}{9}-x>0$,
+    inductively unlocking $\mathrm{cv}_b[2..s_K-1]$ (and hence
+    $\mathrm{cv}_r,w_{1,b},w_{1,r}$). Covering $[0,\frac{1}{3}]$ by
+    $67$ padded subintervals of width $S/200$ (with $+1/S$ upper and
+    $-1/S$ lower padding) certifies $c_K>0$ and $c_K+x<1-x$ uniformly
+    for both $x=\frac{4301}{10000}$ and $x=\frac{440}{1000}$ (\vt{I.2}).
+  \item \emph{Path~II ($b_2\ge\frac{1}{3}$, so
+    $r_{2,h}\le x-\frac{1}{3}<y_1$):} setting
+    \[
+      g_{\mathrm{II}} \;:=\; \min\!\Bigl(
+        \tfrac{1-r_{2,h}}{2}-x_1,\;
+        \tfrac{2}{3}(1-r_{2,h})-x,\;
+        \tfrac{8}{9}(1-y_1)-x\Bigr) \;>\; 0
+    \]
+    unlocks $\mathrm{cv}_r[1..s_K-1]$ directly at $\ell=1$ and all
+    $\ell\ge 2$; moreover, whenever $s_K\ge 9$ (so
+    $\frac{s_K-1}{s_K}\ge\frac{8}{9}$), $\mathrm{cv}_r[s_K-2]$ unlocks
+    $\mathrm{cv}_b[s_K-1]$ as well (required in the asymmetric branch
+    $c_{E_0}>\Delta$, $c_{E_1}\le\Delta'$).
+  \end{itemize}
+  With $\gamma_{\mathrm{new}}(x):=(2-x)^2/x^2$, we verify in exact
+  rationals that $\gamma(1/4)=9>2$, $\gamma_{\mathrm{new}}(1/4)=49>2$,
+  $\gamma_{\mathrm{new}}(q_{\mathrm{eff}})>2$,
+  $\gamma_{\mathrm{new}}(u_{\mathrm{cut}})>2$, and
+  $2\gamma_{\mathrm{new}}(q_{\mathrm{eff}})>4+4q_{\mathrm{eff}}/u_{\mathrm{cut}}$,
+  closing Regimes~$0$--$2$ ($u\le n^{3/2}$) verbatim via Paper~41,
+  Lemma~4.3 and Paper~46, Section~5 (since $c_{E_1}c_{E_0}\le D_2$
+  unconditionally implies Paper~41, Lemma~4.3 once $s_1\ge s_K$).
+
+\item \emph{Exact $t_{\mathrm{lo}}$ quadratic feasibility and sound
+  box-local Regime~$3$ (\texttt{r3\_vc\_sound}).}
+  For the halved-$D_2$ quadratic coupling of Paper~46, Theorem~5.3 with
+  parameters $(A_0,D_2)$ at scale~$S$, write $x=c-A_0,y=e-A_0$,
+  $s=S-x-y$, and $\mathrm{disc}=s^2-4xy$,
+  $\mathrm{lhs}=Ss-2(D_2S-ce)$. Feasibility requires $ce\le D_2S$ and
+  (when $c,e>A_0$) $s>0$, $\mathrm{disc}\ge 0$, and either
+  $\mathrm{lhs}\le 0$ or $\mathrm{lhs}^2\le S^2\mathrm{disc}$.
+  The routine \texttt{make\_etlo} computes the exact largest feasible
+  integer $e(c)$ via closed-form integer square root of the quadratic
+  $S^2\mathrm{disc}(y)-\mathrm{lhs}(y)^2=0$ (explicitly verified by
+  \texttt{feas}$(c,e)$ and $\neg\texttt{feas}(c,e+1)$, with binary-search
+  fallback), and \texttt{bal\_tlo} computes the exact minimax crossing
+  (regression-tested for exact equality against brute force in~\vt{I.1}).
+
+  On any pole box with $b_1\le x_1$, $b_2\in[y_0,y_1]$,
+  \texttt{r3\_vc\_sound} pads $(Q,x_1,y_1,-y_0)$ by $+1/S$ (absorbing
+  $+1/n$ for all $n\ge N_0=10^{18}$), uses the \emph{true} neighbor
+  denominator $1-y_1$ matching $\mathrm{tab}_1=(B_{1,H}=x_1,B_{2,H}=y_1,D_H=r_{2,h})$,
+  sets $u_1:=y_1/(1-y_1)$ and $u_2:=r_{2,h}/(1-r_{2,h})$, and bounds
+  all three subcases ($c_{E_0},c_{E_1}\le\Delta$ via AM--GM
+  $\sqrt{2.001}\sqrt{u_1u_2}$; or one exceeding $\Delta$ via halved-$D_2$
+  $\sqrt{1.001}\,u_1+2.001\,u_1\sqrt{v}$), certifying
+  $c_K+q_f\le 1-y_1$, $a_{\mathrm{fac}}\sqrt{v}+b_{\mathrm{fac}}<\frac{99}{100}$,
+  $2\sqrt{2.001}\sqrt{v}\le 1$,
+  $\sqrt{1.001}+2.001\sqrt{v}\le\frac{1414}{1000}$ (so
+  $\Delta'\le\Delta$), and
+  $2001\le 4004(1-\frac{1}{2}\sqrt{2.001}\sqrt{v})^2$.
+\end{enumerate}
+
+\begin{theorem}[Asymptotic five-site fold floor past $\frac{3}{7}$ \vt{I.1--I.2}]\label{thm:5site-430}
+In every uniform two-term binary factorization
+$A(X,Y,Z)+B(X,Y,Z)=I_n\tr(XYZ)$ with $n=2^m$, we have
+\[
+  \liminf_{m\to\infty}\frac{d}{n} \;\ge\; \frac{43}{100} \;=\; 0.430
+  \;>\; \frac{3}{7} \;\approx\; 0.42857
+\]
+(explicitly certified for every $n\ge N_0:=10^{18}$, i.e.\ every
+$m\ge 60$; $+0.020$ above Paper~46, Theorem~5.4(3)).
+\end{theorem}
+
+\begin{proof}
+Set $q_d:=\frac{43}{100}$, $q_{\mathrm{eff}}:=\frac{4301}{10000}$
+($\frac{3}{7}<q_{\mathrm{eff}}<\frac{4}{9}$,
+$\frac{1}{3}<q_{\mathrm{eff}}<\frac{1}{2}$),
+$u_{\mathrm{cut}}:=\frac{440}{1000}<\frac{4}{9}$, and $N_0:=10^{18}$
+($\sqrt{N_0}=10^9$). Suppose $d\le q_dn$ for some $n=2^m\ge N_0$.
+Regimes~$0$--$2$ ($u\le n^{3/2}$) are excluded by item~(2) above.
+In Regime~$4$ ($v_{\mathrm{loc}}\le v\le\frac{3}{8}(1+q_{\mathrm{eff}})q_{\mathrm{eff}}^3+10^{-5}$),
+an embedded preorder split bitstring (\texttt{R4\_4301\_BITS}, $315$
+tree nodes, $145$ leaves: $129$ using \texttt{make\_etlo}+\texttt{p\_pole\_tlo}
+and $16$ using \texttt{make\_e\_fast}+\texttt{p\_pole\_int}) partitions
+all of $[0,Q]^2$ with $a_0\le b_1$ (never crossing $S/3$ before
+evaluating \texttt{get\_vloc}), padding each leaf to
+$[a_0/S,\min(Q,a_1+1)/S]\times[b_0/S,\min(Q,b_1+1)/S]$ for gapless
+continuous coverage. Pure-integer monotone contraction from $V_0$ drives
+every leaf strictly below its box-local Regime~$3$ floor
+$v_{\mathrm{loc}}$, with global minimum
+$v_{\mathrm{loc}}\ge v_{\min}:=143/10^{10}$ (\vt{I.2}). Finally, at
+$N_0=10^{18}$ exact \texttt{Fraction} checks certify
+$N_0^{-2}+2q_{\mathrm{eff}}N_0^{-1}\le 10^{-4}$,
+$2N_0^{-2}+4q_{\mathrm{eff}}N_0^{-1}\le v_{\min}/1000$,
+$N_0^{-3/2}+4q_{\mathrm{eff}}N_0^{-1/2}\le 10^{-3}$,
+$N_0^{-1}\le S^{-1}$, and
+$N_0^{-1/2}=10^{-9}\le 143/10^{10}=v_{\min}$, cleanly overlapping
+Regimes~$2$, $3$, and~$4$ and yielding a contradiction.
+\end{proof}
+
+\begin{remark}[Finite floors and open five-site frontier]
+The finite floors $d\ge 219$ at $m=9$ ($n=512$) and $d\ge 3{,}521$ at
+$m=13$ ($n=8{,}192$) from Paper~46, Theorem~5.4(1)--(2) remain unchanged
+here (not re-run in \texttt{verify.py} to stay within budget); pushing
+the asymptotic floor further toward $\frac{4}{9}$ requires tighter
+kernel-restriction or quadratic-coupling bounds
+(Open Problem~\ref{prob:5site}).
+\end{remark}
+
+
+% ==============================================================================
+\part{Surjective \texorpdfstring{$\GL_7(\F_2)$}{GL7(F2)} Reductions, \texorpdfstring{$Q_{a,6}+\langle m^{2k}\rangle$}{Qa,6+m\^2k} Closures, and Span-Floor Eliminations}
+% ==============================================================================
+
+% ==============================================================================
+\section{Jordan--H\"older Irreducibility, Surjective \texorpdfstring{$\GL_7(\F_2)$}{GL7(F2)}, and Complete \texorpdfstring{$Q_{a,6}+\langle m^{2k}\rangle$}{Qa,6+m\^2k} Eliminations}\label{sec:gl7}
+% ==============================================================================
+
+Recall from Paper~47 and Paper~48, Section~4 the $3$-generator
+projective-plane group
+$\Gamma=\langle a,b,m\mid R_1=maMbaB,\,R_2=mmaBAb,\,R_3=abmbam\rangle$
+(uppercase denoting inverses), $f:=ba$, $M_d:=m$, $M_e:=abm$,
+$M_f:=m^{-1}b^{-1}$, and the full-rank condition \textup{GOOD}:
+$I_r+M_d,\,I_r+M_e,\,I_r+M_f\in\GL_r(\F_2)$. We recall the established
+results: Paper~47, Proposition~6.1 kills all $2$-power-order-$M_d$
+realizations; Theorem~6.5 kills every characteristic-$2$ realization
+factoring through the central-$C_2$ Heisenberg extension
+$\widetilde{G}_\infty$ (containing
+$Q_{2k}:=\Gamma/\langle a^3=b^3=m^{2k}=1\rangle$ of order $18k^2$ if
+$4\nmid k$ and $36k^2$ if $4\mid k$, via the $6$-term identity
+$S=\sum_{j=0}^2 f^{2j}R_{12}f^{2j}=0$ using $f^6=I$); Theorem~7.1
+collapses $\Gamma/\langle m^{2s+1}=1\rangle\cong C_2\times C_2$ for all
+odd $2s+1\ge 1$ (killing all odd-order and semisimple $M_d$ for all
+$r\ge 1$); and Paper~48, Theorems~4.1--4.2 (with Remark~4.3) prove
+endomorphisms $\phi_1,\phi_2\in\End(\Gamma)$ forcing $M_d,M_e,M_f$ to
+be strictly mixed-order and eliminate all $r\le 6$ (all five
+$\GL_6(\F_2)$ hits obey $a^3=b^3=f^3=I_6$).
+
+\begin{theorem}[Jordan--H\"older irreducibility for $r\le 11$ and $r=12$ classification \vt{II.1}]\label{thm:jh}
+Let $\rho:\Gamma\to\GL_r(\F_2)$ satisfy \textup{GOOD} (with no auxiliary
+intertwiner assumptions).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For every $r\in\{7,8,9,10,11\}$, $\rho$ is \emph{irreducible}
+  over~$\F_2$. Moreover, for prime $r\in\{7,11\}$, $\rho$ is
+  \emph{absolutely irreducible} over~$\overline{\F}_2$.
+\item For $r=12$, every reducible $\rho$ has composition factors
+  $(6,6)$, each drawn from the five $\GL_6(\F_2)$ hits of Paper~48,
+  Theorem~4.2 (all obeying $\ord(a,b,ab,ba)=(3,3,3,3)$, $[z_0,z_1]=I_6$,
+  and $\ord(m)\in\{6,14\}$). Hence every reducible $r=12$
+  representation obeys $a^6=b^6=(ab)^6=(ba)^6=I_{12}$ (factoring through
+  $Q_{a,6}+\langle b^6\rangle$) with $m^{2k}=I_{12}$ for
+  $k\in\{6,14,42\}$; in particular, the pair $(C_1,C_1)$ satisfies
+  $m^{12}=I_{12}$ and is unconditionally eliminated for all $r\ge 1$ by
+  Paper~48, Theorem~4.4(3).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $0<U<V=\F_2^r$ is a $\Gamma$-invariant subspace, choosing a basis
+adapted to~$U$ renders every $\rho(g)$ block upper-triangular, so
+$I_r+\rho(M_x)\in\GL_r(\F_2)$ iff both $I+\rho_U(M_x)$ and
+$I+\rho_{V/U}(M_x)$ are invertible ($x\in\{d,e,f\}$). Thus both $U$ and
+$V/U$ inherit $\Gamma+\textup{GOOD}$. Since $\GL_1,\GL_2,\GL_3,\GL_5(\F_2)$
+contain no mixed-order \textup{GOOD} elements (Paper~47,
+Theorem~7.1/Corollary~7.2) and $\GL_4(\F_2)$ has $0$
+$\Gamma+\textup{GOOD}$ solutions (Paper~47, Theorem~6.3), any proper
+split $r=r_1+r_2$ with $r\le 11$ has $\min(r_1,r_2)\le 5$, a
+contradiction. For prime $p\in\{7,11\}$, an irreducible
+$\F_2[\Gamma]$-module of dimension~$p$ splits over~$\overline{\F}_2$
+into Galois-conjugate absolutely irreducible summands of equal
+dimension $d\mid p$; if $d=1$, the action factors through
+$\Gamma^{\mathrm{ab}}\cong C_2^3$, giving $m^2=I$ and contradicting
+\textup{GOOD}, so $d=p$. At $r=12$, the unique split avoiding
+$\{1,\dots,5\}$ is $(6,6)$. Direct matrix verification in~\vt{II.1}
+confirms that all five Paper~48 $\GL_6(\F_2)$ hits obey
+$\ord(a,b,ab,ba)=(3,3,3,3)$, $[z_0,z_1]=I_6$, and
+$\ord(m)\in\{6,14\}$; hence on any $(6,6)$ extension,
+$(w^3+I_{12})^2=0$ for $w\in\{a,b,ab,ba\}$, giving exponent~$6$ on all
+four words (and $m^{12}=I_{12}$ on $(C_1,C_1)$, killed by Paper~48,
+Theorem~4.4(3) and Theorem~\ref{thm:qa6-all} below).
+\end{proof}
+
+\begin{theorem}[$\GL_7(\F_2)=\PSL_7(2)$ two-class reduction and surjectivity \vt{II.1}]\label{thm:gl7-surj}
+Let $|\GL_7(\F_2)|=163{,}849{,}992{,}929{,}280$. Every
+$\Gamma+\textup{GOOD}$ representation $\rho:\Gamma\to\GL_7(\F_2)$
+satisfies:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textup{(Exact $2$-class semisimple-$z_0$ reduction.)} Among the
+  $4$ partitions of~$7$ into parts~$\ge 2$ ($(2,2,3)$, $(2,5)$,
+  $(3,4)$, and $(7)$), every \textup{GOOD} element has odd order
+  (killed by Paper~47, Theorem~7.1) except exactly two mutually
+  inverse mixed-order conjugacy classes:
+  \[
+    C_1 : J_2(x^2+x+1)\oplus C(x^3+x+1),
+    \qquad
+    C_2 : J_2(x^2+x+1)\oplus C(x^3+x^2+1)=C_1^{-1}.
+  \]
+  Both have $\ord(m)=42$, $|C_{\GL_7(\F_2)}(m)|=12\cdot 7=84$, class
+  size $1{,}950{,}595{,}153{,}920$, semisimple $z_0:=m^2$ of odd
+  order~$21$, and involution $m^{21}$ of rank $\rk(m^{21}+I_7)=2$.
+\item \textup{(Symmetry and palindromic constraint.)} By Paper~48,
+  Theorem~4.1 ($\phi_1,\phi_2$), all three of $M_d,M_e,M_f$ lie in
+  $C_1\cup C_2$. Relation~$R_1$ ($mam^{-1}=ba^{-1}b^{-1}$) implies
+  $a\sim a^{-1}$, so $\operatorname{charpoly}(a)\in\F_2[x]$ is
+  palindromic of degree~$7$, hence divisible by $x+1$
+  ($\rk(a+I_7)\le 6$), and $R_2$ gives
+  $\operatorname{charpoly}(z_0a)=\operatorname{charpoly}(a)$.
+\item \textup{(Unconditional surjectivity.)} Every
+  $\Gamma+\textup{GOOD}$ representation $\rho:\Gamma\to\GL_7(\F_2)$ is
+  surjective onto $\GL_7(\F_2)=\PSL_7(2)$ (with
+  $\rho(\Gamma)=\rho(\Gamma_0)=\GL_7(\F_2)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Section~\vt{II.1} enumerates all irreducible polynomials over~$\F_2$
+of degrees $2,3,4,5,7$ (counts $1,2,3,6,18$), verifies every one has
+odd order, checks reciprocity of $x^3+x+1$ and $x^3+x^2+1$, computes
+the exact centralizer orders $|C_{\GL_4(\F_2)}(J_2(x^2+x+1))|=12$ and
+$|C_{\GL_3(\F_2)}(C(x^3+x+1))|=7$, and verifies $\ord(m)=42$,
+$\ord(z_0)=21$, $\rk(m^{21}+I_7)=2$, and vanishing at~$1$ of all
+palindromic degree-$7$ polynomials over~$\F_2$. By the classification
+of maximal subgroups of $\PSL_7(2)=\GL_7(\F_2)$
+\cite{BrayHoltRoneyDougal,ConwayATLAS}, there are exactly four
+conjugacy classes of maximal subgroups: $2^6{:}L_6(2)$ (index~$127$),
+$2^{10}{:}(L_5(2)\times S_3)$ (index~$2{,}667$),
+$2^{12}{:}(L_4(2)\times L_3(2))$ (index~$11{,}811$), and $127{:}7$
+(index $184{,}308{,}203{,}520$, odd order~$889$)---with zero
+class-$\cS$ maximal subgroups (indices verified in~\vt{II.1}). The
+first three are reducible (excluded by Theorem~\ref{thm:jh}(1)), and
+the fourth has odd order (excluded by Paper~47, Theorem~7.1). Thus $\rho(\Gamma)$ lies in no proper maximal subgroup, so
+$\rho(\Gamma)=\GL_7(\F_2)$. Since $\Gamma_0:=\langle a,b\rangle
+=\ker(\phi_m:\Gamma\to C_2)$ is a normal subgroup of index~$2$ in
+$\Gamma$ (Naik~2026, Paper~45, Theorem~2.1), its image
+$\rho(\Gamma_0)\trianglelefteq\GL_7(\F_2)$ has index dividing~$2$; as
+$\GL_7(\F_2)=\PSL_7(2)$ is nonabelian simple,
+$\rho(\Gamma_0)=\GL_7(\F_2)$ as well.
+\end{proof}
+
+We now generalize Paper~48, Theorem~4.4 via a normal $2$-subgroup
+fixed-point reduction to eliminate $Q_{a,6}+\langle m^{2k}\rangle$ for
+all $k=1,\dots,13$ (including Paper~48's open $m^{12}$ case of
+order~$5{,}184$).
+
+\begin{lemma}[Normal $2$-subgroup fixed-point reduction to $\widetilde{G}_\infty$]\label{lem:2grp-fp}
+Let $G$ be any quotient of $\Gamma$ obeying $f^6=1$ and possessing a
+normal finite $2$-subgroup $P\trianglelefteq G$ such that $G/P$ is a
+quotient of $\widetilde{G}_\infty$. Then no Family~\textup{(iv)}
+realization in $M_r(\F_2)$ (for any $r\ge 1,t\ge 0$, semisimple or
+non-semisimple) factors through~$G$.
+\end{lemma}
+
+\begin{proof}
+Because $f^6=I$ holds on all of $V=\F_2^r$, Paper~47, Theorem~6.5's
+$6$-term identity $S:=\sum_{j=0}^2 f^{2j}R_{12}f^{2j}=0$ holds on all
+of~$V$. Since $P\trianglelefteq G$ is a finite $2$-group acting on the
+finite set $V\setminus\{0\}$ of odd cardinality $2^r-1$, the orbit
+equation guarantees that the fixed-point subspace
+$V^P:=\bigcap_{g\in P}\ker(g-I)$ is nonzero. By normality of~$P$,
+$V^P$ is $G$-invariant; restricting to $V^P$ preserves \textup{GOOD}
+and $S|_{V^P}=0$ and factors through $G/P$ (a quotient of
+$\widetilde{G}_\infty$), contradicting Paper~47, Theorem~6.5.
+\end{proof}
+
+\begin{theorem}[All-$r$ elimination of $Q_{a,6}+\langle m^{2k}\rangle$ ($k=1..13$) and mixed $3/6$ families \vt{II.1}]\label{thm:qa6-all}
+Set $Q_{a,6}:=\Gamma/\langle a^6=f^6=(ab)^6=1\rangle$. No
+Family~\textup{(iv)} realization in $M_r(\F_2)$ (for any $r\ge 1$,
+$t\ge 0$) factors through any quotient listed in
+Table~\ref{tab:qa6-all}. In particular, Paper~48's open case
+$Q_{a,6}+\langle m^{12}=1\rangle$ (exact order $5{,}184=8\cdot 648$,
+$P=\langle a^3,f^3,(ab)^3\rangle\cong D_4\trianglelefteq G$,
+$G/P\cong Q_{12}$) is unconditionally eliminated for all $r\ge 1,t\ge 0$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcllrl@{}}
+\toprule
+Family & $k$ & Order $|G|$ & Normal $2$-subgroup $P\trianglelefteq G$ & TC $\mathrm{nc}$ & $G/P$\\
+\midrule
+$Q_{a,6}+\langle m^{2k}\rangle$ (odd $k$) & $1,3,5,7,9,11,13$ & $4|Q_{2k}|=72k^2$ ($72..12{,}168$) & $C_2^2$ central ($|P|=4,b^6=1$) & $708..1{,}064{,}522$ & $Q_{2k}$\\
+$\mathbf{Q_{a,6}+\langle m^{12}\rangle}$ & $\mathbf{6}$ & $\mathbf{5{,}184=8\cdot 648}$ & $\mathbf{D_4\trianglelefteq G}$ ($|P|=8$) & $\mathbf{317{,}514}$ & $\mathbf{Q_{12}}$\\
+$Q_{a,6}+\langle m^{2k}\rangle$ (even $k$) & $2,4,8,10,12$ & $8|Q_{2k}|$ ($576..41{,}472$) & $D_4\trianglelefteq G$ ($|P|=8$) & $38{,}456..1{,}062{,}907$ & $Q_{2k}$\\
+$b^3+a^6+m^{2k}$ & $1..10$ & $2|Q_{2k}|$ ($36..3{,}600$) & $\langle a^3\rangle\cong C_2$ central ($f^6=1$) & $174..68{,}582$ & $Q_{2k}$\\
+$a^3+b^6+m^{2k}$ & $1..7$ & $2|Q_{2k}|$ ($36..1{,}764$) & $\langle b^3\rangle\cong C_2$ central ($f^6=1$) & $201..28{,}414$ & $Q_{2k}$\\
+$a^3+f^6+m^{2k}$ & $1..7$ & $2|Q_{2k}|$ ($36..1{,}764$) & $\langle f^3\rangle\cong C_2$ central ($f^6=1$) & $213..30{,}574$ & $Q_{2k}$\\
+\bottomrule
+\end{tabular}
+\caption{Complete all-$r$ elimination of $Q_{a,6}+\langle m^{2k}\rangle$ ($k=1,\dots,13$) and mixed $3/6$ families via Lemma~\ref{lem:2grp-fp} and Todd--Coxeter enumeration~\cite{ToddCoxeter}.}
+\label{tab:qa6-all}
+\end{table}
+
+\begin{proof}
+For every row of Table~\ref{tab:qa6-all}, closed Todd--Coxeter
+coset tables verify $|G|$, the order and normality of $P\trianglelefteq G$,
+and the quotient $G/P\cong Q_{2k}\le\widetilde{G}_\infty$. In
+particular, writing $u:=a^3$, $v:=f^3$, $w:=(ab)^3$, for all even
+$k\in\{2,4,6,8,10,12\}$ we obtain $u^2=v^2=w^2=1$, $[v,w]=1$,
+$[u,v]=[u,w]=vw=b^6$ central of order~$2$, $\ord(uv)=4$, and
+conjugation action $aua^{-1}=u$, $bub^{-1}=mum^{-1}=uvw$,
+$ava^{-1}=bvb^{-1}=w$, $mvm^{-1}=v$, proving $P\cong D_4\trianglelefteq G$
+of order~$8$ (modding out $\langle b^6\rangle$ recovers Paper~48's
+$Q_{a,6}+\langle b^6,m^{12}\rangle$ of order~$2{,}592$). Applying
+Lemma~\ref{lem:2grp-fp} kills every group in the table for all
+$r\ge 1,t\ge 0$. Pure-Python Todd--Coxeter in \texttt{verify.py}
+(\vt{II.1}) directly certifies $Q_{a,6}+\langle m^{2k}\rangle$ for
+$k\in\{1,2,3,6\}$ (including $Q_{a,6}+\langle m^{12}\rangle$, order
+$5{,}184$), $b^3+a^6+m^{2k}$ for $k=1,\dots,7$, $a^3+b^6+m^{2k}$ for
+$k=1,\dots,5$, and $a^3+f^6+m^{2k}$ for $k=1,\dots,5$.
+\end{proof}
+
+\begin{remark}[Auxiliary C coset enumerator and open non-closures]\label{rem:qa6-c}
+Analogously to Paper~47, Remark~7.7 and Paper~48, Remark~4.3, the
+larger closed Todd--Coxeter tables in Table~\ref{tab:qa6-all} beyond
+the pure-Python verification range ($Q_{a,6}+\langle m^{2k}\rangle$
+for $k\in\{4,5,7,\dots,13\}$, $b^3+a^6+m^{2k}$ for $k\in\{8,9,10\}$,
+and $a^3+b^6+m^{2k},a^3+f^6+m^{2k}$ for $k\in\{6,7\}$) were certified
+by an auxiliary compiled C Todd--Coxeter enumerator (not shipped in
+this four-file package). The presentations $Q_{a,6}$ and $b^3+a^6$
+\emph{without} any relation $m^{2k}=1$ did not close within
+$3{,}000{,}000$ and $2{,}000{,}000$ cosets, respectively, and remain
+open (Open Problem~\ref{prob:gamma7}).
+\end{remark}
+
+
+% ==============================================================================
+\section{Pure Span-Floor Rigidity, \texorpdfstring{$(\varepsilon_i,\iota_i)=(\frac{1}{6},0)$}{(1/6,0)} Elimination, and Five Product Kills}\label{sec:spanfloor}
+% ==============================================================================
+
+We adopt the exact notation of Paper~48, Section~5 for a convex mixture
+$V=\bigoplus_i w_iV_i$ ($w_i>0,\sum_i w_i=1$) of subspace models
+$(A_{p,i},M_{p,i},D_{p,i};B_{h,i},N_{h,i},C_{h,i})$ on $\PG(2,3)$
+realizing coupled $3$-threshold~$(\star_3)$ at $s>0$ over any field~$\K$
+of arbitrary characteristic, with normalized dimensions
+$m_i(p)\equiv m_i\in[\frac{1}{3},\frac{2}{3}]$, $n_i(h)\equiv 1-m_i$,
+$\varepsilon_i(p),\varepsilon_i(h)$, $\iota_i(p,h)$, $x_i(p,q)$,
+$x_i'(h,g)$, and deficits $\Delta_{p,i},\Delta_{h,i}$.
+
+\begin{theorem}[Exact pure span-floor reformulation \vt{II.2}]\label{thm:spanfloor}
+For each point~$p$ and line~$h$ of $\PG(2,3)$, define the normalized
+spans
+\[
+  s_{p,i} \;:=\; \overline{\dim}_{V_i}\!\Bigl(A_{p,i}+\sum_{h\ni p}B_{h,i}\Bigr),
+  \qquad
+  s_{h,i}' \;:=\; \overline{\dim}_{V_i}\!\Bigl(B_{h,i}+\sum_{q\in h}A_{q,i}\Bigr),
+\]
+with means $\overline{s}_{\mathrm{pt},i}:=\frac{1}{13}\sum_p s_{p,i}$
+and $\overline{s}_{\mathrm{ln},i}:=\frac{1}{13}\sum_h s_{h,i}'$. Then
+Paper~48, Theorem~5.1(3)'s inequality
+$10\varepsilon_i-12\overline{\iota}_i-1\le
+\overline{\Delta}_{\mathrm{pt},i}+\overline{\Delta}_{\mathrm{ln},i}$
+is \emph{identically equivalent} (cancelling
+$\varepsilon_{\mathrm{pt},i},\varepsilon_{\mathrm{ln},i},m_i,\theta_i$)
+to the pure span ceiling
+\begin{equation}\label{eq:spanfloor}
+  \overline{s}_{\mathrm{pt},i} + \overline{s}_{\mathrm{ln},i}
+  \;\le\; 1 + 4\overline{\iota}_i.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By definition of $\Delta_{p,i}$ on the quotient by $A_{p,i}$, we have
+\[
+  \Delta_{p,i}
+  \;=\; \sum_{h\ni p}\bigl(\varepsilon_i(h)-\iota_i(p,h)\bigr)
+    - \bigl(s_{p,i}-\varepsilon_i(p)\bigr),
+\]
+and dually for $\Delta_{h,i}$. Averaging over all $13$ points and
+$13$ lines gives
+$\overline{\Delta}_{\mathrm{pt},i}=4\overline{\varepsilon}_i^{\mathrm{ln}}
+-4\overline{\iota}_i+\overline{\varepsilon}_i^{\mathrm{pt}}
+-\overline{s}_{\mathrm{pt},i}$ and
+$\overline{\Delta}_{\mathrm{ln},i}=4\overline{\varepsilon}_i^{\mathrm{pt}}
+-4\overline{\iota}_i+\overline{\varepsilon}_i^{\mathrm{ln}}
+-\overline{s}_{\mathrm{ln},i}$. Adding these and subtracting from
+$10\varepsilon_i-12\overline{\iota}_i-1
+=5(\overline{\varepsilon}_i^{\mathrm{pt}}+\overline{\varepsilon}_i^{\mathrm{ln}})
+-12\overline{\iota}_i-1$ yields the exact identity
+$(10\varepsilon_i-12\overline{\iota}_i-1)-(\overline{\Delta}_{\mathrm{pt},i}
++\overline{\Delta}_{\mathrm{ln},i})
+=(\overline{s}_{\mathrm{pt},i}+\overline{s}_{\mathrm{ln},i})
+-(1+4\overline{\iota}_i)$ (checked in~\vt{II.2}).
+\end{proof}
+
+Recall also from Paper~47, Theorem~8.2 the $m_i$- and $\theta_i$-free
+bound $2\varepsilon_i-2\overline{\iota}_i\le\frac{1}{3}$, following
+from $(A_{p,i}\cap N_{h,i})+(M_{p,i}\cap B_{h,i})\subseteq
+M_{p,i}\cap N_{h,i}$ ($\overline{\dim}=\frac{1}{3}$).
+
+\begin{theorem}[Universal characteristic-$2$ kill of $(\frac{1}{6},0)$ and stability \vt{II.2}]\label{thm:char2-16}
+Let $V_i$ be any finite-dimensional subspace summand over \emph{any}
+field~$\K$ of characteristic~$2$ realizing coupled $3$-threshold~$(\star_3)$
+at $s>0$ with $\overline{\iota}_i=0$ (allowing arbitrary non-equivariant
+$(M_p,N_h)$ and arbitrary $m_i\in[\frac{1}{3},\frac{2}{3}]$). Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\varepsilon_i\le\min(m_i-\frac{1}{3},\,\frac{2}{3}-m_i)\le\frac{1}{6}$
+  (equality forces $m_i=\frac{1}{2}$).
+\item Setting $a:=\varepsilon_i$, $f:=\frac{2}{3}-m_i$,
+  $e:=m_i-\frac{1}{3}$, $c_F:=f-a\ge 0$, and $c_E:=e-a\ge 0$ (so
+  $c_F+c_E=\frac{1}{3}-2a$), we have $a\le 27c_F+14c_E$ and (by
+  duality) $a\le 14c_F+27c_E$, hence
+  \[
+    \varepsilon_i \;\le\; \frac{41}{252} \;\approx\; 0.16270
+    \;<\; \frac{1}{6} \;=\; \frac{42}{252}.
+  \]
+  In particular, $(\varepsilon_i=\frac{1}{6},\overline{\iota}_i=0)$ is
+  unconditionally impossible in characteristic~$2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $x_i,x_i'\ge 0$ and $\overline{x}_i+\overline{x}_i'=\overline{\iota}_i=0$
+(Paper~48, Theorem~5.1(2)), we have $x_i(p,q)=x_i'(h,g)=0$ on all
+distinct pairs, so $A_p\cap M_q=\{0\}$ ($p\ne q$) and
+$B_h\cap N_g=\{0\}$ ($h\ne g$). Fix the $3$-frame
+$p_1=(1,0,0),p_2=(0,1,0),p_3=(0,0,1)$ with opposite lines
+$h_1,h_2,h_3$ in $\PG(2,3)$, and write
+$V_i=\bigoplus_{j=1}^3(E_j\oplus F_j)$ ($\overline{\dim}E_j=e$,
+$\overline{\dim}F_j=f$) as in Paper~48, Theorem~5.1(1). Then
+$A_{p_j}\subseteq M_{p_j}\cap N_{h_k}\cap N_{h_\ell}=F_j$ and
+$B_{h_j}\subseteq E_j$, proving~(1).
+
+For each non-frame point $a_{011}=(0,1,1)$ and $a_{012}=(0,1,2)$
+on~$h_1$, $A_p\subseteq N_{h_1}=F_2\oplus F_3\oplus E_1$. Because
+$F_2\oplus E_1\subseteq M_{p_2}$ meets $A_p$ in~$\{0\}$, both
+$\pi_{F_2}$ and $\pi_{F_3}$ are injective on $A_p$. Sending
+$x\in\pi_{23}(A_{011})\cap\pi_{23}(A_{012})$ to
+$(e_1-e_1')\bmod B_{h_1}\in E_1/B_{h_1}$ is injective (since
+$e_1-e_1'\in B_{h_1}\subseteq M_{012}$ forces
+$(0,x;e_1,0,0)\in A_{011}\cap M_{012}=\{0\}$), yielding
+$\overline{\dim}(\pi_{23}(A_{011})\cap\pi_{23}(A_{012}))\le c_E$, and
+cyclically on $h_2$ and~$h_3$.
+
+For each of the $6$ lines~$g$ through a frame point $p_j$ and a
+mid-point $m_g$ (e.g.\ $g_{012}=(0,1,2)\ni p_1,a_{011}$), the direct sum
+$N_g^\circ:=A_{p_j}\oplus A_{m_g}\oplus B_g\subseteq N_g$ has
+codimension $(2f+e)-3a=2c_F+c_E$ in~$N_g$, and every $w\in N_g^\circ$
+satisfies $\pi_{k\ell}(w)\in\pi_{k\ell}(A_{m_g})$. For each of the $4$
+general-position points $q_1=(1,1,1)$, $q_2=(1,1,2)$, $q_3=(1,2,1)$,
+$q_4=(1,2,2)$ (all incidences verified in~\vt{II.2}), let $g_1,g_2,g_3$
+be the unique lines joining $q_k$ to $p_1,p_2,p_3$, and set
+$A_{q_k}':=A_{q_k}\cap N_{g_1}^\circ\cap N_{g_2}^\circ\cap N_{g_3}^\circ$.
+The projection $\pi_{F_1}$ is injective on $A_{q_k}'$: if $f_1=0$ for a
+vector in $N_{g_3}^\circ$, its $A_{m_{g_3}}$-component vanishes (by
+injectivity of $\pi_{F_1}$ on $A_{m_{g_3}}$), placing it in
+$A_{p_3}\oplus B_{g_3}\subseteq M_{p_3}$, which meets $A_{q_k}$
+in~$\{0\}$. Moreover, $\pi_{F_1}(A_{q_k}')$ has codimension at most
+$c_F+3(2c_F+c_E)=7c_F+3c_E$ in~$F_1$. Thus
+$U:=\bigcap_{k=1}^4\pi_{F_1}(A_{q_k}')\subseteq F_1$ satisfies
+$\overline{\dim}U\ge f-4(7c_F+3c_E)=a-27c_F-12c_E$.
+
+For every $u\in U$, the unique lifts $(u,t_k,s_k;e^{(k)})\in A_{q_k}'$
+satisfy $t_1=t_2=:T_1u$, $t_3=t_4=:T_2u$, $s_1=s_3=:S_1u$, and
+$s_2=s_4=:S_2u$ (by injectivity of $\pi_{F_1}$ on the mid-point
+spaces). In characteristic~$2$,
+\[
+  \Phi(u) \;:=\; \bigl((T_1+T_2)u,\,(S_1+S_2)u\bigr)
+  \;=\; (t_1,s_1)+(t_4,s_4)
+  \;=\; (t_2,s_2)+(t_3,s_3)
+  \;\in\; \pi_{23}(A_{011})\cap\pi_{23}(A_{012}).
+\]
+Hence $\overline{\dim}(\ker\Phi)\ge\overline{\dim}U-c_E\ge a-27c_F-13c_E$.
+For every $u\in\ker\Phi$, $(T_1+T_2)u=0$ implies (\emph{in
+characteristic~$2$!}) $T_1u=T_2u$, so
+$(u,T_1u)\in\pi_{12}(A_{110})\cap\pi_{12}(A_{120})$, which has
+normalized dimension at most~$c_E$. Therefore
+$a-27c_F-13c_E\le c_E$, i.e., $a\le 27c_F+14c_E$. Duality
+($A\leftrightarrow B,M\leftrightarrow N,E\leftrightarrow F$) yields
+$a\le 14c_F+27c_E$; summing gives
+$2a\le 41(c_F+c_E)=41(\frac{1}{3}-2a)$, i.e.,
+$a\le\frac{41}{252}<\frac{1}{6}$ (\vt{II.2}). In characteristic~$3$, by
+contrast, $\F_3^3\oplus(\F_3^3)^*$ attains $\varepsilon=\frac{1}{6},
+\iota=0$ with $T_1=1,T_2=2$: $T_1+T_2=0$ yet $T_1\ne T_2$ (\vt{II.2}).
+\end{proof}
+
+\begin{lemma}[$\End(V)$ non-collapse via Paper~15, Theorem~A \vt{II.2}]\label{lem:endv-nc}
+For any characteristic-$2$ $(a,b)$ subspace realization $(U_p,W_h)$ of
+$\PG(2,3)$ ($d=a+b$), put $V_h:=W_h^\perp$ ($\dim a$) and
+$d_p:=\dim(\sum_{h\ni p}V_h)\in[2a,\min(4a,b)]$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For any two distinct concurrent lines $h_1,h_2\ni p$,
+  $V_{h_1}\cap V_{h_2}=\{0\}$ (verified on all $78$ pairs of $\F_{64}^7$
+  in~\vt{II.2}) and $\dim((B_{h_1}+B_{h_2})/A_p)=2a(b-a)$.
+\item For any triangle of lines $h_1,h_2,h_3$ (vertices
+  $p_{12},p_{13},p_{23}$) and any $q_1,q_2\in h_1\setminus\{p_{12},p_{13}\}$,
+  Paper~15, Theorem~A forces
+  $\sum_{p\in\{p_{12},p_{13},p_{23},q_1,q_2\}}(d_p-2a)\ge\frac{2528}{7583}a$.
+\item Whenever $d_p=2a$,
+  $\dim(\sum_{h\ni p}B_h/A_p)\ge 2a(b-2a)+3a^2=2ab-a^2$ (sharp on
+  $\F_3^3$:~$3$ exact).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~(1).} Picking $q_2\in h_2\setminus\{p\}$ gives
+$V_{h_2}\subseteq U_{q_2}^\perp$ while $V_{h_1}\cap U_{q_2}^\perp=\{0\}$
+(since $q_2\notin h_1$), so $V_{h_1}\cap V_{h_2}=\{0\}$, i.e.,
+$W_{h_1}+W_{h_2}=V$. If $X_1\in B_{h_1}$ and $X_2\in B_{h_2}$ satisfy
+$X_1+X_2\in A_p$, then $X_2(W_{h_1})=(X_1+X_2)(W_{h_1})\subseteq U_p$
+and $X_2(W_{h_2})=0$, so $X_2(V)\subseteq U_p$, hence
+$X_2\in\Hom(V/W_{h_2},U_p)=A_p\cap B_{h_2}$ and symmetrically
+$X_1\in A_p\cap B_{h_1}$. Thus
+$\overline{B}_{p,h_1}\cap\overline{B}_{p,h_2}=\{0\}$ and
+$\dim(\overline{B}_{p,h_1}+\overline{B}_{p,h_2})=2a(b-a)$.
+For~(2), all $13$ subspaces $V_h$ lie in
+$\widetilde{S}:=V_{h_1}+V_{h_2}+V_{h_3}+\sum_{p\in\{p_{12},p_{13},p_{23},q_1,q_2\}}S_p$
+(where $S_p:=\sum_{h\ni p}V_h$, noting that $S_{p_{12}}$ contains the
+$2a$-plane $V_{h_1}+V_{h_2}$, $S_{p_{13}}$ contains $V_{h_1}+V_{h_3}$,
+$S_{p_{23}}$ contains $V_{h_2}+V_{h_3}$, and each $S_{q_k}$ contains
+$V_{h_1}$ plus the unique line through $q_k$ and $p_{23}$ already in
+$S_{p_{23}}$), so
+$\dim\widetilde{S}\le 3a+\sum_{p\in\{p_{12},p_{13},p_{23},q_1,q_2\}}(d_p-2a)$;
+Paper~15, Theorem~A gives $\dim\widetilde{S}\ge\frac{25277}{7583}a$,
+and subtracting $3a$ yields $\frac{2528}{7583}a$ (\vt{II.2}).
+For~(3), if $d_p=2a$, then the four $a$-planes $V_h$ ($h\ni p$) are
+pairwise transverse inside the $2a$-plane~$S_p$, so
+$\sum_{h\ni p}\overline{B}_{p,h}$ decomposes into
+$\Hom(V/(U_p+S_p^\perp),S_p)$ (dim~$2a(b-2a)$) plus three pairwise
+transverse $a^2$-blocks in $\Hom(S_p^\perp/U_p,S_p)$ (dim~$3a^2$).
+\end{proof}
+
+\begin{theorem}[Elimination of five core characteristic-$2$ tensor products \vt{II.2}]\label{thm:5prod-kills}
+For every integer $m\ge 1$, arbitrary non-equivariant $\F_2$-linear
+middle layers $(M_p,N_h)$, and arbitrary $m_i\in[\frac{1}{3},\frac{2}{3}]$,
+none of the five characteristic-$2$ tensor-product models in
+Table~\ref{tab:5prod-kills} (tensored by~$\F_2^m$) can appear with
+positive weight $w_i>0$ in any coupled $3$-threshold realization of
+$(\star_3)$ at any real $s>0$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model ($\dim_{\K}$, $k=1$) & $(\varepsilon,\iota)$ & Span sum / $2\varepsilon-2\iota$ & Ceiling & Verdict\\
+\midrule
+$\mathfrak{sl}_7(\F_{64})^{\otimes 2}$ ($2{,}304$) & $(\frac{55}{192},\frac{13}{96})$ & $\ge\frac{12239}{7488}\approx 1.63448$ & $\frac{37}{24}\approx 1.54167$ & KILLED ($+0.0928$)\\
+$\End(\F_{64}^7)^{\otimes 2}$ ($2{,}401$) & $(\frac{680}{2401},\frac{320}{2401})$ & $\ge\frac{50688}{31213}\approx 1.62394$ & $\frac{3681}{2401}\approx 1.53311$ & KILLED ($+0.0908$)\\
+$\mathfrak{sl}_7(\F_{64})\otimes(\F_{64}^7\oplus(\F_{64}^7)^*)$ ($672$) & $(\frac{11}{42},\frac{2}{21})$ & $=\frac{499}{336}\approx 1.48512$ & $\frac{29}{21}\approx 1.38095$ & KILLED ($+0.1042$)\\
+$(\F_{64}^7\oplus(\F_{64}^7)^*)^{\otimes 2}$ ($196$) & $(\frac{11}{49},\frac{2}{49})$ & $=\frac{879}{637}\approx 1.37991$ & $\frac{57}{49}\approx 1.16327$ & KILLED ($+0.2166$)\\
+$\mathfrak{sl}_7(\F_{64})\otimes\bigwedge^2(\F_8^4)$ ($288$, $(+1,-1)$) & $(\frac{1}{2},\frac{23}{72})$ & $2\varepsilon-2\iota=\frac{13}{36}\approx 0.36111$ & $\frac{1}{3}\approx 0.33333$ & KILLED\\
+$\mathfrak{sl}_7(\F_{64})\otimes\bigwedge^2(\F_8^4)$ ($288$, $(+1,0)$) & $(\frac{19}{48},\frac{2}{9})$ & $2\varepsilon-2\iota=\frac{25}{72}\approx 0.34722$ & $\frac{1}{3}\approx 0.33333$ & KILLED\\
+\bottomrule
+\end{tabular}
+\caption{Complete elimination of five core characteristic-$2$ tensor products across all $13$ points and $13$ lines, all $m\ge 1$, and all non-equivariant $\F_2$-linear middle layers (\vt{II.2}).}
+\label{tab:5prod-kills}
+\end{table}
+
+\begin{proof}
+Constructing the $\PG(2,3)$ seed model on $\F_{64}^7$ (Paper~15,
+\texttt{prop:seed}), \vt{II.2} verifies that $\tau(1)$ on points paired
+with $\tau(2)$ on lines is an exact collineation of $\PG(2,3)$ partitioning
+the $13$ points into $7$ orbits and the $13$ lines into $7$ orbits. For
+the two tensor squares ($2{,}304$ and $2{,}401$), adapting a basis to
+the $3$-stratum flag $(S_0=A_p,S_1=D_p/A_p,S_2=V/D_p)$ and restricting
+each $C_h$ to $C_{\mathrm{in}}:=C_h\cap(S_0\oplus S_1)$ gives the
+exact lower bound
+\[
+  s_p \;\ge\; (2d_ad_d-d_a^2)
+    + 2\rk\Bigl(\sum_{h\ni p}B_h\otimes\pi_{S_2}(C_h)\Bigr)
+    + \rk\Bigl(\sum_{h\ni p}\bigl(\pi_{S_1}(B_h)\otimes\pi_{S_1}(C_{\mathrm{in}})
+      + \pi_{S_1}(C_{\mathrm{in}})\otimes\pi_{S_1}(B_h)\bigr)\Bigr)
+\]
+(and dually for $s_h'$). Evaluating over all $7$ point orbits and
+$7$ line orbits (via exact bitplane $\F_{64}$ Gaussian elimination)
+yields point sums $24{,}460$ and line sums $24{,}496$ for
+$\mathfrak{sl}_7(\F_{64})^{\otimes 2}$ ($1{,}907$ on $11/13$ points
+and $12/13$ lines, $1{,}797$ at $p_7$, $1{,}686$ at $p_4$, $1{,}612$ at
+$h_0$), and point sums $25{,}324$ and line sums $25{,}364$ for
+$\End(\F_{64}^7)^{\otimes 2}$ ($1{,}975$ on $11/13$ points and $12/13$
+lines, $1{,}857$ at $p_7$, $1{,}742$ at $p_4$, $1{,}664$ at $h_0$),
+both strictly violating~\eqref{eq:spanfloor}. Exact orbit-sum
+evaluations give $6{,}486+6{,}488$ for
+$\mathfrak{sl}_7(\F_{64})\otimes(\F_{64}^7\oplus(\F_{64}^7)^*)$ and
+exact $4$-block sums $1{,}756+1{,}760$ for
+$(\F_{64}^7\oplus(\F_{64}^7)^*)^{\otimes 2}$, both strictly
+violating~\eqref{eq:spanfloor}. Finally, for
+$\mathfrak{sl}_7(\F_{64})\otimes\bigwedge^2(\F_8^4)$, both score
+conventions $(+1,-1)$ and $(+1,0)$ strictly violate
+$2\varepsilon_i-2\overline{\iota}_i\le\frac{1}{3}$ (\vt{II.2}).
+\end{proof}
+
+\begin{remark}[Seven sanity-filter checks]\label{rem:sanity49}
+Table~\ref{tab:sanity49} confirms that~\eqref{eq:spanfloor} passes on
+all seven characteristic-$3$, exterior, and zero-pad benchmarks
+(\vt{II.2}), verifying zero spurious exclusions.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Sanity-check model & $\overline{s}_{\mathrm{pt}}+\overline{s}_{\mathrm{ln}}$ & $1+4\overline{\iota}$ & Status\\
+\midrule
+$\End(\F_3^3)$ ($\dim 9$) & $10/9$ & $13/9$ & PASS\\
+$\End(\F_3^3)^{\otimes 2},\,k=1$ ($\dim 81$) & $\le 2s_{3,2}/81$ & $133/81$ & PASS\\
+$\mathfrak{pgl}_3(\F_3)$ ($\dim 7$) & $10/7$ & $11/7$ & PASS\\
+$\mathfrak{pgl}_3(\F_3)^{\otimes 2},\,k=1$ ($\dim 49$) & $\le 2s'_{3,2}/49$ & $85/49$ & PASS\\
+$\F_3^3\oplus(\F_3^3)^*$ ($\dim 6$) & $1$ & $1$ & PASS (tight)\\
+$\bigwedge^2(\F_8^4)$ ($N=1$, $\dim 6$) & $2$ & $7/3$ & PASS\\
+Zero-pad $V_0$ & $0$ & $1$ & PASS\\
+\bottomrule
+\end{tabular}
+\caption{Seven sanity-filter checks verifying~\eqref{eq:spanfloor} across characteristic-$3$, exterior, and zero-pad models (\vt{II.2}).}
+\label{tab:sanity49}
+\end{table}
+
+
+% ==============================================================================
+\part{Binary-Wire Cone Separation, \texorpdfstring{$C_4$}{C4} Diagonal Dichotomy, and Garland Wire-Cone Rigidity}
+% ==============================================================================
+
+% ==============================================================================
+\section{Metric Trees, Real-Tree Collapse Under \texorpdfstring{$\neg E_2$}{not E2}, and Cone Separation}\label{sec:trees}
+% ==============================================================================
+
+We recall in self-contained form the binary-wire metric spaces
+$\cF_{\F_2}$, $\overline{\cF_{\F_2}}$, and $\cH_{\F_2}$ (Naik~2026,
+Papers~19, 24, and~48, Definition~3.1).
+
+\begin{definition}[Spaces $\cF_{\F_2}$, $\overline{\cF_{\F_2}}$, $\cH_{\F_2}$, and condition $E_r$]\label{def:wire-cones}
+On a finite site set~$V$, write $D\leftarrow(S_1,\dots,S_k)$ when a
+product of binary equality tensors of width vector
+$D\in\Z_{\ge 0}^{\binom{V}{2}}$ is realized over~$\F_2$ as an ordinary
+sum of $k\ge 1$ products of local $\F_2$-linear maps consuming supply
+vectors $S_j\in\Z_{\ge 0}^{\binom{V}{2}}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A semimetric $d\in\R_{\ge 0}^{\binom{V}{2}}$ belongs to
+  $\cF_{\F_2}$ (is \emph{scale-$1$ ordinarily admissible}) if every
+  identity $D\leftarrow(S_1,\dots,S_k)$ satisfies
+  $d\cdot D\le\log_2\sum_{j=1}^k 2^{d\cdot S_j}$. Every finite
+  $d\in\cF_{\F_2}$ carries a scale-$1$ tensor price $P$ satisfying
+  $P(\Delta_2^{\{x,y\}})=d(x,y)$ and intersecting submodularity
+  $P(\Delta_2^{A\cup B})+P(\Delta_2^{A\cap B})\le
+  P(\Delta_2^A)+P(\Delta_2^B)$ ($A\cap B\ne\varnothing$).
+\item The class $\overline{\cF_{\F_2}}$ consists of all complete metric
+  spaces obtained by iteratively adjoining metric midpoints to spaces in
+  $\cF_{\F_2}$ (quotienting zero distance and completing), retaining
+  scale-$1$ tensor prices, joint midpoint convexity
+  $d([x,y]_s,[z,w]_s)\le(1-s)d(x,z)+sd(y,w)$, the Bruhat--Tits
+  $\mathrm{CN}$ inequality
+  $d(z,[x,y]_s)^2\le(1-s)d(z,x)^2+sd(z,y)^2-s(1-s)d(x,y)^2$
+  (so $\overline{\cF_{\F_2}}\subseteq\CAT(0)$), and the shifted
+  two-wire inequality (Paper~48, Definition~3.1(ii)): for all $t,u>0$,
+  $S=t^2+u^2$, $|\delta|<S$, terminals $X_\pm,Y_\pm$, and centers
+  $z_\pm,w_\pm$,
+  \begin{equation}\label{eq:shifted-2w}
+    \begin{aligned}
+      t\,d(X_+,X_-)+u\,d(Y_+,Y_-) \;\le\; \max_{\sigma=\pm}\Bigl\{
+      &t\bigl[d(X_+,z_\sigma)+d(X_-,w_\sigma)\bigr]\\
+      &+ u\bigl[d(Y_\sigma,z_\sigma)+d(Y_{-\sigma},w_\sigma)\bigr]
+      + \sqrt{S+\sigma\delta}\,d(z_\sigma,w_\sigma)\Bigr\}.
+    \end{aligned}
+  \end{equation}
+\item The \emph{homogeneous wire-admissible cone} $\cH_{\F_2}$ consists
+  of all metric spaces whose finite subsets satisfy every homogeneous
+  $\F_2$-wire inequality derived from $\cF_{\F_2}$ without the scale-$1$
+  summation ceiling (in particular, $\cH_{\F_2}$ is closed under all
+  positive scalings $d\mapsto\alpha d$, $\alpha>0$, and passing to
+  tangent cones $T_zY$ of $Y\in\overline{\cF_{\F_2}}$). For $r\ge 1$,
+  let $E_r$ denote the assertion that every finite Euclidean point list
+  in $\R^r$ lies in~$\cH_{\F_2}$, and let $E_\infty:=\forall r\,E_r$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Scale-$1$ admissibility of weighted metric trees in $\cF_{\F_2}$ \vt{III.1}]\label{thm:trees-f2}
+Let $T=(V,E,w)$ be any finite connected tree on $m=|V|\ge 2$ vertices
+with edge weights $w_e>0$ obeying $\sum_{e\in E}w_e\le 1$. Then its tree
+metric $d_T$ belongs to~$\cF_{\F_2}$. Consequently, every finite metric
+tree and every complete $\R$-tree belongs (after scaling) to
+$\overline{\cF_{\F_2}}$ and unconditionally to~$\cH_{\F_2}$. By
+contrast, $\cF_{\F_2}$ is not closed under unscaled point-gluing: on
+the $3$-star $T_3$ with equal arm lengths~$c$, Strassen's $7$-term
+identity~\cite{Strassen} forbids $c>\frac{1}{6}\log_2 7\approx 0.4679$
+(in particular $c=\frac{1}{2}$ fails).
+\end{theorem}
+
+\begin{proof}
+By downward scaling (Paper~48, Theorem~3.2(3)), assume
+$\sum_{e\in E}w_e=1$.
+
+\emph{Step~1: Exact partition rank of $\Delta_D^{(m)}$ \cite{Naslund}.}
+Over~$\F_2$, $\Delta_D^{(m)}:=\sum_{x\in[D]}e_x^{\otimes m}$ satisfies
+$\pr(\Delta_D^{(m)})=D$ for all $m\ge 2,D\ge 1$, by induction on~$m$.
+For $m=2$, $\Delta_D^{(2)}=I_D$ has matrix rank~$D$. For $m\ge 3$,
+suppose $\Delta_D^{(m)}=\sum_{r=1}^k P_r\otimes Q_r$ with $k<D$,
+ordering each bipartition $A_r\sqcup B_r=[m]$ so $m\in B_r$. Put
+$S_1:=\{r:B_r=\{m\}\}$ ($s:=|S_1|\le k<D$), where $Q_r=v_r\in\F_2^D$.
+Then $W:=\{v_r:r\in S_1\}^\perp\subseteq\F_2^D$ has $\dim W\ge D-s$.
+Putting a basis of~$W$ into reduced row echelon form yields $\dim W$
+rows with disjoint pivot columns; their XOR $w\in W$ has a~$1$ in
+every pivot column, hence Hamming weight $\operatorname{wt}(w)\ge D-s$
+(\vt{III.1}). Contracting leg~$m$ against~$w$ annihilates all terms in
+$S_1$ and leaves $k-s$ terms over nontrivial bipartitions of $[m-1]$,
+yielding $\pr(\Delta_{\operatorname{wt}(w)}^{(m-1)})\le k-s<D-s\le
+\operatorname{wt}(w)$, contradicting induction.
+
+\emph{Step~2: Supply-tree cost.}
+Broadcasting $x\in\{0,1\}^M$ along $(T,w)$ achieves cost
+$M\sum_e w_e=M$. Conversely, in any $K$-branch $\F_2$-sum
+$\Delta_{2^M}^{(V)}=\sum_{j=1}^K A_j$ with widths $s_{j,e}$ on edge
+$e\in E$, deleting~$e$ yields a bipartition across which
+$\rk(A_j)\le 2^{s_{j,e}}$, so $\pr(A_j)\le\min_{e\in E}2^{s_{j,e}}$.
+By weighted AM--GM ($\sum_e w_e=1$) and subadditivity,
+\[
+  2^M \;=\; \pr\bigl(\Delta_{2^M}^{(V)}\bigr)
+  \;\le\; \sum_{j=1}^K\prod_{e\in E}\bigl(2^{s_{j,e}}\bigr)^{w_e}
+  \;=\; \sum_{j=1}^K 2^{w\cdot S_j},
+\]
+so $g_T(\Delta_2^{(V)})=1$. By LP duality (Paper~48, Definition~3.1(i)),
+there exists $d\in\cF_{\F_2}$ with $d(u,v)\le w_e$ on all $e=uv\in E$
+(hence $d\le d_T$) and $P(\Delta_2^{(V)})=1$.
+
+\emph{Step~3: Behrend $m$-cycle broadcast along $P_{xy}$-anchored DFS tours.}
+For any integer $\ell\ge 2$, let $N=(m\ell)^\ell$ and encode
+$\{0,\dots,\ell-1\}^\ell$ in base $m\ell$. By the pigeonhole principle,
+the largest Euclidean sphere class $\sum_{i=1}^\ell c_i^2=R$ gives a
+subset $S\subset[0,N)$ of size $|S|\ge\ell^\ell/(\ell^3+1)$
+($\log_2|S|=(1-o(1))\log_2 N$) with no nontrivial solution to
+$s_1+\dots+s_{m-1}=(m-1)s_m$~\cite{Behrend} (\vt{III.1} for $m=3,4,5$):
+base $m\ell$ prevents carries, and strict convexity gives
+$\sum_{r=1}^{m-1}\|v^{(r)}-v^{(m)}\|_2^2=0\implies v^{(1)}=\dots=v^{(m)}$.
+Along any Hamiltonian cycle $(v_1,\dots,v_m,v_1)$, carrying
+$x_k=i+(k-1)s\in[0,mN)$ ($0\le i<N,s\in S$) with local difference
+checks implements $\Delta_{2^M}^{(V)}$ ($M=\lfloor\log_2(N|S|)\rfloor$)
+at $b'=\lceil\log_2(mN)\rceil$ bits per cycle edge ($b'/M\to\frac{1}{2}$),
+so $1=P(\Delta_2^{(V)})\le\frac{1}{2}\sum_{k=1}^m d(v_k,v_{k+1})\le
+\frac{1}{2}\sum_{k=1}^m d_T(v_k,v_{k+1})$.
+
+Now fix any distinct $x,y\in V$, let $P_{xy}=(u_0=x,\dots,u_L=y)$ be
+the unique tree path, and let $S_j$ be the component of $u_j$ in
+$T\setminus E(P_{xy})$. Concatenate DFS pre-orders of
+$S_0,\dots,S_{L-1}$ (rooted at $u_0,\dots,u_{L-1}$), the off-path
+vertices of~$S_L$, and finally $u_L=y$ (\vt{III.1}). Every edge of
+each $S_j$ is traversed twice, and every edge of $P_{xy}$ once forward
+and once on the closing edge $(y,x)$, giving
+$\sum_{k=1}^m d_T(v_k,v_{k+1})=2\sum_e w_e=2$. Equality therefore
+holds in every term, forcing $d(x,y)=d_T(x,y)$ for all $x,y\in V$.
+The $3$-star sharpness $2^{6c}\le 7$ is checked in~\vt{III.1}.
+\end{proof}
+
+\begin{theorem}[Exact real-tree collapse under $\neg E_2$ and cone rigidity \vt{III.2}]\label{thm:neg-e2}
+The following equivalences and obstructions hold:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textup{(Real-tree collapse.)} Every $Y\in\overline{\cF_{\F_2}}$
+  is a complete $\R$-tree if and only if $E_2$ fails ($\neg E_2$).
+\item \textup{($\ell_2$-product non-closure.)} Closure of $\cH_{\F_2}$
+  under $\ell_2$-products $(d_A,d_B)\mapsto\sqrt{d_A^2+d_B^2}$ is
+  equivalent to~$E_\infty$. Moreover, even the $4$-point subset
+  $\{0,v,u_1,u_2\}\subset\mathrm{Tripod}_3\times_{\ell_2}[0,1]$ hits
+  exact $\mathrm{CN}$ equality
+  $d(v,u_1)^2+d(v,u_2)^2=2d(v,0)^2+\frac{1}{2}d(u_1,u_2)^2=4$
+  (\vt{III.2}), forcing a flat Euclidean sector and hence~$E_2$.
+\item \textup{(Universal girth-$g\ge 4$ Buneman defect and $\Omega(\log_2 M)$
+  cone distortion.)} For every graph~$G$ of girth $g\ge 4$, four
+  consecutive cycle vertices $(v_0,v_1,v_2,v_3)$ on the unit sphere of
+  the Berestovskii cone~\cite{Berestovskii} $\Cone(G,2\pi/g)$ satisfy
+  the strictly positive Buneman~\cite{Buneman} tree defect
+  \[
+    2s_2 - (s_1+s_3)
+    \;=\; 4\sin\!\left(\frac{2\pi}{g}\right)\!\left(1-\cos\frac{\pi}{g}\right)
+    \;>\; 0
+    \qquad\Bigl(s_r:=2\sin\frac{r\pi}{g}\Bigr),
+  \]
+  and for every even girth $g=2k\ge 4$, four rectangle vertices
+  $\{v_0,v_1,v_k,v_{k+1}\}$ hit exact $C_4$ equality
+  $2^2+2^2=8=8\sin^2(\frac{\pi}{2k})+8\cos^2(\frac{\pi}{2k})$
+  (\vt{III.2}, verified in $\Q(\sqrt{2}),\Q(\sqrt{3}),\Q(\sqrt{5})$ on
+  $K_{3,3}$, Petersen, Heawood, and the Tutte $8$-cage~\cite{Tutte}).
+  Consequently, under $\neg E_2$, embedding the unit sphere of
+  $\Cone(G_M,2\pi/g)$ (for high-girth $d$-regular expanders $G_M$) into
+  any $Y\in\overline{\cF_{\F_2}}$ incurs bi-Lipschitz distortion
+  $\Omega(\log_2 M)\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(1).} If every $Y\in\overline{\cF_{\F_2}}$ is an $\R$-tree,
+then $\R^2\not\subset\cH_{\F_2}$. Conversely, suppose
+$Y\in\overline{\cF_{\F_2}}$ is not an $\R$-tree, so some triple
+$x_1,x_2,x_3\in Y$ fails to form a tripod. Set Gromov-product radii
+$r_i:=\frac{1}{2}(d(x_i,x_j)+d(x_i,x_k)-d(x_j,x_k))\ge 0$; every pair
+of closed balls $\overline{B}(x_i,r_i)$ meets at a point
+$w_{ij}\in[x_i,x_j]$, yet $\bigcap_{i=1}^3\overline{B}(x_i,r_i)=\varnothing$.
+By completeness and the Bruhat--Tits $\mathrm{CN}$ inequality,
+$F(z):=\max_{i\in\{1,2,3\}}(d(z,x_i)^2-r_i^2)$ attains a unique positive
+minimum $F(z^*)>0$ at $z^*\in Y$. All three indices are active at
+$z^*$ (moving toward $w_{ij}$ strictly decreases both $i$ and~$j$ by
+$\mathrm{CN}$). In the complete $\CAT(0)$ tangent cone $T_{z^*}Y$
+(which lies in~$\cH_{\F_2}$), the directions $U_i=\log_{z^*}x_i$ admit
+pairwise positive inner-product witnesses $\log_{z^*}w_{ij}$ but no
+common positive witness. By convexity, some full-support probability
+vector $p=(p_1,p_2,p_3)>0$ satisfies
+$f(p):=\sup_{\|V\|\le 1}\sum_{i=1}^3 p_i K(U_i,V)=0$ (where
+$K(U,V)=\frac{1}{2}(\|U\|^2+\|V\|^2-d(U,V)^2)$). Sliding from $p$ to
+$\partial\Delta_2$ (where $f>0$), taking a limiting cone preserving
+$\cH_{\F_2}$, and passing to the tangent cone at a maximizing unit
+direction~$e$ with $\sum p_i K(U_i,e)=0$ splits off an orthogonal line
+$\R\times Y'$ preserving proper witnesses and full-support centering;
+since $\{q\in\Delta_2:\sum q_i a_i=0\}$ has dimension~$\ge 1$,
+repeating once inside $Y'$ yields an isometric copy of $\R^2$
+in~$\cH_{\F_2}$, proving~$E_2$.
+
+\emph{Part~(2).} By Theorem~\ref{thm:trees-f2}, $\R\in\cH_{\F_2}$
+unconditionally, so $\ell_2$-product closure yields $\R^r\in\cH_{\F_2}$
+for all $r\ge 1$. Flat-sector rigidity of $\{0,v,u_1,u_2\}$ follows
+from exact $\mathrm{CN}$ equality (\vt{III.2}).
+
+\emph{Part~(3).} The trigonometric identity holds identically (with
+$P_3=2s_2>s_1+s_3=P_2$ and $P_3>2s_1=P_1$ for all $g\ge 4$), and
+rectangle equality holds identically for $g=2k$. Under $\neg E_2$,
+Part~(1), Theorem~\ref{thm:rtree-gap}(1) below
+($\gamma_{\R\text{-tree}}(G_M)\le 2\gamma_{\R}(G_M)$), and Paper~48,
+Theorem~3.4(3) ($\gamma_{\Cone}(G_M)=\Theta((\log_2 M)^2)$) force
+distortion $D\ge\sqrt{\gamma_{\Cone}(G_M)/(2\gamma_{\R}(G_M))}
+=\Omega(\log_2 M)$.
+\end{proof}
+
+\begin{theorem}[Obstruction status of $\Cone(G,2\pi/g)$ under $E_2$ \vt{III.2}]\label{thm:under-e2}
+Assume $E_2$. None of the following low-complexity $\CAT(0)$ or
+two-wire inequalities exclude $\Cone(G,2\pi/g)$ from~$\cH_{\F_2}$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textup{($3$-Helly holds identically.)} Every Euclidean cone
+  $\Cone(G,2\pi/g)$ is a contractible $2$-dimensional $\CAT(0)$ space
+  \cite{BridsonHaefliger}, so every finite family of closed balls has
+  Helly number at most~$3$ (hence cones cannot force~$E_3$).
+\item \textup{(Exact star-product isometry.)} For every $m\ge 3$, the
+  $2m$ unit-sphere vertices of $\Cone(K_{m,m},\pi/2)$ ($d^2=2$ across
+  bipartition, $d^2=4$ within each shore) are isometric to
+  $\mathrm{Star}_m\times_{\ell_2}\mathrm{Star}_m$ (\vt{III.2} for
+  $m=3,4$).
+\item \textup{(Exact saturation of~\eqref{eq:shifted-2w}.)} Expanding
+  \eqref{eq:shifted-2w} at tiny centers
+  $z_\sigma=\eta u_\sigma,w_\sigma=\eta v_\sigma$ ($\eta\downarrow 0$)
+  around the apex of $\Cone(G,2\pi/g)$ for antipodal unit terminals
+  $(X_+,X_-),(Y_+,Y_-)$ produces a violation iff
+  $A_+^2+A_-^2>2(t^2+u^2)$, where
+  $A_\sigma:=[t(K(X_+,u_\sigma)+K(X_-,v_\sigma))
+  +u(K(Y_\sigma,u_\sigma)+K(Y_{-\sigma},v_\sigma))]/d_1(u_\sigma,v_\sigma)$.
+  Across $K_{3,3}$, Petersen, Heawood, Tutte $8$-cage, the $3$-book,
+  and~$\mathbb{H}^2$, exact tangent search achieves saturation
+  $\max\frac{A_+^2+A_-^2}{2(t^2+u^2)}=1$ with $0$ violations (\vt{III.2}).
+  (By contrast, relaxing~\eqref{eq:shifted-2w} via the Berg--Nikolaev
+  quadrilateral inner product hits $5>4$ on the admissible $3$-star
+  tree, whereas exact~\eqref{eq:shifted-2w} obeys $4\le 4$; \vt{III.2}.)
+\end{enumerate}
+\end{theorem}
+
+
+% ==============================================================================
+\section{Exact \texorpdfstring{$C_4$}{C4} Simultaneous-Diagonal Dichotomy and \texorpdfstring{$C_4((2,2),(2,2))$}{C4((2,2),(2,2))}}\label{sec:c4diag}
+% ==============================================================================
+
+On $C_4=(00-01-11-10-00)$ with uniform side price $l_e=c>0$, let
+$g_{C_4,c}(e_{00,11}+e_{01,10})$ denote the regularized demand cost of
+one equality bit on each diagonal (Paper~48, Theorem~3.2(5)), and put
+$c_{\mathrm{diag}}^*:=\lim_{c\downarrow 0}g_{C_4,c}(e_{00,11}+e_{01,10})/c$.
+
+\begin{theorem}[Exact zero-gap $C_4$ dichotomy and all-$c$ phase diagram \vt{III.3}]\label{thm:c4-dich}
+The following dichotomy governs the homogeneous diagonal limit and
+regularized cost on~$C_4$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textup{(Stabilization on $(0,\frac{1}{2}]$ and zero-gap dichotomy.)}
+  For every $0<c\le\frac{1}{2}$,
+  $g_{C_4,c}(e_{00,11}+e_{01,10})/c=c_{\mathrm{diag}}^*$, and
+  \[
+    c_{\mathrm{diag}}^* \;=\;
+    \begin{cases}
+      2\sqrt{2} & \text{if } E_2 \text{ holds (equivalently, the Euclidean square lies in }\cH_{\F_2}\text{)},\\
+      2 & \text{if } E_2 \text{ fails ($\neg E_2$)}.
+    \end{cases}
+  \]
+\item \textup{(Complete all-$c$ phase diagram.)} Under $\neg E_2$,
+  $g_{C_4,c}(e_{00,11}+e_{01,10})=\min(2,2c)$ holds identically for all
+  $c>0$. Under~$E_2$, $g_{C_4,c}=2\sqrt{2}\,c$ on $(0,\frac{1}{2}]$ and
+  $g_{C_4,c}=2$ on $[1,\infty)$. Unconditionally (whether $E_2$ holds or
+  fails), for every $c\in(\frac{1}{2},1)$,
+  \[
+    \max\bigl(\mathbf{1}_{E_2}\sqrt{2},\,2c\bigr)
+    \;\le\; g_{C_4,c}(e_{00,11}+e_{01,10})
+    \;<\; \min\bigl(2,\,2\sqrt{2}\,c\bigr);
+  \]
+  in particular, $g_{C_4,1/\sqrt{2}}(e_{00,11}+e_{01,10})<2$ strictly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Stabilization on $(0,\frac{1}{2}]$.} By LP duality,
+$g_{C_4,c}(e_{00,11}+e_{01,10})=\max\{d(00,11)+d(01,10):d\in\cF_{\F_2},\,
+d_{\mathrm{side}}\le c\}$. Every such~$d$ satisfies
+$\tilde{d}:=d/c\in\cH_{\F_2}(C_4)$ with $\tilde{d}_{\mathrm{side}}\le 1$.
+Conversely, given any $\tilde{d}\in\cH_{\F_2}(C_4)$ with
+$\tilde{d}_{\mathrm{side}}\le 1$, raise any $k$-branch identity on
+$C_4$ to the $n$-th tensor power, group by branch-count type, and
+broadcast the selector word around $C_4$ via Behrend's $4$-cycle
+broadcast (Theorem~\ref{thm:trees-f2}, Step~3 at $m=4$): the total
+wire charge per selector bit is
+$\frac{1}{2}(\tilde{d}_{01}+\tilde{d}_{12}+\tilde{d}_{23}+\tilde{d}_{30})\le 2$,
+so $c\,\tilde{d}\in\cF_{\F_2}$ for every $0<c\le\frac{1}{2}$.
+
+\emph{Value of $c_{\mathrm{diag}}^*$.} By the short-diagonal
+inequality $h_1^2+h_2^2\le 4$ (Paper~48, Theorem~3.2(2)),
+$h_1+h_2\le 2\sqrt{2}$ always, with equality under~$E_2$ on the unit
+square. Under~$\neg E_2$, Theorem~\ref{thm:neg-e2}(1) forces every
+$Y\in\overline{\cF_{\F_2}}$ to be an $\R$-tree, so Buneman's $4$-point
+inequality gives $d(00,11)+d(01,10)\le\max(d_{01}+d_{23},d_{03}+d_{12})
+\le 2c$ (\vt{III.3}), matching the scaled single cut $\min(1,c)d_1$.
+(Section~\vt{III.3} also records the exact $r=2$ $3$-ball Helly gap
+$49>48$ on the square at $r=\frac{7}{10}$.)
+
+\emph{Strict sub-optimality on $(\frac{1}{2},1)$ (submodular box tiling).}
+Suppose $d\in\cF_{\F_2}$ achieves $d_{\mathrm{side}}\le c$ and
+$d(00,11)+d(01,10)=2\sqrt{2}\,c$ for some $c\in(\frac{1}{2},\frac{1}{\sqrt{2}}]$
+(including $g_{C_4,1/\sqrt{2}}=2$). By short-diagonal equality and
+Cauchy--Schwarz, all sides equal~$c$ and both diagonals equal
+$\sqrt{2}\,c$, so the completion $\overline{d}\in\overline{\cF_{\F_2}}$
+contains an isometric filled square $[0,c]^2$ equipped with its
+scale-$1$ tensor price~$P$. Set $F(A):=P(\Delta_2^A)\in[0,1]$, which
+obeys $F(\{x,y\})=d(x,y)$, intersecting submodularity, and geodesic
+joint convexity. For any $n\ge 2$, tile $[0,c]\times[0,c/n]$ by $n$
+adjacent $1/n$-contractions
+$B_j:=[\frac{jc}{n},\frac{(j+1)c}{n}]\times[0,\frac{c}{n}]$ of
+$[0,c]^2$ (each satisfying $F(B_j)\le\frac{1}{n}F([0,c]^2)$ and
+consecutive intersections $F(B_{j-1}\cap B_j)=\frac{c}{n}$). Iterating
+intersecting submodularity $n-1$ times gives
+\[
+  1 \;\ge\; F\bigl([0,c]^2\bigr)
+  \;\ge\; \sum_{j=0}^{n-1} F(B_j)
+  \;\ge\; F\!\left(\bigcup_{j=0}^{n-1}B_j\right)
+    + \sum_{j=1}^{n-1} F(B_{j-1}\cap B_j)
+  \;\ge\; c + (n-1)\frac{c}{n}
+  \;=\; \left(2-\frac{1}{n}\right)c.
+\]
+Letting $n\to\infty$ forces $c\le\frac{1}{2}$ (already $n=4$ refutes
+$c=\frac{1}{\sqrt{2}}$ via $98>64$ in~\vt{III.3}). Compactness of the
+dual body therefore forces $g_{C_4,c}<\min(2,2\sqrt{2}\,c)$ for all
+$c\in(\frac{1}{2},1)$.
+\end{proof}
+
+\begin{theorem}[$C_4((2,2),(2,2))$ exact impossibility and ordinary $\F_2$ extraction \vt{III.3}]\label{thm:c4-2222}
+Consider the simultaneous two-diagonal demand
+$I_2^{(12)}\otimes I_2^{(XZ)}$ on $C_4$ supplied by $1$-bit wires on
+each of the four sides.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item No exact $k=1$ realization exists over~$\F_2$ (exhaustively
+  certified across all $136\times 136=18{,}496$ unordered matrix pairs
+  $(A_1,A_2)$ in~\vt{III.3}), and no Laurent border-rank realization of
+  any order exists over any field with $\operatorname{char}\F\ne 2$.
+\item Over $\F_2[t]$, the order-$1$ witness $A_1=(I_2,E_{01})$,
+  $A_2=(I_2,E_{10})$, $W_X(t)=(I_2,I_2+tE_{10})$,
+  $W_Z(t)=(E_{01}+E_{10}+tE_{00},\,E_{01}+E_{10})$ contracts to
+  $T(t)=t(I_2\otimes I_2)+t^2(E_{10}\otimes E_{10})$. Extracting
+  $[t^n](T(t)^{\otimes n})$ yields an explicit $(n+1)$-term
+  \emph{ordinary $\F_2$} wire sum (zero field extension):
+  \[
+    \bigl(I_2^{(12)}\otimes I_2^{(XZ)}\bigr)^{\otimes n}
+    \;=\; \sum_{i=0}^{n}\cC_{C_4}\!\Bigl(A_1^{\otimes n},A_2^{\otimes n};\;
+      [t^i]\bigl(W_X(t)^{\otimes n}\bigr),\;
+      [t^{n-i}]\bigl(W_Z(t)^{\otimes n}\bigr)\Bigr),
+  \]
+  certified entry-by-entry at $n=1$ ($2$ terms, $16$ entries) and $n=2$
+  ($3$ terms, $256$ entries) in~\vt{III.3}.
+\item Each branch uses balanced widths $(n,n,n,n)$, so the asymptotic
+  uniform-price cost equals $4c=\lim_{n\to\infty}\frac{1}{n}\log_2((n+1)2^{4cn})$.
+  This is optimal in the $\ell_\infty$ edge-width norm ($1$ bit/side
+  versus $2$ bits/side for unbalanced routing $(2,0,2,0)$) yet strictly
+  above both $2\sqrt{2}\,c$ and~$2c$, and therefore does not sharpen
+  $c_{\mathrm{diag}}^*\in\{2,2\sqrt{2}\}$.
+\end{enumerate}
+\end{theorem}
+
+
+% ==============================================================================
+\section{Real-Tree Gap Identity, Garland Contraction, and Comparison Dichotomy}\label{sec:garland}
+% ==============================================================================
+
+For a finite connected $d$-regular graph $G=(V,E)$ on $N$ vertices and
+a class~$\cC$ of complete $\CAT(0)$ spaces, write
+$E_G(g):=\frac{1}{dN}\sum_{u\in V}\sum_{w\sim u}d_Y(g(u),g(w))^2$,
+$v_Y(g):=\frac{1}{N}\sum_{u\in V}d_Y(g(u),\barop(g))^2$,
+$V_Y(g):=\frac{1}{N^2}\sum_{u,w\in V}d_Y(g(u),g(w))^2$, and define
+\[
+  \lambda_1^{\cC}(G) \;:=\; \inf_{Y\in\cC}\inf_{\text{nonconst }g:V\to Y}
+    \frac{E_G(g)}{2\,v_Y(g)},
+  \qquad
+  \gamma_{\cC}(G) \;:=\; \sup_{Y\in\cC}\sup_{\text{nonconst }g:V\to Y}
+    \frac{V_Y(g)}{E_G(g)}.
+\]
+On $\ell_2$ (and~$\R$), $V_{\ell_2}=2v_{\ell_2}$, so
+$\gamma_{\R}(G)=1/\lambda_1^{\ell_2}(G)$.
+
+\begin{theorem}[Exact $\R$-tree spectral-gap identity via the Planar Polygon Lemma \vt{III.4}]\label{thm:rtree-gap}
+The following exact identity and corollary hold:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For every finite connected regular graph~$G$ and every complete
+  $\R$-tree~$T$,
+  \[
+    \lambda_1^{\R\text{-tree}}(G) \;=\; \lambda_1^{\ell_2}(G)
+    \qquad\text{and}\qquad
+    \gamma_{\R\text{-tree}}(G) \;\le\; \frac{2}{\lambda_1^{\ell_2}(G)}
+      \;=\; 2\,\gamma_{\R}(G).
+  \]
+\item Consequently, if $E_2$ fails ($\neg E_2$), then every classical
+  degree-$4$ expander family $G_n$ of power-of-two orders $2^n$
+  ($\gamma_{\R}(G_n)\le C<\infty$) satisfies
+  $\sup_n\gamma_{\overline{\cF_{\F_2}}}(G_n)\le 2C<\infty$---supplying
+  a uniform finite comparison constant $\Gamma<\infty$ on
+  $\overline{\cF_{\F_2}}$ (and thereby activating the conditional
+  superlinear full-$B_2$ comparison bridge of Naik~2026, Paper~25's
+  entropy-comparison dichotomy theorem).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $g:V\to T$ be nonconstant, let $T_0:=\conv(g(V))$, and let
+$b:=\barop(g)\in T_0$. Let $C_1,\dots,C_k$ be the branches of
+$T_0\setminus\{b\}$, and set
+$M_\alpha:=\frac{1}{N}\sum_{u\in g^{-1}(C_\alpha)}d_T(g(u),b)>0$ and
+$S:=\sum_{\alpha=1}^k M_\alpha$. Perturbing~$b$ by $\varepsilon\downarrow 0$
+into $C_\alpha$ changes $\frac{1}{N}\sum_u d_T(g(u),\cdot)^2$ at rate
+$2(\sum_{\beta\ne\alpha}M_\beta-M_\alpha)\ge 0$, forcing the polygon
+inequality $M_\alpha\le S/2$ for all~$\alpha$ (hence $k\ge 2$).
+If $k=2$, set $v_1=(1,0),v_2=(-1,0)\in S^1$. If $k\ge 3$, order
+$M_1\ge\dots\ge M_k>0$, set $A:=M_1$, choose $r\in\{2,\dots,k-1\}$
+maximal with $B:=\sum_{j=2}^r M_j\le S/2$, and set
+$C:=\sum_{j=r+1}^k M_j$. Then $A\le S/2$, $B\le S/2$, and $C\le S/2$
+(either $r=k-1$ so $C=M_k\le M_1\le S/2$, or $B+M_{r+1}>S/2$ and
+$M_{r+1}\le A$, giving $A+B>S/2$ and $C<S/2$). Thus $(A,B,C)$ satisfy
+all three triangle inequalities (\vt{III.4}, verified over $200$
+deterministic trials), so unit vectors $v_A,v_B,v_C\in S^1\subset\R^2$
+satisfy $Av_A+Bv_B+Cv_C=0$. Assigning each branch its block's unit
+vector and defining $\Psi(u):=d_T(g(u),b)\,v_{\alpha(u)}$ ($\Psi(u)=0$
+if $g(u)=b$) preserves zero mean and exact variance $v_T(g)$, and is
+$1$-Lipschitz ($\|\Psi(u)-\Psi(w)\|_2=|r_u-r_w|\le d_T(g(u),g(w))$
+within one branch, and $\le r_u+r_w=d_T(g(u),g(w))$ across distinct
+branches; \vt{III.4}). Hence
+$E_G(g)\ge E_G(\Psi)\ge 2\lambda_1^{\ell_2}(G)v_T(g)$, matching
+$\R\subset\R\text{-trees}$, and
+$V_T(g)\le 4v_T(g)\le 2\gamma_{\R}(G)E_G(g)$. Part~(2) follows
+immediately from Theorem~\ref{thm:neg-e2}(1).
+\end{proof}
+
+\begin{theorem}[Universal $\CAT(0)$ Garland--barycenter contraction \vt{III.5}]\label{thm:garland}
+The following local-to-global bounds and obstructions hold:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textup{(Universal Garland contraction~\cite{Garland}.)} Let $X$
+  be any finite connected regular $2$-dimensional simplicial complex
+  whose $1$-skeleton $X^{(1)}$ is $D$-regular, every edge lies in~$r$
+  triangles, and every vertex link $L(v)$ is isomorphic to an
+  $r$-regular graph~$L$ on $D$ vertices. Let $\cC\subseteq\CAT(0)$ be
+  any subclass of complete $\CAT(0)$ spaces. If
+  $\lambda_1^{\cC}(L)>\frac{1}{2}$, set
+  $\rho:=\frac{1}{2\lambda_1^{\cC}(L)}\in(0,1)$. Then for every
+  $Y\in\cC$, independently of $|V(X)|$,
+  \[
+    \gamma_Y\bigl(X^{(1)}\bigr)
+    \;\le\; \frac{1}{(1-\sqrt{\rho})^2}
+    \;=\; \frac{2\lambda_1^{\cC}(L)}{\bigl(\sqrt{2\lambda_1^{\cC}(L)}-1\bigr)^2}
+    \;<\; \infty.
+  \]
+\item \textup{(Exact $\PG(2,q)$ zero-gap wall.)} For every
+  vertex-transitive $r$-regular graph~$L$ of girth $g\ge 6$, placing
+  $g(u)=(1,u)$ in $\Cone(L,2\pi/g)$ centers $\barop(g)=0$ and yields
+  $\lambda_1^{\CAT(0)}(L)\le 2\sin^2(\pi/g)\le\frac{1}{2}$. In
+  particular, for every projective-plane incidence graph $\PG(2,q)$
+  ($q\ge 2$, $2(q^2+q+1)$ vertices, $(q+1)$-regular, girth~$6$,
+  $BB^\top=qI+J$; verified at $q=2,3,4$ in~\vt{III.5}),
+  \begin{align*}
+    \lambda_1^{\ell_2}\bigl(\PG(2,q)\bigr)
+    &= \lambda_1^{\R\text{-tree}}\bigl(\PG(2,q)\bigr)
+    = 1-\frac{\sqrt{q}}{q+1} > \frac{1}{2},\\
+    \lambda_1^{\CAT(0)}\bigl(\PG(2,q)\bigr)
+    &\le \lambda_1^{\Cone}\bigl(\PG(2,q)\bigr) = \frac{1}{2}.
+  \end{align*}
+\item \textup{(Positive-gap links and finiteness rigidity.)} Across all
+  complete $\CAT(0)$ spaces (using only $C_{\mathrm{diag}}=1$ and
+  $2v_Y\le V_Y$),
+  \begin{align*}
+    \lambda_1^{\CAT(0)}(K_m) &\ge \frac{m}{m-1}, &
+    \lambda_1^{\CAT(0)}(K_{m,m}) &\ge \frac{2}{3},\\
+    \lambda_1^{\CAT(0)}(K_m\square K_m) &\ge \frac{m}{2(m-1)}, &
+    \lambda_1^{\CAT(0)}(K_{m,m}\setminus M) &\ge \frac{2m}{3m+6}\quad(m\ge 7),
+  \end{align*}
+  and $\gamma_{\CAT(0)}(K_q^{\square r})\le\frac{q-1}{q}r$ for all
+  $q\ge 2,r\ge 1$ (\vt{III.4}). Yet no infinite $\CAT(0)$ $2$-complex
+  can have $\lambda_1^{\CAT(0)}(L)>\frac{1}{2}$ (its fundamental group
+  would act freely on its complete $\CAT(0)$ universal cover,
+  contradicting fixed-point contraction in~(1)), and the natural
+  complexes $K_{m+1}$, $K_{m,m,m}$, $K_4\times K_4$, and
+  $\mathrm{Crown}_3(m)$ ($m=4,5,7$) are all finite and simply connected
+  ($\pi_1=1$, verified by exact triangle-killing in~\vt{III.5}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), given $f:V(X)\to Y$, put $b(v):=\barop_{u\sim v}f(u)$,
+$m_0(v):=[f(v),b(v)]_{1/2}$, and
+$q_0(f):=\frac{1}{D|V|}\sum_{v\in V}\sum_{u\sim v}d(b(v),f(u))^2$.
+Applying the link gap at every vertex~$v$ and summing counts each
+undirected edge $\{u,w\}$ exactly $r$ times, yielding
+$\frac{D|V|}{2}E_X(f)\ge\lambda_1^{\cC}(L)D|V|q_0(f)$, i.e.\
+$q_0(f)\le\rho E_X(f)$. By joint midpoint convexity,
+$E_X(m_0)\le q_0(f)\le\rho E_X(f)$; by the $\CAT(0)$ variance
+inequality, $\|m_0-f\|_2=\frac{1}{2}\|b-f\|_2\le\frac{1}{2}\sqrt{E_X(f)}$.
+Iterating $y^{(t+1)}=m_0(y^{(t)})$ gives $E_X(y^{(t)})\le\rho^tE_X(f)\to 0$
+and $\|y^{(t+1)}-y^{(t)}\|_2\le\frac{1}{2}\rho^{t/2}\sqrt{E_X(f)}$, so
+$y^{(t)}$ is Cauchy in $L^2(V,Y)$ and converges to a constant $z^*\in Y$
+with $\|f-z^*\|_2\le\frac{1}{2(1-\sqrt{\rho})}\sqrt{E_X(f)}$, whence
+$V_Y(f)\le 4\|f-z^*\|_2^2\le(1-\sqrt{\rho})^{-2}E_X(f)$ (one-step
+contraction verified on both $\Q^2$ and non-Euclidean $4$-star trees
+in~\vt{III.5}). Parts~(2) and~(3) follow directly from the exact cone
+spectra and triangle-killing certificates in~\vt{III.5}.
+\end{proof}
+
+\begin{theorem}[Universal $\log_2 M$ bootstrap dichotomy and comparison criteria \vt{III.5}]\label{thm:bootstrap}
+Let $\cC$ be any class of complete $\CAT(0)$ spaces.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textup{(Cartesian-square/replacement bootstrap.)} For any
+  $D$-regular graph~$G$, taking $G\square G$ ($\gamma_Y\le 2\gamma_Y(G)$),
+  passing to its lazy walk~$L$ ($\gamma_Y\le 4\gamma_Y(G)$), powering to
+  $L^s$ ($\gamma_Y(L^s)\le 16+\frac{8}{s}\gamma_Y(G)$ via the $\CAT(0)$
+  powering inequality of Naik~2026, Paper~19), padding with self-loops
+  to degree $M\in[(4D)^s,(4D)^{s+1})$, and forming the replacement
+  product with a fixed $d_0$-regular graph~$H$ on $M$ vertices
+  ($D:=2d_0$) yields
+  \[
+    \gamma_Y(G_{k+1}) \;\le\; (1536D+6)\gamma_Y(H)
+      + \frac{768D\,\gamma_Y(H)}{s}\,\gamma_Y(G_k)
+    \qquad\Bigl(s=\Bigl\lfloor\frac{\log_2 M}{\log_2(4D)}\Bigr\rfloor\Bigr).
+  \]
+  Hence any bounded-degree family $H_m$ ($|V(H_m)|=M_m\to\infty$) with
+  $\gamma_{\cC}(H_m)=o(\log_2 M_m)$ yields a uniform finite $\Gamma<\infty$
+  and (by cycle degree-reduction and power-of-two padding, Paper~19) a
+  connected degree-$4$ power-of-two comparison family. (By contrast,
+  $K_q^{\square r}$ alone fails to bootstrap: matching $q^r=(2D)^s$
+  with $rq\le D$ forces $r>s$, cancelling the $1/s$ gain; \vt{III.4}.)
+\item \textup{(Sharp threshold.)} Using the $\CAT(0)$ walk-powering
+  framework of Paper~19 (which invokes only barycenters and
+  $\mathrm{CN}$), the threshold sharpens to $\frac{\log_2 M}{2\log_2 d_0}$:
+  either $\cC$ admits a degree-$4$ power-of-two comparison family with
+  $\Gamma<\infty$, or every $d_0$-regular sequence $H_m$ of order
+  $M_m\to\infty$ satisfies
+  $\gamma_{\cC}(H_m)\ge\frac{\log_2 M_m}{2\log_2 d_0+o(1)}$.
+\item \textup{(Three exact finite-comparison criteria on
+  $\overline{\cF_{\F_2}}$.)} Because $\overline{\cF_{\F_2}}\subseteq\CAT(0)$,
+  any Hadamard expander~\cite{EskenazisMendelNaor,MendelNaor} would
+  immediately force $\Gamma<\infty$ on $\overline{\cF_{\F_2}}$. Absent
+  Hadamard expanders, proving $\Gamma<\infty$ on
+  $\overline{\cF_{\F_2}}$ reduces to any one of three concrete
+  $\F_2$-wire criteria:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{Refuting $E_2$ ($c_{\mathrm{diag}}^*=2$):} collapses
+    $\overline{\cF_{\F_2}}$ to $\R$-trees (Theorem~\ref{thm:neg-e2}(1))
+    and gives $\Gamma\le 2\gamma_{\R}(G_n)<\infty$
+    (Theorem~\ref{thm:rtree-gap}).
+  \item \emph{Finite-site $\PG(2,q)$ link separation:} proving
+    $\lambda_1^{\overline{\cF_{\F_2}}}(\PG(2,q))>\frac{1}{2}$ for even
+    one fixed prime power $q\ge 2$ (e.g.\ the $14$-site Heawood graph
+    $\PG(2,2)$) gives uniform $\Gamma_q<\infty$ on infinite towers of
+    finite $\widetilde{A}_2(\F_q)$ building
+    quotients~\cite{CartwrightSteger,LubotzkySamuelsVishne} by
+    Theorem~\ref{thm:garland}(1).
+  \item \emph{Any sublogarithmic breach:} proving
+    $\gamma_{\overline{\cF_{\F_2}}}(H_m)<\frac{\log_2 M_m}{2\log_2 d_0+\epsilon}$
+    on any single bounded-degree family $H_m$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+
+% ==============================================================================
+\section{Open Frontier}\label{sec:open}
+% ==============================================================================
+
+\begin{problem}[Further $Q_3$ bounds on $T_8$ ($26/36$, $K=2$)]\label{prob:t8}
+Theorem~\ref{thm:t8-89} breaks $G_{14}$ down to $d_{\max}\le 89$.
+Determine whether deeper multi-edge or $4$-cycle Farkas duals on $Q_3$
+lower $d_{\max}\le 85$, tighten $d_{\min}\le 24$ or $\sum d_i\le 468$,
+or refute $T_8$ ($T=0$) unconditionally.
+\end{problem}
+
+\begin{problem}[Five-site fold tensor toward $\frac{4}{9}$]\label{prob:5site}
+Theorem~\ref{thm:5site-430} establishes $\liminf_{m\to\infty} d/n\ge 0.430$
+strictly past $\frac{3}{7}$. Push the asymptotic floor past $0.432$
+toward $\frac{4}{9}$, and close $d\in[3521,3527]$ at $m=13$ ($n=8{,}192$).
+\end{problem}
+
+\begin{problem}[Surjective $\GL_7(\F_2)$ closure and $Q_{a,6}$ without $m^{2k}=1$]\label{prob:gamma7}
+With all $r\le 6$, all reducible $r\in\{7,\dots,11\}$, and all
+$Q_{a,6}+\langle m^{2k}\rangle$ ($k=1,\dots,13$, including $m^{12}$)
+eliminated (Theorems~\ref{thm:jh}--\ref{thm:qa6-all}), eliminate
+surjective $\rho(\Gamma)=\GL_7(\F_2)$ with $M_d,M_e,M_f\in C_1\cup C_2$
+($\ord=42$, $z_0=m^2$ semisimple of order~$21$) and determine whether
+$P=\langle\langle a^3,f^3,(ab)^3\rangle\rangle$ has order~$8$ in all
+of~$Q_{a,6}$.
+\end{problem}
+
+\begin{problem}[Universal characteristic-$2$ $(\star_3)$ separation]\label{prob:3t}
+Theorems~\ref{thm:char2-16} and~\ref{thm:5prod-kills} eliminate
+$(\frac{1}{6},0)$ universally in characteristic~$2$ (forcing
+$\varepsilon_i\le\frac{41}{252}$) and kill all five pairwise products
+of the core $\F_{64}^7$ blocks at $k=1$. Sharpen the $\iota_i=0$ bound
+below $\frac{1}{7}$, test $N\ge 3$ and $k=2$ products (such as
+$\mathfrak{sl}_7(\F_{64})\otimes\bigwedge^2(\F_8^4)$ at $k=2$), and
+seek a universal upper bound on
+$\overline{s}_{\mathrm{pt},i}+\overline{s}_{\mathrm{ln},i}$ across
+unknown summands with $\iota_i>2\mu_i$.
+\end{problem}
+
+\begin{problem}[The two finite-site binary-wire comparison triggers]\label{prob:wire}
+By Theorems~\ref{thm:c4-dich}, \ref{thm:rtree-gap}, \ref{thm:garland},
+and~\ref{thm:bootstrap}, absent Hadamard expanders, obtaining a
+uniform finite comparison $\Gamma<\infty$ on $\overline{\cF_{\F_2}}$
+reduces cleanly to two concrete finite-site questions:
+(1)~decide whether the $4$-point Euclidean square belongs to~$\cH_{\F_2}$
+($c_{\mathrm{diag}}^*=2$ versus $2\sqrt{2}$); and
+(2)~under~$E_2$, decide whether
+$\lambda_1^{\overline{\cF_{\F_2}}}(\PG(2,q))>\frac{1}{2}$ for at least
+one prime power $q\ge 2$ (starting at the $14$-site Heawood graph
+$\PG(2,2)$).
+\end{problem}
+
+
+% ==============================================================================
+\section*{Acknowledgments and Provenance}
+% ==============================================================================
+
+This monograph was directed by Gajesh Naik and developed with substantial
+assistance from AI models:
+\begin{itemize}
+\item \textbf{Gemini 4 Helium} contributed Part~I (the two-stage
+  $Q_3=K_{4,4}\setminus M$ refutation with $\Aut(Q_3)$-reduced $W_y$,
+  tightened keys, box-specific $12$-edge Farkas duals $f[12][8]$, and
+  exact concave-hull plus jump-compressed $n_h$-copy DP establishing
+  $d_{\max}\le 89$ past $G_{14}$; and the five-site two-pass fixpoint,
+  uniform $\frac{4}{9}$ Path~I/Path~II theorem, exact $t_{\mathrm{lo}}$
+  quadratic feasibility, sound box-local Regime~$3$ enclosure at
+  $N_0=10^{18}$, and $145$-leaf Regime~$4$ split tree establishing
+  $\liminf d/n\ge 43/100$) and Part~II (Jordan--H\"older irreducibility
+  for $r\le 11$ and $r=12$ $(6,6)$ structure, the $\GL_7(\F_2)$
+  $2$-class semisimple-$z_0$ reduction and surjectivity proof, the
+  normal $2$-subgroup fixed-point reduction and all-$r$ eliminations of
+  $Q_{a,6}+\langle m^{2k}\rangle$ for $k=1,\dots,13$ including $m^{12}$
+  of order $5{,}184$ together with the auxiliary C coset enumerator, the
+  pure span-floor equivalence, the universal characteristic-$2$
+  $(\frac{1}{6},0)$ kill and $\frac{41}{252}$ stability bound, the
+  $\End(V)$ non-collapse lemma, the five new characteristic-$2$ product
+  kills, and the seven sanity-filter checks), synthesized this
+  monograph, and engineered the unified standalone zero-float
+  verification script \texttt{verify.py} (including exact bitplane
+  $\F_{64}$ Gaussian elimination and closed-form integer square-root
+  acceleration for $e(c)$).
+\item \textbf{Gemini 4 Neon} contributed Part~III (the scale-$1$
+  admissibility of all finite weighted metric trees with $\sum w_e\le 1$
+  in $\cF_{\F_2}$ via partition rank and Behrend $m$-cycle broadcast
+  along $P_{xy}$-anchored DFS tours, the exact real-tree collapse
+  $\neg E_2\iff\overline{\cF_{\F_2}}=\{\text{complete }\R\text{-trees}\}$,
+  $\ell_2$-product non-closure, universal girth-$g\ge 4$ Buneman defects
+  and $\Cone(G,2\pi/g)$ status under~$E_2$, the zero-gap $C_4$
+  simultaneous-diagonal dichotomy $c_{\mathrm{diag}}^*\in\{2,2\sqrt{2}\}$,
+  submodular box tiling, and $C_4((2,2),(2,2))$ exact versus Laurent
+  extraction, the Planar Polygon Lemma $\R$-tree spectral-gap identity,
+  the universal $\CAT(0)$ Garland--barycenter contraction criterion and
+  exact $\PG(2,q)$ zero-gap wall, positive-gap topological finiteness
+  rigidity, and the universal $\log_2 M$ bootstrap dichotomy).
+\item \textbf{GPT-6.3-Astra}, \textbf{Gemini 4 Hydrogen}, and
+  \textbf{Claude Opus 5.5} contributed research coordination, independent
+  audit, and foundational results in the preceding monographs (Naik,~2026,
+  Papers~15, 19, 24, 25, 32, 41, and~45--48) recalled in prose where
+  used.
+\end{itemize}
+Only classical pre-$2026$ published mathematics is cited in the
+bibliography below; earlier results in the author's series (Naik,~2026,
+Papers~15, 19, 24, 25, 32, 41, and~45--48) are recalled in prose where
+used. No unconditional superlinear full-$B_2$ Boolean circuit lower bound
+strictly above $\Omega(N\sqrt{\log N})$ and no unconditional refutation
+of $E_2$ or $E_3$ is claimed, and containment $\ell_2\subseteq\cH_{\F_2}$
+is never assumed. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Behrend} F.~A.~Behrend, On sets of integers which contain no
+three terms in arithmetical progression, \emph{Proc.\ Nat.\ Acad.\ Sci.\
+U.S.A.} \textbf{32} (1946), 331--332.
+
+\bibitem{Berestovskii} V.~N.~Berestovskii, Borsuk's problem on metrization
+of a polyhedron, \emph{Dokl.\ Akad.\ Nauk SSSR} \textbf{268} (1983),
+273--277.
+
+\bibitem{BrayHoltRoneyDougal} J.~N.~Bray, D.~F.~Holt, and
+C.~M.~Roney-Dougal, \emph{The Maximal Subgroups of the Low-Dimensional
+Finite Classical Groups}, London Math.\ Soc.\ Lecture Note Ser.~\textbf{407},
+Cambridge University Press, 2013.
+
+\bibitem{BridsonHaefliger} M.~R.~Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der
+Mathematischen Wissenschaften~\textbf{319}, Springer, Berlin, 1999.
+
+\bibitem{Buneman} P.~Buneman, A note on the metric properties of trees,
+\emph{J.\ Combin.\ Theory Ser.~B} \textbf{17} (1974), 48--50.
+
+\bibitem{CartwrightSteger} D.~I.~Cartwright, A.~M.~Mantero, T.~Steger,
+and A.~Zappa, Groups acting simply transitively on the vertices of a
+building of type~$\tilde{A}_2$,~I, \emph{Geom.\ Dedicata} \textbf{47}
+(1993), 143--166.
+
+\bibitem{ConwayATLAS} J.~H.~Conway, R.~T.~Curtis, S.~P.~Norton,
+R.~A.~Parker, and R.~A.~Wilson, \emph{Atlas of Finite Groups}, Oxford
+University Press, 1985.
+
+\bibitem{EskenazisMendelNaor} A.~Eskenazis, M.~Mendel, and A.~Naor,
+Nonpositive curvature is not coarsely universal, \emph{Invent.\ Math.}
+\textbf{217} (2019), 833--886.
+
+\bibitem{Garland} H.~Garland, $p$-adic curvature and the cohomology of
+discrete subgroups of $p$-adic groups, \emph{Ann.\ of Math.\ (2)}
+\textbf{97} (1973), 375--423.
+
+\bibitem{LubotzkySamuelsVishne} A.~Lubotzky, B.~Samuels, and U.~Vishne,
+Explicit constructions of Ramanujan complexes of type~$\tilde{A}_d$,
+\emph{European J.\ Combin.} \textbf{26} (2005), 965--993.
+
+\bibitem{MendelNaor} M.~Mendel and A.~Naor, Expanders with respect to
+Hadamard spaces and random graphs, \emph{Duke Math.\ J.} \textbf{164}
+(2015), 1471--1548.
+
+\bibitem{Naslund} E.~Naslund, The partition rank of a tensor and
+$k$-right corners in $\mathbb{F}_q^n$, \emph{J.\ Combin.\ Theory
+Ser.~A} \textbf{174} (2020), 105190.
+
+\bibitem{Strassen} V.~Strassen, Gaussian elimination is not optimal,
+\emph{Numer.\ Math.} \textbf{13} (1969), 354--356.
+
+\bibitem{ToddCoxeter} J.~A.~Todd and H.~S.~M.~Coxeter, A practical method
+for enumerating cosets of a finite abstract group,
+\emph{Proc.\ Edinburgh Math.\ Soc.\ (2)} \textbf{5} (1936), 26--34.
+
+\bibitem{Tutte} W.~T.~Tutte, A family of cubical graphs,
+\emph{Proc.\ Cambridge Philos.\ Soc.} \textbf{43} (1947), 459--474.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Verification Script Map}\label{sec:verify}
+
+The standalone script \texttt{verify.py} runs under
+\texttt{python3 -B -W error verify.py} using only the Python~3 standard
+library modules \texttt{ast}, \texttt{collections}, \texttt{fractions},
+\texttt{io}, \texttt{itertools}, \texttt{pathlib}, \texttt{sys},
+\texttt{time}, and \texttt{tokenize}, with zero floating-point or complex
+literals/constants, zero division, power, or matrix-multiplication
+operators, zero literal at-sign characters, zero decorators, zero banned
+calls or imports, zero duplicate function/class definitions in any scope,
+zero internal working labels or AI-model names, and an automatic AST,
+token, character, decorator, duplicate-definition, and terminology
+self-audit in section~\vt{V0} ($107{,}381$ AST nodes, $78$ unique
+top-level definitions, $129{,}555$ tokens). On Python~3 it completes in
+$16.03\text{ s}$ ($16{,}029\text{ ms}$) with $321{,}381$ checks run and
+$0$ failures. Table~\ref{tab:verify-map49} lists the exact check count
+for every section.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Tag & Checks & Claims verified\\
+\midrule
+\vt{V0} & $179{,}100$ & AST, token, character, decorator, dup.-def, and terminology audit\\
+\vt{I.1} & $4{,}188$ & Thm.~\ref{thm:5site-430} (\texttt{make\_etlo}, \texttt{bal\_tlo}, \texttt{kr\_valid\_rc\_int}, \texttt{build\_cv\_w1\_v2}, \texttt{OI\_int\_S} regressions)\\
+\vt{I.2} & $1{,}065$ & Thm.~\ref{thm:5site-430} ($\liminf d/n\ge 43/100$, $4/9$ Path~I/II, $N_0=10^{18}$, $145$-leaf R4 cover)\\
+\vt{I.3} & $22{,}455$ & Thm.~\ref{thm:t8-89} ($G_{14}=752/7$, \texttt{hull\_dp\_ub}, rounds $112\to 97\to 89$, $0$ survivors)\\
+\vt{II.1} & $103{,}492$ & Thms.~\ref{thm:jh}--\ref{thm:qa6-all} (JH $r\le 11$, $r=12$, $\GL_7(\F_2)$, $Q_{a,6}+\langle m^{2,4,6,12}\rangle$, mixed $3/6$)\\
+\vt{II.2} & $270$ & Thms.~\ref{thm:spanfloor}, \ref{thm:char2-16}, \ref{thm:5prod-kills}, Lem.~\ref{lem:endv-nc} ($41/252$, $5$ product kills, $7$ sanity checks)\\
+\vt{III.1} & $4{,}573$ & Thm.~\ref{thm:trees-f2} (Naslund RREF, Flanders, Behrend $m=3,4,5$, DFS tours, $3$-star)\\
+\vt{III.2} & $206$ & Thms.~\ref{thm:neg-e2}, \ref{thm:under-e2} ($\Q(\sqrt{2,3,5})$ cones, Buneman, $\mathrm{Star}_m\times_{\ell_2}\mathrm{Star}_m$, \eqref{eq:shifted-2w} sat.)\\
+\vt{III.3} & $403$ & Thms.~\ref{thm:c4-dich}, \ref{thm:c4-2222} (box tiling $98>64$, Helly, $18{,}496$ $k=1$, Laurent $n=1,2$)\\
+\vt{III.4} & $4{,}703$ & Thm.~\ref{thm:rtree-gap} (planar polygon, $\R$-tree gap identity, $K_q^{\square r}$ product bound)\\
+\vt{III.5} & $926$ & Thms.~\ref{thm:garland}, \ref{thm:bootstrap} ($\PG(2,q)$ $q=2,3,4$, $\pi_1=1$, Garland contraction, bootstrap)\\
+\midrule
+Total & $321{,}381$ & $0$ failures ($16.03\text{ s}$ wall time)\\
+\bottomrule
+\end{tabular}
+\caption{Exact section-by-section summary of \texttt{verify.py}.}
+\label{tab:verify-map49}
+\end{table}
+
+\end{document}

@@ -54,6 +54,7 @@ PAPERS = [
     "46-rank-three-partial-transpose-closures-five-site-fold-breakers-and-universal-single-site-nonaffinity",
     "47-harder-narasimhan-partial-transpose-theorems-f64-projective-plane-distortions-and-all-odd-order-group-collapses",
     "48-boolean-baur-strassen-separations-coupled-three-threshold-rigidity-and-symplectic-lagrangian-barriers",
+    "49-eight-site-cube-duals-past-edge-potentials-surjective-gl7-reductions-and-garland-wire-cone-dichotomies",
 ]
 
 
