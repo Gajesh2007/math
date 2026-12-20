@@ -56,6 +56,7 @@ PAPERS = [
     "48-boolean-baur-strassen-separations-coupled-three-threshold-rigidity-and-symplectic-lagrangian-barriers",
     "49-eight-site-cube-duals-past-edge-potentials-surjective-gl7-reductions-and-garland-wire-cone-dichotomies",
     "50-bipartite-star-laurent-separations-sub-ten-ternary-ray-ceilings-and-infinite-dihedral-group-closures",
+    "51-four-relator-projective-plane-closures-eight-site-cube-cascades-and-squared-tree-metric-cones",
 ]
 
 
