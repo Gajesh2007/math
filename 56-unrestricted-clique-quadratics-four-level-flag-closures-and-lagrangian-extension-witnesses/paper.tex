@@ -1,0 +1,1979 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Unrestricted Clique Quadratics, Four-Level Flag Closures, and Lagrangian Extension Witnesses},
+  pdfauthor={Gajesh Naik}
+}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\MC}{\mathrm{MC}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nullity}{\operatorname{null}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\outdeg}{\operatorname{outdeg}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\midpt}{\operatorname{mid}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\IP}{\mathsf{IP}}
+\newcommand{\vt}[1]{\textup{[V:\,#1]}}
+
+\title{Unrestricted Clique Quadratics,\\
+Four-Level Flag Closures,\\
+and Lagrangian Extension Witnesses}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This monograph resolves three coupled frontiers across unrestricted
+graph-quadratic circuit complexity, exact four-level projective-plane flag
+obstructions over arbitrary characteristic-$2$ fields, and symplectic
+Lagrangian realization hierarchies, advancing Naik~(2026), Papers~41, 43,
+45, 48, 51, 52, 53, 54, and~55. We state explicitly upfront that \emph{no
+unconditional superlinear full-$B_2$ Boolean circuit lower bound strictly
+above $\Omega(N\sqrt{\log N})$ and no unconditional proof or refutation
+of $E_2$ or $E_3$ is claimed anywhere in this work, and containment
+$\ell_2\subseteq\cH_{\F_2}$ is never assumed}; every theorem, certificate,
+sharpness witness, and open problem is stated with its exact hypotheses.\par
+
+\textbf{Part~I} closes the unrestricted graph-quadratic complexity laws
+left open in Paper~52 across formal arithmetic, full-$B_2$ Boolean
+circuits, and unrestricted Boolean multiplicative complexity. Over an
+arbitrary field~$\F$, we prove the Quadratic Rank-Nullity Lemma, the
+unrestricted $m_u=k$ Rigidity Theorem (allowing arbitrary $R(x)$),
+disjoint-$K_2$ additivity ($+2$), the $2$-multiplication cubic
+classification, and the coprime $2$-quadratic $3$-multiplication
+impossibility, yielding the complete all-field law
+$\MC_{\mathrm{arith}}(Q_G;\F)=|E(G)|+\tau(G)$ for every triangle-free
+graph with $\tau(G)\le 2$ (including $2K_2,P_4,C_4$, and all $Q_{2,q}$
+for $q\ge 2$) and all $H\sqcup rK_2$, plus
+$\MC_{\mathrm{arith}}(Q_{p,q};\F)\ge pq+2$ for all $p,q\ge 2$. We show
+that idempotence $x_i^2=x_i$ alone drops $Q_{K_3}$ from $5$ to~$4$ in
+characteristic~$0$ over $\Q[x,u]/(x_i^2-x_i)$, and we prove an exact
+factor-$2$ border and mod-$\mathfrak{m}_u^2$ law: the Chain-Rule
+Jacobian bound $\lceil(|E|+|V_+|)/2\rceil$ pairs with generalized
+Vandermonde constructions breaking $|E|$ at $Q_{4,3}$ ($11<12$),
+$Q_{4,4}$ ($14<16$), $Q_{6,6}$ ($27<36$), and $Q_{K_7}$ ($20<21$),
+yielding unconditional asymptotic separation
+$\underline{\MC}_{\mathrm{arith}}(Q_{p,p};\C)/\MC_{\mathrm{arith}}(Q_{p,p};\C)\to 1/2$.
+In full-$B_2$ circuits, all-degree vertex deletion ($+2d$), the $f_v=1$
+fan-out dichotomy ($+2d+1$), the exact read-once-in-$u$ formula law
+$S_{\text{ro-}u\text{-form}}(Q_G)=2|E(G)|+\tau(G)-1$ (every graph~$G$),
+and the $r=d$ isolation dichotomy (via asymmetric $\IP_d$ communication)
+unconditionally close $S_{B_2}(Q_{3,3})=20$, $S_{B_2}(Q_{3,q})=6q+2$
+($\forall q\ge 3$), $S_{B_2}(Q_{K_4})=14$, and $S_{B_2}(Q_{C_5})=12$.
+For unrestricted Boolean multiplicative complexity (no $u$-linearity
+assumption), Sum-Closure rigidity and an exhaustive orbit climb close
+$\MC_{\mathrm{bool}}(Q_{K_4})=8$, $Q_{K_5}=12$, $Q_{K_6}=17$, and
+$Q_{K_7}=23$, alongside sharp structural barriers on $Q_{3,3}$
+($11$~vs.\ $12$) and $Q_{C_5}$ ($7$~vs.\ $8$) and a zero-defect
+non-$u$-linear $5$-AND multiplexing tie on~$f_6$.\par
+
+\textbf{Part~II} completes the unconditional exact $K=4$ closure
+$R_3^2\notin\cF_{\K,4}$ for every characteristic-$2$ field~$\K$ (all
+dimensions $n\ge 1$, all weights, and arbitrary non-constant poles
+$K_{\mathrm{pole}}\le\infty$). Of the $15$ constant-pole $K=4$ spectral
+families classified in Paper~54, only $\#15$ ($(2,1,0,-1)$) and $\#7$
+($(5,2,-1,-4)$) remained open. A self-contained $15$-line $9$-line
+quadrangle proof unconditionally eliminates $\#15$ over every
+characteristic-$2$ field~$\K$ (contrasted against $\F_3$ models
+$\Sym^3(\F_3^3)$, $(\F_3^3)^{\otimes 3}$ and the $20$-dimensional $\F_2$
+Hesse $\AG(2,3)\cup\{E_\pm\}$ witness $\Sym^3(\F_4^3)$). On $\#7$, we
+uncover a filtration-shearing gap on $R_h(p,q)=V_2(p)\cap V_2(q)$
+exhibited concretely in the irreducible $15$-dimensional $\F_3$ model
+$\ker(\tr)\subset\Sym^2(\F_3^3)\otimes(\F_3^3)^*$, transparently
+hardening Paper~54's kill of $\#8$ and dual $\#2$, and present two
+independent zero-gap characteristic-$2$ proofs simultaneously eliminating
+$\#7$, $\#8$, $\#2$, and $K=3$ Family~(iv) ($b=0$): a $20$-line direct
+$9$-line quadrangle proof forcing $u^2=I_a$ (so $(I_a+u)^2=0$), and an
+independent $24$-dimensional universal $\F_2$-algebra $\cA_{\#7}$ proof
+with explicit free-algebra Nullstellensatz certificates ($75$, $110$,
+$154$, and $3$ terms) proving $K^4=1$, $X^6=1$, $u^2(u+1)^2=0$ (sharp at
+degree~$4$ in $\GL_4(\F_2)$), and dimension-free rank stability
+$273\rk(KXK+X^2)+145\rk(Ku+uK^{-1})+2\nullity(u)+2\nullity(I_a+u)\ge a$,
+paired with the $36$-dimensional $\F_2$ Hesse witness
+$\Sym^2(\F_4^3)\otimes(\F_4^3)^*$. Combining all $15/15$ constant-pole
+kills with Paper~53's Universal Associated-Graded Pole-Constantification
+closes $R_3^2\notin\cF_{\K,4}$.\par
+
+\textbf{Part~III} analyzes the $9\times 9$ pure-$\{1,3\}$ bipartite
+idempotent anatomy of $\cN_{20}$ ($28$ rank-$1$, $53$ rank-$3$, $0$
+rank-$2$, $0$ $K_{2,2}$, $5$ isomorphic $\cN_{16}$ copies covering
+$28/28$ incidences) and audits Paper~53's $\F_8^{32}$ witness. Using
+Case-$1$ propagation strictly on $\cN_{16}$, we unconditionally close
+Symplectic Family~A at $m=15$ ($k=45$, $(29,16,0)/(15,30,0)$) across all
+$4/4$ profiles $\{(20,0,0),\allowbreak (19,1,0),\allowbreak (19,0,1),\allowbreak (18,1,1)\}$
+over every characteristic-$2$ field~$K$ and arbitrary residual space~$W'$
+(advancing Family~A closure to $m\ge 15$), and eliminate $m=14$ profiles
+$(16,2,2)$, $(17,2,1)$, $(17,1,2)$ as well as all $(m,16-m,16-m)$ for
+$m\ge 13$. Finally, we prove the universal $1$-form $I-A$ obstruction on
+$\F_8^{32}$ witnesses, drop the $1$-form ansatz to construct explicit
+zero-ansatz $W'=0$ $\F_8^{32}$ (and even-$t$ $\F_8^{16t}$) Lagrangian
+witnesses realizing $26/26$ ($325/325$ pairs) and $27/28$ of $\cN_{28}$
+($351/351$ pairs: $\cN_{28}\setminus\{I-Z\}$), and isolate the $28$th
+matrix $I-Z$ to a double syzygy.
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction and Overview}\label{sec:intro}
+% ==============================================================================
+
+A recurring lesson across the algebraic, metric, and symplectic strands of
+this series (Naik,~2026, Papers~41, 43, 45, 48, 51, 52, 53, 54, and~55)
+is that removing restrictive syntactic hypotheses—dropping $u$-linearity
+in graph-quadratic circuits, dropping constant-pole assumptions in
+projective-plane flag spaces, or dropping the $1$-form ansatz in
+Lagrangian extension constructions—exposes the genuine underlying
+combinatorial rigidity rather than collapsing it. This monograph brings
+three such unconditional advances together, each backed by a unified,
+pure-integer, zero-float Python~3 verification script (\texttt{verify.py},
+$215{,}291$ checks, $0$ failures, $11.21\text{ s}$; see
+Appendix~\ref{sec:verify}).
+
+Table~\ref{tab:headline} summarizes the headline theorems proved across
+Parts~I--III.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Part / Domain & Main Unconditional Theorem & Exact Value / Status \\
+\midrule
+\textbf{I.1} Formal arith.\ ($\forall\F$) & $m_u=k$ rigidity, $\sqcup K_2$, $\tau\le 2$ tri.-free & $\MC_{\mathrm{arith}}(Q_G;\F)=|E|+\tau$; $Q_{2,q}=2q+2$ \\
+\textbf{I.1} Char-$0$ idempotence & $4$-mult circuit over $\Q[x,u]/(x_i^2-x_i)$ & $Q_{K_3}$: $4<5$ ($u$-lin.) \\
+\textbf{I.1} Border / mod-$\mathfrak{m}_u^2$ & Jacobian LB + gen.\ Vandermonde UB & $Q_{4,3}{:}11{<}12$, $Q_{4,4}{:}14{<}16$, $Q_{K_7}{:}20{<}21$, ratio${\to}\tfrac{1}{2}$ \\
+\textbf{I.2} Full-$B_2$ exact laws & All-deg.\ del., $f_v=1$, ro-$u$, $r=d$ $\IP_d$ & $Q_{3,q}=6q+2$, $Q_{K_4}=14$, $Q_{C_5}=12$ \\
+\textbf{I.3} Unrestricted Bool. & Sum-Closure + $K_2{\to}H_3{\to}H_2{\to}H_1{\to}Q_{K_4}$ & $Q_{K_4}=8,Q_{K_5}=12,Q_{K_6}=17,Q_{K_7}=23$ \\
+\textbf{I.4} $Q_{3,3}, Q_{C_5}$ barriers & $m_Z=2$ Sum-Closure, immunity, $H_1$ & $Q_{3,3}{:}m_Z^{(s)}{\le}1,294/651$; $Q_{C_5}{:}26/31,90/155$ \\
+\midrule
+\textbf{II.1} Family $\#15$ ($\operatorname{char}2$) & $15$-line $9$-line quadrangle proof & Killed $\forall r,s,t\ge 1$ ($20$D Hesse $\F_2$ sharp) \\
+\textbf{II.2} $\#7,\#8,\#2$, $K{=}3$~(iv) & Proof~A ($u^2=I_a$) \& B ($24$D $\cA_{\#7}$) & Killed $\forall\K$; $(273,145)$ stab.\ ($36$D Hesse) \\
+\textbf{II.3} Exact $K=4$ closure & $15/15$ const.-pole + Paper~53 Thm.~3.3 & $R_3^2\notin\cF_{\K,4}$ ($\forall n,\text{wts},K_{\mathrm{pole}}\le\infty$) \\
+\midrule
+\textbf{III.1} $\cN_{20}$ anatomy & Pure-$\{1,3\}$ $9\times 9$ bip.\ idempotents & $28$ rk-$1$, $53$ rk-$3$, $0$ $K_{2,2}$, $5$ $\cN_{16}$ copies \\
+\textbf{III.2} Family~A $m=15$ & Strict $c_1$ prop.\ on $\cN_{16}$ ($\forall K, W'$) & All $4/4$ closed ($m\ge 15$); $m=14,13$ part. \\
+\textbf{III.3} Zero-ansatz $\cN_{28}$ & $1$-form $I-A$ obs.\ + $W'=0$ $\F_8^{32}$ wit. & $26/26$ ($325$), $27/28$ ($351$); $I-Z$ open \\
+\bottomrule
+\end{tabular}
+\caption{Summary of unconditional results proved and zero-float verified in this monograph.}
+\label{tab:headline}
+\end{table}
+
+\paragraph{Organization.}
+Part~I (Sections~\ref{sec:arith}--\ref{sec:bool-cliques}) treats graph
+quadratics $Q_G(x,u)=\sum_{e=(i,j)\in E(G)} u_e x_i x_j$:
+Section~\ref{sec:arith} establishes the unrestricted formal arithmetic
+theorems, characteristic-$0$ idempotence separation, and exact factor-$2$
+border/mod-$\mathfrak{m}_u^2$ law; Section~\ref{sec:b2} proves the
+all-degree full-$B_2$ laws; and Section~\ref{sec:bool-cliques} closes
+$\MC_{\mathrm{bool}}(Q_{K_n})$ for $n=4,5,6,7$ and maps the sharp
+structural barriers on $Q_{3,3}$ and $Q_{C_5}$. Part~II
+(Sections~\ref{sec:fam15}--\ref{sec:k4-closed}) completes the
+characteristic-$2$ closure of exact $K=4$ flag realizations of $28$-label
+$R_3^2$, resolving Family~$\#15$ (Section~\ref{sec:fam15}), resolving
+Family~$\#7$ together with zero-gap hardenings of $\#8$, $\#2$, and $K=3$
+Family~(iv) via two independent proofs (Section~\ref{sec:fam7}), and
+lifting all $15/15$ constant-pole eliminations to arbitrary non-constant
+poles (Section~\ref{sec:k4-closed}). Part~III (Section~\ref{sec:n20-n28})
+closes Symplectic Family~A at $m=15$ and constructs explicit zero-ansatz
+$\F_8^{32}$ witnesses up to $27/28$ of $\cN_{28}$. Section~\ref{sec:open}
+collects the remaining open problems, followed by Acknowledgments and
+Provenance, classical pre-$2026$ references, and Appendix~\ref{sec:verify}
+(verification ledger).
+
+% ==============================================================================
+\part*{Part I: Unrestricted Graph-Quadratic Complexity, Full-$B_2$ Laws, and Clique Closures}
+\addcontentsline{toc}{part}{Part I: Unrestricted Graph-Quadratic Complexity, Full-$B_2$ Laws, and Clique Closures}
+% ==============================================================================
+
+\section{Unrestricted Formal Arithmetic Complexity and Factor-of-2 Border Law}\label{sec:arith}
+
+Throughout Section~\ref{sec:arith}, $\F$ is an \emph{arbitrary} field (of
+any characteristic, including $\F_2$ and $\C$), and
+$\MC_{\mathrm{arith}}(F;\F)$ denotes the minimum number of non-scalar
+multiplications in an \emph{unrestricted} straight-line arithmetic circuit
+(cf.\ B\"urgisser--Clausen--Shokrollahi~\cite{Burgisser}) computing
+$F\in\F[x,u]$ as a formal polynomial, with neither $u$-linearity nor
+$x_i^2=x_i$ reduction imposed. Shifting every wire $w$ to $w-w(\mathbf{0})$
+absorbs constants into affine combinations without changing multiplication
+counts or $u$-freeness, so we assume without loss of generality that every
+multiplication gate $g_r=A_r B_r$ satisfies $A_r(\mathbf{0})=B_r(\mathbf{0})=0$.
+
+\subsection{Foundational Unrestricted Rigidity Theorems}\label{sec:arith-rig}
+
+\begin{lemma}[Quadratic Rank-Nullity Lemma \vt{I.1}]\label{lem:qrn}
+Let $a_1,\dots,a_k,b_1,\dots,b_k\in\F[z]_1$ be homogeneous linear forms
+over any field~$\F$ (including $\operatorname{char}(\F)=2$). If
+$\sum_{r=1}^k a_r b_r=0$ in $\F[z]_2$, then
+$\dim_\F\spanop(a_1,\dots,a_k,b_1,\dots,b_k)\le k$.
+\end{lemma}
+
+\begin{proof}
+Let $A:=\spanop(a_1,\dots,a_k)$ have dimension $s\le k$. Reordering so
+$a_1,\dots,a_s$ form a basis of~$A$, write $a_{s+t}=\sum_{i=1}^s c_{ti}a_i$
+for $1\le t\le k-s$. Then $\sum_{i=1}^s a_i b'_i=0$ where
+$b'_i:=b_i+\sum_{t=1}^{k-s}c_{ti}b_{s+t}$. Extend $a_1,\dots,a_s$ to a
+basis $y_1,\dots,y_N$ of $\F[z]_1$. For every $1\le i\le s$ and every
+$j>s$, the monomial $y_i y_j$ appears in $\sum_{r=1}^s y_r b'_r$ solely
+with coefficient equal to the $y_j$-coefficient of $b'_i$ (valid in every
+characteristic). Hence $b'_i\in\spanop(y_1,\dots,y_s)=A$ for all
+$1\le i\le s$, so
+$\spanop(b_1,\dots,b_s)\subseteq A+\spanop(b_{s+1},\dots,b_k)$, giving
+$\dim\spanop(a_r,b_r)\le s+(k-s)=k$.
+\end{proof}
+
+\begin{theorem}[Unrestricted Formal Arithmetic $m_u=k$ Rigidity \vt{I.1}]\label{thm:arith-muk}
+Let $f_1,\dots,f_k\in\F[x]_2$ be linearly independent homogeneous
+quadratics over any field~$\F$, and let $R(x)\in\F[x]$ be arbitrary. If an
+unrestricted arithmetic circuit $C$ over~$\F$ computes
+\[
+  F(x,u) \;=\; \sum_{q=1}^k u_q f_q(x) + R(x)
+\]
+using $m_Z$ $u$-free multiplications (whose outputs have quadratic
+homogeneous parts spanning $Q_Z\subseteq\F[x]_2$, $\dim Q_Z\le m_Z$) and
+$m_u=k$ $u$-dependent multiplications $g_1,\dots,g_k$, then
+$\spanop(f_1,\dots,f_k)\subseteq Q_Z$. In particular, $m_Z\ge k$ and
+$M=m_Z+m_u\ge 2k$.
+\end{theorem}
+
+\begin{proof}
+We induct on $k\ge 0$ (the case $k=0$ is vacuous). For $k=1$, let
+$g_1=A_1 B_1$ be the unique $u_1$-dependent gate, with
+$A_1=\alpha u_1+a(x)$, $B_1=\beta u_1+b(x)$ ($a^{(2)},b^{(2)}\in Q_Z$), and
+$F=\lambda_1 g_1+(\text{$u_1$-free})+cu_1$ ($\lambda_1\neq 0$). Equating
+$[u_1^2]F=0$ gives $\lambda_1\alpha\beta=0$, so without loss of generality
+$\beta=0$, $\alpha\neq 0$. Equating $[u_1^1]F=f_1(x)$ gives
+$f_1(x)=\lambda_1\alpha b(x)+c$, whose degree-$2$ homogeneous part is
+$f_1(x)=\lambda_1\alpha b^{(2)}(x)\in Q_Z$.
+
+For $k\ge 2$, let $g_1=A_1 B_1$ be the topologically first $u$-dependent
+gate. Because every earlier gate is $u$-free, $A_1=\ell_A(u)+a(x)$ and
+$B_1=\ell_B(u)+b(x)$ with $\ell_A,\ell_B\in\F[u]_1$ not both zero and
+$a^{(2)},b^{(2)}\in Q_Z$. After an invertible linear change of basis on~$u$,
+assume $\ell_A(u)=u_k$.
+\begin{enumerate}
+\item Substituting $u_k\leftarrow -a(x)$ sets $g_1=0$ without adding
+  multiplications or modifying the $u$-free gates (leaving $Q_Z$ fixed),
+  leaving $k-1$ $u$-dependent gates computing
+  $\sum_{q=1}^{k-1}u_q f_q(x)+(R(x)-a(x)f_k(x))$. By induction,
+  $\spanop(f_1,\dots,f_{k-1})\subseteq Q_Z$.
+\item If $\ell_B(u)$ is linearly independent of $\ell_A(u)$, setting
+  $B_1=0$ kills $g_1$ along a distinct $(k-1)$-dimensional hyperplane
+  $H_B\subset\spanop(f_1,\dots,f_k)$. By induction $H_B\subseteq Q_Z$, so
+  $\spanop(f_1,\dots,f_k)=\spanop(f_1,\dots,f_{k-1})+H_B\subseteq Q_Z$.
+\item Otherwise $\ell_B(u)=\lambda u_k$ ($\lambda\in\F$), so
+  $g_1=(u_k+a(x))(\lambda u_k+b(x))$ is free of $S_0:=\{u_1,\dots,u_{k-1}\}$.
+  Scan $g_2,\dots,g_k$ in topological order, maintaining the subset
+  $S\subseteq S_0$ of un-eliminated variables. Whenever $g_r$ depends on
+  some $u_j\in S$, because $u_j$ enters no earlier surviving gate, $u_j$
+  appears affine-linearly with nonzero scalar coefficient $c\in\F^\times$
+  in $A_r$ or $B_r$; substituting $u_j\leftarrow -c^{-1}W$ (a linear
+  combination of existing wires in $x,z_1,\dots,z_{m_Z},u_k,g_1$, earlier
+  surviving $g_{<r}$, and $S\setminus\{u_j\}$) kills $g_r=0$ without
+  creating gates or altering~$u_k$. If fewer than $k-1$ gates were killed,
+  some $u_j\in S$ would enter zero multiplication gates, making the
+  residual circuit affine-linear in~$u_j$; yet every substituted
+  $u_{j'}\leftarrow P_{j'}$ contributes a scalar constant
+  $d_{j'}:=([u_j^1]P_{j'})(\mathbf{0})\in\F$ to degree~$2$ in~$x$ of
+  $[u_j^1]F^*$, yielding
+  $f_j(x)+\sum_{j'}d_{j'}f_{j'}(x)\neq 0$ by linear independence, a
+  contradiction. Thus all $k-1$ gates $g_2,\dots,g_k$ are killed, leaving
+  only~$g_1$ depending on~$u_k$:
+  \[
+    u_k f_k(x)+\sum_{j=1}^{k-1}P_j(x,u_k)f_j(x)+R(x)
+    \;=\; \lambda_1(u_k+a(x))(\lambda u_k+b(x))+(\text{$u_k$-free})+cu_k.
+  \]
+  Extracting the degree-$2$ homogeneous $x$-part of $[u_k^1]$—only the
+  scalars $c_j:=([u_k^1]P_j)(\mathbf{0})\in\F$ contribute to degree~$2$
+  in~$x$—gives
+  $f_k(x)+\sum_{j=1}^{k-1}c_j f_j(x)=\lambda_1(b^{(2)}(x)+\lambda a^{(2)}(x))\in Q_Z$.
+  Combining with Step~1 yields $\spanop(f_1,\dots,f_k)\subseteq Q_Z$.
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Arithmetic Vertex Deletion and Disjoint-$K_2$ Additivity \vt{I.1}]\label{thm:arith-vdel-k2}
+Over every field~$\F$:
+\begin{enumerate}
+\item \textup{(Vertex deletion; cf.\ Paper~52, Theorem~2.2.)} For every
+  graph $G$ and every vertex $v\in V(G)$,
+  $\MC_{\mathrm{arith}}(Q_G;\F)\ge\MC_{\mathrm{arith}}(Q_{G-v};\F)+\deg_G(v)$.
+\item \textup{(Disjoint-$K_2$ additivity.)} For every graph $H$ (possibly
+  empty),
+  $\MC_{\mathrm{arith}}(Q_{H\sqcup K_2};\F)=\MC_{\mathrm{arith}}(Q_H;\F)+2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), let $u_1,\dots,u_d$ ($d=\deg_G(v)$) be the edge variables incident
+to~$v$. Greedily scanning gates in topological order, kill each gate
+depending on an un-eliminated $u_j$ by substituting $u_j\leftarrow -c^{-1}W$.
+By linear independence of $\{x_v x_{w_1},\dots,x_v x_{w_d}\}$, all $d$
+variables eliminate $d$ distinct gates; setting $x_v=0$ then kills all
+perturbations $W\cdot x_v x_{w_j}$, leaving an exact circuit for $Q_{G-v}$.
+
+For~(2), the upper bound $+2$ uses $u_0\cdot(x_a\cdot x_b)$. For the lower
+bound on $Q_H+u_0 x_a x_b$ (with $\{u_0,x_a,x_b\}$ disjoint from~$H$), let
+$g_1=A_1 B_1$ be the topologically first gate depending on any of
+$\{u_0,x_a,x_b\}$.
+\begin{itemize}
+\item \emph{Case~A ($g_1$ free of $u_0$, say depending on~$x_a$):}
+  Substitute $x_a\leftarrow L$ (free of~$u_0$) to set $g_1=0$ ($-1$ mult),
+  leaving $Q_H+u_0 L x_b$. Setting $x_b=0$ reduces the target to $Q_H$
+  (free of~$u_0$). Since $u_0$ is essential in $Q_H+u_0 x_a x_b$ and missed
+  $g_1$, it feeds some $g_2\neq g_1$: either $g_2$ dies at $x_b=0$ or the
+  first surviving $u_0$-gate is killed via $u_0\leftarrow W$ ($-2$ mults
+  total), leaving~$Q_H$.
+\item \emph{Case~B ($g_1$ depends on $u_0$, say
+  $A_1=u_0+\alpha x_a+\beta x_b+L_0(H)$):} Kill $g_1$ via
+  $u_0\leftarrow -\alpha x_a-\beta x_b-L_0(H)$ ($-1$ mult), leaving
+  $Q_H+(-\alpha x_a-\beta x_b-L_0(H))x_a x_b$. Some remaining gate
+  $g_2\neq g_1$ must depend on $x_a$ or $x_b$: otherwise the residual
+  circuit is affine-linear in $(x_a,x_b)$, impossible if
+  $(\alpha,\beta,L_0)\neq(0,0,0)$, and if $\alpha=\beta=L_0=0$ then
+  $g_1=u_0 B_1$ would force $x_a x_b$ to depend on $(x_a,x_b)$ solely
+  through the single linear form~$B_1$. Say $g_2$ depends on~$x_a$; set
+  $x_b=0$ (making the target $Q_H$, free of~$x_a$) and either $g_2$ dies
+  or the first surviving $x_a$-gate is killed via $x_a\leftarrow W$ ($-2$
+  mults total), leaving~$Q_H$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Complete All-Field Triangle-Free $\tau(G)\le 2$ Closure}\label{sec:arith-tau2}
+
+\begin{lemma}[$2$-Multiplication Cubic Classification \vt{I.1}]\label{lem:2mult-cubic}
+For any field~$\F$, any $f\in\F[x]_2\setminus\{0\}$, and any
+$R(x)\in\F[x]$, $\MC_{\mathrm{arith}}(u_1 f(x)+R(x);\F)\le 2$ if and only
+if $f(x)=a(x)b(x)$ factors into two linear forms over~$\F$.
+\end{lemma}
+
+\begin{proof}
+If $m_u=1$, Theorem~\ref{thm:arith-muk} gives $f\in Q_Z$ ($\dim Q_Z\le 1$),
+so $f=a(x)b(x)$. If $m_Z=0,m_u=2$ with $g_1=A_1 B_1$,
+$g_2=(A_2+\alpha g_1)(B_2+\beta g_1)$, and
+$F=\lambda_1 g_1+\lambda_2 g_2+\text{lin}$, we need $\lambda_2\neq 0$ and
+(say) $\alpha\neq 0$ (else $\deg F\le 2$). Write $A_1=c_1 u_1+a_1(x)$ and
+$B_1=d_1 u_1+b_1(x)$. If $c_1 d_1\neq 0$, then $\deg_{u_1}(g_1)=2$ forces
+$B_2=b_2(x)\in\F[x]_1$, and $[u_1^2]F=c_1 d_1(\lambda_1+\lambda_2\alpha b_2(x))=0$
+contradicts homogeneity of $b_2$. Hence $c_1 d_1=0$; say $d_1=0$,
+$c_1\neq 0$, so $g_1=(c_1 u_1+a_1(x))b_1(x)$. Then
+$[u_1^2]F=\lambda_2(c_2+\alpha c_1 b_1(x))(d_2+\beta c_1 b_1(x))=0$ in the
+domain $\F[x]$ with $\alpha c_1 b_1\neq 0$, forcing $d_2=\beta=0$ and
+$B_2=b_2(x)\in\F[x]_1$. The degree-$2$ $x$-part of $[u_1^1]F$ is then
+$\lambda_2\alpha c_1 b_1(x)b_2(x)$, so $f$ factors over~$\F$.
+\end{proof}
+
+\begin{lemma}[Coprime $2$-Quadratic $3$-Multiplication Impossibility \vt{I.1}]\label{lem:coprime-3mult}
+Let $f_1,f_2\in\F[x]_2$ be linearly independent homogeneous quadratics with
+$\gcd(f_1,f_2)=1$ in $\F[x]$, and let $R(x)\in\F[x]$ be arbitrary. Then
+$\MC_{\mathrm{arith}}(u_1 f_1(x)+u_2 f_2(x)+R(x);\F)\ge 4$.
+\end{lemma}
+
+\begin{proof}
+Suppose $M=3$. Theorem~\ref{thm:arith-muk} rules out $m_u=2$, forcing
+$m_Z=0,m_u=3$ ($g_1,g_2,g_3$ with $A_r(\mathbf{0})=B_r(\mathbf{0})=0$).
+Taking homogeneous degree-$3$ parts gives
+\[
+  F^{(3)}(x,u) \;=\; u_1 f_1(x)+u_2 f_2(x)+R^{(3)}(x)
+  \;=\; M_1(x,u)g_1^{(2)}+M_2(x,u)g_2^{(2)},
+\]
+where $g_1^{(2)}=A_1 B_1$, $g_2^{(2)}=A_2 B_2$, and $M_1,M_2\in\F[x,u]_1$.
+\begin{itemize}
+\item \emph{Subcase~(a): $g_1^{(2)}$ has a nonzero $u_1 u_2$ term.} After
+  an invertible linear $u$-basis change (preserving $\gcd(f_1,f_2)=1$ and
+  linear independence), $g_1^{(2)}=(u_1+a_1)(u_2+b_1)$. Write
+  $M_1=\mu_1 u_1+\mu_2 u_2+m_1(x)$. If $(\mu_1,\mu_2)\neq(0,0)$, canceling
+  $[u^3]F^{(3)}=0$ forces the $u$-parts of $(M_2,A_2,B_2)$ to permute
+  $(u_1,u_2,-\mu_1 u_1-\mu_2 u_2)$; then $[u_1^2]=[u_2^2]=[u_1 u_2]=0$
+  forces either $M_2 A_2 B_2=-M_1 A_1 B_1$ (giving $F^{(3)}=0$ when
+  $\mu_1\mu_2\neq 0$) or, say when $\mu_1\neq 0,\mu_2=0$, $b_2=b_1$ and
+  $[u_1^1]F^{(3)}=([u_1 u_2]F^{(3)})b_1=0$, contradicting $f_1\neq 0$. If
+  $\mu_1=\mu_2=0$, then $M_1=m_1(x)$, canceling $[u_1 u_2]=m_1(x)$ forces
+  $M_2=-m_1(x)$, $A_2=u_1+a_2$, $B_2=u_2+b_2$, whence $f_1=m_1(b_1-b_2)$ and
+  $f_2=m_1(a_1-a_2)$, contradicting $\gcd(f_1,f_2)=1$.
+\item \emph{Subcase~(b): Neither $g_1^{(2)}$ nor $g_2^{(2)}$ has a mixed
+  $u_1 u_2$ term under any $u$-basis change.} Each depends on at most a
+  $1$-dimensional $u$-direction. If both depend on the same direction (say
+  $u_1$), reading $[u_2^1]F^{(3)}$ gives
+  $f_2(x)=\mu_1 g_1^{(2)}+\mu_2 g_2^{(2)}$ (pure-$x$). Since $m_Z=0$,
+  $\mu_2\neq 0$; if $\mu_1=0$ then $g_2^{(2)}$ is pure-$x$, so $g_2$
+  depends on $u_1$ only via $g_1$, forcing $g_3$ to produce an uncanceled
+  $u_1 u_2$ term. If $\mu_1\mu_2\neq 0$, write
+  $g_1^{(2)}=(u_1+a_1)(\beta_0 u_1+b_1)$ and
+  $g_2^{(2)}=(u_1+a_2)(d_2 u_1+b_2)$: when $\beta_0\neq 0$, vanishing of
+  $[u_1^2],[u_1^1]$ in $\mu_1 g_1^{(2)}+\mu_2 g_2^{(2)}=f_2$ and of
+  $[u_1^3],[u_1^2]$ in $F^{(3)}$ forces $M_2=-M_1$ and $F^{(3)}=M_1 f_2$
+  (so $f_1\in\F f_2$, impossible); when $\beta_0=0$, $d_2=0$ and
+  $\mu_1 b_1+\mu_2 b_2=0$, so $b_1$ divides both $f_1$ and $f_2$,
+  contradicting $\gcd(f_1,f_2)=1$.
+
+  Finally, suppose $g_1^{(2)}=(u_1+a_1)(\beta_1 u_1+b_1)$ and
+  $g_2^{(2)}=(u_2+a_2)(\beta_2 u_2+b_2)$. Vanishing of
+  $[u_1^3],[u_1^2 u_2],[u_1^2]$ and symmetrically for $u_2$ forces
+  $\beta_1=\beta_2=0$, $M_1=\mu_{12}u_2+m_1(x)$, and
+  $M_2=\mu_{21}u_1+m_2(x)$, while $[u_1 u_2]=0$ gives
+  $\mu_{12}b_1+\mu_{21}b_2=0$. If $\mu_{12}\neq 0$, then $b_1\propto b_2$
+  divides both $f_1$ and $f_2$, impossible. If $\mu_{12}=\mu_{21}=0$, then
+  $f_1=m_1 b_1$ and $f_2=m_2 b_2$ with $m_1,m_2$ linearly independent (by
+  coprimality); $g_2^{(3)}=(\alpha_2 B_2+\beta_2 A_2)g_1^{(2)}$ cannot
+  supply $m_1\notin\spanop(u_2+a_2,b_2)$ unless $m_1\propto b_2$, again
+  violating coprimality. Hence both $m_1 g_1^{(2)}$ and $m_2 g_2^{(2)}$
+  originate in~$g_3$, forcing $\spanop(A_3,B_3)=\spanop(m_1,m_2)$ and a
+  nonzero degree-$4$ term $c\,g_1^{(2)}g_2^{(2)}$ divisible by $u_1 u_2$,
+  which cannot be canceled by $g_1$ (degree~$2$) or $g_2$ (whose
+  degree-$4$ part, if any, is proportional to $(g_1^{(2)})^2$, free of
+  $u_2$). \qedhere
+\end{itemize}
+\end{proof}
+
+Notice that every subcase of Lemma~\ref{lem:coprime-3mult} except the very
+last step ($\mu_{12}=\mu_{21}=0$) uses purely the degree-$3$ equation
+$F^{(3)}=M_1 g_1^{(2)}+M_2 g_2^{(2)}$; the final step uses only the
+degree-$4$ $u_1 u_2$-term of~$g_3$.
+
+\begin{theorem}[All-Field Unrestricted Triangle-Free $\tau(G)\le 2$ Law \vt{I.1}]\label{thm:arith-tau2}
+Let $\F$ be any field.
+\begin{enumerate}
+\item $\MC_{\mathrm{arith}}(Q_{2K_2};\F)=4$,
+  $\MC_{\mathrm{arith}}(Q_{P_4};\F)=5$, and
+  $\MC_{\mathrm{arith}}(Q_{C_4};\F)=6$.
+\item For every triangle-free graph $G$ with vertex-cover number
+  $\tau(G)\le 2$, and every $G=H\sqcup rK_2$ with $H$ triangle-free,
+  $\tau(H)\le 2$, and $r\ge 0$,
+  $\MC_{\mathrm{arith}}(Q_G;\F)=|E(G)|+\tau(G)$.
+\item In particular, $\MC_{\mathrm{arith}}(Q_{2,q};\F)=2q+2$ for every
+  $q\ge 2$, and $\MC_{\mathrm{arith}}(Q_{p,q};\F)\ge pq+2$ for all
+  $p,q\ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $Q_{2K_2}=4$ follows from Theorem~\ref{thm:arith-vdel-k2}(2) (or
+Lemma~\ref{lem:coprime-3mult}). For $Q_{P_4}+R(x)=u_0 x_0 x_1+u_1 x_1 x_2+u_2 x_2 x_3+R(x)$,
+suppose $M=4$ ($m_Z=0,m_u=4$ by Theorem~\ref{thm:arith-muk}). If $g_1$
+depends on~$u_1$, killing $g_1$ sets $u_1\leftarrow\alpha u_0+\beta u_2+a(x)$,
+leaving $3$ multiplications for
+$u_0 x_1(x_0+\alpha x_2)+u_2 x_2(x_3+\beta x_1)+R'(x)$, which are coprime
+for all $\alpha,\beta\in\F$, contradicting Lemma~\ref{lem:coprime-3mult}.
+If $g_1$ is free of $u_1$ and mixes $u_0,u_2$, killing $g_1$ sets
+$u_0\leftarrow cu_2+a(x)$ ($c\neq 0$), leaving $u_1 x_1 x_2+u_2(x_2 x_3+cx_0 x_1)+R'(x)$,
+again coprime (rank~$4$ irreducible quadratic). If $g_1$ depends only on
+one variable (say~$u_0$), kill the first gate $g_r$ ($r\in\{2,3,4\}$)
+depending on $u_1$ via $u_1\leftarrow\alpha u_0+\beta u_2+W(x,g_{<r})$;
+any term $g_j x_1 x_2$ has degree $\ge 4$, leaving $F'^{(3)}$ intact, and
+in the final degree-$4$ subcase of Lemma~\ref{lem:coprime-3mult} neither
+$g_1$ nor a degree-$3$ $u_0 u_2$ product in $g_2$ can produce a degree-$4$
+$u_0 u_2 x_1 x_2$ term (a degree-$2$ $u_0 u_2$ term in $g_2$ fails already
+at degree~$3$ in Subcase~(a)). Thus $\MC_{\mathrm{arith}}(Q_{P_4}+R(x);\F)\ge 5$.
+
+For $Q_{C_4}=x^\top Uy$, suppose $M=5$ ($m_Z=0,m_u=5$). Under the exact
+symmetry group $\GL_2(\F)\times\GL_2(\F)$, the $u$-part $L_A\neq 0$ of
+$A_1$ has rank~$1$ or~$2$. If $\rk L_A=1$ (say $\ell_A=u_{11}$), setting
+$A_1=0$ leaves $4$ multiplications for $Q_{P_4}(x_1,y_0,x_0,y_1)+R(x,y)$,
+ruled out above. If $\rk L_A=2$ (say $\ell_A=u_{00}+u_{11}$), setting
+$A_1=0$ leaves $4$ multiplications for
+$u_{00}(x_0 y_0-x_1 y_1)+u_{01}x_0 y_1+u_{10}x_1 y_0+R(x,y)$; killing the
+first gate depending on $u_{01}$ leaves $3$ multiplications whose
+degree-$3$ $u$-coefficients are $f_1=x_0(y_0+\alpha y_1)-x_1 y_1$ and
+$f_2=x_1 y_0+\beta x_0 y_1$. Since
+$\det\begin{psmallmatrix}1&\alpha\\0&-1\end{psmallmatrix}=-1\neq 0$ over
+every field~$\F$, $f_1$ is irreducible, eliminating every subcase of
+Lemma~\ref{lem:coprime-3mult} purely at degree~$3$.
+
+For~(2), if $\tau(G)\le 1$ then $G$ is a star $K_{1,q}$ (plus isolated
+vertices) and Theorem~\ref{thm:arith-muk} yields $q+1=|E|+\tau$. If $G$
+is triangle-free with $\tau(G)=2$, then $G$ contains a $2$-edge matching
+whose $4$ endpoints induce $H_0\in\{2K_2,P_4,C_4\}$ (also audited across
+all $29$ connected graphs on $n\in\{3,4,5\}$, including all $13$
+connected $\tau=2$ graphs, in \vt{I.1}). Applying
+Theorem~\ref{thm:arith-vdel-k2}(1) to $V(G)\setminus V(H_0)$ gives
+$\MC_{\mathrm{arith}}(Q_G;\F)\ge(|E(G)|-|E(H_0)|)+(|E(H_0)|+2)=|E(G)|+\tau(G)$,
+matching the star-cover upper bound; Theorem~\ref{thm:arith-vdel-k2}(2)
+preserves equality under disjoint $K_2$ components. Part~(3) follows
+because $K_{2,q}$ is triangle-free with $\tau=2$, and deleting $p-2$
+vertices from the $p$-side of $K_{p,q}$ ($2\le p\le q$) yields
+$(p-2)q+(2q+2)=pq+2$.
+\end{proof}
+
+\begin{remark}[Status of $Q_{K_3}$ over arbitrary fields~$\F$]
+Paper~52, Theorem~2.1 proves that
+$\MC_{u\text{-lin}}^{\mathrm{arith}}(Q_{K_3};\F)=5$.
+In any hypothetical unrestricted $4$-multiplication circuit
+$g_1,g_2,g_3,g_4$ computing $Q_{K_3}$ over~$\F$,
+Theorem~\ref{thm:arith-muk} forces $m_Z=0$,
+Lemma~\ref{lem:coprime-3mult} forbids $g_1$ from mixing at least two
+$u$-variables, and the domain property forbids a first non-$u$-linear
+gate at $r=4$ (where $A_{4,1}B_{4,1}=0$) or $r=3$ (where cancelling the
+$u$-degree-$2$ part $g_3^{(2)}+cg_4^{(2)}=0$ forces $A_{4,1}=cA_{3,1}$
+and $B_{4,1}=-c^{-1}B_{3,1}$, rewriting $g_3+g_4$ as a $u$-linear pair
+contradicting $\MC_{u\text{-lin}}^{\mathrm{arith}}(Q_{K_3};\F)=5$).
+Only non-$u$-linear gates at $r\in\{1,2\}$ with unmixed~$g_1$ remain open.
+\end{remark}
+
+\subsection{Characteristic-$0$ Idempotence Separation}\label{sec:arith-idem}
+
+Paper~52 showed $\MC_{\mathrm{bool}}(Q_{K_3})=4<5=\MC_{u\text{-lin}}^{\mathrm{arith}}(Q_{K_3};\F_2)$.
+The following identity proves that idempotence $x_i^2=x_i$ \emph{alone}
+(without characteristic~$2$) already triggers the drop from $5$ to~$4$.
+
+\begin{proposition}[Characteristic-$0$ Idempotent $4$-Mult Circuit for $Q_{K_3}$ \vt{I.1}]\label{prop:idem-k3}
+In the quotient ring $\Z[x_0,x_1,x_2,u_0,u_1,u_2]/(x_0^2-x_0,\,x_1^2-x_1,\,x_2^2-x_2)$,
+the $4$-multiplication $u$-linear circuit
+\begin{align*}
+  g_0&=(u_2-u_1)(x_0-x_1), & g_1&=(u_2+u_1+g_0)x_2,\\
+  g_2&=2u_0 x_0,            & g_3&=(g_1+g_2)(x_0+x_1)-g_2
+\end{align*}
+satisfies $g_3\equiv 2(u_0 x_0 x_1+u_1 x_1 x_2+u_2 x_2 x_0)=2Q_{K_3}$
+identically. Hence $\MC_{\mathrm{arith}}(Q_{K_3};\,\Q[x,u]/(x_i^2-x_i))\le 4$.
+\end{proposition}
+
+\begin{proof}
+Modulo $(x_0^2-x_0,x_1^2-x_1)$, $(x_0-x_1)(x_0+x_1)\equiv x_0-x_1$ and
+$x_0(x_0+x_1)-x_0\equiv x_0 x_1$, giving
+$g_3\equiv(u_2+u_1)(x_0+x_1)x_2+(u_2-u_1)(x_0-x_1)x_2+2u_0 x_0 x_1=2Q_{K_3}$
+(verified across all $8\times 27=216$ evaluations in \vt{I.1}).
+\end{proof}
+
+\subsection{Exact Factor-of-2 Border and Mod-$\mathfrak{m}_u^2$ Complexity Law}\label{sec:border}
+
+Let $\underline{\MC}_{\mathrm{arith}}(Q_G;\F)$ denote border
+multiplicative complexity (cf.\ Strassen~\cite{Strassen},
+Landsberg~\cite{Landsberg}) and let $\MC_{\bmod\mathfrak{m}_u^2}(Q_G;\F)$
+denote exact multiplicative complexity in the quotient ring
+$\F[x,u]/\mathfrak{m}_u^2$ ($\mathfrak{m}_u=(u_e:e\in E(G))$). The next
+theorem shows that \emph{both} drop by an asymptotic factor of~$2$,
+strictly below even the edge count~$|E(G)|$, explaining why no
+Zariski-closed flattening or tangent-ring method can prove
+$\MC_{\mathrm{arith}}(Q_G;\C)=|E(G)|+\tau(G)$ for general~$\tau(G)\ge 3$.
+
+\begin{theorem}[Exact Factor-of-2 Border and Mod-$\mathfrak{m}_u^2$ Law \vt{I.1}]\label{thm:border}
+Let $G=(V,E)$ be a finite simple graph and $V_+(G)$ its set of
+non-isolated vertices.
+\begin{enumerate}
+\item \textup{(Universal Chain-Rule Jacobian lower bound; every field~$\F$.)}
+  \[
+    \underline{\MC}_{\mathrm{arith}}(Q_G;\F),\;\;
+    \MC_{\bmod\mathfrak{m}_u^2}(Q_G;\F)
+    \;\ge\; \left\lceil\frac{|E(G)|+|V_+(G)|}{2}\right\rceil.
+  \]
+\item \textup{(Generalized Vandermonde upper bounds; $\Q$, $\C$, and any field of size $\ge 2\max(p,q,n)$.)}
+  \begin{align*}
+    \underline{\MC}_{\mathrm{arith}}(Q_{p,q}),\;\MC_{\bmod\mathfrak{m}_u^2}(Q_{p,q})
+      &\;\le\; \lfloor p/2\rfloor(q+1)+(p\bmod 2)q+q,\\
+    \underline{\MC}_{\mathrm{arith}}(Q_{K_n}),\;\MC_{\bmod\mathfrak{m}_u^2}(Q_{K_n})
+      &\;\le\; \left\lfloor\frac{n^2+6n-11}{4}\right\rfloor \qquad (n\ge 3),\\
+    \underline{\MC}_{\mathrm{arith}}(Q_{B_k}),\;\MC_{\bmod\mathfrak{m}_u^2}(Q_{B_k})
+      &\;\le\; 2k+2 < 2k+3 = \MC_{u\text{-lin}}^{\mathrm{arith}}(Q_{B_k}) \qquad (k\ge 1).
+  \end{align*}
+\item \textup{(Strict and asymptotic factor-$2$ separation.)} For every
+  $q\ge 2$,
+  $q+2\le\underline{\MC}_{\mathrm{arith}}(Q_{2,q};\C)\le 2q+1<2q+2=\MC_{\mathrm{arith}}(Q_{2,q};\C)$,
+  and by Theorem~\ref{thm:arith-tau2}(3),
+  \[
+    \frac{\underline{\MC}_{\mathrm{arith}}(Q_{p,p};\C)}{\MC_{\mathrm{arith}}(Q_{p,p};\C)}
+    \;\le\; \frac{\lfloor p/2\rfloor(p+1)+(p\bmod 2)p+p}{p^2+2}
+    \;\xrightarrow{\;p\to\infty\;}\; \frac{1}{2}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), let $C$ compute $Q_G\pmod{\mathfrak{m}_u^2}$ in $M$ gates
+$g_r=A_r B_r$. By the product rule (cf.\ Baur--Strassen~\cite{BaurStrassen}),
+every partial derivative $\partial_z Q_G$ ($z\in\{u_e,x_v\}$) lies modulo
+constants and $\mathfrak{m}_u^2$ in $\spanop_\F\{A_r,B_r:1\le r\le M\}$
+(dimension $\le 2M$). The derivatives $\partial_{u_e}Q_G=x_i x_j$ and
+$\partial_{x_v}Q_G=\sum_{e=(v,w)}u_e x_w$ have pairwise disjoint monomial
+supports, hence are linearly independent over every field~$\F$, forcing
+$2M\ge|E(G)|+|V_+(G)|$. Because this Jacobian-rank bound is Zariski-closed
+(vanishing of $(2M+1)\times(2M+1)$ minors), it extends to
+$\underline{\MC}_{\mathrm{arith}}(Q_G;\F)$.
+
+For~(2), pair rows $x_{2a},x_{2a+1}$ ($0\le a<\lfloor p/2\rfloor$) of
+$Q_{p,q}$ and fix the exponent set $\cE=\{0,q,q+1,\dots,2q-1\}$
+($|\cE|=q+1$) and scalars $c_k=k+1$ ($0\le k\le q$). Compute one product
+per pair and scalar:
+\[
+  P_{a,k}(\varepsilon)
+  \;=\; \biggl(x_{2a}+\sum_{j=0}^{q-1}(c_k\varepsilon)^{q+j}u_{2a+1,j}\biggr)
+        \biggl(x_{2a+1}+\sum_{j=0}^{q-1}(c_k\varepsilon)^{q+j}u_{2a,j}\biggr).
+\]
+Its $\varepsilon^0$ term is $x_{2a}x_{2a+1}$, its $\varepsilon^{q+j}$ term
+is $c_k^{q+j}(u_{2a,j}x_{2a}+u_{2a+1,j}x_{2a+1})$, and all remaining terms
+have $\varepsilon$-degree $\ge 2q$ and lie in $\mathfrak{m}_u^2$. The
+$(q+1)\times(q+1)$ generalized Vandermonde matrix $V_{k,e}=c_k^e$
+($c_k>0$, $e\in\cE$) is totally positive (Gantmacher~\cite{Gantmacher}),
+hence invertible over~$\Q$. Inverting $V$ on
+$S_k=\sum_a P_{a,k}(\varepsilon)$ recovers every
+$h_j=\sum_a(u_{2a,j}x_{2a}+u_{2a+1,j}x_{2a+1})+O(\varepsilon\mathfrak{m}_u^2)$
+with zero extra multiplications; adding $(p\bmod 2)q$ products for an
+unpaired row and $q$ products $y_j h_j$ yields $Q_{p,q}+O(\varepsilon\mathfrak{m}_u^2)$,
+simultaneously a valid border circuit ($\varepsilon\to 0$) and an exact
+mod-$\mathfrak{m}_u^2$ circuit ($\varepsilon=1$). For $Q_{K_n}$, pairing
+$(2a,2a+1)$ against targets $j\in\{2a+2,\dots,n-1\}$ also extracts
+$x_{2a}x_{2a+1}$ from $\varepsilon^0$ (multiplied by $u_{2a,2a+1}$ in $1$
+gate), summing to $\lfloor(n^2+6n-11)/4\rfloor$; $Q_{B_k}$ applies the
+same pairing to its spine ($2k+2$ gates). Exact symbolic identities over
+$\Q[x,y,u,\varepsilon]$ are verified in \vt{I.1} for $Q_{p,q}$ up to
+$Q_{6,6}$, $Q_{K_n}$ for $n=3,\dots,9$, and $Q_{B_k}$ for $k=1,\dots,4$
+(see Table~\ref{tab:border-vals}). Part~(3) follows immediately from~(2)
+and Theorem~\ref{thm:arith-tau2}(3).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrr|lrrr@{}}
+\toprule
+Graph & $|E|$ & Jac.\ LB & Border UB & Graph & $|E|$ & Jac.\ LB & Border UB \\
+\midrule
+$Q_{2,2}$ & $4$ & $4$ & $5$ & $Q_{K_3}$ & $3$ & $3$ & $4$ \\
+$Q_{2,3}$ & $6$ & $6$ & $7$ & $Q_{K_4}$ & $6$ & $5$ & $7$ \\
+$Q_{2,4}$ & $8$ & $7$ & $9$ & $Q_{K_5}$ & $10$ & $8$ & $11$ \\
+$Q_{3,3}$ & $9$ & $8$ & $10$ & $Q_{K_6}$ & $15$ & $11$ & $15$ \\
+$Q_{4,3}$ & $12$ & $10$ & $\mathbf{11}$ & $Q_{K_7}$ & $21$ & $14$ & $\mathbf{20}$ \\
+$Q_{4,4}$ & $16$ & $12$ & $\mathbf{14}$ & $Q_{K_8}$ & $28$ & $18$ & $\mathbf{25}$ \\
+$Q_{6,6}$ & $36$ & $24$ & $\mathbf{27}$ & $Q_{K_9}$ & $36$ & $23$ & $\mathbf{31}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact Jacobian lower bounds and symbolic $\Q[x,y,u,\varepsilon]$ border / mod-$\mathfrak{m}_u^2$ upper bounds; boldface entries strictly beat $|E(G)|$.}
+\label{tab:border-vals}
+\end{table}
+
+% ==============================================================================
+\section{All-Degree Full-$B_2$ Circuit-Size Laws and Exact Closures}\label{sec:b2}
+% ==============================================================================
+
+Here $S_{B_2}(f)$ denotes the minimum gate count of an unrestricted
+full-$B_2$ Boolean circuit (all $16$ binary connectives allowed) computing~$f$.
+Paper~52 proved the star-cover upper bound
+$S_{B_2}(Q_G)\le 2|E(G)|+\tau(G)-1$ and vertex-deletion lower bounds for
+$\deg_G(v)\in\{1,2\}$. We now extend vertex deletion and the $f_v=1$
+fan-out dichotomy to \emph{all} degrees $d\ge 1$.
+
+\begin{theorem}[All-Degree Full-$B_2$ Vertex Deletion and $f_v=1$ Dichotomy \vt{I.2}]\label{thm:b2-alldeg}
+Let $G=(V,E)$ be a simple graph, let $v\in V$ have degree $d=\deg_G(v)\ge 1$
+with neighbors $w_1,\dots,w_d$ and incident edge variables
+$U_v=\{u_1,\dots,u_d\}$, and assume $E(G-v)\neq\emptyset$. Let $C$ be an
+optimal full-$B_2$ circuit computing $Q_G$, with $f_v:=\outdeg_C(x_v)\ge 1$.
+\begin{enumerate}
+\item $S_{B_2}(Q_G)\ge S_{B_2}(Q_{G-v})+2d$.
+\item If $d\ge 2$ and $f_v=1$, then $S_{B_2}(Q_G)\ge S_{B_2}(Q_{G-v})+2d+1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), we prove inductively for all $r\ge 0$, all linearly independent
+$\F_2$-linear forms $\{L_i(x):i\in I\}$ ($|I|=r$, free of $x_v,U_v$), and
+all Boolean functions $R(x,u_{\mathrm{rest}})$ that any full-$B_2$
+circuit computing
+$F=Q_{G-v}\oplus x_v\bigl(\bigoplus_{i\in I}u_i L_i(x)\oplus R(x,u_{\mathrm{rest}})\bigr)$
+has size $\ge S_{B_2}(Q_{G-v})+2r$. The base $r=0$ sets $x_v=0$. For
+$r\ge 1$, every $u_i$ is essential; choose a topologically minimal gate
+$g^*=\phi(u_i,y)$ in the forward cone of $\{u_k:k\in I\}$. Then $y$ is
+either some $u_j$ ($j\neq i$) or a wire $h$ free of $\{u_k:k\in I\}$. If
+$\phi$ is \textsc{and}-type $(u_i\oplus a)(y\oplus b)\oplus c$, setting
+$u_i=a$ makes $g^*=c$ constant; since $F|_{u_i=a,x_v=0}=Q_{G-v}$ has
+degree~$3$, $g^*$ feeds a child $g^{(2)}$ and both are eliminated ($\ge 2$
+gates; any output negation is absorbed into its internal input gate). If
+$\phi$ is \textsc{xor}-type $u_i\oplus y\oplus c$, redirecting $u_i$ to
+$y\oplus c$ is strictly acyclic, adds $0$ gates, kills $g^*$ and a
+child~$g^{(2)}$, and preserves linear independence of $\{L_k\}$ (replacing
+$L_i,L_j$ by $L_i\oplus L_j$ when $y=u_j$, or absorbing
+$x_v(h|_{x_v=1}\oplus c)L_i(x)$ into $R'$ when $y=h$). Induction gives~(1).
+
+For~(2), suppose $d\ge 2$, $f_v=1$, and $|C|=S_{B_2}(Q_{G-v})+2d$. In the
+$d$-step elimination $C=C_0\supset C_1'\supset\dots\supset C_d'$, every
+step $t$ must kill \emph{exactly} $2$ gates ($g_t^*$ and its unique
+wire-collapsing child $g_t^{(2)}$), and $\outdeg_{C_d'}(x_v)=0$ (else
+setting $x_v=0$ kills another gate). Thus at step~$t$,
+$\outdeg(u_{i_t})\ge 2$ forbids $g_t^*$ from being \textsc{and}-type, and
+$\outdeg(x_v)$ can drop from $1$ to~$0$ at step~$d$ only via an
+\textsc{and}-type gate $g_d^*=(x_v\oplus a_d)(u_{i_d}\oplus b_d)\oplus c_d$
+with $\outdeg(x_v)=\outdeg(u_{i_d})=1$ (an \textsc{xor}-type gate would
+violate $\partial F_{d-1}/\partial u_{i_d}|_{x_v=0}=0\neq L_{i_d}$).
+Follow the unique outdegree-$1$ \textsc{xor}-chain
+$x_v=p_0\to p_1\to\dots\to p_m$ in $C_0$ until $p_m$ is either
+\textsc{and}-type or \textsc{xor}-type of outdegree $\ge 2$.
+\begin{itemize}
+\item If $p_m=(p_{m-1}\oplus a)(z\oplus b)\oplus c$ is \textsc{and}-type,
+  differentiating in $x_v$ gives $(z\oplus b)\Delta H=\bigoplus_{i=1}^d u_i x_{w_i}$.
+  Since $d\ge 2$, the bilinear form is irreducible over~$\F_2$, forcing
+  $z\oplus b=\bigoplus_{i=1}^d u_i x_{w_i}$. Across all $d$ steps, $z$
+  depends on $x_{-v}$, so $p_m$ is never $g_t^*$, and making $z$ constant
+  either kills a third gate or leaves $\outdeg(x_v)\ge 1$, a contradiction.
+\item If $p_m=x_v\oplus Y$ is \textsc{xor}-type with $\outdeg(p_m)\ge 2$,
+  then $p_m$ cannot be $g_t^*$, so $p_m$ must wire-collapse to $x_v$ at
+  some first step $t_0\le d-1$ when $Y$ reduces to $g_{t_0}^*$ (unique
+  child~$p_m$). Scheduling all eliminations other than $u_{i_{t_0}},u_{i_d}$
+  before $t_0$ yields an \textsc{and}-gate
+  $h_d=(x_v\oplus g_{t_0}^*\oplus w\oplus a_d)(u_{i_d}\oplus b_d)\oplus c_d$
+  with $w$ free of $u_{i_{t_0}},u_{i_d}$ and $\outdeg(u_{i_d})=1$. By the
+  Boolean chain rule,
+  $(x_v\oplus g_{t_0}^*\oplus w\oplus a_d)(\partial F/\partial h_d)=x_v L_{i_d}(x)$.
+  By linear independence of $L_{i_{t_0}},L_{i_d}$, choose $x_{-v}$ with
+  $L_{i_d}(x)=L_{i_{t_0}}(x)=1$ and set $x_v=1$. Here $g_{t_0}^*$ cannot
+  be constant in $u_{i_{t_0}}$ (else either $\outdeg(u_{i_{t_0}})\ge 2$
+  kills $\ge 3$ gates, or $\outdeg(u_{i_{t_0}})=1$ gives
+  $\partial F/\partial u_{i_{t_0}}=0\neq 1$); choosing $u_{i_{t_0}}$ so
+  $g_{t_0}^*\oplus w\oplus a_d=1$ yields $0=1$, a contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Read-Once-in-$u$ Full-$B_2$ Formula Law \vt{I.2}]\label{thm:rou-formula}
+For every finite simple graph $G=(V,E)$ and every pure-$x$ Boolean
+function $P(x)$, every full-$B_2$ formula~$T$ (internal outdegrees~$1$)
+that is read-once in all $|E(G)|$ edge variables $\{u_e:e\in E\}$ and
+computes $Q_G(x,u)\oplus P(x)$ has at least $L_x(T)\ge|E(G)|+\tau(G)$
+$x$-leaves. Hence $S_{\text{ro-}u\text{-form}}(Q_G)=2|E(G)|+\tau(G)-1$
+for every graph~$G$.
+\end{theorem}
+
+\begin{proof}
+Induct on $|E(G)|$ (base cases $|E|=0,1$ are immediate). For $|E(G)|\ge 2$,
+take a minimum-$x$-leaf formula $T$ with root $\phi(T_1,T_2)$ partitioning
+$E(G)=E_1\sqcup E_2$. If $\phi$ is \textsc{xor}-type, both $E_1,E_2$ are
+nonempty and induction plus subadditivity of~$\tau$ give
+$L_x(T)\ge(|E_1|+\tau(G_1))+(|E_2|+\tau(G_2))\ge|E(G)|+\tau(G)$. If $\phi$
+is \textsc{and}-type ($Q_G\oplus P'=A\cdot B$), both $E_A,E_B$ cannot be
+nonempty (otherwise for $e_1\in E_A,e_2\in E_B$, evaluating at $x=\mathbf{1}$
+forces $\partial^2(AB)/\partial u_{e_1}\partial u_{e_2}|_{x=\mathbf{1}}=1\neq 0$).
+Hence say $E_B=\emptyset$, so $B=B(x)$ satisfies $x_i x_j=1\implies B(x)=1$
+for all $(i,j)\in E(G)$. Picking $x^*$ with $B(x^*)=0$ and setting
+$\tilde{x}_v=x_v^*$ on essential variables $V(B)$ and $\tilde{x}_v=1$
+outside gives $B(\tilde{x})=0$, so $\{v:\tilde{x}_v=0\}\subseteq V(B)$ is
+a vertex cover of~$G$ and $L_x(T_2)\ge|V(B)|\ge\tau(G)$. In $T_1$, the
+same $x=\mathbf{1}$ second-derivative test prevents any \textsc{and}-gate
+from having $u$-leaves in both subtrees, and every two distinct edges
+$e_1,e_2$ differ at a point where $B(x)=1$; thus the lowest
+\textsc{and}-gates $a(e)$ above $u_e$ in $T_1$ are pairwise distinct with
+pairwise disjoint nonempty pure-$x$ sibling subtrees, giving
+$L_x(T_1)\ge|E(G)|$ and $L_x(T)\ge|E(G)|+\tau(G)$. Since a formula with
+$|E|+L_x$ leaves has $|E|+L_x-1$ gates, the star-cover upper bound matches.
+\end{proof}
+
+\begin{theorem}[$x_v$-Isolation $r=d$ Dichotomy via Asymmetric $\IP_d$ \vt{I.2}]\label{thm:ipd-iso}
+In an optimal full-$B_2$ circuit $C$ for $Q_G$, let
+$E_0=B\sqcup E_{\mathrm{wire}}$ ($B=E_{\mathrm{const}}\sqcup E_{\mathrm{dead}}$)
+be the gates eliminated on setting $x_v=0$, and let $r\in\{1,\dots,d\}$ be
+the number of variables in $U_v$ vanishing from $C_1=C\setminus E_0$. Then
+$|E_0|\ge 2r$, and if $f_v\le r-1$ then $|E_0|\ge 2r+1$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Let $c_B$ be the number of gates in $E_{\mathrm{const}}$ feeding
+$E_{\mathrm{wire}}$, $f_v^{(W)}$ the edges from $x_v$ into
+$E_{\mathrm{wire}}$, and $e_{\mathrm{comm}}$ the number of distinct base
+external wires entering $B$ from $C\setminus B$. Each Type-$2$ constant
+gate $g\in T_2\subseteq E_{\mathrm{const}}$ (whose two inputs collapse to
+the same/complementary live wire at $x_v=0$) contributes $2$ pins to its
+wire class, giving $P_{\mathrm{in}}(B)\ge e_{\mathrm{comm}}+|T_2|$.
+Counting the $2|B|$ pins of $B$ yields
+$2|B|\ge(|B|-|T_2|)+r+(e_{\mathrm{comm}}+|T_2|)$, so
+$|B|\ge r+e_{\mathrm{comm}}$ and
+$|E_0|=|B|+|E_{\mathrm{wire}}|\ge r+e_{\mathrm{comm}}+c_B+f_v^{(W)}$.
+At $x_v=1$, Alice (holding $u\in\F_2^r$, simulating $B$ and
+$E_{\mathrm{wire}}$) sends $c_B$ bits and Bob (holding $x\in\F_2^r$,
+simulating $C\setminus B$) sends $e_{\mathrm{comm}}$ bits to compute
+$\IP_r(u,x)$ with Bob outputting the answer (cf.\ Chor--Goldreich~\cite{ChorGoldreich}).
+For $1\le c_B\le r-1$, if $c_B+e_{\mathrm{comm}}\le r$, every leaf
+rectangle $A_\tau\times B_\tau$ saturates $|A_\tau||B_\tau|=2^r$, forcing
+$B_\tau=(A_\tau-A_\tau)^\perp\ni\mathbf{0}$ at every leaf~$\tau$,
+impossible whenever Bob speaks ($e_{\mathrm{comm}}\ge 1$). Thus
+$c_B+e_{\mathrm{comm}}\ge r+1$ and $|E_0|\ge 2r+1$. For $c_B=r$, equality
+forces $e_{\mathrm{comm}}=f_v^{(W)}=0$ and $|B|=r$; if $f_v\le r-1$, some
+$g_2\in B=E_{\mathrm{const}}$ must receive $g_1\in B$ and $u_j$ as an
+\textsc{and}-gate annihilated by $g_1|_{x_v=0}$, contradicting that
+$u\mapsto(g_1|_{x_v=1},\dots,g_r|_{x_v=1})$ is a bijection on $\F_2^r$.
+\end{proof}
+
+\begin{corollary}[Unconditional Full-$B_2$ Closures \vt{I.2}]\label{cor:b2-closures}
+\begin{enumerate}
+\item $S_{B_2}(Q_{K_3})=7$, $S_{B_2}(Q_{P_4})=7$, $S_{B_2}(Q_{2,2})=9$,
+  and $S_{B_2}(Q_{2,q})=4q+1$ for all $q\ge 2$.
+\item $S_{B_2}(Q_{C_5})=12$.
+\item $S_{B_2}(Q_{3,3})=20$, and $S_{B_2}(Q_{3,q})=6q+2$ for every
+  $q\ge 3$; moreover $2pq+2\le S_{B_2}(Q_{p,q})\le 2pq+\min(p,q)-1$ for
+  all $p,q\ge 4$.
+\item $S_{B_2}(Q_{K_4})=14$, and
+  $n^2-n+2\le S_{B_2}(Q_{K_n})\le n^2-2$ for all $n\ge 5$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In any size-$S$ full-$B_2$ circuit for $Q_G$ ($m=|E(G)|$), all inputs and
+$S-1$ internal gates have outdegree $\ge 1$, giving
+$\sum_{v\in V(G)}f_v\le 2S-(S-1)-m=S+1-m$.
+\begin{itemize}
+\item $Q_{K_3}$ ($S=6$): $\sum f_v\le 4<6\implies\exists f_v=1\implies S\ge 2+5=7$
+  (Theorem~\ref{thm:b2-alldeg}(2)); similarly $Q_{P_4}$ ($S=6$) forces an
+  internal degree-$2$ vertex with $f_v=1$, giving $S\ge 7$; $Q_{2,2}$
+  ($S=8$) has $\sum f_v\le 5<8\implies S\ge 4+5=9$, and
+  Theorem~\ref{thm:b2-alldeg}(1) gives $Q_{2,q}=4q+1$ ($q\ge 2$, so
+  $Q_{2,3}=13$).
+\item $Q_{C_5}$ ($S=11$): $\sum f_v\le 7<10\implies\exists f_v=1\implies
+  S\ge S_{B_2}(Q_{P_4})+5=12$.
+\item $Q_{3,3}$ ($S=19$): $\sum f_v\le 11<12\implies\exists f_v=1$
+  ($\deg=3$) $\implies S\ge S_{B_2}(Q_{2,3})+7=20$; deleting $q-3$
+  degree-$3$ vertices gives $S_{B_2}(Q_{3,q})=6q+2$ for all $q\ge 3$.
+\item $Q_{K_4}$ ($S=13$): $\sum f_v\le 8=2(4)$. Either some $f_v=1$,
+  giving $S\ge S_{B_2}(Q_{K_3})+7=14$, or else equality holds everywhere:
+  $f_{x_i}=2$, $\outdeg(u_e)=1$, and every non-output gate has outdegree
+  $1$, making $C$ a read-once-in-$u$ formula with $L_x(C)=8$,
+  contradicting Theorem~\ref{thm:rou-formula} ($L_x\ge 6+3=9>8$).
+\end{itemize}
+All matching star-cover upper bounds (and fiber-pigeonhole audits for
+$1\le c<d\le 12$) are truth-table verified in \vt{I.2} up to $Q_{K_5}$
+and $Q_{3,3}$ ($2^{15}$ inputs).
+\end{proof}
+
+Notably, cliques exhibit a stark divergence between multiplicative and
+full-$B_2$ complexity: multiplicative excess compresses to
+$\lceil\log_2(n+1)\rceil-1$ (Paper~52, Theorem~2.4), whereas
+$S_{B_2}(Q_{K_4})=14=2\binom{4}{2}+3-1$ experiences zero full-$B_2$
+compression.
+
+% ==============================================================================
+\section{Unrestricted Boolean Clique Closures and $Q_{3,3}/Q_{C_5}$ Barriers}\label{sec:bool-cliques}
+% ==============================================================================
+
+Paper~52 established $\MC_{u\text{-lin}}^{\mathrm{bool}}(Q_{K_4})=8$ and
+$7\le\MC_{\mathrm{bool}}(Q_{K_4})\le 8$. We now close
+$\MC_{\mathrm{bool}}(Q_{K_4})=8$ unconditionally (with no $u$-linearity
+hypothesis), which cascades via Paper~52's Vertex-Deletion Theorem to
+$K_5,K_6,K_7$.
+
+\subsection{Unrestricted Boolean $m_u=k$ Sum-Closure Theorem}\label{sec:sum-closure}
+
+\begin{theorem}[Unrestricted Boolean $m_u=k$ Sum-Closure Theorem]\label{thm:sum-closure}
+Let $H\subseteq\B[x]$ be a $k$-dimensional $\F_2$-subspace of functions
+on $x\in\F_2^n$ (linearly independent modulo $\Aff_n$), let
+$W:=\spanop_{\F_2}(1,H)$ ($\dim W=k+1$), and let $R(x)\in\B[x]$ be
+arbitrary. Suppose an unrestricted Boolean circuit $C$ computes
+$\bigoplus_{q=1}^k u_q h_q(x)\oplus R(x)$ using $m_Z$ $u$-free
+\textsc{and}-gates (generating $V_Z:=\spanop_{\F_2}(1,x,z_1,\dots,z_{m_Z})$)
+and $m_u=k$ $u$-dependent \textsc{and}-gates. Define the
+\emph{Sum-Closure} $\cC_\Sigma(V_Z;W)\subseteq W$ as the smallest subspace
+$U\subseteq W$ satisfying
+\[
+  V_Z\cap W\;\subseteq\; U
+  \qquad\text{and}\qquad
+  (V_Z+V_Z\cdot U)\cap W\;\subseteq\; U.
+\]
+Then $\cC_\Sigma(V_Z;W)=W$ (i.e., $\dim\cC_\Sigma(V_Z;W)=k+1$).
+\end{theorem}
+
+\begin{proof}
+Induct on $k\ge 0$ (for $k=0$, $1\in V_Z\cap W=W$). For $k\ge 1$, let
+$g_1=(\ell_A(u)\oplus a(x))\land(\ell_B(u)\oplus b(x))$ be the first
+$u$-dependent \textsc{and}-gate ($a,b\in V_Z$, without loss of generality
+$\ell_A(u)=u_k$). Substituting $u_k\leftarrow a(x)$ kills $g_1$ and leaves
+$V_Z$ fixed with $k-1$ $u$-dependent gates, so by induction
+$H'=\spanop(h_1,\dots,h_{k-1})\subseteq\cC_\Sigma(V_Z;W)$. If $\ell_B$ is
+independent of $\ell_A$, setting $B_1=0$ adds a second hyperplane
+$H''\subseteq\cC_\Sigma(V_Z;W)$, so $W=\spanop(1,H'+H'')\subseteq\cC_\Sigma(V_Z;W)$.
+Otherwise $\ell_B=\lambda u_k$ ($\lambda\in\{0,1\}$), so $g_1$ is free of
+$\{u_1,\dots,u_{k-1}\}$. Greedily eliminating $u_1,\dots,u_{k-1}$ kills
+all $k-1$ gates $g_2,\dots,g_k$; taking the Boolean difference
+$\Delta_{u_k}$ of the residual equation
+$u_k h_k\oplus\bigoplus_{j=1}^{k-1}P_j(x,u_k)h_j\oplus R=c_1 g_1\oplus(\text{affine in }u_k,V_Z)$
+gives
+\[
+  h_k(x)\oplus\bigoplus_{j=1}^{k-1}(\Delta_{u_k}P_j)(x)\cdot h_j(x)
+  \;=\; c_1(b(x)\oplus\lambda a(x)\oplus\lambda)\;\in\; V_Z.
+\]
+Each $P_j$ is an $\F_2$-linear combination of wires in $V_Z$, $u_k$, and
+$g_1$, so $\Delta_{u_k}P_j\in V_Z$. Because
+$h_1,\dots,h_{k-1}\in U:=\cC_\Sigma(V_Z;W)$, every product
+$(\Delta_{u_k}P_j)h_j$ lies in $V_Z\cdot U$, forcing
+$h_k\in(V_Z+V_Z\cdot U)\cap W\subseteq U$.
+\end{proof}
+
+\subsection{Unconditional Closure of $Q_{K_4}, Q_{K_5}, Q_{K_6}, Q_{K_7}$}\label{sec:qk4-close}
+
+\begin{theorem}[Unconditional Unrestricted Clique Closures \vt{I.3}]\label{thm:qk4-7}
+For unrestricted Boolean circuits (no $u$-linearity hypothesis),
+\[
+  \MC_{\mathrm{bool}}(Q_{K_4})=8,\qquad
+  \MC_{\mathrm{bool}}(Q_{K_5})=12,\qquad
+  \MC_{\mathrm{bool}}(Q_{K_6})=17,\qquad
+  \MC_{\mathrm{bool}}(Q_{K_7})=23.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose an unrestricted $7$-AND Boolean circuit computes $Q_{K_4}$ ($k=6$
+quadratics in $\B[x_0,x_1,x_2,x_3]$). We eliminate all branches in ten
+machine-verified steps (\vt{I.3}):
+\begin{enumerate}
+\item \emph{$m_Z=0$ on $Q_{K_4}$:} If $m_Z=1$ and $m_u=6$, all $35$
+  rank-$1$ quadratics $q_0$ satisfy
+  $\max_{q_0}\dim\cC_\Sigma(V_Z;W_{K_4})=4<7$,
+  violating Theorem~\ref{thm:sum-closure}. Thus $m_Z=0$ and $m_u=7$; write
+  $g_0=(\ell_0(u)\oplus\alpha_0(x))\land\allowbreak(\ell_0'(u)\oplus\beta_0(x))$
+  with $\ell_0\neq 0$.
+\item \emph{Hyperplanes $H_1$ ($63$ subspaces, $10$ $S_4$-orbits):}
+  Setting $\ell_0\oplus\alpha_0=c_0\in\{0,1\}$ leaves a $6$-AND circuit for
+  $M_{H_1}\oplus(\alpha_0\oplus c_0)E_0$ ($E_0\notin H_1$). Every orbit has
+  $\max_{q_0}\dim\cC_\Sigma(V_Z;W_{H_1})<6$, forcing $m_Z'=0$.
+\item \emph{Codimension-$2$ subspaces $H_2$ ($651$ subspaces, $53$
+  $S_4$-orbits):} Killing $g_1$ leaves a $5$-AND circuit for $H_2\subset H_1$
+  plus $R_2(x)$. Every orbit has $\max_{q_0}\dim\cC_\Sigma(V_Z;W_{H_2})<5$,
+  forcing $m_Z''=0$.
+\item \emph{Bottom-up $K_2$ classification ($53$ orbits, $651$ $2$-dim
+  subspaces, $425$ stabilizer-reduced $6$-var cosets):} Modulo
+  $A(K_2):=\spanop\{k,x_i k:k\in K_2\}\bmod\Aff_4$, exhaustive lossless
+  $6$-variable $\MC\ge 4$ testing leaves exactly $10/53$ surviving
+  $K_2$-orbits.
+\item \emph{Climbing $K_2\to H_3$ ($102$ orbits, $1{,}395$ $3$-dim
+  subspaces):} Testing either $\cC_\Sigma(1,3)$ viability or $m_Z=0,m_u=4$
+  ($u$-hyperplane pencil of $3$ valid $K_2$'s, or valid $K_2$ with a
+  pure-$x$ hyperplane valid at both $c\in\{0,1\}$) leaves exactly $9/102$
+  surviving $H_3$-orbits: $\#0,\#1,\#12,\#20,\#21,\#27,\#55,\#69,\#91$.
+\item \emph{Killing $\#0$ and $\#91$ ($K_{1,3}$ star-type):} Only
+  $\mathrm{mask}=0$ ($R\in A(H_3)$) survives, and
+  $\dim((E+A(H_3))/A(H_3))=3$, so flipping $c_2:0\to 1$ never keeps both
+  values in $\mathrm{mask}=0$.
+\item \emph{Killing $\#21,\#27,\#69$ (lossless $7$-var $\MC\ge 5$):} All
+  three survive only at $\mathrm{mask}=0$ with $6$ surviving $u$-planes.
+  The explicit $\GL_7(\F_2)$ matrix $[1,2,8,12,32,48,64]$ gives an exact
+  isomorphism $\#27\cong\#21$, and lossless grouped $6\to 7$-variable
+  $4$-AND lifting finds $0$ circuits across all $6$ $u$-planes of $\#21$
+  and $\#69$ ($>200{,}000$ lifted candidates).
+\item \emph{Zero-$y_3$ Pure-$x$ Obstruction on $\#1$ ($K_3$) and $\#12$
+  ($K_3(x_0,x_1,x_2\oplus x_3)$):} In coordinates $(y_0,y_1,y_2,y_3)$ with
+  $H_3\subset\B[y_0,y_1,y_2]$, each has a unique passing $q_0$ ($1$ of
+  $35$) which is free of~$y_3$. In any $m_Z=1,m_u=3$ circuit with $g_0=q_0$,
+  eliminating $u_1,u_2,u_3$ via elements of
+  $V_Z=\spanop(1,y_0,y_1,y_2,y_3,q_0)$ yields
+  $R\in A(H_3)+\B[y_0,y_1,y_2]+V_Z=A(H_3)+\B[y_0,y_1,y_2]$, forcing
+  $\mathrm{mask}=0$ (killing $m_Z=1$ on all $7$ nonzero cosets). Under
+  $m_Z=0,m_u=4$, odd masks $1,2,4,7$ have zero surviving $u$-hyperplanes,
+  while even masks $3,5,6$ force unique, \emph{pairwise disjoint}
+  $u$-linear parts.
+\item \emph{Climbing $H_3\to H_2$ ($20$ surviving $H_3$'s in
+  $\#1,\#12,\#20,\#55$):} Across all $651$ $H_2$'s, there are \emph{zero}
+  Case-(b) defect-active $g_2$ pencils, so
+  $g_2=(L_2(\hat{u})\oplus\alpha_2(x))\land\beta_2(x)$ is strictly
+  $u$-linear. Exactly $30/651$ $H_2$'s ($3$ orbits) survive, each with
+  $\dim A(H_2)=9/10$ and a unique $5$-dim absorbing envelope
+  $E_{\mathrm{abs}}(H_2)=E(K_4)\cap A(H_2)$. On $\mathrm{mask}=1$, $\#20$
+  and $\#55$ die immediately, while on the unique $K_3$-type
+  $H_3\subset H_2$, all $32$ choices of $\alpha_2\in\Aff_4$ flip
+  $c_2:0\to 1$ to two distinct nonzero masks ($r_0,r_1\neq 0,r_0\neq r_1$).
+  Because $g_2$ is strictly $u$-linear, flipping $c_2$ preserves the
+  $u$-linear part of $g_3$, contradicting pairwise disjointness of forced
+  $u$-linear parts. Hence only $\mathrm{mask}=0$ survives on all $30$
+  $H_2$'s.
+\item \emph{Climbing $H_2\to H_1\to Q_{K_4}$:} Requiring
+  $H_1\subseteq E_{\mathrm{abs}}(H_2)$ leaves only $10/63$ hyperplanes
+  $H_1$ ($6$ weight-$1$ and $4$ weight-$3$ dual vectors~$c_0$). Since
+  $\mathrm{odd}\oplus\mathrm{odd}=\mathrm{even}$, zero defect-active
+  $g_0$ pencils exist, forcing $g_0$ to be strictly $u$-linear. Every one
+  of the $10$ surviving $H_1$'s has $\dim A(H_1)=9/10$ and \emph{zero} of
+  the $32$ outside quadratics $E_0\notin H_1$ inside $A(H_1)$, so flipping
+  $c_0:0\to 1$ forces one branch into $\mathrm{mask}=1$ on $H_2$, a
+  contradiction.
+\end{enumerate}
+Hence $\MC_{\mathrm{bool}}(Q_{K_4})=8$. Iteratively applying Paper~52,
+Theorem~2.2 gives
+$\MC_{\mathrm{bool}}(Q_{K_n})\ge 8+\sum_{k=4}^{n-1}k=\binom{n}{2}+2$ for
+$n=5,6,7$, matching Paper~52, Theorem~2.4's $2$-seed affine-closure
+upper bound $\binom{n}{2}+\lceil\log_2(n+1)\rceil-1=\binom{n}{2}+2$ (all
+four witnesses verified in \vt{I.3}).
+\end{proof}
+
+\subsection{Sharp Structural Barriers on $Q_{3,3}$, $Q_{C_5}$, and Multiplexing}\label{sec:barriers}
+
+\begin{theorem}[All-$(p,q)$ $2$-Gate Bipartite Sum-Closure Barrier \vt{I.4}]\label{thm:bip-mz2}
+For all $p,q\ge 1$, let
+$W_{p,q}:=\spanop_{\F_2}(1,E(K_{p,q}))\subset\B[x_0,\dots,x_{p-1},y_0,\dots,y_{q-1}]$.
+For every $2$-gate $u$-free subcircuit $(q_0,q_1)$ generating
+$V_Z=\spanop(1,x,y,q_0,q_1)$,
+\[
+  \dim\cC_\Sigma(V_Z;W_{p,q})\;\le\; 3.
+\]
+Consequently, in any hypothetical unrestricted $11$-AND circuit for
+$Q_{3,3}$ ($k=9$), $m_Z^{(s)}\le 1$ across all six consecutive $u$-gate
+eliminations $s=0,\dots,6$, and $m_Z=2$ is impossible on $Q_{3,3}$ and on
+all $511$ hyperplanes~$H_1$.
+\end{theorem}
+
+\begin{proof}
+Every element of $W_{p,q}$ has degree $\le 2$ (constant or pure bilinear
+in $x\cdot y$). If $V_Z\cap W_{p,q}=\spanop(1)$, then
+$\dim\cC_\Sigma=1$. Otherwise $\dim(V_Z\cap W_{p,q})\in\{2,3\}$. For any
+nonzero bilinear $h=\sum_{r=1}^t X_r(x)Y_r(y)$ ($X_r,Y_r$ linearly
+independent) and linear $L=L_x(x)\oplus L_y(y)$, the cubic homogeneous
+part of $L\cdot h$ in $\B[x,y]$ is
+$\sum_{r=1}^t(L_x\wedge X_r)Y_r\oplus\sum_{r=1}^t X_r(L_y\wedge Y_r)$ in
+$(\bigwedge^2\F_2^p\otimes\F_2^q)\oplus(\F_2^p\otimes\bigwedge^2\F_2^q)$,
+which vanishes only if $t=1$ and $L\in\spanop(1,X_1,Y_1)$ (giving
+$L\cdot h\in\spanop(h)$ and zero new quadratics). For $q_0=X_1 Y_1\in W_{p,q}$
+and a second \textsc{and}-gate $q_1$ in $\spanop(1,x,y,q_0)$, cancelling
+cubics of $q_1\cdot q_0$ against $L\cdot q_0$ yields at most one further
+direction in $W_{p,q}$, capping $\dim\cC_\Sigma(V_Z;W_{p,q})\le 3$. On
+$Q_{3,3}$, \vt{I.4} exhaustively certifies $\max\dim\cC_\Sigma\le 3<10$
+over all $4$ $\GL_3(\F_2)\times\GL_3(\F_2)\times C_2$ orbits of $q_0$
+times all $2{,}667$ choices of $q_1$ ($10{,}668$ pairs).
+\end{proof}
+
+\begin{proposition}[Tight Vertex-Deletion $Z$-Gate Immunity \vt{I.4}]\label{prop:z-immune}
+If an unrestricted Boolean circuit $C$ computes $Q_G$ in
+$M=\MC_{\mathrm{bool}}(Q_{G-v})+\deg_G(v)$ \textsc{and}-gates, then no
+$u$-free gate $q_0=A(x)\land B(x)$ in $C$ can collapse to an affine
+function at $x_v=0$ (i.e., $x_v\notin\{A,B,A\oplus B\}$).
+\end{proposition}
+
+\begin{proof}
+Otherwise, Paper~52, Theorem~2.2's $\deg_G(v)$-step $u$-elimination kills
+$\deg_G(v)$ $u$-dependent gates (disjoint from~$q_0$) and setting $x_v=0$
+additionally kills~$q_0$, computing $Q_{G-v}$ in $< \MC_{\mathrm{bool}}(Q_{G-v})$
+gates.
+\end{proof}
+
+Verified consequences (\vt{I.4}):
+\begin{itemize}
+\item \emph{$Q_{3,3}$ ($11$ vs.\ $12$):} By $\GL_3(\F_2)\times\GL_3(\F_2)$
+  symmetry and $\MC_{\mathrm{bool}}(Q_{2,3})=8=11-3$,
+  Proposition~\ref{prop:z-immune} eliminates $357/651$ $2$-planes,
+  confining any $u$-free $q_0$ to the \emph{unique} orbit of
+  $(x_0\oplus y_0)(x_1\oplus y_1)$ ($294/651$). Across all $3$ rank orbits
+  covering all $49+294+168=511$ hyperplanes $H_1$, every $H_1$ fails
+  $m_Z'=2$ (Theorem~\ref{thm:bip-mz2}) and fails $10$-AND $2$-linear-seed
+  $m_Z=0$ ($0/651$).
+\item \emph{$Q_{C_5}$ ($7$ vs.\ $8$):} Tightness
+  $\MC_{\mathrm{bool}}(Q_{P_4})=5=7-2$ leaves $90/155$ immune $2$-planes
+  for~$q_0$ (removing $65$ with a weight-$1$ factor). On full $W_{C_5}$,
+  $\max\dim\cC_\Sigma(V_Z;W_{C_5})\le 4<5=\dim W_1<6=\dim W_{C_5}$,
+  simultaneously killing $m_Z=2$ on $Q_{C_5}$ and all $31$ hyperplanes
+  $H_1$; across the $7$ $D_5$-orbits, $26/31$ hyperplanes ($6/7$ orbits,
+  all except the $5$ coordinate $P_5$ hyperplanes) fail $6$-AND $2$-seed
+  $u$-linear closure.
+\item \emph{Zero-defect multiplexing tie on~$f_6$:} In Paper~52's Boolean
+  axis-cross ring $\cR_B=\F_2[u]/(u_i u_j:i\neq j,\,u_i^2-u_i)$, a gate
+  $(A_0\oplus h_1)(B_0\oplus h_2)$ with $h_1 h_2=0$ in $\cR_B$ and
+  $A_0 B_0=0$ has zero $\cR_B$-defect. On
+  $f_6=u_0(1\oplus x_1)(1\oplus x_2)y_1 y_2\oplus u_1 x_1 x_2(1\oplus y_1)(1\oplus y_2)$,
+  \vt{I.4} verifies an explicit $5$-AND non-$u$-linear zero-defect
+  circuit ($g_1=x_1 x_2$, $g_2=y_1 y_2$, $g_3=g_2 u_0$,
+  $g_4=(1\oplus y_1\oplus y_2\oplus g_2)u_1$,
+  $g_5=(g_1\oplus g_3)(1\oplus x_1\oplus x_2\oplus g_1\oplus g_4)$) tied
+  by a $5$-AND strictly $u$-linear circuit ($h_1=(x_1\oplus y_1)(x_2\oplus y_2)$,
+  $h_2=h_1(1\oplus x_1\oplus x_2)$, $h_3=h_2 y_1$, $h_4=h_2 u_1$,
+  $h_5=h_3(u_0\oplus u_1)$).
+\end{itemize}
+
+% ==============================================================================
+\part*{Part II: Complete Unconditional Exact $K=4$ Closure on $R_3^2$}
+\addcontentsline{toc}{part}{Part II: Complete Unconditional Exact $K=4$ Closure on $R_3^2$}
+% ==============================================================================
+
+Let $\K$ be any field and $V=\K^n$ ($n\ge 1$). For an exact constant-pole
+distortion-$1$ realization
+$\{P_p,H_h\}_{p,h\in\PG(2,3)}\subset\cF_{\K,4}^{\mathrm{const}}(V)$ of
+$28$-label $R_3^2$ ($\PG(2,3)\cup\{E_\pm\}$) with strict point spectrum
+$\alpha_1>\alpha_2>\alpha_3>\alpha_4$ (all multiplicities $m_i>0$) and
+opposite line spectrum $-\alpha_4>-\alpha_3>-\alpha_2>-\alpha_1$, denote
+the flag filtrations by
+\[
+  0\subset V_1(p)\subset V_2(p)\subset V_3(p)\subset V,\qquad
+  0\subset W_1(h)\subset W_2(h)\subset W_3(h)\subset V,
+\]
+where $V_k(p):=\{P_p\ge\alpha_k\}$ and $W_k(h):=\{H_h\ge -\alpha_{5-k}\}$.
+By exact constant-pole $\mathrm{CAT}(0)$ $4$-pod rigidity (Paper~41,
+Proposition~2.1; cf.\ Birkhoff~\cite{Birkhoff},
+Bridson--Haefliger~\cite{BridsonHaefliger}, Toyoda~\cite{Toyoda}): for
+$p\notin h$, $H_h=-P_p$ in a Birkhoff common basis so
+$V=V_k(p)\oplus W_{4-k}(h)$; for $p\neq q\in h$, $P_p+P_q=H_h$; for
+$h\neq g\ni p$, $H_h+H_g=P_p$; and for any $3$-frame $(p_1,p_2,p_3)$ with
+opposite lines $(h_1,h_2,h_3)$, $P_{p_1}+P_{p_2}+P_{p_3}=0$ in a single
+adapted basis.
+
+We fix standard $\PG(2,3)$ coordinates (Hirschfeld~\cite{Hirschfeld},
+incidence $p\cdot h\equiv 0\pmod 3$):
+$3$-frame $p_1=(1,0,0),p_2=(0,1,0),p_3=(0,0,1)$ with opposite lines
+$h_1=(1,0,0),h_2=(0,1,0),h_3=(0,0,1)$; six side points
+$d=(0,1,1),d'=(0,1,2)\in h_1$, $e=(1,0,1),e'=(1,0,2)\in h_2$,
+$f=(1,1,0),f'=(1,2,0)\in h_3$; four interior points
+$x=(1,1,1),y=(1,1,2),z=(1,2,1),w=(1,2,2)$; six diagonal lines
+\begin{align*}
+  g_d&=\{p_1,d,x,w\},& g_{d'}&=\{p_1,d',y,z\},&
+  g_e&=\{p_2,e,x,z\},\\
+  g_{e'}&=\{p_2,e',y,w\},& g_f&=\{p_3,f,x,y\},&
+  g_{f'}&=\{p_3,f',z,w\};
+\end{align*}
+and (in Proof~B of Theorem~\ref{thm:fam7}) the non-frame line
+$\ell_3=(1,2,1)=\{d,e',f,z\}$.
+
+\section{Unconditional Characteristic-$2$ Elimination of Family $\#15$}\label{sec:fam15}
+
+Family~$\#15$ has point spectrum $(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=(2,1,0,-1)$,
+line spectrum $(1,0,-1,-2)$, and active zero-sum triples $(1,4,4)$,
+$(2,3,4)$, and $(3,3,3)$.
+
+\begin{theorem}[Family~$\#15$ Impossibility over Every Characteristic-$2$ Field \vt{II.1}]\label{thm:fam15}
+Let $\K$ be any field with $\operatorname{char}(\K)=2$. No exact
+constant-pole distortion-$1$ realization of $28$-label $R_3^2$ in
+Family~$\#15$ ($(2,1,0,-1)$) exists over~$\K$ for any $n\ge 1$ and any
+positive parameters $(r,s,t)\in\Z_{>0}^3$.
+\end{theorem}
+
+\begin{proof}
+Only the $9$ lines $\{h_1,h_2,h_3,g_d,g_{d'},g_e,g_{e'},g_f,g_{f'}\}$ are used.
+
+\emph{Step~1 (Canonical $10$-block decomposition).} As proved in
+Paper~54, Theorem~3.3, every $3$-frame $(p_1,p_2,p_3)$ has
+$S_3$-symmetric positive multiplicities $(r,s,t)\in\Z_{>0}^3$ with
+$n=3r+6s+t$ and $m=(r,2s,2s+t,2r+2s)$. Setting
+$A_i:=V_1(p_i)$ ($\dim r$),
+$C_{ij}:=V_2(p_i)\cap V_3(p_k)$ ($\dim s$, $\{i,j,k\}=\{1,2,3\}$, where
+$(P_i,P_j,P_k)=(1,-1,0)$), and
+$T_0:=V_3(p_1)\cap V_3(p_2)\cap V_3(p_3)$ ($\dim t$, where
+$P_1=P_2=P_3=0$) yields
+\[
+  V \;=\; (A_1\oplus A_2\oplus A_3)\oplus\bigoplus_{i\neq j}C_{ij}\oplus T_0,
+\]
+with $W_1(h_1)=A_2\oplus A_3\oplus C_{21}\oplus C_{31}$,
+$V_3(p_1)=A_1\oplus C_{12}\oplus C_{13}\oplus C_{23}\oplus C_{32}\oplus T_0$,
+$V=W_1(h_1)\oplus V_3(p_1)$, and cyclic analogues.
+
+\emph{Step~2 (Pair-sum consequences).} Checking all
+$(a,b)\in\{2,1,0,-1\}^2$ with $a+b\in\{1,0,-1,-2\}$ (\vt{II.1}):
+(i) $a=2$ pairs uniquely with $b=-1$, so for $p\neq q\in h$,
+$A_p:=V_1(p)\subseteq W_1(h)$ and $A_p\cap V_3(q)=\{0\}$;
+(ii) $a+b=1$ with $a<0$ occurs uniquely at $(-1,2)$, so
+$W_1(g_q)\subseteq V_3(p_i)+A_q$ for $g_q=\overline{p_i q}$;
+(iii) $V_2(p)\cap V_2(q)=\{0\}$; and
+(iv) $(1,1)\to 2$ is unique among line scores, so
+$W_1(g)\cap W_1(g')=A_p$ for distinct $g,g'\ni p$.
+
+\emph{Step~3 (Quadrangle maps and $\phi_{d'}^2=I_r$).} For
+$q\in\{d,d'\}\subset h_1$, we have
+$W_1(h_1)=A_3\oplus(W_1(h_1)\cap V_3(p_2))=A_2\oplus(W_1(h_1)\cap V_3(p_3))$.
+Because $A_q\subseteq W_1(h_1)$ avoids $V_3(p_2)$ and $V_3(p_3)$ with
+$\dim A_q=r$, both projections onto $A_2,A_3$ are isomorphisms, defining
+$\phi_q:=\pi_{A_3}\circ(\pi_{A_2}|_{A_q})^{-1}:A_2\xrightarrow{\sim}A_3$
+and cyclically $\phi_e,\phi_{e'}:A_1\xrightarrow{\sim}A_3$ and
+$\phi_f,\phi_{f'}:A_1\xrightarrow{\sim}A_2$. At $x\in g_d\cap g_e\cap g_f$,
+$A_x\subseteq W_1(g_d)\subseteq V_3(p_1)+A_d$ gives
+$\pi_{A_3}(a_x)=\phi_d\pi_{A_2}(a_x)$, and similarly for $g_e,g_f$; since
+$\pi_{A_1}|_{A_x}$ is an isomorphism, $\phi_d\phi_f=\phi_e$. Applying the
+same argument to $y,z,w$ gives
+$\phi_d\phi_f=\phi_e$, $\phi_{d'}\phi_f=\phi_{e'}$,
+$\phi_{d'}\phi_{f'}=\phi_e$, and $\phi_d\phi_{f'}=\phi_{e'}$. Gauge-fixing
+$\phi_d=\phi_f=I_r$ forces $\phi_e=I_r$, $\phi_{e'}=\phi_{d'}$,
+$\phi_{f'}=\phi_{d'}^{-1}$, and $\phi_{d'}^2=I_r$.
+
+\emph{Step~4 (Characteristic-$2$ eigenvector).} Since
+$\operatorname{char}(\K)=2$, $(\phi_{d'}+I_r)^2=\phi_{d'}^2+I_r=0$, so
+choose $0\neq v\in\ker(\phi_{d'}+I_r)\le A_1$. Let $a_x,a_y,a_z,a_w$ be
+the unique vectors in $A_x,A_y,A_z,A_w$ with $\pi_{A_1}(a_*)=v$. All four
+satisfy $\pi_{A_1}=\pi_{A_2}=\pi_{A_3}=v$, and projecting along
+$V_3(p_i)$ forces matching $(C_{21},C_{31})$-coordinates on $(a_x,a_w)$
+and $(a_y,a_z)$, matching $(C_{12},C_{32})$ on $(a_x,a_z)$ and $(a_y,a_w)$,
+and matching $(C_{13},C_{23})$ on $(a_x,a_y)$ and $(a_z,a_w)$. Set
+$w_{xy}:=a_x+a_y\in W_1(g_f)$ and $w_{zw}:=a_z+a_w\in W_1(g_{f'})$. In
+characteristic~$2$, $v+v=0$, so both vectors have zero
+$(A_1,A_2,A_3,C_{13},C_{23})$-coordinates (hence lie in $V_3(p_3)$) and
+share identical $(C_{12},C_{21},C_{31},C_{32})$-coordinates
+$(u_{12},u_{21},u_{31},u_{32})$.
+
+\emph{Step~5 (Splitting of $W_1(g_f)\cap V_3(p_3)$).} In a Birkhoff
+common basis of $(P_{p_3},P_f)$ on $g_f$,
+$W_1(g_f)\cap V_3(p_3)=\{H_{g_f}=1,\,P_{p_3}\ge 0\}$ corresponds to
+$(P_{p_3},P_f)\in\{(2,-1),(1,0),(0,1)\}$ and splits as
+$E_{p_3,g_f}\oplus F_{f,p_3}$ where
+$E_{p_3,g_f}:=V_2(p_3)\cap W_1(g_f)\subseteq A_3\oplus C_{31}\oplus C_{32}$
+and $F_{f,p_3}:=V_2(f)\cap V_3(p_3)$. Since $f\in h_3$, $V_2(f)\subseteq W_2(h_3)=\{P_3\le 0\}$,
+so intersecting with $V_3(p_3)$ gives
+$F_{f,p_3}\subseteq C_{12}\oplus C_{21}\oplus T_0$, disjoint from
+$A_3\oplus C_{31}\oplus C_{32}$. Writing $w_{xy}=e+f_0$ and
+$w_{zw}=e'+f_0'$ forces $e=e'=(0,u_{31},u_{32})\in W_1(g_f)\cap W_1(g_{f'})\cap(C_{31}\oplus C_{32})=A_3\cap(C_{31}\oplus C_{32})=\{0\}$,
+hence $u_{31}=u_{32}=0$. Cyclically all six $u_{ij}=0$, so
+$w_{xy}=f_0\in V_2(f)\cap T_0\subseteq V_2(f)\cap W_2(h_1)=\{0\}$ (as
+$f\notin h_1$ implies $H_{h_1}=-P_f\le -1$ on $V_2(f)$). Thus $a_x=a_y\in A_x\cap A_y=\{0\}$,
+contradicting $\pi_{A_1}(a_x)=v\neq 0$.
+\end{proof}
+
+\paragraph{Characteristic-$3$ benchmark and characteristic-$2$ Hesse sharpness models \vt{II.1}.}
+Every characteristic-independent identity of Steps~1--5 holds identically
+on both characteristic-$3$ benchmark models $\Sym^3(\F_3^3)$ ($\dim 10$,
+$(r,s,t)=(1,1,1)$, all $784$ pairs exact at scale~$3/2$) and
+$(\F_3^3)^{\otimes 3}$ ($\dim 27$, $(r,s,t)=(1,3,6)$, exact scale~$1$),
+both escaping Step~4 at $\phi_{d'}=-I_r$ (since $I_r-\phi_{d'}=2I_r$ is
+invertible in~$\F_3$). Conversely, on the Hesse affine plane
+$\AG(2,3)\subset\PG(2,\F_4)$ ($\F_4=\F_2[\omega]/(\omega^2+\omega+1)$,
+$9$ points, $12$ lines), $\Sym^3(\F_4^3)$ ($\dim_{\F_2}=20$) with point
+filtrations $\langle p^3\rangle\subset p^2\F_4^3\subset p(\F_4^3)^2\subset\Sym^3(\F_4^3)$
+(dims $1,3,6,10$) and line filtrations
+$(\ker h)^3\subset(\ker h)^2\F_4^3\subset(\ker h)(\F_4^3)^2\subset\Sym^3(\F_4^3)$
+(dims $4,7,9,10$) matches all $23\times 23=529$ squared distances of
+$\AG(2,3)\cup\{E_\pm\}$ identically over~$\F_2$ (distances $(1,3,4)$,
+scale~$3/2$), confirming that all $13$ points of $\PG(2,3)$ are essential.
+
+% ==============================================================================
+\section{Family $\#7$, Zero-Gap Hardening of $\#8,\#2$, and $K=3$ Family~(iv)}\label{sec:fam7}
+% ==============================================================================
+
+\subsection{Filtration-Shearing Discovery and Unified Statement}\label{sec:shearing}
+
+In Paper~54, Theorem~3.2 (Case~C), the elimination of Family~$\#8$
+($(2,1,0,-2)$) assumed that $R_h(p,q):=V_2(p)\cap V_2(q)\subseteq W_1(h)$
+is independent of the pair $\{p,q\}\subset h$. Because $V_2(p)$ is a
+filtration ($V_1(p)\subset V_2(p)$) rather than a canonical eigenspace, a
+vector in $V_2(p)\cap W_1(h)=E_{p,h}\oplus R_h(p,r)$ can shear into
+$E_{p,h}=V_1(p)\cap W_1(h)$ when changing to a third point $r\in h$.
+Indeed, the irreducible $15$-dimensional $\F_3$ model
+$\ker(\tr)\subset\Sym^2(\F_3^3)\otimes(\F_3^3)^*$ of Family~$\#7$
+($a=1,b=1,c=2$, exact $784$-pair $R_3^2$ at scale~$12$, \vt{II.2}) has
+$\dim(V_2(p)\cap V_2(q))=1$ for every collinear pair $p\neq q\in h$, yet
+$\bigcap_{p\in h}V_2(p)=\{0\}$ identically.
+
+The theorem below operates purely on the canonical $6$-block layer $V_6$
+with \emph{zero} assumption on $R_h(p,q)$ shearing, simultaneously killing
+$\#7$, retroactively hardening $\#8$ and dual $\#2$, and giving a $20$-line
+linear-algebra proof of Paper~51, Theorem~3.1 ($K=3$ Family~(iv)).
+
+\begin{theorem}[Unified Impossibility of $\#7$, $\#8$, $\#2$, and $K=3$ Family~(iv) \vt{II.2}]\label{thm:fam7}
+Let $\K$ be any field with $\operatorname{char}(\K)=2$. None of the
+following constant-pole exact distortion-$1$ families on $28$-label
+$R_3^2$ admits a realization over~$\K$ for any $n\ge 1$ and positive
+multiplicity parameters:
+\begin{enumerate}
+\item \textbf{Family~$\#7$:} $(5,2,-1,-4)$, $n=6a+3b+3c$,
+  $m=(2a,2b+c,2a+2c,2a+b)$, $a,b,c\in\Z_{>0}$;
+\item \textbf{Family~$\#8$} (and dual \textbf{$\#2$}): $(2,1,0,-2)$,
+  $n=6a+3b+t$, $m=(2a,2b,2a+t,2a+b)$, $a,b,t\in\Z_{>0}$;
+\item \textbf{$K=3$ Family~(iv)} ($b=0$): $(1,0,-1)$, $n=6a+t$,
+  $m=(2a,2a+t,2a)$, $a\in\Z_{>0}$, $t\ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Common Geometric Setup (All Fields $\K$)}\label{sec:fam7-setup}
+
+For $K=3$ Family~(iv), set $b=0$, $V_2=V_1$, and read $V_3,W_3$ as
+$V_2,W_2$. Since $-2\alpha_4>\alpha_1$ in all three cases ($8>5$, $4>2$,
+$2>1$), $W_1(g)\cap W_1(g')=\{0\}$ for distinct lines $g,g'\ni p$. Set
+$E_{p,h}:=V_1(p)\cap W_1(h)$. On any $3$-frame $(p,q,r)$, vectors with
+$P_p=\alpha_1$ lie in $E_{p,\overline{pq}}\oplus E_{p,\overline{pr}}$, so
+$\dim E_{p,g}+\dim E_{p,g'}=m_1$ for all distinct $g,g'\ni p$; since $4$
+lines pass through~$p$, every $E_{p,g}$ has dimension $a:=m_1/2>0$, and
+$V_1(p)=E_{p,g}\oplus E_{p,g'}$.
+
+On our fixed $3$-frame, define $E_{ij}:=V_1(p_i)\cap W_1(h_j)$ ($\dim a$),
+$B_i:=V_2(p_j)\cap V_2(p_k)$ ($\dim b$, $\{i,j,k\}=\{1,2,3\}$), and
+$R_{\mathrm{rem}}:=V_3(p_1)\cap V_3(p_2)\cap V_3(p_3)$ ($\dim 3c$ in $\#7$)
+or $W_2(h_1)\cap W_2(h_2)\cap W_2(h_3)$ ($\dim t$ in $\#8$/(iv)). Setting
+$V_6:=E_{12}\oplus E_{21}\oplus E_{13}\oplus E_{31}\oplus E_{23}\oplus E_{32}$
+gives $V=V_6\oplus(B_1\oplus B_2\oplus B_3)\oplus R_{\mathrm{rem}}$ with
+$V_1(p_1)=E_{12}\oplus E_{13}$, $W_1(h_1)=E_{21}\oplus E_{31}\oplus B_1$,
+$V=V_3(p_1)\oplus W_1(h_1)$, and $V=V_1(p_1)\oplus W_3(h_1)$.
+
+Two zero-coupling lemmas govern every diagonal line $g_q=\overline{p_1 q}$
+($q\in\{d,d'\}\subset h_1$):
+\begin{itemize}
+\item \textbf{Lemma~L1 ($\pi_{V_6}(R_{g_q})=\{0\}$):} On
+  $R_{g_q}:=V_2(p_1)\cap V_2(q)\subseteq W_1(g_q)$ ($\dim b$), we have
+  $P_{p_1}=\alpha_2$, hence $H_{h_1}=-\alpha_2$, so
+  $R_{g_q}\subseteq V_2(p_1)\cap W_3(h_1)\subseteq B_2\oplus B_3\oplus R_{\mathrm{rem}}$
+  and $\pi_{V_6}(R_{g_q})=\{0\}$.
+\item \textbf{Lemma~L2 ($W_2(g_q)$-pinning):} On $g_q=\overline{p_1 q}$,
+  the only pair summing to $H_{g_q}\ge -\alpha_3$ with $P_{p_1}<\alpha_3$
+  is $(\alpha_4,\alpha_1)$ (lying in $V_1(q)$). Thus
+  $W_2(g_q)\subseteq V_3(p_1)+V_1(q)$. Since
+  $V_1(q)=E_{q,h_1}\oplus E_{q,g_q}$ with $E_{q,g_q}\subseteq V_3(p_1)$,
+  projecting along $V_3(p_1)$ onto $W_1(h_1)$ yields
+  $\pi_{W_1(h_1)}(W_2(g_q))\subseteq E_{q,h_1}$.
+\end{itemize}
+Denote $V_6$-coordinates by $(v_{12},v_{21},v_{13},v_{31},v_{23},v_{32})$.
+For $q\in\{d,d'\}$, $E_{p_1,g_q}$ defines an isomorphism
+$\alpha_q:E_{12}\xrightarrow{\sim}E_{13}$ ($v_{13}=\alpha_q v_{12}$) with
+$\alpha_d-\alpha_{d'}\in\GL(E_{12},E_{13})$ (as
+$W_1(g_d)\cap W_1(g_{d'})=\{0\}$); $E_{q,h_1}$ defines
+$M_q:E_{21}\xrightarrow{\sim}E_{31}$ ($v_{31}=M_q v_{21}$), which by
+Lemma~L2 holds on all of $W_2(g_q)$; and $E_{q,g_q}$ defines
+$A_q:E_{23}\xrightarrow{\sim}E_{32}$ ($v_{32}=A_q v_{23}$). By Lemma~L1,
+every $v\in W_1(g_q)=E_{p_1,g_q}\oplus R_{g_q}\oplus E_{q,g_q}$ obeys
+$v_{21}=v_{31}=0$, $v_{13}=\alpha_q v_{12}$, and $v_{32}=A_q v_{23}$.
+Cyclically we obtain $\alpha_e,\alpha_{e'}:E_{21}\to E_{23}$,
+$M_e,M_{e'}:E_{12}\to E_{32}$, $A_e,A_{e'}:E_{13}\to E_{31}$, and
+$\alpha_f,\alpha_{f'}:E_{31}\to E_{32}$, $M_f,M_{f'}:E_{13}\to E_{23}$,
+$A_f,A_{f'}:E_{12}\to E_{21}$.
+
+\subsection{Proof A: Direct $20$-Line $9$-Line Quadrangle Proof ($\implies u^2=I_a$)}\label{sec:fam7-A}
+
+\begin{proof}[Proof A of Theorem~\ref{thm:fam7}]
+Let $u_*\in\{x,y,z,w\}$ have concurrent diagonals $(g_{q_1},g_{q_2},g_{q_3})$:
+$x:(d,e,f)$, $y:(d',e',f)$, $z:(d',e,f')$, $w:(d,e',f')$. Since
+$V_1(u_*)\subseteq W_2(g_{q_1})\cap W_2(g_{q_2})\cap W_2(g_{q_3})$ and
+$\pi_{V_1(p_i)}:V_1(u_*)\xrightarrow{\sim}V_1(p_i)$, evaluating on
+$E_{u_*,g_{q_1}}$, $E_{u_*,g_{q_2}}$, and $E_{u_*,g_{q_3}}$ yields:
+\begin{align*}
+  \text{(E1)}\;\; A_{q_1}M_{q_3}\alpha_{q_1}&=M_{q_2}, &
+  \text{(E2)}\;\; A_{q_2}M_{q_3}^{-1}\alpha_{q_2}&=M_{q_1}, &
+  \text{(E3)}\;\; \alpha_{q_3}M_{q_1}A_{q_3}&=M_{q_2}.
+\end{align*}
+Decomposing any $v\in E_{u_*,g_{q_3}}\subset V_1(u_*)=E_{u_*,g_{q_1}}\oplus E_{u_*,g_{q_2}}$
+as $v=v^{(1)}+v^{(2)}$ forces $v_{12}=v_{12}^{(1)}$ and
+$v_{21}=v_{21}^{(2)}=A_{q_3}v_{12}^{(1)}$, whence block~$23$ ($v_{23}=0$)
+and blocks~$32,31$ ($v_{32}=\alpha_{q_3}v_{31}$) yield:
+\begin{align*}
+  \text{(E4)}\;\; M_{q_3}\alpha_{q_1}+\alpha_{q_2}A_{q_3}&=0, &
+  \text{(E5)}\;\; A_{q_1}M_{q_3}+\alpha_{q_3}A_{q_2}&=0.
+\end{align*}
+Identify all six blocks with $\K^a$ along the spanning tree
+$E_{12}\xrightarrow{\alpha_d}E_{13}\xrightarrow{A_e}E_{31}\xrightarrow{\alpha_f}E_{32}\xleftarrow{A_d}E_{23}\xleftarrow{\alpha_e}E_{21}$,
+setting $\alpha_d=A_e=\alpha_f=A_d=\alpha_e=I_a$. Write
+$N:=M_{d'}\in\GL_a(\K)$ and $u:=\alpha_{d'}\in\GL_a(\K)$ (with
+$I_a-u=\alpha_d-\alpha_{d'}\in\GL_a(\K)$). Evaluating (E1)--(E5):
+\begin{enumerate}
+\item At $x=(d,e,f)$: (E5) gives $M_f=-I_a$; (E4) gives $A_f=I_a$; (E1)
+  and (E2) give $M_e=M_d=-I_a$.
+\item At $y=(d',e',f)$: (E3) gives $M_{e'}=N$; (E1) gives
+  $A_{d'}=-Nu^{-1}$; (E4) gives $\alpha_{e'}=u$; (E5) gives
+  $A_{e'}=-Nu^{-1}$.
+\item At $w=(d,e',f')$: (E1) gives $M_{f'}=N$; (E2) gives
+  $(-Nu^{-1})N^{-1}u=-I_a\implies Nu=uN$; (E4) gives $A_{f'}=-u^{-1}N$ (and
+  (E5) gives $\alpha_{f'}=u$).
+\item At $z=(d',e,f')$: (E2) gives $N^2=I_a$, and (E4) gives
+  $Nu+A_{f'}=0\implies Nu=u^{-1}N$.
+\end{enumerate}
+Combining $uN=Nu=u^{-1}N$ and cancelling $N\in\GL_a(\K)$ yields $u^2=I_a$
+over \emph{every} field~$\K$. In characteristic~$2$,
+$(I_a+u)^2=I_a+u^2=0$, contradicting $I_a+u=I_a-u\in\GL_a(\K)$.
+\end{proof}
+
+\begin{remark}[Odd-characteristic escapes and Paper~43's group~$\Gamma$]
+Over $\F_p$ ($p\ge 3$), $u^2=I_a$ and $I_a-u\in\GL_a(\F_p)$ force $u=-I_a$
+(escaping via $I_a-(-I_a)=2I_a\in\GL_a(\F_p)$). Paper~43's $3$-relator
+group~$\Gamma$ for $K=3$ Family~(iv) admitted $\GL_6(\F_2)$ solutions
+because it omitted Lemma~L2 ($W_2(g_q)\subseteq V_3(p_1)+V_1(q)$);
+restoring Lemma~L2 collapses the system in $20$ lines.
+\end{remark}
+
+\subsection{Proof B: Universal $24$-Dim $\F_2$-Algebra $\cA_{\#7}$ and Rank Stability}\label{sec:fam7-B}
+
+Independently of (E4)--(E5) at $y,z,w$, using only (E1)--(E3) at
+$x,y,z,w$, the $x$-triangle $\alpha_f A_e\alpha_d=A_d\alpha_e A_f$, and
+the single non-frame line $\ell_3=\{d,e',f,z\}$ yields both a second proof
+and a dimension-free rank-stability inequality.
+
+\begin{proof}[Proof B of Theorem~\ref{thm:fam7}]
+In the same spanning-tree gauge, (E1)--(E3) at $x$ plus the $x$-triangle
+($A_f=I_a$) force $M_d=M_e=M_f=:M$ with $M^2=I_a$. Putting $N:=M_{d'}$ and
+$u:=\alpha_{d'}$, (E1)--(E3) at $y,z,w$ force $M_{e'}=M_{f'}=N$ with
+$N^2=I_a$, $A_{d'}=Nu^{-1}M$, and setting $K:=MN\in\GL_a(\K)$ (so
+$M^2=I_a$ and $MKM=K^{-1}$),
+\[
+  R_B \;:=\; Ku - uK^{-1} \;=\; 0.
+\]
+On $\ell_3=\{d,e',f,z\}$, since $h_1\cap\ell_3=\{d\}$, pairing
+$(H_{h_1},H_{\ell_3})$ gives $\dim(W_1(\ell_3)\cap W_3(h_1))=a+b$, so
+$\pi_{V_1(p_1)}(W_1(\ell_3))=\pi_{V_1(p_1)}(E_{f,\ell_3})$ has dimension~$a$
+and is the graph of an isomorphism $Y:E_{12}\xrightarrow{\sim}E_{13}$.
+Repeating on $h_2,h_3$ gives $X,Y,Z\in\GL_a(\K)$ such that every
+$v\in W_1(\ell_3)$ obeys $v_{13}=Yv_{12}$, $v_{21}=Zv_{23}$,
+$v_{32}=Xv_{31}$ (zero $B$- or $R_{\mathrm{rem}}$-coupling). Evaluating on
+$E_{d,\ell_3}$, $E_{f,\ell_3}$, and $E_{z,\ell_3}$ gives $Z=MX^{-1}$,
+$Y=MXM$, and
+\[
+  u \;=\; MXM - X^{-1}M, \qquad\text{and}\qquad
+  R_A \;:=\; KXK - X^2 \;=\; 0.
+\]
+In the free group algebra
+$\F_2[D_\infty*\Z]=\F_2\langle M,K^{\pm 1},X^{\pm 1}\rangle/\langle M^2=1,\,MK=K^{-1}M\rangle$
+(characteristic~$2$), consider the two-sided quotient
+$\cA_{\#7}:=\F_2[D_\infty*\Z]/(R_A,R_B)$ with $u=MXM+X^{-1}M$,
+$R_A=KXK+X^2$, $R_B=Ku+uK^{-1}$. Exact free-algebra two-sided ideal
+certificates verified in \vt{II.2} (Table~\ref{tab:certs}) give
+$L_{\mathrm{XXX}}:=X^3+X^2+X+1+X^{-1}+X^{-2}\in(R_A,R_B)$ and
+$L_{u^2}:=u^2+X^2+X^{-2}\in(R_A,R_B)$, yielding the $3$-term finale
+\[
+  u^2(u+1)^2 \;=\; u^4+u^2
+  \;=\; L_{u^2}(u^2+1)+(X^2+X^{-2})L_{u^2}+(X+1+X^{-1}+X^{-2})L_{\mathrm{XXX}}
+  \;\in\; (R_A,R_B).
+\]
+In any exact characteristic-$2$ representation, $R_A=R_B=0$ forces
+$u^2(u+I_a)^2=0$; multiplying by $u^{-2}$ yields $(I_a+u)^2=0$,
+contradicting $I_a+u\in\GL_a(\K)$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Certificate & Target Identity in $\F_2[D_\infty*\Z]$ & Total & $R_A$ & $R_B$ & Key Corollaries \\
+\midrule
+\texttt{CERT\_L\_MX}  & $MX^{-1}+M+X^{-1}+K^2$ & $75$ & $44$ & $31$ & $(1+M)(1+K^2)=0;\,K^4=1$ \\
+\texttt{CERT\_L\_XXX} & $X^3+X^2+X+1+X^{-1}+X^{-2}$ & $110$ & $73$ & $37$ & $X^6+1=X^2(X+1)L_{\mathrm{XXX}}=0$ \\
+\texttt{CERT\_L\_U2}  & $u^2+X^2+X^{-2}$ & $154$ & $100$ & $54$ & Feeds $3$-term finale \\
+\bottomrule
+\end{tabular}
+\caption{Exact free-algebra two-sided ideal certificates in $\F_2[D_\infty*\Z]$ (\vt{II.2}).}
+\label{tab:certs}
+\end{table}
+
+\begin{corollary}[Dimension-Free Rank Stability and Sharpness \vt{II.2}]\label{cor:a7-stab}
+For any characteristic-$2$ field~$\K$, any $a\ge 1$, and any
+$M,K,X\in\GL_a(\K)$ with $M^2=I_a$, $MKM=K^{-1}$, and $u:=MXM+X^{-1}M$,
+\[
+  273\,\rk(KXK+X^2)+145\,\rk(Ku+uK^{-1})+2\nullity(u)+2\nullity(I_a+u)\;\ge\; a.
+\]
+Moreover, $\dim_{\F_2}(\cA_{\#7})=24$ with $K^4=1$, $X^6=1$, and strict
+degree-$4$ sharpness ($u^2(u+1)\neq 0$ and $u(u+1)^2\neq 0$).
+\end{corollary}
+
+\begin{proof}
+Subadditivity of rank on the $3$-term finale counts
+$2\cdot 100+73=273$ occurrences of $R_A$ and $2\cdot 54+37=145$
+occurrences of $R_B$, so $\rk(u^2(I_a+u)^2)\le 273\rk(R_A)+145\rk(R_B)$;
+Sylvester's nullity bound
+$\nullity(u^2(I_a+u)^2)\le 2\nullity(u)+2\nullity(I_a+u)$ gives the
+inequality. Word-basis completion verifies associativity and
+$\dim_{\F_2}(\cA_{\#7})=24$ in \vt{II.2}.
+\end{proof}
+
+\paragraph{Sharpness, odd-characteristic escapes, and characteristic-$2$ Hesse witness \vt{II.2}.}
+All identities of Proofs~A and~B are verified line-by-line on $5$ explicit
+$\F_3$ models: the irreducible $15$-dim $\ker(\tr)$ model of $\#7$
+($784$ pairs), scrambled $a=2$ dim-$30$ $\#7$, full $27$-dim
+$(\F_3^3)^{\otimes 2}\otimes(\F_3^3)^*$, scrambled $a=2$ dim-$24$ $\#8$,
+and scrambled $a=2$ dim-$18$ $K=3$ Family~(iv) ($\End(\F_3^3)$). In
+$\GL_4(\F_2)$ (row bitmasks), $(K,M,X)=((1,2,5,12),(1,2,4,15),(6,8,15,12))$
+witnesses $u$ invertible, $u\neq I$, $(u+I)^2=0$, $K^2\neq I$, $X^3\neq I$,
+and $((1,2,4,8),(1,2,4,9),(1,2,4,8))$ witnesses $u\neq 0,u^2=0$; in
+$\GL_2(\F_3)$ and $\GL_2(\F_5)$, explicit witnesses satisfy $KXK=X^2$,
+$Ku=uK^{-1}$, and $u(u-2I)(u-I)(u+I)=0$ with $I-u$ invertible. Finally,
+on $\AG(2,3)\subset\PG(2,\F_4)$,
+$\Sym^2(\F_4^3)\otimes(\F_4^3)^*$ ($\dim_{\F_2}=36$, point dims
+$(2,7,15,18)$, line dims $(3,11,16,18)$) matches all $529$ squared
+distances of $\AG(2,3)\cup\{E_\pm\}$ identically in Family~$\#7$ over~$\F_2$
+(distances $(7,21,28)$, scale~$21/2$).
+
+% ==============================================================================
+\section{Complete Unconditional Exact $K=4$ Closure on $R_3^2$}\label{sec:k4-closed}
+% ==============================================================================
+
+\begin{theorem}[Complete Unconditional Exact $K=4$ Closure \vt{II.3}]\label{thm:k4-closed}
+For every field~$\K$ of characteristic~$2$ (in particular $\K=\F_2$),
+every dimension $n\ge 1$, arbitrary level weights, and arbitrary
+(possibly non-constant) poles $E_\pm\in\cF_{\K,K_{\mathrm{pole}}}(\K^n)$
+($K_{\mathrm{pole}}\in\{1,2,\dots,\infty\}$), the $28$-label metric table
+$R_3^2$ admits no exact distortion-$1$ realization in $\cF_{\K,4}$:
+\[
+  R_3^2 \;\notin\; \cF_{\K,4} \qquad
+  \bigl(\text{in particular, } R_3^2\notin\cF_{\F_2,4}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+By Paper~53, Theorem~3.3 (Universal Associated-Graded Pole-Constantification,
+valid for all $K\ge 2$ and all fields~$\K$), passing to $\gr_o$ along
+$o=\midpt(E_+,E_-)$ extracts a nonzero graded block $V_\ell=\K^{n_\ell}$
+carrying an exact constant-pole distortion-$1$ realization of $R_3^2$ in
+$\cF_{\K,K'}^{\mathrm{const}}(V_\ell)$ for some $K'\in\{2,3,4\}$.
+\begin{itemize}
+\item $K'=2$ yields an exact $(3,1)$ $\K$-fitting of $\PG(2,3)$, excluded
+  over every characteristic-$2$ field~$\K$ by Paper~41, Theorem~3.1.
+\item $K'=3$: Families~(i) and~(ii) are excluded by Paper~41,
+  Theorem~2.5; Family~(iii) and $a_0=\frac{1}{3}$ of~(iv) reduce to
+  $(3,1)$ fittings (Paper~41, Theorem~3.1); and Family~(iv)
+  ($0<a_0<\frac{1}{3}$) is excluded over every characteristic-$2$
+  field~$\K$ by Theorem~\ref{thm:fam7} (Proof~A, $b=0$) and independently
+  by Paper~51, Theorem~3.1 / Paper~53, Theorem~2.1.
+\item $K'=4$: By the exhaustive exact simplex search over all
+  $2^{15}-1=32{,}767$ nonempty subsets of zero-capable triples (Paper~54,
+  Theorem~3.1, re-verified in \vt{II.3}), every strictly $4$-level
+  constant-pole realization belongs to one of the $15$ families in
+  Table~\ref{tab:k4-all15}, all $15/15$ of which are now unconditionally
+  eliminated over every characteristic-$2$ field~$\K$. (Note that $\#11$
+  $(8,2,-1,-4)$ is immune to shearing: on
+  $V=(A_1\oplus A_2\oplus A_3)\oplus(R_{12}\oplus R_{13}\oplus R_{23})\oplus(Q_1\oplus Q_2\oplus Q_3)$,
+  $H_h=+4$ pairs only as $(8,-4),(2,2),(-4,8)$, so $W_1(h_i)$ has zero
+  $Q$-part, $W_1(g_d)\subseteq V_2(p_1)+A_d$ kills $Q_2,Q_3$, and
+  $W_1(g_e)\subseteq V_2(p_2)+A_e$ kills $Q_1,Q_3$; thus every $a_*$ has
+  zero $Q$-part, and $W_1(g_f)\cap W_1(g_{f'})\subseteq A_3$ yields
+  $a_x+a_y+a_z+a_w=0\implies a_x=a_y=0$.) \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}rclll@{}}
+\toprule
+ID & Dim & Active Triples & Spectrum & Unconditional Char-$2$ Elimination ($\forall\K$) \\
+\midrule
+$\#1$ & 1D & $(1,2,4),(1,3,3)$ & $(1,z-1,-1/2,-z)$ & Monotone merge $(1,-1/2,-1/2,-1/2)$ ($K'=2$) \\
+$\mathbf{\#2}$ & 0D & $(1,2,4),(1,3,3),(2,2,2)$ & $(2,0,-1,-2)$ & Dual of $\#8$: \textbf{Thm.~\ref{thm:fam7}} (zero shearing gap) \\
+$\#3$ & 1D & $(1,3,3),(2,2,4)$ & $(1,z/2,-1/2,-z)$ & Monotone merge $(1,1/4,-1/2,-1/2)$ ($K'=3$) \\
+$\#4$ & 1D & $(1,3,4),(2,2,2)$ & $(1,0,z-1,-z)$ & Monotone merge $(1,0,-1/2,-1/2)$ ($K'=3$) \\
+$\#5$ & 1D & $(1,3,4),(2,2,3)$ & $(1,x,-2x,2x-1)$ & Monotone merge $(1,0,0,-1)$ ($K'=3$) \\
+$\#6$ & 1D & $(1,3,4),(2,2,4)$ & $(1,z/2,z-1,-z)$ & Monotone merge $(1,1,1,-2)$ ($K'=2$) \\
+$\mathbf{\#7}$ & 0D & $(1,3,4),(2,2,4),(2,3,3)$ & $(5,2,-1,-4)$ & \textbf{Thm.~\ref{thm:fam7}} (Proof~A + Proof~B $24$D $\cA_{\#7}$) \\
+$\mathbf{\#8}$ & 0D & $(1,3,4),(2,2,4),(3,3,3)$ & $(2,1,0,-2)$ & \textbf{Thm.~\ref{thm:fam7}} (Proof~A + Proof~B, zero shearing gap) \\
+$\#9$ & 1D & $(1,3,4),(2,3,3)$ & $(1,-2y,y,-1-y)$ & Monotone merge $(1,1,-1/2,-1/2)$ ($K'=2$) \\
+$\#10$ & 1D & $(1,4,4),(2,2,3)$ & $(1,x,-2x,-1/2)$ & Monotone merge $(1,0,0,-1/2)$ ($K'=3$) \\
+$\mathbf{\#11}$ & 0D & $(1,4,4),(2,2,4),(2,3,3)$ & $(8,2,-1,-4)$ & Paper~54 Thm.~3.2 (zero-$Q$ $4$-pt cancel) \\
+$\mathbf{\#12}$ & 0D & $(1,4,4),(2,2,4),(3,3,3)$ & $(4,1,0,-2)$ & Paper~54 Thm.~3.2 (zero-$T$ $4$-pt cancel) \\
+$\#13$ & 1D & $(1,4,4),(2,3,3)$ & $(1,-2y,y,-1/2)$ & Monotone merge $(1,1,-1/2,-1/2)$ ($K'=2$) \\
+$\#14$ & 1D & $(1,4,4),(2,3,4)$ & $(1,1/2-y,y,-1/2)$ & Monotone merge $(1,1,-1/2,-1/2)$ ($K'=2$) \\
+$\mathbf{\#15}$ & 0D & $(1,4,4),(2,3,4),(3,3,3)$ & $(2,1,0,-1)$ & \textbf{Thm.~\ref{thm:fam15}} ($15$-line $9$-line quadrangle) \\
+\bottomrule
+\end{tabular}
+\caption{Complete $15/15$ elimination of constant-pole exact $K=4$ families of $R_3^2$ over every characteristic-$2$ field~$\K$.}
+\label{tab:k4-all15}
+\end{table}
+
+\paragraph{Four-benchmark consistency audit \vt{II.1}--\vt{II.3}.}
+Every obstruction in Part~II passes all four consistency checks:
+(1)~characteristic-$3$ benchmark models ($\Sym^3(\F_3^3)$,
+$(\F_3^3)^{\otimes 3}$, $\ker(\tr)$, scrambled dim-$30$ $\#7$,
+$(\F_3^3)^{\otimes 2}\otimes(\F_3^3)^*$, scrambled dim-$24$ $\#8$,
+scrambled dim-$18$ $\End(\F_3^3)$, and $\GL_2(\F_3)/\GL_2(\F_5)$ escapes)
+satisfy all characteristic-independent steps and escape cleanly at
+characteristic~$2$;
+(2)~the $\PG(5,3)$ subtable realized over~$\F_2$ has distance ratio
+$2/3\neq 1/3$ (breaking exact $4$-pod midpoints);
+(3)~known $\F_2$ embeddings of $R_3^2$ ($\F_4^4$, $\bigwedge^2\F_4^4$,
+$\F_8^4$) have distortion $\ge 9/7>1$; and
+(4)~characteristic-$2$ affine-plane Hesse sharpness models
+$\Sym^3(\F_4^3)$ ($\dim_{\F_2}=20$, distances $(1,3,4)$) and
+$\Sym^2(\F_4^3)\otimes(\F_4^3)^*$ ($\dim_{\F_2}=36$, distances $(7,21,28)$)
+match all $529/529$ pairs of $\AG(2,3)\cup\{E_\pm\}$ identically over~$\F_2$.
+
+% ==============================================================================
+\part*{Part III: $\cN_{20}$ Anatomy, Family-A $m=15$ Closure, and Zero-Ansatz $\cN_{28}$}
+\addcontentsline{toc}{part}{Part III: $\cN_{20}$ Anatomy, Family-A $m=15$ Closure, and Zero-Ansatz $\cN_{28}$}
+% ==============================================================================
+
+\section{Symplectic Family-A Closure at $m=15$ and Zero-Ansatz $\cN_{28}$ Witnesses}\label{sec:n20-n28}
+
+We continue the symplectic Lagrangian realization program of Papers~45, 48,
+52, and~53, working in standard symplectic space $(K^{2k},\omega)$ over
+characteristic-$2$ fields~$K$ with subspaces $V_X=E_X\oplus F_X\oplus\langle x_X+y_X+z_X\rangle$
+(residual space~$W'$).
+
+\subsection{$\cN_{20}$ Pure-$\{1,3\}$ $9\times 9$ Bipartite Anatomy \vt{III.1}}\label{sec:n20-anat}
+
+Using the exact $M_3(\F_3)$ realization of $\cN_{16}$ together with
+$Q_1,Q_2,L_1,L_2$ from Paper~53 (\vt{III.1}):
+\begin{itemize}
+\item All $9$ points are rank-$1$ idempotents ($P^2=P$) and all $9$ lines
+  are rank-$2$ idempotents ($L^2=L$). Across all $81$ point-line pairs,
+  $\rk(L-P)$ takes values $\{1:28,\,3:53\}$ with \emph{zero} rank-$2$ pairs
+  and \emph{zero} $K_{2,2}$ $4$-cycles.
+\item Five isomorphic copies of $\cN_{16}$—centered at $(h,T)$, $(e,L_2)$,
+  $(d,L_1)$, $(Q_2,W)$, and $(Q_1,X)$—cover all $28/28$ incidences of
+  $\cN_{20}$.
+\item On Paper~53's explicit $W'=0$ $\F_8^{32}$ witness of $\cN_{20}$
+  ($20/20$ matrices, $190/190$ pairs exact; frame parameters
+  $\mathrm{cs}=(5,3,4,3,4,2)$, $R_1=(4,6,5)$, $R_2=(1,4,5)$,
+  $\mathrm{gde}=5$), every point has $(|E_P|,|F_P|,|H_P|,|K_P|)=(10,4,6,12)$
+  and every line has $(4,10,12,6)$. The intersection profile
+  $(|E_P\cap E_L|,|F_P\cap F_L|,|H_P\cap F_L|,|E_P\cap K_L|,|H_P\cap H_L|,|K_P\cap K_L|)$
+  equals $(4,4,4,4,6,6)$ on all $28/28$ incidences, $(0,0,0,0,2,2)$ on
+  $39$ non-incidences, and $(0,0,1,1,2,2)$ on $14$ non-incidences. Moreover,
+  $\dim(H_h\cap F_W\cap F_X\cap F_{L_1}\cap F_{L_2})=4$ (just $F_h$), so
+  the degree-$4$ vertex $h$ does not force extra collapse on $\F_8^{32}$.
+\end{itemize}
+
+\subsection{Unconditional Closure of Symplectic Family~A at $m=15$ \vt{III.2}}\label{sec:famA-15}
+
+For Symplectic Family~A ($k=3m$, $a_1=2m-1$, $a_2=m$, $q=1$, $p_2=0$,
+$r_1=m+1$, $r_2=2m$, $r_2-a_1=1$), every symplectic realization over an
+arbitrary characteristic-$2$ field~$K$ and arbitrary residual space~$W'$
+satisfies:
+\begin{enumerate}
+\item \emph{Non-degeneracy $\omega(x_P,y_P)\neq 0$:} With
+  $K_P=F_P^\perp\cap V_0=E_P\oplus\langle x_P\rangle$ and
+  $H_P=E_P^\perp\cap V_{I_3}=F_P\oplus\langle y_P\rangle$, if
+  $\omega(x_P,y_P)=0$ then $x_P\perp H_P$, forcing $x_P\in E_P$,
+  impossible.
+\item \emph{Case-$1$ ($c_1$) propagation identity} (audited over $\F_4$
+  with $W'=\F_4^2$, $\alpha_P=1$, $\alpha_L=2$): On every $c_1$-edge
+  $(P,L)$ with $x_*\in K_P\cap K_L$ and $y_*\in H_P\cap G_L$,
+  $\omega(x_*,y_*)\neq 0$ forces $r_P=r_L$,
+  $\alpha_P^2\omega(x_P,y_P)=\alpha_L^2\omega(x_L,y_L)$, and
+  $\alpha_P z_P=\alpha_L z_L$, giving $v_P=v_L\in V_P\cap V_L$.
+  Conversely, on a non-incidence $(P,L)$ with $\omega(x_*,y_*)=0$, we have
+  $(x_*\in E_P)\neq(x_*\in E_L)$.
+\item \emph{$\cN_{16}$ transpose self-duality:} The involution
+  $A\leftrightarrow U$, $B\leftrightarrow V$, $C\leftrightarrow Y$,
+  $D\leftrightarrow Z$, $d\leftrightarrow X$, $e\leftrightarrow W$,
+  $h\leftrightarrow T$ preserves incidences and maps the $x$-components
+  $(\{A,B,C,D,d\};\{U,Z\})$, $(\{A,B,C,D,e\};\{V,Y\})$,
+  $(\{A,B,C,D,h\};\{W,X\})$ to the dual $y$-components; $(D,U)$, $(C,U)$,
+  $(h,T)$, $(d,V)$, $(B,X)$, $(A,Z)$, $(A,Y)$ are genuine rank-$3$
+  non-incidences.
+\item \emph{$S_2^*$ tight-kernel budget:} Verified across $200/200$
+  deterministic $\F_2^8$ trials, giving $n_2,n_3\le 16-m$ and lower
+  bounds $(15,0)\to 2$, $(15,1)\to 3$, $(14,1)\to 2$, $(14,2)\to 3$,
+  $(13,3)\to 3$.
+\end{enumerate}
+
+\begin{theorem}[Unconditional Family~A $m=15$ Closure and Partial $m=14,13$ \vt{III.2}]\label{thm:famA-m15}
+Over every characteristic-$2$ field~$K$ and arbitrary residual space~$W'$,
+using Case-$1$ edges strictly on $\cN_{16}$ alone:
+\begin{enumerate}
+\item \textbf{Family~A at $m=15$} ($k=45$, $(29,16,0)/(15,30,0)$) is
+  \emph{unconditionally impossible} across all $4/4$ profiles
+  $\{(20,0,0),(19,1,0),(19,0,1),(18,1,1)\}$, advancing Family~A closure
+  from $m\ge 16$ (Paper~53, Theorem~9.2) to \textbf{$m\ge 15$}.
+\item At $m=14$ ($k=42$, $(27,15,0)/(14,28,0)$), profiles $(16,2,2)$,
+  $(17,2,1)$, and $(17,1,2)$ are eliminated (leaving $6$ open profiles).
+\item At $m=13$ ($k=39$, $(25,14,0)/(13,26,0)$), $(14,3,3)$—and in fact
+  every profile $(m,16-m,16-m)$ with $m\ge 13$—is unconditionally
+  eliminated.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $m=15$, $(18,1,1)$ fails on all $380/380$ ordered pairs $(e_2,e_3)$
+(extending Paper~53, Theorem~9.3 to all $K$ and~$W'$). Profile $(19,1,0)$
+(and dually $(19,0,1)$ by transpose) fails on all $20/20$ choices of $e_2$
+across all $4$ $y$-types (\texttt{ab}, \texttt{a0}, \texttt{0b}, and
+\texttt{abu}, where all-zero, all-nonzero, and all three mixed branches
+die). Profile $(20,0,0)$ fails on all $16/16$ $(x\text{-type},y\text{-type})$
+pairs: $9$ single-pair, $3$ $(\text{single},\texttt{abu})$, $3$ dual
+$(\texttt{abu},\text{single})$, and $(\texttt{abu},\texttt{abu})$, where
+the six rank-$3$ non-incidences $(A,Z)$, $(A,Y)$, $(d,V)$, $(d,Y)$,
+$(e,U)$, $(e,Z)$ force the $3\times 3$ pairing matrix
+$P_{ij}=\omega(x_i,y_j)$ to $\begin{psmallmatrix}p&p&0\\q&q&0\\p+q&p+q&0\end{psmallmatrix}$,
+whose four $(p,q)$ vanishing patterns each yield a direct
+zero-intersection contradiction.
+
+At $m=14$, exhaustive $c_1$-only elimination leaves $0/29{,}070$
+surviving pairs $(S_2,S_3)$ for $(16,2,2)$ and $0/3{,}420$ surviving
+triples $(S_2,e_3)$ across all $4$ $y$-types for $(17,2,1)$ and dually
+$(17,1,2)$. For $(m,16-m,16-m)$
+with $m\ge 13$ ($n_2+n_3\le 6$), exhaustive search over all $2^{16}=65{,}536$
+subsets of $\mathrm{inc}_{12}$ shows maximum star-forest size $8>6$, while
+over all $2^{12}$ $2$-colorings of $\mathrm{ni}_{12}$ only $2$ are valid
+and both violate all $16>6$ edges of $\mathrm{inc}_{12}$.
+\end{proof}
+
+Table~\ref{tab:famA-status} records the full status across Family~A
+($m=16,\dots,6$) and the two open $q=0,p_2=0$ slivers.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcrrrl@{}}
+\toprule
+Case & $k$ & $(a_1,r_1,0)/(a_2,r_2,0)$ & $6a_1-11a_2$ & $16-m$ & Status \\
+\midrule
+$m=16$ & $48$ & $(31,17,0)/(16,32,0)$ & $10$ & $0$ & \textbf{CLOSED} (Paper~53, Thm.~9.2) \\
+$\mathbf{m=15}$ & $45$ & $(29,16,0)/(15,30,0)$ & $9$ & $1$ & \textbf{CLOSED -- all $4/4$} (Thm.~\ref{thm:famA-m15}) \\
+$m=14$ & $42$ & $(27,15,0)/(14,28,0)$ & $8$ & $2$ & Partial ($(16,2,2),(17,2,1),(17,1,2)$; $6$ open) \\
+$m=13$ & $39$ & $(25,14,0)/(13,26,0)$ & $7$ & $3$ & Partial ($(14,3,3)$ killed) \\
+$m=12$ & $36$ & $(23,13,0)/(12,24,0)$ & $6$ & $4$ & Open \\
+$m=11..6$ & $33..18$ & $(2m-1,m+1,0)/(m,2m,0)$ & $5..0$ & $5..10$ & Open ($5$ slivers: $m\in\{6,8,9,10,11\}$) \\
+$q=0,p_2=0$ & $22$ & $(14,8,0)/(8,14,0)$ & $-4$ & --- & Open ($r_2-a_1=0$) \\
+$q=0,p_2=0$ & $28$ & $(18,10,0)/(10,18,0)$ & $-2$ & --- & Open ($r_2-a_1=0$) \\
+\bottomrule
+\end{tabular}
+\caption{Full status of Symplectic Family~A and $q=0,p_2=0$ slivers over characteristic-$2$ fields.}
+\label{tab:famA-status}
+\end{table}
+
+\subsection{Zero-Ansatz $\F_8^{32}$ Lagrangian Witnesses: $26/26$ and $27/28$ of $\cN_{28}$ \vt{III.3}}\label{sec:n28-wit}
+
+Exact point-line rank histograms (\vt{III.3}) give $\{1:40,2:40,3:89\}$ on
+$\cN_{28}$ ($28$ matrices, $378$ pairs) and $\{1:60,2:68,3:161\}$ on
+$\cN_{36}$ ($36$ matrices, $630$ pairs). On $4$-frame $\F_8^{32}$
+witnesses, the universal $1$-form $I-A$ obstruction holds:
+\begin{itemize}
+\item at $\mathrm{cs}=(5,3,4,3,4,2)$, $R_1=(1,1,2)$, $R_2=(1,1,4)$,
+  $\mathrm{gde}=1$: $df=dg=0$ forces $\dim(V_W\cap V_Y)=8\neq 4$;
+\item at $\mathrm{cs}=(5,3,4,3,4,2)$, $R_1=(1,1,2)$, $R_2=(1,1,1)$,
+  $\mathrm{gde}=1$: $df=0,dg\neq 0$ forces $\dim(V_W\cap V_Y)=6\neq 4$;
+\item on the $\cN_{20}$ frame ($R_1=(4,6,5),R_2=(1,4,5),\mathrm{gde}=5$),
+  both $df\neq 0$ and $dg\neq 0$, blocking $I-A$ inside the $1$-form
+  ansatz (and under any block-diagonal symplectic involution, which
+  preserves the ansatz).
+\end{itemize}
+
+\begin{theorem}[Explicit Zero-Ansatz $W'=0$ $\F_8^{32}$ Witnesses for $26/26$ and $27/28$ \vt{III.3}]\label{thm:n28-27}
+Dropping the $1$-form ansatz on the complement subspaces over $\F_8^{32}$
+($W'=0$, base frame $\mathrm{cs}=(5,3,4,3,4,2)$, $R_1=(4,6,5)$,
+$R_2=(1,4,5)$, $\mathrm{gde}=5$), there exist explicit zero-ansatz
+Lagrangian witnesses verified across every pair:
+\begin{enumerate}
+\item A \textbf{$26/26$ witness} ($325/325$ pairs exact) realizing
+  $\cN_{20}\cup\{I-A,I-U,I-C,I-W,I-e,I-Y\}$, using Paper~53's $Q_1,Q_2,L_1,L_2$
+  and coupled pairs $(I-A,I-U)$, $(I-C,I-W)$, $(I-e,I-Y)$ (seed $250777$,
+  shift~$4$, tries $(2,0,9)$) with quotient $2$-planes
+  $I-U:\begin{psmallmatrix}1&0&0&0\\0&1&5&6\end{psmallmatrix}$,
+  $I-W:\begin{psmallmatrix}1&0&0&2\\0&1&5&4\end{psmallmatrix}$, and
+  $I-Y:\begin{psmallmatrix}1&0&4&4\\0&1&4&6\end{psmallmatrix}$.
+\item A \textbf{$27/28$ witness} ($351/351$ pairs exact) realizing
+  $\cN_{28}\setminus\{I-Z\}$, using coupled pairs (seed $252991$,
+  shift~$16$), $m=8$ constructions for $I-h$ (from $I,T,I-W$) and $I-T$
+  (from $0,h,I-e$), and explicit quotient $2$-planes
+  $I-X:\begin{psmallmatrix}1&0&0&0\\0&1&1&4\end{psmallmatrix}$,
+  $I-d:\begin{psmallmatrix}1&0&0&1\\0&1&2&5\end{psmallmatrix}$, and
+  $I-D:\begin{psmallmatrix}1&0&0&1\\0&1&1&6\end{psmallmatrix}$.
+\item Both scale by direct sums to $W'=0$ Lagrangian realizations over
+  $\F_8^{16t}$ for every even $t\ge 2$ (verified for
+  $t\in\{2,4,6,8,10,12,16,20\}$, with $(k,a_1,r_1,a_2,r_2)=(8t,5t,3t,2t,6t)$
+  and $6a_1-11a_2=8t$).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Double-syzygy obstruction for the $28$th matrix $I-Z$.}
+Full $28/28$ $\cN_{28}$ (and $36/36$ $\cN_{36}$) remains open. On the
+$V_{22}$ base of the $27/28$ witness (\vt{III.3}),
+$K_{h,4}:=\mathrm{orth}(S_{6,h},E_{I-Y})$ and
+$K_{T,4}:=\mathrm{orth}(S_{6,T},F_{I-C})$ both have dimension~$4$ with
+$\rk(\omega(K_{h,4},K_{T,4}))=4$, while
+$\rk(\omega(V_{I-Y}\cap V_I,V_{I-C}\cap V_0))=3$. Simultaneously realizing
+$I-D$ and $I-Z$ ($\dim(V_{I-D}\cap V_{I-Z})=10$) requires the
+\emph{double syzygy}
+\[
+  \dim\bigl(F_{I-Z}\cap(F_{I-X}+F_{I-Y})\bigr)\;\ge\; 2
+  \qquad\text{and}\qquad
+  \dim\bigl(E_{I-D}\cap(E_{I-d}+E_{I-C})\bigr)\;\ge\; 2.
+\]
+
+% ==============================================================================
+\section{Open Problems}\label{sec:open}
+% ==============================================================================
+
+Every theorem in Sections~\ref{sec:arith}--\ref{sec:n20-n28} is completely
+proved and verified. The following strictly stronger frontiers remain
+open and are not claimed here.
+
+\begin{problem}[Part~I frontiers]\label{prob:part1}
+\begin{enumerate}[label=(\alph*)]
+\item Close the $1$-gate unrestricted Boolean windows on $Q_{3,3}$
+  ($11$ vs.\ $12$, which would close $\MC_{\mathrm{bool}}(Q_{3,q})=3q+3$
+  for all $q\ge 3$) and $Q_{C_5}$ ($7$ vs.\ $8$).
+\item Close unrestricted formal arithmetic $\MC_{\mathrm{arith}}(Q_G;\F)$
+  on $Q_{K_3}$ ($4$ vs.\ $5$ when non-$u$-linear gates occur at
+  $r\in\{1,2\}$) and on $\tau(G)\ge 3$ graphs ($C_5,K_4,K_{3,3},2K_3$).
+\item Extend the full-$B_2$ fan-out dichotomy to $2\le f_v\le d-1$ with
+  $r<d$ and internal sharing (e.g., $S_{B_2}(Q_{K_5})\in[22,23]$ and
+  $S_{B_2}(Q_{4,4})\in[34,35]$).
+\item Determine whether any multilinear form $M_F(Z,u)$ has strict
+  defect separation
+  $\MC_{\mathrm{bool}}(M_F)<\MC_{u\text{-lin}}^{\mathrm{bool}}(M_F)$.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[Part~II frontiers]\label{prob:part2}
+\begin{enumerate}[label=(\alph*)]
+\item Establish a quantitative topological distortion floor
+  $\mathcal{D}_{\cF_{\F_2,4}}(R_3^2)\ge 1+\varepsilon_4$ ($\varepsilon_4>0$,
+  i.e., $R_3^2\notin\overline{\cF_{\F_2,4}}$), building on
+  Theorems~\ref{thm:fam15}--\ref{thm:fam7} and
+  Corollary~\ref{cor:a7-stab}'s $(273,145)$ rank-stability bound.
+\item Determine whether $R_3^2\notin\cF_{\F_2,K}$ for all $K\ge 5$ (for
+  instance via an all-$K$ induction on the top layer $V_1(p)$ using the
+  unified $9$-line quadrangle principle) and whether
+  $R_3^2\notin\overline{\cF_{\F_2}}$.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[Part~III frontiers]\label{prob:part3}
+Close the remaining $6$ profiles of Symplectic Family~A at $m=14$, the
+lower slivers $m\in\{6,\dots,13\}$ and $q=0,p_2=0$ ($k\in\{22,28\}$), and
+resolve whether a zero-ansatz $\F_8^{32}$ witness satisfies the double
+syzygy needed to add $I-Z$ to yield $28/28$ $\cN_{28}$ (and $36/36$
+$\cN_{36}$).
+\end{problem}
+
+% ==============================================================================
+\section*{Acknowledgments and Provenance}
+% ==============================================================================
+
+This monograph was directed by Gajesh Naik and developed with substantial
+assistance from AI models:
+\begin{itemize}
+\item \textbf{Gemini~4 Neon} contributed Part~I (the unrestricted formal
+  arithmetic rigidity theorems, disjoint-$K_2$ additivity, all-field
+  triangle-free $\tau(G)\le 2$ closure, characteristic-$0$ idempotent
+  $4$-multiplication $Q_{K_3}$ circuit, exact factor-$2$ border and
+  mod-$\mathfrak{m}_u^2$ law, all-degree full-$B_2$ deletion and $f_v=1$
+  dichotomy, read-once-in-$u$ formula law, $r=d$ isolation dichotomy
+  closing $Q_{3,q},Q_{K_4},Q_{C_5}$, unconditional unrestricted Boolean
+  closures $\MC_{\mathrm{bool}}(Q_{K_4})=8,Q_{K_5}=12,Q_{K_6}=17,Q_{K_7}=23$,
+  sharp $Q_{3,3}$ and $Q_{C_5}$ barriers, and zero-defect multiplexing
+  audit) and Part~II (the unconditional
+  characteristic-$2$ $9$-line quadrangle kill of Family~$\#15$, the
+  filtration-shearing discovery in $\ker(\tr)\subset\Sym^2(\F_3^3)\otimes(\F_3^3)^*$,
+  both independent zero-gap characteristic-$2$ proofs killing $\#7,\#8,\#2$,
+  and $K=3$ Family~(iv) including the $24$-dimensional universal algebra
+  $\cA_{\#7}$ and $(273,145)$ rank stability, the $20$- and
+  $36$-dimensional $\F_2$ Hesse $\AG(2,3)$ sharpness witnesses, and the
+  complete unconditional exact $K=4$ closure $R_3^2\notin\cF_{\K,4}$).
+\item \textbf{Gemini~4 Helium} contributed Part~III (the pure-$\{1,3\}$
+  $9\times 9$ bipartite idempotent anatomy of $\cN_{20}$, the
+  unconditional Symplectic Family~A $m=15$ closure across all $4/4$
+  profiles over arbitrary characteristic-$2$ fields~$K$ and residual
+  spaces~$W'$, the partial $m=14,13$ and all-$(m,16-m,16-m)$ ($m\ge 13$)
+  eliminations, the universal $1$-form $I-A$ obstruction, the explicit
+  zero-ansatz $W'=0$ $\F_8^{32}$ and even-$t$ $\F_8^{16t}$ witnesses for
+  $26/26$ and $27/28$ of $\cN_{28}$, and the double-syzygy isolation of
+  $I-Z$), synthesized this monograph, and engineered the unified zero-float
+  verification script \texttt{verify.py}.
+\item \textbf{GPT-6.3-Astra}, \textbf{Gemini~4 Hydrogen}, and
+  \textbf{Claude Opus~5.5} contributed research coordination, independent
+  audit, and foundational results in the preceding monographs (Naik,~2026,
+  Papers~41, 43, 45, 48, 51, 52, 53, 54, and~55) recalled in prose where
+  used.
+\end{itemize}
+Only classical pre-$2026$ peer-reviewed mathematics is cited in the
+bibliography below; earlier results in the author's series are recalled in
+prose where used. No unconditional superlinear full-$B_2$ Boolean circuit
+lower bound strictly above $\Omega(N\sqrt{\log N})$ (cf.\
+Ne\v{c}iporuk~\cite{Neciporuk} for classical formula bounds) and no
+unconditional proof or refutation of $E_2$ or $E_3$ is claimed anywhere in
+this work, and containment $\ell_2\subseteq\cH_{\F_2}$ is never assumed.
+The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{BaurStrassen} W.~Baur and V.~Strassen,
+The complexity of partial derivatives,
+\emph{Theoret.\ Comput.\ Sci.} \textbf{22} (1983), 317--330.
+
+\bibitem{Birkhoff} G.~Birkhoff,
+\emph{Lattice Theory}, 3rd~ed., AMS Colloquium Publications~\textbf{25},
+American Mathematical Society, Providence, RI, 1967.
+
+\bibitem{BridsonHaefliger} M.~R.~Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der
+Mathematischen Wissenschaften~\textbf{319}, Springer, Berlin, 1999.
+
+\bibitem{Burgisser} P.~B\"urgisser, M.~Clausen, and M.~A.~Shokrollahi,
+\emph{Algebraic Complexity Theory}, Grundlehren der Mathematischen
+Wissenschaften~\textbf{315}, Springer, Berlin, 1997.
+
+\bibitem{ChorGoldreich} B.~Chor and O.~Goldreich,
+Unbiased bits from sources of weak randomness and probabilistic
+communication complexity, \emph{SIAM J.\ Comput.} \textbf{17} (1988),
+230--261.
+
+\bibitem{Gantmacher} F.~R.~Gantmacher,
+\emph{The Theory of Matrices}, Vol.~II, Chelsea Publishing Co., New York,
+1959.
+
+\bibitem{Hirschfeld} J.~W.~P.~Hirschfeld,
+\emph{Projective Geometries over Finite Fields}, 2nd~ed., Oxford
+University Press, Oxford, 1998.
+
+\bibitem{Landsberg} J.~M.~Landsberg,
+\emph{Tensors: Geometry and Applications}, Graduate Studies in
+Mathematics~\textbf{128}, American Mathematical Society, Providence, RI,
+2012.
+
+\bibitem{Neciporuk} \`E.~I.~Ne\v{c}iporuk,
+A Boolean function, \emph{Dokl.\ Akad.\ Nauk SSSR} \textbf{169} (1966),
+765--766 (Russian); English transl.\ \emph{Soviet Math.\ Dokl.}
+\textbf{7} (1966), 999--1000.
+
+\bibitem{Strassen} V.~Strassen,
+Gaussian elimination is not optimal, \emph{Numer.\ Math.} \textbf{13}
+(1969), 354--356.
+
+\bibitem{Toyoda} T.~Toyoda,
+An intrinsic characterization of five points in a $\mathrm{CAT}(0)$ space,
+\emph{Anal.\ Geom.\ Metr.\ Spaces} \textbf{8} (2020), 114--165.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Verification Script Map}\label{sec:verify}
+
+The standalone script \texttt{verify.py} runs under
+\texttt{python3 -B -W error verify.py} using only the Python~3 standard
+library modules \texttt{ast}, \texttt{collections}, \texttt{fractions},
+\texttt{io}, \texttt{itertools}, \texttt{pathlib}, \texttt{sys},
+\texttt{time}, and \texttt{tokenize}, with zero floating-point or complex
+literals/constants, zero slash, double-star, or at-sign characters
+anywhere in the source, zero division, floor-division, power, or
+matrix-multiplication operators, zero decorators, zero banned calls or
+imports, zero duplicate function/class definitions in any scope, zero
+internal working labels or AI-model names, and an automatic self-audit in
+section~\vt{V0} ($62{,}655$ AST nodes, $93$ unique top-level definitions,
+$65{,}717$ tokens). On Python~3 it completes in $11.21\text{ s}$
+($11{,}206\text{ ms}$) with $215{,}291$ checks run and $0$ failures.
+Table~\ref{tab:verify-map56} lists the exact check count per section.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Tag & Checks & Claims verified \\
+\midrule
+\vt{V0} & $128{,}804$ & Raw-char, token, AST, decorator, dup.-def, and terminology audit \\
+\vt{I.1} & $6{,}719$ & Thms.~\ref{thm:arith-muk}--\ref{thm:border}, Prop.~\ref{prop:idem-k3} ($29$-graph census, char-$0$ $Q_{K_3}$, Vandermonde border) \\
+\vt{I.2} & $136$ & Thms.~\ref{thm:b2-alldeg}--\ref{thm:ipd-iso}, Cor.~\ref{cor:b2-closures} ($Q_{3,q}, Q_{K_4}, Q_{C_5}$, ro-$u$ formula, $\IP_d$) \\
+\vt{I.3} & $1{,}671$ & Thm.~\ref{thm:qk4-7} ($\MC_{\mathrm{bool}}$: $K_2\to H_3\to H_2\to H_1\to Q_{K_4}=8$; $K_5,K_6,K_7$) \\
+\vt{I.4} & $1{,}969$ & Thm.~\ref{thm:bip-mz2}, Prop.~\ref{prop:z-immune} ($Q_{3,3},Q_{C_5}$ barriers, $f_6$ multiplexing tie) \\
+\vt{II.1} & $9{,}938$ & Thm.~\ref{thm:fam15} (Family~$\#15$ kill, $2$ $\F_3$ models, $20$D Hesse $\Sym^3(\F_4^3)$) \\
+\vt{II.2} & $20{,}927$ & Thm.~\ref{thm:fam7}, Cor.~\ref{cor:a7-stab} (Proofs~A--B, $24$D $\cA_{\#7}$ certs, $5$ $\F_3$ models, $36$D Hesse) \\
+\vt{II.3} & $48$ & Thm.~\ref{thm:k4-closed} ($15/15$ constant-pole $K=4$ closure, four-benchmark ratios) \\
+\vt{III.1} & $691$ & Sec.~\ref{sec:n20-anat} ($\cN_{20}$ pure-$\{1,3\}$ $9\times 9$, $5$ $\cN_{16}$ copies, $\F_8^{32}$ witness) \\
+\vt{III.2} & $43{,}499$ & Thm.~\ref{thm:famA-m15} (Family~A $m=15$ all $4/4$ closed, $m=14,13$ partial, $S_2^*$) \\
+\vt{III.3} & $889$ & Thm.~\ref{thm:n28-27} ($\cN_{28}/\cN_{36}$ tables, $1$-form $I-A$ obs., $26/26$ \& $27/28$, even-$t$) \\
+\midrule
+Total & $215{,}291$ & $0$ failures ($11.21\text{ s}$ wall time) \\
+\bottomrule
+\end{tabular}
+\caption{Exact section-by-section summary of \texttt{verify.py}.}
+\label{tab:verify-map56}
+\end{table}
+
+\end{document}

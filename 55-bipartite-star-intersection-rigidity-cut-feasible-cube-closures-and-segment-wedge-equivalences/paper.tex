@@ -1,0 +1,1830 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Bipartite-Star Intersection Rigidity, Cut-Feasible Cube Closures, and Segment-Wedge Equivalences},
+  pdfauthor={Gajesh Naik}
+}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\CAT}{\mathrm{CAT}}
+\newcommand{\CUT}{\mathrm{CUT}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+\newcommand{\vt}[1]{\textup{[V:\,#1]}}
+
+\title{Bipartite-Star Intersection Rigidity,\\
+Cut-Feasible Cube Closures,\\
+and Segment-Wedge Equivalences}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This monograph advances three coupled algebraic-geometric and metric-cone
+frontiers in tensor-contraction complexity, continuing Naik~(2026),
+Papers~19, 24, 27, 28, 30, 35, 38, 40, 41, 46, 48, 49, 50, 51, 52, 53,
+and~54. We state explicitly upfront that \emph{no unconditional superlinear
+full-$B_2$ Boolean circuit lower bound strictly above $\Omega(N\sqrt{\log N})$
+and no unconditional proof or refutation of $E_2$ or $E_3$ is claimed
+anywhere in this work, and containment $\ell_2\subseteq\cH_{\F_2}$ is never
+assumed}. Every theorem, scope boundary, certificate, sharpness witness, and
+open problem is presented with its exact hypotheses.\par
+
+\textbf{Part~I} treats Laurent border-rank rigidity on $K_{4,3}$ and
+non-exact-product flag obstructions. On $9/16$ (profile $(4,2,2)^4$), a
+single-column four-row Schur-centralizer lemma and an upper-triangular
+block-lift half-inversion theorem eliminate $25/34$ ($73.5\%$; $15/21$ up to
+$Y\leftrightarrow Z$) ordered column-kernel Smith triples in order-$1$
+($k=1$) Laurent contractions over every field~$\F$, a four-line symplectic
+anti-commutation proof eliminates all $9$ remaining exact $t^1$-slice
+subproblems \textup{(E0)} and \textup{(E1)} in the stabilizer, Clifford, and
+linear-code class over every prime field~$\F_p$, and a $3$-row Jordan-block
+annihilator ceiling ($\dim\cA_3\le 3<4$) together with Kronecker-derivation
+rigidity (rank~$21$, nullity~$11$) and an $8\times 7$ Kronecker pencil audit
+constrains the row-degenerate regime. Using a characteristic-free
+linear-fiber point-projection lemma and a Hartogs--class-group--Stein-factorization
+collision lemma on $\PP^2\dashrightarrow\PP^1\times\PP^1$, we close all
+$8/8$ pure-rank tuples of $(6,4)$ over every field under the uniform $h=1$
+bound $\dim B_0^{(0)}(L)\le 4$, achieving $22/34=100\%$ exact-versus-flag-regular-Laurent
+equivalence across all $34$ star-beating uniform pairs ($d\le 8$), paired
+with an explicit $64\times 96$ injective $0/1$ shift-matrix sharpness witness
+over $\F_2$ and $\F_{101}$ ($\dim B_0^{(0)}(e_0)=24>4$). Extending the
+compressed tangent-hull framework with spillover-proof pairwise intersection
+floors, a codimension-one star-or-ambient dichotomy, global $h\ge 2$ star
+classification with flat-limit collisions, and a rational-map multi-edge
+Schubert bound eliminates the unique minimum-sum ($115$) and minimum-volume
+survivor $((12,8,8),(13,8,8)^3)$ of seven-site $27/40$, collapsing survivors
+from $292$ to $279$ ($99.9322\%$ of $411{,}601$ eliminated; minimum sum
+$115\to 116$, minimum volume $442{,}314{,}522{,}624\to 471{,}104{,}225{,}280$),
+tightening the wide probe count $p_X$ from $68$ to $67$ (sum floor $51\to 52$,
+product floor $26{,}364\to 28{,}080$, coupled triple sum $103\to 104$,
+$V_X(12,13,13,13)$ cap $64\to 49$), collapsing unfiltered $(8,5)$ from $124$
+to $112$ to $36$ ($71.0\%$ eliminated, $\max b=[1,17,48,86]$), and enforcing
+the universal cap $b_2\le 17$ across $(8,5)$, $(11,7)$, and $(13,8)$.\par
+
+\textbf{Part~II} delivers an end-to-end all-field closure of branchwise
+cut-feasible eight-site two-term $(26,36)$ on $Q_3=K_{4,4}\setminus M$ and
+improves five-site $I_n\tr(XYZ)$ bounds via an exact Kronecker-nullity
+identity. We verify the $9$ branchwise cut-feasible supply envelopes ($127$
+demand cuts) and $\max_A d,\max_B d\ge 41$, prove that the $6$-scale
+signed-powers-of-$8$ canonical basis forces $n_{ih}+n_{hi}\le 8$ on every
+active edge with zero dual-basis conflict (strengthening the mark-sum floor
+to $m_h(z_h)+m_k(z_k)\ge 64-8\lfloor v_\ell/8\rfloor$), exclude all $4$- and
+$6$-cycles, two-center graphs, and all $353{,}920$ seven-active cases, prove
+exactness and sharpness of the uniform $21v$ repetition coefficient in $U_i$
+(with counterexamples to $19v$ and $20v$), and replay the raw $343\to 162$
+and $64\to 40$ pure-$W_y$ kill contradicting $\max_A d,\max_B d\ge 41$. On
+five-site $I_n\tr(XYZ)$ ($D=n^2$), the identity
+$\dim\ker(A_i^\top\otimes A_k^\top)=D(x_i+x_k)-x_ix_k$ upgrades the pole
+ceilings to $A_0=1+2u-\lfloor u^2/D\rfloor$ and $B_0=1+2d-\lfloor d^2/D\rfloor$,
+shifting the symmetric-diagonal bifurcation from $(431497/10^6,431498/10^6)$
+($b=3661/10^4$) to $(431798/10^6,431800/10^6)$ ($b=3666/10^4$), certifying
+$\liminf_{m\to\infty} d/n\ge 43175/100000$ under the exact rank ceiling
+$r_k=d+1-b_k$ ($Q_p=Q+1$; $898$ leaves, $43{,}464$ steps at $N_0=10^{18}$),
+and raising the finite $m=13$ ($n=8{,}192$) floor from
+$d\ge 3{,}533$ to $d\ge 3{,}535$ ($3535/8192>431497/10^6$; $805$ leaves,
+$27{,}203$ steps on $d=3533,3534$), alongside four refuted shortcut checks.\par
+
+\textbf{Part~III} resolves the quotient-map tensor-price problem left open
+in Paper~54 (Open Problem~3) affirmatively and establishes the exact five-site
+$Q_{Y_5}$ dichotomy. A $12$-line inductive \emph{Universal $k$-Party
+Product-Subspace Avoidance Theorem} with exact threshold
+$\prod_{i=1}^k(c_i+1)$, combined with scalar extension by the multiplication
+tensor $\mu_{\F_{2^{B+1}}}^{(k+1)}$ at cost $O(\log B)$, proves full
+variable-envelope $\overline{\cH_{\F_2}}$ is unconditionally closed under
+arbitrary segment wedges $X\vee_{x_0}[0,L]$ and finite tree attachments. This
+yields an exact six-way equivalence showing that $E_2$ and
+$\overline{\cH_{\F_2}}\subseteq\overline{\cT_2}$ are mutually incompatible
+already at $5$ sites:
+$\overline{\cH_{\F_2}}\subseteq\overline{\cT_2}\iff
+\overline{\cH_{\F_2}}\subseteq\cC_2\iff
+Y_5\notin\overline{\cH_{\F_2}}\iff
+\R^2\vee_0[0,1]\notin\overline{\cH_{\F_2}}\iff
+\neg E_2\iff
+\overline{\cH_{\F_2}}=\R\text{-trees}$.
+On $(G_{\mathrm{sup}},G_{\mathrm{dem}})$, we certify the exact $15$-cut LP
+($8$ at unit demand), the variance gap
+$D_{Y_5}=3d_{Y_5}-9\Var(\delta_S)$ ($114-15\sqrt{3}>0$ versus $-1<0$), exact
+KKT primal ($2927/12$) and dual ($105/92$) quadratic supply energies beaten
+by explicit two-profile identities, and the exact five-level metric-cone
+hierarchy
+$7<2+3\sqrt{3}<\sqrt{3}+3\sqrt{42/11}\le Q_{Y_5}(\overline{\cT_2})\le
+6+\sqrt{14/5}<6+\sqrt{3}<8$,
+forcing $Q_{Y_5}\in\{7,6+\sqrt{3}\}$ with optimal selector charge
+$C_{Y_5}=3$. Explicit $K=2$ $\F_2$ contractions at $n=1,2$, a sharp
+\emph{Universal Partial-Transpose Fixed-Space Bound} killing the stripped
+$15n/2$ core at every even $n\ge 4$ ($44<64$ at $n=4$), and an unconditional
+all-$n$ multi-profile ladder ($K_{\mathrm{prof}}=1\implies 8$,
+$K_{\mathrm{prof}}=2\implies 15/2$, $K_{\mathrm{prof}}=3\implies 20/3$)
+complete the work. Every computational claim is audited by a single
+zero-float standard-library script \texttt{verify.py}.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Summary of Main Results}\label{sec:intro}
+
+Three structural questions link tensor border rank, exact finite-site
+contraction obstructions, and metric-cone admissibility over finite fields.
+First, on bipartite contraction graphs $K_{4,3}$, how far do exact ($k=0$)
+flag-geometry impossibilities persist under Laurent border-rank contractions
+($k\ge 1$) and without assuming exact-product edge supports? Second, on
+eight-site two-term $(26,36)$ and five-site $I_n\tr(XYZ)$, do exact canonical
+basis arguments close the entire branchwise cut-feasible eight-site cube
+regime, and how far does exact Kronecker nullity push the five-site defect
+floor? Third, in the binary-wire metric cone $\overline{\cH_{\F_2}}$, does
+quotienting a low-dimension subspace out of a wire hub preserve full tensor
+price, and what does the resulting wedge closure imply for the five-site
+metric $Y_5$ and the Euclidean hypothesis~$E_2$?
+
+This monograph resolves all three questions within their exact hypotheses,
+extending the series Naik~(2026), Papers~19, 24, 27, 28, 30, 35, 38, 40, 41,
+46, 48, 49, 50, 51, 52, 53, and~54. No unconditional superlinear full-$B_2$
+Boolean circuit lower bound strictly above $\Omega(N\sqrt{\log N})$ and no
+unconditional proof or refutation of $E_2$ or $E_3$ is claimed anywhere in
+this work, and containment $\ell_2\subseteq\cH_{\F_2}$ is never assumed.
+
+\subsection{Self-Contained Metric-Cone and Tensor-Price Definitions}\label{sec:defs}
+
+To keep Part~III fully self-contained (recalling Naik~2026, Papers~19, 24,
+27, 28, 51, 53, and~54 in prose), let $V$ be a finite set of sites. A
+\emph{binary wire identity} $D\leftarrow(S_1,\dots,S_K)$ over~$\F_2$
+expresses the tensor product of independent binary identity (Bell-pair) wires
+$\Delta_D=\bigotimes_{\{u,v\}} \Delta_{uv}(2^{D_{uv}})$ (with $D_{uv}\in\Z_{\ge 0}$
+bits on pair $\{u,v\}$) as a sum $\Delta_D=\sum_{\alpha=1}^K T_\alpha$ where
+each branch $T_\alpha$ is obtained by applying arbitrary local (possibly
+nonlinear) tensors at each site $u\in V$ to a supply configuration
+$\Delta_{S_\alpha}$ of width vector $S_\alpha\in\Z_{\ge 0}^{\binom{V}{2}}$.
+Write $d\cdot A:=\sum_{\{u,v\}} d_{uv} A_{uv}$ for a pseudometric $d$ on~$V$.
+
+\begin{definition}[Admissible binary-wire cones and full tensor prices]\label{def:cones}
+Fix a finite set $V$ and a pseudometric $d$ on~$V$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The \emph{homogeneously admissible binary-wire cone} $\overline{\cH_{\F_2}}(V)$
+is the closure of the set of all pseudometrics $d$ on~$V$ such that, for
+every $K\ge 1$, every demand $D\in\Z_{\ge 0}^{\binom{V}{2}}$, and every exact
+$\F_2$ binary wire identity $D\leftarrow(S_1,\dots,S_K)$ with spanning-tree
+length $L_V(d)$, one has
+\begin{equation}\label{eq:hom-adm}
+d\cdot D \;\le\; \max_{1\le\alpha\le K} d\cdot S_\alpha \;+\; L_V(d)\log_2 K.
+\end{equation}
+We write $\overline{\cH_{\F_2}}$ for the class of finite pseudometrics
+$(X,d_X)$ with $d_X\in\overline{\cH_{\F_2}}(X)$ (variable supply envelopes
+$S_\alpha$ across branches~$\alpha$).
+\item The \emph{common-envelope cone} $\cH_{\F_2}^{\mathrm{env}}(V)\supseteq
+\overline{\cH_{\F_2}}(V)$ restricts~\eqref{eq:hom-adm} to identities with
+$S_1=\dots=S_K=S$, containing the cut cone $\CUT(V)$ (and its strict interior
+$\CUT^\circ(V)$).
+\item A \emph{full tensor price} extending $d_X\in\overline{\cH_{\F_2}}(X)$ at
+scale $\lambda>0$ (typically $\lambda=L_X$, the minimum spanning-tree length
+of $(X,d_X)$) is a functional $P_X$ assigning to every finite-dimensional
+multi-site $\F_2$-tensor $T$ on~$X$ a value $P_X(T)\in\R_{\ge 0}$ obeying:
+(a) $P_X(\Delta_{uv}(2^b))=b\,d_X(u,v)$ and $P_X(T)=0$ for tensors supported
+at a single site; (b) monotonicity under local $\F_2$-linear maps;
+(c) additivity $P_X(T_1\otimes T_2)=P_X(T_1)+P_X(T_2)$; and (d) log-sum
+subadditivity $P_X(\sum_{\alpha=1}^K T_\alpha)\le\max_\alpha P_X(T_\alpha)+\lambda\log_2 K$.
+Every $d_X\in\overline{\cH_{\F_2}}(X)$ admits such an extension~$P_X$ at
+scale $\lambda=L_X$ (by asymptotic regularization of~\eqref{eq:hom-adm};
+recall Papers~19 and~54).
+\item $\overline{\cT_2}$ denotes the closed cone of squared metrics arising
+from $\ell_2$-products of $\R$-trees; $\cF_{\F,r}$ denotes the cone of
+squared metrics induced by $r$-tuples of subspaces in $\F$-vector spaces
+(Paper~24), and $\cC_2:=\overline{\operatorname{cone}}\bigl(\bigcup_{\F}\cF_{\F,2}\bigr)$.
+Finally, $E_r$ denotes the hypothesis that all finite subsets of Euclidean
+$r$-space $\R^r$ lie in $\overline{\cH_{\F_2}}$.
+\end{enumerate}
+\end{definition}
+
+For five sites $V=\{0,1,2,3,4\}$, recall the metric $Y_5$ (Papers~53 and~54):
+\[
+d_{Y_5}=(1,1,1,1,1,\sqrt{3},2,1,2,2), \qquad
+D_{Y_5}=d_{Y_5}^{\odot 2}=(1,1,1,1,1,3,4,1,4,4),
+\]
+indexed by $(01,02,03,04,12,13,14,23,24,34)$, realized by attaching a unit
+segment $[0,4]$ to the basepoint $0$ of the equilateral tripod/rhombus
+$\{0,1,2,3\}\subset\R^2$ with $d_{01}=d_{02}=d_{03}=d_{12}=d_{23}=1$,
+$d_{04}=1$, $d_{13}=\sqrt{3}$, and $d_{14}=d_{24}=d_{34}=2$. Its supply and
+demand graphs are
+\[
+G_{\mathrm{sup}}=\{(0,1),(0,2),(0,3),(0,4),(1,2),(2,3)\},\qquad
+G_{\mathrm{dem}}=\{(1,3),(1,4),(2,4),(3,4)\}.
+\]
+
+\subsection{Overview of Principal Theorems}\label{sec:overview}
+
+Table~\ref{tab:overview} summarizes the headline results across Parts~I--III
+together with their verification tags in \texttt{verify.py}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{1.2cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{8.2cm}p{1.1cm}@{}}
+\toprule
+Part & Problem / Frontier & Principal Theorem & Script\\
+\midrule
+I (\S\ref{sec:916}) & $9/16$ order-$1$ Laurent border rank &
+B-col $34\to 9$ ordered triples ($25/34=73.5\%$ killed, $15/21$ up to $Y\leftrightarrow Z$) over every $\F$; all $9$ stabilizer \textup{(E0)/(E1)} slices dead over every $\F_p$; $\dim\cA_3\le 3<4$; rank-$21$, nullity-$11$ Kronecker-derivation rigidity & \vt{I.1}\\[2pt]
+I (\S\ref{sec:64}) & Flag-regular Laurent on $(6,4)$ &
+All $8/8$ pure-rank tuples killed under $\dim B_0^{(0)}(L)\le 4$ ($22/34=100\%$ exact-vs.-flag-regular match, $d\le 8$); explicit $64\times 96$ shift sharpness witness ($\dim B_0^{(0)}(e_0)=24>4$) & \vt{I.2}\\[2pt]
+I (\S\ref{sec:2740}) & Seven-site $27/40$ and unfiltered $(8,5)$ &
+Kills unique min-sum ($115$) survivor $((12,8,8),(13,8,8)^3)$; $27/40$: $292\to 279$ ($99.9322\%$ killed, sum $116$, vol $471.1$B); $p_X$: $68\to 67$; $(8,5)$: $124\to 112\to 36$ ($71.0\%$); universal $b_2\le 17$ & \vt{I.3}\\[2pt]
+II (\S\ref{sec:q3}) & Eight-site two-term $(26,36)$ on $Q_3$ &
+End-to-end all-field closure under branchwise cut-feasibility; $6$-scale signed powers of $8$ force $n_{ih}+n_{hi}\le 8$; exact $21v$ repetition check; raw $343\to 162$ and $64\to 40$ vs.\ $\ge 41$ & \vt{II.1}\\[2pt]
+II (\S\ref{sec:5site}) & Five-site $I_n\tr(XYZ)$ defect floor &
+Exact $A_0=1+2u-\lfloor u^2/D\rfloor$; bifurcation $0.431497\to 0.431798$; fixed-$r_{2h}$ $\liminf d/n\ge 43175/100000$ ($N_0=10^{18}$); $m=13$ ($n=8{,}192$): $d\ge 3{,}535$ & \vt{II.2}\\[2pt]
+III (\S\ref{sec:wedge}) & Quotient tensor price and $E_2$ equivalence &
+Exact $\prod(c_i+1)$ product-subspace avoidance; positive resolution of $\Pi_{X\to x_0}$ ($O(\log B)$ cost); universal segment-wedge and tree closure of $\overline{\cH_{\F_2}}$; exact $6$-way equivalence with $\neg E_2$ & \vt{III.1}\\[2pt]
+III (\S\ref{sec:qy5}) & Five-site $Q_{Y_5}$ and $K_{\mathrm{prof}}$ ladder &
+Exact $15$-cut LP ($8$), variance gap, KKT QPs ($2927/12,105/92$); $C_{Y_5}=3$ and $5$-level hierarchy forcing $Q_{Y_5}\in\{7,6+\sqrt{3}\}$; PT bound ($44<64$ at $n=4$); all-$n$ $K_{\mathrm{prof}}=1,2,3\implies 8,15/2,20/3$ & \vt{III.2}\\
+\bottomrule
+\end{tabular}
+\caption{Summary of principal theorems and corresponding sections of \texttt{verify.py}.}
+\label{tab:overview}
+\end{table}
+
+Throughout, $\F$ denotes an arbitrary field with algebraic closure
+$\overline{\F}$, and $\F\llbracket t\rrbracket$ is the formal power-series
+ring. For $K_{4,3}$ contractions, rows are indexed by $i\in\{1,2,3,4\}$
+(or $0,1,2,3$ when focusing on row~$0$), columns by $C\in\{X,Y,Z\}$, and
+wire dimensions on the bipartite edge $(i,C)$ by $q_{i,C}$. In exact ($k=0$)
+contractions, $A_i^*:E_i^*\hookrightarrow\bigotimes_C(\overline{\F}^{q_{i,C}})^*$
+and $W_C^*:E_C^*\hookrightarrow\bigotimes_i(\overline{\F}^{q_{i,C}})^*$
+denote the dualized row and column maps; in Laurent contractions of order~$k$,
+$A_i(t),W_C(t)\in\mathrm{Hom}(\cdot)\llbracket t\rrbracket$ satisfy
+$T(t)=t^k T_*+O(t^{k+1})$ (cf.\ Bini~\cite{Bini}, Strassen~\cite{Strassen83},
+and Landsberg~\cite{Landsberg}).
+
+% ==============================================================================
+\part{Laurent Border-Rank Rigidity and Non-Exact-Product Flag Obstructions}
+% ==============================================================================
+
+\section{Order-1 Laurent Contractions on \texorpdfstring{$9/16$}{9/16}}\label{sec:916}
+
+Let $T(t)=\cC_{K_{4,3}}(A_1(t),\dots,A_4(t);W_X(t),W_Y(t),W_Z(t))
+=t\cdot(\Theta_{K_4}^{(2)}\otimes\Phi_{K_3}^{(2)})+O(t^2)$ be any order-$1$
+($k=1$) Laurent contraction of $9/16$ ($d=2$, profile $(4,2,2)^4$) over
+$\cO=\F\llbracket t\rrbracket$ (extended to $\overline{\F}$), where
+$T_*:=\Theta_{K_4}^{(2)}\otimes\Phi_{K_3}^{(2)}$ combines the complete-graph
+$K_4$ qubit tensor on rows $1,\dots,4$ ($\dim E_i=8$) with the $K_3$ qubit
+tensor on columns $X,Y,Z$ ($\dim E_C=4$). Write
+$F_i^{\ge 1}:=\ker A_i^*(0)\subseteq E_i^*$ ($f_i:=\dim F_i^{\ge 1}$) and
+$G_C^{\ge 1}:=\ker W_C^*(0)\subseteq E_C^*$ ($g_C:=\dim G_C^{\ge 1}$). By
+Paper~52, every order-$1$ Laurent contraction falls into one of three
+mutually exclusive exhaustive regimes:
+\begin{itemize}
+\item \emph{Regime~A:} $f_1=f_2=f_3=f_4=0$ and $g_X=g_Y=g_Z=0$ (all seven
+leading maps full-rank, with $T(0)=0$ and $T'(0)=T_*$);
+\item \emph{Regime~B-col:} $f_1=f_2=f_3=f_4=0$ and $1\le g_X+g_Y+g_Z\le 4$
+($34$ ordered Smith triples $(g_X,g_Y,g_Z)$, $21$ up to $Y\leftrightarrow Z$
+symmetry), with pairwise shared-edge orthogonality
+$\langle G_C^{\ge 1},G_{C'}^{\ge 1}\rangle_{CC'}=0$;
+\item \emph{Regime~B-row:} $g_X=g_Y=g_Z=0$ and $1\le f_1+f_2+f_3+f_4\le 8$,
+with pairwise shared-edge orthogonality
+$\langle F_i^{\ge 1},F_j^{\ge 1}\rangle_{ij}=0$ ($\forall i\ne j$).
+\end{itemize}
+Note that Regime~A does \emph{not} specialize at $t=0$ to an exact $k=0$
+contraction of~$T_*$, since $T(0)=0$ and $T'(0)=T_*$; it is genuinely
+distinct and remains open (Open Problem~\ref{prob:916}).
+
+\subsection{Single-Column Schur-Centralizer and Block-Lift Collapse}\label{sec:bcol}
+
+\begin{lemma}[Single-Column Four-Row Schur-Centralizer Lemma]\label{lem:single-col}
+Over every field~$\F$, there exist no injective row maps
+$A_i^*:E_i^*\hookrightarrow(\overline{\F}^2_{iC})^*\otimes(\overline{\F}^8_{i,\mathrm{rest}})^*$
+($i=1,2,3,4$), column map $W_C:(\overline{\F}^2)^{\otimes 4}\to E_C$
+($\dim E_C=4$), and auxiliary contraction tensor
+$W_{\mathrm{rest}}:U\to\bigotimes_{i=1}^4\overline{\F}^8_{i,\mathrm{rest}}$
+such that
+\[
+\cC(A_1,A_2,A_3,A_4;\,W_C,\,W_{\mathrm{rest}}) \;=\; \Theta_{K_4}^{(2)}\otimes\Psi
+\]
+for any surjective linear map $\Psi:U\twoheadrightarrow E_C$ ($\dim E_C=4$).
+\end{lemma}
+
+\begin{proof}
+The exact $k=0$ centralizer proof of Paper~40 (Theorem~4.1, Steps~1--5)
+depends on the remaining columns $W_X,W_Z$ and on $\Phi_{K_3}$ solely
+through the surjectivity of $\Phi_{K_3}:E_X^*\otimes E_Z^*\twoheadrightarrow E_Y$
+onto the $4$-dimensional space~$E_Y$. That surjectivity forces
+$R_Y:\overline{\F}^2_{2Y}\otimes\overline{\F}^2_{3Y}\xrightarrow{\sim}E_Y$
+to be an isomorphism in Step~2, supplies $w\in U$ with
+$L_{y_{\alpha'}}(w)=\Theta_{K_4}$ and $L_{y_\alpha}(w)=0$ in Step~3, and
+yields $4=\dim V_C\le\dim\cA(B_1,B_2,B_3,B_4)\le 2$ in Steps~4--5.
+Replacing $\Phi_{K_3}$ by any surjective $\Psi:U\twoheadrightarrow E_C$
+reproduces the exact contradiction $4\le 2$ over every $\overline{\F}$.
+\end{proof}
+
+\begin{theorem}[All-Field Collapse of Regime~B-col]\label{thm:bcol}
+Over every field~$\F$ of arbitrary characteristic, in any order-$1$ Laurent
+contraction of $9/16$ in Regime~B-col ($f_1=f_2=f_3=f_4=0$,
+$1\le g_X+g_Y+g_Z\le 4$):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Rank-$1$ kernel rigidity and $g_X\le 1$; $22/34$ triples killed.)}
+Every nonzero $\beta_C\in G_C^{\ge 1}$ ($C\in\{X,Y,Z\}$) has matrix rank~$1$
+inside $M_2(\overline{\F})$, forcing $g_C\le 2$ (every $3$-space in
+$M_2(\overline{\F})$ contains an invertible matrix). Moreover $g_X\le 1$, and
+whenever $g_Y=2$ (resp.\ $g_Z=2$), necessarily
+$G_Y^{\ge 1}=(\overline{\F}^2_{XY})^*\otimes e_0^{(YZ)}$
+(resp.\ $G_Z^{\ge 1}=(\overline{\F}^2_{XZ})^*\otimes e_0^{(YZ)}$), which has
+full $2$-dimensional support on $XY$ (resp.\ $XZ$) and forces $g_X=0$ by
+pairwise orthogonality $\langle G_X^{\ge 1},G_Y^{\ge 1}\rangle_{XY}=0$,
+eliminating $(1,2,0)$, $(1,2,1)$, $(1,0,2)$, and $(1,1,2)$.
+\item \emph{(Upper-triangular block-lift half-inversion; $3$ additional triples killed.)}
+The degree-$2$ multi-column profiles $(0,2,2)$, $(0,2,1)$, and $(0,1,2)$ are
+unconditionally impossible over every field~$\F$.
+\item \emph{(Remaining classification.)} Across all $34$ ordered Smith
+triples ($21$ up to $Y\leftrightarrow Z$ symmetry), $25/34=73.5\%$ ($15/21$
+up to symmetry) are unconditionally eliminated over every~$\F$. Only $9$
+ordered triples ($6$ symmetry classes) remain:
+\begin{itemize}
+\item $(0,2,0)$ and $(0,0,2)$, each forcing the exact $k=0$ $t^1$-slice
+subproblem \textup{(E1)}: $\Theta_{K_4}^{(2)}\otimes I_2^{(XY)}\otimes I_2^{(XZ)}$
+on $(4,2,2)^4$; and
+\item $(g_X,g_Y,g_Z)\in\{0,1\}^3\setminus\{(0,0,0)\}$, each forcing the exact
+$k=0$ $t^1$-slice subproblem \textup{(E0)}:
+$\Theta_{K_4}^{(2)}\otimes I_2^{(C_1C_2)}$ on $(4,2,2)^4$.
+\end{itemize}
+\end{enumerate}
+\textup{\vt{I.1}}
+\end{theorem}
+
+\begin{proof}
+For (1), take any nonzero $\beta_C\in G_C^{\ge 1}=\ker W_C^*(0)$. Extracting
+the $t^1$-coefficient of $T(t)$ evaluated at $\beta_C$ yields the exact
+($k=0$) contraction
+\begin{equation}\label{eq:tslice}
+\cC\bigl(A_1(0),\dots,A_4(0);\,W_C^*(1)(\beta_C),\{W_{C'}(0)\}_{C'\ne C}\bigr)
+\;=\; \Theta_{K_4}^{(2)}\otimes\Phi_{K_3}(\beta_C,\cdot,\cdot).
+\end{equation}
+If $\rk(\beta_C)=2$, then for any thin column $C'\in\{Y,Z\}\setminus\{C\}$,
+the map $\Phi_{K_3}(\beta_C,\cdot,\cdot):E_{C''}^*\xrightarrow{\sim}E_{C'}$
+is surjective onto all $4$ dimensions of $E_{C'}$, contradicting
+Lemma~\ref{lem:single-col} on column~$C'$. Hence every nonzero element of
+$G_C^{\ge 1}$ has rank~$1$, so $g_C\le 2$ and any $2$-dimensional
+$G_C^{\ge 1}$ is row- or column-factorized (exhaustively checked over
+$\F_2,\F_3$ in~\vt{I.1}). If $g_X=2$, say
+$G_X^{\ge 1}=e_0^{(XY)}\otimes(\overline{\F}^2_{XZ})^*$, summing~\eqref{eq:tslice}
+over $G_X^{\ge 1}$ produces a surjection
+$\Psi_Z:G_X^{\ge 1}\otimes E_Y^*\twoheadrightarrow E_Z$ ($\dim E_Z=4$),
+contradicting Lemma~\ref{lem:single-col} on~$Z$. Similarly,
+$G_Y^{\ge 1}=e_0^{(XY)}\otimes(\overline{\F}^2_{YZ})^*$ surjects onto~$E_Z$
+and dies by Lemma~\ref{lem:single-col}, leaving only
+$G_Y^{\ge 1}=(\overline{\F}^2_{XY})^*\otimes e_0^{(YZ)}$, which forces
+$g_X=0$ by $\langle G_X^{\ge 1},G_Y^{\ge 1}\rangle_{XY}=0$.
+
+For (2), let $(g_X,g_Y,g_Z)\in\{(0,2,2),(0,2,1)\}$ (with $(0,1,2)$ symmetric
+under $Y\leftrightarrow Z$). By (1) and
+$\langle G_Y^{\ge 1},G_Z^{\ge 1}\rangle_{YZ}=0$, we may choose bases with
+$G_Y^{\ge 1}=(\overline{\F}^2_{XY})^*\otimes e_0^{(YZ)}$ ($\dim=2$) and
+$G_Z^{\ge 1}\subseteq(\overline{\F}^2_{XZ})^*\otimes e_1^{(YZ)}$
+($\dim\in\{1,2\}$); fix nonzero
+$z_1^*=e_0^{(XZ)}\otimes e_1^{(YZ)}\in G_Z^{\ge 1}$. Form the hybrid column
+maps $\widehat{W}_Y^*:E_Y^*\to(\overline{\F}^2)^{\otimes 4}$ (acting as
+$W_Y^*(1)$ on $E_Y^{(0)*}:=G_Y^{\ge 1}$ and as $W_Y^*(0)$ on
+$E_Y^{(1)*}:=(\overline{\F}^2_{XY})^*\otimes e_1^{(YZ)}$) and
+$\widehat{W}_Z^*$ (acting as $W_Z^*(0)$ on
+$E_Z^{(0)*}:=(\overline{\F}^2_{XZ})^*\otimes e_0^{(YZ)}$ and as $W_Z^*(1)$
+on $G_Z^{\ge 1}$). Contracting
+$(A_1(0),\dots,A_4(0);W_X(0),\widehat{W}_Y,\widehat{W}_Z)$ produces the
+exact $2\times 2$ upper-triangular block tensor (indexed by
+$a\in\{0,1\}$ on $E_Y^{(a)*}$ and $b\in\{0,1\}$ on $E_Z^{(0)*}$ versus
+$G_Z^{\ge 1}$):
+\[
+\widehat{T} \;=\;
+\begin{pmatrix}
+\Theta_{K_4}^{(2)}\otimes I_2^{(XY)}\otimes I_2^{(XZ)} & R\\
+\mathbf{0} & \Theta_{K_4}^{(2)}\otimes I_2^{(XY)}\otimes I_{\dim G_Z^{\ge 1}}^{(XZ)}
+\end{pmatrix},
+\]
+where the $(1,0)$ block vanishes identically because $T(0)=0$, and the
+diagonal blocks come from~\eqref{eq:tslice} with no pollution from~$R$.
+
+\emph{Isomorphism of $\widehat{R}_Y$.} For rank-$1$ elements $u_1\in P_{1,Y}$,
+$u_4\in P_{4,Y}$ ($A_i^*(0)u_i=v_i\otimes w_i$) and $x_2\in E_2^*$ with
+$d:=\Theta_{K_4}(u_1,x_2,\cdot,u_4)\ne 0$, define
+$\widehat{R}_Y:\overline{\F}^2_{2Y}\otimes\overline{\F}^2_{3Y}\to E_Y$ by
+$\eta_2\otimes\eta_3\mapsto\widehat{W}_Y(\hat{v}_1\otimes\eta_2\otimes\eta_3\otimes\hat{v}_4)$.
+If $y_0=(y_0^{(0)},y_0^{(1)})\in\ker\widehat{R}_Y^*$, evaluating
+$\widehat{T}$ on $(u_1,x_2,\cdot,u_4;x,y_0,z^{(0)})$ (column $b=0$, avoiding~$R$)
+gives $I_2^{(XY)}(x_{XY},y_0^{(0)})I_2^{(XZ)}(x_{XZ},z^{(0)})d=0$ for all
+$x,z^{(0)}$, so $y_0^{(0)}=0$. Substituting $y_0^{(0)}=0$ and evaluating on
+$z_1^*\in G_Z^{\ge 1}$ (still avoiding~$R$) gives
+$I_2^{(XY)}(x_{XY},y_0^{(1)})d=0$ for all $x_{XY}$, so $y_0^{(1)}=0$. Hence
+$\widehat{R}_Y$ is an isomorphism and $\dim\widehat{V}_Y=\dim\im\widehat{W}_Y^*=4$.
+
+\emph{Half-inversion.} Put
+$K(v_1,v_4):=\widehat{R}_Y^{-1}(E_Y^{(0)})=\ker(W_Y(0)(\hat{v}_1\otimes\cdot\otimes\cdot\otimes\hat{v}_4))
+\subseteq M_2(\overline{\F})$ ($\dim K=2$). By the $2$-dimensional
+$M_2(\overline{\F})$-subspace trichotomy (verified exhaustively on
+$\F_2,\F_3$ in~\vt{I.1}), either $K$ contains an invertible matrix~$M_0$
+(yielding $d\in D_{3,Y}$ and $d_2\in D_{2,Y}$ via block $(0,0)$), or
+$K=\eta_2^{(0)}\otimes\overline{\F}^2_{3Y}$ (Zariski-closed locus~$\cZ_2$,
+still yielding $d\in D_{3,Y}$), or
+$K=\overline{\F}^2_{2Y}\otimes\eta_3^{(0)}$ (Zariski-closed locus~$\cZ_3$,
+yielding $d_2\in D_{2,Y}$), with $\cZ_2\cap\cZ_3=\varnothing$. If
+$\langle P_{1,Y},P_{4,Y}\rangle_{14}\ne 0$, then at least one of
+$D_{2,Y},D_{3,Y}$ has dimension~$2$ (say $\dim D_{3,Y}=2$, forcing
+$\dim P_{3,Y}\ge 5$ by Paper~40, Step~1), and
+$\langle P_3,P_2\rangle_{23}\ne 0$ symmetrically forces (say)
+$\dim D_{1,Y}=2$, $\dim P_{1,Y}\ge 5$. Both $P_1,P_3$ contain
+right-minimal summands $P_1^{\min},P_3^{\min}$ of dimension~$\ge 4$
+parametrized by $\PP^1_{1Y}\times\PP^1_{3Y}$. If $\cZ_4=\PP^1\times\PP^1$
+(resp.\ $\cZ_2=\PP^1\times\PP^1$), then $\cZ_2=\varnothing$
+(resp.\ $\cZ_4=\varnothing$) on all of $P_1\times P_3$, forcing
+$\dim D_{2,Y}\ge 6>2$ (resp.\ $\dim D_{4,Y}\ge 6>2$). Otherwise, if
+$\langle P_1^{\min},P_3^{\min}\rangle_{13}=0$, then
+$P_1^{\min}=E_{12}\otimes E_{14}\otimes e_0^{(13)}$ and
+$P_3^{\min}=E_{23}\otimes E_{34}\otimes e_1^{(13)}$; a fifth generator
+$w_1\in P_1\setminus P_1^{\min}$ has nonzero $e_1^{(13)}$-component, and
+$\{v(w_1)\}\times\PP^1$ avoids either $\cZ_4$ or $\cZ_2$, forcing
+$\dim D_{4,Y}\ge 4>2$ or $\dim D_{2,Y}\ge 4>2$. If instead
+$\langle P_1^{\min},P_3^{\min}\rangle_{13}\ne 0$, then both
+$\dim R_{14,34}(P_1^{\min},P_3^{\min})\le 1$ and
+$\dim R_{12,23}(P_1^{\min},P_3^{\min})\le 1$, forcing
+$\langle P_1^{\min},P_3^{\min}\rangle_{13}$ to be $1$-dimensional; setting
+$A'=\{a_\perp:a\in P_1^{\min}\}$ ($\dim A'\ge 2$) with
+$\langle A',P_3^{\min}\rangle_{13}=0$ forces
+$\dim S_{3\to 1}(P_3^{\min})=1$ and
+$P_3^{\min}=E_{23}\otimes E_{34}\otimes e_0^{(13)}$, whose contraction with
+$P_1^{\min}$ spans $E_{23}\otimes E_{34}$ ($\dim 4>1$), contradiction.
+Hence $\langle P_{i,Y},P_{j,Y}\rangle_{ij}=0$ for all $i\ne j$, giving
+$\dim P_{i,Y}=1$, $D_{i,Y}=0$, and single $8\times 8$ nilpotent Jordan blocks
+$B_1,B_2,B_3,B_4$.
+
+\emph{Annihilator contradiction.} For each $\alpha\in\{0,1\}$, pick $x,z^{(0)}$
+(column $b=0$, avoiding~$R$) such that
+$I_2^{(XY)}(x_{XY},y_{1-\alpha}^{(0)})=1$,
+$I_2^{(XY)}(x_{XY},y_\alpha^{(0)})=0$, and $I_2^{(XZ)}(x_{XZ},z^{(0)})=1$.
+Then $L_{y_{1-\alpha}^{(0)}}(w)=\Theta_{K_4}$, while
+$L_{y_\alpha^{(0)}}(w)=L_{y_0^{(1)}}(w)=L_{y_1^{(1)}}(w)=0$ (using block
+$(1,0)=\mathbf{0}$ for the last two). Pairwise commutativity yields
+$L_y(\Theta_{K_4})=0$ and $(y)_{0000}=0$ for all four basis vectors
+$y\in E_Y^*$, so $\widehat{V}_Y\subseteq\cA(B_1,B_2,B_3,B_4)$, contradicting
+$4=\dim\widehat{V}_Y\le\dim\cA(B_1,B_2,B_3,B_4)\le 2$. Statement~(3) follows
+immediately by inspecting the remaining $9$ triples.
+\end{proof}
+
+\subsection{Stabilizer Impossibility and Regime~B-row Jordan Rigidity}\label{sec:stab-brow}
+
+\begin{theorem}[Stabilizer Anti-Commutation Impossibility of \textup{(E0)}]\label{thm:stab-e0}
+Over every prime field~$\F_p$, no stabilizer, Clifford, or classical
+linear-code exact ($k=0$) contraction on $(4,2,2)^4$ (more generally, any
+$1$-slack-per-row profile with $\log_p(q_{i,X}q_{i,Y}q_{i,Z})=4$ for all
+$i=1,\dots,4$) can realize even a single column-to-column Bell pair
+$\Theta_{K_4}^{(p)}\otimes I_p^{(C_1C_2)}$ \textup{(E0)}. Consequently, all
+$9$ remaining Regime~B-col exact $t^1$-slice subproblems \textup{(E0)} and
+\textup{(E1)} are unconditionally impossible in the stabilizer, Clifford, and
+linear-code class over every~$\F_p$. \textup{\vt{I.1}}
+\end{theorem}
+
+\begin{proof}
+In the symplectic stabilizer formalism (Calderbank--Rains--Shor--Sloane~\cite{CRSS}),
+because $\Theta_{K_4}^{(p)}$ has full entanglement $S(E_i)=3$ on each row's
+$3$ external qudits and $|H_i|=4$ wire qudits, each row's stabilizer group
+$G_i\subset\cP_p(E_i\otimes H_i)$ has exactly $4-3=1$ pure-wire generator
+$g_i$. Without loss of generality let $(C_1,C_2)=(X,Z)$. The target
+$\Theta_{K_4}^{(p)}\otimes I_p^{(XZ)}$ carries stabilizers $Z_X Z_Z$ and
+$X_X X_Z$ acting trivially on all four~$E_i$. By symplectic contraction,
+there exist wire lifts $P,P'\in\cP_p(H)$ with $(I_{E_i},P_i),(I_{E_i},P_i')\in G_i$
+for all $i$ and $(Z_X,P_X),(X_X,P_X')\in G_X$. Hence $P_i=a_i g_i$ and
+$P_i'=b_i g_i$ ($a_i,b_i\in\F_p$). Isotropy (commutativity) of $G_X$ yields
+\begin{align*}
+0 &\;=\; \omega_{E_X\otimes H_X}\bigl((Z_X,P_X),(X_X,P_X')\bigr)\\
+  &\;=\; \omega_{E_X}(Z_X,X_X)+\sum_{i=1}^4 a_ib_i\,\omega_{H_{i,X}}(g_{i,X},g_{i,X})
+   \;=\; 1+0 \;\equiv\; 1 \pmod{p},
+\end{align*}
+a contradiction (exhaustively verified over all $p^6$ tuples for $p=2,3$
+in~\vt{I.1}).
+\end{proof}
+
+\begin{remark}[Sharpness against Paper~50 Laurent witnesses]\label{rem:sharp-p50}
+Paper~50's explicit order-$1$ $\F_2[t]$ witness on $((4,2,2)^2,(4,1,2),(2,2,32))$
+has $f_i=0$ and $(g_X,g_Y,g_Z)=(2,2,0)$ (Smith sum $8=8$). It escapes
+Theorems~\ref{thm:bcol} and~\ref{thm:stab-e0} precisely because row~$3$ has
+wire supply $(2,2,32)$ ($\dim H_3=128=2^7$, giving $7-3=4>1$ pure-wire
+stabilizers and a $64\times 8$ non-square $Y$-pencil rather than $8\times 8$).
+Similarly, Paper~50's rational witness on $((4,2,2)^3,(2,2,32))$ has $k=2$
+and $\dim H_3=128$. Every hypothesis of Theorems~\ref{thm:bcol}--\ref{thm:stab-e0}
+is thus sharp.
+\end{remark}
+
+\begin{theorem}[$3$-Row Jordan-Block Ceiling, Kronecker-Derivation Rigidity, and Regime~B-row]\label{thm:brow}
+Over every field~$\F$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{($3$-row Jordan-block annihilator ceiling.)} For any three single
+$8\times 8$ nilpotent Jordan blocks $B_2,B_3,B_4\in M_8(\overline{\F})$ and
+pure rank-$1$ $u_1=e_0^{(12)}\otimes e_0^{(13)}\otimes e_0^{(14)}$
+($\Psi_1=\langle u_1,\Theta_{K_4}^{(2)}\rangle_1$), the zero-constant
+multilinear annihilator space
+$\cA_3(B_2,B_3,B_4;\Psi_1):=\{h(y_2,y_3,y_4):h(0)=0,\,h(B_2,B_3,B_4)(\Psi_1)=0\}$
+satisfies $\dim\cA_3(B_2,B_3,B_4;\Psi_1)\le 3<4=\dim V_Y$.
+\item \emph{(Kronecker-derivation rigidity on $\Theta_{K_3}^{(2)}$.)} Every
+pair $(N_3,N_4)\in M_4(\overline{\F})^2$ obeying
+$N_3(A\otimes I_2)+(A\otimes I_2)N_4^\top\in M_2(\overline{\F})\otimes I_2$
+for all $A\in M_2(\overline{\F})$ belongs to the $11$-dimensional space
+$N_3=X\otimes I_2+I_2\otimes Y$, $N_4^\top=W\otimes I_2-I_2\otimes Y$
+(rank~$21$, nullity~$11$ verified over $\F_2,\F_3,\F_5$ in~\vt{I.1}). For
+every nilpotent $X,Y\in M_2(\overline{\F})$,
+$(X\otimes I_2+I_2\otimes Y)^3=0$, whereas a single $4\times 4$ nilpotent
+Jordan block obeys $J_4^3\ne 0$; thus no triple of single $4\times 4$
+nilpotent Jordan blocks satisfies $(c_2N_2+c_3N_3+c_4N_4)(\Theta_{K_3}^{(2)})=0$.
+\item \emph{(Regime~B-row structure.)} In Regime~B-row ($g_X=g_Y=g_Z=0$,
+$1\le\sum f_i\le 8$): (i) $f_i=8$ is impossible (dividing $A_i(t)$ by~$t$
+produces exact $k=0$ $9/16$); (ii) every hybrid map
+$\widehat{A}_i^*=A_i^*(0)|_{U_i}\oplus A_i^*(1)|_{F_i^{\ge 1}}$ has rank~$8$;
+(iii) for $r=1$ ($1\le f_1\le 7$),
+$\Theta_{K_4}(F_1^{\ge 1},P_{j,Y},P_{k,Y},\cdot)\subseteq D_{l,Y}(A_l(0))$
+for all $\{j,k,l\}=\{2,3,4\}$, and~(1) prevents $W_Y(0)$ from dropping to
+rank~$1$ on wire $(1,Y)$ whenever rows $2,3,4$ are single Jordan blocks;
+(iv) for $r=4$ ($f_1=f_2=f_3=f_4=1$, $\rk A_i(0)=7$), each $8\times 7$
+injective pencil $A_i^*(0)$ (cf.\ Gantmacher~\cite{Gantmacher}) has
+$d_0:=\dim D_{i,Y}^{(0)}\in\{0,1,2,3\}$ with sharp Kronecker lower bounds
+$\min\dim P_i^{(0)}=0$ ($L_7^\top$, unique), $1$ ($J_6$, unique), $3$
+($L_1\oplus J_3$), and $4$ ($L_1\oplus L_1$, unique).
+\end{enumerate}
+\textup{\vt{I.1}}
+\end{theorem}
+
+\begin{proof}
+For (1), by Paper~40, Step~5 (which uses only $\Psi_1$ and $B_2,B_3,B_4$),
+$\cA_3\cap\{\deg=3\}=\{0\}$ and $\dim(\cA_3\cap\{\deg\ge 2\})\le 1$. If
+$\dim\pi_1(\cA_3)=3$, then $(1,0,0),(0,1,0),(0,0,1)\in\pi_1(\cA_3)$. Writing
+the $(1,0,0)$ element as $B_2Q_{34}+c_{34}B_3B_4$ ($Q_{34}$ invertible) forces
+$B_j(W_j^{(1)})\subseteq W_j^{(1)}$ for $j=2,3,4$. Restricting to the unique
+$4$-dimensional invariant subspaces $W_j^{(1)}=\ker(B_j^4)$ gives single
+$4\times 4$ nilpotent Jordan blocks $N_j$ with
+$(N_2\otimes Q_{34})(\Theta_{K_3}^{(2)})=-c_{34}(I\otimes N_3\otimes N_4)(\Theta_{K_3}^{(2)})$.
+Picking $0\ne w_3\in\ker(N_3^\top)$ and applying $w_3^\top\otimes I_4$ kills
+the right-hand side and leaves $w_3^\top\otimes(I_4+c_{24}N_4)$; inverting
+$I_4+c_{24}N_4$ gives $(w_3^\top\otimes I_4)(\Theta_{K_3}^{(2)}(N_2^\top x))=0$
+for all $x\in(W_2^{(1)})^*$. Since $\dim\im(N_2^\top)=3$ in $M_2(\overline{\F})$,
+$\im(N_2^\top)$ contains an invertible $2\times 2$ matrix~$G$; then
+$\Theta_{K_3}^{(2)}(G)=G\otimes I_2^{(34)}$ is invertible, forcing $w_3=0$,
+contradiction. Hence $\dim\pi_1(\cA_3)\le 2$ and $\dim\cA_3\le 2+1=3$.
+
+For (2), write $N_3=\sum E_{rs}\otimes B_{rs}$ and
+$N_4^\top=\sum E_{rs}\otimes C_{rs}$. Substituting $A=E_{ij}$ yields
+$\delta_{sj}B_{ri}+\delta_{ri}C_{js}\in\overline{\F}I_2$, forcing
+$B_{ri},C_{js}\in\overline{\F}I_2$ ($r\ne i,s\ne j$) and
+$B_{ii}+C_{jj}\in\overline{\F}I_2$, so $N_3=X\otimes I_2+I_2\otimes Y$ and
+$N_4^\top=W\otimes I_2-I_2\otimes Y$. Nilpotency of $N_3$ forces $X,Y$ to be
+scalar shifts of nilpotent matrices ($X^2=Y^2=0$), whence
+$N_3^3=X^3\otimes I+3X^2\otimes Y+3X\otimes Y^2+I\otimes Y^3=0$ in every
+characteristic. Part~(3) is verified directly in~\vt{I.1}.
+\end{proof}
+
+% ==============================================================================
+\section{Characteristic-Free Projective Geometry and Closure of \texorpdfstring{$(6,4)$}{(6,4)}}\label{sec:64}
+
+Paper~52 raised flag-regular arbitrary-order Laurent eliminations across the
+$34$ star-beating uniform pairs $(q_X,d)$ with $d\le 8$ (and $q_Y=q_Z=d$)
+to $21/34$, leaving $(6,4)$ ($d=4$, $d^3=64$, $q_X=6$, $q_Y=q_Z=4$,
+maximal achievable edge-support sets
+$\mathrm{ach}[1]=\{(1,1,1)\}$, $\mathrm{ach}[2]=\{(3,3,3)\}$,
+$\mathrm{ach}[3]=\{(4,4,4)\}$) as the unique remaining gap against exact
+$k=0$ ($22/34$). Its $8$ surviving pure-rank convex flag tuples $(b_1,b_2,b_3)$
+are
+\[
+\{(0,16,40),\,(0,17,40),\,(0,18,40),\,(0,18,41),\,
+(1,16,40),\,(1,17,40),\,(1,18,40),\,(1,18,41)\}.
+\]
+Because $b_2\in\{16,17,18\}<27=3^3$, $B_0^{(0)}(T_2)$ is not an exact product
+$(3,3,3)$, so the induced map $\Gr(2,4)\dashrightarrow\PP^3$ is rational rather
+than everywhere regular. Two characteristic-free lemmas close all $8/8$ tuples.
+
+\begin{lemma}[Characteristic-Free Linear-Fiber / Point-Projection Lemma]\label{lem:lin-fiber}
+Over every algebraically closed field~$\overline{\F}$ of arbitrary
+characteristic (including Frobenius twists in $\operatorname{char}p>0$), let
+$\varphi:\PP^N\dashrightarrow\PP^M$ ($N>M\ge 1$) be a non-constant rational
+map sending every generic line $\ell\subset\PP^N$ into a line or point in
+$\PP^M$, with $\dim\overline{\im(\varphi)}\ge 2$. Then every generic fiber
+$F_y=\overline{\varphi^{-1}(y)}$ is a linear subspace of dimension
+$k:=N-\dim\overline{\im(\varphi)}\ge N-M\ge 1$, and all generic fibers contain
+a common fixed linear center $Q\subset\PP^N$ of dimension $k-1\ge N-M-1\ge 0$.
+Consequently, for every $2$-plane $\pi\subset\PP^N$ meeting~$Q$ and not
+contained in~$Q$, $\varphi(\pi\setminus Q)$ lies in a single line
+$L(\pi)\subset\PP^M$.
+\end{lemma}
+
+\begin{proof}
+For a generic fiber~$F_y$ and generic $p_1\ne p_2\in F_y$, pick generic
+$x,x'$ in the regular locus~$U$ so that the lines $L=\overline{y\,\varphi(x)}$
+and $L'=\overline{y\,\varphi(x')}$ in~$\PP^M$ are distinct (possible since
+$\dim\overline{\im(\varphi)}\ge 2$). Every point $z\in\spn(p_1,p_2,x)\cap U$
+lies on a line joining $\overline{p_1x}$ and $\overline{p_2x}$ (both mapped
+into~$L$), so $\varphi(z)\in L$. Thus every $q\in\overline{p_1p_2}\cap U$
+satisfies $\varphi(q)\in L\cap L'=\{y\}$, proving $F_y$ is a $k$-dimensional
+linear subspace. For two generic fibers $F_{y_1},F_{y_2}$, every point of
+$H:=\spn(F_{y_1},F_{y_2})\cap U$ maps into the single line
+$\overline{y_1y_2}$, forcing $\dim H=k+1$ and
+$\dim(F_{y_1}\cap F_{y_2})=k-1$. Since the $k$-spaces $\{F_y\}$ sweep~$\PP^N$
+($N\ge k+2$), the pairwise codimension-one subspace dichotomy forces all
+$F_y$ to contain a common $(k-1)$-dimensional center $Q\subset\PP^N$.
+\end{proof}
+
+\begin{lemma}[Hartogs, Class-Group, and Stein-Factorization Collision Lemma]\label{lem:hartogs}
+Over every algebraically closed field~$\overline{\F}$, every rational map
+$f:\PP^2\dashrightarrow\PP^1\times\PP^1$ admits distinct points $p\ne q$
+in its regular locus $U=\PP^2\setminus Z$ ($\operatorname{codim}Z\ge 2$) with
+$f(p)=f(q)$.
+\end{lemma}
+
+\begin{proof}
+If $f$ is not dominant or contracts a curve $C\subset\PP^2$, a $1$-dimensional
+fiber (or $C\cap U$) supplies infinitely many colliding pairs $p\ne q\in U$.
+Otherwise $f$ is dominant and contracts no curve. If $f$ is not purely
+inseparable, its generic fiber contains at least two distinct points in~$U$.
+Suppose for contradiction that $f$ is purely inseparable and contracts no
+curve. By Stein factorization on a resolution
+$\tilde{f}:\widetilde{X}\to\PP^1\times\PP^1$ (Hartshorne~\cite{Hartshorne}),
+every fiber of $\tilde{f}$ is connected; since no curve in~$U$ is contracted
+and $f$ is purely inseparable, $f|_U:U\to f(U)$ is a finite purely
+inseparable (hence bijective) morphism. Put
+$W:=(\PP^1\times\PP^1)\setminus f(U)$:
+\begin{itemize}
+\item If $\dim W=0$ (finite), removing finitely many points preserves Weil
+divisor class groups:
+$\Cl(f(U))_\Q\cong\Cl(\PP^1\times\PP^1)_\Q\cong\Q^2$. Since a finite purely
+inseparable morphism satisfies $f_*f^*=(\deg f)\,\id$ and thus induces an
+isomorphism on $\Cl(\cdot)_\Q$, this contradicts
+$\Cl(U)_\Q\cong\Cl(\PP^2)_\Q\cong\Q$.
+\item If $W$ contains an irreducible curve~$D$ of bidegree $(a,b)\ne(0,0)$,
+then $(\PP^1\times\PP^1)\setminus D$ is either affine ($a,b\ge 1$) or
+contained in $\mathbb{A}^1\times\PP^1$ ($(a,b)\in\{(1,0),(0,1)\}$), so
+$f(U)$ carries a non-constant regular function $g\in\Gamma(f(U),\cO)$.
+Pulling back gives a non-constant $f^*g\in\Gamma(\PP^2\setminus Z,\cO)=\overline{\F}$
+by Hartogs's lemma ($\operatorname{codim}_{\PP^2}(Z)\ge 2$), contradiction.
+\end{itemize}
+Thus some distinct $p,q\in U$ satisfy $f(p)=f(q)$.
+\end{proof}
+
+\begin{theorem}[All-Field Flag-Regular Laurent Closure of $(6,4)$ and Sharpness]\label{thm:64}
+Consider any flag-regular arbitrary-order Laurent contraction of $(6,4)$
+($d=4$, $\rk A_0(0)=64$, pure edge-support mode) over any field~$\F$ of
+arbitrary characteristic.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Purely generic eliminations.)} Exact square equality at $h=2$ on
+every $a_j=3$ edge ($3D=768=2\cdot 384=2M_j$) forces a fixed $2$-dimensional
+stationary subspace $F_j(L)\subset V_j(T_2)$ ($f_j=2$) for all $T_2\supset L$.
+Using the compressed tangent-hull dimension $\dim M_{\mathrm{eff}}(A;a,f;m)$
+(cf.\ Section~\ref{sec:2740}), all $8/8$ tuples die purely generically at any
+sub-triple $(2,3,3)$ ($\dim M_{\mathrm{eff}}(4;(2,3,3),(0,2,2);2)=46<48\le
+b_2+2b_2$ for $b_1=0$, and $\dim M_{\mathrm{eff}}(4;(2,3,3),(1,2,2);2)=42<46\le
+b_2+2(b_2-1)$ for $b_1=1$; independently refuted by Lemma~\ref{lem:hartogs}
+giving $1\cdot 3\cdot 3-2(18-16)=5>1=b_1$). At $(3,3,3)$,
+$\dim M_{\mathrm{eff}}(4;(3,3,3),(2,2,2);2)=53<54=18+2\cdot 18$ kills
+$(0,18,40)$ and $(0,18,41)$ purely generically, and
+$\dim M_{\mathrm{eff}}((3,3,3);(3,4,4),(3,0,0);2)=45<46\le b_2+2r_2$ rules out
+constant~$V_j$ on every edge for all $8/8$ tuples.
+\item \emph{(Complete $8/8$ closure under $\dim B_0^{(0)}(L)\le 4$.)} If
+$\dim B_0^{(0)}(L)\le 4$ for every line $L\in\PP^3$ (in particular, under
+$h=1$-uniform flag-regularity $\dim B_0^{(0)}(L)\le 1$ everywhere, or at
+exact $k=0$), then all $8/8$ pure-rank tuples of $(6,4)$ are unconditionally
+impossible over every field~$\F$. Consequently, flag-regular arbitrary-order
+Laurent eliminations across all $34$ star-beating uniform pairs ($d\le 8$)
+reach $22/34=100\%$, matching exact ($k=0$) eliminations on every pair.
+\item \emph{(Sharpness witness.)} The explicit $0/1$ matrix
+$A_0^*(0):\F^{64}\hookrightarrow\F^4_Y\otimes\F^{24}_{XZ}$ defined on
+$\F^{64}=W_A(\dim 24)\oplus W_B(\dim 40)$ by $M_0=[I_{24}\mid 0]$ and
+$M_t=[0\mid S_{8(t-1)}]$ ($t=1,2,3$, where $(S_\delta)_{r,c}=\delta_{c,r+\delta}$
+is a $24\times 40$ shift block) has full rank~$64$, generic flag dimensions
+$(b_1,b_2,b_3)=(0,16,40)$, and a jump line $e_0\in\PP^3$ with
+$\dim B_0^{(0)}(e_0)=24>4$ over both $\F_2$ and $\F_{101}$ (hence~$\Q$).
+\end{enumerate}
+\textup{\vt{I.2}}
+\end{theorem}
+
+\begin{proof}
+For (2), by (1) we have $t_2=(3,3,3)$, and every edge $j\in\{0,1,2\}$ carries
+a $2$-dimensional stationary family $\{F_j(L)\}_{L\in\PP^3}$ satisfying
+$\dim(F_j(L_1)\cap F_j(L_2))\ge 1$ for generic $L_1,L_2$ (as both lie in the
+$3$-space $V_j(\overline{L_1L_2})$). Since constant~$V_j$ is excluded by
+$45<46$, the pairwise codimension-one dichotomy splits each edge~$j$ into
+either $\alpha$-(i) ($F_j(L)=F_j^*$ is a constant $2$-space, defining
+$v_j:\Gr(2,4)\dashrightarrow\PP(\overline{\F}^4/F_j^*)\cong\PP^1$) or
+$\alpha$-(iii) (all $F_j(L)$ contain a fixed line $G_j^*$, defining
+$\varphi_j:\PP^3\dashrightarrow\PP(\overline{\F}^4/G_j^*)\cong\PP^2$ mapping
+lines to lines; Lemma~\ref{lem:lin-fiber} with $N=3>2=M$ gives a center
+$q_j\in\PP^3$ such that $\varphi_j$ collapses every $2$-plane $\pi\ni q_j$
+into a single line $L_j(\pi)\subset\PP^2$, keeping $V_j(\ell)$ constant on~$\pi$).
+Let $r\in\{0,1,2,3\}$ count the $\alpha$-(i) edges:
+\begin{itemize}
+\item If $r\le 2$, pick a $2$-plane $\pi\subset\PP^3$ containing all $3-r$
+centers~$q_j$ of the $\alpha$-(iii) edges. On $\pi^*\cong\PP^2$, the $3-r$
+$\alpha$-(iii) edges have constant flat-limit spaces $V_j^{\lim}(\ell)=W_j(\pi)$
+($\dim 3$), and the $r\le 2$ $\alpha$-(i) edges yield a flat-limit rational
+map $f:\pi^*\dashrightarrow(\PP^1)^r$. For $r=0$ ($f$ constant), $r=1$
+($1$-dimensional fibers), and $r=2$ (Lemma~\ref{lem:hartogs}), there exist
+distinct lines $\ell_0\ne\ell_0'\subset\pi$ sharing the same flat-limit
+triple $V_0^{\lim}\otimes V_1^{\lim}\otimes V_2^{\lim}$ ($\dim 27$). As
+$B_{\lim}(\ell_0)\cap B_{\lim}(\ell_0')\subseteq B_0^{(0)}(\ell_0\cap\ell_0')$,
+we obtain $2b_2-\dim B_0^{(0)}(\ell_0\cap\ell_0')\le 27$, contradicting
+$2b_2-4\ge 32-4=28>27$.
+\item If $r=3$, $(v_0,v_1,v_2):\Gr(2,4)\dashrightarrow(\PP^1)^3$ maps a
+$4$-fold to a $3$-fold, so a generic fiber contains distinct generic
+$2$-planes $T_2\ne T_2'$ with identical $(V_0,V_1,V_2)$. If
+$T_2\cap T_2'=\{0\}$, then $2b_2\le 27$ ($32\le 27$, contradiction even
+without the $h=1$ bound); if $\dim(T_2\cap T_2')=1$, then
+$2b_2-\dim B_0^{(0)}(T_2\cap T_2')\le 27$, contradicting $28>27$.
+\end{itemize}
+Statement~(3) is verified directly by exact reduced row echelon form over
+$\F_2$ and $\F_{101}$ in~\vt{I.2}.
+\end{proof}
+
+% ==============================================================================
+\section{Non-Exact-Product Obstructions, \texorpdfstring{$27/40$}{27/40}, and Unfiltered \texorpdfstring{$(8,5)$}{(8,5)}}\label{sec:2740}
+
+Fix an exact ($k=0$) single-term $K_{4,3}$ contraction over any field~$\F$
+(extended to $\overline{\F}$) on row~$0$ and column~$C$ of wire dimension
+$s=q_{0,C}$, denominator $D=b_{\mathrm{dim}}d^2$, per-edge cut numerator
+$M_j=q_{j,X}q_{j,O}q_{k,C}q_{l,C}$ ($j\in\{0,1,2\}$), achievable maximal
+edge-support sets $\mathrm{ach}[h]$, and global $h$-plane volume ceilings
+$\mu_h:=\max_{u\in\mathrm{ach}[h]} u_0u_1u_2$ holding for every
+$T_h\in\Gr(h,s)$. For per-edge ambient bounds $A=(A_0,A_1,A_2)$
+($a_j\le A_j\le d$) and stationary dimensions $f=(f_0,f_1,f_2)$
+($f_j\le a_j$), let $\dim M_{\mathrm{eff}}(A;a,f;m)$ denote the exact
+$7$-block compressed tangent-hull dimension with $c_j:=A_j-a_j$ and
+$w_j:=a_j-f_j$ (Paper~52).
+
+\begin{theorem}[Non-Exact-Product Geometric Obstructions]\label{thm:nonexact}
+Over every field~$\F$ of arbitrary characteristic, for every level
+$h\in\{2,\dots,s-1\}$ with generic flag dimensions $(b_{h-1},b_h)$ and
+edge-support triples $(t_{h-1},t_h,t_{h+1})$ ($t_h=(a_0,a_1,a_2)$, $b_h>0$,
+$m:=s-h$, $s':=s-h+2$):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Spillover-proof pairwise intersection floor.)} For any two
+$h$-planes $T_h^{(1)},T_h^{(2)}\supset T_{h-1}$ and every $j\in\{0,1,2\}$,
+\[
+\dim\bigl(V_j(T_h^{(1)})\cap V_j(T_h^{(2)})\bigr)
+\;\ge\; r_j^{\mathrm{I}}
+\;:=\; \max\Bigl(0,\,\min\bigl(a_j,\,\bigl\lceil(2a_jD-(h+1)M_j)/D\bigr\rceil\bigr)\Bigr),
+\]
+forcing $r_0^{\mathrm{I}}r_1^{\mathrm{I}}r_2^{\mathrm{I}}-2(a_0a_1a_2-b_h)\le b_{h-1}$.
+\item \emph{(Codimension-one star-or-ambient dichotomy.)} For each edge~$j$
+with $2\le a_j<d$ and $r_j^{\mathrm{I}}=a_j-1$, fixing generic $T_{h-1}$,
+either all $V_j(T_h)$ contain a fixed $(a_j-1)$-space $F_j(T_{h-1})$ (Star
+$\alpha$: $f_j^{\mathrm{eff}}=\max(f_j,a_j-1)$, $A_j^{\mathrm{eff}}=d$), or
+all $V_j(T_h)$ lie inside a fixed $(a_j+1)$-space $W_j^*(T_{h-1})$ (Ambient
+$\beta$: $A_j^{\mathrm{eff}}=a_j+1$, $c_j^{\mathrm{eff}}=1$). If
+$r_j^{\mathrm{I}}=a_j$, $V_j(T_h)$ is constant on the star of~$T_{h-1}$
+($f_j^{\mathrm{eff}}=A_j^{\mathrm{eff}}=a_j$). The realized mode must obey
+$b_h+m(b_h-b_{h-1})\le\dim M_{\mathrm{eff}}(A^{\mathrm{eff}};t_h,f^{\mathrm{eff}};m)$.
+\item \emph{(Global $h\ge 2$ star classification and flat-limit collision.)}
+Fix generic $T_{h-2}\subset\F^s$ and quotient $\F^s/T_{h-2}\cong\F^{s'}$.
+Each Star-$\alpha$ edge ($2\le a_j<d$) decomposes into:
+$\alpha$-(0)/(ii) (constant $V_j$ on all $T_h\supset T_{h-2}$);
+$\alpha$-(i) ($F_j(L)=F_j^*$ constant; when $a_j(h+1)=a_j(h)+1$, moving
+$\ell\subset\pi$ gives $A(u)\wedge B(u)=0$, forcing either $B=\lambda A$ so
+$V_j$ is constant on the star of a point $p_*\in\PP^{s'-1}$, or
+$\rk(dV_j)\le 1$ so $f_j^{\mathrm{eff}}=a_j-1$ and $A_j^{\mathrm{eff}}=a_j+1$
+simultaneously); or $\alpha$-(iii) (all $F_j(L)$ contain a fixed
+$(a_j-2)$-space $G_j^*$, yielding $\varphi_j:\PP^{s'-1}\dashrightarrow\PP^{d-a_j+1}$,
+which has a point center $q_j\in\PP^{s'-1}$ by Lemma~\ref{lem:lin-fiber}
+whenever $s'+a_j\ge d+3$). If all three edges lie in
+$\{\mathrm{const},\,\alpha\text{-(iii)-proj},\,\alpha\text{-(i)}\}$ with at
+most two in $\alpha$-(i), flat-limiting onto a $2$-plane
+$\pi\subset\PP^{s'-1}$ containing all $\alpha$-(iii)-proj centers and
+applying Lemma~\ref{lem:hartogs} gives
+\begin{equation}\label{eq:flat-coll}
+2b_h - \mu_{h-1} \;\le\; a_0a_1a_2.
+\end{equation}
+\item \emph{(Rational-map multi-edge Schubert bound.)} Setting
+$c(r;a,A):=r\cdot\max(0,A-2a+r)$ in $\Gr(a,A)$ (Griffiths--Harris~\cite{GriffithsHarris}):
+for all $(r_0,r_1,r_2)$ with $\sum_{j=0}^2 c(r_j;a_j,A_j^{\mathrm{eff}})\le s-h-1$,
+$r_0r_1r_2-2(a_0a_1a_2-b_h)\le b_{h-1}$; and on the dual $(\PP^h)^*$ inside
+generic~$T_{h+1}$, for all $(r_0,r_1,r_2)$ with
+$\sum_{j=0}^2 c(r_j;a_j,a_j(h+1))\le h-1$,
+$r_0r_1r_2-2(a_0a_1a_2-b_h)\le\mu_{h-1}$.
+\end{enumerate}
+\textup{\vt{I.3}}
+\end{theorem}
+
+\begin{proof}
+For (1), for any $T_h\supset T_{h-1}$, the cross-edge space decomposes as
+$H_{\mathrm{cross}}(T_h)=H_{\mathrm{cross}}(T_{h-1})+H_{\mathrm{extra}}(T_h)$
+with $\dim H_{\mathrm{cross}}(T_{h-1})\le(h-1)M_j$ independent of $T_h$ and
+$\dim H_{\mathrm{cross}}(T_h)\le hM_j$. Across two $h$-planes
+$T_h^{(1)},T_h^{(2)}\supset T_{h-1}$, the $a_jD$-dimensional images
+$P(T_h^{(1)}),P(T_h^{(2)})$ lie inside
+$H_{\mathrm{cross}}(T_{h-1})+H_{\mathrm{extra}}(T_h^{(1)})+H_{\mathrm{extra}}(T_h^{(2)})$
+of total dimension at most $(h-1)M_j+M_j+M_j=(h+1)M_j$ (absorbing any
+spillover automatically). Thus
+$\dim(P(T_h^{(1)})\cap P(T_h^{(2)}))\ge 2a_jD-(h+1)M_j$, and dividing by the
+block dimension~$D$ yields~$r_j^{\mathrm{I}}$. Intersecting
+$B(T_h^{(1)})\cap B(T_h^{(2)})=B(T_{h-1})$ inside
+$\bigotimes_j(V_j(T_h^{(1)})\cap V_j(T_h^{(2)}))$ gives the stated bound on
+$b_{h-1}$. Parts~(2)--(4) follow immediately from the pairwise
+codimension-one subspace dichotomy ($a_j\ge 2$), Lemmas~\ref{lem:lin-fiber}
+and~\ref{lem:hartogs}, Grassmannian flat limits, and Schubert intersection
+dimensions through a generic point~$T_h^{(0)}$.
+\end{proof}
+
+\begin{theorem}[Collapse of Sum-$115$ $27/40$, Probes, and Unfiltered $(8,5)$]\label{thm:2740}
+Applying Theorem~\ref{thm:nonexact} unconditionally over every field~$\F$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Elimination of the unique minimum-sum $115$ survivor.)} The
+profile $((12,8,8),(13,8,8)^3)$ is unconditionally impossible. On row~$0$
+(column $Y$ or~$Z$: $s=8$, $\mathrm{cap}_0=96$, $D=4096$, $M_j=6656$,
+$\mu_1=1$, $\mathrm{ach}[2]=\{(3,3,3)\}$, $\mathrm{ach}[3]=\{(4,4,4)\}$),
+Theorem~\ref{thm:nonexact}(1)--(2) cuts $56$ chains to just $3$:
+$(0,18,52,128,224,320,416)$, $(1,18,52,128,224,320,416)$, and
+$(1,19,52,128,224,320,416)$, all obeying $b_2\in\{18,19\}$ and
+$b_2+6(b_2-b_1)\ge 120$. At sub-triple $t_2=(2,3,3)$ ($b_2=18$),
+Theorem~\ref{thm:nonexact}(4) on $(\PP^2)^*$ inside $t_3=(4,4,4)$ with
+$r=(1,2,2)$ ($\sum c=0\le 1$) gives $1\cdot 2\cdot 2=4>1=\mu_1$. At
+$t_2=(3,3,3)$ ($b_2\in\{18,19\}$),
+$r_j^{\mathrm{I}}=\lceil(24576-19968)/4096\rceil=2=a_j-1$ on all three edges:
+any Ambient-$\beta$ or $\alpha$-(i)-rk$1$ edge ($A_j=4$) gives
+$\dim M_{\mathrm{eff}}((3,3,3);(4,8,8),(0,2,2);6)=113<120$; any constant or
+$\alpha$-(i)-star edge ($A_j=3$) gives
+$\dim M_{\mathrm{eff}}((3,3,3);(3,8,8),(3,0,0);6)=117<120\le b_2+6(b_2-\mu_1)$;
+hence all three edges lie in $\alpha$-(iii)-proj ($s'+a_j=11=d+3$), and
+\eqref{eq:flat-coll} gives $2b_2-\mu_1\ge 35>27$, contradiction.
+\item \emph{(Seven-site $27/40$ and probes.)} Across all $411{,}601$ profiles,
+survivors collapse $411{,}601\to 349\to 292\to 280$ ($-12$ by~(1)--(2))
+$\to 279$ ($-1$ by~(3)--(4)), eliminating $411{,}322/411{,}601=99.9322\%$.
+The minimum $12$-edge sum rises $115\to 116$ ($4$ profiles) and minimum volume
+rises $442{,}314{,}522{,}624\to 471{,}104{,}225{,}280$ (unique:
+$((12,8,8)^2,(13,8,8),(15,8,8))$). Wide probes $p_X$ ($\rho=8$, $495$
+profiles) drop $72\to 68\to 67$ (killing $(12,13,13,13)$, raising sum floor
+$51\to 52$, product floor $26{,}364\to 28{,}080$, coupled triple sum
+$103\to 104$, product $82{,}036{,}753{,}344\to 87{,}376{,}423{,}680$, and
+imposing $V_X(12,13,13,13):64\to 49$). Thin probes $p_Y$ remain $13\to 12$
+(min sum~$26$, min product~$1{,}764$).
+\item \emph{(Unfiltered $(8,5)$ and universal $b_2\le 17$.)} Both benchmark
+witnesses (the $18$-bit $\Z$-witness $((2,2,2),(8,2,2)^3)$ and the $(8,5)$
+$\F_{101}$ single-row witness $(0,12,45,85)$) survive
+Theorem~\ref{thm:nonexact}. Unfiltered $(8,5)$ collapses
+$124\to 112\to 54\to 36$ ($71.0\%$ killed), tightening
+$\max b=[1,21,51,88]\to[1,17,48,86]$ and
+$\min u=[0,45,93,119]\to[0,45,101,122]$ (with $3$D propagation sharpening
+$b_{XY}(7,2):(2,18)\to(2,14)$ and $b_{YZ}(4,4):(53,62)\to(53,60)$). Across
+$(8,5)$, $(11,7)$, and $(13,8)$, every surviving chain satisfies $b_2\le 17$.
+\end{enumerate}
+\textup{\vt{I.3}}
+\end{theorem}
+
+Table~\ref{tab:2740-strat} reports the updated $n_7$ stratification (number
+of thin drops $q_{i,C}=7$) for the $279$ surviving $27/40$ profiles. The
+four minimum-sum ($116$) survivors are
+$((12,8,8)^2,\allowbreak(13,8,8),\allowbreak(15,8,8))$
+(unique global minimum volume $471{,}104{,}225{,}280$),
+$((12,8,8)^2,\allowbreak(14,8,8)^2)$,
+$((12,8,8),\allowbreak(13,8,8)^2,\allowbreak(14,8,8))$, and
+$((13,8,8)^4)$.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n_7$ & Paper~48 & Paper~52 & Present & New Kills & Min Sum & Min Volume\\
+\midrule
+$0$ & $72$ & $68$ & $67$ & $-1$ & $116$ & $471{,}104{,}225{,}280$\\
+$1$ & $81$ & $74$ & $74$ & $0$ & $117$ & $483{,}781{,}509{,}120$\\
+$2$ & $125$ & $104$ & $100$ & $-4$ & $118$ & $488{,}433{,}254{,}400$\\
+$3$ & $56$ & $37$ & $31$ & $-6$ & $121$ & $552{,}440{,}168{,}448$\\
+$4$ & $15$ & $9$ & $7$ & $-2$ & $122$ & $566{,}466{,}969{,}600$\\
+\midrule
+Total & $349$ & $292$ & $279$ & $-13$ & $116$ ($4$) & $471{,}104{,}225{,}280$ (unique)\\
+\bottomrule
+\end{tabular}
+\caption{Stratification of surviving seven-site $27/40$ profiles by thin-drop count $n_7$.}
+\label{tab:2740-strat}
+\end{table}
+
+% ==============================================================================
+\part{Cut-Feasible Eight-Site Closure and Five-Site Kronecker-Nullity Bounds}
+% ==============================================================================
+
+\section{End-to-End Closure of Cut-Feasible Eight-Site \texorpdfstring{$(26,36)$}{(26,36)}}\label{sec:q3}
+
+Consider an exact two-term realization of the eight-site $(26,36)$ system
+over an arbitrary field~$\F$, under the branchwise cut-feasibility premise
+of Paper~27 (Section~1): each of the two terms individually satisfies all
+$127$ nontrivial demand cuts of the $4+4$ bipartite instance with total
+supply width at most~$36$. (Non-cut-feasible two-term sums where a single
+term falls short on an individual cut by at least~$1$ lie outside this
+scope.) In Paper~54, bucket-split rounds collapsed the cube topology
+$Q_3=K_{4,4}\setminus M$ under the edge-sum hypothesis $n_{ih}+n_{hi}\le 8$
+from $d_{\max}\le 80$ to $d_{\max}\le 40<41$. Here we verify the entire chain
+end to end over every field~$\F$, proving that $n_{ih}+n_{hi}\le 8$ holds
+unconditionally in linear algebra and confirming exactness of the $21v$
+repetition coefficient.
+
+\begin{theorem}[End-to-End Closure of Branchwise Cut-Feasible $(26,36)$]\label{thm:q3-end2end}
+Over every field~$\F$ of arbitrary characteristic, no branchwise cut-feasible
+exact two-term $(26,36)$ realization exists. Specifically, the following
+complete chain holds without gaps:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Supply envelopes and defect floor.)} Enumerating all $4\times 4$
+supply width matrices passing all $127$ demand cuts (left $K_4$ clique of
+edge width~$3$; right $K_4$ demand weights $(12)=1,(13)=2,(14)=2,(23)=1,(24)=1,(34)=1$)
+yields exactly $9$ envelopes, all with row sum~$9$ and $s_{i3}=s_{i4}=2$
+($(3,2,2,2)^4$ plus four transfers to $(4,1,2,2)$ and four to $(2,3,2,2)$).
+By Paper~27, Section~4, every realization obeys $\max_A d_u\ge 41$ and
+$\max_B d_w\ge 41$, certified by the upper-bound table
+$(14,8)\to(2,0)$, $(21,5)\to(7,4)$, $(29,7)\to(13,19)$, $(33,7)\to(22,22)$,
+$(36,7)\to(34,31)$, $(40,6)\to(64,36)$.
+\item \emph{(Six-scale signed-powers-of-$8$ basis and $n_{ih}+n_{hi}\le 8$.)}
+Assign the $6$ edges $e=(u,v)$ ($u<v$) of~$K_4$ the $6$ scales $M_e=8^{k_e}$
+($k_e=0,1,2,3,4,5$, one per edge of~$K_4$), giving digit $z_e\in\{0,\dots,7\}$
+weight $+M_e z_e$ at vertex~$u$ and $-M_e z_e$ at vertex~$v$. At every row,
+all $8^3=512$ coordinates have distinct weights; every consistent global
+assignment sums to total weight~$0$; and max-weight pivots at all $8$
+vertices in this single fixed canonical basis force $n_{ih}+n_{hi}\le 8$ on
+every active edge with zero dual-basis conflict (the alternative
+$\max_e(n_{ih}+n_{hi})\ge 9$ cannot occur). Moreover, partitioning
+$\{0,\dots,7\}^2$ by the $8$ cyclic shifts $\pi_s(t)=(t+s)\bmod 8$
+strengthens the mark-sum bound of Paper~30 to
+\begin{equation}\label{eq:mark-strengthen}
+m_h(z_h) + m_k(z_k) \;\ge\; 64 - 8\lfloor v_\ell/8\rfloor \;\ge\; 64 - v_\ell,
+\end{equation}
+so $v_\ell\le 7$ forces $m_h(z_h)+m_k(z_k)\ge 64$.
+\item \emph{(Graph exclusions.)} All $4$-cycles, $6$-cycles, two-center
+graphs (minimum $4\times 4$ table entries $((10,11,12,16),(11,14,14,18),
+(12,14,14,18),(16,18,18,22))$, all $>8$), and all $353{,}920$ seven-active
+configurations ($28$ options) are excluded, restricting the active graph to
+$Q_3=K_{4,4}\setminus M$ with $n_{ih}+n_{hi}\le 8$.
+\item \emph{(Exactness of $21v$ and pure-$W_y$ kill.)} With
+$c=c(d,v)$ and $(r,s,t)=(8-\alpha,8-\beta,8-\gamma)$, the upper bound
+\[
+U_i(\alpha,\beta,\gamma;d,v) \;=\;
+\min\bigl\{3c+21v,\; 2c+rst+21v,\; c+8(rs+rt+st)-rst+21v,\; 64(r+s+t)+21v\bigr\}
+\]
+is exact (Proposition~\ref{prop:21v}). Replaying the raw $343\to 162$ odd-fee
+ceilings and the $64\to 40$ pure-$W_y$ kill ($d_{\mathrm{cap}}=64$,
+$d_{\min}\le 14$, $\sum d_i\le 436$; $1{,}113$ tight keys, $0$ survivors)
+forces $\max_A d,\max_B d\le 40$, contradicting~(1).
+\end{enumerate}
+\textup{\vt{II.1}}
+\end{theorem}
+
+\begin{proposition}[Exactness and Sharpness of the Uniform $21v$ Coefficient]\label{prop:21v}
+In the upper-bound table $U_i$ of Theorem~\ref{thm:q3-end2end}(4) (standardized
+with $21v$ across all four branches in Papers~35, 38, 41, 46, 49, 51, and~54),
+reducing the second-branch coefficient from $21v$ to $19v$ or the third-branch
+coefficient from $21v$ to $20v$ is unsound:
+\begin{itemize}
+\item At $(r,s,t,c,v)=(4,4,4,64,1)$, placing all $64$ first marks in the
+$k=3$ cube and one second mark at $(0,0,0)$ yields actual weight
+$3\cdot 64+3\cdot 1+18\cdot 1=213>211=2c+rst+19v$, while $2c+rst+21v=213$
+is sharp.
+\item At $(r,s,t,d,v)=(2,2,2,46,1)$ ($c=c(46,1)=88$), placing $8$ coordinates
+at $k=3$, $72$ at $k=2$, $8$ at $k=1$, and one second mark at $(0,0,0)$ yields
+$8\cdot 3+72\cdot 2+8\cdot 1+3\cdot 1+18\cdot 1=197>196=c+8(rs+rt+st)-rst+20v$,
+while $c+8(rs+rt+st)-rst+21v=197$ is sharp.
+\end{itemize}
+Between the $(19v,20v)$ and exact $(21v,21v)$ tables, $361$ entries differ on
+$d\le 162$ and $7$ entries differ on $d\le 80$ (precisely $(7,7,7,d)$ for
+$67\le d\le 73$, shifting $3d-7\mapsto 3d-6$). Under exact $21v$, every stage
+from raw $343\to 162$ through $64\to 40$ closes with $0$ survivors.
+\textup{\vt{II.1}}
+\end{proposition}
+
+\begin{remark}[Proof-carrying note on the $21v$ replay]\label{rem:21v-replay}
+Every intermediate step between $343$ and $40$ remains closed under exact
+$21v$ (audited in \vt{II.1} for $343\to 162$ and $64\to 40$, and matching
+the standardized bounds of Papers~41, 46, 49, 51, and~54: only one tight key
+in the $89\to 85$ pure-$W_y$ step shifts, $(11,3,3,3):-27290\mapsto -27129$,
+and three tight keys in $74\to 64$ shift by $+100$, namely
+$(11,3,5,6):-26135\mapsto -26035$, $(11,4,4,5):-27330\mapsto -27230$, and
+$(11,4,4,6):-30192\mapsto -30092$).
+\end{remark}
+
+% ==============================================================================
+\section{Five-Site \texorpdfstring{$I_n\tr(XYZ)$}{I\_n tr(XYZ)}: Exact Kronecker-Nullity Bounds}\label{sec:5site}
+
+On five-site $I_n\tr(XYZ)$ with $D=n^2$ ($n=2^m$), Paper~54 used the additive
+pole ceilings $A_0=1+2u$ and $B_0=1+2d$ to bracket the symmetric-diagonal
+Regime~$4$ bifurcation at $q_*\in(431497/10^6,431498/10^6)$ ($b=3661/10^4$)
+and certify $d\ge 3{,}533$ at $m=13$ ($n=8{,}192$). Subtracting the exact
+kernel overlap of a Kronecker product upgrades both the asymptotic and finite
+floors.
+
+\begin{lemma}[Exact Kronecker-Nullity Identity and Monotone Ceilings]\label{lem:kron-null}
+For any linear maps $A_i^\top,A_k^\top$ on a $D$-dimensional space ($D=n^2$)
+over any field~$\F$ with $\dim\ker A_i^\top=x_i$ and $\dim\ker A_k^\top=x_k$,
+\begin{equation}\label{eq:kron-null}
+\dim\ker(A_i^\top\otimes A_k^\top) \;=\; D^2-(D-x_i)(D-x_k) \;=\; D(x_i+x_k)-x_ix_k.
+\end{equation}
+For all $0\le x_i,x_k\le u\le D$,
+\[
+\bigl(2u - u^2/D\bigr) - \bigl(x_i+x_k-x_ix_k/D\bigr)
+\;=\; (u-x_i)(1-x_k/D) + (u-x_k)(1-u/D) \;\ge\; 0.
+\]
+Consequently, over every field~$\F$, the pole ceilings tighten monotonically to
+\[
+A_0 \;=\; 1+2u-\lfloor u^2/D\rfloor,\qquad
+B_0 \;=\; 1+2d-\lfloor d^2/D\rfloor,\qquad
+D_2 \;=\; D(A_0+B_0),
+\]
+and asymptotically (at integer scale $S_{\mathrm{ASYM}}=10^{10}$ and cutoff
+$N_0=10^{18}$, where $B_0/n^2\le 3/10^{18}<1/S_{\mathrm{ASYM}}$ and
+$n^{-1/2}\le 10^{-9}<\mathrm{vc}_{\min}/S_{\mathrm{ASYM}}$) to
+$A_0=2v-\lfloor v^2/S_{\mathrm{ASYM}}\rfloor+1$ and $D_2=A_0+1$.
+\textup{\vt{II.2}}
+\end{lemma}
+
+\begin{theorem}[Improved Bifurcation, Asymptotic, and Finite $m=13$ Floors]\label{thm:5site-new}
+Incorporating Lemma~\ref{lem:kron-null} into the proof-carrying pole-bound
+refutation under the exact rank ceilings $r_k:=d+1-b_k$ of Paper~46
+($r_{1h}=\min(b_{1h},d+1-b_{1\ell},\lfloor(d+1)/2\rfloor)$ and
+$r_{2h}=\min(b_{2h},d+1-b_{2\ell},\lfloor(d+1)/2\rfloor)$ finitely, and
+$r_{2h}=\min(B_{2H},Q_p-B_{2L},\lfloor Q_p/2\rfloor)$ with $Q_p=Q+1$
+asymptotically; e.g., at $d=3534$, $b_{2\ell}=2982$, exact $r_{2h}=553$
+rather than~$552$), with closed-form roots of the linear constraint and concave
+quadratic $Q(y)=q_a y^2+q_b y+q_c$, $q_a\le 0$, carrying an explicit runtime
+certificate $y_{\mathrm{best}}=y_{\mathrm{lim}}$ or both constraints strictly
+positive at $y_{\mathrm{best}}+1$, yields over every field~$\F$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Diagonal bifurcation shift.)} The symmetric-diagonal Regime~$4$
+equilibrium shifts from $(431497/10^6,431498/10^6)$ ($b=3661/10^4$) to
+\[
+q_* \;\in\; \bigl(431798/10^6,\; 431800/10^6\bigr) \qquad (b=3666/10^4),
+\]
+a $+3\times 10^{-4}$ advance.
+\item \emph{(Asymptotic defect floor.)}
+$\liminf_{m\to\infty} d/n \ge 43175/100000 = 0.43175$ (certified in~\vt{II.2}
+with $Q_p=Q+1$, $N_0=10^{18}$ via $898$ leaves, $882$ lower-threshold
+refinements, $43{,}464$ replayed steps, and $\mathrm{vc}_{\min}=86$).
+\item \emph{(Finite $m=13$ floor beating the former asymptotic ceiling.)} At
+$m=13$ ($n=8{,}192$), $d=3{,}533$ and $d=3{,}534$ are excluded under exact
+$r_{2h}=\min(b_{2h},d+1-b_{2\ell},\lfloor(d+1)/2\rfloor)$ ($805$ leaves:
+$344+461$; $27{,}203$ steps: $11{,}173+16{,}030$ in~\vt{II.2}). Combining with
+the exclusion of $3{,}521\le d\le 3{,}532$ (Paper~54, also re-checked under
+the exact $r_{2h}$ bound) establishes
+\[
+d \;\ge\; 3{,}535 \qquad \bigl(3535/8192 = 0.431518\ldots > 431497/10^6\bigr),
+\]
+with first surviving cell at $d=3{,}535$, $(b_1,b_2)=(2982,2982)$,
+$u=633{,}617$.
+\end{enumerate}
+\textup{\vt{II.2}}
+\end{theorem}
+
+\begin{remark}[Four refuted multi-pole shortcut checks]\label{rem:refuted-5site}
+Four candidate arguments aiming past $q_*\approx 0.4318$ were tested and
+refuted (with the $\F_2$ counterexample verified in~\vt{II.2}):
+(i)~$P_1$ bounding $t_1(X)$ fails because $P_1$ bounds the exposed tip-$i$
+space~$S$, not the spokes $B_i(S)$;
+(ii)~$((U\otimes K_B)+(V\otimes K_B'))\cap(U\otimes V\otimes\ker A_j^\top)=0$
+fails at $n=2,D=4$ over~$\F_2$ ($C=\spn(e_0\otimes e_0)$,
+$E=\spn(e_1\otimes e_1)$, $Y_0=I_2$, $w=(e_0\otimes e_1)\otimes I_2$);
+(iii)~$\tr(S_1S_2V_3^{\mathrm{full}})=0$ fails when $\rk B_3(Z)>1$; and
+(iv)~$P_{12}\perp P_{21}$ / $P_{23}\otimes P_{13}\subseteq A_3$ fails because
+$u_2^\top Zv_1=0$ on $\ker B_3$ places the vector in $\im B_3^*$
+($\dim=n^2-d$), not~$A_3$.
+\end{remark}
+
+% ==============================================================================
+\part{Universal Segment-Wedge Closure and Five-Site \texorpdfstring{$Q_{Y_5}$}{Q\_Y5} Dichotomy}
+% ==============================================================================
+
+\section{Product-Subspace Avoidance, Quotient Prices, and Segment-Wedge Closure}\label{sec:wedge}
+
+Paper~54 established that the common-envelope cone $\cH_{\F_2}^{\mathrm{env}}$
+is closed under one-point metric wedges and reduced full variable-envelope
+segment-wedge closure ($X\in\overline{\cH_{\F_2}}\implies
+X\vee_{x_0}[0,L]\in\overline{\cH_{\F_2}}$) to Paper~54, Open Problem~3:
+whether the quotient map
+$\Pi_{X\to x_0}:\bigotimes_{u\in X}\F_2^{2^{nD_{uv}}}\twoheadrightarrow\F_2^{2^{nB}-r}$
+(annihilating a subspace $U$ of dimension $r\le 2^{nB-(\eta/L)n}$) retains
+full $P_X$-price $n\sum_{u\in X} D_{uv}d_X(u,x_0)-o(n)$. We settle this
+problem completely in the affirmative.
+
+\subsection{Universal \texorpdfstring{$k$}{k}-Party Product-Subspace Avoidance}\label{sec:avoid}
+
+\begin{theorem}[Universal $k$-Party Product-Subspace Avoidance]\label{thm:avoid}
+Let $k\ge 1$, let $S,V_1,\dots,V_k$ be finite-dimensional vector spaces over a
+field~$\K$ with $\dim V_i=N_i$, let $1\le M_i\le N_i$, and put
+$c_i:=N_i-M_i\ge 0$. Assume either $k=1$ (arbitrary~$\K$) or
+$|\K|>\prod_{i=1}^k(c_i+1)$. Then for every subspace
+$U\le S\otimes V_1\otimes\dots\otimes V_k$ of dimension
+\[
+\dim U \;<\; \prod_{i=1}^k(c_i+1),
+\]
+there exist subspaces $A_i\le V_i$ ($\dim A_i=M_i$, $i=1,\dots,k$) such that
+$(S\otimes A_1\otimes\dots\otimes A_k)\cap U=\{0\}$. Moreover, the threshold
+$\prod_{i=1}^k(c_i+1)$ is exact: for any $W_i\le V_i$ of dimension $c_i+1$
+and $1$-dimensional $S_0\le S$, $U=S_0\otimes W_1\otimes\dots\otimes W_k$
+meets every $S\otimes A_1\otimes\dots\otimes A_k$ nontrivially (since
+$\dim(A_i\cap W_i)\ge M_i+(c_i+1)-N_i=1$). \textup{\vt{III.1}}
+\end{theorem}
+
+\begin{proof}
+We induct on $k$ and $c_1+\dots+c_k$. For $k=1$ (any~$\K$), set $U^{(0)}:=U$.
+While $U^{(j-1)}\ne\{0\}$, pick $0\ne X\in U^{(j-1)}$ and $q_j\in V_1^*$ with
+$(I_S\otimes q_j)(X)\ne 0$, and put
+$U^{(j)}:=\{Y\in U^{(j-1)}:(I_S\otimes q_j)(Y)=0\}$. Each step reduces
+dimension by at least~$1$, terminating at $U^{(t)}=\{0\}$ with
+$t\le\dim U\le c_1$. Any $M_1$-dimensional subspace
+$A_1\le\bigcap_{j=1}^t\ker q_j$ (of dimension $\ge N_1-t\ge M_1$) obeys
+$(S\otimes A_1)\cap U\subseteq U^{(t)}=\{0\}$.
+
+For $k\ge 2$, put $P:=\prod_{i=2}^k(c_i+1)$, so $\dim U<(c_1+1)P$. If
+$c_1=0$, take $A_1:=V_1$ and apply the $(k-1)$-party hypothesis with spectator
+$S':=S\otimes V_1$. Suppose $c_1\ge 1$. For each $\alpha\in V_1^*$, define
+$\Phi_\alpha:=(I_S\otimes\alpha\otimes I_{V_2\otimes\dots\otimes V_k})|_U:
+U\to S\otimes V_2\otimes\dots\otimes V_k$.
+\begin{itemize}
+\item \emph{Case~A ($\exists\alpha\in V_1^*$ with $\rk\Phi_\alpha\ge P$).}
+Set $V_1':=\ker\alpha$ ($c_1'=c_1-1$) and
+$U':=\ker\Phi_\alpha=U\cap(S\otimes V_1'\otimes V_2\otimes\dots\otimes V_k)$.
+Then $\dim U'=\dim U-\rk\Phi_\alpha<(c_1+1)P-P=(c_1'+1)P$, and induction on
+$c_1$ yields $A_1\le V_1'\le V_1$ and $A_2,\dots,A_k$ avoiding~$U'$, hence~$U$.
+\item \emph{Case~B ($\rk\Phi_\alpha\le P-1$ for all $\alpha\in V_1^*$).}
+Choose $\alpha_0\in V_1^*$ maximizing $a_0:=\rk\Phi_{\alpha_0}\le P-1$.
+Consider the bilinear map
+$\mu:V_1^*\times(S\otimes V_2\otimes\dots\otimes V_k)^*\to U^*$,
+$\mu(\alpha,\phi)(X):=\phi(\Phi_\alpha(X))$, so $\rk\mu(\alpha,\cdot)=\rk\Phi_\alpha\le a_0$.
+Put $W_0:=\im\mu(\alpha_0,\cdot)$ ($\dim W_0=a_0$) and
+$K_0:=\ker\mu(\alpha_0,\cdot)$ ($\operatorname{codim}K_0=a_0$), and pick
+$\phi_1,\dots,\phi_{a_0}$ whose $\mu(\alpha_0,\cdot)$-images span~$W_0$. For
+any $\alpha\in V_1^*$ and $\phi'\in K_0$, the $a_0+1$ vectors
+$\mu(\alpha_0+t\alpha,\phi_1),\dots,\mu(\alpha_0+t\alpha,\phi_{a_0}),
+t\,\mu(\alpha,\phi')$ are linearly dependent for every $t\in\K$. Factoring~$t$
+from the last column of every $(a_0+1)\times(a_0+1)$ minor leaves a
+polynomial $Q(t)$ of degree~$\le a_0$ vanishing on $\K\setminus\{0\}$. Since
+$|\K|-1\ge\prod_{i=1}^k(c_i+1)>P-1\ge a_0$, $Q\equiv 0$, so $Q(0)=0$ and
+$\mu(\alpha,\phi')\in W_0$. Hence every $X\in U':=\ker\Phi_{\alpha_0}$
+annihilates~$W_0$, giving $\phi'(\Phi_\alpha(X))=0$ for all $\alpha,\phi'\in K_0$,
+i.e., $U'\subseteq\ker\alpha_0\otimes K_0^\perp$. As
+$\dim K_0^\perp=a_0<P$, the $(k-1)$-party hypothesis yields $A_2,\dots,A_k$
+avoiding $K_0^\perp$ in $S\otimes V_2\otimes\dots\otimes V_k$. Taking any
+$M_1$-dimensional $A_1\le\ker\alpha_0$ gives
+$(S\otimes A_1\otimes\dots\otimes A_k)\cap U\subseteq
+A_1\otimes((S\otimes A_2\otimes\dots\otimes A_k)\cap K_0^\perp)=\{0\}$.
+\end{itemize}
+Exact sharp-boundary instances ($k=2$: $\dim 8<9$ over~$\F_{16}$; $k=3$:
+$\dim 7<8$ over~$\F_{16}$; $k=4$: $\dim 15<16$ over~$\F_{32}$) and the
+$\F_2^{3\times 3}$ sharpness witness $W_1\otimes W_2$ ($\dim 4$, hitting all
+$49/49$ $2\times 2$ blocks) are verified in~\vt{III.1}.
+\end{proof}
+
+\subsection{Quotient-Map Tensor Price and the Six-Way Equivalence}\label{sec:equiv}
+
+\begin{theorem}[Quotient-Map Full Tensor-Price Retention]\label{thm:quot-price}
+Let $(X,d_X)\in\overline{\cH_{\F_2}}$ with basepoint $x_0\in X$, distinct
+sites $x_1,\dots,x_k\in X\setminus\{x_0\}$, and full tensor price~$P_X$
+extending~$d_X$. Set $V_0=\F_2^{2^{b_0}}$ at~$x_0$ ($b_0\ge 0$),
+$V_i=\F_2^{2^{b_i}}$ at~$x_i$ ($b_i\ge 1$), and $B:=\sum_{i=0}^k b_i$. For any
+$\F_2$-subspace $U\le V_0\otimes\dots\otimes V_k$ of dimension $r:=\dim U$,
+let $\Pi_{X\to x_0}:V_0\otimes\dots\otimes V_k\twoheadrightarrow
+W:=(V_0\otimes\dots\otimes V_k)/U$ (placing $V_i$ at~$x_i$ and $V_0\otimes W$
+at~$x_0$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Unconditional cut-flattening rank bound.)} For every nonempty
+$C\subseteq\{1,\dots,k\}$ with $M_C:=2^{\sum_{i\in C}b_i}$ and
+$M_{\bar{C}}:=2^{B-\sum_{i\in C}b_i}$, the left kernel
+$L_C:=\{v\in\bigotimes_{i\in C}V_i:v\otimes\bigotimes_{j\notin C}V_j\subseteq U\}$
+satisfies $(\dim L_C)M_{\bar{C}}\le r$, giving
+$\rk_{C\mid(\bar{C}\cup\{x_0\})}(\Pi_{X\to x_0})\ge M_C-\lfloor r/M_{\bar{C}}\rfloor
+\ge(1-r/2^B)M_C$ (zero rank loss whenever $r<M_{\bar{C}}$).
+\item \emph{(Full $P_X$-price retention.)} Whenever $r\le 2^{B-k}$,
+\begin{equation}\label{eq:quot-price}
+P_X(\Pi_{X\to x_0}) \;\ge\;
+\sum_{i=1}^k(b_i-1)\,d_X(x_0,x_i)
+\;-\; \lceil\log_2(B+1)\rceil\sum_{i=1}^k d_X(x_0,x_i).
+\end{equation}
+\end{enumerate}
+\textup{\vt{III.1}}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is immediate from dimension counting inside~$U$. For~(2), put
+$d:=B+1$ and $\K:=\F_{2^d}$ ($|\K|=2^{B+1}>2^B$, $\dim_{\F_2}\K=B+1$). Set
+$N_0=2^{b_0}$, $M_0=1$ ($c_0+1=N_0$), and $N_i=2^{b_i}$, $M_i=2^{b_i-1}$
+($c_i+1=N_i/2+1>N_i/2$) for $i=1,\dots,k$. Then
+\[
+r \;=\; \dim_\K(U\otimes_{\F_2}\K) \;\le\; 2^{B-k}
+\;=\; N_0\prod_{i=1}^k\frac{N_i}{2} \;<\; \prod_{i=0}^k(c_i+1) \;\le\; 2^B \;<\; |\K|.
+\]
+Theorem~\ref{thm:avoid} yields $\K$-subspaces $A_i\le V_i\otimes_{\F_2}\K$
+of $\K$-dimensions $M_0=1$ and $M_i=2^{b_i-1}$ with
+$(A_0\otimes_\K\dots\otimes_\K A_k)\cap(U\otimes_{\F_2}\K)=\{0\}$. Let
+$\mu_\K^{(k+1)}:(\lambda_0,\dots,\lambda_k)\mapsto\lambda_0\cdots\lambda_k$
+be the $\F_2$-linear field-multiplication tensor (one $\K$-leg at each
+$x_1,\dots,x_k$, two at~$x_0$). Then
+$\Pi_\K=\Pi_{X\to x_0}\otimes_{\F_2}\mu_\K^{(k+1)}$ as an $\F_2$-tensor.
+Contracting each $x_i$ with the $\F_2$-linear coordinate map against a
+$\K$-basis of~$A_i$ (and $x_0$ with a basis vector $a_0$ of~$A_0$) sends
+$\Pi_\K$ to $M_1\cdots M_k$ vectors in $W\otimes_{\F_2}\K$ that are linearly
+independent over~$\K$, hence over~$\F_2$. An $\F_2$-linear retraction at~$x_0$
+extracts $\bigotimes_{i=1}^k\Delta_{x_0,x_i}(2^{b_i-1})$. Preparing
+$\mu_\K^{(k+1)}$ at~$x_0$ and transporting its $k$ legs (each of
+$\F_2$-dimension $B+1\le 2^{\lceil\log_2(B+1)\rceil}$) to $x_1,\dots,x_k$
+costs $P_X(\mu_\K^{(k+1)})\le\lceil\log_2(B+1)\rceil\sum_{i=1}^k d_X(x_0,x_i)$.
+Monotonicity and additivity of $P_X$ yield~\eqref{eq:quot-price}. (Verified
+entry-by-entry strictly over~$\F_2$ for $\Delta_{01}(2)$ at $\dim U=16<24$
+and $\Delta_{01}(2)\otimes\Delta_{02}(2)$ at $\dim U=17=18-1$ over~$\F_{32}$,
+alongside all $7$ cut-flattening ranks for $r=1,\dots,4$, in~\vt{III.1}.)
+\end{proof}
+
+\begin{theorem}[Universal Segment-Wedge and Finite-Tree Closure]\label{thm:wedge-closure}
+For every finite metric space $(X,d_X)\in\overline{\cH_{\F_2}}$, every
+basepoint $x_0\in X$, and every length $L>0$, the one-point segment wedge
+$Z:=X\vee_{x_0}[0,L]$ lies in $\overline{\cH_{\F_2}}$. By induction,
+attaching any finite metric tree~$T$ at any vertex preserves
+$\overline{\cH_{\F_2}}$.
+\end{theorem}
+
+\begin{proof}
+If $d_X\equiv 0$, $Z$ is a $2$-point pseudometric, trivially in
+$\overline{\cH_{\F_2}}$. Otherwise let $T_X$ be a spanning tree of~$X$ of
+length $L_X>0$, so $T_Z=T_X\cup\{(x_0,v)\}$ has length $L_X+L$, and let $P_X$
+extend $d_X$ at scale~$L_X$. Suppose for contradiction that an exact $K$-term
+identity $D\leftarrow(S_1,\dots,S_K)$ on $Z=X\cup\{v\}$ satisfies
+$d_Z\cdot D>\max_\alpha d_Z\cdot S_\alpha+(L_X+L)\log_2 K+2\eta$ ($\eta>0$).
+Write $d_Z\cdot A=a(A)+Lb(A)$ with $b(A)=\sum_{u\in X}A_{uv}$, $B:=b(D)>0$,
+and $\{x_1,\dots,x_k\}=\{u\in X\setminus\{x_0\}:D_{uv}>0\}$. On the $n$-th
+tensor power, partition $[K]^n=\cH\sqcup\cL$ at
+$a_*:=n(a(D)-L_X\log_2 K-\eta)$. Words $w\in\cH$ satisfy
+$b(w)\le nB-n\log_2 K-(\eta/L)n$, so $U:=\im_v(T_{\cH})\le\F_2^{2^{nB}}$ has
+dimension $r\le K^n 2^{nB-n\log_2 K-(\eta/L)n}=2^{nB-(\eta/L)n}$. Quotienting
+$V_v$ by~$U$ via $\Pi:V_v\twoheadrightarrow W$ kills~$T_{\cH}$; collapsing
+$v\to x_0$ splits~$\cL$ into at most $(n+1)^K$ multiplicity types, each
+implemented on~$X$ with $\lceil n\log_2 K\rceil$ selector bits along~$T_X$
+at price $<n(a(D)-\eta)+L_X$. Additivity and log-sum subadditivity of~$P_X$
+yield
+\[
+P_X(\Pi_{X\to x_0}) \;<\; n\sum_{i=1}^k D_{x_i,v}d_X(x_0,x_i)
+- n\eta + L_X + L_X K\log_2(n+1).
+\]
+Once $n\ge kL/\eta$, $r\le 2^{nB-k}$, and Theorem~\ref{thm:quot-price}(2)
+gives $P_X(\Pi_{X\to x_0})\ge n\sum_{i=1}^k D_{x_i,v}d_X(x_0,x_i)-O(\log n)$,
+yielding $n\eta<O(\log n)$, impossible for large~$n$.
+\end{proof}
+
+\begin{corollary}[Exact Six-Way Equivalence]\label{cor:six-way}
+The following six statements are mutually equivalent:
+\[
+\overline{\cH_{\F_2}}\subseteq\overline{\cT_2}
+\;\Longleftrightarrow\;
+\overline{\cH_{\F_2}}\subseteq\cC_2
+\;\Longleftrightarrow\;
+Y_5\notin\overline{\cH_{\F_2}}
+\;\Longleftrightarrow\;
+\R^2\vee_0[0,1]\notin\overline{\cH_{\F_2}}
+\;\Longleftrightarrow\;
+\neg E_2
+\;\Longleftrightarrow\;
+\overline{\cH_{\F_2}}=\R\text{-trees}.
+\]
+In particular, $E_2$ and $\overline{\cH_{\F_2}}\subseteq\overline{\cT_2}$ are
+mutually incompatible already at $5$ sites: under~$E_2$,
+$Y_5\in\overline{\cH_{\F_2}}\setminus(\overline{\cT_2}(5)\cup\cC_2(5))$.
+\end{corollary}
+
+\begin{proof}
+$E_2\implies\R^2\vee_0[0,1]\in\overline{\cH_{\F_2}}\implies
+Y_5\in\overline{\cH_{\F_2}}$ follows from Theorem~\ref{thm:wedge-closure}.
+The converse $Y_5\in\overline{\cH_{\F_2}}\implies E_2$ is proved in Paper~54
+via the tight rhombus forcing vanishing curvature $K(u_0,u_1)=0$.
+Paper~54 also proves $Y_5\notin\overline{\cT_2}(5)\cup\cC_2(5)$ via
+$w_{Y_5}$. Finally, assume $\neg E_2$; then every complete $\CAT(0)$ test
+space~$Y$ (Bridson--Haefliger~\cite{BridsonHaefliger}) has the $2$-Helly
+ball-intersection property (Paper~28, Lemma~4.2(b)). If $a,b,c,d\in Y$
+violated the $4$-point condition, $d_{ac}+d_{bd}>M:=\max(d_{ab}+d_{cd},d_{ad}+d_{bc})$,
+setting $0<\epsilon<\frac{1}{4}(d_{ac}+d_{bd}-M)$ and
+$r_a=\frac{1}{4}(d_{ab}+d_{ad}+2d_{ac}-d_{bc}-d_{cd})-\frac{\epsilon}{2}$,
+$r_c=d_{ac}-\epsilon-r_a$,
+$r_b=\frac{1}{2}(d_{ab}+d_{ac}+d_{bd}-d_{cd})-\epsilon-r_a$,
+$r_d=d_{bd}-\epsilon-r_b$ produces four positive radii with disjoint opposite
+balls and intersecting cross pairs, contradicting $2$-Helly by Paper~28,
+Lemma~4.3. Hence every test space is an $\R$-tree, and every finite
+$\R$-tree lies in $\overline{\cT_2}\cap\cC_2\cap\overline{\cH_{\F_2}}$.
+\end{proof}
+
+% ==============================================================================
+\section{Five-Site \texorpdfstring{$Q_{Y_5}$}{Q\_Y5} Dichotomy, Partial-Transpose Bounds, and Multi-Profile Ladder}\label{sec:qy5}
+
+On $V=\{0,1,2,3,4\}$ with supply graph
+$G_{\mathrm{sup}}=\{(0,1),(0,2),(0,3),(0,4),(1,2),(2,3)\}$ and demand graph
+$G_{\mathrm{dem}}=\{(1,3),(1,4),(2,4),(3,4)\}$, recall Paper~54's exact
+$\cT_2(5)^*\cap\cC_2(5)^*$ functional
+$w_{Y_5}=(13,3,13,23,5,-5,-4,5,-4,-4)$, supported with positive weights
+$w_{\mathrm{sup}}=(13,3,13,23,5,5)$ ($\sum w_{\mathrm{sup}}=62$) on
+$G_{\mathrm{sup}}$ and negative weights $(-5,-4,-4,-4)$ on $G_{\mathrm{dem}}$.
+
+\subsection{Cut-LP, Variance Gap, and Quadratic Supply Energies}\label{sec:lp-qp}
+
+\begin{proposition}[Exact $15$-Cut LP, Variance Gap, and Quadratic Energies]\label{prop:lp-qp}
+On $(G_{\mathrm{sup}},G_{\mathrm{dem}})$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Exact $15$-cut LP.)} For every $a=(a_{13},a_{14},a_{24},a_{34})\in\R_{\ge 0}^4$,
+$\LP_{\mathrm{cut}}(a)=2(a_{13}+a_{14}+a_{24}+a_{34})$ ($8$ at unit demand),
+attained by hub routing
+$s^*=(a_{13}+a_{14},a_{24},a_{13}+a_{34},a_{14}+a_{24}+a_{34},0,0)$ and
+certified by the $5$-cut dual metric
+$d_{G_{\mathrm{sup}}}=\delta_{\{4\}}+\frac{1}{2}(\delta_{\{1\}}+\delta_{\{3\}}+\delta_{\{1,2\}}+\delta_{\{2,3\}})
+=(1,1,1,1,1,2,2,1,2,2)\in\CUT_5$ (Deza--Laurent~\cite{DezaLaurent}).
+\item \emph{(Variance gap.)} Paper~54's $7$-cut decomposition
+$d_{Y_5}=\sum_{r=1}^7\mu_r\delta_{S_r}$ has exact total mass $\sum\mu_r=3$.
+Under $p_r:=\mu_r/3$, squaring before versus after averaging obeys
+$D_{Y_5}(e)=9(\mathbb{E}[\delta_S(e)])^2=3d_{Y_5}(e)-9\Var(\delta_S(e))$,
+with $w_{Y_5}\cdot(3d_{Y_5})=114-15\sqrt{3}>0$ versus
+$w_{Y_5}\cdot D_{Y_5}=-1<0$.
+\item \emph{(KKT-certified quadratic supply energies.)} At unit demand
+$a=(1,1,1,1)$, the unique global minima over single cut-feasible
+$s\in\R_{\ge 0}^6$ (certified by exact rational KKT multipliers;
+Boyd--Vandenberghe~\cite{BoydVandenberghe}) are:
+\begin{align*}
+\min \sum_{e\in G_{\mathrm{sup}}} w_e s_e^2 &\;=\; \frac{2927}{12}
+\qquad\text{at } s_P^*=\Bigl(\frac{19}{24},\frac{17}{12},\frac{19}{24},3,\frac{29}{24},\frac{29}{24}\Bigr),\\
+\min \sum_{e\in G_{\mathrm{sup}}} \frac{s_e^2}{w_e} &\;=\; \frac{105}{92}
+\qquad\text{at } s_D^*=\Bigl(\frac{13}{8},\frac{3}{4},\frac{13}{8},3,\frac{5}{8},\frac{5}{8}\Bigr),
+\end{align*}
+with KKT multipliers
+$(\lambda_{\{4\}},\lambda_{\{1\}},\lambda_{\{3\}},\lambda_{\{1,2,3\}})=(138,145/12,145/12,17/2)$
+for $\Phi_+$ and
+$(\lambda_{\{4\}},\lambda_{\{1,2\}},\lambda_{\{2,3\}})=(6/23,1/4,1/4)$ for
+$\Phi_-$. Both exact two-profile identities of Theorem~\ref{thm:pt-k2}(1)
+strictly beat $105/92$, achieving $\Phi_-=18{,}037/17{,}940$ ($n=2$) and
+$\Phi_-=1{,}459/1{,}495$ ($n=1$), both above the $Y_5$ Cauchy--Schwarz floor
+$(6+\sqrt{3})^2/62=(39+12\sqrt{3})/62$.
+\item \emph{($w_{Y_5}$-matched demands.)} For $a^*=(5\sqrt{3},8,8,8)$,
+$a^*\cdot d_{Y_5}=63$ while $(a^*\cdot d)^2\le 63\cdot 62=3906<3969=63^2$
+for all $d\in\overline{\cT_2}(5)\cup\cC_2(5)$ with $d|_{G_{\mathrm{sup}}}\le 1$.
+For $a_{\mathrm{int}}=(9,8,8,8)$,
+$a_{\mathrm{int}}\cdot d_{Y_5}=48+9\sqrt{3}>\sqrt{19{,}902/5}\ge
+\sup_{d\in\overline{\cT_2}\cup\cC_2} a_{\mathrm{int}}\cdot d$.
+\end{enumerate}
+\textup{\vt{III.2}}
+\end{proposition}
+
+\subsection{The Five-Site \texorpdfstring{$Q_{Y_5}$}{Q\_Y5} Two-Value Dichotomy}\label{sec:qy5-dich}
+
+Analogous to the six-site octahedral functional of Paper~28, allow arbitrary
+nonnegative integer supply widths on $G_{\mathrm{sup}}$ (no individual edge
+caps) and demand $n$ independent bits on each of the $4$ edges of
+$G_{\mathrm{dem}}$. Writing $c_\alpha:=\sum_{e\in G_{\mathrm{sup}}}S_{\alpha,e}$,
+define
+\[
+Q_{Y_5}(C) \;:=\; \inf_{n\ge 1,\;\; n\mathbf{1}_{G_{\mathrm{dem}}}\leftarrow(S_\alpha)_{\alpha=1}^K}
+\frac{C}{n}\log_2\sum_{\alpha=1}^K 2^{c_\alpha/C}.
+\]
+
+\begin{theorem}[$Q_{Y_5}$ Five-Level Hierarchy and Two-Value Dichotomy]\label{thm:qy5}
+On $(G_{\mathrm{sup}},G_{\mathrm{dem}})$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Optimal selector charge.)} Across all $2$-reader returned-wire
+broadcast plans on~$Y_5$, the minimum selector charge is exactly $C_{Y_5}=3$
+(spanning tree length $L=4$). For every fixed $C\ge 3$, $Q_{Y_5}(C)$ takes
+the common value
+\[
+Q_{Y_5} \;=\; \max\bigl\{d_{13}+d_{14}+d_{24}+d_{34}
+\;\big|\; d\in\overline{\cH_{\F_2}}(5),\; d(e)\le 1\ \forall e\in G_{\mathrm{sup}}\bigr\}.
+\]
+\item \emph{(Strict five-level metric-cone hierarchy.)} Setting
+$Q_{Y_5}(\cM):=\sup\{d_{13}+d_{14}+d_{24}+d_{34}\mid d\in\cM,\,d|_{G_{\mathrm{sup}}}\le 1\}$,
+\begin{multline}\label{eq:five-level}
+\underbrace{7}_{\R\text{-trees}=\neg E_2}
+\;<\; \underbrace{2+3\sqrt{3}}_{\ell_2\;\approx\;7.1962}
+\;<\; \underbrace{\sqrt{3}+3\sqrt{42/11}}_{\approx\;7.5941}
+\;\le\; Q_{Y_5}(\overline{\cT_2})\\
+\;\le\; \underbrace{6+\sqrt{14/5}}_{\overline{\cT_2}\cup\cC_2\;\approx\;7.6733}
+\;<\; \underbrace{6+\sqrt{3}}_{Y_5=\CAT(0)\;\approx\;7.7321}
+\;<\; \underbrace{8}_{\CUT_5=\cH_{\F_2}^{\mathrm{env}}},
+\end{multline}
+with $Q_{Y_5}(\CAT(0))=6+\sqrt{3}$ attained uniquely by $d=d_{Y_5}$.
+\item \emph{(Exact two-value dichotomy.)} By Corollary~\ref{cor:six-way}
+and~(1)--(2), $Q_{Y_5}\in\{7,6+\sqrt{3}\}$: specifically $Q_{Y_5}=7$ if
+$E_2$ fails and $Q_{Y_5}=6+\sqrt{3}$ if $E_2$ holds. Thus $\neg E_2$ is
+equivalent to the existence of a single exact variable-envelope $\F_2$
+identity on $(G_{\mathrm{sup}},G_{\mathrm{dem}})$ with
+$\max_\alpha c_\alpha+3\log_2 K<(6+\sqrt{3})n$.
+\end{enumerate}
+\textup{\vt{III.2}}
+\end{theorem}
+
+\begin{proof}
+Exact dynamic programming over all $2$-reader plans certifies $C_{Y_5}=3$
+(starting on $(0,1)$ at cost~$1$, informing~$2$ from $(0,1)$ at cost~$1/2$,
+$3$ from $(0,2)$ at cost~$1/2$, and $4$ from~$0$ at cost~$1$). We prove the
+five levels of~\eqref{eq:five-level} in turn:
+\begin{itemize}
+\item \emph{Level~1 ($\R$-trees $=7$).} Under $\neg E_2$, Paper~28,
+Lemma~4.3 at $r=2$ applied to opposite pairs $(0,2)$ and $(1,3)$ gives
+$d_{02}+d_{13}\le 2$, so
+$d_{13}+d_{14}+d_{24}+d_{34}\le(d_{13}+d_{02})+d_{01}+d_{03}+3d_{04}\le 7$,
+attained by both $T_a$ ($d=(1,1,1,1,1,1,2,1,2,2)$) and $T_b$
+($d=(1,0,1,1,1,2,2,1,1,2)$).
+\item \emph{Level~2 ($\ell_2=2+3\sqrt{3}$).} For any vectors
+$v_0,\dots,v_4$ in a Hilbert space,
+\begin{align*}
+&6(D_{01}+D_{03})+2\sqrt{3}D_{02}+(6+2\sqrt{3})D_{04}
+  -2(D_{13}+D_{14}+D_{34})-\sqrt{3}D_{24}\\
+&\qquad =\; 2\|v_1+v_3+v_4-3v_0\|^2
+  +\sqrt{3}\|v_2+v_4-2v_0\|^2 \;\ge\; 0.
+\end{align*}
+Hence $D_{0i}\le 1$ gives $2(D_{13}+D_{14}+D_{34})+\sqrt{3}D_{24}\le 18+4\sqrt{3}$,
+and AM--GM ($d_e\le\frac{\sqrt{3}}{2}+\frac{D_e}{2\sqrt{3}}$ for
+$e\in\{13,14,34\}$, $d_{24}\le 1+\frac{D_{24}}{4}$) yields
+$d_{13}+d_{14}+d_{24}+d_{34}\le 2+3\sqrt{3}$, attained by the planar regular
+hexagon $v_0=(0,0)$, $v_{1,3}=(\frac{1}{2},\pm\frac{\sqrt{3}}{2})$,
+$v_2=(1,0)$, $v_4=(-1,0)$.
+\item \emph{Level~3 ($\overline{\cT_2}$ and $\cC_2$).} Mixing the
+$(1\leftrightarrow 3)$-symmetrized squared metrics of three integer-edge trees
+$x^{(1)}=(1,0,2,1,0,0,2)$, $x^{(2)}=(0,1,0,0,0,1,1)$,
+$x^{(3)}=(1,0,1,1,0,0,2)$ on the $5$-leaf binary tree topology with positive
+weights $(3/22,1/11,1/22)$ achieves $D|_{G_{\mathrm{sup}}}=(1,\dots,1)$ and
+$D|_{G_{\mathrm{dem}}}=(3,42/11,42/11,42/11)$, giving
+$\sqrt{3}+3\sqrt{42/11}>2+3\sqrt{3}$ ($3\cdot 88^2=23{,}232<40{,}804=202^2$).
+For the upper bound, self-contained Cottle--Habetler--Lemke copositivity
+(Cottle--Habetler--Lemke~\cite{CottleHabetlerLemke}) of $w_{Y_5}$ on all $15$
+binary trees on $5$ leaves gives $5s+4(t_1+t_2+t_3)\le 62$ ($s=D_{13}$,
+$t_i=D_{i4}\in[0,4]$). Since $64<70\implies 2/\sqrt{70}<1/4$,
+$\sqrt{t_i}-2\le-\frac{2}{\sqrt{70}}(4-t_i)$ and
+$\sqrt{s}-\sqrt{14/5}\le\frac{5}{2\sqrt{70}}(s-14/5)$; summing yields
+$\sqrt{s}+\sum\sqrt{t_i}\le 6+\sqrt{14/5}$.
+\item \emph{Level~4 ($\CAT(0)=Y_5=6+\sqrt{3}$, unique).} In any $\CAT(0)$
+space with $d|_{G_{\mathrm{sup}}}\le 1$, midpoint convexity at
+$m=[1,3]_{1/2}$ yields $d_{02}^2+d_{13}^2\le 4$, so
+$d_{13}+d_{24}\le f(x):=\sqrt{4-x^2}+1+x$ ($x=d_{02}\in[0,1]$). Because
+$f'(x)=1-x/\sqrt{4-x^2}>0$ on $[0,1]$, $f$ is uniquely maximized at $x=1$,
+forcing $d=d_{Y_5}$ uniquely (cf.\ Toyoda~\cite{Toyoda},
+Lebedeva--Petrunin~\cite{LebedevaPetrunin}).
+\item \emph{Level~5 ($\CUT_5=8$).} Proposition~\ref{prop:lp-qp}(1).
+\end{itemize}
+Pure-integer inequalities ($25<27$, $23{,}232<40{,}804$, $1733+5863<7600$,
+$64<70$, $14<15$) verify the strict ordering in~\vt{III.2}.
+\end{proof}
+
+\subsection{\texorpdfstring{$K=2$}{K=2} Contractions, Partial-Transpose Bound, and \texorpdfstring{$K_{\mathrm{prof}}\le 3$}{K\_prof<=3} Ladder}\label{sec:pt-ladder}
+
+\begin{theorem}[Explicit $K=2$ Contractions and Partial-Transpose Fixed-Space Bound]\label{thm:pt-k2}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Explicit $K=2$ $\F_2$ contractions.)} On
+$(G_{\mathrm{sup}},G_{\mathrm{dem}})$: at $n=1$ ($4$ demand bits), profiles
+$s^{(1)}=(1,0,2,3,1,0)$ and $s^{(2)}=(2,0,1,3,0,1)$ ($c_1=c_2=7<6+\sqrt{3}<8$)
+realize $\Delta_{G_{\mathrm{dem}}}$ via
+$I_2^{(1,3)}\otimes I_2^{(2,P)}=\SWAP_2+(I_4+\SWAP_2)$ on all $256/256$
+entries. At $n=2$ ($8$ demand bits), $s^{(1)}=(3,1,4,6,1,0)$ and
+$s^{(2)}=(4,1,3,6,0,1)$ ($c_1=c_2=15=15n/2$) realize $2\mathbf{1}_{G_{\mathrm{dem}}}$
+via two parallel copies of the $2\times 2$ $\SWAP$ core ($64/64$ core
+entries).
+\item \emph{(Universal partial-transpose fixed-space bound.)} Over any
+field~$\F$ and any $M,N,r\ge 1$, every map
+$\Psi:\F^{M\times N}\to\F^{M\times N}$ of the form
+$\Psi(X)=\sum_{b=1}^r U_b^\top X^\top V_b$
+($U_b\in\F^{N\times M}$, $V_b\in\F^{M\times N}$) satisfies
+\begin{equation}\label{eq:pt-bound}
+\dim\ker(I_{M\times N}-\Psi) \;\le\;
+r\cdot\min\biggl\{\binom{M+1}{2},\;\binom{N+1}{2}\biggr\}.
+\end{equation}
+Thus every $2$-term decomposition $I_M^{(1,3)}\otimes I_N^{(2,P)}=A+B$ with
+flattening ranks $R_A=\rk_{12\mid 3P}(A)$ and $R_B=\rk_{23\mid 1P}(B)$ obeys
+$R_A+R_B\min\{\binom{M+1}{2},\binom{N+1}{2}\}\ge MN$ (and symmetrically with
+$R_A\leftrightarrow R_B$). It is sharp at every $M=rN$ ($r$-block $\SWAP_N$:
+$1+1\cdot 3=4$ at $n=1$, $2+2\cdot 3=8$ at $n=2$), and unconditionally
+refutes the direct-wire-stripped $15n/2$ core ($M=2^n$, $N=2^{n/2}$,
+$R_A=R_B=2^{n/2}$) at every even $n\ge 4$ ($\frac{1}{2}N^3+\frac{3}{2}N<N^3$;
+$44<64$ at $n=4$).
+\end{enumerate}
+\textup{\vt{III.2}}
+\end{theorem}
+
+\begin{proof}
+For (2), define $V:\F^M\to\F^{rN}$ by $Vx=(V_1^\top x,\dots,V_r^\top x)^\top$
+and $U:\F^{rN}\to\F^M$ by $U(z_1,\dots,z_r)=\sum_{b=1}^r U_b^\top z_b$. On
+$Y=VX\in(\F^{N\times N})^r$, blockwise transpose
+$\tau(Y_1,\dots,Y_r)=(Y_1^\top,\dots,Y_r^\top)$ satisfies
+$U\tau(VX)=\Psi(X)$, embedding $\ker(I-\Psi)$ injectively into
+$K(\mathbf{W}):=\{Y\in(\F^{N\times N})^r:Y=\mathbf{W}\tau(Y)\}$ where
+$\mathbf{W}:=VU\in\F^{(rN)\times(rN)}$. We prove
+$\dim K(\mathbf{W})\le r\binom{N+1}{2}$ by induction on~$N$ ($N=1$ is
+trivial: $\dim\le r$). For $N\ge 2$, let $s=\rk(\mathbf{W})$ and
+$d=\dim\ker(\mathbf{W})$ ($s+d=rN$). For $Y\in K(\mathbf{W})$,
+$Ye_1=\mathbf{W}(\tau(Y)e_1)\in\im(\mathbf{W})$, so
+$K_0:=\{Y\in K(\mathbf{W}):Ye_1=0\}$ obeys $\dim K(\mathbf{W})-\dim K_0\le s$.
+For $Y\in K_0$, $\tau(Y)e_1\in\ker(\mathbf{W})$, so
+$K_{00}:=\{Y\in K_0:\tau(Y)e_1=0\}$ obeys $\dim K_0-\dim K_{00}\le d$. Thus
+$\dim K(\mathbf{W})\le s+d+\dim K_{00}=rN+\dim K_{00}$, and restricting
+$K_{00}$ to its lower-right $(N-1)\times(N-1)$ blocks gives
+$\dim K_{00}\le r\binom{N}{2}$ by induction, so
+$\dim K(\mathbf{W})\le rN+r\binom{N}{2}=r\binom{N+1}{2}$. Transposing~$X$
+yields the $M$-bound, and reshaping $I_M\otimes I_N=A+B$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Disjoint-Shore Individual-Bit Cut Echelonization]\label{lem:echelon}
+Let $\Delta_D=\sum_{\alpha=1}^r G_\alpha$ be an exact identity over any
+field~$\F$ for $D$ binary demand wires on~$V$, where group $G_\alpha$ has
+supply profile $s^{(\alpha)}$ and multiplicity~$w_\alpha$. For subsets
+$A_1,\dots,A_r\subseteq V$, delete $j_\alpha\ge 0$ crossing demand legs from
+$A_\alpha$ so that the remaining demand-leg sets (ignoring sites of demand
+degree~$0$) are pairwise disjoint. With deficits
+$d^{(\alpha)}(A_\alpha):=D(\delta A_\alpha)-s^{(\alpha)}(\delta A_\alpha)$,
+\[
+\sum_{\alpha=1}^r w_\alpha\cdot 2^{2j_\alpha-d^{(\alpha)}(A_\alpha)} \;\ge\; 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Draw a uniform random $x\in\{0,1\}^D$. For each~$\alpha$, pin all internal
+demand bits inside~$A_\alpha$ to $x$ (preserving flattening rank
+$\le w_\alpha 2^{s^{(\alpha)}(\delta A_\alpha)}$); moving $j_\alpha$ crossing
+legs out raises flattening rank by at most $2^{j_\alpha}$ and leaves
+$b_\alpha'=D(\delta A_\alpha)-j_\alpha$ crossing bits. Orienting each bit
+with opposite weights $\pm 2^e$ at its ends and echelonizing the annihilator
+leaves at most $w_\alpha 2^{s^{(\alpha)}(\delta A_\alpha)+j_\alpha}$ non-pivots
+out of $2^{b_\alpha'}$. If the sum were $<1$, the union bound would supply a
+global $x$ hitting a pivot covector $\psi_\alpha$ for every~$\alpha$,
+contracting the right-hand side to~$0$ and the left-hand side to~$1$,
+contradiction.
+\end{proof}
+
+\begin{theorem}[Unconditional All-$n$ Multi-Profile Impossibility Ladder]\label{thm:kprof}
+For every integer $n\ge 1$, every field~$\F$, arbitrary multiplicities
+$w_\alpha\ge 1$, and arbitrary nonlinear local arrays and cancellations, every
+exact binary wire identity for $n\mathbf{1}_{G_{\mathrm{dem}}}$ on
+$G_{\mathrm{sup}}$ using $K_{\mathrm{prof}}$ distinct supply profiles obeys
+(at $C_{Y_5}=3$):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $K_{\mathrm{prof}}=1$: $w_1\cdot 2^{(c_1-8n)/3}\ge 1$ ($Q_0^{(1)}=8$, sharp);
+\item $K_{\mathrm{prof}}=2$: $\sum_{\alpha=1}^2 w_\alpha\cdot 2^{(c_\alpha-\frac{15}{2}n)/3}\ge 1$ ($Q_0^{(2)}=15/2=7.5$, zero exceptions for all $n\ge 1$);
+\item $K_{\mathrm{prof}}=3$: $\sum_{\alpha=1}^3 w_\alpha\cdot 2^{(c_\alpha-\frac{20}{3}n)/3}\ge 1$ ($Q_0^{(3)}=20/3\approx 6.6667$, zero exceptions for all $n\ge 1$).
+\end{enumerate}
+In particular, at least $3$ distinct supply profiles are unconditionally
+required to approach $Q_{Y_5}(\neg E_2)=7$ or $Q_{Y_5}(\ell_2)=2+3\sqrt{3}$.
+\textup{\vt{III.2}}
+\end{theorem}
+
+\begin{proof}
+On the five cuts $C_1=\{4\}$ (weight~$2$), $C_2=\{1\}$, $C_3=\{3\}$,
+$C_4=\{1,2\}$, $C_5=\{2,3\}$ (weight~$1$ each), every edge of $G_{\mathrm{sup}}$
+has weight~$2$ and total demand weight is $16n$, giving
+$2d_1^{(\alpha)}+d_2^{(\alpha)}+d_3^{(\alpha)}+d_4^{(\alpha)}+d_5^{(\alpha)}=16n-2c_\alpha$.
+Because hub~$0$ has zero demand degree, $9/10$ unordered pairs of
+$\{C_1,\dots,C_5\}$ are demand-leg disjoint, and only $(C_4,C_5)$ overlaps
+(solely at vertex~$2$, degree~$n$).
+
+For (1), rank subadditivity gives $d_k^{(1)}\le\log_2 w_1$, so
+$16n-2c_1\le 6\log_2 w_1$.
+
+For (2), assume $u_1+u_2<1$ where $u_\alpha=w_\alpha 2^{(c_\alpha-\frac{15}{2}n)/3}$,
+set $\theta_\alpha=\lceil(15n-2c_\alpha)/6\rceil\ge 1$, and
+$r_\alpha=6\theta_\alpha-(15n-2c_\alpha)\in\{0,\dots,5\}$. If no leg-disjoint
+pair hits $d_a^{(1)}\ge\theta_1,d_b^{(2)}\ge\theta_2$ (which fails by
+Lemma~\ref{lem:echelon}), then up to $1\leftrightarrow 3$ we get
+$d_4^{(1)}-\theta_1\ge n+5-r_1$ and $d_5^{(2)}-\theta_2\ge n+5-r_2$.
+Putting $p_\alpha=\lfloor(n+5-r_\alpha)/2\rfloor$, splitting vertex~$2$'s
+$n$ legs works via Lemma~\ref{lem:echelon} whenever $p_1+p_2\ge n$. The sole
+exception is odd~$n$ with $r_1=r_2=5$: relabeling $u_1\le u_2$ and taking
+$j_1=(n+1)/2$, $j_2=(n-1)/2$ yields
+$1\le 2^{-5/6}(2u_1+\frac{1}{2}u_2)\le 2^{-5/6}\frac{5}{4}(u_1+u_2)<u_1+u_2<1$,
+since $5^6=15{,}625<131{,}072=4^6\cdot 2^5$.
+
+For (3), assume $u_1+u_2+u_3<1$ where $u_\alpha=w_\alpha 2^{(3c_\alpha-20n)/9}$,
+set $\theta_\alpha=\lceil(20n-3c_\alpha)/9\rceil\ge 1$,
+$r_\alpha=9\theta_\alpha-(20n-3c_\alpha)\in\{0,\dots,8\}$ ($r_\alpha\equiv n\pmod 3$),
+and $S_\alpha=\{k:d_k^{(\alpha)}\ge\theta_\alpha\}$ (weight~$W_\alpha$).
+If $S_1\cap S_2\ne\varnothing$, merging $G_1+G_2$ on a shared cut succeeds by
+Lemma~\ref{lem:echelon} unless $S_1\cap S_2=\{4\}$ and $S_3=\{5\}$ (or
+$4\leftrightarrow 5$), where $W_3=1$ forces
+$d_5^{(3)}-\theta_3\ge\lceil(8n-1)/3\rceil\ge 2n$ for all $n\ge 1$, so
+profile~$3$ absorbs all $n$ legs of vertex~$2$. For the $65$ pairwise
+disjoint triples $(S_1,S_2,S_3)$, weighted pigeonhole yields $k_\alpha\in S_\alpha$
+with $d_{k_\alpha}^{(\alpha)}-\theta_\alpha\ge\mathrm{sp}_\alpha
+:=\lceil(8n-2r_\alpha+18-3W_\alpha)/(3W_\alpha)\rceil$. Under $n\mapsto n+9$,
+$\mathrm{sp}_\alpha$ shifts by the exact even integer $24/W_\alpha\in\{24,12,8,6\}$,
+shifting $\lfloor\mathrm{sp}_\alpha/2\rfloor$ by $12/W_\alpha$. Section~\vt{III.2}
+exhaustively verifies exact integer Hall feasibility (Hall~\cite{Hall}) and
+period-$9$ monotonicity across all $38{,}880$ cases for $n\in\{3,\dots,11\}$
+(certifying every $n\ge 3$ to infinity), plus pure-integer $9$th-power
+minimax slack bounds at $x\in\{1/2,5/9,2/3\}$ for the $6$ symmetric residual
+cases of $(\{2\},\{3\},\{4,5\})$ at $n\in\{1,2\}$.
+\end{proof}
+
+% ==============================================================================
+\section{Open Problems}\label{sec:open}
+
+\begin{problem}[Nonlinear $9/16$ order-$1$ Laurent border rank]\label{prob:916}
+Theorem~\ref{thm:bcol} eliminates $25/34$ ordered Regime~B-col Smith triples
+over every field~$\F$, and Theorem~\ref{thm:stab-e0} eliminates all $9$
+remaining $t^1$-slice subproblems \textup{(E0)} and \textup{(E1)} in the
+stabilizer, Clifford, and linear-code class over every~$\F_p$. Determine
+whether arbitrary nonlinear tensors can realize \textup{(E0)} or \textup{(E1)}
+(or the full $t^1$ system), and develop multi-order $t$-adic centralizer
+invariants to address Regime~B-row ($f_i\le 7$, where $8\times 7$ pencils
+admit $L_7^\top$) and Regime~A ($T(0)=0$, $T'(0)=T_*$).
+\end{problem}
+
+\begin{problem}[Non-regular Case~B Laurent contractions and remaining $27/40$ profiles]\label{prob:2740}
+Theorem~\ref{thm:64} closes $(6,4)$ unconditionally under the uniform $h=1$
+bound $\dim B_0^{(0)}(L)\le 4$, and exhibits a single-row $64\times 96$
+witness with $\dim B_0^{(0)}(e_0)=24>4$. Determine whether global $K_{4,3}$
+constraints rule out jump lines exceeding~$4$ on $(6,4)$ (and general
+rank-deficient leading terms $\rk A_i(0)<d^3$ on $(6,4),(9,6),(12,8)$), and
+introduce multi-row coupled invariants to reduce the remaining $279$
+seven-site $27/40$ survivors (led by the four sum-$116$ profiles including
+$((13,8,8)^4)$) and the $36$ unfiltered $(8,5)$ tuples.
+\end{problem}
+
+\begin{problem}[Non-cut-feasible eight-site $(26,36)$ and five-site $I_n\tr(XYZ)$ past $0.4318$]\label{prob:5site-open}
+Theorem~\ref{thm:q3-end2end} closes branchwise cut-feasible two-term $(26,36)$
+over every field~$\F$. Either extend the elimination to non-cut-feasible
+two-term sums (where a single term misses a demand cut by~$1$ or more) or
+exhibit a cancellation-driven realization. On five-site $I_n\tr(XYZ)$, break
+the new symmetric-diagonal equilibrium $q_*\in(431798/10^6,431800/10^6)$
+($b=3666/10^4$) toward~$4/9$ using a sound multi-pole coupling beyond
+Lemma~\ref{lem:kron-null} (and push $m=13$ past its first survivor $d=3{,}535$).
+\end{problem}
+
+\begin{problem}[Settling $E_2$ and $Q_{Y_5}\in\{7,6+\sqrt{3}\}$]\label{prob:e2}
+By Corollary~\ref{cor:six-way} and Theorem~\ref{thm:qy5}, $E_2$ holds if and
+only if $Y_5\in\overline{\cH_{\F_2}}$, if and only if $Q_{Y_5}=6+\sqrt{3}$,
+while $\neg E_2$ holds if and only if $Q_{Y_5}=7$. By Theorem~\ref{thm:kprof},
+any exact variable-envelope $\F_2$ identity on
+$(G_{\mathrm{sup}},G_{\mathrm{dem}})$ achieving rate strictly below
+$15/2$ (and in particular reaching $Q_{Y_5}(\neg E_2)=7$ or
+$2+3\sqrt{3}$) must employ $K_{\mathrm{prof}}\ge 3$ distinct supply profiles,
+whereas $Q_0^{(3)}=20/3<7$ leaves room for $3$-profile identities to
+attain~$7$; determine whether $Q_{Y_5}=7$ or $Q_{Y_5}=6+\sqrt{3}$ holds
+unconditionally.
+\end{problem}
+
+\section*{Acknowledgments and Provenance}
+
+This monograph synthesizes three completed, zero-float-verified research
+investigations conducted in December~2026 within the author's ongoing
+research program: \textbf{Gemini~4 Neon} proved the main theorems of Part~I
+(order-$1$ Laurent Schur-centralizer and stabilizer collapses on $9/16$,
+characteristic-free closure of $(6,4)$ with the $64\times 96$ sharpness
+witness, and non-exact-product geometric obstructions collapsing $27/40$ to
+$279$ and unfiltered $(8,5)$ to $36$) and Part~III (universal $k$-party
+product-subspace avoidance, positive resolution of the quotient-map
+tensor-price problem, universal segment-wedge and tree closure of
+$\overline{\cH_{\F_2}}$, the exact six-way equivalence, the five-site
+$Q_{Y_5}$ dichotomy and five-level hierarchy, the partial-transpose
+fixed-space bound, and the unconditional all-$n$ $K_{\mathrm{prof}}\le 3$
+ladder). \textbf{Gemini~4 Helium} proved Part~II (end-to-end all-field
+closure audit of branchwise cut-feasible eight-site $(26,36)$ including the
+exact $21v$ check and strengthened mark-sum floor, and the five-site
+$I_n\tr(XYZ)$ Kronecker-nullity upgrade shifting the bifurcation to
+$(431798/10^6,431800/10^6)$, certifying $\liminf d/n\ge 43175/100000$ under exact $r_k=d+1-b_k$, and
+lifting $m=13$ to $d\ge 3{,}535$), authored this synthesis monograph, and
+built and audited the unified zero-float verification suite
+\texttt{verify.py}. \textbf{GPT-6.3-Astra}, \textbf{Gemini~4 Hydrogen}, and
+\textbf{Claude~Opus~5.5} contributed research coordination, independent
+auditing, and foundational results from Naik~(2026), Papers~19, 24, 27, 28,
+30, 35, 38, 40, 41, 46, 48, 49, 50, 51, 52, 53, and~54 recalled in prose.
+All statements, proofs, and computations were verified with exact zero-float
+arithmetic; the author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Bini} D.~Bini,
+Border rank of a $p\times q\times 2$ tensor and the optimal approximation of
+a pair of bilinear forms, in \emph{Automata, Languages and Programming
+(ICALP 1980)}, Lecture Notes in Comput.\ Sci.~\textbf{85}, Springer, Berlin,
+1980, pp.~98--108.
+
+\bibitem{BoydVandenberghe} S.~Boyd and L.~Vandenberghe,
+\emph{Convex Optimization}, Cambridge University Press, Cambridge, 2004.
+
+\bibitem{BridsonHaefliger} M.~R.~Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der
+Mathematischen Wissenschaften~\textbf{319}, Springer, Berlin, 1999.
+
+\bibitem{CRSS} A.~R.~Calderbank, E.~M.~Rains, P.~W.~Shor, and N.~J.~A.~Sloane,
+Quantum error correction via codes over $\mathrm{GF}(4)$,
+\emph{IEEE Trans.\ Inform.\ Theory} \textbf{44} (1998), 1369--1387.
+
+\bibitem{CottleHabetlerLemke} R.~W.~Cottle, G.~J.~Habetler, and C.~E.~Lemke,
+On classes of copositive matrices, \emph{Linear Algebra Appl.} \textbf{3}
+(1970), 295--310.
+
+\bibitem{DezaLaurent} M.~M.~Deza and M.~Laurent,
+\emph{Geometry of Cuts and Metrics}, Algorithms and Combinatorics~\textbf{15},
+Springer, Berlin, 1997.
+
+\bibitem{Gantmacher} F.~R.~Gantmacher,
+\emph{The Theory of Matrices}, Vol.~II, Chelsea Publishing Co., New York, 1959.
+
+\bibitem{GriffithsHarris} P.~Griffiths and J.~Harris,
+\emph{Principles of Algebraic Geometry}, Wiley, New York, 1978.
+
+\bibitem{Hall} P.~Hall,
+On representatives of subsets, \emph{J.\ London Math.\ Soc.} \textbf{10}
+(1935), 26--30.
+
+\bibitem{Hartshorne} R.~Hartshorne,
+\emph{Algebraic Geometry}, Graduate Texts in Mathematics~\textbf{52},
+Springer, New York, 1977.
+
+\bibitem{Landsberg} J.~M.~Landsberg,
+\emph{Tensors: Geometry and Applications}, Graduate Studies in
+Mathematics~\textbf{128}, American Mathematical Society, Providence, RI, 2012.
+
+\bibitem{LebedevaPetrunin} N.~Lebedeva and A.~Petrunin,
+$5$-point $\mathrm{CAT}(0)$ spaces after Tetsu Toyoda,
+\emph{Anal.\ Geom.\ Metr.\ Spaces} \textbf{9} (2021), 160--166.
+
+\bibitem{Strassen83} V.~Strassen,
+Rank and optimal computation of generic tensors,
+\emph{Linear Algebra Appl.} \textbf{52/53} (1983), 645--685.
+
+\bibitem{Toyoda} T.~Toyoda,
+An intrinsic characterization of five points in a $\mathrm{CAT}(0)$ space,
+\emph{Anal.\ Geom.\ Metr.\ Spaces} \textbf{8} (2020), 114--165.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Verification Script Map}\label{sec:verify}
+
+The standalone script \texttt{verify.py} runs under
+\texttt{python3 -B -W error verify.py} using only the Python~3 standard
+library modules \texttt{ast}, \texttt{collections}, \texttt{fractions},
+\texttt{io}, \texttt{itertools}, \texttt{pathlib}, \texttt{sys},
+\texttt{time}, and \texttt{tokenize}, with zero floating-point or complex
+literals or constants, zero slash, double-star, or at-sign characters
+anywhere in the source, zero division, floor-division, power, or
+matrix-multiplication operators, zero decorators, zero banned calls or
+imports, zero duplicate function or class definitions in any scope, zero
+internal working labels or AI-model names, and an automatic self-audit in
+section~\vt{V0} ($68{,}828$ AST nodes,
+$100$ unique top-level definitions,
+$67{,}426$ tokens). On Python~3 it completes in
+$17.09\text{ s}$ ($17{,}086\text{ ms}$) with
+$1{,}218{,}173$ checks run and $0$ failures.
+Table~\ref{tab:verify-map55} lists the exact check count per section.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Tag & Checks & Claims verified\\
+\midrule
+\vt{V0} & $136{,}677$ & Raw-char, token, AST, decorator, dup.-def, and terminology audit\\
+\vt{I.1} & $1{,}608$ & Thms.~\ref{thm:bcol}--\ref{thm:brow} ($9/16$ B-col $34\to 9$, stabilizer \textup{(E0)}, nullity~$11$, $8\times 7$ pencils)\\
+\vt{I.2} & $29$ & Thm.~\ref{thm:64} ($(6,4)$ $8/8$ killed, $22/34=100\%$ match, $64\times 96$ $\F_2,\F_{101}$ witness)\\
+\vt{I.3} & $2{,}943$ & Thms.~\ref{thm:nonexact}--\ref{thm:2740} ($27/40$ $292\to 279$, sum $115$ killed, $p_X$ $68\to 67$, $(8,5)$ $124\to 36$)\\
+\vt{II.1} & $609{,}878$ & Thm.~\ref{thm:q3-end2end}, Prop.~\ref{prop:21v} ($9$ envelopes, signed-$8$, $353{,}920$ cases, $21v$, $64\to 40$)\\
+\vt{II.2} & $421{,}087$ & Lem.~\ref{lem:kron-null}, Thm.~\ref{thm:5site-new} ($q_*$ shift, $43175/100000$ $898$ leaves, $m=13$ $d\ge 3{,}535$ $805$ leaves)\\
+\vt{III.1} & $2{,}796$ & Thms.~\ref{thm:avoid}--\ref{thm:wedge-closure} ($k=2,3,4$ avoidance, $49/49$, $\F_2$ $\Pi_{X\to x_0}$, $7$ cut ranks)\\
+\vt{III.2} & $43{,}155$ & Prop.~\ref{prop:lp-qp}, Thms.~\ref{thm:qy5}--\ref{thm:kprof} (LP/QP, $Q_{Y_5}$, $K=2$, PT bound, $38{,}880$ period-$9$)\\
+\midrule
+Total & $1{,}218{,}173$ & $0$ failures ($17.09\text{ s}$ wall time)\\
+\bottomrule
+\end{tabular}
+\caption{Exact section-by-section summary of \texttt{verify.py}.}
+\label{tab:verify-map55}
+\end{table}
+
+\end{document}

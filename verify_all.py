@@ -60,6 +60,8 @@ PAPERS = [
     "52-graph-quadratic-multiplicative-laws-stationary-tangent-hulls-and-lagrangian-witness-barriers",
     "53-group-ring-nullstellensatz-stability-five-point-tree-product-separations-and-symplectic-family-closures",
     "54-nonconstant-pole-flag-closures-eight-site-cube-collapses-and-metric-wedge-phase-transitions",
+    "55-bipartite-star-intersection-rigidity-cut-feasible-cube-closures-and-segment-wedge-equivalences",
+    "56-unrestricted-clique-quadratics-four-level-flag-closures-and-lagrangian-extension-witnesses",
 ]
 
 
