@@ -47,6 +47,7 @@ PAPERS = [
     "39-projective-three-space-non-embeddability-symplectic-sliver-closures-and-partial-transpose-rank-floors",
     "40-super-pi-over-two-projective-ranks-four-row-centralizer-impossibility-and-symplectic-mixture-closures",
     "41-intrinsic-projective-plane-flag-obstructions-five-site-balanced-concavity-and-quadratic-ram-circuit-bounds",
+    "42-universal-double-centralizer-rigidity-lagrangian-sliver-parity-closures-and-ternary-triad-defect-ceilings",
 ]
 
 
