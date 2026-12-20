@@ -39,6 +39,7 @@ PAPERS = [
     "31-tangent-versus-lipschitz-gaussian-widths-sparse-matrix-pinches-and-thirty-four-label-flag-obstructions",
     "32-symplectic-majority-ceilings-all-range-abelian-category-bounds-and-uniform-subspace-cone-gaps",
     "33-quintic-autotopism-rigidity-seven-site-enlargement-impossibility-and-diffuse-flag-mass-bounds",
+    "34-unconditional-symplectic-spin-tensorization-exterior-f4-flag-hierarchies-and-walk-duality-barriers",
 ]
 
 
