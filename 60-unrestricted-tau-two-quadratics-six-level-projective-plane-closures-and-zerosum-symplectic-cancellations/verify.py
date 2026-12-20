@@ -50,9 +50,9 @@ finite-field arithmetic (zero fp, zero cx, Python 3 standard library only):
   [III.2] General 16x16 involution bounds on N28 over all extensions of F_8:
           - cap_ker and sum_im bounds across 3 V16 bases, 10D canonical splitting
             non-symmetric B (107 of 168 exact), 52-var symmetric phi=0 (null=2).
-  [III.3] Pure-split sliver reductions & H(3,3) (4,2,2,0) kill:
+  [III.3] Pure-split sliver reductions & 10-matrix M_3(F_3) (4,2,2,0) kill:
           - (22,14,8,0) & (28,18,10,0) direct-sum bounds (>=10, >=13), 12 rk-1
-            idempotents on diag(1,1,0), and H(3,3) (4,2,2,0) obstruction.
+            idempotents on diag(1,1,0), and 10-matrix M_3(F_3) (4,2,2,0) obstruction.
 """
 
 import ast
@@ -5704,19 +5704,73 @@ def verify_iii3() -> None:
     chk(Counter(rk3_f3(mat3_sub(a, b)) for a, b in itertools.combinations(pts_on_v, 2)) == Counter({2: 42, 1: 24}))
     chk(Counter(sum(1 for q in pts_on_v if q != p and rk3_f3(mat3_sub(p, q)) == 1) for p in pts_on_v) == Counter({4: 12}))
 
-    # 3. Verify H(3,3) s=1 (4,2,2,0) contradiction algebra (no 2D F200 can hit all 3 lines inside H while matching F100..F001)
-    # Check exact rank and Hamming distances on {0,1,2}^3 for {100,010,001,200,110,101,011}
-    w_pts = {"100": (1, 0, 0), "010": (0, 1, 0), "001": (0, 0, 1), "200": (2, 0, 0)}
-    w_lns = {"110": (1, 1, 0), "101": (1, 0, 1), "011": (0, 1, 1)}
-    dh = lambda u, v: sum(a != b for a, b in zip(u, v))
-    chk(all(dh(w_pts[a], w_pts[b]) == 2 for a, b in (("100", "010"), ("100", "001"), ("010", "001"), ("200", "010"), ("200", "001"))))
-    chk(dh(w_pts["200"], w_pts["100"]) == 1)
-    chk((dh(w_pts["200"], w_lns["110"]), dh(w_pts["200"], w_lns["101"]), dh(w_pts["200"], w_lns["011"])) == (2, 2, 3))
-    chk((dh(w_pts["100"], w_lns["011"]), dh(w_pts["010"], w_lns["101"]), dh(w_pts["001"], w_lns["110"])) == (3, 3, 3))
+    # 3. Verify 10-matrix {0,I,P1..P3,R1..R3,R,I-R} subset M_3(F_3) s=1 (4,2,2,0) unconditional kill
+    p1 = ((1, 0, 0), (0, 0, 0), (0, 0, 0))
+    p2 = ((0, 0, 0), (0, 1, 0), (0, 0, 0))
+    p3 = ((0, 0, 0), (0, 0, 0), (0, 0, 1))
+    r1 = ((0, 0, 0), (0, 1, 0), (0, 0, 1))
+    r2 = ((1, 0, 0), (0, 0, 0), (0, 0, 1))
+    r3 = ((1, 0, 0), (0, 1, 0), (0, 0, 0))
+    i3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+    r_w = ((0, 0, 0), (0, 0, 0), (0, 1, 1))
+    ir_w = mat3_sub(i3, r_w)
+    chk(mat3_mul(r_w, r_w) == r_w and rk3_f3(r_w) == 1)
+    chk(mat3_mul(ir_w, ir_w) == ir_w and rk3_f3(ir_w) == 2)
+    chk(tuple(rk3_f3(mat3_sub(r_w, x)) for x in (p1, p2, p3, r1, r2, r3)) == (2, 2, 1, 1, 2, 3))
+    chk(tuple(rk3_f3(mat3_sub(ir_w, x)) for x in (r1, r2, r3, p1, p2, p3)) == (2, 2, 1, 1, 2, 3))
+    # Contrast: on diagonal H(3,3), (2,0,0) and (1,1,1) have Hamming distance 3 (not 2)
+    chk(sum(a != b for a, b in zip((2, 0, 0), (1, 1, 1))) == 3)
+    p2s = []
+    for u in range(1, 16):
+        for v in range(u + 1, 16):
+            sp = (0, u, v, u ^ v)
+            if v != u and sp[1] == min(sp[1:]):
+                if v == min(v, u ^ v):
+                    p2s.append((u, v))
+    chk(len(p2s) == 35)
+    idim2 = lambda a, b: len({0, a[0], a[1], a[0] ^ a[1]} & {0, b[0], b[1], b[0] ^ b[1]}).bit_length() - 1
+    fp_11 = ((1, 2), (1, 4), (1, 6))
+    chk(sum(idim2(p, fp_11[0]) == 0 and idim2(p, fp_11[1]) == 1 and idim2(p, fp_11[2]) == 1 for p in p2s) == 0)
+    fp_10 = ((1, 2), (1, 4), (1, 8))
+    fr_10 = ((4, 8), (2, 8), (2, 4))
+    chk(
+        sum(
+            idim2(fr, fp_10[0]) == 1 and idim2(fr, fp_10[1]) == 1 and idim2(fr, fp_10[2]) == 1
+            and idim2(fr, fr_10[0]) == 1 and idim2(fr, fr_10[1]) == 1 and idim2(fr, fr_10[2]) == 0
+            for fr in p2s
+        )
+        == 0
+    )
+    fp_01 = ((1, 2), (1, 4), (2, 4))
+    rc_01 = [
+        [p for p in p2s if idim2(p, fp_01[i]) == 0 and idim2(p, fp_01[(i + 1) % 3]) == 1 and idim2(p, fp_01[(i + 2) % 3]) == 1]
+        for i in range(3)
+    ]
+    n_tri = 0
+    for fr1 in rc_01[0]:
+        for fr2 in rc_01[1]:
+            if idim2(fr1, fr2) != 1:
+                continue
+            for fr3 in rc_01[2]:
+                if idim2(fr1, fr3) == 1 and idim2(fr2, fr3) == 1:
+                    n_tri += 1
+                    s1 = {0, fr1[0], fr1[1], fr1[0] ^ fr1[1]}
+                    s2 = {0, fr2[0], fr2[1], fr2[0] ^ fr2[1]}
+                    s3 = {0, fr3[0], fr3[1], fr3[0] ^ fr3[1]}
+                    chk(len(s1 & s2 & s3) == 2)
+                    chk(
+                        sum(
+                            idim2(fr, fp_01[0]) == 1 and idim2(fr, fp_01[1]) == 1 and idim2(fr, fp_01[2]) == 1
+                            and idim2(fr, fr1) == 1 and idim2(fr, fr2) == 1 and idim2(fr, fr3) == 0
+                            for fr in p2s
+                        )
+                        == 0
+                    )
+    chk(n_tri == 8)
     print(
         "[III.3] PASS: Slivers (22,14,8,0) and (28,18,10,0) pure-split reduction exact "
         "(s'=t'=7,9, d=1, base-pair s2=-4,-2, arbitrary-W' (0,I,2I) dim(E_P cap E_Q)>=10,13 exact); "
-        "12 rk-1 idempotents on V=diag(1,1,0) (rk-1 deg 4); H(3,3) s=1 (4,2,2,0) obstruction verified"
+        "12 rk-1 idempotents on V=diag(1,1,0) (rk-1 deg 4); 10-matrix M_3(F_3) s=1 (4,2,2,0) obstruction verified"
     )
 
 
