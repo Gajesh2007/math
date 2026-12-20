@@ -2,19 +2,19 @@
 
 This page tracks new manuscripts, result-family expansions, adversarial verification milestones, and proof repairs in [`Gajesh2007/math`](https://github.com/Gajesh2007/math).
 
-For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 14.36 million` exact checks** across `29/29` manuscripts).
+For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 14.38 million` exact checks** across `30/30` manuscripts).
 
 ---
 
 ## December 19, 2026
 
-**New Results Added (17 Manuscripts across 6 Result Families)**
+**New Results Added (18 Manuscripts across 6 Result Families)**
 
-We have added seventeen new self-contained manuscripts ([`13`](13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas/) through [`29`](29-ordinary-cube-gaussian-width-decay-beyond-hilbert-tree-cosets-and-shared-wire-circuit-fibers/)), expanding the catalog to **29 manuscripts across 7 result families** and pushing automated exact-arithmetic verification past **14.36 million zero-float checks**.
+We have added eighteen new self-contained manuscripts ([`13`](13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas/) through [`30`](30-partial-transpose-rank-dichotomies-unrestricted-ternary-matrix-bounds-and-multi-hop-lookup-entropy/)), expanding the catalog to **30 manuscripts across 7 result families** and pushing automated exact-arithmetic verification past **14.38 million zero-float checks**.
 
 ### *Nonlinear parity wire networks, metric cones, Jordan–Wigner $\mathrm{CAT}(0)$ collapse, and circuit dichotomies* ([Family 07](CONTENTS.md#family-07))
 
-Eight new manuscripts develop an exact algebraic and geometric theory of binary tensor-network coding, metric admissibility cones, and Boolean circuit sparsity—answering *when* nonlinear parity cancellation beats linear network coding, *why* characteristic $2$ is uniquely required for such gains, and *how* finite geometric or algebraic threshold crossings compile into superlinear unrestricted Boolean circuit lower bounds.
+Nine new manuscripts develop an exact algebraic and geometric theory of binary tensor-network coding, metric admissibility cones, and Boolean circuit sparsity—answering *when* nonlinear parity cancellation beats linear network coding, *why* characteristic $2$ is uniquely required for such gains, and *how* finite geometric or algebraic threshold crossings compile into superlinear unrestricted Boolean circuit lower bounds.
 
 - **Why this is useful and what it changes:**
   1. **Nonlinear coding strictly beats linear coding on symmetric demands:** Classical multicommodity flow and affine network coding treat parity cancellation over $\mathbb{F}_2$ as either linear subspace routing or cut capacity. Paper 18 exhibits explicit single-term (`478 < 480` bits) and two-term (`473 < 480` bits) nonlinear parity-cancelling $\mathbb{F}_2$ wire networks on $K_{4,4}$—and Paper 21/25 extend this to 26 ternary projections (`2086` bits vs. `2940` cut optimum; `3586 + 2668\sqrt{2} < \mathrm{SP}(D')`)—proving that nonlinear Boolean interference strictly outperforms all affine network codes even on simple bipartite demands.
@@ -29,6 +29,7 @@ Eight new manuscripts develop an exact algebraic and geometric theory of binary 
 - [Six-Site $\mathrm{CAT}(0)$ Subspace Cones, Root-Entropy Plücker Laws, Non-Fano Symplectic Bounds, and Octagon Chord Obstructions](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/paper.pdf) ([`verify.py`](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/verify.py) — `576,026` checks)
 - [Unit-Supply Polynomial-Chain Obstructions, Octahedral Matching Rates, and Ternary Cayley $\mathrm{CAT}(0)$ Cones](28-unit-supply-polynomial-chain-obstructions-octahedral-matching-rates-and-ternary-cayley-cat0-cones/paper.pdf) ([`verify.py`](28-unit-supply-polynomial-chain-obstructions-octahedral-matching-rates-and-ternary-cayley-cat0-cones/verify.py) — `81,230` checks)
 - [Ordinary Cube Gaussian-Width Decay, Beyond-Hilbert-Tree Coset Separations, and Shared-Wire Circuit Fibers](29-ordinary-cube-gaussian-width-decay-beyond-hilbert-tree-cosets-and-shared-wire-circuit-fibers/paper.pdf) ([`verify.py`](29-ordinary-cube-gaussian-width-decay-beyond-hilbert-tree-cosets-and-shared-wire-circuit-fibers/verify.py) — `21,230` checks)
+- [Partial-Transpose Rank Dichotomies, Unrestricted Ternary Matrix Bounds, and Multi-Hop Lookup Circuit Entropy](30-partial-transpose-rank-dichotomies-unrestricted-ternary-matrix-bounds-and-multi-hop-lookup-entropy/paper.pdf) ([`verify.py`](30-partial-transpose-rank-dichotomies-unrestricted-ternary-matrix-bounds-and-multi-hop-lookup-entropy/verify.py) — `17,809` checks)
 
 ### *Kernel-star Fano designs, multi-center projectors, and all-depth affine bounds on ternary projections* ([Family 06](CONTENTS.md#family-06))
 
