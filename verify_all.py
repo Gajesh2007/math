@@ -30,6 +30,7 @@ PAPERS = [
     "22-kernel-star-fano-designs-and-distributed-control-network-bounds",
     "23-kernel-star-ceilings-and-all-depth-affine-bounds-on-ternary-projections",
     "24-jordan-wigner-cat0-collapse-coupled-monogamy-and-unpaired-circuit-sparsity",
+    "25-multistar-maschke-ceilings-entropy-comparison-dichotomy-and-projection-bridges",
 ]
 
 
