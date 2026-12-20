@@ -1,0 +1,2504 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Symplectic Spin Realizations, Three-Neighbor Obstructions, Minimal Non-l1 Facets, and Masked Routing Circuits},
+  pdfauthor={Gajesh Naik}
+}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{thmMainI}{Theorem I}
+\newtheorem*{thmMainII}{Theorem II}
+\newtheorem*{thmMainIII}{Theorem III}
+\newtheorem*{thmMainIV}{Theorem IV}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\NN}{\mathrm{N2}}
+\newcommand{\Ntw}{\mathrm{N23}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\CUT}{\mathrm{CUT}}
+\newcommand{\NEG}{\mathrm{NEG}}
+\newcommand{\Lam}{\Lambda^{\mathrm{add}}}
+\newcommand{\dfc}{\mathrm{def}}
+\newcommand{\sur}{\mathrm{sur}}
+\newcommand{\exc}{\mathrm{exc}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\perm}{\operatorname{perm}}
+\newcommand{\dlog}{\operatorname{dlog}}
+\newcommand{\MST}{\mathrm{MST}}
+\newcommand{\MAJ}{\mathrm{MAJ}}
+\newcommand{\IP}{\mathrm{IP}}
+\newcommand{\EQ}{\mathrm{EQ}}
+\newcommand{\BCH}{\mathrm{BCH}}
+\newcommand{\vt}[1]{\textup{[V:\,#1]}}
+\newcommand{\ShiftEq}{\mathrm{ShiftEq}}
+\newcommand{\AffineEq}{\mathrm{AffineEq}}
+\newcommand{\MobiusEq}{\mathrm{MobiusEq}}
+\newcommand{\MobiusAndEq}{\mathrm{MobiusAndEq}}
+\newcommand{\PermEq}{\mathrm{PermEq}}
+\newcommand{\PermFam}{\mathrm{PermFam}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\NPp}{\mathsf{P}}
+\newcommand{\sm}[1]{\bigl(\begin{smallmatrix}#1\end{smallmatrix}\bigr)}
+
+\title{Symplectic Spin Realizations, Three-Neighbor Obstructions,\\
+Minimal Non-$\ell_1$ Facets, and Masked Routing Circuits}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This monograph advances four interconnected investigations across characteristic-two
+abelian rank inequalities, binary wire admissibility of odd-prime square-root rank
+metrics, minimal non-$\ell_1$ facets on ternary projective configurations, and mask-robust
+complexity barriers for full-$B_2$ Boolean routing circuits. No unconditional superlinear
+full-$B_2$ circuit lower bound is claimed.\par
+
+\textbf{Part~I} breaks the $c_b=3$ barrier on $\PG(2,3)$, builds symplectic and Clifford
+spin realizations on the $81$-site subgroup $H_{81}\cong\F_3^4$, and proves the Ratio-2
+collapse of projective geometries. We show that all $39$ $\GL_3(\F_3)$-orbits of $30$-face
+full-incidence $\PG(2,3)$ designs collapse identically to zero sources via an explicit
+$\F_4^3$ pencil realization; a polarity obstruction ($4\nmid 26$) forces a trade-off, yielding
+the full-witness designs $\cD_{30}$ ($30$ faces, $48$ incidences) and $\cD_{38}$ ($38$
+faces, all $52$ incidences). A coordinate-free $23$-object characteristic-two linear-rank
+theorem ($\Ntw$) proves $37\kappa_1-93\kappa_2+56\kappa_3+237f\ge 0$, establishing
+$c_b=\frac{56}{19}<3$ (against $\F_{256}$ lower bounds $c_b\ge\frac{27}{16}$) and four
+new unconditional records: range-one $f=0\Rightarrow M_3\le\frac{149}{56}M_1$, range-two
+$\Lam_2\le\frac{119945}{40016}$ and $H_3/\Delta\le\frac{18721}{56}$, and range-three
+$\Lam_3\le\frac{14022837}{4675963}$, alongside $b=0$ killer ceilings and a Maschke
+$\F_2[\F_3^9]$ split ceiling of $\frac{13}{9}$. On $H_{81}=\{\operatorname{diag}(a,b,c)+dJ_3\}$,
+an explicit $40$-dimensional $\F_4$ alternating space $W$ with $3$-dimensional totally
+isotropic spaces $V_x$ gives range-two flags in $\F_2^{80}$ with $M_3=3M_1$, $f=b=0$,
+and $H_2=\frac14$ (complemented by an asymmetric $\F_2^{54}$ realization attaining
+$H_2=\frac{10}{27}$ and the sharp minimum top dimension $6$), a $2^{21}$-dimensional
+Clifford spin majority with $b=0$ and $M_3/M_1=\frac83$, and exact additive-dimension
+realizations of Gaussian sign and all-threshold Student-$\nu$ cube laws---contrasted with
+a non-Fano extension impossibility via a single rank-one matrix $Y=-vv^{\mathsf T}$ outside
+$H_{81}$. Finally, we prove a universal $\Z_{\ge 0}$-lift for all $1$-term $\F_2$-linear
+wire networks, the undirected routing collapse of the $18$-site Dougherty--Freiling--Zeger
+Fano network, the Ratio-2 Theorem placing all rank-spread-$\le 4$ tables and every
+$\PG(D,p)\cup\{O,W\}$ inside $\cC_{1,2}\subseteq\cK_{\mathrm{sub}}(\F_2)$ (while
+complementary middle levels of $\F_3^7$, $\F_9^5$, and $\F_4^5$ escape $\cC_{1,2}$), a
+$19$-path decomposition of the repaired Fano functional $F_*$, an exact $\Z$-lift of the
+$(1,4,4)\to 8$ polynomial tensor, and a universal zero-supply obstruction.
+
+\textbf{Part~II} studies binary wire reductions and $\mathrm{CAT}(0)$ metric geometry.
+For each fixed odd prime $p$, a homogeneous binary wire violation on any
+$\sqrt{\rk_{\F_p}}$ table exists if and only if for some $s\ge 2$ a single $1$-term binary
+network on $M_s(\F_p)$ (width $b$ on rank-$1$ pairs, width $a$ on rank-$s$ pairs) satisfies
+$bE_1<\sqrt{s}\,aE_s$, equivalently $\lim_{s\to\infty}\log_s L(s)<\frac12$; at $M_2(\F_3)$
+the first open integer window is $(a,b)=(9,19)$. We prove a universal three-neighbor
+$1$-term tensor obstruction valid over every field (sharp at two neighbors), excluding a
+$36$-site candidate whose neighborhood contains a genuinely non-CI harmonic box, together
+with complete-bipartite branch-count bounds $K\ge 2,3,4,5$ for $m\ge 3,15,23,31$ matrix
+sites. A $4$-cycle $\mathrm{CAT}(0)$ linearization lemma proves universal bounds for the
+$478$-, $473$-, and $468$-bit $K_{4,4}$ networks (sharp ratios $\frac{84}{85}$ on $S_{478}$
+and $1$ on $S_{473}$ with zero selector charge) and upgrades the $15{,}997$-for-$1{,}000$
+matching $M_{1024,1}$ from $K=1$ to $K\le 8$. We prove $T_6\in\ell_1$ while
+$T_7,T_8\notin\ell_1$, give an explicit bipartite parity certificate showing that the
+$64$-site group $G_{64}\le\SL_2(\F_2[z]/z^4)$ is not of negative type (with violation
+$>28.25397$, plus a $28$-site core and $G_{512}$), prove the sharp $\mathrm{CAT}(0)$
+three-label ball bound $R^2\le\frac{2+\sqrt2}{3}E$, and establish exact product variance
+tensorization $B(\bigotimes_i P_i)=\max_i B(P_i)$ for half-lazy reversible factors.
+
+\textbf{Part~III} identifies exact minimal non-$\ell_1$ facets on the $26$ ternary
+projections $P_{26}$. The demand-minus-supply vector $D'-S_0$ is an exact facet of
+$\CUT_{26}$ separating $\sqrt{r}$ (margin $-3648-924\sqrt2+2868\sqrt3>0$), whereas every
+proper subset of size at most $25$ lies inside $\CUT$ via exact $\Q(\sqrt2,\sqrt3)$
+positive orbit-averaged decompositions. We dissect the $+9$ and $+12.79$ duality gap
+through $18$ exact rational dual certificates (forcing $75$ of $153$ supply edges strictly
+positive), the integer strict-cover minimum $S''=\theta^++\mathbf{1}_6$ at $3+3\sqrt2$
+above $\theta^+$ with zero tight cuts across all $2^{25}-1$ cuts, and an exact $55$-point
+integer $\mathrm{CAT}(0)$ extension $D_{55}$ satisfying all $306$ Pl\"ucker rectangle
+inequalities. In contrast, $K_{2,p+1}\subset M_2(\F_p)$ ($p\equiv 3\pmod 4$, $p\ge 7$)
+exits $\CUT$ already at $9$ sites ($K_{2,7}\subset M_2(\F_7)$, $30\sqrt2>42$) yet lies
+inside $\sqrt{\cS_{\F_2}^{\mathrm{lin}}}$ for all $n\ge 1$. We also record a
+super-diameter $W_3$ bound and base-$3$ sublinear growth for range-$1$ partition ranks on
+$M_n(\F_3)$ alongside three obstructions blocking its lift to squared distances.
+
+\textbf{Part~IV} resolves mask-based barriers for full-$B_2$ routing circuits. Linear-
+and universal nonlinear-$r$-bit-mask quotiented unpaired-sparsity theorems defeat global
+parity, dense circulants, extended Hamming, majority, bent, and inner-product masks,
+yielding exponent $q=\frac12+\epsilon$ for every $r=(\log N)^{1/2-\epsilon}$-bit mask.
+Over $\AGL_1(\F_{2^d})$, the centralizer is $\{I,I+J\}$, an extended-$\BCH$
+affine-equivariant front-end achieves size $O(N\sqrt{\log N})$ with kernel distance
+$\ge 2\lceil\sqrt{d}\rceil+2$, and a randomized polynomial-fingerprint circuit computes
+$\ShiftEq_D$ in linear size $(9+o(1))N$ at one-sided error $<2/D$ (and
+$O(N\sqrt{\log N})$ at error $<2\cdot 2^{-(\log D)^{3/2}}$). A Gray-code
+$3$-wise-independent GMW-masked sort-and-scan compiler achieves size $O(N\log N)$ (explicit
+$O(N\log^2 N)$ with Batcher) with $\Phi_{\mathrm{wire}},\Phi_{\mathrm{tree}}=kd+O(d^2)$
+and exact zero mutual information on every wire and gate-incident triple in its masked
+core; we also prove an exact $\F_{2^m}$-betweenness theorem and exact width-$w$ parity
+versus existential equality counts. Finally, an elementary five-line proof shows that
+$K[\mathbb{P}^1(\F_{2^d})]=\langle\mathbf{1}\rangle\oplus\mathbf{1}^\perp$ has strictly
+four $\PGL_2(\F_{2^d})$-invariant subspaces over every characteristic-two field $K$ and
+trivial $\GL_{D+1}(\F_2)$ centralizer $\{I\}$; we classify all degree-$\le 2$ equivariant
+nonlinear masks, build a non-equivariant Bruhat--$\BCH$ $O(N\sqrt{\log N})$ re-masking
+front-end with extended binary Goppa rational-function covariance, eliminate exact
+identity detours at strict minima while exhibiting coupled dirty detours, and show that
+high-entropy nonlinear self-masks survive $\PGL_2(\F_{2^d})$ routing both in a sparse
+$(1+O(1/\log N))$-size Bruhat router and via the three-translation decomposition
+$U_{\alpha+s}JU_{1/s}JU_{s+\gamma}J^{1-\delta}$ with $<30D$ extra gates. All finite
+computations are verified by a standalone, zero-float Python script \texttt{verify.py}.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+This monograph continues the investigation developed in Naik~(2026), Papers~15--25,
+connecting four domains: characteristic-two linear rank inequalities on $M_3(\F_3)$ and its
+$81$-element subgroup $H_{81}\cong\F_3^4$; binary tensor-wire admissibility of odd-prime
+square-root matrix rank tables $R_{ij}=\sqrt{\rk_{\F_p}(A_i-A_j)}$; minimal non-$\ell_1$
+facets on the $26$ ternary projections $P_{26}$; and mask-robust complexity barriers for
+unrestricted fan-in-$2$ Boolean (full-$B_2$) routing circuits.
+
+Throughout, $\log$ denotes $\log_2$ unless another base is specified. All finite-field
+constructions, design enumerations, rational dual and primal certificates, metric checks,
+and circuit audits are independently reproduced by the standalone zero-float script
+\texttt{verify.py} (Section~\ref{sec:verify}); tags such as \vt{I.2} point to its sections.
+No unconditional superlinear full-$B_2$ circuit lower bound is claimed anywhere in this
+monograph. Table~\ref{tab:overview} summarizes our main results.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Headline statement & Status\\
+\midrule
+Thms.~\ref{thm:30collapse}--\ref{thm:polarity} & All $39$ $30$-face $\PG(2,3)$ orbits collapse; $\cD_{30}$ ($48$ inc.), $\cD_{38}$ ($52$ inc.) & uncond.\\
+Thm.~\ref{thm:n23} & $\Ntw$: $37\kappa_1-93\kappa_2+56\kappa_3+237f\ge 0$, $c_b=\frac{56}{19}<3$ ($c_b\ge\frac{27}{16}$) & uncond.\\
+Thm.~\ref{thm:records} & Records: $\frac{149}{56}$ ($m=1,f=0$), $\frac{119945}{40016}$, $\frac{18721}{56}$, $\frac{14022837}{4675963}$ & uncond.\\
+Prop.~\ref{prop:cf-killers}, Thm.~\ref{thm:maschke} & $c_f\ge\frac{15}{2},\frac{67}{8},\frac{51}{8}$; Maschke split ceiling $\frac{13}{9}$ and core collapse & uncond.\\
+Thms.~\ref{thm:h81-spin}--\ref{thm:nonfano} & $H_{81}$ $\F_2^{80}$ ($\frac14$), $\F_2^{54}$ ($\frac{10}{27}$), spin $\frac83$, Gaussian/Student; $Y=-vv^{\mathsf T}$ obs. & uncond.\\
+Thms.~\ref{thm:zlift}--\ref{thm:zlift-plucker} & $\Z_{\ge 0}$-lift; Ratio-2 $\PG(D,p)\cup\{O,W\}\in\cC_{1,2}\subsetneq\cK_{\mathrm{sub}}(\F_2)$; $F_*$ $19$-path & uncond.\\
+\midrule
+Thm.~\ref{thm:ms-iff} & Odd-prime witness $\iff$ $1$-term $M_s(\F_p)$ net with $bE_1<\sqrt{s}\,aE_s$ & uncond.\\
+Thms.~\ref{thm:3nbr}--\ref{thm:bipartite} & $3$-neighbor $K=1$ obstruction (every field); $K_{m,m-1}$ bounds $K\ge 2,3,4,5$ & uncond.\\
+Lem.~\ref{lem:4cycle}, Thm.~\ref{thm:s478-cat0} & Universal $\mathrm{CAT}(0)$ ratios $\frac{84}{85}$ ($S_{478}$), $1$ ($S_{473}$), $+2\MST$ ($S_{468}$) & uncond.\\
+Prop.~\ref{prop:m1024} & $M_{1024,1}$ bracket $[15997.174169,15997.287577]$ upgrades $K=1$ to $K\le 8$ & uncond.\\
+Thms.~\ref{thm:g64}--\ref{thm:tensorization} & $T_6\in\ell_1$, $G_{64}\notin\NEG$; $R^2\le\frac{2+\sqrt2}{3}E$; $B(\bigotimes_i P_i)=\max_i B(P_i)$ & uncond.\\
+\midrule
+Thm.~\ref{thm:p26-facet} & $D'-S_0$ exact facet on $P_{26}$; every subset of size $\le 25$ in $\CUT$ & uncond.\\
+Thm.~\ref{thm:p26-gap} & $18$ exact duals ($75$ edges $>0$), $S''$ at $3+3\sqrt2$, $D_{55}$ $\mathrm{CAT}(0)$, $306$ Pl\"ucker & uncond.\\
+Thm.~\ref{thm:k27}, Prop.~\ref{prop:w3-mn} & $K_{2,7}\subset M_2(\F_7)$ outside $\CUT_9$ but in $\sqrt{\cS_{\F_2}^{\mathrm{lin}}}$; $W_3>\sqrt2$, $L_n\le\frac{65}{31}n^{0.9449}L_1$ & uncond.\\
+\midrule
+Thms.~\ref{thm:mask-lin}--\ref{thm:shifteq-rand} & Mask-quotiented sparsity; $\BCH$ $O(N\sqrt{\log N})$; $(9+o(1))N$ $\ShiftEq_D$ hash & uncond.\\
+Thms.~\ref{thm:3wi}--\ref{thm:exist-eq} & $O(N\log N)$ $3$-WI GMW compiler; $\F_{2^m}$-betweenness; exact $\EQ$ counts & uncond.\\
+Thms.~\ref{thm:pgl2}--\ref{thm:3trans} & $4$ $\PGL_2$-submodules; Bruhat--$\BCH$; Goppa; sparse self-mask; $3$-trans. & uncond.\\
+\bottomrule
+\end{tabular}
+\caption{Overview of main results. ``Uncond.'' means proved unconditionally here (finite checks reproduced by \texttt{verify.py}).}
+\label{tab:overview}
+\end{table}
+
+\subsection{Background conventions}
+
+In an $\F_2$-linear abelian category $\cA$ with finite nonnegative additive dimension
+$|\cdot|$ (satisfying the modular law $|A+B|+|A\cap B|=|A|+|B|$), Freyd--Mitchell
+embedding~\cite{Freyd,Mitchell} transfers characteristic-two subspace identities from
+$\mathrm{Vec}_{\F_2}$ to finite diagrams in $\cA$. Opposite-category duality maps
+$A\subseteq V$ to $A^\perp\subseteq V^*$, swapping sums with intersections and sending
+$|A|\mapsto|V|-|A|$. A decreasing flag $F$ of range $m$ on $V$ is a chain
+$V=F_0\supseteq F_1\supseteq\cdots\supseteq F_m\supseteq F_{m+1}=0$ (extended by $F_i=V$
+for $i\le 0$ and $F_i=0$ for $i>m$). For two flags $F,G$, the joint mass is
+$h_{F,G}(i,j)=|F_i\cap G_j|-|F_{i+1}\cap G_j|-|F_i\cap G_{j+1}|+|F_{i+1}\cap G_{j+1}|\ge 0$,
+the pairing is $[F,G]=\sum_{i,j\ge 1}|F_i\cap G_j|$, the sum flag is
+$(F+G)_h=\sum_{i+j=h}F_i\cap G_j$, and the squared distance is
+$d^2(F,G)=[F,F]+[G,G]-2[F,G]=\sum_{i,j}(i-j)^2 h_{F,G}(i,j)$. Given a translation-invariant
+flag placement on $M_3(\F_3)$, we write $M_j$ for the mean squared distance and $H_j$ for
+the unequal mass on rank-$j$ differences, and define the face and body defects
+\[
+ f = 2M_1 - M_2, \qquad b = M_1 + M_2 - M_3, \qquad \Delta = 3M_1 - M_3 = f + b,
+\]
+with additive rigidity constants $\Lam_m=\sup M_3/M_1$ over nonconstant range-$m$ placements.
+Kernel-star parameters satisfy $\kappa_r = \tau - \frac14(H_r^{[1]}+H_r^{[m]})$ at top/bottom
+cuts $1$ and $m$ (Naik, 2026, Papers~22 and~25).
+
+For binary wire networks on a finite site set $V$ with unordered demand widths $D$ and
+branch supply widths $S_1,\dots,S_K$ ($K\ge 1$), each branch $j$ contracts arbitrary local
+tensors over $\F_2$ through bit-equality wires $\omega_{uv}$ of width $S_{j,uv}$ so that
+the sum of the $K$ contracted tensors equals the equality tensor $\omega^D$ on all external
+assignments. A nonnegative symmetric zero-diagonal price table $d$ is \emph{ordinarily
+admissible} ($d\in\cA$) if
+\begin{equation}\label{eq:ord-adm}
+ d\cdot D \;\le\; \log\sum_{j=1}^K 2^{d\cdot S_j}
+\end{equation}
+for every exact network, and \emph{homogeneously admissible} ($d\in\cH_{\F_2}$) if for
+every exact network and every spanning tree $T$ of the active sites,
+\begin{equation}\label{eq:hom-adm}
+ d\cdot D \;\le\; \max_{1\le j\le K} d\cdot S_j + (d\cdot T)\log K.
+\end{equation}
+We write $\cH_{\F_2}^{\mathrm{env}}\supseteq\cH_{\F_2}$ for the larger convex cone of
+\emph{common-envelope} homogeneously admissible tables, which impose \eqref{eq:hom-adm}
+whenever all branches share a coordinatewise envelope $S_1,\dots,S_K\le S$ (in particular
+for all single-term $K=1$ networks). Here $d\cdot S=\sum_{\{u,v\}} d_{uv} S_{uv}$. Every $d\in\cH_{\F_2}$ satisfies the
+triangle inequality and the $\mathrm{CAT}(0)$ quadrilateral (CN) inequality
+\begin{equation}\label{eq:cn}
+ d(p,q)^2 + d(r,s)^2 \;\le\; d(p,r)^2 + d(r,q)^2 + d(q,s)^2 + d(s,p)^2
+\end{equation}
+upon metric completion~\cite{BH} (Naik, 2026, Papers~19 and~24). We write $\CUT_v$ for
+the cone generated by cut metrics $\delta_S(u,v)=\mathbf{1}[|S\cap\{u,v\}|=1]$, $\NEG_v$
+for the cone of negative-type distances ($\sum_{u,v} b_u b_v d_{uv}\le 0$ whenever
+$\sum_u b_u=0$), and $\cK_{\mathrm{sub}}(\F_2)=\cS_{\F_2}^{\mathrm{lin}}$ for the closed
+cone generated by equal-dimension binary subspace distances
+$\delta_{ij}=\dim U_i+\dim U_j-2\dim(U_i\cap U_j)$ ($U_i\le\F_2^h$).
+
+We recall the $26$ ternary projections $P_{26}$ in $\F_3^3$: the $12$ normalized points
+$(0,1,z)$ (indices $0,1,2$, \emph{near}) and $(1,y,z)$ (indices $3,\dots,11$, \emph{far}),
+their $12$ planes with reversed normals (indices $12,13,14$ near; $15,\dots,23$ far), and
+the two poles $O=0$ ($24$) and $I=\F_3^3$ ($25$). Their squared subspace distance is
+$r(U,V)=\dim U+\dim V-2\dim(U\cap V)\in\{0,1,2,3\}$ (equivalently
+$\rk_{\F_3}(A_U-A_V)$ for projections $A_U$), and $R=\sqrt{r}$. The order-$216$ group
+$G_{216}$ generated by the order-$108$ subgroup $H$ fixing $O,I$ and the polarity
+$U\mapsto U^\perp$ acts with $3$ vertex orbits (poles, $6$ near, $18$ far) and $14$ pair
+orbits, split into $8$ supply orbits $\Gamma$ ($153$ pairs) and $6$ demand orbits $D'$
+($172$ pairs, $3102$ bits).
+
+%======================================================================
+% PART I
+%======================================================================
+\part{Breaking \texorpdfstring{$c_b<3$}{c\_b < 3} on \texorpdfstring{$\PG(2,3)$}{PG(2,3)}, Symplectic Spin Realizations on \texorpdfstring{$H_{81}$}{H81}, and Ratio-2 Projective Collapse}
+
+\section{Universal \texorpdfstring{$30$}{30}-Face Collapse, Polarity Designs, and Theorem~\texorpdfstring{$\Ntw$}{N23}}\label{sec:n23}
+
+\subsection{Collapse of all \texorpdfstring{$30$}{30}-face full-incidence designs and polarity designs}
+
+In Naik~(2026), Paper~25, Proposition~4.1 classified all $39$ maximal $9$-point two-pair
+sets of $\PG(2,3)$ as affine planes $\AG(2,3)$ and exhibited an explicit $30$-face design
+certifying all $52$ incidences. We first show that every such $30$-face design fails to
+produce any nontrivial characteristic-two inequality.
+
+\begin{theorem}[Universal $30$-face collapse \vt{I.1}]\label{thm:30collapse}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Across all $39$ maximal $9$-point two-pair sets of $\PG(2,3)$, sweeping all
+$40+130=170$ subspaces of dimension $3$ and $2$ in the $4$-dimensional solution space
+yields exactly $39$ $\GL_3(\F_3)$-orbits of $30$-face full-$52$-incidence designs
+($9$ affine points with $2$ disjoint exact-pair faces each, and $4$ points on $\ell_\infty$
+with $1$ exact pair and $2$ single faces each).
+\item In all $39$ orbits, the $12$ affine line vectors $u_l$ ($l\ne\ell_\infty$) lie in a
+single $2$-plane of $\F_3^3$, and the $3$ lines of each parallel class have collinear
+vectors $u_l$. Consequently, even taking all matrices appearing in every point's defining
+faces, every $30$-face design witnesses strictly
+\[
+ 66/78\ \text{rank-}2\ \exc\text{ pairs},\qquad
+ 45/117\ \text{rank-}3\ J(p,l)\text{ pairs},\qquad
+ 42/78\ \text{rank-}3\ J(p,q)\text{ pairs},
+\]
+with zero witnesses on all $12$ parallel affine line pairs, all $72$ affine non-incident
+$(p,l)$ pairs, and all $36$ affine--affine $(p,q)$ pairs.
+\item \emph{(Pencil-Collapse realization.)} Over $\F_4^3\cong\F_2^6$ ($k=2$), set
+$\ell_\infty=\{z=0\}$, place the $4$ infinity points at $(1,0,0),(0,1,0),(1,1,0),(1,\omega,0)$
+($\omega^2+\omega+1=0$), set all $9$ affine points to $O_{\mathrm{aff}}=\langle(0,0,1)\rangle$,
+and set each affine line through an infinity point $p_i$ to $\langle O_{\mathrm{aff}},p_i\rangle$.
+This satisfies all $52$ incidences with $\dfc_p=\sur_p=0$ for all $13$ points and sets all
+$66$ witnessed $\exc$, all $45$ witnessed $J(p,l)$, and all $42$ witnessed $J(p,q)$ sources
+to $0$. Hence every linear inequality valid on any $30$-face design's source model has
+$E\le 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(a) and~(b) are verified exhaustively in \vt{I.1}: backtracking reproduces the $39$
+maximal two-pair sets, exact $\F_3$-elimination enumerates the $40$ three-dimensional and
+$130$ two-dimensional subspaces of the $4$-dimensional parameter space for each, and every
+valid $30$-face assignment satisfies $\rk_{\mathrm{aff}}=2$, collinear parallel classes, and
+witness counts $(66,45,42)$. In~(c), distinct lines through $\ell_\infty$ have distinct
+points $p_i\in\mathbb{P}^1(\F_4)$ so non-parallel line pairs span $\F_4^3$; every infinity
+point misses every affine line not through it and spans $\F_4^3$ with it; and every pair
+involving an infinity point spans a $2$-plane. All ranks are checked directly over $\F_4$
+in \vt{I.1}.
+\end{proof}
+
+To retain all $78/78$ rank-$2$ line-pair differences, one uses the polarity correlation
+$y_l = c_l n_l n_l^{\mathsf T}$ ($c_l\in\F_3^\times=\{1,2\}$). At a point $p$, a single
+rank-$2$ matrix $y_p$ with $\ker y_p=p$ certifies all $4$ lines through $p$ if and only if
+$c_l=n_l^{\mathsf T}B_p n_l$ for an anisotropic quadratic form on $p^\perp\cong\F_3^2$,
+which takes values $\{1,1,2,2\}$ on the $4$ lines through $p$. Summing over all $13$ points
+would force $4\cdot\#\{l:c_l=1\}=13\cdot 2=26$, impossible since $4\nmid 26$.
+
+\begin{theorem}[Polarity obstruction and full-witness designs \vt{I.1}]\label{thm:polarity}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Across all $2^{13}=8192$ sign patterns $c\in\{1,2\}^{13}$, none certifies all $52$
+incidences via one matrix per point; the maximum is $48$.
+\item \emph{(Design $\cD_{30}$: $30$ faces, $48$ incidences.)} Set $c(\ell_\infty)=2$ for
+$\ell_\infty=(0,0,1)$, $c(l)=1$ on the $6$ affine lines through $(0,1,0)$ and $(1,0,0)$,
+and $c(l)=2$ on the $6$ affine lines through $(1,1,0)$ and $(1,2,0)$. Omitting only the $4$
+incidences of $\ell_\infty$ produces a single-matrix-per-point design of $30$ faces
+($2$ disjoint exact-pair faces at each of the $9$ affine points; $3$ single faces at each
+of the $4$ infinity points) certifying $48$ incidences and witnessing all $78/78$ rank-$2$
+line pairs, all $117/117$ direct rank-$3$ non-incident $(p,l)$ pairs
+($\rk(y_p-y_l)=3$), and all $78/78$ rank-$3$ point pairs.
+\item \emph{(Design $\cD_{38}$: $38$ faces, all $52$ incidences.)} Retaining the same sign
+pattern $c$ and certifying two $3$-line clusters $\{l_1,l_2,l_3\}$ and $\{l_1,l_2,l_4\}$
+at each infinity point via two matrices $y_p^{(1)},y_p^{(2)}$ places both subobjects
+inside the shared $\kappa_2$-container $K_{y_{l_1}}\cap K_{y_{l_2}}$ (dimension
+$\le\kappa_2$ since $\rk(y_{l_1}-y_{l_2})=2$). Intersecting them certifies all $4$ lines at
+zero $b$-cost, giving $38$ faces (profile $(2^9,4^2,6^2)$)---the minimum over all $2^{13}$
+polarity patterns---while witnessing all $52/52$ incidences and all $78/117/78$ separations.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Breaking \texorpdfstring{$c_b<3$}{c\_b < 3} on \texorpdfstring{$\PG(2,3)$}{PG(2,3)}: Theorem~\texorpdfstring{$\Ntw$}{N23}}
+
+Before proving the upper bound $c_b=\frac{56}{19}<3$, we record the complementary lower
+bound from exact characteristic-two syzygy configurations and the normal-form collapse at
+$\omega=\frac13$. On any exact $52$-incidence $\PG(2,3)$ configuration ($|p|=k$, $|l|=2k$,
+$|l\cap l'|=k$, $|V|\le 3k$), every quadrangle forces $p\cap q=O:=\bigcap_x x$ (of
+dimension $\omega k$; write $d=(1-\omega)k$). In $\bar V=V/O$ (dimension $N=2k+d$), each
+line needs $s=3d-k$ syzygies among its four $d$-dimensional points, so the generic syzygy
+space has dimension $13d-13(3d-k)=13k-26d\ge 2k+d\iff \omega\ge\frac{16}{27}$.
+
+\begin{proposition}[$\F_{256}$ lower bound and $\omega=\frac13$ collapse \vt{I.2}]\label{prop:f256-killers}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Over $\F_{256}=\F_2[X]/(X^8+X^4+X^3+X^2+1)$, explicit exact $52$-incidence
+$\PG(2,3)$ configurations exist at $(k,d,N)=(3,1,7)$ ($\omega=\frac23$), $(5,2,12)$
+($\omega=\frac35$), and $(27,11,65)$ ($\omega=\frac{16}{27}$), each with
+$\dfc=\sur=\exc=0$ and all $195$ $J$-sources equal to $\omega$. Hence every valid
+$26$-object inequality satisfies $c_b\ge\frac{27}{16}$.
+\item In the universal normal form at $\omega=\frac13,\varepsilon=0$ (scaled to
+$|p/O|=2m$, $|l/O|=5m$, $|V/O|=8m$) with quadrangle $\{A,B,C,D\}$ and invertible parameters
+$(\alpha,\beta,\gamma)\in\GL_m(\F_2)^3$, the five line-diagonal intersections
+$p_w=W\cap(d+e)$, $p_v=V\cap(d+f)$, $p_z=Z\cap(e+f)$, $p_y=Y\cap(d+f)$, $p_u=U\cap(e+f)$
+always collapse in characteristic~two to dimension $\le 4m$ (never $5m$), forcing
+$\dim(\bar L_A\cap\bar L_D)-\dim(\bar L_A\cap\bar L_D\cap\bar W)\ge \frac12 m$.
+(Exhaustively checked across all $3374$ valid triples in $(\F_{16}^\times)^3$ and all
+$194$ valid non-commutative triples in $\GL_2(\F_2)^3$.)
+\end{enumerate}
+\end{proposition}
+
+The obstruction uses only $23$ of the $26$ objects of $\PG(2,3)$: the $12$ points
+$\cP_{12}=\{A,\allowbreak B,\allowbreak C,\allowbreak D,\allowbreak d,\allowbreak e,\allowbreak f,\allowbreak u_4,\allowbreak v_4,\allowbreak w_4,\allowbreak y_4,\allowbreak z_4\}$
+and the $11$ lines
+$\cL_{11}=\{U,\allowbreak V,\allowbreak W,\allowbreak X,\allowbreak Y,\allowbreak Z,\allowbreak L_A,\allowbreak L_D,\allowbreak T_{de},\allowbreak T_{df},\allowbreak T_{ef}\}$
+(omitting $L_B,L_C,x_4$), listed in Table~\ref{tab:lines23}. Every one of its $44$
+incidences is certified in $\cD_{30}$ by mapping $\ell_\infty$ to
+$L_B=\{B,v_4,x_4,z_4\}$.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+$U=\{A,B,d,u_4\}$ & $V=\{A,C,e,v_4\}$ & $W=\{B,C,f,w_4\}$ & $X=\{A,D,f\}$\\
+$Y=\{B,D,e,y_4\}$ & $Z=\{C,D,d,z_4\}$ & $L_A=\{A,w_4,y_4,z_4\}$ & $L_D=\{D,u_4,v_4,w_4\}$\\
+$T_{de}=\{d,e,w_4\}$ & $T_{df}=\{d,f,v_4,y_4\}$ & $T_{ef}=\{e,f,u_4,z_4\}$ & ($L_B\mapsto\ell_\infty$)\\
+\bottomrule
+\end{tabular}
+\caption{The $11$ lines and $44$ incidences of the $23$-object subconfiguration in Theorem~\ref{thm:n23}.}
+\label{tab:lines23}
+\end{table}
+
+\begin{theorem}[$23$-object characteristic-two linear-rank theorem $\Ntw$ \vt{I.2}]\label{thm:n23}
+Let $V$ be any object in an $\F_2$-linear abelian category with additive dimension $|\cdot|$,
+and let $(p)_{p\in\cP_{12}}$, $(l)_{l\in\cL_{11}}$ be subobjects satisfying all $44$
+incidences $p\subseteq l$ of Table~\ref{tab:lines23}. Write
+$\mathrm{ce}(l_1,l_2,p):=|l_1\cap l_2|-|p|$, $O:=A\cap B\cap C\cap D\cap d\cap e\cap f$,
+$\bar X:=(X+O)/O$ in $\bar V:=V/O$, and $\bar J(x,y):=|\bar x\cap\bar y|$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item With exact point weights ($\sum_p w_p=220$)
+\[
+ (w_f,w_d,w_e,w_B,w_C,w_A,w_D,w_{w_4},w_{u_4},w_{v_4},w_{z_4},w_{y_4})
+ = (34,32,32,27,27,24,24,6,5,4,3,2)
+\]
+and $\delta_p:=\kappa_2-|p|$,
+\begin{equation}\label{eq:n23-raw}
+ 37\kappa_1 - 93\kappa_2 + 56\kappa_3 + \sum_{p\in\cP_{12}} w_p \delta_p \;\ge\; 0.
+\end{equation}
+\item Transferring \eqref{eq:n23-raw} through $\cD_{30}$ with $L_B\mapsto\ell_\infty$
+(weight $w(L_B)=27+4+3=34$ on $3$-face points and $186$ on $2$-face points, so
+$\sum_p w_p\cdot\mathrm{faces}(p)=474=2\cdot 237$) yields, for every homogenized placement
+on $M_3(\F_3)$,
+\begin{equation}\label{eq:n23-cb}
+ 37\kappa_1 - 93\kappa_2 + 56\kappa_3 + 237 f \;\ge\; 0
+ \qquad\Longrightarrow\qquad
+ c_b \;=\; \frac{56}{19} \;=\; 3-\frac{1}{19} \;<\; 3,
+\end{equation}
+and hence for every range-$m$ placement ($m\ge 1$) and every regrading $c$ with support $S$,
+\begin{equation}\label{eq:n23-top}
+ 948\,f^\varphi \;\ge\; Q_{\mathrm{new}}^{[\min S]} + Q_{\mathrm{new}}^{[\max S]},
+ \qquad Q_{\mathrm{new}}^{[t]} := 37 H_1^{[t]} - 93 H_2^{[t]} + 56 H_3^{[t]}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Freyd--Mitchell embedding we chase diagrams in a finite-dimensional $\F_2$-vector space
+$V$. First note $O\subseteq l$ for all $l\in\cL_{11}$ since every line contains at least one
+point among $\{A,B,C,D,d,e,f\}$. Define the external direct sum
+$S:=\bar A\oplus\bar B\oplus\bar C\oplus\bar D$ with addition map $\Sigma_4\colon S\to\bar V$,
+and the six lifted half-diagonals
+$\widehat D_U=\{(a,b,0,0):a+b\in\bar d\}$, $\widehat D_Z=\{(0,0,c,d'):c+d'\in\bar d\}$,
+$\widehat E_V=\{(a,0,c,0):a+c\in\bar e\}$, $\widehat E_Y=\{(0,b,0,d'):b+d'\in\bar e\}$,
+$\widehat F_{X,\mathrm{raw}}=\{(a,0,0,d'):a+d'\in\bar f\}$, and
+$\widehat F_W=\{(0,b,c,0):b+c\in\bar f\}$.
+By rank-nullity, $|\widehat D_U|\ge|\bar A|+|\bar B|+|\bar d|-|\bar U|$ and similarly for
+all six. Since $(\bar A\cap\bar f)\oplus 0\oplus 0\oplus 0$ is disjoint from
+$\{(a,0,0,a):a\in\bar A\cap\bar D\}\subseteq\widehat F_{X,\mathrm{raw}}$, choose a
+complement $\widehat F_X\subseteq\widehat F_{X,\mathrm{raw}}$ of the former containing the
+latter. Then $|\widehat F_X|=|\widehat F_{X,\mathrm{raw}}|-\bar J(A,f)$ and
+$\widehat F_X\cap(\bar A\oplus 0\oplus 0\oplus 0)=0$.
+
+For any $a\in A_d\cap A_e:=(\bar A\cap(\bar B+\bar d))\cap(\bar A\cap(\bar C+\bar e))$,
+write $a=b+d_1=c+e_1$; then $w:=b+c=d_1+e_1\in\bar W\cap\bar T_{de}$ and
+$x:=a+w=c+d_1=b+e_1\in\bar Z\cap\bar Y$, yielding
+\[
+ |A_d\cap A_e|\le b_{A_d,A_e}
+ :=\bar J(D,L_A)+\bar J(A,W)+\mathrm{ce}(W,T_{de},w_4)+\mathrm{ce}(Y,Z,D),
+\]
+and symmetrically $b_{A_e,A_f},b_{D_e,D_f},b_{D_d,D_f}$. Putting
+$b_{BC,AD}:=\bar J(f,T_{de})+\mathrm{ce}(W,X,f)+\mathrm{ce}(U,Z,d)+\mathrm{ce}(V,Y,e)$,
+we have $|\bar B+\bar C\cap(\bar A+\bar D)|-|\bar f|\le b_{BC,AD}$, whence
+$|\widehat F_X|\le |\bar f|-|\widehat F_W|+\bar J(A,D)+\bar J(B,C)+b_{BC,AD}-\bar J(A,f)$.
+Projecting $\widehat Q:=(\widehat D_U+\widehat E_V+\widehat F_X)\cap(0\oplus\bar B\oplus\bar C\oplus\bar D)$
+to $\bar A$ yields $|\widehat Q|\le|\widehat F_X|+\bar J(B,d)+\bar J(C,e)+b_{A_d,A_e}=:b_{\widehat Q}$.
+
+Now define $\cM_C$ as the subspace of $9$-tuples
+$(\xi_1,\xi_2,\xi_3,\xi_4,\eta_2,\zeta_1,\zeta_4,\omega_1,\omega_3)\in
+\widehat D_U\oplus\widehat D_Z\oplus\widehat F_W\oplus\widehat F_X\oplus\widehat E_Y\oplus
+\widehat E_V\oplus\widehat F_X\oplus\widehat D_U\oplus\widehat E_V$
+satisfying the four linear equations
+$b(\xi_1+\xi_3+\eta_2)=0$, $d(\xi_2+\xi_4+\eta_2)=0$,
+$a(\zeta_1+\zeta_4+\xi_1)=0$, $a(\omega_1+\omega_3+\xi_4)=0$,
+where $a,b,c,d$ denote coordinate projections onto $\bar A,\bar B,\bar C,\bar D$.
+Then $|\cM_C|\ge 2|\widehat D_U|+|\widehat D_Z|+|\widehat F_W|+2|\widehat F_X|+|\widehat E_Y|+2|\widehat E_V|-|\bar B|-|\bar D|-2|\bar A|$.
+Set $\hat v=\xi_1+\xi_2+\xi_3+\xi_4$, $\hat z=\zeta_1+\eta_2+\xi_3+\zeta_4$, and
+$\hat w=\omega_1+\xi_2+\omega_3+\eta_2$, so $\Sigma_4(\hat v)\in\bar V\cap\bar T_{df}$,
+$\Sigma_4(\hat z)\in\bar Z\cap\bar T_{ef}$, and $\Sigma_4(\hat w)\in\bar W\cap\bar T_{de}$.
+In characteristic~two, $\xi_2,\xi_3,\eta_2$ cancel identically in
+\[
+ \Psi_C := \hat v + \hat z + \hat w
+ = (\xi_1+\omega_1) + (\zeta_1+\omega_3) + (\xi_4+\zeta_4)
+ \in \widehat D_U + \widehat E_V + \widehat F_X,
+\]
+and adding the two $\bar A$-equations forces $a(\Psi_C)=0$, so $\Psi_C\colon\cM_C\to\widehat Q$.
+Symmetrically (swapping $B\leftrightarrow C$, $d\leftrightarrow e$) define $\cM_B$ and
+$\Psi_B\colon\cM_B\to\widehat Q$ with $\hat u$ satisfying $\Sigma_4(\hat u)\in\bar U\cap\bar T_{ef}$.
+
+Let $\cK:=\ker(\Psi_C+\Psi_B\colon\cM_C\oplus\cM_B\to\widehat Q)$,
+$\sigma(\mathbf x,\mathbf y):=\Sigma_4(\hat v(\mathbf x)+\hat u(\mathbf y))$,
+$\cW_{\mathrm{bad}}:=\{z\in\cK:\sigma(z)\in\bar W\}$,
+$\widehat W:=(0\oplus\bar B\oplus\bar C\oplus 0)+\widehat F_X$, and
+$\cW_{\mathrm{bad}}':=\{z\in\cK:\hat v(\mathbf x)+\hat u(\mathbf y)\in\widehat W\}$.
+Because $\widehat F_X$ contains $\{(a,0,0,a):a\in\bar A\cap\bar D\}$, we have
+$|\ker\Sigma_4/(\ker\Sigma_4\cap\widehat W)|\le b_{BC,AD}$, so
+$|\cW_{\mathrm{bad}}|-|\cW_{\mathrm{bad}}'|\le(|\bar W|-|\Sigma_4(\widehat W)|)+b_{BC,AD}$.
+Moreover, $|\cK|=|\ker\Psi_C|+|\ker\Psi_B|+|\im\Psi_C\cap\im\Psi_B|$ and
+$\Psi_C(\cW_{\mathrm{bad}}')\subseteq\im\Psi_C\cap\im\Psi_B$, so bounding
+$|\ker\Psi_C|\le b_{\ker_x}$, $|\ker\Psi_B|\le b_{\ker_y}$, and
+$|\ker(\Psi_C|_{\cW_{\mathrm{bad}}'})|\le b_\psi$ (with the exact sums verified in \vt{I.2})
+gives
+\[
+ 2\bigl(|\cK|-|\cW_{\mathrm{bad}}|\bigr)
+ \ge (|\cM_C|+|\cM_B|-b_{\widehat Q})-(b_{\ker_x}+b_{\ker_y}+b_\psi)-2(b_{W,\mathrm{codim}}+b_{BC,AD}).
+\]
+On the other side, $\sigma(z)\in\bar L_A\cap\bar L_D$ modulo the six line-pair cap errors
+on $(L_A,L_D,w_4)$, $(V,T_{df},v_4)$, $(U,T_{ef},u_4)$, $(Z,T_{ef},z_4)$, $(Y,T_{df},y_4)$,
+and $(W,T_{de},w_4)$, so $|\cK|-|\cW_{\mathrm{bad}}|$ is at most the sum of those six cap
+errors. Collecting terms in $V$ yields
+\[
+ 23\kappa_1 - 58\kappa_2 + 49\kappa_3 - 14|O| + \sum_{p\in\cP_{12}} w_p^{(0)}\delta_p \;\ge\; 0.
+\]
+Finally, the single-star $\NN$ inequality (Naik, 2026, Paper~22) combined with the two
+$5$-term chains $|A\cap D|-|O|\le\mathrm{ce}(U,Y,B)+\mathrm{ce}(V,Z,C)+\mathrm{ce}(U,Z,d)+\mathrm{ce}(V,Y,e)+\mathrm{ce}(W,X,f)$
+and $|B\cap C|-|O|\le\mathrm{ce}(U,V,A)+\mathrm{ce}(Y,Z,D)+\mathrm{ce}(U,Z,d)+\mathrm{ce}(V,Y,e)+\mathrm{ce}(W,X,f)$
+gives $2\kappa_1-5\kappa_2+\kappa_3+2|O|+\sum_p\delta_p\ge 0$. Adding $7$ copies cancels
+$|O|$ identically and produces \eqref{eq:n23-raw} with the exact weights tallied in \vt{I.2}.
+
+For~(b), embedding Table~\ref{tab:lines23} into $\cD_{30}$ with $L_B\mapsto\ell_\infty$
+(verified directly for all $44$ incidences and all required rank-$2$ and rank-$3$ witnesses
+inside $\cD_{30}$ in \vt{I.2}) charges $\delta_p\le\frac12\mathrm{faces}(p)\cdot f$,
+yielding $C_f=\frac12(2\cdot 220+34)=237$ and \eqref{eq:n23-cb}. Substituting
+$\kappa_r=\tau-\frac14(H_r^{[1]}+H_r^{[m]})$ ($\tau$ cancels since $37-93+56=0$) and
+regrading yields \eqref{eq:n23-top}.
+\end{proof}
+
+\begin{theorem}[Four unconditional records on $M_3(\F_3)$ \vt{I.3}]\label{thm:records}
+Write $L=268b+100f$ (so $L-H_2\ge 0$ by Paper~22's Theorem~R) and
+$\cB^{[t]}:=948f^{[t]}-2Q_{\mathrm{new}}^{[t]}\ge 0$ (Theorem~\ref{thm:n23} at $c=e_t$).
+Then every placement on $M_3(\F_3)$ satisfies:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Range $1$ at $f=0$.)} $149M_1-56M_3+381f\ge 0$, so at $f=0$,
+\[
+ M_3 \;\le\; \frac{149}{56}M_1 \;=\; \Bigl(\frac83-\frac{1}{168}\Bigr)M_1 \;<\; \frac83 M_1.
+\]
+\item \emph{(Range $2$ additive ratio, beating $\frac{12880}{4297}$.)}
+\begin{align*}
+ \frac{119945}{40016}M_1-M_3
+ &= \frac{149}{40016}(L-H_2) + \frac{44747}{80032}f
+ + \frac{37}{25290112}(\cB^{[1]}+\cB^{[2]})\\
+ &\quad + \frac{911}{12645056}(948f-Q_{\mathrm{new}}^{[1]}-Q_{\mathrm{new}}^{[2]})
+ + \frac{7}{10004}(4H_3-M_3),
+\end{align*}
+whence $\Lam_2\le\frac{119945}{40016}=3-\frac{103}{40016}$ (exact for these inputs at
+$\hat h_1=(\frac{633}{10004},\frac{4369}{20008},\frac{633}{10004})$, $\hat h_2=2\hat h_1$,
+$\hat h_3=(0,\frac{119945}{160064},0)$).
+\item \emph{(Range $2$ $H_3/\Delta$, beating $\frac{671}{2}$.)}
+\begin{align*}
+ \frac{18721}{56}\Delta-H_3
+ &= \frac{279}{224}(L-H_2)+\frac{20787}{112}f
+ +\frac{37}{70784}(\cB^{[1]}+\cB^{[2]})\\
+ &\quad +\frac{911}{35392}(948f-Q_{\mathrm{new}}^{[1]}-Q_{\mathrm{new}}^{[2]})
+ +\frac{57}{224}\hat h_2\{0,2\},
+\end{align*}
+whence $H_3/\Delta\le\frac{18721}{56}$ (exact at $\hat h_1=(67,0,67)$,
+$\hat h_2=(134,0,134)$, $\hat h_3=(\frac{4369}{28},\frac{1245}{56},\frac{4369}{28})$).
+\item \emph{(Range $3$ additive ratio, beating $\frac{125484}{41843}$.)} Exact dual
+certificate (verified on all $18$ coordinates in \vt{I.3}) yields
+\[
+ \Lam_3 \;\le\; \frac{14022837}{4675963} \;=\; 3-\frac{5052}{4675963}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Theorem-R-free barrier at range $2$ \vt{I.3}]
+The range-$2$ histogram $\hat h_1=(\frac12,0,\frac12)$, $\hat h_2=(1,0,1)$,
+$\hat h_3=(0,\frac34,0)$ has $M_1=1$, $M_3=3$, $f=0$, $b^\varphi\ge 0$, and per-cut ratios
+$H_1^{[t]}:H_2^{[t]}:H_3^{[t]}=2:4:3$, so it satisfies every top-cut inequality with
+$c_b\ge 2$ at every regrading while violating only Theorem~R ($L-H_2=-2$). Thus improving
+below $3$ at range~$2$ via top-cut laws alone without Theorem~R requires $c_b<2$.
+\end{remark}
+
+\subsection{Face-cost ceilings and Maschke \texorpdfstring{$\F_2[\F_3^9]$}{F2[F3\textasciicircum 9]} coupling}
+
+\begin{proposition}[$b=0$ killer ceilings on $26$-object frames \vt{I.4}]\label{prop:cf-killers}
+Over $\F_{16}^3$, deleting the $3$ affine points on any affine line $\ell\ne\ell_\infty$
+and embedding the remaining $10$ points as $(\omega^k,0,1)$, $(0,\omega^k,1)$, $(0,0,1)$,
+and $(1,\omega^s,0)$ ($\omega\in\F_4\subset\F_{16}$) realizes all $48$ incidences of
+$\cD_{30}$ with $\dfc_p=1$ on only $3$ points and zero on all $78$ $\exc$, $78$ $J(p,l)$,
+and $117$ $J(p,q)$ sources. Combining all $12$ affine $3$-point-deletion killers (weight
+$\frac38$), the Hesse $4$-point $\ell_\infty$ killer (weight $\frac52$), and the over-full
+killer $c_T^{\mathrm{all}}$ (weight $\frac12$) proves $c_f\ge\frac{15}{2}$ on $\cD_{30}$.
+Similarly, combining the $13$ Hesse killers with $\frac12 c_T^{\mathrm{all}}$ proves
+$c_f\ge\frac{67}{8}$ on $\cD_{38}$ (deficit caps $(1^9,3^2,5^2)$) and $c_f\ge\frac{51}{8}$
+on idealized $52$-incidence frames with caps $(1^9,2^4)$.
+\end{proposition}
+
+\begin{theorem}[Maschke split ceiling, core collapse, and $\GL_2(\F_3)$ bridges \vt{I.4}]\label{thm:maschke}
+Let $G=(M_3(\F_3),+)\cong\F_3^9$ act on a homogenized placement $(\tilde U_x)_{x\in M_3(\F_3)}$
+via $\tilde U_x=\tau_x(\tilde U_0)$. By Maschke's theorem in characteristic~two,
+$\F_2[G]\cong\F_2\times\prod_{[\chi]}\F_4$ ($9841$ nontrivial eigenspaces $[\chi]$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Split ceiling $\frac{13}{9}$.)} Over all $3^9=19683$ matrices of $M_3(\F_3)$
+(rank-shell sizes $1,338,8112,11232$), the character probabilities
+$(M_1,M_2,M_3,M_3/M_1,f/M_1)$ for characters of rank $h=1,2,3$ are:
+\[
+ h=1:\ \bigl(\tfrac{81}{169},\tfrac{108}{169},\tfrac{9}{13},\tfrac{13}{9},\tfrac23\bigr),\quad
+ h=2:\ \bigl(\tfrac{108}{169},\tfrac{909}{1352},\tfrac{69}{104},\tfrac{299}{288},\tfrac{91}{96}\bigr),\quad
+ h=3:\ \bigl(\tfrac{9}{13},\tfrac{69}{104},\tfrac{139}{208},\tfrac{139}{144},\tfrac{25}{24}\bigr).
+\]
+Hence every Maschke-split placement ($\tilde U_0=\bigoplus_{[\chi]}(\tilde U_0\cap V_{[\chi]})$)
+satisfies $M_3\le\frac{13}{9}M_1$ and $f\ge\frac23 M_1$; attaining $M_3/M_1>\frac{13}{9}$
+(such as $\frac{13}{6}$) requires cross-eigenspace entanglement.
+\item \emph{(Multi-center core collapse.)} At $f=0$ and $\kappa_3=\frac13$, the single-star
+core $O_0=I(0,I_3):=\tilde U_0\cap\tilde U_{I_3}$ satisfies $I(A,B)=I(A+x,B-y)$ for rank-$1$
+moves preserving $\rk(B-A)=3$. Explicit $2$-step ($E_{01}$) and $3$-step ($E_{00}$) jumps
+conjugated by $S_3$ span all $9$ additive basis matrices of $M_3(\F_3)$, forcing
+$O_0=\bigcap_{g\in M_3(\F_3)}\tilde U_g$.
+\item \emph{($\kappa_2$-bridge graph and $\F_3$-line coupling.)} For fixed $(p,W)$, the
+$48$ rank-$2$ matrices with $\ker R=p$, $\im R=W$ form a connected $20$-regular graph of
+diameter $2$ under $\rk(R_1-R_2)=1$; every edge shares $5$ or $6$ face-certified rank-$1$
+line labels containing a rank-$2$ pair. Along every $\F_3$-line $\{0,z,2z\}$, with Maschke
+idempotents $P_z=1+\tau_z+\tau_z^2$ and $Q_z=\tau_z+\tau_z^2$ and triple intersection
+$T_z=\tilde U_0\cap\tilde U_z\cap\tilde U_{2z}$, one has $\tilde U_0\cap V^{\tau_z}=T_z^{\tau_z}$,
+$|T_z|\ge 2\kappa_{\rk z}-\kappa_0$, and $\kappa_0-\kappa_{\rk z}\le|Q_z(\tilde U_0)|$.
+\end{enumerate}
+\end{theorem}
+
+%======================================================================
+\section{Symplectic Spin Realizations on \texorpdfstring{$H_{81}$}{H81} and Non-Fano Impossibility}\label{sec:h81}
+
+Consider the $81$-element subgroup
+\[
+ H_{81} = \bigl\{\operatorname{diag}(h_1,h_2,h_3) + h_4 J_3 : h\in\F_3^4\bigr\} \;\le\; M_3(\F_3),
+\]
+where $J_3$ is the all-ones matrix. Write $j(h)=\rk_{\F_3}(\operatorname{diag}(h_1,h_2,h_3)+h_4 J_3)$.
+For Hamming weight $\le 3$, $j(h)$ equals the weight; for weight $4$, nullity~$1$ holds iff
+$1+h_4\sum_{i=1}^3 h_i^{-1}=0$ (the six balanced words), giving $j(h)=2$, and $j(h)=3$
+otherwise. We construct exact characteristic-two flag placements on all $81$ sites of
+$H_{81}$ meeting the Gaussian sign and Student-$\nu$ cube laws---refuting any proposed
+exclusion restricted to $H_{81}$ alone---and contrast them with a $6$-site extension
+impossibility leaving $H_{81}$.
+
+\subsection{The \texorpdfstring{$40$}{40}-dimensional \texorpdfstring{$\F_4$}{F4} alternating space and \texorpdfstring{$2^{21}$}{2\textasciicircum 21}-dimensional spin module}
+
+Let $K=\F_4=\F_2[\omega]/(\omega^2+\omega+1)$, and fix $t=(1,1,\omega,\omega^2)\in K^4$.
+For each $h\in\F_3^4$, define the $4\times 4$ matrix $A(h)$ over $K$ by
+\begin{equation}\label{eq:h81-A}
+ A(h)_{ij} = \begin{cases}
+  0 & \text{if } h_k h_l = 0,\\
+  t_k t_l & \text{if } h_k = h_l \ne 0,\\
+  1 & \text{if } h_k = -h_l \ne 0
+ \end{cases}\quad (i\ne j,\ \{k,l\}=[4]\setminus\{i,j\}),
+ \qquad A(h)_{ii} = \sum_{j\ne i} A(h)_{ij}.
+\end{equation}
+On the free $K$-space generated by $\{u_{x,i}:x\in H_{81},\ i\in[4]\}$, define
+$B(u_{x,i},u_{y,j})=A(y-x)_{ij}$, and quotient by the radical to obtain a symplectic space
+$(W,B)$. Since $A(0)=0$ and $A(h)=A(-h)=A(h)^{\mathsf T}$, $B$ is alternating. For each
+$x$, the four letters sum to zero (row sums vanish), and $u_{x,i}$ is constant on each
+$i$-line. Set $V_x:=\spn_K\{u_{x,i}:i\in[4]\}$, which is totally isotropic.
+
+\begin{theorem}[Symplectic and Clifford spin realizations on $H_{81}$ \vt{I.5}]\label{thm:h81-spin}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Exact invariants of $W$.)} We have $\dim_K W=40$ (so $\dim_{\F_2}W=80$), with
+Fourier block ranks $\{(0,0):1,\,(1,2):8,\,(2,1):24,\,(3,0):32,\,(4,0):16\}$. For every
+pair $x,y\in H_{81}$ at difference rank $j=j(x-y)\in\{0,1,2,3\}$,
+\[
+ a = \dim_K(V_x\cap V_y) = (3,1,0,0)_j, \qquad
+ r = \rk_K\bigl(B|_{V_x\times V_y}\bigr) = (0,0,1,3)_j.
+\]
+\item \emph{(Range-$2$ realization in $\F_2^{80}$.)} Assigning score $+1$ to $V_x$,
+nonnegative cut $V_x^\perp$, and residual score $-1$ (and restricting scalars from $K$ to
+$\F_2$) yields a range-$2$ flag placement on all $81$ sites of $H_{81}$ with joint
+$K$-multiplicities (in descending score order, $m'=3-a-r$)
+\[
+ \begin{pmatrix} a & m' & r\\ m' & 40-2(a+r)-4m' & m'\\ r & m' & a\end{pmatrix},
+\]
+so $(M_1,M_2,M_3)=(\frac{8}{40},\frac{16}{40},\frac{24}{40})$, $H_2=\frac{10}{40}=\frac14$,
+and $f=b=0$. Hence no finite inequality $H_2\le K_*f+C_m b$ holds on arbitrary flags over
+$H_{81}$ for any range $m\ge 2$.
+\item \emph{(Clifford spin majority at $b=0$ in dimension $2^{21}$.)} Choose a symplectic
+basis of $(W,B)$ from paired Fourier eigenmodes. On $K^{2^{20}}$ indexed by subsets of
+$[20]$, with insertion and deletion operators $E_i,D_i$ (zero when invalid), set
+$L(v)=\sum_{i=1}^{20}(a_i E_i+b_i D_i)+\sqrt{a\cdot b}\,I$ for $v=(a,b)\in W$. Then
+$L(v)^2=0$, $L(v)L(w)+L(w)L(v)=B(v,w)I$, and $L$ is linear on each isotropic $V_x$.
+Taking upper score cuts spanned by images of products of $s$ letters from $V_x$
+($s=0,1,2,3$) yields count scores counting three fair bits per site with $a$ shared, $r$
+reversed, and all others independent. The majority cut ($s=2$) gives a binary subspace of
+$\F_2^{2^{21}}$ (with all $41$ binary character blocks present across all $81$ Fourier
+characters) attaining
+\[
+ (M_1,M_2,M_3)=\bigl(\tfrac38,\tfrac58,1\bigr),\qquad b=0,\qquad
+ \frac{M_3}{M_1}=\frac83,\qquad \frac{H_2}{f}=5.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) is checked directly in \vt{I.5} over $K$: for all $81$ displacements, $\rk_K A(h)=(0,0,1,3)_{j(h)}$
+and the $8$-row stacked block matrix has rank $6-a=(3,5,6,6)_{j(h)}$, while the $81$
+Fourier blocks $\sum_h \omega^{c\cdot h}A(h)$ have the stated rank census summing to $40$.
+(The characters form a basis since $1+\omega+\omega^2=0$ and $81\equiv 1$ in $K$.)
+
+For~(b), $|V_y\cap V_x^\perp|=3-r$ and $|V_x^\perp\cap V_y^\perp|=40-(6-a)$; marginals
+$(3,34,3)$ fix all nine cells, giving $M_j=8j/40$ and $H_j=(0,8,10,6)_j/40$.
+
+For~(c), since $E_i D_i+D_i E_i=I$ and distinct positions commute, $L(v)^2=0$ and
+$\{L(v),L(w)\}=B(v,w)I$; linearity on $V_x$ holds because $a\cdot b$ has zero polarization
+on an isotropic subspace and squaring is an automorphism of $K$. The algebra presented by
+these relations is spanned by ordered square-free words (dimension $2^{40}$) and maps onto
+$M_{2^{20}}(K)$ via $E_i,D_i$, so it is isomorphic to $M_{2^{20}}(K)$ and every unital
+$2^{20}$-dimensional module admits the standard basis for any symplectic basis of $W$.
+For any pair $(x,y)$, completing the $a$ common letters and $r$ hyperbolic pairs of
+$V_x+V_y$ to a symplectic basis turns the two site flags into counts of three fair bits with
+$a$ shared and $r$ reversed. Majority of three bits disagrees with probability $\frac38$
+when one bit is shared, $\frac58$ when one is reversed, and $1$ when all three are reversed,
+giving $b=\frac38+\frac58-1=0$, $f=\frac18$, $M_3/M_1=\frac83$, and $H_2/f=\frac{5/8}{1/8}=5$.
+The $20$ mode pairs generate all $81$ characters via subset sums (\vt{I.5}).
+\end{proof}
+
+\subsection{Exact Gaussian sign and Student-\texorpdfstring{$\nu$}{nu} cube laws on \texorpdfstring{$H_{81}$}{H81}}
+
+In every $3$-coordinate cube of $H_{81}$, the $12$ edge letters are independent and form
+six antipodal hyperbolic pairs (only antipodal edges pair nontrivially, and the $3\times 3$
+pairing between opposite corners has full rank). On the four even corners $\{1,2,3,4\}$
+(odd corners carry negated scores), each trit layer from Theorem~\ref{thm:h81-spin}(b)
+places every permutation of $(1,-1,0,0)$ once and $(0,0,0,0)$ twenty-eight times; the
+majority cut assigns $+1$ to vertices winning at least two matches in a uniform tournament
+on $K_4$ (per-mask multiplicities $0,2,8,2,0$ by number of $+1$ vertices out of $64$).
+
+\begin{theorem}[Gaussian sign and all-threshold Student-$\nu$ realizations on $H_{81}$ \vt{I.5}]\label{thm:h81-gauss}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Exact Gaussian sign and cube masks.)} Prepending $k$ independent trit layers
+to the majority sign and returning the first nonzero score (an increasing Boolean decision
+realized by summing tensor products of upper flags) gives balanced cuts with adjacent
+disagreement
+\[
+ x_k = \frac25 - \frac{(3/4)^k}{40} \qquad\bigl(x_0=\tfrac38,\ x_4=\tfrac{803}{2048}\bigr).
+\]
+For the Gaussian sign target $x_*=\arccos(\frac13)/\pi=\frac12-\arctan(1/\sqrt8)/\pi$,
+exact arctangent enclosures give $\frac{997}{2560}<x_*<\frac{49}{125}<\frac{803}{2048}=x_4$.
+Mixing the $k=0$ and $k=4$ finite diagrams with real dimension weights
+$(x_4-x_*)/(x_4-x_0)$ and $(x_*-x_0)/(x_4-x_0)$ realizes the exact Gaussian sign law and
+all eight cut probabilities (with mask masses $d_0=0$, $t_0=(3x_*-1)/4$, $h_0=(1-2x_*)/2$)
+in every coordinate cube simultaneously across all $81$ sites.
+\item \emph{(All-threshold Gaussian and Student-$\nu$ laws.)} Normalized tensor sums
+$\sum_{i=1}^n X_i/\sqrt{nv}$ of the centered trit $X$ ($v=\frac{6}{40}$, covariance
+$v(1-2j/3)$) have simultaneous adapted bases in every signed Euclidean chart. By the
+Lindeberg replacement method (error $O(n^{-1/2})$ for $C^3_b$ smoothings of box indicators),
+they converge jointly to the Gaussian chart laws. Multiplying by a discretized independent
+denominator $D_n=\lceil n\sqrt{\sum_{i=1}^\nu Z_i^2/\nu}\rceil/n$ (capped at $n$) and
+passing to bounded-dimension sequences equipped with a $\limsup$-dominated linear extension
+of limits produces a single $\F_2$-linear abelian category with finite nonnegative additive
+dimension satisfying every finite symmetric Gaussian and common-divisor Student-$\nu$ grid
+law on $H_{81}$ simultaneously, with $b=0$ by shell reflection and opposition.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Minimal \texorpdfstring{$\F_2^{54}$}{F2\textasciicircum 54} range-\texorpdfstring{$2$}{2} realization and sharp top dimension \texorpdfstring{$6$}{6}}
+
+Allowing an asymmetric pairing $P(h)\ne P(-h)$ compresses the range-$2$ zero-defect model
+from $\F_2^{80}$ to $\F_2^{54}$. Over $K=\F_4$, label the six edges $(12,13,14,23,24,34)$
+by $(a_{ij})=(1,\omega,\omega^2,\omega^2,\omega,\omega)$, set $w_{ij}(h)=0$ if $h_kh_l=0$,
+$1$ if $h_k=-h_l\ne 0$, $a_{kl}$ if $h_k=h_l=1$, and $a_{ij}^{-1}$ if $h_k=h_l=-1$
+($\{k,l\}=[4]\setminus\{i,j\}$), and put
+$P(h)=\sum_{i<j}w_{ij}(h)(e_i+e_j)(e_i+e_j)^{\mathsf T}$. Define
+$u_{x,i}(z)=P(x-z)e_i$, $U_x=\spn_K\{u_{x,i}\}$, $V=\sum_x U_x$, and
+$L_x=\{v\in V:v(x)=0\}$.
+
+\begin{theorem}[Minimal $\F_2^{54}$ model and sharp top dimension $6$ \vt{I.5}]\label{thm:k27-min6}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item In the construction above, $\dim_K V=27$ (so $\dim_{\F_2}V=54$),
+$\rk_K P(h)=(0,0,1,3)_{j(h)}$, and the centered scores $(+1,0,-1)$ for $(U_x,L_x,V)$ yield
+$(M_1,M_2,M_3)=(\frac{8}{27},\frac{16}{27},\frac{24}{27})$,
+$(H_1,H_2,H_3)=(\frac{8}{27},\frac{10}{27},\frac{6}{27})$, and $f=b=0$.
+\item Moreover, $6$ is the sharp minimum binary top dimension (and lower-cut codimension)
+of any nonconstant ($M_1>0$) three-valued flag placement on $H_{81}$ in finite binary
+spaces with radial squared costs and $f=b=0$ (even without assuming rank-$3$ opposition).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) is verified directly by Fourier block rank summation in \vt{I.5}: the $81$
+Fourier matrices sum to rank $27$, giving $t=(1,0,0)_j$, $c=(0,1,3)_j$, $s=3-t-c$,
+$M_j=4s+8c=8j$, and $H_j=4s+2c=(8,10,6)_j$ in units of $2$ binary dimensions.
+
+For~(b), under exact rank-$3$ opposition let $p>0$ be the common top/bottom mass; the
+constants $(a,c)$ on rank-$1$ pairs satisfy $p=3(a-c)$ and $a+c\le 3$. If $p<6$, then
+$p=3$ and $(a,c)\in\{(2,1),(1,0)\}$. In case $(2,1)$, $\dim(U_x\cap U_y)=3-j(x-y)$ forces
+all $81$ top cuts into a single $6$-space (starting from $0$ and $(1,1,1,0)$ and taking
+interval closures); the determinant of two $6\times 3$ bases expresses the rank-$3$
+indicator matrix as a bilinear form on $\binom{6}{3}=20$ Pl\"ucker coordinates, so its
+$\F_2$-rank would be $\le 20$, contradicting direct $\F_2$-elimination which gives rank
+$46$ (\vt{I.5}). In case $(1,0)$, the unique fourth intersection line per site supplies
+generators $u_{x,i}$ and duals $v_{z,i}$ whose pairing at any weight-$4$ word has all
+off-diagonal entries (hence all diagonal entries) equal to $1$, contradicting rank~$3$.
+Finally, removing the rank-$3$ opposition hypothesis via the graded sum flag
+$D=F_0+F_{(1,1,1,0)}$ (which satisfies $d^2(2F_x,D)=M_3$ across all $81$ sites) pushes
+all defect into grade~$2$: grades $0,4$ are constant, and grades $1,3$ cannot be nonconstant
+by the characteristic-two four-direction identity on $s_1=e_1,s_2=e_2,s_3=e_3,s_4=-e_4$.
+Applying the opposition bound to grade~$2$ yields top and bottom mass at least $6$.
+\end{proof}
+
+\subsection{Non-Fano extension impossibility outside \texorpdfstring{$H_{81}$}{H81}}
+
+The realizations of Theorem~\ref{thm:h81-gauss} do not extend past $H_{81}$ by the same
+interpolation. Write $abcd=\operatorname{diag}(a,b,c)+dJ_3$ over $\F_3$, take
+$O=0000$, $P=0011$, $Q=1100$, $G=0101$, $B=1212$, $F=1111\in H_{81}$, and adjoin the single
+rank-$1$ matrix $Y=-vv^{\mathsf T}$ with $v=(1,1,0)^{\mathsf T}\notin H_{81}$. Then
+$O,P,Q,G$ are mutually at rank~$2$, $B$ has ranks $(2,3,3)$ to $(O,P,Q)$, and $Y$ has ranks
+$(1,1,1,3,2)$ to $(O,P,Q,G,B)$.
+
+\begin{theorem}[Non-Fano extension and finite-grid impossibilities \vt{I.5}]\label{thm:nonfano}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item In any $\F_2$-linear abelian category with cuts normalized to size $1$ in ambient
+size $2$, pair intersections $(1-x,x,0)$ at ranks $(1,2,3)$, triple intersections
+$t=(3x-1)/2$ on $\{O,P,Q,G\}$, and simultaneous splitting of $\{O,P,Q\}$, putting
+$L=(O\cap P)+(P\cap Q)+(Q\cap O)$ and $H=|L\cap B|$ forces $H\ge x-3t=(3-7x)/2$.
+\item For the prepended trit-plus-majority interpolation of Theorem~\ref{thm:h81-gauss}(a),
+the exact sequence satisfies $H_0=\frac{1}{16}$, $40H_{k+1}\le 30H_k+3x_k$, and hence
+$H_k\le \frac{23}{10}x_k-\frac45$. Comparing with~(a) forces $x\ge\frac{23}{58}$. Since
+$x_*<\frac{49}{125}<\frac{803}{2048}=x_4<\frac{23}{58}$, no mixture of stages $0$ through
+$4$ (including the exact Gaussian sign mixture) extends to $Y=-vv^{\mathsf T}$, even if
+the new cut at $Y$ is an arbitrary binary subspace mixing all summands.
+\item On the normalized trit tensor sums $S_n=\sum_{i=1}^n X_i/\sqrt{nv}$ (clipped to
+$[-256,256]$ and rounded toward zero to multiples of $\frac{1}{256}$, map $q$), no
+finite-score flag $D$ matches the pair laws of $q(Y)$ with $(O,P,Q,F)$ at Gaussian
+correlations $(\frac13,\frac13,\frac13,-1)$ (even in the limit $n\to\infty$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), complementarity of $(Y,G)$ splits each of $O,P,Q$, so $|Y\cap(O\cap P)|=x-t$ and
+similarly for the other two pairs. With $Z=B+(Q\cap O)+(Q\cap P)$, disjointness $B\cap Q=0$
+gives $|Z|=1+2x-t$ and $|Z+(O\cap P)|=2-H$, so the image of $O\cap P$ modulo $Z$ has
+dimension $x-t-H$. Restricting to $Y$ (loss $t$) lands inside $Y\cap Q$ (dimension $1-x$),
+whose intersection with $Z$ has dimension $\ge 2(x-t)-t$, yielding $x-t-H\le 2t$.
+
+For~(b), the $12$-letter Gram matrix of $(O,P,Q,B)$ over $\F_4$ is nonsingular (\vt{I.5});
+in its $64$-dimensional $6$-position Clifford spin action, the four majority cuts have
+dimension $32$, pair intersections $(12,12,12,12,0,0)$, and $|L\cap B|=2$, giving
+$H_0=\frac{2}{32}=\frac{1}{16}$. The three singles $w_X=u_{X,1}+u_{X,2}$ ($X\in\{O,P,Q\}$)
+annihilate all nine letters of $(O,P,Q)$ and pair invertibly with $V_B$ (matrix rows
+$(2,3,2),(1,3,2),(3,0,1)$ over $\F_4$); filtering the self-annihilating new cuts $E,C$ by
+$J=R\otimes D$ ($|J|=12$, $|C\cap J|=9$, $|E\cap J|=3-x$) yields $|E\cap C\cap J|\le x+H$
+and $|E\cap C|\le x+2(x+H)=3x+2H$, giving $40H_{k+1}\le 30H_k+3x_k$. Substituting
+$x_{k+1}=(4+30x_k)/40$ preserves $H_k\le\frac{23}{10}x_k-\frac45$ for $x_k\le\frac25$.
+At $x=\frac{23}{58}$, $(3-7x)/2=\frac{23}{10}x-\frac45$, while \vt{I.5} verifies
+$x_4=\frac{803}{2048}<\frac{23}{58}$.
+
+For~(c), the unrounded sum $S=O+P+Q$ has norm $1$ and cancels all three edge pairs,
+leaving the three-valued flag on the three singles, whose pairing with $V_F$ has rank~$1$
+(\vt{I.5}), so $[S,F]\ge -\frac13$. Since fourth moments are $\le\frac{20}{3}$, the RMS
+rounding error satisfies $\eta_{\mathrm{rms}}^2\le\frac{1+20/3}{256^2}<\eta^2$ for
+$\eta=\frac{1}{50}$ (\vt{I.5}), yielding $[S,D]\ge 1-9\eta$, $\|D+F\|^2\le 6\eta$, and
+$\sqrt{6\eta}\ge[S,D+F]\ge\frac23-9\eta$, contradicting $6\eta<(\frac23-9\eta)^2$.
+\end{proof}
+
+%======================================================================
+\section{Universal \texorpdfstring{$\Z_{\ge 0}$}{Z>=0}-Lifts, the Ratio-2 Theorem, and Projective Collapse}\label{sec:ratio2}
+
+We now show why several natural characteristic-two-only mechanisms fail to violate
+\eqref{eq:hom-adm} on odd-prime square-root rank metrics $R_{ij}=\sqrt{\rk_{\F_p}(A_i-A_j)}$.
+
+\subsection{Universal \texorpdfstring{$\Z_{\ge 0}$}{Z>=0}-lift of \texorpdfstring{$1$}{1}-term affine networks and DFZ undirected collapse}
+
+\begin{theorem}[Universal $\Z_{\ge 0}$-lift and DFZ undirected collapse \vt{I.6}]\label{thm:zlift}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $D\leftarrow_{\F_2} S$ be any $1$-term affine ($\F_2$-linear) wire network on a
+finite site set $V$, where each site $u$ outputs the mod-$2$ parity projection of an affine
+subspace $A_u\subseteq\F_2^{\partial_D(u)}\times\F_2^{\partial_S(u)}\times\F_2^{m_u}$ over
+arbitrary local hidden variables. Then the exact same $\{0,1\}$-valued indicator arrays
+$T_u$ satisfy $\sum_{s\in\{0,1\}^{|S|}}\prod_{u\in V} T_u(x_{\partial_D(u)},s_{\partial_S(u)})
+=\mathbf{1}[x\in X_D]$ identically over $\Z_{\ge 0}$ (zero false witnesses, zero
+cancellation), and therefore implement $D\leftarrow_R S$ over every commutative ring $R$
+(including $\Z$, $\Q$, $\C$, $\B$, and every odd prime field $\F_p$).
+\item Converting the classical Dougherty--Freiling--Zeger (DFZ) Fano
+network~\cite{DFZ} on messages $(a,b,c)$ into an $18$-site, $4$-session independent
+multiple-unicast wire network (adding bottleneck $w_b=b+x$ and side-information wires
+$(S_x,R_2),(S_b,R_4)$, totaling $26$ supply bits) yields an exact $1$-term $\F_2$-linear
+network (global constraint rank $30$, supply-kernel rank $26$) that is unsolvable as a
+directed linear code over every odd prime $\F_p$ (since $\det(J_3-I_3)=2\not\equiv 0\pmod p$).
+Once wires are undirected, all four demands admit an explicit edge-disjoint routing:
+\begin{align*}
+ (S_a,R_1)&: S_a-n_6-S_c-n_5-n_5'-R_1, &
+ (S_b,R_2)&: S_b-R_4-n_7'-n_7-n_6'-R_2,\\
+ (S_c,R_3)&: S_c-n_4-n_4'-R_3, &
+ (S_x,R_4)&: S_x-u_b-v_b-n_4-S_a-R_4,
+\end{align*}
+forcing $d\cdot D\le d\cdot S$ for every metric $d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(a), every nonempty fiber of $A_u\to\F_2^{\partial_D(u)+\partial_S(u)}$ is a coset of
+the linear kernel $K_u$ of size $2^{\dim K_u}$. If $\dim K_u\ge 1$, then $T_u\equiv 0\pmod 2$,
+contradicting $\omega^D\ne 0$. Hence $\dim K_u=0$ and $T_u=\mathbf{1}_{B_u}\in\{0,1\}$.
+Similarly, every nonempty fiber of the global affine solution space
+$W\to\F_2^{2|D|}$ has cardinality $2^{\dim K_{\mathrm{glob}}}$; since the contracted
+tensor equals $\omega^D\ne 0$, $\dim K_{\mathrm{glob}}=0$, so every $x\in X_D$ has
+exactly one witness $s$ and every $x\notin X_D$ has zero. Part~(b) is verified directly in
+\vt{I.6}.
+\end{proof}
+
+\subsection{The Ratio-2 Theorem and all-dimension \texorpdfstring{$\PG(D,p)\cup\{O,W\}$}{PG(D,p) U \{O,W\}} collapse}
+
+Define $\cC_{1,2}:=\ell_1+\operatorname{cone}(\{\delta_G\})\subseteq\cK_{\mathrm{sub}}(\F_2)$,
+where $\delta_G$ ranges over two-level graph metrics ($\delta_G(i,j)=1$ on edges of $G$,
+$2$ on non-edges, $0$ on the diagonal).
+
+\begin{theorem}[Ratio-2 Theorem, $\PG(D,p)$ collapse, and $\cC_{1,2}$ boundary \vt{I.6}]\label{thm:ratio2}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Ratio-2 realizability.)} Let $d$ be any symmetric nonnegative zero-diagonal
+table on $v$ sites whose zero relation is an equivalence relation and whose nonzero entries
+satisfy $m_{\min}\le d_{ij}\le 2m_{\min}$. Then $d$ is an exact nonnegative linear
+combination of at most $\binom{v}{2}$ finite-dimensional equal-dimension $\F_2$-subspace
+distance tables $\delta_G\in\{0,1,2\}$, hence $d\in\cK_{\mathrm{sub}}(\F_2)$.
+In particular, every square-root rank metric $R_{ij}=\sqrt{\rk_{\F_p}(A_i-A_j)}$ with
+$\max r_{ij}\le 4\min_{r_{ij}>0} r_{ij}$ lies in $\cK_{\mathrm{sub}}(\F_2)$---including
+$P_{26}$ ($r\in\{1,2,3\}$), $\PG(3,3)\cup\{O,W\}$ ($82$ sites, $r\in\{1,2,3,4\}$), the
+$23$-site $\F_7^3$ Hesse configuration plus poles, and the non-$\ell_1$ witness $K_{2,7}$
+($r\in\{1,2\}$).
+\item \emph{(All-dimension projective collapse.)} For every prime $p$ and every dimension
+$D\ge 2$ ($n=D+1$), the square-root subspace distance table on all points $\cP$, all
+hyperplanes $\cH$, and both poles $\{O,W\}$ of $\PG(D,p)$ lies in
+$\cC_{1,2}\subseteq\cK_{\mathrm{sub}}(\F_2)$. Thus even exponential characteristic-two
+Sylvester-rank separations on $\PG(D,3)$ (Naik, 2026, Paper~15) vanish under square root.
+\item \emph{(Middle-level escape and strict inclusion.)} On the complementary middle
+levels $\cL_k\cup\cL_{k+1}$ of $\F_q^{2k+1}$ (inclusion edges $B$ of degree
+$b=\frac{q^{k+1}-1}{q-1}$, complement edges $C$), every $d\in\cC_{1,2}$ obeys
+\[
+ \frac{\E_C[d]}{\E_B[d]} \;\le\; \max\!\left(2,\;\frac{b}{q^k}\Bigl(1+\frac{1}{\sqrt q}\Bigr)\right),
+\]
+whereas $R=\sqrt{r}$ achieves $\sqrt{2k+1}$. Hence $R\notin\cC_{1,2}$ on $\F_3^7$ ($k=3$:
+$\sqrt7>2.337$), $\F_9^5$ ($k=2$: $\sqrt5>2>\frac{364}{243}$), and $\F_4^5$ viewed over
+$\F_2$ ($k=2$: $\sqrt5>2>\frac{63}{32}$). Since $R_{\F_4^5}=\sqrt{r_{\F_2}}\in\cK_{\mathrm{sub}}(\F_2)$
+by concave telescoping $\sqrt{r}=\sum_{j=1}^N w_j\min(j,r)$ ($w_j=2\sqrt j-\sqrt{j-1}-\sqrt{j+1}>0$
+for $j<N$, $w_N=\sqrt N-\sqrt{N-1}>0$), this proves $\cC_{1,2}\subsetneq\cK_{\mathrm{sub}}(\F_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), quotient zero-distance classes so $G=(V,E)$ is a graph on $v$ vertices. Choose
+$q$ with $2^q-1>4v-2$, let $c\in\F_{2^q}^\times$ be primitive, and set $A_{ij}=0$ for
+$\{i,j\}\in E$ and $A_{ij}=1$ otherwise (including $A_{ii}=1$). On $\F_{2^q}^{2^v}$ with
+basis $\{e_z:z\in\F_2^v\}$, define involutions $R_i e_z=c^{i s_i(z)}e_{z+e_i}$, where
+$s_i(z)=(-1)^{(Az)_i}\in\{\pm 1\}$. Since $A_{ii}=1$, $R_i^2=I$. On each $2$-state orbit
+$\{z,z+e_i+e_j\}$ ($i<j$), $\det(I-R_iR_j)=1-c^E$ with $E=0$ for $\{i,j\}\in E$ (rank~$1$)
+and $E=2(j s_j(z)-i s_i(z))$ for $\{i,j\}\notin E$ (rank~$2$, since
+$0<|E|\le 4v-2<2^q-1$). Restricting scalars to $\F_2$, the graph subspaces
+$U_i=\{(w,R_iw)\}\subseteq\F_2^{2q\cdot 2^v}$ all have dimension $h=q\cdot 2^v$ and obey
+$h-\dim(U_i\cap U_j)=\frac{h}{2}\delta_G(i,j)$. Sorting the distinct positive values of $d$
+as $m_{\min}=a_1<\cdots<a_m\le 2a_1$, setting $G_t=\{(i,j):0<d_{ij}\le a_t\}$,
+$w_t=a_{t+1}-a_t>0$ ($t<m$), and $w_m=2a_1-a_m\ge 0$ gives
+$\sum_{t=1}^m w_t\delta_{G_t}=d$ identically (verified over $\F_{32},\F_{128},\F_{512}$ in \vt{I.6}).
+
+For~(b), $n\in\{3,4\}$ follows from~(a) since $\sqrt n\le 2$. For $n\ge 5$, set
+$c=\sqrt{n-2}-\frac{1}{\sqrt2}>0$ and put
+$R'=R-c\,\delta_{\{O\}\cup\cP\mid\{W\}\cup\cH}$. Within each layer, $R'\in\{1,\sqrt2\}$;
+across the cut, $R'$ takes values $\frac{1}{\sqrt2}$ (incident),
+$\frac{1}{\sqrt2}+(\sqrt{n-1}-\sqrt{n-2})$ (pole to opposite layer), and
+$\frac{1}{\sqrt2}+(\sqrt n-\sqrt{n-2})$ (non-incident or $O$ to $W$). Since
+$\sqrt n+\sqrt{n-2}\ge\sqrt5+\sqrt3>2\sqrt2$, we have $\sqrt n-\sqrt{n-2}\le\frac{1}{\sqrt2}$,
+so every distinct-pair entry of $R'$ lies in $[\frac{1}{\sqrt2},\sqrt2]$, placing
+$R'\in\operatorname{cone}(\{\delta_G\})$ by~(a).
+
+For~(c), the $\ell_1$ bound $\E_C[L]\le\frac{b}{q^k}(1+q^{-1/2})\E_B[L]$ follows from
+expander mixing on the inclusion graph of $\F_q^{2k+1}$, and every ratio-$2$ metric obeys
+$\E_C[M]\le 2\E_B[M]$. The numerical inequalities are checked in exact arithmetic in \vt{I.6}.
+\end{proof}
+
+\subsection{Concavity rescue of Fano functionals, \texorpdfstring{$\Z$}{Z}-lifts, and zero-supply bounds}
+
+\begin{proposition}[$19$-path identity and non-collinearity leakage \vt{I.6}]\label{prop:fano-concavity}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The repaired $16$-label characteristic-two Fano functional $F_*$ (Naik, 2026,
+Paper~25, Theorem~12.1; $46$ positive supply bits, $21$ negative demand bits) admits an
+exact decomposition into $19$ edge-disjoint $2$- and $3$-edge paths $\cP_{19}$ plus a
+$5$-edge residual:
+\[
+ F_*(d) = \sum_{P\in\cP_{19}}\Bigl(\sum_{e\in P}d_e - d_{\mathrm{end}(P)}\Bigr)
+ + \bigl(d_{eT}+d_{eO}+d_{fW}-d_{fT}-d_{WO}\bigr).
+\]
+On all $2^{15}$ cuts, $\min F_*=0$ with exactly $226$ tight cuts. On the non-Fano
+subspaces of $\F_p^3$ ($p\in\{3,5,7\}$), $F_*(r)=51-53=-2$, while square root gives
+$F_*(\sqrt r)\in(14.876,14.877)$ (and raises the $1$-pole Fano functional $2B$ on
+$\PG(3,3)$ from $134-136=-2$ to $(31.827,31.828)$).
+\item Every pseudometric $\rho$ obeys the universal non-collinearity leakage barrier
+$\sqrt{\rho_{Ox}}+\sqrt{\rho_{xK}}-\sqrt{\rho_{OK}}\ge(2-\sqrt2)\min(\sqrt{\rho_{Ox}},\sqrt{\rho_{xK}})$.
+\item The explicit $16$-vertex metric $d_{47}\in\{0,1,2,3\}$ (shortest-path metric of
+$S_{\mathrm{Fano}}$ with weights $0$ on $\{BW,CW,fW,AX,DX,fX\}$, $2$ on
+$\{AI,BI,CI,DI,fI\}$, $1$ elsewhere) satisfies $D_{\mathrm{Fano}}\cdot d_{47}/(S_{\mathrm{Fano}}\cdot d_{47})=\frac{47}{45}>\frac{53}{51}$,
+yet $\sqrt{d_{47}}\in\cK_{\mathrm{sub}}(\F_2)$ and
+$D_{\mathrm{Fano}}\cdot\sqrt{d_{47}}/(S_{\mathrm{Fano}}\cdot\sqrt{d_{47}})<\frac{71}{100}$.
+Adding a shared block of dimension $m\in\{1,10,100,1000\}$ to the $14$ non-Fano subspaces
+and $I$ (rank spread up to $1003$) still leaves $F_*(\sqrt r)>14$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Exact $\Z$-lift, zero-supply obstruction, and Pl\"ucker nilpotency \vt{I.6}]\label{thm:zlift-plucker}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Over $\Z[s]$ (hence over every field $\F_p$), the $10$-term rank-$1$ polynomial tensor
+\begin{align*}
+ P_{\Z}(s) &= s\sum_{i=1}^8(x_0+sx_i)(y_0+sy_i)(z_0+sz_i)
+ -\Bigl(x_0+s^2\sum_{i=1}^8 x_i\Bigr)\Bigl(y_0+s^2\sum_{i=1}^8 y_i\Bigr)\Bigl(z_0+s^2\sum_{i=1}^8 z_i\Bigr)\\
+ &\quad +(x_0-8sx_0+s^3 x_*)(y_0+s^3 y_*)(z_0+s^3 z_*)
+\end{align*}
+satisfies $[s^0]P_{\Z}=[s^1]P_{\Z}=[s^2]P_{\Z}=0$ identically over $\Z$ and
+$[s^3]P_{\Z}=\sum_{i=1}^8(x_0 y_i z_i+x_i y_0 z_i+x_i y_i z_0)+x_*y_0z_0+x_0y_*z_0+x_0y_0z_*$
+(the Coppersmith--Winograd tensor~\cite{CW}). Thus the $(1,4,4)\to 8$ triangle log-rank
+bound $8m\le\log R_{\F_p}(U^{\otimes m})\le 8m+400\sqrt m$ holds over every prime $\F_p$.
+\item \emph{(Universal zero-supply obstruction.)} For every integral demand $D$ on $V$,
+every $K$-term zero-supply tensor-rank decomposition $D\leftarrow_{\F_2}(0,\dots,0)$
+(including characteristic-two Frobenius polynomial tensors combined with Behrend
+hashing~\cite{Behrend}), every pseudometric $R$, and every spanning tree $T$ of $V$,
+$R\cdot D\le(\log K)(R\cdot T)$.
+\item \emph{(Characteristic-two-only Pl\"ucker nilpotency.)} In the $2$-wire Pl\"ucker
+split $[a\ne b][c\ne d]=P+Q$ with $P=f_1(a,c)f_2(b,d)$, $Q=f_3(a,d)f_4(b,c)$, and
+$N=PQ^{-1}$, over $\F_2$ ($f_k(x,y)=x+y$) we have $N\ne 0$ and $N^2=0$, whereas over every
+odd prime $\F_p$, every choice of nonzero off-diagonal entries satisfying
+$(P+Q)(0,0,1,1)=(P+Q)(1,1,0,0)=0$ forces $\tr(N)=(-1)+(-1)=-2\not\equiv 0\pmod p$ and
+$N^2=-2N\ne 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) is verified symbolically over $\Z$ in \vt{I.6}. For~(b), summing the triangle
+inequality $R_f\le\sum_{e\in P_T(f)}R_e$ over $f\in D$ yields
+$R\cdot D\le\sum_{e\in T}R_e D(C_e)\le(\max_{e\in T} D(C_e))(R\cdot T)$, while the
+flattening rank across the fundamental cut $C_e$ is $2^{D(C_e)}\le K$, giving
+$\max_e D(C_e)\le\log K$. Part~(c) follows immediately by computing the $2\times 2$
+middle block $\{(0,1),(1,0)\}$ of $PQ^{-1}$, verified exhaustively for $p\in\{3,5,7\}$ in
+\vt{I.6}.
+\end{proof}
+
+%======================================================================
+% PART II
+%======================================================================
+\part{Single-Network \texorpdfstring{$M_s(\F_p)$}{Ms(Fp)} Equivalence, Three-Neighbor Obstructions, and \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Four-Cycle and Three-Ball Theorems}
+
+\section{Single-Network Equivalence on \texorpdfstring{$M_s(\F_p)$}{Ms(Fp)}}\label{sec:ms-iff}
+
+Fix an odd prime $p$. Recall that a \emph{witness} for $p$ is an exact finite $K$-term
+binary wire network (allowing arbitrary local tensors, arbitrary rectangular matrices, and
+helper sites) whose demand and supply strictly violate \eqref{eq:hom-adm} on the
+square-root rank table $R_{uv}=\sqrt{\rk_{\F_p}(A_u-A_v)}$. On the full matrix space
+$M_s(\F_p)$, let $E_j$ be the number of unordered pairs of rank-$j$ difference, let
+$u_j(d)$ be the mean $d$-distance over rank-$j$ pairs ($u_0=0$), and put
+\[
+ L(s) = \sup_{d\in\cA,\; u_1(d)>0} \frac{u_s(d)}{u_1(d)}.
+\]
+
+\begin{theorem}[Single-network $M_s(\F_p)$ equivalence \vt{II.1}]\label{thm:ms-iff}
+Fix an odd prime $p$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item There exists a witness (of any finite term count $K\ge 1$, on any finite list of
+rectangular matrices over $\F_p$) violating \eqref{eq:hom-adm} on $\sqrt{\rk_{\F_p}}$.
+\item There exist an integer $s\ge 2$ and a single $1$-term binary network on site set
+$M_s(\F_p)$, with uniform integer supply width $b$ on every unordered rank-$1$ pair (and no
+other supplies) and uniform positive integer demand width $a$ on every unordered rank-$s$
+pair (and no other demands), satisfying
+\begin{equation}\label{eq:ms-window}
+ b E_1 \;<\; \sqrt{s}\,a E_s.
+\end{equation}
+\item $\displaystyle\lim_{s\to\infty}\log_s L(s) = \inf_{r\ge 2}\log_r L(r) < \frac12$.
+\end{enumerate}
+Moreover, \textup{(i)} implies such $1$-term networks for all sufficiently large $s$ with
+$bE_1/(aE_s)=O(s^{1/2-\delta})$ for some $\delta>0$.
+\end{theorem}
+
+\begin{proof}
+\textup{(ii)$\Rightarrow$(i)} is immediate from \eqref{eq:hom-adm} with $K=1$, since
+$R\cdot D=aE_s\sqrt s$ and $R\cdot S=bE_1$.
+
+\emph{Step~1: Infimum formula for $L(s)$.} Let $S,D$ be the indicator vectors of rank-$1$
+and rank-$s$ pairs on $M_s(\F_p)$ (the rank-$1$ graph is connected). Clearly
+$\sup_{d\in\cA,d\cdot S>0} d\cdot D/(d\cdot S)=(E_s/E_1)L(s)$. For any $1$-term network of widths $(a,b)$,
+$d\cdot D\le d\cdot S$ gives $aE_s u_s\le bE_1 u_1$, so $L(s)\le\inf bE_1/(aE_s)$. For the
+converse, fix $c>\sup_{d\cdot S>0} d\cdot D/(d\cdot S)$. For each supply price $\ell\ge 0$
+with $\ell\cdot S=1$, the dual of \eqref{eq:ord-adm} yields a finite sum for $mD$ with
+branch vectors $B_j$ satisfying $F=\log\sum_j 2^{\ell\cdot B_j}<mc-1$. Assigning
+prefix lengths $t_j=\lceil F-\ell\cdot B_j\rceil$ produces a prefix code ($\sum_j 2^{-t_j}\le 1$)
+whose charged vectors $w_j=B_j+t_j S$ satisfy $\ell\cdot w_j<mc$, persisting on an open
+neighborhood of $\ell$. Cover the compact simplex by finitely many such neighborhoods and
+concatenate them to a common batch $M$. After $k$ batches with total $w$, put
+$z=(w-kMcS)_+$ coordinatewise and choose the next batch at price $z/(z\cdot S)$ (or fixed
+if $z=0$). Then $z\cdot(w'-McS)\le 0$, so
+$\|z+w'-McS\|_2^2\le\|z\|_2^2+C^2$ for a constant $C$ bounding increment differences.
+Hence after $k$ batches every charged branch fits inside $\lceil kMc+C\sqrt k\rceil S$,
+and connectedness lets every site parse the same prefix code, giving a single $1$-term
+network implementing $kMD$. Letting $k\to\infty$ and $c\downarrow\sup d\cdot D/(d\cdot S)$
+establishes $L(s)=\inf bE_1/(aE_s)$.
+
+\emph{Step~2: Concentration on a single rank class.} Normalize $d\in\cA$ by $u_1=1$. For
+uniform independent matrices $Z\in M_s(\F_p)$, $U\in M_{s\times j}(\F_p)$,
+$V\in M_{j\times s}(\F_p)$, pick one factor uniformly and add a random outer product of two
+independent uniform vectors (allowing zero). Matrix characters of frequency $H$ are
+multiplied by $p^{-\rk H}$ when averaging over one factor's increment, so every nontrivial
+product character has eigenvalue $\le 1-\beta$ with $\beta=(1-1/p)/3\ge\frac29$. Integrating
+over level indicators bounds mean absolute deviation from the mean by $\beta^{-1}$ times
+expected step change. For $f=d(Z,Z+UV)$, each step changes endpoints by at most a rank-$1$
+matrix (expected step change $\le\frac43$ by triangle inequality and $u_1=1$), giving
+deviation $\le 6$. Both $U,V$ have rank~$j$ simultaneously with probability
+$\ge\prod_{i=0}^{j-1}(1-p^{i-s})^2\ge\frac14$ (\vt{II.1}), conditioning yields a uniform
+rank-$j$ pair, and recentering costs at most $2$, proving
+\begin{equation}\label{eq:ms-conc}
+ \E|d(X,Y)-u_j| \;\le\; 48 \;<\; 96.
+\end{equation}
+
+\emph{Step~3: Quadratic mean recursion and amplification.} Applying the $\mathrm{CAT}(0)$
+quadrilateral inequality~\eqref{eq:cn} to a random $\GL_s(\F_p)^2\ltimes M_s(\F_p)$-translate
+of a parallelogram with disjoint diagonal identity increments of ranks $i,j$ ($i+j\le s$)
+and substituting \eqref{eq:ms-conc} gives
+\begin{equation}\label{eq:ms-Q}
+ u_{i+j} \;\le\; \sqrt{u_i^2+u_j^2} + 384.
+\end{equation}
+Given a witness on $v$ labels (padded to square size $m\ge 2$; $P=\binom{v}{2}$),
+homogeneity and \eqref{eq:hom-adm} furnish a rational $\epsilon\in(0,1]$ such that no
+rescaled $d\in\cA$ lies within $\ell_\infty$-distance $<\epsilon$ of $\sqrt{\rk_{\F_p}}$.
+Put $\eta=\epsilon/(8m)$, $b_0=\sqrt m-\eta$, $T_0=4096m^2(P+1)/\epsilon$, and
+$C_0=384m+\eta T_0$. We claim $u_{mn}\le b_0 u_n+C_0$ whenever $mn\le s$. For $u_n<T_0$
+this follows from iterated~\eqref{eq:ms-Q}. If $u_n\ge T_0$ and $u_{mn}\ge b_0 u_n$, then
+iterated~\eqref{eq:ms-Q} yields $u_{rn}\le\sqrt r\,u_n+384(r-1)$ and
+$u_{mn}\le\sqrt{u_{rn}^2+(m-r)u_n^2}+384m$, forcing $|u_{rn}/u_n-\sqrt r|<\epsilon/2$
+for all $1\le r\le m$. Averaging \eqref{eq:ms-conc} over a random transform of
+$A_i\otimes I_n$ produces a single placement within $96P/T_0<\epsilon/2$ of the $u_{rn}$,
+hence within $\epsilon$ of $\sqrt{\rk_{\F_p}}$, contradiction. Expanding arbitrary $s$ in
+base $m$ yields $L(s)=O(s^{\log_m b_0})$ with $\delta=\frac12-\log_m b_0>0$, proving
+\textup{(i)$\Rightarrow$(iii)} and \textup{(i)$\Rightarrow$(ii)} with the asserted power
+saving.
+
+\emph{Step~4: Submultiplicativity and limit.} Restricting $d\in\cA$ on $M_{rt}(\F_p)$ to
+$X\mapsto Z+P((X\otimes I_t)\oplus 0)Q$ and averaging proves $L(rt)\le L(r)L(t)$.
+A singleton cut shows $L(s)\ge 1$, while \eqref{eq:ms-Q} on powers of $2$ gives
+$L(s)=O(\sqrt s)$. Expanding $s$ in base $r$ shows
+$\limsup_{s\to\infty}\log_s L(s)\le\log_r L(r)$ for every $r\ge 2$, proving
+$\lim_{s\to\infty}\log_s L(s)=\inf_{r\ge 2}\log_r L(r)\le\frac12$, which completes
+\textup{(iii)$\Leftrightarrow$(ii)}.
+\end{proof}
+
+At the smallest case $(s,p)=(2,3)$, $M_2(\F_3)$ has $81$ matrices with rank shells
+$(1,32,48)$ and unordered pair counts $(E_1,E_2)=(1296,1944)$ (\vt{II.1}). Combining
+cut-feasibility ($b>2a$) with \eqref{eq:ms-window} leaves the open window
+\[
+ 2a \;<\; b \;<\; \frac{3a}{\sqrt2},
+\]
+whose first integer solution is $(a,b)=(9,19)$ ($38/27<\sqrt2$, since
+$2\cdot 19^2=722<729=9\cdot 9^2$, whereas at $a=8$, $2\cdot 17^2=578>576=9\cdot 8^2$).
+
+%======================================================================
+\section{Three-Neighbor Obstructions and Complete-Bipartite Branch Bounds}\label{sec:3nbr}
+
+\subsection{The universal three-neighbor \texorpdfstring{$1$}{1}-term obstruction}
+
+\begin{theorem}[Universal three-neighbor $1$-term tensor obstruction \vt{II.2}]\label{thm:3nbr}
+Consider a $1$-term implementation of a demand tensor $\omega^D$ by arbitrary arrays over
+any field $F$, with binary equality wires. Let $u$ be a site with $p$ incident supply bits
+and $p-2$ incident demand bits. Suppose there are at least three other (\emph{marked}) sites
+such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item each marked site $i$ has exactly one supply bit to $u$, no demand bit to $u$, and
+$d_i+1$ incident supply bits in total for its $d_i$ incident demand bits;
+\item between any two marked sites there is no supply bit and at most one demand bit.
+\end{enumerate}
+Then no such $1$-term implementation exists (all remaining sites may cooperate arbitrarily).
+Moreover, the hypothesis of three marked sites is sharp: at $p=2$ with two marked sites
+sharing one demand bit and one exterior supply each, an exact $1$-term implementation exists.
+\end{theorem}
+
+\begin{proof}
+Extend $F$ to an infinite algebraically closed field (all tensor identities persist) and
+contract all unmarked sites into one cooperating site. At each marked site $i$, contracting
+external demand legs against $x\in F^{M_i}$ ($M_i=2^{d_i}$) produces an injective response
+$W_i x=(P_i x,Q_i x)$ with the bit to $u$ first and $P_i,Q_i\in M_{M_i}(F)$. Call $x\ne 0$
+a \emph{pin} in direction $[a:b]$ if $x\in\ker(bP_i-aQ_i)$; pins exist since
+$\det(bP_i-aQ_i)$ is homogeneous of positive degree in $(a,b)$, and distinct pin spaces
+intersect trivially. Call $i$ \emph{singular} if every direction admits a pin. Join two
+marked sites in a compatibility graph $G_M$ if they admit compatible pins (nonzero
+contraction over their mutual demand leg, or always joined if no mutual demand exists).
+
+For any edge $\{i,j\}\in E(G_M)$, absorbing their pin directions into $u$ leaves a square
+map $A$ of order $2^{p-2}$ satisfying $AH=V\otimes\Omega$, where $V$ is the identity on
+$u$'s star demands and $\Omega\ne 0$ has singleton rank $\ge M_l/4$ at every other marked
+site $l$ (at most two incident equalities were projected). Hence $A$ is invertible, and
+selecting any $(a,b)$ on the open bit at $l$ produces left-kernel vectors of $bP_l-aQ_l$
+of dimension $\ge M_l/4$. Thus every site outside $\{i,j\}$ is singular with
+$\dim\ker(bP_l-aQ_l)\ge M_l/4$ in every direction. Furthermore:
+(1)~if $\{i,j\}\notin E(G_M)$, fixing a pin at $i$ forces every pin at $j$ to carry a
+fixed $1$-dimensional factor on their mutual demand leg;
+(2)~if $j$ is singular, then for every fixed pin direction at $i$, a zero of the square
+map's determinant at $u$ furnishes a pin at $j$ incompatible with it, so the mutual demand
+exists and all pins in that direction at $i$ share a fixed factor on the leg to $j$.
+
+\emph{Empty graph.} First take four marked sites when available. Two disjoint edges would
+make all four singular, capping each pin-direction kernel by $M_i/8$ (three fixed factors),
+contradicting $M_i/4$. Any graph on $4$ vertices with pairwise intersecting edges lies in a
+star or triangle, leaving a site outside an edge with at most one neighbor, confining all
+its pins to dimension $\le M_l/4$ and contradicting two disjoint $M_l/4$-dimensional
+direction kernels. Thus $G_M$ is empty: all six mutual demands exist, and every site $i$'s
+pins lie in a common subspace $K_i$ of dimension $M_i/8$. (For three marked sites, a single
+edge contradicts two disjoint kernels at the third vertex, a triangle allows three
+simultaneous pins, and a path forces two separate factorizations at $u$, so again $G_M$ is
+empty and $\dim K_i=M_i/4$.)
+
+\emph{Singular pencils.} If some marked site $j$ has a regular pencil $P_j+zQ_j$ (say
+$Q_j$ invertible after basis change), fix a pin at another marked site $k$; expanding a
+pole of order $s$ of $(P_j+zQ_j)^{-1}$ at $z=\lambda+t$ yields a formal pin $x(t)$ with
+$(P_j+zQ_j)x(t)\equiv 0\pmod{t^s}$ and leading contraction $t^r F$ ($r<s$, $F\ne 0$).
+Clearing the leading power $t^h$ of $A(t)^{-1}$ forces nullity $\ge M_l/4$ at a third
+site $l$ for that direction. For $4$ marked sites this contradicts $M_l/8$; thus every
+pencil is singular and its maximum kernel dimension satisfies $h_i<M_i/8$.
+
+For $4$ marked sites, fix a pin at $k$ and consider the triple chains
+$\cE=\{(x_0,x_1,x_2):Qx_0=Px_1,\ Qx_1=Px_2\}$ ($\dim\cE\ge M$) at two other sites $j,l$.
+Factoring any nonzero quadratic $q(z)$ into two linear forms bounds each kernel by $h$, so
+$x\mapsto\sum q_i x_i$ has rank $>3M/4$ on $\cE$. Writing $u$'s rows as vector polynomials
+$W_i(z,w)$ of bidegree $\le(1,1)$ in $2^{p-3}$ coordinates ($2^{p-2}$ rows), since
+$9\cdot 2^{p-2}>16\cdot 2^{p-3}$ (\vt{II.2}), there exist bidegree-$\le(2,2)$ polynomials
+$R_i$, not all zero, with $\sum_i R_i W_i=0$. Contracting against $\cE_j,\cE_l$ yields
+$\sum_{a,b,\sigma}R_{ab}X_{a\sigma}\otimes Y_{b\sigma}=0$ for a nonzero coefficient matrix
+$R=AB^{\mathsf T}$ of rank $r>0$. The rank bound $>3M/4$ prevents any nonzero product
+combination $\sum q_a c_\sigma X_{a\sigma}$ from vanishing, forcing the $2r$ combined
+$X$-maps (and likewise $Y$-maps) to have span dimension $\ge r+1$ (otherwise a square
+pencil determinant in $F^r\otimes F^2$ yields a prohibited product vector), contradicting
+$2(r+1)>2r$.
+
+\emph{Boundary case of three marked sites.} When all three pencils are singular, take a
+bidegree-$(1,2)$ relation $\sum_i R_i(z,w)W_i(z,w)=0$ (a square system since
+$6\cdot 2^{p-2}=12\cdot 2^{p-3}$, \vt{II.2}) whose determinant vanishes at a chosen pin
+direction at $k$. Chains of order $1$ at $j$ give span dimension $\ge r+1$; for order-$2$
+chains at $l$, all but finitely many covectors $c$ on the mutual leg are non-bad (infinitely
+many bad lines would force a rational solution $(Q-zP)x(z)=Py$ with coefficients in $K_l(z)$
+for all $y\in D^\perp$, contradicting $\dim P(D^\perp)>M_l/4$), giving $r$ independent maps
+and the same contradiction $(r+1)+r>2r$.
+
+Finally, if one pencil is regular, the pole argument forces maximum kernel dimension exactly
+$M_i/4$ at the other two, so all three pencils are regular with $K_i=\ker(P_i^{-1}Q_i)$ of
+dimension $M_i/4$. Decompose each nilpotent $N=P^{-1}Q$ into Jordan chains
+$v_0,\dots,v_{m-1}$ ($Nv_a=v_{a-1}$), giving slot $a$ weight $a/m$. Slots of weight $\le c$
+span strictly more than $cM$ dimensions (\vt{II.2}). Choose a slot at $j$ of weight
+$\le\frac14$ outside $K_j$ (pairing nontrivially with a pin at $k$) and a slot at $l$ of
+weight $\le\frac34$ giving a nonzero target. Contracting the full chain polynomials
+$x(t),y(w)$ yields a matrix $B(t,w)$ of rank $\le D_0/2$ ($D_0=2^{p-2}$) satisfying
+$B(t,w)\equiv g(t,w)I_{D_0}\pmod{(t^m,w^n)}$, where $g$ has a nonzero monomial of weight
+$\le 1$. Vanishing of $(D_0/2+1)$-minors rules out weights $<1$, forcing $4\mid m,n$,
+$[t^{m/4}w^{3n/4}]g_1\ne 0$, and weight-$1$ part $g_1 I_{D_0}+t^m B_1+w^n B_2$ of rank
+$\le D_0/2$. Thus $g_1$ is an eigenvalue of $H=-t^m B_1-w^n B_2$ over $L=F(t^m,w^n)$ of
+geometric multiplicity $\ge D_0/2$, forcing $[L(g_1):L]\le 2$ (multiplying $D_0/2$
+independent columns of a left eigenmatrix by $1,g_1,\dots,g_1^{d-1}$ stays inside the
+$L$-span of all $D_0$ columns). Yet $g_1$ has least $t$-exponent $0<e\le m/4$ (no pure
+$w$-term of weight $1$), so $1,g_1,g_1^2$ have distinct least $t$-exponents modulo $m$
+and are linearly independent over $L$ in every characteristic---contradiction.
+
+For sharpness at two marked sites, take $p=2$, route their mutual demand through $u$, and
+pin each exterior supply bit to $0$ at both ends.
+\end{proof}
+
+\begin{corollary}[The $36$-site candidate and stability neighborhood \vt{II.2}]\label{cor:36site}
+Index two layers of $18$ sites each by $(v,t)\in\{1,2,3\}\times\{0,\dots,5\}$, demand
+both cliques minus a $3$-star path tree in the left layer ($289$ bits), and supply all
+$324$ cross edges. Every nontrivial cut $(a,b)$ has surplus $(a-b)^2+|\partial_{\mathrm{tree}}A|>0$,
+yet every deleted-tree leaf ($18$ supplies, $16$ demands) and opposite site ($18$ supplies,
+$17$ demands) satisfies Theorem~\ref{thm:3nbr}, excluding any $1$-term implementation.
+At price $P=\sqrt{2r_0+[t\ne t']}$ ($r_0=0$ same layer and $v$; $1$ across layers; $2$
+otherwise), every perturbation $|d-P|\le\frac{1}{4000}$ off the diagonal fails to produce
+a strict violation for any term count $K\ge 1$ and any cross-supply multiplicities
+(with base excess $>371570/10^6$ at $S=328$ and $>832272/10^6+(S-329)\sqrt2$ for $S\ge 329$);
+in particular, the harmonic box of the non-CI group $G=D_8\times C_{2^{1021}}$ ($g=1024$,
+upper-price shift $<\frac{1}{4g}=\frac{1}{4096}<\frac{1}{4000}$) lies wholly inside this
+obstructed neighborhood.
+\end{corollary}
+
+(Theorem~\ref{thm:3nbr} likewise eliminates $11$ of the $13$ minimal $13$-site unit
+bipartite cut candidates at prices $1,\sqrt2$---every deletion tree with $\ge 3$ leaves and
+the one-missing-edge star---leaving only the path and the one-missing-edge cycle.)
+
+\subsection{Complete-bipartite branch-count lower bounds}
+
+Take $m$ matrix sites (\emph{rows}) and $p=m-1$ auxiliary sites (\emph{columns}) in
+$H_{81}\cup\{\text{aux}\}$, with unit supply on every cross edge of $K_{m,p}$ and unit
+demand on both within-side cliques $K_m\sqcup K_p$.
+
+\begin{theorem}[Complete-bipartite branch-count bounds \vt{II.2}]\label{thm:bipartite}
+Over any field $F$, any exact $K$-term implementation of the demand cliques $K_m\sqcup K_p$
+within the coordinatewise supply envelope $K_{m,p}$ (allowing arbitrary local tensors and
+branchwise edge omissions) satisfies
+\[
+ m\ge 3\implies K\ge 2,\qquad
+ m\ge 15\implies K\ge 3,\qquad
+ m\ge 23\implies K\ge 4,\qquad
+ m\ge 31\implies K\ge 5.
+\]
+Consequently, on $H_{81}$ with square-root rank prices, for every odd $3\le m\le 33$ using
+whole auxiliary pairs, no sum of any number of branches each costing at most $R\cdot S$
+gives a strict violation of \eqref{eq:hom-adm}.
+\end{theorem}
+
+\begin{proof}
+At each row, pulling back an external covector yields a linear map $F\colon F^{2^p}\to F^{2^p}$
+with kernel $U$. Call $U$ \emph{large} at parameter $s$ if $\dim U\ge 2^{p-s}$, and
+\emph{small} otherwise. A branch is killed either by one nonzero covector in a large kernel
+$U$ (whose projection onto previously removed rows' legs is \emph{full}, keeping both
+demand cliques nonzero), or by reserving $g$ small-kernel rows plus one column (fixing the
+$g$ supply bits to kill the column map). By the Kruskal--Katona shadow inequality, a
+subspace $U$ of dimension $\ge d/2^s$ fails full projection on at most $s$ singleton legs,
+and on $28$ legs with $\dim U\ge d/32$ has at least $\binom{23}{3}=1771$ full triples
+(since $1+28+\binom{28}{2}+\frac{1770}{1771}\cdot 2^{23}<2^{23}$, \vt{II.2}).
+
+For $K=1,2,3,4$ on pools of $N=3,15,23,31$ rows, let $B_r=r+\sum_{i=0}^{K-r-1}(3+i)$ and
+let $\cA_j$ consist of branches with at least $N-B_{j-1}+1$ large kernels at $s=B_{j-1}-1$.
+Choose the greatest $r$ with $|\cA_r|\ge r$ (all inequalities verified in \vt{II.2}). Kill
+$r$ branches via compatible large-kernel rows (for $r=1$ direct; for $r=2$ since
+$N-B_1+1>s+1$; for $r=3$ by the random-subset bound $2^{-a}+(N-1)2^{-(a-s)}<2^{-s}$; for
+$r=4$ either one branch has $\ge 3$ small kernels at $s=5$ reducing to $r=3$, or all $4$
+have $\ge 29$ large choices, leaving at most $6\cdot 1505+3\cdot 2\cdot 2\cdot 28=9366$
+bad ordered triples out of $28\cdot 27\cdot 26=19656$, so some assignment has at most one
+failure and contracts cleanly). Kill the remaining $K-r$ branches greedily with groups of
+$3,4,\dots,2+K-r$ small-kernel rows and distinct columns. This kills every branch while
+keeping both demand cliques nonzero, contradiction.
+
+Finally, on the $81$ sites of $H_{81}$, Fourier diagonalization of the price matrix
+gives row sum $8\sqrt2+60+42\sqrt6$ and second-largest eigenvalue $-\sqrt2-12+6\sqrt6$
+(verified over all $80$ nontrivial characters in \vt{II.2}). For every odd $3\le m\le 33$,
+the resulting spectral bound forces $\Delta/(p(\sqrt2+\sqrt3))<1,\frac32,2,\frac94$ on
+$[3,13],[15,21],[23,29],[31,33]$ respectively, each strictly below $\log(K_{\min})$ since
+$2^3<3^2$ and $2^9<5^4$.
+\end{proof}
+
+%======================================================================
+\section{Four-Cycle \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Linearization, \texorpdfstring{$G_{64}$}{G64}, Three-Label Balls, and Tensorization}\label{sec:cat0}
+
+\subsection{Universal \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} exclusion of \texorpdfstring{$S_{478}$}{S478}, \texorpdfstring{$S_{473}$}{S473}, and \texorpdfstring{$S_{468}$}{S468}}
+
+In Naik~(2026), Paper~18, three nonlinear parity-cancelling $K_{4,4}$ networks demand
+$12$ bits on all $28$ pairs of $8$ sites ($L=\{0,1,2,3\}$ with center $\{0,2\}$ and outer
+$\{1,3\}$; $R=\{4,5,6,7\}$ with center $\{4,6\}$ and outer $\{5,7\}$), using cross supplies
+$S_{478}$ ($K=1$, rows $(64,38,47,41)$, $(38,12,23,12)$, $(47,23,28,20)$, $(41,12,20,12)$,
+built from two $11$-bit majority splits with flattening rank $44528$),
+$S_{473}$ ($K=2$, removing $\{(0,4),\allowbreak(0,5),\allowbreak(0,6),\allowbreak(0,7),\allowbreak(2,4)\}$),
+and $S_{468}$ ($K=4$, removing also $\{(0,4),\allowbreak(1,4),\allowbreak(2,4),\allowbreak(3,4),\allowbreak(0,6)\}$). Let $E_{\mathrm{act}}$
+be the $12$ active cross edges ($S_e>12$) and $F=\{(1,5),(1,7),(3,5),(3,7)\}$.
+
+\begin{lemma}[$4$-cycle $\mathrm{CAT}(0)$ linearization \vt{II.3}]\label{lem:4cycle}
+Let $u-v-w-v'-u$ be a $4$-cycle in any metric space $(X,d)$ obeying the triangle inequality
+and \eqref{eq:cn}, with side lengths $m+y_1,m+y_2,m+y_3,m+y_4$ ($m\ge 0$, $y_i\ge 0$). Then
+\[
+ d(u,w) + d(v,v') \;\le\; 2\sqrt2\,m + (y_1+y_2+y_3+y_4).
+\]
+\end{lemma}
+
+\begin{proof}
+For $m=0$, the triangle inequality gives $d(u,w),d(v,v')\le\frac12\sum y_i$. By scaling,
+set $m=1$, let $y_1=\max_i y_i$, put $a=y_2,b=y_4,c=y_3\in[0,y_1]$, $s=y_1+a+b+c$, and
+$\alpha=4-2\sqrt2$. If $y_1-c\ge\alpha$, triangle gives
+$d(u,w)+d(v,v')\le 4+a+b+2c=2\sqrt2+\alpha+a+b+2c\le 2\sqrt2+s$. Otherwise
+$c\in[c_0,y_1]$ with $c_0=\max(0,y_1-\alpha)$; Cauchy--Schwarz and \eqref{eq:cn} give
+$d(u,w)+d(v,v')\le\sqrt{2\sum(1+y_i)^2}$, and
+$F(c,a,b)=(2\sqrt2+s)^2-2\sum(1+y_i)^2=\sqrt2\,\alpha s+s^2-2(y_1^2+a^2+b^2+c^2)$
+has $\partial^2 F/\partial c^2=\partial^2 F/\partial a^2=\partial^2 F/\partial b^2=-2<0$,
+so its minimum on $[c_0,y_1]\times[0,y_1]^2$ occurs at one of six corner classes:
+$(y_1,0,0),(y_1,y_1,0),(y_1,y_1,y_1),(c_0,0,0),(c_0,y_1,0),(c_0,y_1,y_1)$. Direct
+substitution (verified algebraically and across all $7^4=2401$ $\Z[\sqrt2]$ grid points in
+\vt{II.3}) yields $F\ge 0$ at every corner.
+\end{proof}
+
+\begin{theorem}[Universal $\mathrm{CAT}(0)$ bounds for $S_{478}$, $S_{473}$, and $S_{468}$ \vt{II.3}]\label{thm:s478-cat0}
+For every $8$-point metric space $(X,d)$ obeying the triangle inequality and \eqref{eq:cn}
+(hence every finite weighted-flag metric over any field, with no $\sqrt\rho$ hypothesis):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $85(D\cdot d)\le 84(S_{478}\cdot d)$ (sharp, attained on $\{1\},\{3\},\{5\},\{7\}$
+and the outer $4$-leaf star);
+\item $D\cdot d\le S_{473}\cdot d$ even without adding $\MST(d)\log 2$ (sharp, attained on
+$\{5\},\{7\}$);
+\item $D\cdot d\le S_{468}\cdot d + 2\,\MST(d)$ (with $S_{468}(C)\ge D(C)$ on all $127$ cuts,
+tight on $8$ cuts).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $m=\min_{e\in E_{\mathrm{act}}}d_e=d_{e^*}$ and write $d_e=m+y_e$ ($y_e\ge 0$,
+$y_{e^*}=0$). For each of the $12$ choices of $e^*\in E_{\mathrm{act}}$, \vt{II.3} verifies
+explicit nonnegative integer (resp.\ half-integer) decompositions into $2$-edge paths
+covering same-side pairs $W$, $3$-edge paths covering $F$, and the $11$ active $4$-cycles,
+keeping $y$-load within capacity on every $e\ne e^*$:
+\begin{itemize}[leftmargin=*]
+\item For $S_{478}$: base deficit is $24624-23880=744m$, while every certificate has
+$4$-cycle weight $\sum c_Q\ge 936$; Lemma~\ref{lem:4cycle} saves
+$936(4-2\sqrt2)m>744m$ (since $125^2=15625>12168=8\cdot 39^2$).
+\item For $S_{473}$: $F$ cancels, base deficit is $288-281=7m$, and $\sum c_Q\ge 12$,
+saving $12(4-2\sqrt2)m>7m$ (since $41^2=1681>1152=2\cdot 24^2$).
+\item For $S_{468}$: base deficit is $288-276=12m$ and $\sum c_Q\ge 8$. If
+$\MST(d)\ge 2m$, saving is $\ge(8(4-2\sqrt2)+4)m=(36-16\sqrt2)m>12m$ ($24^2>2\cdot 16^2$).
+If $\MST(d)<2m$, an MST contains at most $3$ edges of $F=K_{2,2}$ and at most $1$ edge of
+$E_{\mathrm{act}}$, forcing some $f\in W$ with $d(f)<m/2$; replacing paths and $4$-cycles
+covering $f$ saves $>12\cdot\frac32 m=18m>12m$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{The \texorpdfstring{$M_{1024,1}$}{M(1024,1)} matching upgraded from \texorpdfstring{$K=1$}{K=1} to \texorpdfstring{$K\le 8$}{K<=8}}
+
+On the clockwise matching $M_{n,t}$ over $U_n=\ker(\SL_3(\F_2[z]/z^n)\to\SL_3(\F_2))$
+($r=21t<n$, $21$ cyclic transvection ports, $32$ slots per element), any positive gap vector
+$\delta=(\delta_1,\dots,\delta_{n-1})>0$ yields a $\mathrm{CAT}(0)$ weighted-flag metric
+with cycle price $0$, external-arc price $\sqrt{2v_*}$ ($v_*=\|\delta\|_2^2$), and
+matched-pair price $\ge\sqrt{2u_*}$ ($u_*=\|T_r\delta\|_2^2$, where $(T_r\delta)_i=\sum_{j=1}^r\delta_{i+j}$).
+Thus any $K$-term binary network obeying \eqref{eq:hom-adm} for $m$ copies of $M_{n,t}$
+at width $b$ per directed external arc satisfies
+$b/m\ge\frac{16}{21}\sqrt{u_*/v_*}-(\log K)/(21m)$.
+
+\begin{proposition}[Optimal Collatz--Wielandt bracket for $M_{1024,1}$ \vt{II.3}]\label{prop:m1024}
+At $n=1024,t=1$ ($r=21$), $60$ exact integer power iterations of $T_{21}^{\mathsf T}T_{21}$
+together with the Collatz--Wielandt upper bound $\max_j(T_{21}^{\mathsf T}T_{21}x)_j/x_j$
+yield
+\[
+ 15997.174169 \;\le\; 1000\cdot\frac{16}{21}\max_{\delta>0}\sqrt{\frac{u_*}{v_*}} \;\le\; 15997.287577.
+\]
+Since $15997+\frac{3}{21}\approx 15997.142857<15997.174169$, this upgrades the finite
+$15{,}997$-for-$1{,}000$-copies target from $K=1$ to $K\le 8$ terms (whereas
+$\delta_j=j(n-j)$ gave only $15997.034841<15997+\frac{1}{21}$). At slot~$10$ (checked in
+$\SL_3(\F_2[z]/z^{45})$ with no wrap-around), $110$ of $121$ antiparallel crossing pairs
+show strict Laurent degree drops when deleting $g_{10}$ (e.g.\ $(20,20)\to(18,20)$ at
+$s=(1,1)$), yet all $55$ same-direction and all $121$ antiparallel Pl\"ucker pairs keep
+$\max(\mathrm{Br}_1,\mathrm{Br}_2)\ge 42$.
+\end{proposition}
+
+\subsection{Non-negative-type certificates on \texorpdfstring{$G_{64}$}{G64} and \texorpdfstring{$G_{512}$}{G512}}
+
+For any cut metric $\delta_S$, flattening rank across $S$ gives
+$2^{\delta_S\cdot D}\le\sum_{j=1}^K 2^{\delta_S\cdot S_j}$, and any spanning tree $T$ of
+the active sites satisfies $\delta_S\cdot T\ge 1$ whenever $\delta_S\cdot D>0$, so every
+individual cut metric satisfies both \eqref{eq:ord-adm} and \eqref{eq:hom-adm}. Because
+$d\mapsto d\cdot S$ is linear for a fixed common envelope $S$, taking conic combinations
+yields the unconditional chains
+\[
+ \ell_2 \;\subseteq\; \ell_1 \;=\; \CUT \;\subseteq\; \cH_{\F_2}^{\mathrm{env}}\cap\NEG,
+ \qquad
+ \ell_2 \;\subseteq\; \cH_{\F_2} \;\subseteq\; \mathrm{CAT}(0)
+\]
+(whereas $\CUT\not\subseteq\mathrm{CAT}(0)$ and hence $\CUT\not\subseteq\cH_{\F_2}$ for
+branch-varying supplies; for instance, the $2$-wire Pl\"ucker identity
+$[a\ne b][c\ne d]=[a\ne c][b\ne d]\oplus[a\ne d][b\ne c]$ passes \eqref{eq:hom-adm} on the
+$4$-leaf tree with $\max(S_1\cdot d,S_2\cdot d)=D\cdot d$ and fails only cancellation-free
+$\B$-admissibility, while $9$-bit block Pl\"ucker splitting on the $4$-cycle unit square
+violates branch-varying \eqref{eq:hom-adm} at $K=2$). It is open whether
+$\mathrm{CAT}(0)\subseteq\cH_{\F_2}$, or even
+whether every finite-field weighted-flag table lies in $\cH_{\F_2}$.
+
+\begin{theorem}[$T_6$ vs.\ $T_7,T_8$ and parity certificates on $G_{64}$ and $G_{512}$ \vt{II.4}]\label{thm:g64}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The $6$-site flag table $T_6=\mathrm{Star}_3\times_2\mathrm{Star}_3$ lies in
+$\ell_1$ (explicit decomposition $\sum_{9\ (1,1)\text{-cuts}}\frac{\sqrt2}{6}\delta_C+(1-\frac{2\sqrt2}{3})\delta_{(3,0)}$),
+hence in $\cH_{\F_2}^{\mathrm{env}}$. By contrast, $T_7=\mathrm{Star}_4\times_2\mathrm{Star}_3$ violates
+hypermetricity ($9\sqrt2-12>0$) and $T_8=\mathrm{Star}_4\times_2\mathrm{Star}_4$ violates
+negative type ($12\sqrt2-16>0$).
+\item Let $G_{64}\le\SL_2(\F_2[z]/z^4)$ (order $64$) be generated by
+$I+ze_{12}$, $I+ze_{21}$, $I+zJ_2$, with linear degree-flag squared distances $d^2$
+(energy $E=\frac92$, variance $V=34$). The map
+$\chi(M)=(-1)^{c_1(M_{00})\oplus c_1(M_{01})\oplus c_1(M_{10})}$ is a homomorphism
+$G_{64}\to\{\pm 1\}$ equal to $-1$ on all three generators, with even/odd $d^2$-multiplicities
+$E:\{(0,1),(20,6),(32,1),(36,3),(40,21)\}$ and
+$O:\{(6,3),(34,12),(36,3),(38,9),(40,5)\}$. Hence $G_{64}\notin\NEG$ (and thus
+$G_{64}\notin\ell_1,\ell_2$):
+\[
+ \frac12\,\chi^{\mathsf T}D_{64}\chi
+ = 32\bigl(6\sqrt{20}+\sqrt{32}-3\sqrt6-12\sqrt{34}-9\sqrt{38}+16\sqrt{40}\bigr)
+ \;>\; 28.25397 \;>\; 0.
+\]
+The same certificate gives a $63$-site hypermetric violation ($>27.37104$), an explicit
+$28$-site balanced ($14+14$) negative-type violation ($>1.57780$), violations on four
+additional weight spectra including pure binary subspace weights $(0,0,1,1)$, and a
+violation on $G_{512}\le\SL_2(\F_2[z]/z^6)$ (per-vertex diff $>12.0951$; at $k=5$ the sign
+is negative). Meanwhile the $10$-site ball $\{d^2\le 20\}$ of $G_{64}$ is negative type
+(certified by shifted exact rational $\mathrm{LDL}^{\mathsf T}$).
+\item For every even $n$, demanding $1$ bit on $K_n\sqcup K_n$ from $1$ bit on $K_{n,n}$
+passes every cut ($S(C)-D(C)=(a-b)^2\ge 0$), yet violates $T_8$ at $n=4$ ($12\sqrt2>16$)
+and $G_{64}$ at $n=32$ ($>28.25397$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Sharp three-label balls and product variance tensorization}
+
+On $G_{64}$ (with lazy hold probability $\frac14$, $E=\frac92$), the nearest-neighbor
+graph is triangle-free, so every $3$-label subset contains a pair of squared distance
+$\ge 20>18=4E$. To rule out universal wire admissibility one needs a sharp global bound on
+$R$, the least radius of a closed ambient ball covering three distinct indices.
+
+\begin{theorem}[Sharp $\mathrm{CAT}(0)$ three-label ball bound \vt{II.4}]\label{thm:threeball}
+Put $\lambda=2+\sqrt2$. Every complete $\mathrm{CAT}(0)$ placement on $G_{64}$ obeys
+\[
+ R^2 \;\le\; \frac{2+\sqrt2}{3}\,E.
+\]
+Equality is attained by degree scores $(1+\sqrt2,1,-1,-1-\sqrt2)$ (edge square $16$,
+every non-edge square $\ge 16\lambda$), so pointwise strictness for nonconstant wire
+placements alone would separate $G_{64}$ from $\cH_{\F_2}$. On the other hand, the
+local cheap-vertex hypothesis fails even in a single metric tree (taking $22$ independent
+centers with $a^2=6(1-\frac{21}{11}\eta)$, $b^2=6(1+\frac{75}{11}\eta)$, and
+$b/2<r<a$, giving incident squared sum $3a^2<18=4E$ yet all three neighbor distances
+equal to $2r>2\sqrt E$).
+\end{theorem}
+
+\begin{proof}
+For three points at consecutive edges $a,b$ and chord $s$, the barycenter inequality gives
+$4R^2\le\max(a^2+b^2,s^2)$ (since $p\max(q,r)+qr\le\frac14$ for $p+q+r=1$). On each of the
+$24$ alternating octagons of $G_{64}$, let $X_j$ sum squared distances at offset $j$.
+Squared convexity along consecutive offset-$j$ chords at fraction $t\in(0,1)$ gives
+$2t(1-t)(X_j-X_1)\le t^2 X_{j-1}+(1-t)^2 X_{j+1}$, and \eqref{eq:cn} on alternate vertices
+gives $X_4\le 2X_2$. Taking $(j,t)=(3,2-\sqrt2)$ and $(2,1/\sqrt2)$ eliminates $X_3$ and
+gives $X_2\le\lambda X_1$ (exact rational identities checked in \vt{II.4}). Setting
+$T=4R^2$, if one consecutive pair has summed square $\ge T$, the other three disjoint pairs
+each contribute $\ge T/2$, so $X_1\ge\frac52 T>\frac{8}{\lambda}T$ (as $5\sqrt2>6$);
+otherwise every second chord has square $\ge T$, so again $X_1\ge\frac{8}{\lambda}T$.
+Averaging over the $24$ octagons (covering each edge twice) yields $\frac43 E\ge T/\lambda$,
+i.e.\ $R^2\le\frac{\lambda}{3}E$.
+\end{proof}
+
+Finally, let $\rho(T)=\sup\E_T K(X_i,Y_j)$ over complete homogeneous wire cones (with
+$K(x,y)=(\|x\|^2+\|y\|^2-d(x,y)^2)/2$, unit mean-square norms, and at least one side
+barycentered at the tip), and let $B(P)$ be the least constant in $2v_p\le B(P)E_P$ for a
+reversible chain $P$ with positive stationary law $p$ (where $v_p$ is the minimum mean
+squared distance to a center).
+
+\begin{theorem}[Product variance tensorization and sparse ternary walk threshold \vt{II.4}]\label{thm:tensorization}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For any finite joint laws $T,S$, $\rho(T\otimes S)=\max(\rho(T),\rho(S))$.
+\item For any finite collection of half-lazy reversible chains $P_\ell$ ($P_{\ell,ii}\ge\frac12$)
+acting simultaneously and independently,
+\[
+ B\Bigl(\bigotimes_{\ell=1}^m P_\ell\Bigr) = \max_\ell B(P_\ell), \qquad
+ \Gamma\Bigl(\bigotimes_{\ell=1}^m P_\ell\Bigr) \le 2\max_\ell B(P_\ell).
+\]
+\item For any translation jump $Z$ on $\F_3^d$, the prefix bound
+$R:=\max_{\ell\le d}\E_{Z_{<\ell}}\rho_3(\cL(Z_\ell\mid Z_{<\ell}))$ satisfies
+$\rho(W)\le R$ and $(1-R)d\ln 3\le H(Z)$ (using $\frac43>\ln 3$ via
+$1+\frac43+\frac89=\frac{29}{9}>3$), blocking $o(d/\log d)$ bounds from prefix
+conditioning alone.
+\item For any symmetric translation walk $P$ on $\F_3^{k^2}$ with at most $100k^2$ signed
+directions, $B(P)\le\frac{181}{4000}k^2$ at a single scale $k$ suffices for a uniform
+bounded-degree comparison family (exact Taylor check in \vt{II.4}:
+$\frac{1+\ln 24000}{60\ln 3}<\frac{16818}{100000}<1-e^{-100/543}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), tangent and perpendicular projection at $te=\operatorname{bar}Y$ give
+$\E_T[K(X,Y)-K(a,Y)]\le\rho(T)\sqrt{v_p(X)v_q(Y)}$ ($a=\operatorname{bar}_p X$), and a
+positive supremum $r=\rho(W)>0$ is attained with both sides centered and satisfying
+$\E[K(Z,Y_j)\mid i]\le rK(Z,X_i)$ and symmetrically. Testing at conditional barycenters
+$m_i$ (residual variance $u_i^2$) and $v_j$ yields $rA\le\rho(S)\sqrt{AB}$ and
+$rB\le\rho(S)\sqrt{AB}$ ($A=\|u\|_p^2,B=\|v\|_q^2$); thus $r>\rho(S)$ forces $A=B=0$, so
+both lists descend to the first factor and $r\le\rho(T)$. For~(b), on complete wire cones
+$1-1/B(P)=\sup_X\sum_{ij}T_P(i,j)K(X_i,X_j)\le\rho(T_P)$, with equality when $P_{ii}\ge\frac12$
+by diagonal dominance of $K(X_i,X_j)+K(Y_i,Y_j)-K(X_i,Y_j)-K(Y_i,X_j)\ge-\frac12(a_i^2+a_j^2)$.
+Applying~(a) yields $B(\bigotimes P_\ell)=\max_\ell B(P_\ell)$, and triangle inequality
+through the center gives $\Gamma\le 2B$. For~(c), single-trit Fourier characters give
+$H(q)\ge\ln 3-\ln(1+2u^2)\ge(1-u)\ln 3$ for $u\le\rho_3(q)$ (since $\frac43>\ln 3$), and
+chaining yields $(1-R)d\ln 3\le H(Z)$. For~(d), semigroup variance decay gives
+$B(H_t^{\otimes m})\le(1-e^{-t/B(P)})^{-1}=:G$; at $t=d/120$ ($d=k^2$), the Poisson row
+entropy satisfies $h\le t(1+\ln 24000)$, so $B(P)\le\frac{181}{4000}d$ gives
+$2Gh<d\ln 3$ (\vt{II.4}).
+\end{proof}
+
+%======================================================================
+% PART III
+%======================================================================
+\part{Exact Minimal Non-\texorpdfstring{$\ell_1$}{l1} Facets on \texorpdfstring{$26$}{26} Ternary Projections and Partition-Rank Bridges}
+
+\section{Minimal Non-\texorpdfstring{$\ell_1$}{l1} Dichotomy and Gap Anatomy on \texorpdfstring{$P_{26}$}{P26}}\label{sec:p26}
+
+\subsection{The exact separating facet \texorpdfstring{$D'-S_0$}{D'-S0} and minimality of \texorpdfstring{$P_{26}$}{P26}}
+
+Recall the $26$ ternary projections $P_{26}$ with $G_{216}$-invariant supply $S_0$
+having orbit weights $(36,\allowbreak 62,\allowbreak 32,\allowbreak 13,\allowbreak 15,\allowbreak 11,\allowbreak 70,\allowbreak 25)$
+across $\cO_1,\dots,\cO_8$ ($|\Gamma|=153$), augmented supply $S'=S_0+\mathbf{1}_9$
+(adding $9$ rank-$1$ bits, total price $3657+1158\sqrt2$), demand $D'$ with orbit weights
+$(3,\allowbreak 10,\allowbreak 29,\allowbreak 32,\allowbreak 4,\allowbreak 6)$
+($172$ pairs, $3102$ bits, price $2868\sqrt3+234\sqrt2$), and base table $\theta=S_0-D'$,
+$\theta^+=\max(\theta,0)$ (price $3648+1158\sqrt2$).
+
+\begin{theorem}[Minimal non-$\ell_1$ dichotomy of $P_{26}$ \vt{III.1}]\label{thm:p26-facet}
+Let $R=\sqrt{r}$ be the square-root subspace distance on $P_{26}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Exact separating facet.)} For every subset $S\subseteq\{0,\dots,25\}$,
+$(D'-S_0)\cdot\delta_S\le 0$, with equality on exactly $432$ cuts ($25\notin S$). On
+$R=\sqrt{r}$,
+\begin{align*}
+ (D'-S_0)\cdot R &= -3648 - 924\sqrt2 + 2868\sqrt3 \approx +12.788384 > 0,\\
+ (D'-S')\cdot R &= -3657 - 924\sqrt2 + 2868\sqrt3 > 0.
+\end{align*}
+Hence $R\notin\CUT_{26}$.
+\item \emph{(Strict minimality.)} For every proper subset $U\subsetneq\{0,\dots,25\}$,
+$R|_U\in\CUT_{|U|}$. Consequently, no single-term ($K=1$) or common-envelope
+($S_1,\dots,S_K\le S$) binary wire identity of any kind (linear or
+nonlinear, arbitrary term count $K$, any tensor power) on any proper subset of $P_{26}$ can
+violate \eqref{eq:hom-adm} at $R=\sqrt{r}$ (including the $16$-site non-Fano subset, the
+$20$-site induced supply region, the $20$-site binary-flag obstruction, and the $21$-site
+one-pole obstruction).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), fix $25\notin S$ by complement symmetry. The order-$108$ subgroup $H$ splits the
+$2^{12}=4096$ subsets of points $\{0,\dots,11\}$ into $120$ orbits. For each representative
+$P$, each $b_O\in\{0,1\}$, and each $N\subseteq\{12,13,14\}$, \vt{III.1} sweeps all
+$2^9=512$ subsets of the far planes $\{15,\dots,23\}$ by exact integer Gray code, proving
+$(D'-S_0)\cdot\delta_S\le 0$ on all $2^{25}$ cuts (with $432$ tight cuts). Collecting
+$D'-S_0$ by rank gives $(-3648,-924,2868)$, certified strictly positive over $\Q(\sqrt2,\sqrt3)$
+via exact integer square-root intervals.
+
+For~(b), $G_{216}$ has exactly three vertex orbits: poles $\{24,25\}$ (size~$2$), near
+sites $\{0,1,2,12,13,14\}$ (size~$6$), and far sites $\{3,\dots,11,15,\dots,23\}$
+(size~$18$). Exact Gaussian elimination over $\Q(\sqrt2,\sqrt3)$ in \vt{III.1} produces
+strictly positive orbit-averaged cut decompositions for all three $25$-site
+representatives: $P_{26}\setminus\{I\}$ ($19$ orbits, $|\mathrm{Stab}|=108$,
+$\min w_c>103889/(5\cdot 10^8)$), $P_{26}\setminus\{0\}$ ($33$ orbits, $|\mathrm{Stab}|=36$,
+$\min w_c>62519/(1.25\cdot 10^8)$), and $P_{26}\setminus\{3\}$ ($55$ orbits,
+$|\mathrm{Stab}|=12$, $\min w_c>579229/10^9$). Every entry of every pair is verified
+identically over $\Q(\sqrt2,\sqrt3)$, and membership in $\CUT$ is hereditary.
+\end{proof}
+
+\begin{remark}[$1$-term affine exclusion of $S_0\to D'$ and $S'\to D'$ \vt{III.1}]
+On the $5$-subspace metric $d_2$ of $\F_2^2$ (isometric to $K_{2,3}\in\cK_{\mathrm{sub}}(\F_2)$),
+\vt{III.1} exhibits an explicit $26$-site assignment with $(D'-S_0)\cdot d_2>18$ (in fact
+$+344$), whence $(D'-S')\cdot d_2>0$ as well, ruling out $1$-term $\F_2$-linear
+implementations of $nS_0\to nD'$ and $nS'\to nD'$.
+\end{remark}
+
+\subsection{Exact anatomy of the \texorpdfstring{$+9$}{+9} and \texorpdfstring{$+12.79$}{+12.79} duality gap and \texorpdfstring{$D_{55}$}{D55}}
+
+The single-cut LP optimum on $P_{26}$ is $\pr(\theta^+)=3648+1158\sqrt2$, lying exactly $9$
+units below $\pr(S')=3657+1158\sqrt2$ and $12.788384\ldots$ units below $\pr(D')$. Across
+all $2^{25}-1$ nontrivial cuts, $\theta^+$ has exactly $431$ tight cuts (forming $13$
+$G_{216}$-orbits), while $S'$ has minimum slack $1$ on $37$ cuts ($0$ tight cuts).
+
+\begin{theorem}[Gap anatomy, exact dual polytope, and $D_{55}$ \vt{III.2}]\label{thm:p26-gap}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Exact dual sum and strict covers.)} In the $8$-orbit dual certificate for
+$\theta^+$ (covering $278$ of $431$ tight cuts), the exact dual weights sum to
+$\sum_{i=1}^8 z_i=\frac{481}{53}-\frac{873}{212}\sqrt2<3.26<9<\pr(D')-\pr(\theta^+)$, so
+complementary slackness does not keep tight cuts closed. Opening all $431$ tight cuts
+simultaneously ($M_{\mathrm{tight}}y\ge 1$) has exact LP minimum $\pr(s)\ge 5289.2569$
+($s\ge 0$, all $2^{25}-1$ cuts) and exact $y\ge 0$ LP minimum $\frac{37}{8}=4.625$.
+Over integers $y\in\Z_{\ge 0}^{153}$, the minimum is achieved by
+$S''=\theta^++\mathbf{1}_{\{(0,25),(3,12),(4,17),(3,6),(9,24),(18,21)\}}$ at exact excess
+$3+3\sqrt2$ above $\theta^+$ ($\pr(S'')=3651+1161\sqrt2$), having $0$ tight cuts and
+minimum slack $1$ on exactly $88$ of all $2^{25}-1$ cuts.
+\item \emph{(Exact forced supply bounds.)} Eighteen exact rational LP dual certificates
+(embedded verbatim in \vt{III.2}) prove that every $s\in\Z_{\ge 0}^{153}$ satisfying all
+$2^{25}-1$ cuts and $\pr(s)\le\pr(D')$ obeys:
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$\cO_1$ ($6$) & $\cO_2$ ($18$) & $\cO_3$ ($6$) & $\cO_4$ ($6$) & $\cO_5$ ($18$) & $\cO_6$ ($54$) & $\cO_7$ ($27$) & $\cO_8$ ($18$)\\
+\midrule
+$[9,57]$ & $[37,92]$ & $[14,55]$ & $[0,40]$ & $[0,38]$ & $[0,31]$ & $[46,92]$ & $[1,64]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+in particular forcing $75$ of $153$ supply edges strictly positive, with
+$\sum_e(s_e-\theta^+_e)\in[-41,74]$ and $\sum_{C=1}^{431}\Delta_C\le 3529$.
+\item \emph{(Single-network thresholds around $\theta^+$.)} On $\theta^+$, all $153$
+edges of $\Gamma$ fail the open-edge lemma of Paper~18, and $9/13$ tight-cut orbits
+($378/431$ cuts) fail the coupled word-space bound (Paper~18, Theorem~6.8). No $1$-, $2$-,
+or $3$-rank-$1$-edge shift $y\in\{0,1\}^{153}$ cures all $153$ open-edge clauses; all $54$
+minimum-cost ($1+3\sqrt2$) solutions still fail the coupled word-space bound on their $9$
+surviving tight cuts; the binary optimum curing both is $4\sqrt2$
+($\{(12,24),(10,11),(9,10),(12,14)\}$, $5$ tight cuts with margins $[0,0,0,0,1]$). Once
+slack $\ge 1$ everywhere ($S'',S'$), minimum singleton slack is $72$ and both single-cut
+tests become vacuous.
+\item \emph{(Exact $55$-point integer $\mathrm{CAT}(0)$ extension and Pl\"ucker check.)}
+Extending $R=\sqrt r$ on $P_{26}$ to all $28$ subspaces of $\F_3^3$, the center $o$,
+the $13$ plane midpoints $m_H$, and the $13$ point midpoints $n_p$ yields an integer table
+$Q_{55}=4d^2\in\{0,1,2,3,4,6,8,12\}$ obeying all $26235$ triangles, all $341055$
+quadruples, all $16500$ $\mathrm{CN}(8)$ inequalities, and all $37401$ $\mathrm{JMC}(4)$
+midpoint-convexity inequalities (with $12/12$ Hall matching for $p\in H$). Although
+$P_{26}$ fails negative type ($\theta'\cdot r=-3099<0$, $b^{\mathsf T}rb=+8$ on
+$\{22,11,7,12\}$ vs.\ $\{6,5,13,21\}$, and its $7$-site star $\{3,25,24,12,15,18,21\}$
+embeds isometrically into $\mathrm{Star}_4(1/\sqrt2)\times\R^2$ and already fails CND),
+$R$ satisfies all $306$ Pl\"ucker rectangle inequalities \eqref{eq:ord-adm} ($252$ rank-$3$
+via $2\sqrt3<\log(4+2^{2\sqrt2})$, $54$ rank-$2$ via $2\sqrt2<3$), all $n$-fold powers,
+grouped $n=15$ ($w=22$), and the $2^{1464}$-term unmerged expansion.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+In Theorem~\ref{thm:p26-gap}(a) and~(c), \vt{III.2} verifies all cut scans, feasibility,
+zero tight cuts, dual lower bounds, and all $54$ and $4\sqrt2$ witnesses in pure integer
+and rational arithmetic; the exhaustive optimality of $S''$ ($22.97\times 10^6$ B\&B
+nodes), $1+3\sqrt2$ ($3.60\times 10^6$ evaluations), and $4\sqrt2$ ($13.36\times 10^6$
+B\&B nodes) rests on separate compiled integer branch-and-bound searches.
+\end{remark}
+
+%======================================================================
+\section{The Minimal \texorpdfstring{$9$}{9}-Site Witness \texorpdfstring{$K_{2,7}$}{K(2,7)} and Partition-Rank Bridges}\label{sec:k27}
+
+\begin{theorem}[Exact $\CUT$ threshold of $\sqrt{K_{2,n}}$ and $M_2(\F_p)$ realizations \vt{III.1,III.3}]\label{thm:k27}
+Let $K_{2,n}$ be the distance table on $A\sqcup B$ ($|A|=2$, $|B|=n$) equal to $1$ across
+$(A,B)$ and $2$ within each part, and put $R=\sqrt{K_{2,n}}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Exact $\CUT$ threshold.)} We have $R\in\CUT_{2+n}$ for $n\in\{3,4,5,6\}$
+(explicit positive $\Q(\sqrt2)$ orbit decompositions in \vt{III.3}), and
+$R\notin\CUT_{2+n}$ for all $n\ge 7$. For every odd $n=2m+1\ge 7$, setting
+$D_m=m^2(a_1,a_2)+K_n(B)$ and $S_m=mK_{2,n}(A,B)$ gives $(D_m-S_m)\cdot\delta_S\le 0$ for
+all cuts $S$, while
+\[
+ R\cdot D_m = m(3m+1)\sqrt2 \;>\; m(4m+2) = R\cdot S_m,
+ \qquad \frac{R\cdot D_m}{R\cdot S_m}\xrightarrow{m\to\infty}\frac{3\sqrt2}{4}.
+\]
+At $n=7,m=3$ ($9$ sites), $R\cdot(D_3-S_3)=30\sqrt2-42>0$.
+\item \emph{(Odd-prime matrix realization.)} For every prime $p\equiv 3\pmod 4$, $-1$ is a
+nonresidue mod~$p$, so $1+t^2\not\equiv 0\pmod p$. The $p+3$ matrices $0$, $I_2$,
+$\operatorname{diag}(0,1)$, and $P_t=(1+t^2)^{-1}\sm{1&t\\t&t^2}$ ($t\in\F_p$) in $M_2(\F_p)$
+satisfy $\rk_{\F_p}(M_i-M_j)=K_{2,p+1}(i,j)$. At $p=7$ this realizes $K_{2,8}$ (hence
+$K_{2,7}$ on $9$ sites) in $M_2(\F_7)$.
+\item \emph{(Binary subspace barrier.)} For every $n\ge 1$,
+$R=\sqrt{K_{2,n}}\in\sqrt{\cS_{\F_2}^{\mathrm{lin}}}\subseteq\cS_{\F_2}^{\mathrm{lin}}$,
+so no $1$-term $\F_2$-linear wire network can violate \eqref{eq:hom-adm} on $\sqrt{K_{2,n}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), a cut with $|S\cap A|=k_a\in\{0,1\}$ and $|S\cap B|=k_b$ gives
+$(D_m-S_m)\cdot\delta_S=-k_b(k_b-1)\le 0$ ($k_a=0$) and $-(k_b-m)(k_b-m-1)\le 0$ ($k_a=1$),
+while $2(3m+1)^2-(4m+2)^2=2((m-1)^2-2)\ge 4>0$ for $m\ge 3$. In~(b), distinct symmetric
+rank-$1$ idempotents $P,Q\in M_2(\F_p)$ have distinct column and row spaces, so
+$\rk(P-Q)=2$ (checked across all $45$ pairs in $M_2(\F_7)$ in \vt{III.3}). In~(c), place
+$x_{a_1}=(1,0,0,0,\mathbf 0)$, $x_{a_2}=(1,1,1,0,\mathbf 0)$, and
+$x_{b_k}=(0,0,0,1,e_k,e_k)\in\F_2^{4+2n}$ ($1\le k\le n$); then $x_i\cdot x_i=1$ and
+$x_i\cdot x_j=0$ across $(A,B)$, $1$ within each part. Applying the finite-field
+involution construction of Theorem~\ref{thm:ratio2}(a) over $\F_{2^d}$ ($2^d-1>2(2n+3)$;
+verified over $\F_{256}$ for $K_{2,7}$ in \vt{III.3}) realizes $\sqrt{K_{2,n}}$ exactly in
+$\sqrt{\cS_{\F_2}^{\mathrm{lin}}}$. (Directly on $\F_2^2$, $(D_3-S_3)\cdot d_2=+8>0$.)
+\end{proof}
+
+Exact $\Q(\sqrt2,\sqrt3)$ positive orbit-averaged cut decompositions in \vt{III.3} also
+place $P_{26}\setminus\{O,I\}$ ($24$ sites), the $20$-site induced supply region $F$,
+the $20$-site binary-flag obstruction, the $18$-site far region, $F_7^-\cup\{O,I\}$ ($16$
+sites), $F_7\cup\{O,I\}$ ($16$ sites), the $16$-site $\F_3^4$ $1$-pole configuration, and
+the $8$-site octagon $(1,\sqrt2,\sqrt3,\sqrt2)$ inside $\CUT$.
+
+\begin{proposition}[Super-diameter $W_3$ bound and $M_n(\F_3)$ partition ranks \vt{III.3}]\label{prop:w3-mn}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Any simultaneous additive $\F_2$ tensor price extending $R=\sqrt{\rk_{\F_3}}$ on
+$M_3(\F_3)$ with triple-excitation price $w(\{x,y,z\})$ obeys, on $(1,1,2)$-triangles,
+\[
+ \E_{\mathrm{tri}(1,1,2)}[w(\{x,y,z\})] \;\ge\; \frac{2+13\sqrt2+3\sqrt3}{18} \;\approx\; 1.421163 \;>\; \sqrt2,
+\]
+strictly above the triangle diameter $\sqrt2$ (since $(2+3\sqrt3)^2-(5\sqrt2)^2=12\sqrt3-19>0$,
+$432>361$).
+\item For any assignment $x\mapsto C_x$ of even binary codes to $M_n(\F_3)$, pulling back
+the homogenized subobjects $H_{C_x}$ along $X\mapsto\operatorname{diag}(X\otimes I_r,0)$
+gives $17L_{3r}\le 48L_r$ for all $1\le r\le\lfloor n/3\rfloor$, whence base-$3$
+subadditivity implies $L_n\le\frac{65}{31}n^{\log_3(48/17)}L_1$ for all $n\ge 1$
+($\log_3(48/17)\approx 0.94482<1$).
+\item Three obstructions block lifting~(b) to squared distances $M_j$ on $\cY$:
+(i)~$L_j\le\frac12 d_j$ scales like unsquared distance (and can vanish on $3$ lines of
+$\F_2^2$); (ii)~for formal range-$m$ tables with $b_s(k)=\sqrt{k^2+s}-k$,
+$M_s(m)/(sM_1(m))\to 1$ as $m\to\infty$ for every fixed $s\ge 1$ (bracketed at $m=1024$ in
+\vt{III.3}); and (iii)~every rank-$r$ Cayley walk $P_r$ on $M_n(\F_3)$ (and $P_1^j$ for
+$j\le n/2$, and product walks on $M_3(\F_3)^k$) has score $\ge 1-o(1)>\frac12$ (exact
+integer $\log$ checks at $n\in\{3,4,5,10,20\}$ in \vt{III.3}).
+\end{enumerate}
+\end{proposition}
+
+%======================================================================
+% PART IV
+%======================================================================
+\part{Mask-Quotiented Circuit Sparsity, Randomized Fingerprinting, Gray-Code Masking, and Projective \texorpdfstring{$\PGL_2(\F_{2^d})$}{PGL2(F(2\textasciicircum d))} Routing}
+
+\section{Mask-Quotiented Sparsity, Extended-BCH, and \texorpdfstring{$O(N)$}{O(N)} Fingerprinting}\label{sec:mask-sparse}
+
+In Naik~(2026), Paper~24, Theorem~14.1, an exact fan-in-$2$ meeting-ball identity showed
+that every single-output full-$B_2$ circuit of size $s$ computing $\ShiftEq_D$ ($D=2^d$,
+$N=2D+d$) obeys $s\cdot\mu_{\mathrm{unp}}\ge(\frac12-o(1))N\log N$, while global-parity
+encryption $X'_i=X_i\oplus\bigoplus_r X_r$ inflated standard $|\supp_{\mathrm{unp}}|$ to
+$D$. We now defeat global parity---and every linear or nonlinear $r$-bit mask with
+$r=(\log N)^{1/2-\epsilon}$---unconditionally, and pinpoint the exact frontier at
+$r=\Theta(\sqrt{\log N})$ and exactness.
+
+Let $\PermFam_D$ accept $(X,Y,\pi)\in\{0,1\}^D\times\{0,1\}^D\times\Pi$ iff
+$X_i=Y_{\pi(i)}$ for all $i\in[D]$, where $\Pr_{\pi\sim\Pi}[\pi(q)=c]=1/D$ for all
+$q,c\in[D]$ (covering $\ShiftEq_D$, $\AffineEq_D$ over $\F_{2^d}$, and Regime-I
+$\PermEq_d$ with active window $[m]$).
+
+\begin{theorem}[Linear-mask-quotiented unpaired-sparsity bound \vt{IV.1}]\label{thm:mask-lin}
+Fix any partition $\cP$ of $[D]$ into $K$ disjoint blocks $\alpha$ of size $|\alpha|\le t$,
+and pick one nonzero vector $v_\alpha\in\F_2^D$ with $\supp(v_\alpha)\subseteq\alpha$ for
+each $\alpha\in\cP$. For any gate $g$ in $C$ (or in $C_{\mathrm{core}}$ after cutting any
+mask wires $M(X),M(P_\pi^{-1}Y)$ invariant under all $v_\alpha$), define
+\[
+ \supp_{\mathrm{unp}}^{(v)}(g|_\pi)
+ := \bigl\{\alpha\in\cP : \exists(X,Y),\ g|_\pi(X\oplus v_\alpha,Y\oplus P_\pi v_\alpha)\ne g|_\pi(X,Y)\bigr\},
+\]
+and $\mu_{\mathrm{unp}}^{(v)}:=s^{-1}\E_{\pi\sim\Pi}\sum_g|\supp_{\mathrm{unp}}^{(v)}(g|_\pi)|$.
+Then for every integer $R\ge 2$,
+\[
+ s\cdot\mu_{\mathrm{unp}}^{(v)}
+ \;\ge\; \left(1 - \frac{t\,s\bigl((R-2)2^R+2\bigr)}{KD}\right)K(R-1).
+\]
+Consequently, whenever $\mu_{\mathrm{unp}}^{(v)}(C_{\mathrm{core}})=O(1)$, we have:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Global parity defeated} ($r=1,t=2,v_k=e_{2k}+e_{2k+1}$): $s\ge(\frac14-o(1))N\log N$.
+\item \emph{Dense circulant $(1+S+S^2)^{-1}$ defeated} ($t=3,v_k=e_{3k}+e_{3k+1}+e_{3k+2}$):
+$s\ge(\frac16-o(1))N\log N$.
+\item \emph{Extended Hamming mask defeated} ($r=d+1,t=4$): $|C_{\mathrm{core}}|\ge(\frac18-o(1))N\log N$.
+\item \emph{Any $r$-bit linear mask} ($t=r+1$ by rank-nullity): exponent $q=\frac12+\epsilon$
+for all $r=(\log N)^{1/2-\epsilon}$ ($\epsilon>0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For fixed $\pi$ and $\alpha\in\cP$, put $\phi_\alpha^X:X\mapsto X\oplus v_\alpha$ and
+$\phi_\alpha^Y:Y\mapsto Y\oplus P_\pi v_\alpha$. Since $C|_\pi$ depends on both
+involutions, let $m_\alpha$ be an ancestor-minimal gate depending on both. By minimality,
+its two input pins depend on one involution each (say $u$ on $\phi_\alpha^X$ only, $v$ on
+$\phi_\alpha^Y$ only). Any gate depending on $\phi_\alpha^X$ and invariant under
+$\phi_\alpha^Y$ satisfies $\alpha\in\supp_{\mathrm{unp}}^{(v)}$, and symmetrically for $v$.
+Walking backwards along $\phi_\alpha^X$-dependent inputs from $u$ reaches some $X_p$
+($p\in\alpha$), visiting $\ge\mathrm{dist}_\to(X_p,m_\alpha)-1$ distinct gates; the
+disjoint walk from $v$ reaches some $Y_{\pi(q)}$ ($q\in\alpha$). Thus
+$\sum_g|\supp_{\mathrm{unp}}^{(v)}(g|_\pi)|\ge\sum_{\alpha\in\cP}(\min_{p,q\in\alpha}\mathrm{mdist}(X_p,Y_{\pi(q)})-2)_+$.
+(Fixing any $v_\alpha$-invariant mask outputs keeps $C|_\pi$ exact on the $4$-point square
+generated by $\phi_\alpha^X,\phi_\alpha^Y$.) By uniformity of $\pi$ and disjointness of
+$\cP$, the meeting-ball count (Paper~24, Theorem~14.1) gives
+$\E_\pi[\#\{\alpha:\min_{p,q\in\alpha}\mathrm{mdist}\le R\}]\le ts((R-2)2^R+2)/D$,
+completing the proof.
+\end{proof}
+
+\begin{theorem}[Universal nonlinear $r$-bit-mask pigeonhole bound \vt{IV.1}]\label{thm:mask-nl}
+Let $M\colon\{0,1\}^D\to\{0,1\}^r$ be any (arbitrary nonlinear) function and let $\cP$
+partition $[D]$ into $K$ blocks $\alpha$ of size $t>r$. Call $\alpha$ \emph{live at $z$}
+if its fiber $F_\alpha(z_{\bar\alpha};M(z))=\{a\in\{0,1\}^t:M(a,z_{\bar\alpha})=M(z)\}$
+has size $\ge 2$, and fix a canonical distinct pair $(a,b)\in F_\alpha$. Defining
+$\mu_{\mathrm{unp}}^{(M,\cP)}(C_{\mathrm{core}})$ as the expected average number of live
+blocks $\alpha$ on which a core gate differs between $(a,a;z_{\bar\alpha})$ and
+$(b,b;z_{\bar\alpha})$ (after cutting the outputs of $M(X),M(P_\pi^{-1}Y)$), every $R\ge 2$
+obeys
+\[
+ s_{\mathrm{core}}\cdot\mu_{\mathrm{unp}}^{(M,\cP)}(C_{\mathrm{core}})
+ \;\ge\; (1-2^{r-t})\left(1-\frac{t\,s\bigl((R-2)2^R+2\bigr)}{KD}\right)K(R-1).
+\]
+This covers $\MAJ(X)$, separate $\MAJ(X),\MAJ(Y)$ ($2r$ bits, $t>2r$), degree-$2$ cyclic
+bent $\bigoplus_i X_i X_{i+1}$, and joint inner product $\IP(X,Y)=\bigoplus_i X_i Y_i$
+(which is affine on clean shifts $\alpha\cap\pi(\alpha)=\emptyset$, probability
+$\ge 1-t^2/D$, so $t=3$ yields $|C_{\mathrm{core}}|\ge(\frac16-o(1))N\log N$). All cases
+are audited gate by gate on $\ShiftEq_4$ and $\ShiftEq_8$ in \vt{IV.1}.
+\end{theorem}
+
+\begin{proof}
+At most $2^r$ strings $z_\alpha\in\{0,1\}^t$ can be singletons in their $M$-fiber, so
+$\Pr_{z_\alpha}[|F_\alpha|\ge 2]\ge 1-2^{r-t}$. For any live $\alpha$ and canonical pair
+$a\ne b\in F_\alpha$, fixing $M$ to $M(z)$ leaves $C|_\pi$ exact on the $4$-point square
+$\{(a,a),(a,b),(b,a),(b,b)\}\times\{(z_{\bar\alpha},z_{\bar\alpha})\}$, where $\PermFam_D$
+reduces to $[x=y]$. The same ancestor-minimal gate and disjoint backward-walk argument
+produces $\ge(\min_{p,q\in\alpha}\mathrm{mdist}(X_p,Y_{\pi(q)})-2)_+$ core gates differing
+between $(a,a)$ and $(b,b)$ independently of $z$. Independence of $z$ and $\pi$ completes
+the proof.
+\end{proof}
+
+\begin{theorem}[$\AGL_1(\F_{2^d})$ rigidity and extended-$\BCH$ barrier \vt{IV.1}]\label{thm:bch}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For $D=2^d\ge 4$, the centralizer of $\AGL_1(\F_{2^d})$ in $\GL_D(\F_2)$ is
+strictly $\{I,I+J\}$, eliminating the dense circulant automorphisms that exist for
+$\ShiftEq_D$.
+\item For every even $d=2h$ and integer $t\ge 1$, the extended binary $\BCH$ matrix
+$A_{\mathrm{ext}}\in\F_2^{(td+1)\times D}$ with columns $(1,x,x^3,\dots,x^{2t-1})$
+($x\in\F_{2^d}$) has minimum kernel weight $\ge 2t+2$, is $\AGL_1(\F_{2^d})$-equivariant
+via Frobenius trace collapse ($\langle a_{\mathrm{ext}}(a^{-1}(y+b)),M\rangle=\langle a_{\mathrm{ext}}(y),T_{a,b}(M)\rangle$),
+and admits a Bucket-XOR/Hadamard encoder (splitting $td$ rows into $2t$ chunks of size
+$h=d/2$) of total size $(6t+3)D+O(td\sqrt D+t^2 d^3)$. At $t=\lceil\sqrt d\rceil$, size is
+$O(N\sqrt{\log N})$ and $\ker(A_{\mathrm{ext}})$ has no nonzero vector of weight
+$\le 2\lceil\sqrt d\rceil+1$, capping Theorem~\ref{thm:mask-lin} at $\Omega(N\sqrt{\log N})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(a), $2$-transitivity of $\AGL_1(\F_{2^d})$ restricts commuting matrices to
+$\{0,I,J,I+J\}$; $0,J$ are singular and $(I+J)^2=I$ since $D$ is even (checked exhaustively
+over all $65536$ matrices at $D=4$ in \vt{IV.1}). In~(b), a nonzero codeword of weight
+$w\le 2t+1$ has even weight $w\le 2t$ by row~$0$; Frobenius squaring gives $\sum_{x\in S}x^j=0$
+for $0\le j\le 2t-1$, contradicting Vandermonde invertibility. Expanding
+$\sum_m\tr(\mu_m(cy+e)^{2m+1})$ and collapsing each even power $k=2^q(2j+1)$ via
+$\tr(\nu_k y^{2^q(2j+1)})=\tr(\nu_k^{2^{-q}}y^{2j+1})$ gives $T_{a,b}$. Each $h\times D$
+chunk has only $2^h=\sqrt D$ column vectors, giving $\le(2t+1)D+td\sqrt D$ gates for
+$M=A_{\mathrm{ext}}X$ and the same bound to unmask/remask $X',Y'$.
+\end{proof}
+
+\begin{theorem}[Randomized error-vs-size tradeoff for $\ShiftEq_D$ \vt{IV.1}]\label{thm:shifteq-rand}
+For every even $d=2h$ ($D=2^d$) and integer $k\ge 1$, set $m=(k+1)d\ge 4$ and pick a
+uniformly random monic irreducible polynomial $p(t)\in\F_2[t]$ of degree $m$
+($\alpha=t\bmod p\in\F_{2^m}^\times$). Then there is a full-$B_2$ circuit of size
+$(6k+12+o(1))D=(3k+6+o(1))N$ computing $\ShiftEq_D$ with zero false negatives and
+false-positive probability $<2D^{-k}$ on every rejecting input. In particular:
+\begin{itemize}[leftmargin=*]
+\item at $k=1$ (error $<2/D$): linear size $(9+o(1))N$;
+\item at $k=\lceil\sqrt d\rceil$ (error $<2\cdot 2^{-(\log D)^{3/2}}$): size $O(N\sqrt{\log N})$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+A one-hot decoder for $s$ and prefix-OR compute $b_i=\mathbf{1}[i\ge D-s]$ in $\le 3D+d$
+gates. Setting $X_{\mathrm{lo},i}=X_i\wedge\bar b_i$ and $X_{\mathrm{hi},i}=X_i\wedge b_i$
+($2D$ gates) gives $(S_s X)(t)=t^s X_{\mathrm{lo}}(t)+t^{s-D}X_{\mathrm{hi}}(t)\pmod{t^D-1}$.
+Bucket-XOR evaluates $X_{\mathrm{lo}}(\alpha),X_{\mathrm{hi}}(\alpha),Y(\alpha)\in\F_{2^m}$
+in $\le 3(2(k+1)D+(k+1)d\sqrt D)$ gates; repeated squaring computes $\alpha^D,\alpha^s,\alpha^{D+s}$
+in $O(m^3)$ gates; testing $\alpha^{D+s}X_{\mathrm{lo}}(\alpha)+\alpha^s X_{\mathrm{hi}}(\alpha)=\alpha^D Y(\alpha)$
+accepts iff $p\mid((S_s X)(t)-Y(t))$. Any nonzero $f$ of degree $<D$ has $<D/m$ degree-$m$
+irreducible factors, while M\"obius inversion gives $I_2(m)\ge(2^m-2\cdot 2^{m/2})/m>2^m/(2m)$
+for all $m\ge 4$ (\vt{IV.1}), yielding error probability $<2D^{-k}$.
+\end{proof}
+
+\begin{remark}[Bounded-fan-in no-barycenter barrier \vt{IV.1}]
+On a connected degree-$4$ (or cycle-replaced degree-$3$) graph $G_M^*$ with
+$\Gamma(G_M^*)\le C_{\mathrm{FM}}\log M$ and order $M=cN\sqrt{\log N}$, softmax
+multiplicative-weights adaptive concatenation yields amortized $\F_2$ tensor networks with
+bounded ball growth and hard $\ell_\infty$ edge load $\|b/n\|_\infty=O(1/c)$ on every
+branch word (without any high-degree barycenter). Meanwhile a balanced XOR tree of $2D-1$
+gates places all $D$ inputs in the ancestor cone of every wire at depth $\lceil\log D\rceil+1$.
+Exact finite $\ell_1$-vs-$\mathrm{CAT}(0)$ ratios on hypercubes, cycle-replaced $Q_3,Q_4$
+($\frac{37}{12}$ vs.\ $\frac92$, $\frac{37}{8}$ vs.\ $6$), and Petersen ($\frac32$) are
+checked in \vt{IV.1}.
+\end{remark}
+
+%======================================================================
+\section[Gray-Code 3-Wise-Independent Masking, F\_\{2\textasciicircum m\}-Betweenness, and Existential Networks]{Gray-Code \texorpdfstring{$3$}{3}-Wise-Independent Masking, \texorpdfstring{$\F_{2^m}$}{F(2\textasciicircum m)}-Betweenness,\\and Existential Networks}\label{sec:3wi}
+
+Recall Regime-I $\PermEq_d$ ($d\ge 3$, $D=2^d$, $b=d$, $k=\lfloor D/(2d)\rfloor$,
+$N=D+2kd$): uniform $X\in\{0,1\}^D$ and $A=(a_1,\dots,a_k)\in\Z_D^k$, with
+$Y_{j,t}=X_{(a_j+t)\bmod D}$. Every $B_2$ circuit deciding $\PermEq_d$ has
+control-information flow $\Phi_{\mathrm{wire}}(C):=\sum_e I(W_e;A)\ge kd$ (every address
+bit is essential). Earlier $\Theta(N^2)$-size lookup circuits $C_d$ gave
+$\Phi_{\mathrm{wire}}\le kd+93d^2$ (note that accounting for shared level-$0$ fan-outs
+$k$ and $2k$ corrects the per-mux tree weight sum from $\frac{76}{3}$ to $\frac{100}{3}$,
+yielding the exact bound $\Phi_{\mathrm{tree}}(C_d)\le kd+100d^2\log e<kd+145d^2$ and
+degree-$3$ network bound $\Phi_{\mathrm{ctrl}}(N_d)\le 145d^2$, crossing $kd$ at $d=17$ and
+$N/d$ at $d=19$, \vt{IV.2}). We now match $kd+O(d^2)$ even at size $O(N\log N)$ and with
+exact zero mutual information on every gate-incident triple.
+
+\begin{theorem}[Gray-code $3$-wise-independent GMW-masked compiler \vt{IV.2}]\label{thm:3wi}
+For every $d\ge 8$, there exists a deterministic full-$B_2$ circuit $C_d^{3\mathrm{wi}}$
+deciding $\PermEq_d$ on all $2^N$ inputs with:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item size $O(N\log N)$ using the AKS sorting network~\cite{AKS} (or explicitly
+$O(N\log^2 N)$ using Batcher's odd-even mergesort~\cite{Batcher});
+\item $\Phi_{\mathrm{wire}}(C_d^{3\mathrm{wi}})=kd+O(d^2)=(\frac14+o(1))N$ and
+$\Phi_{\mathrm{tree}}(C_d^{3\mathrm{wi}})=kd+O(d^2)$;
+\item a degree-$3$ network $N_d^{3\mathrm{wi}}$ of the same asymptotic size with
+$\Phi_{\mathrm{ctrl}}(N_d^{3\mathrm{wi}})=O(d^2)=O(\log^2 N)$;
+\item exact zero mutual information $I((W_{\mathrm{in}_1(g)},W_{\mathrm{in}_2(g)},W_g);A)=0$
+on every wire and every gate-incident triple inside its masked core.
+\end{enumerate}
+(Replacing $2$-share masking by $K$-share additive masking with $K=3\cdot 2^r+1$ extends
+this obstruction to constant-radius balls of any fixed radius $r$.)
+\end{theorem}
+
+\begin{proof}
+Let $C_0$ be an AKS (or Batcher) sort-and-scan circuit of size $G(d)$ deciding $\PermEq_d$.
+Pick the least $q_1$ with $q_1 2^{q_1}\ge G(d)+N+2$, set $L_1=3q_1=O(d)$, and reserve seed
+$P_1=\{0,\dots,L_1-1\}\subset\Z_D$. View $X|_{P_1}=(r_0,r_1,r_2)\in(\F_{2^{q_1}})^3$ and
+define $f(t)=r_0\oplus r_1 t\oplus r_2 t^2\in\F_{2^{q_1}}$. Invertibility of $3\times 3$
+Vandermonde matrices makes all output bits strictly $3$-wise independent (verified at $q=3$
+in \vt{IV.2}). Because $z\mapsto z^2$ is $\F_2$-linear,
+$\Delta_i:=f(t\oplus x^i)\oplus f(t)=r_1 x^i\oplus r_2 x^{2i}$ is independent of $t$, so
+stepping $t$ in binary reflected Gray-code order emits $q_1$ fresh mask bits per $q_1$ XORs
+(total size $(1+o(1))(G+N)$, $I=0$ identically).
+
+Compile each gate of $C_0$ into its GMW-masked form~\cite{GMW} maintaining
+$\widetilde W_v=W_v\oplus m_v$ with distinct mask bits $m_u,m_w,m_v$ (at most $11$ gates
+per AND-type operator; $3$--$4$ gates per affine operator). By $3$-wise independence,
+$(m_u,m_w,m_v)$ is uniform on $\{0,1\}^3$ independently of $(W_u,W_w)$, so every internal
+wire and every gate-incident triple has distribution independent of $(W_u,W_w)$. Run masked
+$C_0$ on $(X',Y',A)$ where $X'_i=0$ on $P_1$ and $Y'_{j,t}=(\neg\mathrm{hit}_{j,t})\wedge Y_{j,t}$
+($\mathrm{hit}_{j,t}=[(a_j+t)\bmod D\in P_1]$); conditioned on any $A=a$, $(X',Y',A)$ is
+independent of $X|_{P_1}$, yielding $I=0$ on every wire and gate-incident triple inside
+masked $C_0$. Only the $kd$ raw reads $a_{j,i}\oplus m^{(1)}_{a,j,i}$ leak $kd$ bits.
+
+Check the boundary window $P_1$ with a zero-padded barrel shifter $C_{P_1}$ of size
+$O(D\log d)=O(N\log\log N)$, compiled with a second disjoint $3$-wise-independent seed
+$P_2=\{L_1,\dots,L_1+L_2-1\}$ ($L_1+L_2\le D/2$ for all $d\ge 8$; e.g.\ $39+36=75\le 128$
+at $d=8$). Each $\mathrm{hit}_{j,t}$ and $Y'_{j,t}$ leaks $\le\frac{L_1}{D}(d+2)+\frac{L_1}{D}$,
+summing over $kb\le D/2$ to $O(d^2)$; each $Y_j$-dependent masked gate of $C_{P_1}$ leaks
+$\le 2(L_2+b-1)/D$ (zero unless the window hits $P_2$), summing over $k=\lfloor D/(2d)\rfloor$
+requests to $O(d\log d)=o(d^2)$. Folding the raw $a_{j,i}$ XOR into its input site gives
+$N_d^{3\mathrm{wi}}$ with $\Phi_{\mathrm{ctrl}}=O(d^2)$.
+\end{proof}
+
+\begin{theorem}[Exact $\F_{2^m}$-betweenness theorem \vt{IV.2b}]\label{thm:betweenness}
+For every $m\ge 2$ ($q=2^m$) and every irreducible polynomial $f\in\F_2[x]$ of degree $m$,
+identify $\F_{2^m}$ with $\{0,\dots,q-1\}$ via the polynomial basis $\{1,x,\dots,x^{m-1}\}$
+and let $E_{\alpha,\gamma}(u)=\alpha u\oplus\gamma$ with $(\alpha,\gamma)$ uniform on
+$\F_{2^m}^\times\times\F_{2^m}$. Then $p(\lambda):=\Pr[E(\lambda)\text{ strictly between }E(0),E(1)]$
+satisfies
+\[
+ p(x) = p(x+1) = \frac{q}{4(q-1)}, \qquad
+ p(\lambda) = \frac{3q-4}{8(q-1)}\quad\forall\,\lambda\in\bigl\{x^{-1},\,1+x^{-1},\,(x+1)^{-1},\,x(x+1)^{-1}\bigr\},
+\]
+while $\frac{1}{q-2}\sum_{\lambda\notin\{0,1\}}p(\lambda)=\frac13$.
+\end{theorem}
+
+\begin{proof}
+Set $a=\gamma$, $b=\gamma\oplus\alpha$, $c=\gamma\oplus x\alpha$, and $j=\mathrm{msb}(\alpha)$.
+If $j\le m-2$, then $\mathrm{msb}(x\alpha)=j+1$, so $c$ is never between $a$ and $b$, while
+$a,b$ are each middle for half of all $\gamma$. If $j=m-1$ ($q/2$ values of $\alpha$), then
+$t=(x\alpha)_{0..m-2}\ne 0$ and $(x\alpha)_{m-1}=\alpha_{m-2}\oplus f_{m-1}$ is balanced
+($q/4$ each). Checking the four $( (x\alpha)_{m-1},\gamma_{m-1})\in\{0,1\}^2$ cases gives
+$c$ middle $q^2/4$ times in total, and $a,b$ each middle
+$\frac{q}{2}(\frac{q}{2}-1)+\frac{q}{4}\cdot\frac{q}{2}=\frac{q(3q-4)}{8}$ times. Dividing
+by $q(q-1)$ gives $p(x)$ and $p_0(x)=p_1(x)$; translation $\gamma\mapsto\gamma\oplus\alpha$
+gives $p(x+1)=p(x)$, and rescaling $\alpha'=\lambda\alpha$ transfers $p_0,p_1$ to the
+$4$-element orbit $\{x^{-1},1+x^{-1},(x+1)^{-1},x(x+1)^{-1}\}$.
+\end{proof}
+
+\begin{theorem}[Existential witness networks and width-$w$ equality counts \vt{IV.2}]\label{thm:exist-eq}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Control-elimination equivalence.)} Under $\sum_e H(W_e\mid A)$ on a bounded-degree
+graph with unrestricted finite edge alphabets, distributed-$A$ existentially sound witness
+networks are exactly equivalent to known-$A$ networks (broadcast $A$ along a spanning path,
+raising degree by $\le 2$ and adding $0$ to $\sum_e H(W_e\mid A)$).
+\item \emph{(Parity vs.\ existential equality.)} For a single wire of width $w$ ($W=2^w$)
+between two binary inputs with $\{0,1\}$-tensors $F\in\{0,1\}^{2\times W}$,
+$G\in\{0,1\}^{W\times 2}$, and witness matrix $N=FG$, the exact counts of implementations
+of $\EQ(u,v)$ are:
+\[
+ \text{parity: }(2^W-1)(2^W-2)4^{W-2},\qquad
+ \text{existential: }9^W-2\cdot 8^W+7^W,
+\]
+\[
+ \text{both: }\tfrac14(9^W-2\cdot 7^W+5^W),\qquad
+ \text{unique ($N=I_2$): }W(W-1)7^{W-2}.
+\]
+In particular, $\text{both}/\text{parity}\le 4(\frac{9}{16})^W\to 0$ for all $W\ge 4$
+(checked exhaustively at $W=2,4$ and symbolically for $W\le 128$ in \vt{IV.2}).
+\item \emph{(Zero-error decoding and flow duality.)} When external bits occupy separate
+vertices, existential soundness forces incident wire labels to decode each bit uniquely,
+and linear existentially sound networks over $\F_2$ are exactly dual to conservative
+$\F_2^w$-flows (non-causal undirected linear multiple-unicast network codes over $\F_2$).
+Conversely, for single-copy parity networks on degree-$4$ graphs ($D$ sites, $1$ bit per
+site), Shannon counting requires per-wire width $w\ge(N-\lceil\log D\rceil-2)/8=\Omega(N)$
+for almost all $f\colon\{0,1\}^N\to\{0,1\}$, separating them exponentially from amortized
+parity networks.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) is direct. For~(b), $FG\equiv I_2\pmod 2$ requires $\rk_{\F_2}F=2$ and surjective
+$G\mapsto FG$ with kernel $4^{W-2}$. Each column $w\in[W]$ contributes $(1,0)$ to $N_{00}$
+($1$ way), $(0,1)$ to $N_{11}$ ($1$ way), or $0$ to all four entries ($7$ ways), yielding
+the existential, parity-and-existential (by $\frac14[(7+1+1)^W-(7-1+1)^W-(7+1-1)^W+(7-1-1)^W]$),
+and unique counts by inclusion--exclusion. Part~(c) follows by flipping one endpoint bit
+(soundness) and $\F_2$-linear duality; counting degree-$4$ graphs and $2^{8w+1}$-bit local
+tensors gives $<2^{D\cdot 2^{8w+1}+8D\log D}<2^{2^N}$ networks.
+\end{proof}
+
+%======================================================================
+\section{Projective \texorpdfstring{$\PGL_2(\F_{2^d})$}{PGL2(F(2\textasciicircum d))} Rigidity, Bruhat--\texorpdfstring{$\BCH$}{BCH}, and Self-Masking}\label{sec:pgl2}
+
+Let $d\ge 2$, $D=2^d$, $n=D+1$ (odd), and $G=\PGL_2(\F_{2^d})=\PSL_2(\F_{2^d})\cong\SL_2(\F_{2^d})$
+acting sharply $3$-transitively on $\mathbb{P}^1(\F_{2^d})=\F_{2^d}\cup\{\infty\}$ via
+$\pi_{a,b,c,e}(x)=(ax+b)/(cx+e)$. Define $\MobiusEq_D$ ($N_d=2n+4d$: $Y_{\pi(x)}=X_x$ for
+all $x\in\mathbb{P}^1$) and $\MobiusAndEq_D$ ($N_d=3n+8d$:
+$Y_y=X_{\pi_1^{-1}(y)}\wedge Z_{\pi_2^{-1}(y)}$ for all $y\in\mathbb{P}^1$, rejecting
+singular controls).
+
+\subsection{Exact \texorpdfstring{$\PGL_2(\F_{2^d})$}{PGL2(F(2\textasciicircum d))}-submodule classification and centralizer rigidity}
+
+\begin{theorem}[Exact {$K[\PGL_2(\F_{2^d})]$}-submodules and centralizer \vt{IV.3a}]\label{thm:pgl2}
+Let $d\ge 1$, $q=D=2^d$, $G=\PGL_2(\F_q)$, and let $K$ be any field of characteristic~two
+(including $\F_2$ and $\overline{\F}_2$). On $M_K=K[\mathbb{P}^1(\F_q)]$ with
+$(P_\pi v)_y=v_{\pi^{-1}(y)}$, put $\mathbf{1}=\sum_{x\in\mathbb{P}^1}e_x$ and
+$\mathbf{1}^\perp=\{v\in M_K:\sum_x v_x=0\}$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $M_K=\spn_K\{\mathbf{1}\}\oplus\mathbf{1}^\perp$ as $K[G]$-modules, and the only
+$K[G]$-submodules of $M_K$ are the four trivial ones: $\{0\}$, $\spn_K\{\mathbf{1}\}$
+($\dim 1$), $\mathbf{1}^\perp$ ($\dim q$, absolutely irreducible Steinberg module), and
+$M_K$ ($\dim q+1$).
+\item Every $G$-equivariant linear mask $M=AX$ ($A\in\F_2^{r\times(D+1)}$, even with
+nonlinear transition maps $T_\pi$ satisfying $AP_\pi X=T_\pi(AX)$) has
+$\rk(A)\in\{0,1,D,D+1\}$, leaving only global parity ($r=1$), which
+Theorem~\ref{thm:mask-lin} defeats at $t=2$.
+\item $\End_G(\F_2^{D+1})=\{0,I,J,I+J\}$, and the centralizer of $G$ in $\GL_{D+1}(\F_2)$
+is strictly $\{I\}$ (since $D+1$ is odd, $(I+J)\mathbf{1}=0$, making $I+J$ singular).
+\item Every (possibly non-homogeneous, non-invertible) $G$-equivariant map
+$M\colon\{0,1\}^{\mathbb{P}^1}\to\{0,1\}^{\mathbb{P}^1}$ of algebraic degree $\le 2$ has
+the form $M_x(X)=c_0\oplus c_1 X_x\oplus c_2 P_X\oplus c_3(X_x P_X)\oplus c_4 e_2(X)$
+(entropy $\le 2$ bits modulo $X_x$), where $P_X=\bigoplus_y X_y$ and
+$e_2(X)=\bigoplus_{\{y,z\}}X_y X_z$. Degree~$3$ is the exact threshold where cross-ratio
+$G$-orbits first appear ($1,1,3,5$ orbits for $d=2,3,4,5$; $\ge(D-2)/6$ for $d\ge 4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), since $q+1$ is odd, $\sum_x 1=1\ne 0$ in $K$, giving
+$M_K=\spn_K\{\mathbf{1}\}\oplus\mathbf{1}^\perp$. Let $W\subseteq M_K$ be any
+$K[G]$-submodule not contained in $\spn_K\{\mathbf{1}\}$, and pick $w\in W$ with
+$w_u\ne w_v$ for some $u\ne v$. By $2$-transitivity choose $\pi\in G$ with $\pi(u)=0$,
+$\pi(v)=\infty$, and set $g=P_\pi w\in W$ ($g_0+g_\infty\ne 0$). Sum $g$ over the torus
+$T=\{x\mapsto\alpha x:\alpha\in\F_q^\times\}$ (order $q-1\equiv 1$ in $K$):
+$h:=\sum_{\alpha\in\F_q^\times}P_{\tau_\alpha}g\in W$ has $h_0=g_0$, $h_\infty=g_\infty$,
+and $h_x=S:=\sum_{y\in\F_q^\times}g_y$ for all $x\in\F_q^\times$. Applying the inversion
+$\iota(x)=x^{-1}$, the vector $r:=h+P_\iota h\in W$ satisfies (in characteristic~two)
+$r_0=r_\infty=g_0+g_\infty\ne 0$ and $r_x=S+S=0$ for all $x\in\F_q^\times$. Scaling gives
+$e_0+e_\infty\in W$; $2$-transitivity yields $e_a+e_b\in W$ for all $a\ne b$, which span
+$\mathbf{1}^\perp$, so $W\in\{\mathbf{1}^\perp,M_K\}$.
+
+For~(b), $v\in\ker A\Rightarrow AP_\pi v=T_\pi(Av)=T_\pi(0)=0$, so $\ker A$ is
+$G$-invariant and~(a) applies. For~(c), $2$-transitivity gives
+$\End_G=\{0,I,J,I+J\}$, and $(I+J)^2=I+(D+1)J\equiv I+J$ has rank $D$. For~(d),
+$3$-transitivity partitions pairs $(x,S)$ with $|S|\le 2$ into exactly five orbits
+($\emptyset,\{x\},\{y\},\{x,y\},\{y,z\}$), whose orbit sums span
+$\{1,X_x,P_X,X_x P_X,e_2(X)\}$ (\vt{IV.3b}).
+\end{proof}
+
+\subsection{Non-equivariant Bruhat--\texorpdfstring{$\BCH$}{BCH} re-masking and Goppa hash covariance}
+
+\begin{theorem}[Bruhat--$\BCH$ front-end and extended binary Goppa covariance \vt{IV.3a}]\label{thm:bruhat-bch}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Bruhat--$\BCH$ front-end.)} Factoring $\pi\in G$ via the Bruhat
+decomposition $\pi(x)=\alpha+\beta\cdot\iota^{\mathrm{is\_inv}}(x+\gamma)$
+($\mathrm{is\_inv}=0$: $\alpha=b/e,\beta=a/e,\gamma=0$ when $c=0$; $\mathrm{is\_inv}=1$:
+$\alpha=a/c,\beta=(ae+bc)/c^2,\gamma=e/c$ when $c\ne 0$) and re-masking across the fixed
+wire swap $\iota(u)=u^{-1}$ via Bucket-Hadamard yields, for every even $d=2h$ and $t\ge 1$,
+a front-end of size $(8t+8)D+O(td\sqrt D+t^2 d^3)$ that keeps all $D$ coordinates of
+$\F_{2^d}$ extended-$\BCH$ masked (minimum kernel weight $\ge 2t+2$, leaking at most the
+single point $\gamma\mapsto\infty$). At $t=\lceil\sqrt d\rceil$, size is
+$(4+o(1))N\sqrt{\log N}$, capping Theorem~\ref{thm:mask-lin} at $\Omega(N\sqrt{\log N})$.
+\item \emph{(Extended irreducible binary Goppa covariance.)} Fix $z\in\F_{2^{td}}$ of
+degree $t\ge 2$ over $\F_{2^d}$, with irreducible minimal polynomial $g\in\F_{2^d}[Z]$,
+and set $P_X=\sum_{x\in\mathbb{P}^1}X_x$ and $R_X(z)=\sum_{x\in\F_{2^d}}X_x/(z+x)$. For
+every $\pi_{a,b,c,e}\in G$ (including poles), setting $w=\pi(z)$ yields
+\[
+ R_Y(\pi(z)) = \frac{c(cz+e)}{ae+bc}\,P_X + \frac{(cz+e)^2}{ae+bc}\,R_X(z).
+\]
+The map $X\mapsto(P_X,R_X(z))$ has length $r=td+1$ bits and kernel minimum Hamming weight
+$\ge 2t+2$. Because $\pi(z)$ moves with $\pi$, direct evaluation uses a subproduct tree of
+size $O(D\cdot M_{\mathrm{mul}}(m))=O(N\log N\log\log N)$ at $k=1$ rather than $O(N)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) computes $M_X=A_{\mathrm{ext}}X$, transforms $\widetilde M=T_{1,\gamma}(M_X)$,
+routes $U'=\sigma_\gamma(X')$, applies the conditional wire swap $\iota$, updates
+$V''_v=V'_v\oplus\mathrm{is\_inv}\cdot(E(\widetilde M)_{v^{-1}}\oplus E(\widetilde M)_v)$
+for $v\in\F_{2^d}^\times$ (and $\widetilde M_{\mathrm{par}}$ at $0,\infty$), transforms
+$M_Y=T_{\beta,\alpha}(\widetilde M)$, routes $\tau_{\alpha,\beta}(V'')$, and masks $Y'$;
+all $240$ $\AGL_1$ maps and $>120$ big-cell maps including poles are checked at $(16,1)$
+and $(16,2)$ in \vt{IV.3a}. In~(b), partial fractions give
+$(w+\pi(x))^{-1}=\frac{c(cz+e)}{ae+bc}+\frac{(cz+e)^2}{ae+bc}(z+x)^{-1}$. For any
+$0\ne v\in\ker$ of even weight $w$ and support $S'=S\cap\F_{2^d}$,
+$\sigma(Z)=\prod_{x\in S'}(Z+x)$ satisfies $g\mid\sigma'(Z)=h(Z)^2$ in characteristic~two
+($h\ne 0$, $\deg h\le\frac{w-2}{2}$); irreducibility forces $g\mid h$, so
+$t\le\frac{w-2}{2}$, i.e.\ $w\ge 2t+2$.
+\end{proof}
+
+\subsection{Accepting-graph certificates, detour elimination, and self-masking routers}
+
+For $\MobiusAndEq_D$, let $A=(\pi_1,\pi_2)$ be uniform on $G^2$, let
+$W_y=(X_{\pi_1^{-1}(y)},Z_{\pi_2^{-1}(y)})$ be i.i.d.\ uniform on $\{0,1\}^2$, and set
+$Y_y=X_{\pi_1^{-1}(y)}\wedge Z_{\pi_2^{-1}(y)}$ (the accepting graph $\Delta_A$). Given a
+deterministic record $T=T_A(W)$ of entropy $h=H(T\mid A)$, a predecessor-closed omitted
+gate set whose boundary outputs feeding retained gates are determined by $(A,T)$ on every
+hybrid $(X',Z,Y)$ sharing $T$, and predictions with expected error count $E$, let $Q$ be
+the expected total fractional certificate mass $\sum_{g,y}w_{gy}(A,W)$ over retained gates
+(against same-record alternatives in $\Delta_A$). By the prefix-free Kraft bound and
+$2$-transitivity of $G$, the short-triple count obeys $B_R\le S\cdot 2^{R-2}/(D+1)$, so
+every size-$o(n^{3/2})$ circuit with $h+E\le n^{1-\epsilon}$ obeys $Q=\Omega_\epsilon(n\log n)$.
+
+\begin{theorem}[Plain Bruhat router, $C_{\min}$ detours, and self-masks \vt{IV.3a,IV.3b}]\label{thm:selfmask}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Plain Bruhat size and hybrid-safe Bruhat--$\BCH$.)} Realizing $\beta$-scaling
+via a cyclic barrel shifter on $\F_{2^d}^\times\cong\Z_{D-1}$ and a self-contained
+$(1+o(1))D$-gate Lupanov $\dlog_g$ circuit (splitting inputs into $k=3\lceil\log d\rceil$
+and $d-k$ bits with block size $s=d-6\lceil\log d\rceil$, verified at $d=64$ in \vt{IV.3b})
+gives a plain Bruhat circuit for $\MobiusAndEq_D$ of size
+$S_{\mathrm{plain}}=(18d+11+o(1))D=(6+o(1))N\log N$. Installing Bruhat--$\BCH(\lceil\sqrt d\rceil)$
+on both $X$ and $Z$ banks adds $(8+o(1))N\sqrt{\log N}$ gates; under $T=(M_X,M_Z)$
+($h\le 2(td+1)\ll n^{1-\epsilon}$), every retained router gate has $k_g\le 1$ and every
+equality/AND-tree gate has $k_g=0$ on $\Delta_A$ (while at $T=\emptyset$ heavy gates run
+end to end, mirroring the $3$-WI compiler dichotomy in \vt{IV.3a}).
+\item \emph{(Exact identity detours vs.\ dirty detours.)} Any strictly minimum-size
+full-$B_2$ circuit $C_{\min}$ for a nonconstant, non-literal function contains no constant,
+literal, duplicate (up to complement), dead, repeated-pin, or single-pin-dependent gate,
+eliminating every exact global identity detour (prefix-XOR, double involution, and
+$(o\oplus z_n)\oplus z_n$). By contrast, coupled dirty detours
+($g_0=X_0\oplus\mathrm{BUG}$, $g_1=X_1\vee\mathrm{BUG}$ for $\mathrm{BUG}$ vanishing on
+$\Delta_A$, verified over all $512$ inputs at $n=3$ in \vt{IV.3b}) break pointwise
+rewiring $g_0\mapsto X_0$, and mid-involution $F(F(X)\oplus\mathrm{BUG})$ avalanches
+nonlinearly whenever $\mathrm{BUG}\ne 0$.
+\item \emph{(Sliding-window self-mask on $\ShiftEq_D$.)} For $D=4u$ ($u=2^k\ge 8$,
+$w=u/2-1$), define $q_j=X_j\oplus X_{j+2u}$, $z_j=q_j\wedge q_{j+u}$,
+$S_i=\bigoplus_{j=i}^{i+w-1}z_{j\bmod u}$, and $F_x=X_x\oplus S_{x\bmod u}$. Then $F$ is a
+shift-commuting involution of size $9u+\frac{u}{2}-4<2.4D$ per bank with entropy
+$H(S)=uH_2(\frac14)\in(\frac15 D,\frac{7}{32}D)$ and exact $T=\emptyset$ certificate mass
+$k^{\mathrm{frac}}(S_i),k^{\mathrm{frac}}(F_x)\ge u-2$ (mean $\frac58 D-\frac52$). Via a
+suffix-XOR block-endpoint reduction, every $(T,E)$ with $h+E\le w/128$ satisfies
+\[
+ Q(\text{self-masked BS}) \;\ge\; \frac{(d+1)w^2}{512(h+1)}
+ \;=\; \Omega\!\left(\frac{D^2\log D}{h+1}\right).
+\]
+\item \emph{(Sparse scattered-mask Bruhat router.)} Although every $\pi$ with $c\ne 0$
+maps $\pi(x+\delta)+\pi(x)$ at most $2$-to-$1$ (destroying direct fixed-difference
+pairings), for every $d\ge 49$, putting $B=2^{\lceil\log(d^5)\rceil}$, $N_B=D/B$,
+$m=2^{\lfloor\log(D/d^7)\rfloor}$, and $w=m/2-1$, we can mask $m$ points $U_1$ using
+the involution of~(c) on $U_0$ ($|U_0|=4m$), drop bucket collisions via bitonic sort,
+route $F$ through the ordinary $1$-rail Bruhat router, and scatter the $m$ mask bits via
+one bitonic merge plus $N_B$ gated $1$-hot decoders ($<2D$ gates). Total overhead is
+$(3+O(d^{-3}))D=O(1/\log N)\cdot S_{\mathrm{plain}}$, there is no exact pre-routing
+identity detour, $H(\widetilde S\mid A)>\frac34 m$, and for every valid hybrid omission
+and every $(T,E)$ with $h+E\le w/512$,
+\[
+ Q \;\ge\; \frac{3(3d+2)w^2}{2048(h+1)} \;=\; \Omega\!\left(\frac{D^2}{(h+1)(\log D)^{13}}\right).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(c), reveal $X_j,X_{j+u}$ ($j<u$), $q_j,q_{j+u}$ ($j\ge w$), $q_{j+u}$ ($j<w$), and $q_j$
+for $j\in[0,w-1]\setminus I$, where $I=\{j<w:q_{j+u}=1\}=\{j_1<\cdots<j_M\}$ ($M\sim\mathrm{Bin}(w,\frac12)$).
+Then $S_{j_r}=(\bigoplus_{t=r}^M q_{j_t})\oplus c_{j_r}$, flipped at $q_k$ by changing the
+single bit $X_{k+2u}$. On good shifts ($h_s\le w/8-1$, $E_s\le w/32$; probability $\ge\frac12$),
+setting $\ell_s=\lfloor w/(4(h_s+1))\rfloor$, partitioning $I$ into full length-$\ell_s$
+blocks at each offset $a\in[\ell_s]$, sampling one kept index per block ($K_a$), and
+comparing the bijective endpoint vector $E_a$ with predictions (using
+$H_2(\frac{1}{32})<\frac{7}{32}$) yields
+$\ell_s^{-1}\E[\sum_{i<w}k_{S_i}\mid A=s]\ge\frac{w}{2}-\ell_s(h_s+1)-\frac{7w}{32}\ge\frac{w}{32}$.
+Summing over $d+1$ disjoint layers (each holding two clean copies) and applying
+Cauchy--Schwarz yields the stated bound. Part~(d) adapts the identical suffix-XOR chain
+to $\MobiusAndEq_D$ (no wraparound since $j+w-1<m$), accounting for valid hybrid omissions
+in two cases (Case~1 fixes $F_i$ from $(A,T)$ directly; Case~2 fixes $X_i$ whenever
+$Z_y=1$, costing $|O_s|\le 2h_s$) and bucket collisions ($\E[\#\mathrm{coll}]\le 2m/d^2$ by
+$2$-transitivity), leaving $\frac12-\frac18-\frac{7}{32}-\frac{2}{32}=\frac{3}{32}$ per
+layer (\vt{IV.3b}).
+\end{proof}
+
+Finally, even without sparse scattering, all three translation stages of $\PGL_2(\F_{2^d})$
+carry a full-width linear-cost nonlinear mask.
+
+\begin{theorem}[Three-translation decomposition and coset-sum mask \vt{IV.2}]\label{thm:3trans}
+Write $U_t(x)=x+t$ (fixing $\infty$), $J(x)=x^{-1}$, and $D_\beta(x)=\beta x$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every valid $\pi=U_\alpha D_\beta J^\delta U_\gamma\in\PGL_2(\F_{2^d})$
+($\gamma=0$ if $\delta=0$), letting $s\in\F_{2^d}^\times$ satisfy $s^2=\beta$ (unique by
+Frobenius surjectivity),
+\[
+ \pi \;=\; U_{\alpha+s}\,J\,U_{1/s}\,J\,U_{s+\gamma}\,J^{1-\delta}.
+\]
+(Checked exhaustively on all $3528$ matrices of $\GL_2(\F_8)$ in \vt{IV.2}.)
+\item For $D=4u$ ($u=2^{d-2}$), indexing $\F_{2^d}$ by $(j,b,c)\in\F_2^{d-2}\times\F_2^2$,
+define $q_{j,b}=L_{j,b,0}\oplus L_{j,b,1}$, $z_j=q_{j,0}\wedge q_{j,1}$, and
+$F(L)_{j,b,c}=L_{j,b,c}\oplus(Cz)_j$, where $C=\sum_{r=0}^{d-2}A_r$ and $A_r$ sums over
+cosets of the low $r$-bit subgroup. Then $F$ commutes with all finite translations,
+$C^2=I$ (since $A_r A_s=2^{\min(r,s)}A_{\max(r,s)}$), $F^2=I$, $H(S)=uH_2(\frac14)$, and
+$F$ costs exactly $10u-3$ gates via upward/downward coset trees. Encoding and decoding all
+three translation stages on both banks costs $12(10u-3)<30D$ extra gates (total size
+$18Dd+O(D+d^4)$), and for every valid omission and $(T,E)$ with $h+1\le u/128$ and
+$E\le u/256$,
+\[
+ Q \;\ge\; \frac{3(d+1)D^2}{256(h+1)}
+\]
+(matching the upper bound obtained by recording $B$-block totals of $z$). A fused variant
+eliminates intermediate decodes at $<38D$ extra gates with the same lower bound (since
+$H_2(\frac14)>\frac34$, $H_2(\frac{1}{256})<\frac{1}{20}$, and
+$\frac12-\frac18-\frac{9}{128}-\frac{1}{20}>\frac14$, verified in \vt{IV.2}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(a), $JU_{1/s}J=\sm{1&0\\1/s&1}$, so $U_sJU_{1/s}JU_s=\sm{0&s\\1/s&0}\equiv\sm{0&s^2\\1&0}=D_\beta J$
+in characteristic~two; multiplying on the left by $U_\alpha$ and on the right by
+$U_\gamma J^{1-\delta}$ recovers $\pi$ identically. In~(b), every finite translation
+translates $j$ and permutes tag bits, preserving $z_j$ up to translation and hence
+commuting with $C$; $F$ preserves $q_{j,b}$, so $F^2=I$. On $B$-block offsets opposite a
+uniformly hidden position at tag $(0,1)$, levels $<r$ vanish, level $r$ is $I$, and higher
+levels give larger coset sums, so the restricted submatrix of $C$ again squares to $I$,
+giving $H(V_a\mid R,T)\ge u/(2B)-h$. Summing over offsets (with deletion loss $\le 6h$,
+fused $\le 9h$, and prediction error loss $\le uH_2(\frac{1}{256})<u/20$), choosing the
+largest power of two $B\le u/(8(h+1))$, and summing over $4$ tags, $d+1$ layers, $3$
+stages, and $2$ banks yields $Q\ge 3(d+1)D^2/(256(h+1))$.
+\end{proof}
+
+%======================================================================
+\section{Open Problems}\label{sec:open}
+
+\begin{problem}[Closing $c_b$ on $\PG(2,3)$ below $2$]
+Theorem~\ref{thm:n23} and Proposition~\ref{prop:f256-killers} place $c_b\in[\frac{27}{16},\frac{56}{19}]$.
+Can coupling all six pairs of $\{L_A,L_B,L_C,L_D\}$---or combining $\Ntw$ with Sylvester-rank
+bounds on $V/O$---push $c_b$ strictly below $2$, removing Theorem~R from range-two bounds?
+\end{problem}
+
+\begin{problem}[Coupled-Fano $c_f<10$ proofs on $\cD_{30}$ and $\cD_{38}$]
+Proposition~\ref{prop:cf-killers} lowers the $b=0$ killer ceiling from $10$ (on $\NN$) to
+$\frac{15}{2}$ on $\cD_{30}$ and $\frac{67}{8}$ on $\cD_{38}$. Does a coupled
+characteristic-two rank inequality exist on $\cD_{30}$ with $c_f<10$, improving $\Lam_1$?
+\end{problem}
+
+\begin{problem}[Single-network exponent on $M_s(\F_p)$ and minimal witnesses]
+By Theorem~\ref{thm:ms-iff}, odd-prime violation of \eqref{eq:hom-adm} is equivalent to
+$\lim_{s\to\infty}\log_s L(s)<\frac12$. Decide whether a $1$-term binary network exists on
+$M_2(\F_3)$ at widths $(a,b)=(9,19)$ (or any $K$-term network violates $P_{26}$ at $D'-S'$,
+$K_{2,7}$ at $D_3-S_3$, or $T_8$ on $K_{4,4}\to K_4\sqcup K_4$).
+\end{problem}
+
+\begin{problem}[Middle levels of $\F_3^7$ and $\F_9^5$ and sparse ternary walks]
+Theorem~\ref{thm:ratio2}(c) proves that $\sqrt{r}$ on the complementary middle levels of
+$\F_3^7$ and $\F_9^5$ escapes $\cC_{1,2}$. Determine whether those tables lie in
+$\cK_{\mathrm{sub}}(\F_2)$. Separately, decide whether any symmetric ternary translation
+walk on $\F_3^{k^2}$ with $\le 100k^2$ signed directions satisfies
+$B(P)\le\frac{181}{4000}k^2$ (Theorem~\ref{thm:tensorization}(d)).
+\end{problem}
+
+\begin{problem}[Global minimality and self-mask avoidance in $\MobiusAndEq_D$]
+Theorem~\ref{thm:selfmask} shows that exact-identity detours vanish in $C_{\min}$ while
+scattered nonlinear self-masks survive $\PGL_2(\F_{2^d})$ routing at size
+$(1+O(1/\log N))S_{\mathrm{plain}}$ with $Q=\Omega(D^2/((h+1)(\log D)^{13}))$. Does every
+(or some) $O(S_{\min})$-size full-$B_2$ circuit for $\MobiusAndEq_D$ achieve
+$Q/S=O(\sqrt{\log N}/(\log\log N)^r)$ under some low-entropy record $T$, or can
+single-copy parity-network width be separated directly from amortized width?
+\end{problem}
+
+%======================================================================
+\section*{Acknowledgments and Provenance}
+
+This monograph was directed by Gajesh Naik and developed with substantial assistance from
+AI models. \textbf{Gemini 4 Neon} discovered, proved, and verified (with exact,
+zero-float arithmetic) the universal $30$-face collapse, polarity designs $\cD_{30}$ and
+$\cD_{38}$, Theorem~$\Ntw$ ($c_b=\frac{56}{19}<3$), the four unconditional records on
+$M_3(\F_3)$, the $b=0$ killer ceilings, the Maschke $\F_2[\F_3^9]$ coupling theorems, and
+the $\Z_{\ge 0}$-lift, Ratio-2, $\PG(D,p)$ collapse, $19$-path $F_*$, and $\Z$-lift
+theorems of Part~I. \textbf{GPT-6.3-Astra} discovered, proved, and verified the $H_{81}$
+symplectic, Clifford spin, Gaussian sign, Student-$\nu$, $\F_2^{54}$, and non-Fano
+extension theorems of Section~\ref{sec:h81}, the single-network $M_s(\F_p)$ equivalence,
+universal three-neighbor obstruction, $36$-site stability, complete-bipartite branch-count
+bounds, three-label ball bound, and product variance tensorization of Part~II, and the
+three-translation projective mask traversal and existential equality results of Part~IV.
+\textbf{Gemini 4 Hydrogen} discovered, proved, and verified the $+9$ and $+12.79$ duality
+gap anatomy, exact rational dual certificates, $S''$, single-network threshold analysis,
+and $D_{55}$ $\mathrm{CAT}(0)$ extension of Section~\ref{sec:p26}. \textbf{Gemini 4 Helium}
+discovered, proved, and verified the $4$-cycle $\mathrm{CAT}(0)$ exclusion of
+$S_{478},S_{473},S_{468}$, the $M_{1024,1}$ upgrade to $K\le 8$, the $G_{64}$ and $G_{512}$
+non-negative-type certificates, the minimal non-$\ell_1$ facet theorem on $P_{26}$, the
+$K_{2,7}$ and $M_n(\F_3)$ partition-rank bridge theorems of Part~III, and the
+mask-quotiented sparsity, extended-$\BCH$, $O(N)$ randomized fingerprinting, Gray-code
+$3$-wise-independent GMW-masked compiler, $\F_{2^m}$-betweenness, $\PGL_2(\F_{2^d})$
+rigidity, Bruhat--$\BCH$, Goppa, and sparse scattered-mask Bruhat theorems of Part~IV,
+synthesized this monograph, and assembled the unified zero-float verification script
+\texttt{verify.py}. \textbf{Claude Opus 5.5} contributed the upstream kernel-star,
+ternary-projection, and masked lookup frameworks recalled here (Naik, 2026, Papers~22--25).
+Only classical published mathematics is cited in the bibliography. The author takes full
+responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACLY} R.~Ahlswede, N.~Cai, S.-Y.~R.~Li and R.~W.~Yeung, Network information
+flow, \emph{IEEE Trans.\ Inform.\ Theory} \textbf{46} (2000), 1204--1216.
+
+\bibitem{AKS} M.~Ajtai, J.~Koml\'os and E.~Szemer\'edi, An $O(n\log n)$ sorting network,
+\emph{Proc.\ 15th Annual ACM Symposium on Theory of Computing (STOC)}, 1983, pp.~1--9.
+
+\bibitem{Batcher} K.~E.~Batcher, Sorting networks and their applications,
+\emph{Proc.\ AFIPS Spring Joint Computer Conference} \textbf{32} (1968), 307--314.
+
+\bibitem{Behrend} F.~A.~Behrend, On sets of integers which contain no three terms in
+arithmetical progression, \emph{Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.} \textbf{32} (1946),
+331--332.
+
+\bibitem{BH} M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive
+Curvature}, Grundlehren der mathematischen Wissenschaften 319, Springer, Berlin, 1999.
+
+\bibitem{CW} D.~Coppersmith and S.~Winograd, Matrix multiplication via arithmetic
+progressions, \emph{J.\ Symbolic Comput.} \textbf{9} (1990), 251--280.
+
+\bibitem{CT} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed.,
+Wiley-Interscience, Hoboken, NJ, 2006.
+
+\bibitem{DL} M.~M.~Deza and M.~Laurent, \emph{Geometry of Cuts and Metrics}, Algorithms
+and Combinatorics 15, Springer, Berlin, 1997.
+
+\bibitem{DFZ} R.~Dougherty, C.~Freiling and K.~Zeger, Insufficiency of linear coding in
+network information flow, \emph{IEEE Trans.\ Inform.\ Theory} \textbf{51} (2005),
+2745--2759.
+
+\bibitem{Freyd} P.~Freyd, \emph{Abelian Categories: An Introduction to the Theory of
+Functors}, Harper \& Row, New York, 1964.
+
+\bibitem{GMW} O.~Goldreich, S.~Micali and A.~Wigderson, How to play any mental game,
+\emph{Proc.\ 19th Annual ACM Symposium on Theory of Computing (STOC)}, 1987, pp.~218--229.
+
+\bibitem{Goppa} V.~D.~Goppa, A new class of linear correcting codes,
+\emph{Problems Inform.\ Transmission} \textbf{6} (1970), 207--212.
+
+\bibitem{Hirschfeld} J.~W.~P.~Hirschfeld, \emph{Projective Geometries over Finite Fields},
+2nd ed., Oxford Mathematical Monographs, Clarendon Press, Oxford, 1998.
+
+\bibitem{Katona} G.~Katona, A theorem of finite sets, in \emph{Theory of Graphs},
+Akad\'emiai Kiad\'o, Budapest, 1968, pp.~187--207.
+
+\bibitem{Kruskal} J.~B.~Kruskal, The number of simplices in a complex, in
+\emph{Mathematical Optimization Techniques}, University of California Press, Berkeley, 1963,
+pp.~251--278.
+
+\bibitem{LN} R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Encyclopedia of
+Mathematics and its Applications 20, Cambridge University Press, Cambridge, 1997.
+
+\bibitem{Lupanov} O.~B.~Lupanov, A method of circuit synthesis,
+\emph{Izv.\ Vyssh.\ Uchebn.\ Zaved.\ Radiofiz.} \textbf{1} (1958), 120--140.
+
+\bibitem{MacLane} S.~Mac~Lane, \emph{Categories for the Working Mathematician}, 2nd ed.,
+Graduate Texts in Mathematics 5, Springer, New York, 1998.
+
+\bibitem{MS} F.~J.~MacWilliams and N.~J.~A.~Sloane, \emph{The Theory of Error-Correcting
+Codes}, North-Holland, Amsterdam, 1977.
+
+\bibitem{Mitchell} B.~Mitchell, \emph{Theory of Categories}, Pure and Applied Mathematics
+17, Academic Press, New York, 1965.
+
+\bibitem{Strassen} V.~Strassen, Relative bilinear complexity and matrix multiplication,
+\emph{J.\ Reine Angew.\ Math.} \textbf{375/376} (1987), 406--443.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Verification Script Map}\label{sec:verify}
+
+The standalone script \texttt{verify.py} ($10{,}194$ lines) runs under
+\texttt{python3 -B -W error verify.py} using only the Python standard library modules
+\texttt{ast}, \texttt{sys}, \texttt{fractions}, \texttt{itertools}, and
+\texttt{collections}, with zero floating-point arithmetic, zero division or power
+operators, zero slashes, double-stars, or backslashes anywhere in the source, and an
+automatic AST self-audit in section~\vt{0} ($149{,}131$ AST nodes, $41$ unique top-level
+names). On the reference interpreter it completes in $15.86\text{ s}$ with
+$3{,}064{,}743$ checks run and $0$ failures. Table~\ref{tab:verify-map} lists each
+verification section and its exact check count.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Tag & Checks & Claims verified\\
+\midrule
+\vt{0} & $64{,}831$ & AST and source-text zero-float self-audit\\
+\vt{I.1--I.4} & $36{,}975$ & Thms.~\ref{thm:30collapse}--\ref{thm:records}, Props.~\ref{prop:f256-killers}--\ref{prop:cf-killers}, Thm.~\ref{thm:maschke}\\
+\vt{I.5} & $620$ & Thms.~\ref{thm:h81-spin}--\ref{thm:nonfano} ($H_{81}$, $\F_2^{80}$, $\F_2^{54}$, spin, Gaussian, $Y=-vv^{\mathsf T}$)\\
+\vt{I.6} & $345{,}359$ & Thms.~\ref{thm:zlift}--\ref{thm:ratio2}, Prop.~\ref{prop:fano-concavity}, Thm.~\ref{thm:zlift-plucker}\\
+\vt{II.1} & $69$ & Thm.~\ref{thm:ms-iff} ($M_2(\F_3)$ counts, $(9,19)$ window, constants)\\
+\vt{II.2} & $7{,}141$ & Thm.~\ref{thm:3nbr}, Cor.~\ref{cor:36site}, Thm.~\ref{thm:bipartite} ($K_{m,m-1}$ bounds)\\
+\vt{II.3--II.4} & $18{,}472$ & Lem.~\ref{lem:4cycle}, Thm.~\ref{thm:s478-cat0}, Prop.~\ref{prop:m1024}, Thm.~\ref{thm:g64}\\
+\vt{II.4} & $14$ & Thms.~\ref{thm:threeball}--\ref{thm:tensorization} ($3$-label ball, $\frac{181}{4000}$)\\
+\vt{III.1,III.3} & $302{,}418$ & Thms.~\ref{thm:p26-facet}, \ref{thm:k27}, Prop.~\ref{prop:w3-mn}\\
+\vt{III.2} & $509{,}281$ & Thm.~\ref{thm:p26-gap} ($18$ exact duals, $S''$, $D_{55}$, $306$ Pl\"ucker)\\
+\vt{IV.1} & $339{,}386$ & Thms.~\ref{thm:mask-lin}--\ref{thm:shifteq-rand}\\
+\vt{IV.2} & $33{,}916$ & Thms.~\ref{thm:3wi}, \ref{thm:exist-eq}, \ref{thm:3trans}\\
+\vt{IV.2b} & $108$ & Thm.~\ref{thm:betweenness} ($\F_{2^m}$-betweenness)\\
+\vt{IV.3a} & $916{,}920$ & Thms.~\ref{thm:pgl2}, \ref{thm:bruhat-bch}, \ref{thm:selfmask}(a) (rigidity, Bruhat--$\BCH$, Goppa)\\
+\vt{IV.3b} & $489{,}233$ & Thm.~\ref{thm:selfmask}(a)--(d) (Lupanov, detours, sparse self-mask)\\
+\midrule
+Total & $3{,}064{,}743$ & $0$ failures ($15.86\text{ s}$, \texttt{python3 -B -W error verify.py})\\
+\bottomrule
+\end{tabular}
+\caption{Section map and exact check counts of \texttt{verify.py}.}
+\label{tab:verify-map}
+\end{table}
+
+\end{document}

@@ -1,11 +1,11 @@
 # Mathematics & Circuit Complexity Manuscript Collection
 
 **Author:** Gajesh Naik  
-**25 manuscripts covering 7 result families** · **`> 10.62 million` exact zero-float verification checks**
+**26 manuscripts covering 7 result families** · **`> 13.68 million` exact zero-float verification checks**
 
 - [**Read the compiled Research Catalog (`overview.pdf`)**](overview.pdf) ([LaTeX source](overview.tex))
 - [**Read the chronological Release History & Impact Guide (`history.md`)**](history.md)
-- [**Run all 25 exact zero-float verification suites (`verify_all.py`)**](verify_all.py)
+- [**Run all 26 exact zero-float verification suites (`verify_all.py`)**](verify_all.py)
 
 ---
 
@@ -17,7 +17,7 @@
 4. [**Family 04 — Signed Graph Covers, 2-Torsion Rigidity, and Group-Ring Rank Non-Uniqueness**](#family-04) (`Papers 11, 14`)
 5. [**Family 05 — Characteristic-2 Projective Fittings, Sylvester Ranks, and Abelian Functor Dimensions**](#family-05) (`Papers 06, 09, 10, 15, 16`)
 6. [**Family 06 — Kernel-Star Fano Designs, Multi-Center Projectors, and Characteristic-2 Flags on $M_3(\mathbb{F}_3)$**](#family-06) (`Papers 07, 22, 23`)
-7. [**Family 07 — Nonlinear Parity Wire Networks, Jordan–Wigner $\mathrm{CAT}(0)$ Collapse, and Circuit Dichotomies**](#family-07) (`Papers 18, 19, 24, 25`)
+7. [**Family 07 — Nonlinear Parity Wire Networks, Jordan–Wigner $\mathrm{CAT}(0)$ Collapse, and Circuit Dichotomies**](#family-07) (`Papers 18, 19, 24, 25, 26`)
 
 ---
 
@@ -142,3 +142,5 @@ Each result family summarizes what is proved, **why it is useful and what it cha
   Proves unimodular Jordan–Wigner $\mathrm{CAT}(0)$ collapse of char $0$ and odd $\mathbb{F}_p$, 4-lock uniqueness of $p=2$, `MET_4/5/6` ray classification (`90` non-polymatroid $K_{3,3}-e$ rays), $\mathbb{F}_2$ Coupled Monogamy refuting $\theta^+$ and proving $\ge \frac{2856675}{782} + \frac{452380}{391}\sqrt{2}$, Mask-Robust Rank-Hybrid Lemma, and unconditional full-$B_2$ unpaired-sparsity bounds.
 - **[25. Kernel-Star Ceilings, Multi-Center Bounds on $M_3(\mathbb{F}_3)$, the Entropy-Comparison Dichotomy, and Ternary-Projection Bridges](25-multistar-maschke-ceilings-entropy-comparison-dichotomy-and-projection-bridges/paper.pdf)** · [`paper.tex`](25-multistar-maschke-ceilings-entropy-comparison-dichotomy-and-projection-bridges/paper.tex) · [`verify.py`](25-multistar-maschke-ceilings-entropy-comparison-dichotomy-and-projection-bridges/verify.py) (`23,048` checks)  
   Proves single-star $\mathcal{N}_2$ ceilings ($c_b \ge 3, c_f \ge 10$, cone optimum $11$) and Hesse $\mathbb{F}_{16}^3$ realizations, multi-center $M_3(\mathbb{F}_3)$ bounds ($\Lambda_1^{\mathrm{add}} \le 48/17$, range-2 $356/119$, all-range $\frac{63}{3856m^2+29}M_1$), 26-projection $\mathrm{CAT}(0)$ vs. Hilbert optima and char-2 weighted-flag exclusions, the `{0} \cup [1/2, 1]` entropy-comparison dichotomy, arc-width equivalence, and constructive bridges to superlinear Boolean circuit bounds.
+- **[26. Symplectic Spin Realizations, Three-Neighbor Obstructions, Minimal Non-$\ell_1$ Facets, and Masked Routing Circuits](26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits/paper.pdf)** · [`paper.tex`](26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits/paper.tex) · [`verify.py`](26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits/verify.py) (`3,064,743` checks)  
+  Breaks single-star $c_b = 3$ on $\mathrm{PG}(2,3)$ via `N23` ($c_b = 56/19$, proving four records on $M_3(\mathbb{F}_3)$ including $\Lambda_1^{\mathrm{add}} \le 149/56$ at $f=0$), constructs 40D $\mathbb{F}_4$ symplectic & $2^{21}$-dim Clifford spin realizations on $H_{81}$ ($M_3/M_1 = 8/3$ at $b=0$) blocked by a single non-Fano matrix, establishes Ratio-2 projective collapse vs. middle-levels escape, reduces odd-prime $\sqrt{\operatorname{rank}_{\mathbb{F}_p}}$ violations to single-network ($K=1$) $M_s(\mathbb{F}_p)$ contractions, proves the universal 3-neighbor 1-term tensor obstruction, $G_{64}$ non-negative-type parity & sharp 3-label ball bounds, minimal non-$\ell_1$ facet dichotomy of $P_{26}$, and linear/nonlinear $r$-bit mask-quotiented unpaired-sparsity bounds paired with extended-BCH, Bruhat–BCH, $(9+o(1))N$ randomized fingerprinting, and Gray-code 3-WI GMW-masked sorting circuits.
