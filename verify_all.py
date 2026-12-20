@@ -36,6 +36,7 @@ PAPERS = [
     "28-unit-supply-polynomial-chain-obstructions-octahedral-matching-rates-and-ternary-cayley-cat0-cones",
     "29-ordinary-cube-gaussian-width-decay-beyond-hilbert-tree-cosets-and-shared-wire-circuit-fibers",
     "30-partial-transpose-rank-dichotomies-unrestricted-ternary-matrix-bounds-and-multi-hop-lookup-entropy",
+    "31-tangent-versus-lipschitz-gaussian-widths-sparse-matrix-pinches-and-thirty-four-label-flag-obstructions",
 ]
 
 
