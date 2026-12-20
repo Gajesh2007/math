@@ -2,19 +2,19 @@
 
 This page tracks new manuscripts, result-family expansions, adversarial verification milestones, and proof repairs in [`Gajesh2007/math`](https://github.com/Gajesh2007/math).
 
-For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 14.50 million` exact checks** across `34/34` manuscripts).
+For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 14.67 million` exact checks** across `35/35` manuscripts).
 
 ---
 
 ## December 19, 2026
 
-**New Results Added (22 Manuscripts across 6 Result Families)**
+**New Results Added (23 Manuscripts across 6 Result Families)**
 
-We have added twenty-two new self-contained manuscripts ([`13`](13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas/) through [`34`](34-unconditional-symplectic-spin-tensorization-exterior-f4-flag-hierarchies-and-walk-duality-barriers/)), expanding the catalog to **34 manuscripts across 7 result families** and pushing automated exact-arithmetic verification past **14.50 million zero-float checks**.
+We have added twenty-three new self-contained manuscripts ([`13`](13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas/) through [`35`](35-partial-transpose-exterior-bounds-off-geodesic-ternary-contacts-and-eight-site-defect-ceilings/)), expanding the catalog to **35 manuscripts across 7 result families** and pushing automated exact-arithmetic verification past **14.67 million zero-float checks**.
 
 ### *Nonlinear parity wire networks, metric cones, Jordan–Wigner $\mathrm{CAT}(0)$ collapse, and circuit dichotomies* ([Family 07](CONTENTS.md#family-07))
 
-Thirteen new manuscripts develop an exact algebraic and geometric theory of binary tensor-network coding, metric admissibility cones, and Boolean circuit sparsity—answering *when* nonlinear parity cancellation beats linear network coding, *why* characteristic $2$ is uniquely required for such gains, and *how* finite geometric or algebraic threshold crossings compile into superlinear unrestricted Boolean circuit lower bounds.
+Fourteen new manuscripts develop an exact algebraic and geometric theory of binary tensor-network coding, metric admissibility cones, and Boolean circuit sparsity—answering *when* nonlinear parity cancellation beats linear network coding, *why* characteristic $2$ is uniquely required for such gains, and *how* finite geometric or algebraic threshold crossings compile into superlinear unrestricted Boolean circuit lower bounds.
 
 - **Why this is useful and what it changes:**
   1. **Nonlinear coding strictly beats linear coding on symmetric demands:** Classical multicommodity flow and affine network coding treat parity cancellation over $\mathbb{F}_2$ as either linear subspace routing or cut capacity. Paper 18 exhibits explicit single-term (`478 < 480` bits) and two-term (`473 < 480` bits) nonlinear parity-cancelling $\mathbb{F}_2$ wire networks on $K_{4,4}$—and Paper 21/25 extend this to 26 ternary projections (`2086` bits vs. `2940` cut optimum; `3586 + 2668\sqrt{2} < \mathrm{SP}(D')`)—proving that nonlinear Boolean interference strictly outperforms all affine network codes even on simple bipartite demands.
@@ -34,6 +34,7 @@ Thirteen new manuscripts develop an exact algebraic and geometric theory of bina
 - [Symplectic Spin Majority Ceilings, All-Range Abelian-Category Matrix Bounds, and Uniform Twenty-Three-Label Subspace-Cone Gaps](32-symplectic-majority-ceilings-all-range-abelian-category-bounds-and-uniform-subspace-cone-gaps/paper.pdf) ([`verify.py`](32-symplectic-majority-ceilings-all-range-abelian-category-bounds-and-uniform-subspace-cone-gaps/verify.py) — `15,679` checks)
 - [Quintic Autotopism Rigidity of Multi-Lookup Circuits, Seven-Site Enlargement Impossibility, and Diffuse Binary Flag Mass Bounds](33-quintic-autotopism-rigidity-seven-site-enlargement-impossibility-and-diffuse-flag-mass-bounds/paper.pdf) ([`verify.py`](33-quintic-autotopism-rigidity-seven-site-enlargement-impossibility-and-diffuse-flag-mass-bounds/verify.py) — `13,665` checks)
 - [Unconditional Symplectic Spin Tensorization, Rank-82 $\mathbb{F}_4$ Exterior Flag Hierarchies, and Horospherical Barriers in Tree-Excursion Circuit Duality](34-unconditional-symplectic-spin-tensorization-exterior-f4-flag-hierarchies-and-walk-duality-barriers/paper.pdf) ([`verify.py`](34-unconditional-symplectic-spin-tensorization-exterior-f4-flag-hierarchies-and-walk-duality-barriers/verify.py) — `76,065` checks)
+- [Partial-Transpose Exterior Splittings, Off-Geodesic Ternary Contact Bounds, and Multi-Site Singular Defect Ceilings](35-partial-transpose-exterior-bounds-off-geodesic-ternary-contacts-and-eight-site-defect-ceilings/paper.pdf) ([`verify.py`](35-partial-transpose-exterior-bounds-off-geodesic-ternary-contacts-and-eight-site-defect-ceilings/verify.py) — `168,941` checks)
 
 ### *Kernel-star Fano designs, multi-center projectors, and all-depth affine bounds on ternary projections* ([Family 06](CONTENTS.md#family-06))
 
