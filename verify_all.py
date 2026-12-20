@@ -42,6 +42,7 @@ PAPERS = [
     "34-unconditional-symplectic-spin-tensorization-exterior-f4-flag-hierarchies-and-walk-duality-barriers",
     "35-partial-transpose-exterior-bounds-off-geodesic-ternary-contacts-and-eight-site-defect-ceilings",
     "36-dual-annihilator-gaussianization-seven-site-column-rigidity-and-index-coding-circuit-anatomy",
+    "37-shifted-exterior-spin-ceilings-spike-free-gaussianization-and-catalan-lookup-circuit-rank",
 ]
 
 

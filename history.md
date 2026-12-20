@@ -2,19 +2,19 @@
 
 This page tracks new manuscripts, result-family expansions, adversarial verification milestones, and proof repairs in [`Gajesh2007/math`](https://github.com/Gajesh2007/math).
 
-For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 15.01 million` exact checks** across `36/36` manuscripts).
+For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 15.10 million` exact checks** across `37/37` manuscripts).
 
 ---
 
 ## December 19, 2026
 
-**New Results Added (24 Manuscripts across 6 Result Families)**
+**New Results Added (25 Manuscripts across 6 Result Families)**
 
-We have added twenty-four new self-contained manuscripts ([`13`](13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas/) through [`36`](36-dual-annihilator-gaussianization-seven-site-column-rigidity-and-index-coding-circuit-anatomy/)), expanding the catalog to **36 manuscripts across 7 result families** and pushing automated exact-arithmetic verification past **15.01 million zero-float checks**.
+We have added twenty-five new self-contained manuscripts ([`13`](13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas/) through [`37`](37-shifted-exterior-spin-ceilings-spike-free-gaussianization-and-catalan-lookup-circuit-rank/)), expanding the catalog to **37 manuscripts across 7 result families** and pushing automated exact-arithmetic verification past **15.10 million zero-float checks**.
 
 ### *Nonlinear parity wire networks, metric cones, Jordan–Wigner $\mathrm{CAT}(0)$ collapse, and circuit dichotomies* ([Family 07](CONTENTS.md#family-07))
 
-Fifteen new manuscripts develop an exact algebraic and geometric theory of binary tensor-network coding, metric admissibility cones, and Boolean circuit sparsity—answering *when* nonlinear parity cancellation beats linear network coding, *why* characteristic $2$ is uniquely required for such gains, and *how* finite geometric or algebraic threshold crossings compile into superlinear unrestricted Boolean circuit lower bounds.
+Sixteen new manuscripts develop an exact algebraic and geometric theory of binary tensor-network coding, metric admissibility cones, and Boolean circuit sparsity—answering *when* nonlinear parity cancellation beats linear network coding, *why* characteristic $2$ is uniquely required for such gains, and *how* finite geometric or algebraic threshold crossings compile into superlinear unrestricted Boolean circuit lower bounds.
 
 - **Why this is useful and what it changes:**
   1. **Nonlinear coding strictly beats linear coding on symmetric demands:** Classical multicommodity flow and affine network coding treat parity cancellation over $\mathbb{F}_2$ as either linear subspace routing or cut capacity. Paper 18 exhibits explicit single-term (`478 < 480` bits) and two-term (`473 < 480` bits) nonlinear parity-cancelling $\mathbb{F}_2$ wire networks on $K_{4,4}$—and Paper 21/25 extend this to 26 ternary projections (`2086` bits vs. `2940` cut optimum; `3586 + 2668\sqrt{2} < \mathrm{SP}(D')`)—proving that nonlinear Boolean interference strictly outperforms all affine network codes even on simple bipartite demands.
@@ -36,6 +36,7 @@ Fifteen new manuscripts develop an exact algebraic and geometric theory of binar
 - [Unconditional Symplectic Spin Tensorization, Rank-82 $\mathbb{F}_4$ Exterior Flag Hierarchies, and Horospherical Barriers in Tree-Excursion Circuit Duality](34-unconditional-symplectic-spin-tensorization-exterior-f4-flag-hierarchies-and-walk-duality-barriers/paper.pdf) ([`verify.py`](34-unconditional-symplectic-spin-tensorization-exterior-f4-flag-hierarchies-and-walk-duality-barriers/verify.py) — `76,065` checks)
 - [Partial-Transpose Exterior Splittings, Off-Geodesic Ternary Contact Bounds, and Multi-Site Singular Defect Ceilings](35-partial-transpose-exterior-bounds-off-geodesic-ternary-contacts-and-eight-site-defect-ceilings/paper.pdf) ([`verify.py`](35-partial-transpose-exterior-bounds-off-geodesic-ternary-contacts-and-eight-site-defect-ceilings/verify.py) — `168,941` checks)
 - [Dual-Annihilator Flag Gaussianization, Seven-Site Column Rigidity, and Parity-Masked Lookup Circuit Anatomy](36-dual-annihilator-gaussianization-seven-site-column-rigidity-and-index-coding-circuit-anatomy/paper.pdf) ([`verify.py`](36-dual-annihilator-gaussianization-seven-site-column-rigidity-and-index-coding-circuit-anatomy/verify.py) — `338,299` checks)
+- [Shifted-Exterior Spin Ceilings, Unconditional Spike-Free Flag Gaussianization, and Catalan Rank of Permutation-Disjointness Circuits](37-shifted-exterior-spin-ceilings-spike-free-gaussianization-and-catalan-lookup-circuit-rank/paper.pdf) ([`verify.py`](37-shifted-exterior-spin-ceilings-spike-free-gaussianization-and-catalan-lookup-circuit-rank/verify.py) — `91,886` checks)
 
 ### *Kernel-star Fano designs, multi-center projectors, and all-depth affine bounds on ternary projections* ([Family 06](CONTENTS.md#family-06))
 
