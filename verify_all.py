@@ -68,6 +68,7 @@ PAPERS = [
     "60-unrestricted-tau-two-quadratics-six-level-projective-plane-closures-and-zerosum-symplectic-cancellations",
     "61-koszul-hurwitz-transpose-splittings-rank-delta-graph-quadratics-and-symplectic-holonomy-closures",
     "62-all-finite-level-projective-plane-closures-equivariant-garland-gaps-and-positive-slack-star-collapses",
+    "63-generalized-polygon-flag-cones-unrestricted-cube-closures-and-pure-split-sliver-normal-forms",
 ]
 
 

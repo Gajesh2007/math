@@ -1,0 +1,1766 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Generalized Polygon Flag Cones, Unrestricted Cube Closures, and Pure-Split Sliver Normal Forms},
+  pdfauthor={Gajesh Naik}
+}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\OO}{\mathbb{O}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Fl}{\operatorname{Fl}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\Sph}{\operatorname{Sphere}}
+\newcommand{\NEG}{\operatorname{NEG}}
+\newcommand{\CAT}{\operatorname{CAT}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\SPACE}{\operatorname{SPACE}}
+\newcommand{\NTIME}{\operatorname{NTIME}}
+\newcommand{\DISJ}{\operatorname{DISJ}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\vt}[1]{\textup{[V:\,#1]}}
+
+\title{Generalized Polygon Flag Cones,\\
+Unrestricted Cube Closures,\\
+and Pure-Split Sliver Normal Forms}
+\author{Gajesh Naik}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This monograph resolves three coupled structural frontiers in metric flag
+geometry and circuit complexity, unrestricted tensor decompositions of the
+$64$-cube, and global symplectic Lagrangian configurations in $M_3(\F_3)$,
+continuing earlier monographs in this series (Papers~17, 25, 48, 53, and~54).
+We state explicitly upfront that \emph{no unconditional superlinear full-$B_2$
+Boolean circuit lower bound strictly above $\Omega(N\sqrt{\log N})$ and no
+unconditional proof or refutation of $E_2$ or $E_3$ is claimed anywhere in
+this work; containment $\ell_2\subseteq\cH_{\F_2}$ and containment
+$\cF_{\F_2}^{\mathrm{flag}}\subseteq\overline{\cH_{\F_2}}$ are never
+assumed}. Every theorem, hypothesis, zero-float dual certificate, barrier
+witness, erratum audit, honest open gap, and scope boundary is recorded
+explicitly.\par
+
+\textbf{Part~I} resolves the metric Markov-type and expander-comparison
+problems for normalized Birkhoff $L_2$ weighted-flag spaces
+$\cF_{\F_2}^{\mathrm{flag}}$ over~$\F_2$. First, we construct exact
+distortion-$1$ embeddings of all four characteristic-$2$ Feit--Higman
+generalized polygon cones: $\PG(2,2^e)$ at $g=6$ (forcing $\lambda_1=1/2$ in
+$\F_2^{3e}$), $\mathrm{GQ}(2^e,2^e)$ at $g=8$ ($31$-point Tutte $8$-cage cone
+in $\F_2^4$ with $\Sph(\mathrm{Tutte}_8)\notin\NEG_{30}$),
+$\mathrm{GH}(2^e,2^e)$ at $g=12$ ($127$-point Zorn split-octonion $G_2(2)$
+hexagon cone in $\F_2^6$ with $\Sph(\mathrm{GH}(2,2))\notin\NEG_{126}$), and
+the ${}^2F_4$ Ree--Tits octagon $\mathrm{GO}(2^{2e+1},2^{4e+2})$ at $g=16$ in
+$\F_2^{26(2e+1)}$ (surpassing the depth-weighted tree squared Markov
+constant~$3$ with $\lim_{q\to\infty} E_6/(6E_1)>37/10$). Second, we prove
+maximal ballistic failure $p_{\mathrm{Markov}}(\overline{\cF_{\F_2}^{\mathrm{flag}}})=1$
+in ten elementary lines via parallel odd-even $0$-Hecke chamber walks on
+$\Fl(\F_q^n)$, giving $E_{K^t}/E_K\ge t^2/32$ and
+$\mathbb{E}[d_V(F_0,F_t)^p]\ge\frac{3}{4\cdot 24^{p/2}}t^p\,\mathbb{E}[d_V(F_0,F_1)^p]$
+for all $p\ge 1$ and $t\ge 32$. Third, we embed Morgenstern's $3$-regular
+cyclotomic Ramanujan expanders $G_k$ over $\F_2[x]/(\Phi_{3^{k+1}})$ via the
+adjoint tent-scored flag representation on $\F_2^{6d}$, obtaining exact step
+energy $E_K=\frac{2(d-1)}{3d}<\frac{2}{3}$, variance $V>\frac{5}{8}m(m+1)$,
+and $\gamma_{\cF_{\F_2}^{\mathrm{flag}}}(G_k)>\frac{5}{15552}(\log_2 M_k)^2$.
+Finally, we prove two barrier theorems: a horizon-$s$ non-negative smoothing
+ceiling $\Phi(s)\le s$ on any metric class $\cY\supseteq\R$ (strictly
+worsened by laziness), and exact algorithmic and multiplicative-complexity
+thresholds via zero-$\mathrm{AND}$ primitive-LFSR De~Bruijn verifiers, PNF
+length $D_{\mathrm{PNF}}=M^2+(2k+2)M+k+1$, affine-restriction degree floors,
+and CRT/Karatsuba--Winograd cyclic convolution proving $M_\wedge=\Theta(N)$
+($4,10,13,31$ $\mathrm{AND}$ gates vs.\ $6,15,21,60$ barrel-shifter gates at
+$m=3,5,7,15$).\par
+
+\textbf{Part~II} analyzes unrestricted all-field two-term $(26,36)$
+decompositions of the $64$-cube at slack at most~$1$ and~$2$. We refute
+per-row right-column selection $r(i)$ in single-cut four-row factorizations on
+$4\times 4$ tensor-product degree tables ($(D_0,D_1,D_2,D_3)=(5,3,4,4)$,
+caps $(2,1,2,2)$), show that all six $2$-column bipartition cuts fail on
+$\cR_{9,3}$, and confirm $\mathrm{slack}=2$ census invariance. Strengthening
+the bipartite pivot-excess inequality and fixing the exact $\omega=7/6/1$
+mark-sum LP-dual dichotomy ($\mathrm{two}T_0=\min(n_0,2n_1,2n_2)$ and
+$T_x=\max(128-2x-v_{q_a}-v_{q_b},8-\min(v_{q_a},v_{q_b}))$) trims
+$\cR_{9,3}\leftrightarrow\cS_{8,9,9,10}$ from $1{,}626\to 1{,}545$ ordered
+($61{,}152\to 58{,}080$ concrete). We then close Mode~3
+($\cR_{9,3}[1]\times\mathrm{col}_1=(1,1,1,1)$) unconditionally over every
+field via an embedded $1{,}363$-entry $7$-bin integer dual potential
+($5{,}578\to 0$ candidate boxes, worst scaled margin $-122<0$, eliminating
+$331$ ordered and $4{,}128$ concrete pairs). Total unrestricted $(26,36)$
+$\mathrm{slack}\le 1$ open pairs drop from $3{,}922\to 3{,}510$ ordered and
+$98{,}040\to 90{,}840$ concrete ($99.977\%$ of all $388{,}326{,}436$ concrete
+$\mathrm{slack}\le 1$ pairs eliminated). Finally, we certify $9$ exact
+rational single-cut barrier witnesses and formulate the joint $3$D
+$\{0,\dots,7\}^3$ slice-marginal spillage inequality.\par
+
+\textbf{Part~III} establishes global symplectic bounds on full $M_3(\F_3)$ for
+Family~A at $m=14$, $(20,0,0)$ and resolves the $s=1$ pure-split sliver
+$(4,2,2,0)$. Over characteristic~$2$ and arbitrary~$W'$, all five
+$\Stab(h_0)$-orbits ($1,8,8,16,24$) of the $57$ rank-$3$ lines $R_3(h_0)$
+extend to $\cN_{16}$ copies ($24,36,36,60,84$) covering $12/12$ lines of
+$N(h_0)$ and $12/12$ points of $N(T)$, forcing
+$K_P\cap K_T\subseteq\bigcap_{L\in N(P)}K_L$ and
+$H_P\cap H_T\subseteq\bigcap_{Q\in N(T)}H_Q$ across all $6{,}669$ rank-$3$
+pairs (with rank-$8$ anti-diagonal pairing matrix $R$). A universal all-$m$,
+all-field inequality proves $\dim(K_P\cap K_Q)\ge\lceil(m+1)/2\rceil$ across
+all $936$ rank-$1$ point pairs ($8$ at $m=14$, $7$ at $m=13$), while shared-line
+$P{-}L{-}Q{-}T$ paths pin $1\le\dim(K_P\cap K_Q)\le 3$ across all $4{,}914$
+shared-line rank-$2$ pairs (complemented by a $4\times 4$ MDS $\F_8^{28}$
+$7+7=14$ barrier on $\cR_{12}$). For pure-split slivers
+$(6s-2,4s-2,2s,0)$, we exhibit exact $W'=0$ barriers: $18/18$ ($153/153$
+pairs) in $\F_8^{44}$ ($s=4$) and $\F_8^{56}$ ($s=5$), and $27/27$ ($351/351$
+pairs) realizing all of $H(3,3)$ in $\F_2^8$ at $s=1$ via $S=J_4-I_4$ (and
+all $s\ge 1$ by direct sum with $2(s-1)$ copies of $(3,2,1,0)$, correcting an
+earlier $s=1$ $H(3,3)$ claim). Finally, on just $10$ matrices
+$\{0,I_3,P_1,P_2,P_3,R_1,R_2,R_3,R,I_3-R\}\subset M_3(\F_3)$ over every field
+$\K$, arbitrary~$W'$, and all $s\ge 1$, we force the unique zero-slack
+$(0,0,1,1)$ normal form, unconditionally closing $s=1$ $(4,2,2,0)$ on
+$M_3(\F_3)$, eliminating Subcases~A and~B for all $s\ge 2$, constructing an
+$18/18$ $\F_2^{20}$ barrier at $s=2$, and pruning all $\F_2$ realizations at
+$s=2$ via~$M_{2,C}$. All computational claims are certified by a single
+zero-float standard-library script \texttt{verify.py} ($327{,}782$
+checks, $0$ failures, $13.49\text{ s}$).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Summary of Results}\label{sec:intro}
+
+This monograph consolidates three completed structural advances continuing
+earlier monographs in this series (Papers~17, 25, 48, 53, and~54):
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Weighted-flag metric geometry, expanders, and barrier theorems
+  (Part~I):} realizing all four Feit--Higman characteristic-$2$ generalized
+  polygon cones at distortion~$1$ inside $\cF_{\F_2}^{\mathrm{flag}}$,
+  proving maximal ballistic failure
+  $p_{\mathrm{Markov}}(\overline{\cF_{\F_2}^{\mathrm{flag}}})=1$ via parallel
+  $0$-Hecke chamber walks, attaining the full $\CAT(0)$ expander-comparison
+  ceiling $\gamma_{\cF_{\F_2}^{\mathrm{flag}}}(G_k)=\Theta((\log_2 M_k)^2)$ on
+  Morgenstern's $3$-regular cyclotomic Ramanujan graphs, and establishing two
+  architectural barriers: the horizon-$s$ smoothing ceiling $\Phi(s)\le s$ and
+  exact algorithmic and multiplicative-complexity thresholds showing
+  $M_\wedge=\Theta(N)$ on the cyclic-shift benchmark family.
+\item \textbf{Single-cut unrestricted $(26,36)$ $64$-cube closures
+  (Part~II):} refuting per-row column selection $r(i)$ and all $2$-column
+  bipartition cuts on $\cR_{9,3}$, tightening the bipartite pivot-excess bound
+  and $\omega=7/6/1$ LP-dual dichotomy on
+  $\cR_{9,3}\leftrightarrow\cS_{8,9,9,10}$, closing Mode~3 unconditionally
+  over every field via a $1{,}363$-entry $7$-bin integer dual certificate
+  ($3{,}922\to 3{,}510$ ordered and $98{,}040\to 90{,}840$ concrete open
+  $\mathrm{slack}\le 1$ pairs), certifying $9$ exact rational barrier
+  witnesses, and formulating the $3$D slice-marginal spillage inequality.
+\item \textbf{Global $M_3(\F_3)$ symplectic bounds and pure-split slivers
+  (Part~III):} proving global rank-$3$, rank-$1$, and rank-$2$ subspace bounds
+  for Family~A $m=14$, $(20,0,0)$ across $6{,}669$, $936$, and $4{,}914$ pairs,
+  constructing exact $W'=0$ barrier realizations at $s=4,5$ and for all of
+  $H(3,3)$ at $s\ge 1$ (correcting an earlier $s=1$ claim), forcing the unique
+  zero-slack $(0,0,1,1)$ normal form on $10$ matrices for all $s\ge 1$,
+  unconditionally closing $s=1$ $(4,2,2,0)$ on $M_3(\F_3)$, and pruning $s=2$
+  over~$\F_2$ via~$M_{2,C}$.
+\end{enumerate}
+
+We reiterate explicitly that \emph{no unconditional superlinear full-$B_2$
+Boolean circuit lower bound strictly above $\Omega(N\sqrt{\log N})$ (cf.\
+Ne\v{c}iporuk~\cite{Neciporuk} for classical formula bounds) and no
+unconditional proof or refutation of $E_2$ or $E_3$ is claimed anywhere in
+this monograph. Containment $\ell_2\subseteq\cH_{\F_2}$ and containment
+$\cF_{\F_2}^{\mathrm{flag}}\subseteq\overline{\cH_{\F_2}}$ are never
+assumed.} Table~\ref{tab:overview63} summarizes the main results and their
+verification tags in \texttt{verify.py}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lp{3.45in}l@{}}
+\toprule
+Part / Result & Headline Closure / Bound & Tag\\
+\midrule
+I: Thm.~\ref{thm:fh-cones} & All $4$ Feit--Higman char-$2$ cones ($g=6,8,12,16$); $\mathrm{Tutte}_8,\mathrm{GH}(2,2)\notin\NEG$; ${}^2F_4$ $>37/10>3$ & \vt{I.1}\\
+I: Thm.~\ref{thm:ballistic-markov} & Ballistic failure $p_{\mathrm{Markov}}(\overline{\cF_{\F_2}^{\mathrm{flag}}})=1$: $E_{K^t}/E_K\ge t^2/32$ & \vt{I.2}\\
+I: Thm.~\ref{thm:morgenstern-flag} & Morgenstern $3$-reg.\ Ramanujan: $\gamma_{\cF_{\F_2}^{\mathrm{flag}}}(G_k)>\frac{5}{15552}(\log_2 M_k)^2$ & \vt{I.3}\\
+I: Thm.~\ref{thm:smoothing-wall} & Horizon-$s$ smoothing ceiling $\Phi(s)\le s$ for $\cY\supseteq\R$; strict laziness penalty & \vt{I.4}\\
+I: Thm.~\ref{thm:sat-conv} & LFSR $S(D_x)=3S_w+O(m)$; $D_{\mathrm{PNF}}$; $M_\wedge=\Theta(N)$ ($4,10,13,31$ $\mathrm{AND}$s) & \vt{I.5}\\
+\midrule
+II: Thm.~\ref{thm:per-row-refute} & Per-row $r(i)$ refuted; $2$-col cuts fail on $\cR_{9,3}$; $\mathrm{slack}=2$ invariance & \vt{II.1}\\
+II: Thm.~\ref{thm:om-dichotomy} & $\mathrm{peb}_{ab}$ + airtight $\omega=7/6/1$ duals; $\cR_{9,3}\leftrightarrow\cS_{8,9,9,10}$ $1{,}626\to 1{,}545$ & \vt{II.2}\\
+II: Thm.~\ref{thm:mode3-closure} & Zero-skip Mode~3 closed via $1{,}363$-entry dual ($5{,}578\to 0$, worst $-122$) & \vt{II.3}\\
+II: Thm.~\ref{thm:barriers-spillage} & $9$ exact rational witnesses ($m_0$--$m_9$); $3$D spillage; $99.977\%$ elim. & \vt{II.4}\\
+\midrule
+III: Thms.~\ref{thm:rk3-containment}--\ref{thm:rk2-plqt} & $6{,}669$ rk-$3$, $936$ rk-$1$ ($\ge\lceil(m+1)/2\rceil$), $4{,}914$ rk-$2$ ($1\le d_K\le 3$) pairs & \vt{III.1}\\
+III: Thm.~\ref{thm:sliver-barriers} & $18/18$ $\F_8^{44},\F_8^{56}$ ($s=4,5$); $27/27$ $H(3,3)$ $\F_2^8$ ($s\ge 1$, erratum) & \vt{III.2}\\
+III: Thm.~\ref{thm:0011-nf}, Cor.~\ref{cor:s1-closed} & Unique $(0,0,1,1)$ normal form ($10$ mat.); $s=1$ closed; $s=2$ $\F_2$ pruned & \vt{III.3}\\
+\bottomrule
+\end{tabular}
+\caption{Overview of Monograph~63 results and exact verification tags.}
+\label{tab:overview63}
+\end{table}
+
+% ==============================================================================
+\part{Generalized Polygon Flag Cones, Expanders, and Complexity Tradeoffs}
+% ==============================================================================
+
+\section{Feit--Higman Generalized Polygon Cones in \texorpdfstring{$\cF_{\F_2}^{\mathrm{flag}}$}{F\_F2\^flag}}\label{sec:fh-cones}
+
+Throughout Part~I, $\cF_{\F_2}^{\mathrm{flag}}=\bigcup_{K\ge 1}\cF_{\F_2,K}^{\mathrm{flag}}$
+denotes the class of normalized Birkhoff $L_2$ weighted-flag metric spaces over
+$\F_2$: a point in $\cF_{\F_2,K}^{\mathrm{flag}}(V)$ (with $V=\F_2^n$) is a
+nested subspace filtration $0=V_0\subset V_1\subset\dots\subset V_K=V$
+equipped with real level scores $\alpha_1\ge\dots\ge\alpha_K$ normalized by
+$\sum_{i=1}^K \alpha_i\dim(V_i/V_{i-1})=0$ and
+$\sum_{i=1}^K \alpha_i^2\dim(V_i/V_{i-1})=n$. By the Jordan--H\"older
+theorem for pairs of flags, every pair $(F,F')$ admits a common adapted basis
+producing non-negative multiplicities
+\[
+  m_{ij}(F,F') \;=\; d_{ij} - d_{i-1,j} - d_{i,j-1} + d_{i-1,j-1} \;\ge\; 0,
+  \qquad d_{ij} := \dim(V_i\cap V'_j),
+\]
+defining the inner product and squared distance
+\[
+  \langle F,F'\rangle \;=\; \frac{1}{n}\sum_{i,j=1}^K m_{ij}(F,F')\,\alpha_i\alpha'_j,
+  \qquad
+  d_V^2(F,F') \;=\; \frac{1}{n}\sum_{i,j=1}^K m_{ij}(F,F')\,(\alpha_i-\alpha'_j)^2.
+\]
+We keep $\cF_{\F_2}^{\mathrm{flag}}$ strictly distinct from the scale-$1$
+binary-wire admissible cone $\overline{\cH_{\F_2}}$; in particular,
+containment $\cF_{\F_2}^{\mathrm{flag}}\subseteq\overline{\cH_{\F_2}}$ is
+never assumed. For a graph $G=(V,E)$ with a map $f:V\to(X,d)$ and random-walk
+operator $K$, write
+\begin{gather*}
+  E_K(f) := \mathbb{E}_{u\sim\pi,\,v\sim K(u,\cdot)}\bigl[d^2(f(u),f(v))\bigr],
+  \qquad
+  V(f) := \mathbb{E}_{u,v\sim\pi}\bigl[d^2(f(u),f(v))\bigr],\\
+  \gamma_X(G) := \sup_{f\text{ nonconst}}\frac{V(f)}{E_K(f)},
+\end{gather*}
+and write $E_t(f):=E_{K^t}(f)$ for the $t$-step expected squared distance.
+Recall that for a bipartite graph $G$ of girth $g=2m$ and diameter $m$, the
+Berestovskii Euclidean cone $\Cone(G,\pi/m)$ (cf.\ Bridson and
+Haefliger~\cite{BridsonHaefliger}) places the apex~$O$ at the constant zero
+flag and each vertex $v\in V(G)$ on the unit sphere with
+\[
+  d_{\Cone}^2(u,v) \;=\; 2 - 2\cos\!\Bigl(\frac{\pi}{m}\,d_G(u,v)\Bigr)
+  \quad\Longleftrightarrow\quad
+  \langle X_u,X_v\rangle \;=\; \cos\!\Bigl(\frac{\pi}{m}\,d_G(u,v)\Bigr).
+\]
+By the Feit--Higman theorem~\cite{FeitHigman} (see also
+Tits~\cite{Tits}), thick finite generalized $m$-gons exist only for
+$m\in\{2,3,4,6,8\}$ (girths $g=2m\in\{4,6,8,12,16\}$). Every rank-$2$
+algebraic group over a field of characteristic~$2$ realizes its spherical
+building cone at exact distortion~$1$ inside $\cF_{\F_2}^{\mathrm{flag}}$.
+
+\begin{theorem}[All four Feit--Higman characteristic-$2$ cones in
+  $\cF_{\F_2}^{\mathrm{flag}}$ \vt{I.1}]\label{thm:fh-cones}
+There exist exact distortion-$1$ isometric embeddings (including the cone
+apex~$O$ as the trivial flag $0\subset V$ with score~$0$) of all four thick
+characteristic-$2$ generalized polygon cones into $\cF_{\F_2}^{\mathrm{flag}}$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{Projective planes ($m=3$, $g=6$, type $A_2$):}
+  For every $e\ge 1$,
+  $\Cone(\PG(2,2^e),\pi/3)\hookrightarrow\cF_{\F_2,2}^{\mathrm{flag}}(\F_2^{3e})$
+  via $1$-dimensional point flags $0\subset U_p\subset V$ with scores
+  $\frac{1}{\sqrt{2}}(+2,-1,-1)$ and $2$-dimensional line flags
+  $0\subset W_h\subset V$ with scores $\frac{1}{\sqrt{2}}(+1,+1,-2)$ over
+  $V=\F_{2^e}^3\cong\F_2^{3e}$. This forces
+  \[
+    \lambda_1^{\cF_{\F_2,2}^{\mathrm{flag}}}\bigl(\PG(2,2^e)\bigr) \;=\; \frac{1}{2}
+    \qquad (\forall\,e\ge 1).
+  \]
+  At $e=1$, all $15$ vertices ($105$ non-apex and $14$ apex pairs) match
+  $\cos(d\pi/3)\in\{1,\frac{1}{2},-\frac{1}{2},-1\}$ identically in~$\F_2^3$.
+
+\item \textbf{Symplectic quadrangles ($m=4$, $g=8$, type $C_2$):}
+  For every $e\ge 1$, the cone $\Cone(\mathrm{GQ}(2^e,2^e),\pi/4)$ embeds
+  into $\cF_{\F_2,3}^{\mathrm{flag}}(\F_2^{4e})$
+  on symplectic $V=(\F_{2^e}^4,\omega)\cong\F_2^{4e}$ via isotropic point
+  flags $0\subset U_p\subset U_p^\perp\subset V$ (dimensions $1,3,4$) with
+  scores $(+\sqrt{2},0,0,-\sqrt{2})$ and Lagrangian line flags
+  $0\subset W_\ell\subset V$ (dimensions $2,4$) with scores $(+1,+1,-1,-1)$.
+  At $e=1$, this embeds the $31$-point Tutte $8$-cage cone
+  $\Cone(\mathrm{Tutte}_8,\pi/4)$ into $\cF_{\F_2,3}^{\mathrm{flag}}(\F_2^4)$
+  (all $465$ non-apex and $30$ apex pairs exact in $\Q(\sqrt{2})$), yielding
+  \[
+    E_1 = 2-\sqrt{2},\qquad
+    \frac{E_2}{E_1} = \frac{4+2\sqrt{2}}{3} > 2,\qquad
+    \frac{E_3}{E_1} = \frac{17+8\sqrt{2}}{9} > 3,
+  \]
+  \[
+    \gamma_{\cF_{\F_2,3}^{\mathrm{flag}}}(\mathrm{Tutte}_8)
+    \;\ge\; \frac{83+46\sqrt{2}}{30} \;>\; \frac{49}{10},
+    \qquad
+    \lim_{q\to\infty}\frac{E_3}{3E_1} \;=\; 1+\frac{2\sqrt{2}}{3} \;>\; \frac{194}{100}.
+  \]
+  Moreover, $\Sph(\mathrm{Tutte}_8)\notin\NEG_{30}$ (not isometrically
+  $\ell_2^2$-embeddable).
+
+\item \textbf{Split Cayley hexagons ($m=6$, $g=12$, type $G_2$):}
+  For every $e\ge 1$, the cone $\Cone(\mathrm{GH}(2^e,2^e),\pi/6)$ embeds
+  into $\cF_{\F_2,4}^{\mathrm{flag}}(\F_2^{6e})$
+  via trace-zero Zorn split octonions $\OO_0/\F_{2^e}I\cong\F_{2^e}^6$: each
+  point $p=(u,v)\ne 0$ carries the norm-zero lift $X_p=(u\cdot v;\,u,v)$
+  (collinear iff $X_p\cdot X_q=0$) and the $4$-level symplectic flag
+  $0\subset U_p\subset T_p\subset U_p^\perp\subset\F_{2^e}^6$ (dimensions
+  $1,3,5,6$) with scores $\frac{1}{\sqrt{2}}(+2,+1,+1,-1,-1,-2)$, while each
+  line $\ell$ carries $0\subset W_\ell\subset W_\ell^\perp\subset\F_{2^e}^6$
+  (dimensions $2,4,6$) with scores $\sqrt{\frac{3}{2}}(+1,+1,0,0,-1,-1)$. At
+  $e=1$, all $63$ points and $63$ lines form a $3$-regular graph of girth~$12$,
+  diameter~$6$, and distance profile $(1,3,6,12,24,48,32)$; all
+  $8{,}001+126=8{,}127$ pairs match $\cos(d\pi/6)$ identically in $\Q(\sqrt{3})$,
+  giving
+  \[
+    E_1 = 2-\sqrt{3},\qquad
+    \frac{E_2}{E_1} = \frac{4+2\sqrt{3}}{3},\qquad
+    \frac{E_3}{E_1} = \frac{21+8\sqrt{3}}{9},\qquad
+    \frac{E_4}{E_1} = \frac{38(2+\sqrt{3})}{27} > \frac{525}{100},
+  \]
+  \[
+    \gamma_{\cF_{\F_2,4}^{\mathrm{flag}}}(\mathrm{GH}(2,2))
+    \;\ge\; \frac{799+422\sqrt{3}}{126} \;>\; \frac{1214}{100},
+    \qquad
+    \lim_{q\to\infty}\frac{E_4}{4E_1} \;=\; \frac{3(2+\sqrt{3})}{4} \;>\; \frac{279}{100}.
+  \]
+  Moreover, $\Sph(\mathrm{GH}(2,2))\notin\NEG_{126}$.
+
+\item \textbf{Ree--Tits octagons ($m=8$, $g=16$, type ${}^2F_4$):}
+  For every $e\ge 0$ and $q=2^{2e+1}$,
+  $\Cone(\mathrm{GO}(q,q^2),\pi/8)\hookrightarrow\cF_{\F_2,11}^{\mathrm{flag}}(\F_2^{26(2e+1)})$
+  via the action of ${}^2F_4(q)\le F_4(q)$ on the $26$-dimensional Chevalley
+  module $V(\varpi_4)$ ($24$ short roots plus $2$ zero weights) with
+  $\tau$-invariant fundamental coweights
+  $h_1=(2+\sqrt{2},\sqrt{2},0,0)$ ($9$ levels) and
+  $h_2=(3+2\sqrt{2},1+\sqrt{2},1+\sqrt{2},1)$ ($11$ levels). The exact
+  $16$-vertex $D_{16}$ apartment in $\Q(\sqrt{2})$ verifies all $256$ inner
+  products $\cos(k\pi/8)$ identically, and the large-$q$ walk ratio satisfies
+  \[
+    \lim_{q\to\infty}\frac{E_6}{6E_1}
+    \;=\; \frac{2+\sqrt{2}}{6\bigl(2-\sqrt{2+\sqrt{2}}\bigr)}
+    \;>\; \frac{37}{10} \;>\; 3 \;=\; M_2(\mathrm{Tree})^2,
+  \]
+  strictly surpassing the squared depth-weighted tree Markov-type-$2$ lower
+  bound~$3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In every case the apex~$O$ is orthogonal to every normalized flag since the
+scores sum to~$0$. For~(1), two distinct points satisfy
+$\dim(U_p\cap U_{p'})=0$, giving inner product
+$\frac{1}{3\cdot 2}(2(-1)+(-1)2+(-1)(-1))=-\frac{1}{2}=\cos(2\pi/3)$; an
+incident point-line pair has $U_p\subset W_h$, giving
+$\frac{1}{6}(2\cdot 1+(-1)\cdot 1+(-1)(-2))=+\frac{1}{2}=\cos(\pi/3)$; a
+non-incident pair has $U_p\cap W_h=0$, giving
+$\frac{1}{6}(2(-2)+(-1)\cdot 1+(-1)\cdot 1)=-1=\cos(\pi)$; and two distinct
+lines share a $1$-space, giving $-\frac{1}{2}=\cos(2\pi/3)$. On $\PG(2,2^e)$
+every point-line edge satisfies $d^2(X_p,X_h)=2-2\cos(\pi/3)=1$, so $E_K=1$.
+Summing over all $q^2+q+1$ points (resp.\ lines) yields a
+$\GL_3(\F_{2^e})$-invariant zero-trace operator, hence zero barycenter; by
+unit norm $\|X_u\|^2=1$, the uniform pairwise variance is
+$V=\mathbb{E}_{u,v}[d^2(X_u,X_v)]=2$. Thus the Rayleigh quotient equals
+$\lambda_1=E_K/V=\frac{1}{2}$ identically for every $e\ge 1$.
+
+For~(2), all relative positions of isotropic points and Lagrangian lines in
+$\Sp_4(\F_{2^e})$ are determined by the dimension table
+$(\dim(U_p\cap U_{p'}), \dim(U_p\cap U_{p'}^\perp), \dim(U_p^\perp\cap U_{p'}^\perp))$
+(equal to $(1,1,3)$, $(0,1,2)$, $(0,0,2)$ for $d=0,2,4$),
+$(\dim(U_p\cap W_\ell), \dim(U_p^\perp\cap W_\ell))$ (equal to $(1,2),(0,1)$
+for $d=1,3$), and $\dim(W_\ell\cap W_{\ell'})\in\{2,1,0\}$ for $d=0,2,4$.
+Direct substitution of $(+\sqrt{2},0,0,-\sqrt{2})$ and $(+1,+1,-1,-1)$ yields
+$\langle X_u,X_v\rangle=\cos(d\pi/4)$ in all six cases. At $e=1$, the graph
+$\mathrm{GQ}(2,2)$ is the $30$-vertex Tutte $8$-cage; exact rational walk
+propagation in $\Q(\sqrt{2})$ gives $E_1,E_2,E_3,V,\gamma$ as stated. For the
+bipartition vector $\chi=(+1_{\mathrm{pts}},-1_{\mathrm{lines}})\perp\one$
+on the Gram matrix $G_{ij}=\cos(d(i,j)\pi/4)$, vertex-transitivity and the
+distance profile $(1,3,6,12,8)$ (with distances $0,2,4$ same-part and $1,3$
+opposite-part) yield
+\[
+  \frac{1}{30}\,\chi^\top G\chi
+  \;=\; 1 - 3\cdot\frac{\sqrt{2}}{2} + 6\cdot 0 - 12\cdot\Bigl(-\frac{\sqrt{2}}{2}\Bigr) + 8(-1)
+  \;=\; -7 + \frac{9\sqrt{2}}{2} \;<\; 0,
+\]
+since $9^2\cdot 2=162<196=14^2$. Thus $G$ is not positive semidefinite on
+$\one^\perp$, proving $\Sph(\mathrm{Tutte}_8)\notin\NEG_{30}$.
+
+For~(3), in the split Cayley hexagon $H(2^e)$ over Zorn split octonions
+$\OO_s(\F_{2^e})$, two points $p=(u_1,v_1)$ and $q=(u_2,v_2)$ with norm-zero
+lifts $X_p=(u_1\cdot v_1;\,u_1,v_1)$ are collinear iff $X_p\cdot X_q=0$,
+meaning $(u_1\cdot v_1)(u_2\cdot v_2)=u_1\cdot v_2=v_1\cdot u_2$,
+$(u_1\cdot v_1)u_2+(u_2\cdot v_2)u_1+v_1\times v_2=0$, and
+$(u_2\cdot v_2)v_1+(u_1\cdot v_1)v_2+u_1\times u_2=0$ over $\F_{2^e}$. The
+$3$-dimensional totally isotropic tangent space $T_p$ spans the $q+1$ lines
+through~$p$, and the $4$-level point and $3$-level line filtrations are
+stabilized by the two maximal parabolics of $G_2(2^e)$. At $e=1$, all $63$
+points, $63$ lines, and $8{,}127$ inner products (including apex) are verified
+identically in $\Q(\sqrt{3})$ in \vt{I.1}. From the distance profile
+$(1,3,6,12,24,48,32)$, the exact bipartition vector $\chi\perp\one$ satisfies
+\[
+  \frac{1}{126}\,\chi^\top G\chi
+  \;=\; 1 - 3\cdot\frac{\sqrt{3}}{2} + 6\cdot\frac{1}{2} - 0 + 24\cdot\Bigl(-\frac{1}{2}\Bigr)
+        - 48\cdot\Bigl(-\frac{\sqrt{3}}{2}\Bigr) + 32(-1)
+  \;=\; -40 + \frac{45\sqrt{3}}{2} \;<\; 0,
+\]
+since $45^2\cdot 3=6{,}075<6{,}400=80^2$, proving
+$\Sph(\mathrm{GH}(2,2))\notin\NEG_{126}$. Exact rational walk evaluation yields
+$E_1,E_2/E_1,E_3/E_1,E_4/E_1$, $V$, $\gamma$, and the large-$q$ limit
+$E_4/(4E_1)\to 3(2+\sqrt{3})/4>2.79$ (since on an infinite $q$-ary tree
+distance~$4$ dominates as $q\to\infty$ with $d_4^2=2-2\cos(4\pi/6)=3$).
+
+For~(4), the twisted Steinberg group ${}^2F_4(q)\le F_4(q)$ ($q=2^{2e+1}$)
+has BN-pair decomposition $G^\tau=P_i^\tau W^\tau P_j^\tau$ with maximal
+parabolics $P_{\{2,3\}}^\tau,P_{\{1,4\}}^\tau$ stabilizing the weight
+filtrations of $h_1=\sqrt{2}\varpi_1^\vee+\varpi_4^\vee$ and
+$h_2=\sqrt{2}\varpi_2^\vee+\varpi_3^\vee$ on $V(\varpi_4)$, and twisted Weyl
+group $W^\tau=\langle r_1,r_2\rangle\cong D_{16}$ generated by $r_1=s_1s_4$
+and $r_2=(s_2s_3)^2$. Every pair of flags lies in a common apartment (shared
+Chevalley weight basis over~$\F_2$), so all Birkhoff inner products equal
+those of the $16$-vertex $D_{16}$ orbit of $h_1,h_2$ in $\Q(\sqrt{2})$,
+verified for all $256$ pairs in \vt{I.1}. As $q\to\infty$, the $6$-step walk
+concentrates at distance~$6$, giving
+$d_6^2/(6d_1^2)=(2-2\cos(6\pi/8))/(6(2-2\cos(\pi/8)))=(2+\sqrt{2})/(6(2-\sqrt{2+\sqrt{2}}))$.
+Rearranging the target $>37/10$ gives
+$(111/5)\sqrt{2+\sqrt{2}}>212/5-\sqrt{2}>0$, and squaring both sides gives a
+strict inequality in $\Q(\sqrt{2})$ verified in \vt{I.1}.
+\end{proof}
+
+\begin{remark}
+Part~(1) explains structurally why characteristic-$2$ $\widetilde{A}_2$
+buildings over $\F_{2^e}$ lock at $\lambda_1=1/2$ on weighted $\F_2$-flags,
+necessitating odd-characteristic $\PG(2,3)$ for strict gaps above~$1/2$.
+Because Feit--Higman terminates at $g=16$, spherical generalized polygon cones
+alone have bounded $\gamma\le 1/\sin^2(\pi/16)<27$; achieving unbounded
+Markov-type blowup requires escaping rank~$2$. Table~\ref{tab:fh-cones}
+collects the exact invariants of all four characteristic-$2$ families.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Polygon ($e$-family) & $g$ & Flag levels $K$ & $\dim_{\F_2}$ & $e=1$ $|V|$ & Exact $\gamma$ / walk bound & $\Sph\in\NEG$?\\
+\midrule
+$\PG(2,2^e)$ ($A_2$) & $6$ & $2$ & $3e$ & $14$ & $\lambda_1=\frac{1}{2}$ ($\forall e\ge 1$) & Yes\\
+$\mathrm{GQ}(2^e,2^e)$ ($C_2$) & $8$ & $3$ & $4e$ & $30$ & $\gamma\ge\frac{83+46\sqrt{2}}{30}>\frac{49}{10}$ & No ($\NEG_{30}$)\\
+$\mathrm{GH}(2^e,2^e)$ ($G_2$) & $12$ & $4$ & $6e$ & $126$ & $\gamma\ge\frac{799+422\sqrt{3}}{126}>\frac{1214}{100}$ & No ($\NEG_{126}$)\\
+$\mathrm{GO}(2^{2e+1},2^{4e+2})$ (${}^2F_4$) & $16$ & $11$ & $26(2e+1)$ & --- & $\lim_{q\to\infty}\frac{E_6}{6E_1}>\frac{37}{10}>3$ & ---\\
+\bottomrule
+\end{tabular}
+\caption{Exact invariants of all four Feit--Higman characteristic-$2$
+  generalized polygon cones realized at distortion~$1$ in
+  $\cF_{\F_2}^{\mathrm{flag}}$ (Theorem~\ref{thm:fh-cones}).}
+\label{tab:fh-cones}
+\end{table}
+
+\section{Maximal Ballistic Failure of Markov Type on Complete Flags}\label{sec:ballistic}
+
+Recall Ball's notion of Markov type~\cite{Ball} (see also Naor, Peres,
+Schramm, and Sheffield~\cite{NPSS}): a metric space $(X,d)$ has Markov type
+$p\ge 1$ with constant $M$ if for every stationary reversible Markov chain
+$(Z_r)_{r\ge 0}$ with transition kernel~$K$ on a finite subset of~$X$ and
+every integer $t\ge 1$,
+\[
+  \mathbb{E}\bigl[d(Z_0,Z_t)^p\bigr] \;\le\; M^p\, t\, \mathbb{E}\bigl[d(Z_0,Z_1)^p\bigr].
+\]
+Let $p_{\mathrm{Markov}}(\cC):=\sup\{p\ge 1:\cC\text{ has uniform Markov type }p\}$.
+Passing from rank~$2$ to complete flag varieties $\Fl(\F_q^n)$ ($q=2^e$,
+isometrically embedded in $\cF_{\F_2,n}^{\mathrm{flag}}(\F_2^{ne})$ by
+restriction of scalars) yields a completely elementary proof that
+$\overline{\cF_{\F_2}^{\mathrm{flag}}}$ (and hence affine Bruhat--Tits
+buildings $\mathcal{B}(\SL_n(\F_2((t))))$) fails Markov type $p$ for every
+$p>1$ at the maximum possible ballistic rate~$\Omega(t^{p-1})$.
+
+\begin{theorem}[Maximal ballistic Markov-type failure \vt{I.2}]\label{thm:ballistic-markov}
+Assign every complete flag $F=(0=V_0\subset V_1\subset\dots\subset V_n=\F_q^n)\in\Fl(\F_q^n)$
+linear scores $(1,2,\dots,n)$ (shifted by $-\frac{n+1}{2}$ and scaled if
+unit variance is desired; the ratio below is scale-invariant), so that for the
+relative Bruhat permutation $w=w(F,F')\in S_n$ ($\GL_n(\F_q)=\bigsqcup_{w\in S_n}BwB$),
+\[
+  d_V^2(F,F') \;=\; \frac{1}{n}\,S(w), \qquad
+  S(w) \;:=\; \sum_{i=1}^n (i-w(i))^2 \;=\; 2\sum_{k=1}^{n-1} I_k(w) \;\ge\; \frac{\ell(w)^2}{n},
+\]
+where $\ell(w)$ is the inversion count and $I_k(w)=\sum_{i:w(i)<k}i-\binom{k}{2}$
+is the $2$-color cut inversion count. Define the symmetric reversible parallel
+odd-even chamber walk $K:=\frac{1}{2}(K_{\mathrm{even}}+K_{\mathrm{odd}})$ on
+$\Fl(\F_q^n)$, where $K_{\mathrm{even}}$ (resp.\ $K_{\mathrm{odd}}$)
+simultaneously and independently replaces each $V_j$ of even (resp.\ odd)
+index $j\in\{1,\dots,n-1\}$ with a uniformly random $j$-subspace
+$V'_j\in[V_{j-1},V_{j+1}]\setminus\{V_j\}$ ($q$ choices per active index).
+
+Then for every integer $t\ge 32$, setting $n:=6t$ and
+$q:=2^{\lceil\log_2(24t^2)\rceil}$ (ambient $\F_2$-dimension
+$6t\lceil\log_2(24t^2)\rceil=O(t\log t)$), the stationary reversible chain
+$(F_r)_{r\ge 0}$ with kernel~$K$ satisfies $d_V(F_0,F_1)\le 1$
+deterministically ($E_K=\frac{n-1}{n}<1$) and, for every $p\ge 1$,
+\[
+  \frac{\mathbb{E}\bigl[d_V(F_0,F_t)^p\bigr]}{t\,\mathbb{E}\bigl[d_V(F_0,F_1)^p\bigr]}
+  \;\ge\; \frac{3}{4\cdot 24^{p/2}}\,t^{p-1}.
+\]
+In particular, at $p=2$ we have $E_{K^t}/E_K\ge \frac{1}{32}t^2$, so
+$p_{\mathrm{Markov}}(\overline{\cF_{\F_2}^{\mathrm{flag}}})=1$.
+\end{theorem}
+
+\begin{proof}
+First, the cut-inversion identity follows by expanding the square in
+$S(w)=\sum_{i=1}^n\bigl(i^2+w(i)^2-2iw(i)\bigr)$ and applying summation by
+parts: writing $w(i)-1=\sum_{k=1}^{n-1}\one_{w(i)\ge k}$, we obtain
+\[
+  \sum_{i=1}^n i(n-w(i)) \;=\; \sum_{k=1}^{n-1}\sum_{i:w(i)<k} i
+  \quad\Longrightarrow\quad
+  S(w) \;=\; 2\sum_{k=1}^{n-1}\Bigl(\sum_{i:w(i)<k}i - \frac{k(k-1)}{2}\Bigr)
+       \;=\; 2\sum_{k=1}^{n-1} I_k(w).
+\]
+By the Diaconis--Graham inequality~\cite{DiaconisGraham},
+$\ell(w)\le\sum_i|i-w(i)|\le 2\ell(w)$, and Cauchy--Schwarz gives
+$S(w)\ge\ell(w)^2/n$ (all audited exhaustively on $S_4,S_5,S_6$, $864$
+permutations, in \vt{I.2}).
+
+Second, by $\GL_n(\F_q)$-transitivity fix $F_0=F_{\mathrm{std}}$ and track
+$w_r=w(F_0,F_r)\in S_n$ from $w_0=\mathrm{id}$. In a common adapted basis
+$(e_1,\dots,e_n)$ of $(F_0,F_r)$, replacing $e_k$ by $e_{k+1}+ce_k$
+($c\in\F_q$ uniform) on the disjoint $2$D blocks $\spn(e_k,e_{k+1})$ leaves
+all other blocks untouched and updates every active bond $(k,k+1)$
+independently: (i)~if $w(k)<w(k+1)$, then $(w(k),w(k+1))$ swaps with
+probability~$1$; (ii)~if $w(k)>w(k+1)$, then it swaps with probability $1/q$
+($c=0$) and stays fixed with probability $1-1/q$ ($c\in\F_q^\times$).
+(Verified directly on $\F_2^4,\F_2^5,\F_2^6,\F_4^4$ and simultaneous disjoint
+blocks on $\F_2^6$ in \vt{I.2}.) Note that in a single step at most $n-1$
+adjacent entries swap, so $S(w_1)\le n-1$ and $d_V(F_0,F_1)\le 1$
+deterministically; in fact $E_K=\frac{n-1}{n}<1$.
+
+Third, over $t$ steps at most $t\cdot(n/2)=3t^2$ bond updates occur, so the
+event $\mathcal{E}_1$ that zero backward swaps occur has probability at least
+$1-\frac{3t^2}{q}\ge 1-\frac{1}{8}=\frac{7}{8}$. Conditional on
+$\mathcal{E}_1$, repeated same-parity steps are exact no-ops (all active
+bonds are already descending), so $w_t=w^{(R_t)}$ is the deterministic
+$0$-Hecke alternating odd-even sweep word after $R_t$ parity alternations,
+where $R_t=1+\Bin(t-1,\frac{1}{2})$.
+
+Fourth, by induction on $R\in\{1,\dots,n-1\}$, alternating odd/even $0$-Hecke
+sweeps move every interior element at unit speed: $|w^{(R)}(i)-i|=R$ for all
+$R<i\le n-R$ (and $w^{(n)}=w_0$). Since $\mathbb{E}[R_t]=\frac{t+1}{2}$ and
+$\Var(R_t)=\frac{t-1}{4}$, Chebyshev's inequality yields
+\[
+  \Pr\bigl[R_t < t/4\bigr]
+  \;\le\; \frac{(t-1)/4}{((t+2)/4)^2}
+  \;=\; \frac{4(t-1)}{(t+2)^2}
+  \;\le\; \frac{1}{8}
+  \qquad (\forall\,t\ge 32).
+\]
+By a union bound, both $\mathcal{E}_1$ and $R_t\ge t/4$ hold simultaneously
+with probability at least $\frac{3}{4}$. On this event,
+\[
+  d_V^2(F_0,F_t) \;\ge\; \frac{n-2t}{n}\,\Bigl(\frac{t}{4}\Bigr)^2
+  \;=\; \frac{2}{3}\cdot\frac{t^2}{16}
+  \;=\; \frac{t^2}{24}.
+\]
+Taking $p/2$-powers, multiplying by $\frac{3}{4}$, and dividing by
+$t\,\mathbb{E}[d_V(F_0,F_1)^p]\le t$ completes the proof.
+\end{proof}
+
+\begin{remark}
+Even at fixed $q=2$ (zero field extension, pure $\F_2^n$), the lumped
+$2$-color projection $I_k(w_t)$ is an exact parallel-update asymmetric simple
+exclusion process with drift~$1/2$, already surpassing $E_t/(tE_1)>111/100$ at
+$n=8$ in exact rational arithmetic (\vt{I.2}). However, since
+$|\Fl(\F_q^n)|=q^{\Theta(n^2)}$, Theorem~\ref{thm:ballistic-markov} gives only
+$V/E_K=\Theta(n^2)=O(\log_2|\Fl(\F_q^n)|)$ rather than $(\log_2 M)^2$.
+Section~\ref{sec:morgenstern} closes that exact gap.
+\end{remark}
+
+\section{Morgenstern--Cyclotomic \texorpdfstring{$\Theta((\log_2 M)^2)$}{Theta((log\_2 M)\^2)} Expanders}\label{sec:morgenstern}
+
+We now construct an explicit infinite family of bounded-degree ($3$-regular)
+Ramanujan graphs attaining the full $\CAT(0)$ expander-comparison ceiling
+$\Theta((\log_2 M_k)^2)$ inside $\cF_{\F_2}^{\mathrm{flag}}$.
+
+\begin{theorem}[Morgenstern--cyclotomic $\Theta((\log_2 M_k)^2)$ expanders
+  \vt{I.3}]\label{thm:morgenstern-flag}
+For every integer $k\ge 2$, let $d:=3^k=9m$ ($m=3^{k-2}\ge 1$) and let
+$P_k(x):=\Phi_{3^{k+1}}(x)=x^{2d}+x^d+1\in\F_2[x]$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{Cyclotomic binomial splitting:} The integer $2$ is a primitive
+  root modulo $3^{k+1}$ for every $k\ge 0$. Hence $P_k(x)$ is irreducible over
+  $\F_2$ and splits over $\F_4=\F_2[\omega]/(\omega^2+\omega+1)$ as
+  $(x^d+\omega)(x^d+\omega^2)$, giving the field isomorphism
+  \[
+    K_k \;:=\; \F_2[x]/(x^{2d}+x^d+1) \;\cong\; \F_4[x]/(x^d+\omega) \;\cong\; \F_{2^{2d}},
+  \]
+  in which $x^d=\omega$ and $x^{-1}=\omega^2 x^{d-1}$ act as twisted cyclic
+  shifts on the $\F_4$-basis $\{1,x,\dots,x^{d-1}\}$.
+
+\item \textbf{Morgenstern $3$-regular Ramanujan expander:} Put
+  \[
+    G_k \;:=\; \Cay\bigl(\PGL_2(K_k),\, \{g_1,g_\omega,g_{\omega^2}\}\bigr),
+    \qquad
+    g_u \;:=\; \begin{pmatrix} 1 & u(x+1)\\ u^2 & 1\end{pmatrix}
+    \quad (u\in\F_4^\times).
+  \]
+  Each generator satisfies $g_u^2=xI_2\equiv I_2$ in $\PGL_2(K_k)$, the order is
+  $M_k=|G_k|=2^{6d}-2^{2d}$ ($\log_2 M_k<6d$), and by
+  Morgenstern~\cite{Morgenstern} (building on Drinfeld~\cite{Drinfeld}), $G_k$
+  is a connected, non-bipartite, $3$-regular Ramanujan graph with uniform
+  scalar Poincar\'e constant
+  $\gamma_{\R}(G_k)\le\frac{3}{3-2\sqrt{2}}=9+6\sqrt{2}<17.49$.
+
+\item \textbf{Adjoint tent-flag embedding:} On
+  $V:=(M_2(K_k)/K_kI_2)\cong K_k^3\cong\F_2^{6d}$ with faithful action
+  $\Ad(g)(M)=gMg^{-1}\pmod{K_kI_2}$, define the cyclic tent-scored partial
+  flag $F_{\mathrm{tent}}\in\cF_{\F_2,(d+1)/2}^{\mathrm{flag}}(\F_2^{6d})$ by
+  assigning score $s(j):=\min(j,d-j)$ to the $6$-dimensional $\F_2$-block
+  $\F_4^3\cdot x^j$ ($0\le j<d$), and put $f(g):=\Ad(g)\cdot F_{\mathrm{tent}}$.
+  Then for every $k\ge 2$:
+  \[
+    E_K(f) \;=\; \frac{2(d-1)}{3d} \;<\; \frac{2}{3},
+    \qquad
+    V(f) \;>\; \frac{5}{8}\,m(m+1),
+  \]
+  and consequently
+  \[
+    \frac{5}{15552}\,(\log_2 M_k)^2
+    \;<\; \gamma_{\cF_{\F_2}^{\mathrm{flag}}}(G_k)
+    \;\le\; \gamma_{\CAT(0)}(G_k)
+    \;=\; O\bigl((\log_2 M_k)^2\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), by lifting the exponent, $4^{3^j}\equiv 1+3^{j+1}\pmod{3^{j+2}}$ for
+all $j\ge 0$, so $4$ has order $3^k$ modulo $3^{k+1}$ and $2$ has order
+$2\cdot 3^k=\varphi(3^{k+1})$ (audited for $k=0,\dots,12$ in \vt{I.3}). Thus
+$P_k=\Phi_{3^{k+1}}$ is irreducible over $\F_2$, and substituting $x^d=\omega$
+yields $\omega^2+\omega+1=0$, giving the factorization
+$x^{2d}+x^d+1=(x^d+\omega)(x^d+\omega^2)$ over~$\F_4$ and the stated
+isomorphism $K_k\cong\F_4[x]/(x^d+\omega)$.
+
+For~(2), direct multiplication in characteristic~$2$ gives
+$g_u^2=\bigl(\begin{smallmatrix}1+u^3(x+1) & 0\\ 0 & 1+u^3(x+1)\end{smallmatrix}\bigr)=xI_2$
+since $u^3=1$ for all $u\in\F_4^\times$. The order is
+$|\PGL_2(\F_{2^{2d}})|=2^{2d}(2^{4d}-1)=2^{6d}-2^{2d}<2^{6d}$. At $d=1$,
+$\{g_1,g_\omega,g_{\omega^2}\}$ generates all $60$ elements of $\PGL_2(\F_4)$
+with girth~$9$ and diameter~$5$ (\vt{I.3}). Morgenstern's Theorem~4.13
+in~\cite{Morgenstern} certifies the Ramanujan spectral gap
+$\lambda_2\le 2\sqrt{2}/3$, hence $\gamma_\R(G_k)\le 3/(3-2\sqrt{2})=9+6\sqrt{2}<17.49$.
+
+For~(3), in the basis $(E_{11},E_{12},E_{21})$ of $M_2(K_k)/K_kI_2$, exact
+conjugation by $g_u$ (using $g_u^{-1}=x^{-1}g_u$) yields
+\[
+  \Ad(g_u) \;=\;
+  \begin{pmatrix}
+    1 & 0 & 0\\
+    u(1+x^{-1}) & x^{-1} & u^2(x+x^{-1})\\
+    u^2 x^{-1} & u x^{-1} & x^{-1}
+  \end{pmatrix}.
+\]
+Because the cyclic tent score satisfies $|s((j\pm 1)\bmod d)-s(j)|\le 1$
+globally with no wrap-around jump, $\Ad(g_u)$ maps each level subspace
+$V_t:=\{s\ge t\}$ into $V_{t-1}$ and preserves the invariant line $K_k E_{11}$
+(shifting score by~$0$ on $2d$ dimensions) while shifting score by~$\pm 1$ on
+$2(d-1)$ pairs of basis dimensions (audited directly over $\F_2^{6d}$ at
+$d=3,9,27$ in \vt{I.3}). Thus the exact Birkhoff step energy is
+\[
+  E_K(f) \;=\; d_V^2\bigl(F_{\mathrm{tent}},\,\Ad(g_u)F_{\mathrm{tent}}\bigr)
+  \;=\; \frac{4(d-1)}{6d} \;=\; \frac{2(d-1)}{3d} \;<\; \frac{2}{3}.
+\]
+For the variance bound, observe that on the $\Ad$-invariant trace-zero plane
+$\mathfrak{z}:=\spn_{K_k}(E_{12},E_{21})\cong K_k^2$, characteristic~$2$
+gives the Frobenius identity
+\[
+  \Ad\!\begin{pmatrix}a & b\\ c & e\end{pmatrix}\Big|_{\mathfrak{z}}
+  \;=\; \det(g)^{-1}\begin{pmatrix}a^2 & b^2\\ c^2 & e^2\end{pmatrix}.
+\]
+Since squaring is an automorphism of~$K_k$, this matrix ranges uniformly over
+$\SL_2(K_k)$ as $g$ ranges uniformly over $\PGL_2(K_k)$. Set $t_1:=4m$,
+$t_2:=m+1$, $U:=\mathfrak{z}\cap V_{t_1}$ ($\dim_{\F_4}U=2(d-2t_1+1)=2m+2$),
+and $W:=\mathfrak{z}\cap V_{t_2}$ ($\dim_{\F_4}W=2(d-2t_2+1)=16m-2$), so that
+$\dim_{\F_4}U+\dim_{\F_4}W-2d=-2m$. Because $\SL_2(K_k)$ acts transitively on
+$K_k^2\setminus\{0\}$, Markov's inequality gives
+\[
+  \Pr_{H\sim\SL_2(K_k)}\bigl[H(U)\cap W\ne\{0\}\bigr]
+  \;\le\; \frac{(|U|-1)(|W|-1)}{4^{2d}-1}
+  \;<\; 4^{-2m} \;=\; 16^{-m} \;\le\; \frac{1}{16}.
+\]
+Whenever $H(U)\cap W=\{0\}$, we also have $\Ad(g)(U)\cap V_{t_2}=\{0\}$
+inside~$V$, forcing at least $\dim_{\F_2}U=4m+4$ common-adapted basis vectors
+to bridge a score gap of at least $t_1-(t_2-1)=3m$. Hence
+\[
+  d_V^2\bigl(F_{\mathrm{tent}},\,\Ad(g)F_{\mathrm{tent}}\bigr)
+  \;\ge\; \frac{(4m+4)(3m)^2}{6d}
+  \;=\; \frac{2}{3}\,m(m+1).
+\]
+Averaging over $g\in\PGL_2(K_k)$ gives
+$V(f)>\frac{15}{16}\cdot\frac{2}{3}m(m+1)=\frac{5}{8}m(m+1)$. Dividing by
+$E_K(f)<\frac{2}{3}$ and noting $\log_2 M_k<6d=54m$ gives
+\[
+  \gamma_{\cF_{\F_2}^{\mathrm{flag}}}(G_k)
+  \;>\; \frac{15}{16}\,m(m+1)
+  \;>\; \frac{15}{16}\cdot\frac{d^2}{81}
+  \;=\; \frac{5}{432}\,d^2
+  \;>\; \frac{5}{15552}\,(\log_2 M_k)^2.
+\]
+The upper bound $\gamma_{\CAT(0)}(G_k)=O((\log_2 M_k)^2)$ holds because
+$\diam(G_k)=O(\log_2 M_k)$ for every bounded-degree expander.
+\end{proof}
+
+\section{Smoothing Contraction Ceilings and Multiplicative-Complexity Tradeoffs}\label{sec:barriers-part1}
+
+Theorems~\ref{thm:fh-cones}--\ref{thm:morgenstern-flag} establish maximal
+failure of Markov type~$2$ on $\overline{\cF_{\F_2}^{\mathrm{flag}}}$. We now
+prove two sharp barrier theorems demonstrating that neither smoothing
+bootstraps exploiting $p_{\mathrm{Markov}}=1$ nor naive algebraic/$\#\mathrm{SAT}$
+reductions yield superlinear full-$B_2$ circuit lower bounds beyond
+$\Omega(N\sqrt{\log N})$.
+
+\begin{theorem}[Horizon-$s$ smoothing contraction ceiling \vt{I.4}]\label{thm:smoothing-wall}
+Let $\cY$ be any class of metric spaces containing the real line~$\R$
+(including $\overline{\cH_{\F_2}}$, $\overline{\cF_{\F_2}^{\mathrm{flag}}}$,
+or all complete $\CAT(0)$ spaces).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For any symmetric stochastic matrix $U$ with second-largest eigenvalue
+  $\lambda\in(0,1)$ and any horizon-$s$ non-negative smoothing mixture
+  $U_*=\sum_{j=0}^s c_j U^j$ ($c_j\ge 0$, $\sum_{j=0}^s c_j=1$),
+  \[
+    1-\sum_{j=0}^s c_j\lambda^j
+    \;=\; (1-\lambda)\sum_{j=1}^s c_j\sum_{r=0}^{j-1}\lambda^r
+    \;\le\; \Bigl(\sum_{j=0}^s j c_j\Bigr)(1-\lambda)
+    \;\le\; s(1-\lambda).
+  \]
+  Testing on the real eigenfunction of~$U$ in $\R\subset\cY$ forces
+  $\gamma_\cY(U_*)\ge\gamma_\R(U_*)\ge\gamma_\R(U)/s$. Thus any universal
+  smoothing inequality $\gamma_\cY(U_*)\le C_0+\gamma_\cY(U)/\Phi(s)$ must
+  satisfy $\Phi(s)\le s$.
+\item Truncating row support to $\le\theta M=\theta 2^L$ caps
+  $s\le L/a(P)$, locking the fixed-point condition $4A(M)/\Phi(s)<1$ at
+  $A(M)<s/4\le\frac{\log_2 M}{4a(P)}=O(\log_2 M)$ and circuit size at
+  $O(N\sqrt{\log_2 N})$. Moreover, replacing $P$ by a lazy walk
+  $P_\varepsilon=(1-\varepsilon)I+\varepsilon P$ ($\varepsilon\in(0,1)$)
+  strictly worsens the threshold product:
+  $A(P_\varepsilon)a(P_\varepsilon)=A(P)\bigl(a(P)+H_2(\varepsilon)/\varepsilon\bigr)>A(P)a(P)$,
+  since $H_2(p/q)>0\iff q^q>p^p(q-p)^{q-p}$.
+\item Consequently, exploiting $p_{\mathrm{Markov}}(\cY)=1$ past
+  $\Omega(N\sqrt{\log_2 N})$ requires abandoning horizon-$s$ smoothing
+  mixtures in favor of a direct universal embedding of arbitrary balanced
+  $3$-regular expander graphs into~$\cY$ achieving
+  $V(x_H)/E_H(x_H)=\omega(\log_2 M)$ (which would imply $\Gamma_\cY=\infty$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows immediately from the algebraic identity
+$1-\lambda^j=(1-\lambda)\sum_{r=0}^{j-1}\lambda^r\le j(1-\lambda)$ for
+$\lambda\in(0,1)$; taking the non-negative convex combination yields
+$1-\sum c_j\lambda^j\le s(1-\lambda)$, so the reciprocal spectral gap
+$\gamma_\R(U_*)$ drops by at most a factor of~$s$. Part~(2) follows from
+$A(P_\varepsilon)=A(P)/\varepsilon$ and
+$a(P_\varepsilon)=H_2(\varepsilon)+\varepsilon a(P)$ with strict positivity
+of binary entropy $H_2(\varepsilon)>0$ on $(0,1)$ (verified via exact integer
+powers $q^q>p^p(q-p)^{q-p}$ in \vt{I.4}, alongside exact baseline constants
+$c=\frac{17569}{50000}$, $\gamma=\frac{8999188}{10000000}$,
+$9c^2\gamma<1$, and $r=\frac{3518}{10000}$ yielding
+$\lambda=\frac{8795000}{8903027}$ and $h<3.4853865<\gamma G$ with
+$G>3.8730013546$). Part~(3) follows immediately from~(1): any graph-agnostic
+iteration of the smoothing step inherits the $\Phi(s)\le s$ ceiling from~$\R$.
+\end{proof}
+
+\begin{theorem}[Algorithmic thresholds, PNF length, and linear multiplicative
+  complexity \vt{I.5}]\label{thm:sat-conv}
+Let $M_\wedge(f)$ denote the multiplicative complexity ($\mathrm{AND}$ gate
+count over the basis $\{\mathrm{AND},\mathrm{XOR},1\}$) of a Boolean function
+or map~$f$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{Zero-$\mathrm{AND}$ LFSR De~Bruijn verifier:}
+  Indexing the $T=2^m-1$ steps of a layered De~Bruijn universal circuit for
+  $\NTIME[2^n]$ ($m=n+O(\log n)$) by a primitive linear feedback shift register
+  $t\mapsto A_m t$ over $\F_2^m$ (maximal period $2^m-1$, verified explicitly
+  for $m\in\{4,5,6,7,8,10\}$ in \vt{I.5}) computes every predecessor index
+  using zero $\mathrm{AND}$ gates and $O(m)$ $\mathrm{XOR}$ gates. The
+  resulting $3$-copy verification circuit $D_x(i)$ (cf.\
+  Williams~\cite{Williams}) has exact size $S(D_x)=3S_w+O(m)$ and exact
+  nonaffine count $M(D_x)=3M_w+2$. Surpassing $cN\sqrt{\log_2 N}$ for
+  $\mathsf{NE}$ requires deterministic/$\mathsf{ZPP}$ $\mathrm{CircuitSAT}$
+  running in time $2^m/m^{\omega(1)}$ on size
+  $S_{\mathrm{alg}}(m)\ge 3c\,m\sqrt{\log_2 m}+O(m)$, exceeding the known
+  full-$B_2$ threshold $c_{\mathrm{dec}}=\frac{52534693789}{16640000000}\approx
+  3.15713$ (Paper~17) by $\Theta(\sqrt{\log_2 m})$. For bounded-$\mathrm{AND}$
+  plus unbounded-$\mathrm{XOR}$ circuits, the $\#\mathrm{SAT}$ exponent
+  $b=\frac{2a}{1+a}$ with $a=\log_2\rho$, $\rho^3=\rho^2+1$, satisfies
+  $1/b\in(1.4066,1.4071)$, capping $3$-copy Williams at
+  \[
+    M_w \;<\; \frac{1}{3b}\,m \;<\; \frac{47}{100}\,m \;<\; m-1,
+  \]
+  strictly below the elementary degree floor $M_\wedge\ge m-1$.
+
+\item \textbf{Pure-$\mathsf{NP}$ scaling and exact PNF description length:}
+  Applying the same method to $\NTIME[n^k]$ sets $m=k\log_2 n$, making
+  $S(D_x)\ge 3\cdot 2^{m/k}$ strictly exponential in~$m$. Under zero-$\mathrm{XOR}$
+  product normal form (PNF) compression, describing a $k$-input circuit with
+  $M$ $\mathrm{AND}$ gates and arbitrary $\mathrm{XOR}$ gates requires exact
+  bit length
+  \[
+    D_{\mathrm{PNF}}(k,M)
+    \;=\; \sum_{i=1}^M 2(k+i) + (k+M+1)
+    \;=\; M^2 + (2k+2)M + k + 1.
+  \]
+  Under space bound $\ell<\frac{N}{40\log_2 N}$ (or the sharpened
+  $\ell=(N^{12}\log_2 N)^{1/13}$ of Paper~25), $\mathsf{PSPACE}$
+  diagonalization is capped at $M\le\sqrt{\ell}=o(\sqrt{N})\ll N$.
+
+\item \textbf{Linear multiplicative complexity $\Theta(N)$ of cyclic-shift
+  benchmarks:}
+  For every Boolean function $f:\F_2^n\to\F_2$ and every nonconstant affine
+  form $\ell_1$, $\max_{c\in\{0,1\}}\deg_{\F_2}(f|_{\ell_1=c})\ge\deg_{\F_2}(f)-1$
+  (verified exhaustively across all $256\times 7=1{,}792$ $3$-variable pairs),
+  whence fixing the first $\mathrm{AND}$ gate's input yields
+  $M_\wedge(f)\ge\deg_{\F_2}(f)-1$ by induction. Since disjointness $\DISJ_m$
+  has $|\supp(\DISJ_m)|=3^m\equiv 1\pmod{2}$ and hence exact degree~$2m$, any
+  cyclic-shift benchmark embedding $\DISJ_m$ satisfies $M_\wedge\ge 2m-1=\Omega(N)$.
+  Conversely, decoding each shift $s_j\in[0,m)$ to a one-hot vector
+  $e_{-s_j}\in\F_2^m$ costs $m-1$ $\mathrm{AND}$ gates, and cyclic shifting
+  $X\mapsto X\star e_{-s_j}$ is length-$m$ cyclic convolution in
+  $\F_2[Z]/(Z^m+1)$. Using CRT and Karatsuba--Winograd bilinear
+  multiplication, we construct exact circuits strictly beating barrel
+  shifters ($m\lceil\log_2 m\rceil$ $\mathrm{AND}$ gates):
+  \[
+    (m,\;\text{CRT }\mathrm{AND}\text{s},\;\text{barrel }\mathrm{AND}\text{s})
+    \;\in\; \bigl\{(3,4,6),\;(5,10,15),\;(7,13,21),\;(15,31,60)\bigr\},
+  \]
+  certified on all $m\times m$ bilinear basis pairs (and exhaustively for
+  $m\le 7$). Asymptotically, Chudnovsky--Chudnovsky~\cite{Chudnovsky} and
+  Randriambololona~\cite{Randriambololona} algebraic-geometry bilinear
+  algorithms achieve $O(m)$ $\mathrm{AND}$ gates, proving
+  $M_\wedge=\Theta(N)$ and characterizing the bounded-$\mathrm{AND}$ vs.\
+  $\mathrm{XOR}$ tradeoff $X>\frac{17569}{50000}N\sqrt{\log_2 N}-cN$ whenever
+  $M\le cN$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), the cubic bracket $\rho\in(1.465571231,1.465571232)$ and exact integer
+inequalities $146557^{4000}>2^{2205}\cdot 100000^{4000}$ and
+$146558^{4000}<2^{2206}\cdot 100000^{4000}$ bracket
+$a=\log_2\rho\in(\frac{2205}{4000},\frac{2206}{4000})$, giving
+$1/b=(1+a)/(2a)\in(1.4066,1.4071)$ and $1/(3b)<47/100$ purely in integer
+arithmetic (\vt{I.5}). In~(2), the closed form sums
+$2\sum_{i=1}^M i=M(M+1)$ plus $2kM+(k+M+1)=M^2+(2k+2)M+k+1$; checking
+$D_{\mathrm{PNF}}(2L,2^{L/2})>\lfloor 2^L/(40L)\rfloor$ across
+$L\in\{20,40,80,160,320,640\}$ confirms the $o(\sqrt{N})$ ceiling. In~(3),
+if $f$ is written after an affine change of basis as $f=\ell_1 Q+R$ with
+$Q,R$ independent of~$\ell_1$, then $\deg(f)=\max(\deg(Q)+1,\deg(R))$, and
+restricting to $\ell_1=0,1$ yields $R$ and $Q+R$; if both had degree
+$<\deg(f)-1$, their sum $Q$ would also have degree $<\deg(f)-1$, contradiction.
+For the upper bound, factoring $Z^m+1$ over $\F_2$ into pairwise coprime
+irreducibles of degrees $\le 4$ gives the explicit CRT/Karatsuba--Winograd
+constructions in Table~\ref{tab:crt-conv}. By $\F_2$-bilinearity, exactness on
+all $m\times m$ basis pairs $(Z^i,Z^j)$ implies exactness on all $2^{2m}$ input
+pairs (verified in \vt{I.5}, including all $225$ pairs at $m=15$ covering
+$2^{30}$ inputs, plus exhaustive shift evaluation over all $2^m\cdot m$ inputs
+for $m\le 7$).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}rlrr@{}}
+\toprule
+$m$ & Irreducible factorization of $Z^m+1$ over $\F_2$ & CRT $\mathrm{AND}$s & Barrel $\mathrm{AND}$s\\
+\midrule
+$3$ & $(1+Z)(1+Z+Z^2)$ & $1+3=\mathbf{4}$ & $6$\\
+$5$ & $(1+Z)(1+Z+Z^2+Z^3+Z^4)$ & $1+9=\mathbf{10}$ & $15$\\
+$7$ & $(1+Z)(1+Z+Z^3)(1+Z^2+Z^3)$ & $1+6+6=\mathbf{13}$ & $21$\\
+$15$ & $(1+Z)(1+Z+Z^2)(1+Z+Z^4)(1+Z^3+Z^4)(1+Z+Z^2+Z^3+Z^4)$ & $1+3+9+9+9=\mathbf{31}$ & $60$\\
+\bottomrule
+\end{tabular}
+\caption{Exact CRT and Karatsuba--Winograd bilinear cyclic-convolution
+  $\mathrm{AND}$ gate counts versus barrel shifters ($m\lceil\log_2 m\rceil$)
+  verified in \vt{I.5}.}
+\label{tab:crt-conv}
+\end{table}
+
+% ==============================================================================
+\part{Single-Cut Soundness, Bipartite Pivot-Excess Dichotomy, and Mode-3 Closure}
+% ==============================================================================
+
+\section{Refutation of Per-Row Column Selection and Cut Soundness}\label{sec:per-row}
+
+We now turn to unrestricted two-term $(26,36)$ tensor decompositions of the
+$64$-cube ($\F^2\otimes\F^2\otimes\F^2\otimes\F^2\otimes\F^2\otimes\F^2$)
+over arbitrary fields~$\F$ (cf.\ Strassen~\cite{Strassen} and
+B\"urgisser--Clausen--Shokrollahi~\cite{Burgisser} for rank-decomposition
+background). Each branch is parameterized by a $4\times 4$ non-negative
+integer degree matrix $A=(s_{i,r})_{0\le i,r\le 3}$ satisfying the $127$
+bipartition cut inequalities $s(L,R)\ge 3|L|(4-|L|)+d_R(R)-\text{slack}$
+where the right-column target demands are generated by
+\[
+  \mathrm{RDEM} = \bigl((0,1,1),(0,2,2),(0,3,2),(1,2,1),(1,3,1),(2,3,1)\bigr),
+  \qquad
+  (D_0,D_1,D_2,D_3) = (5,3,4,4).
+\]
+Modulo row permutations $S_4$ and the column swap $(2\leftrightarrow 3)$,
+there are exactly $732$ canonical $\mathrm{slack}\le 1$ degree orbits. Let
+$\cP_{\mathrm{cap}}$ denote the cap-bounded $(9,9,9,9)$ class obeying
+$s_{i,r}\le c_r$ for some single common right column $r\in\{0,1,2,3\}$ with
+caps $(c_0,c_1,c_2,c_3):=(2,1,2,2)$, let $\cR_{9,3}=\{[27],[28],[32]\}$ denote
+the three remaining $(9,9,9,9)$ orbits:
+\[
+  \cR_{9,3}[0] = \begin{psmallmatrix}2&2&2&3\\2&2&3&2\\3&1&2&3\\3&1&3&2\end{psmallmatrix},\qquad
+  \cR_{9,3}[1] = \begin{psmallmatrix}2&2&2&3\\2&2&3&2\\3&1&2&3\\3&2&2&2\end{psmallmatrix},\qquad
+  \cR_{9,3}[2] = \begin{psmallmatrix}2&2&2&3\\3&1&2&3\\3&1&3&2\\3&2&2&2\end{psmallmatrix},
+\]
+and let $\cS_{8,9,9,10}$ denote the orbits with sorted row sums $(8,9,9,10)$.
+
+\begin{theorem}[Refutation of per-row $r(i)$ and $2$-column cuts \vt{II.1}]\label{thm:per-row-refute}
+For the single-cut four-row factorization with $(D_0,D_1,D_2,D_3)=(5,3,4,4)$
+and caps $(c_0,c_1,c_2,c_3)=(2,1,2,2)$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{Per-row selection $r(i)$ is invalid:} Every non-negative
+  integer vector $(s_0,s_1,s_2,s_3)$ summing to at most~$10$ satisfies
+  $\exists\,r: s_r\le c_r$, because $\sum_{r=0}^3(c_r+1)=3+2+3+3=11>10>9$.
+  Allowing row-dependent $r(i)$ would erroneously absorb all $220^4=2{,}342{,}560{,}000$
+  matrices with row sums~$\le 9$; the defining factorization
+  $P(F\otimes H_i(Y))Z=\lambda(Y)\Phi$ and mark-sum counts $m_h(z),b_h(z)$
+  require a \emph{single common right cut} $(r\mid\bar{r})$ across all four
+  rows of a branch.
+\item \textbf{All six $2$-column cuts fail on $\cR_{9,3}$:} For every
+  $A\in\cR_{9,3}$, every single column fails $\max_i s_{i,r}\le c_r$, and
+  every $2$-column subset $S\subset\{0,1,2,3\}$ (all three $2$-column
+  bipartitions, six subsets) violates $2\max_i\sum_{r\in S}s_{i,r}\le D_S$.
+\item \textbf{Soundness and $\mathrm{slack}=2$ invariance:} For every
+  $r\in\{0,1,2,3\}$, $2c_r\le D_r$ (strictly for $r\in\{0,1\}$, and
+  $c_r+1<D_r$ for $r\in\{2,3\}$), ensuring $v_B=0$ unconditionally on
+  $r\in\{0,1\}$ and whenever $s_B\le 1$ on $r\in\{2,3\}$. Hence
+  $\cP_{\mathrm{cap}}$ and the $\mathrm{slack}=2$ census
+  ($4{,}507/5{,}463$ orbits, $139{,}851/175{,}907$ concrete) remain unchanged.
+\item \textbf{Pareto and charge audits:} On codimension~$d\in[1,512]$ with
+  $q\in\{2,4,8\}$, the exact bounds give $c_8(64,0)=420<441<448$,
+  $c_4(64,0)=186$, $c_2(64,0)=63$, and for all feasible $(d,v)$ at $q=2$:
+  $c_2\le d-2v$ and $3c_2+3v+16\lfloor v/8\rfloor\le 3d-3$. Moreover, the
+  $15$-threshold transition $\lfloor 119/15\rfloor=7$, $\lfloor 120/15\rfloor=8$
+  yields the exact charge $18\cdot 8\lfloor v_h/8\rfloor$ ($144$ vs.\ $270$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All statements are finite integer inequalities verified exhaustively in
+\vt{II.1}: part~(1) checks every non-negative composition of~$10$ into $4$
+parts; part~(2) checks all $3\times 4$ single columns and $3\times 6$
+two-column subsets of $\cR_{9,3}$; part~(3) verifies the four inequalities on
+$(D_r,c_r)$; and part~(4) checks $c_2(d,v)$ over all $d\in[1,512]$ and
+feasible $v\le\min(128,\lfloor d/3\rfloor)$.
+\end{proof}
+
+\section{Bipartite Pivot-Excess Bound and Airtight \texorpdfstring{$\omega=7/6/1$}{omega=7/6/1} Dichotomy}\label{sec:om-dichotomy}
+
+For two sides of sizes $p,q$ with capacities $A,B$, individual entries
+$x_i,y_j\in[0,64]$, sums $\sum x_i\le A$, $\sum y_j\le B$, and active pairs
+$S\subseteq[p]\times[q]$ satisfying $x_i\ge a$, $y_j\ge b$, and
+$x_i+y_j\ge t$, define the strengthened pivot-excess bound
+$\mathrm{peb}_{ab}(p,q,A,B,a,b,t)$ by first replacing
+$a\leftarrow\max(0,a,t-64)$ and $b\leftarrow\max(0,b,t-64)$ (returning~$0$ if
+$\max(a,b)>64$), and then taking
+\begin{multline*}
+  \max_{1\le k_p\le\min(p,\lfloor A/a\rfloor)}
+  \max_{1\le k_q\le\min(q,\lfloor B/b\rfloor)}
+  \min\!\biggl(
+    k_p k_q,\;
+    \max(k_p,k_q)\Bigl\lfloor\frac{A'+B'}{t'}\Bigr\rfloor,\\
+    \Bigl\lfloor\frac{A'k_q+B'k_p}{t'}\Bigr\rfloor,\;
+    \min_{h_1}\bigl(p_h k_q+q_h k_p-p_h q_h\bigr)
+  \biggr),
+\end{multline*}
+where $A'=A-ak_p$, $B'=B-bk_q$, $t'=t-a-b$,
+$p_h=\min(k_p,\lfloor A'/(h_1+1)\rfloor)$, and
+$q_h=\min(k_q,\lfloor B'/(t'-h_1)\rfloor)$ (returning $k_p k_q$ if $t'\le 0$).
+
+\begin{theorem}[Airtight $\omega=7/6/1$ dichotomy and
+  $\cR_{9,3}\leftrightarrow\cS_{8,9,9,10}$ reduction \vt{II.2}]\label{thm:om-dichotomy}
+When a row $A_i$ is tested on a common cut $r_B$ of branch~$B$, a neighbor
+$\ell\ne i$ belongs to $\mathrm{ok}_\ell$ iff $s_B[i]+s_B[\ell]\le D_{r_B}$
+(with $v_\ell=0$ on strict~$<$, controlled $v_\ell$ on~$=$, and uncontrolled
+when~$>$). Let $k_{v,\ell}:=\lfloor v_\ell/8\rfloor$, $n_0,n_1,n_2$ be the
+neighbor counts, and $d$ be the codimension.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{Case $\omega=7$ ($|\mathrm{ok}_\ell|=3$):}
+  $b_0+b_1+b_2\ge 128$ and $m_p+m_q\ge 64-8k_{v,\ell}$ for all $\ell$.
+  Sorting $(n_a,k_{v,a}),(n_b,k_{v,b}),(n_g,k_{v,g})$ with $n_a\le n_b\le n_g$
+  gives the sound lower bound
+  \[
+    L_7 \;=\; \frac{64d(n_a+n_b)}{n_a n_b n_g} - 8(n_b-n_a)\,k_{v,a}.
+  \]
+\item \textbf{Case $\omega=6$ ($|\mathrm{ok}_\ell|=2$, excluded index~$p$,
+  $\mathrm{ok}=\{q_a,q_b\}$):}
+  The constraints are $2m_p+b_{q_a}+b_{q_b}\ge 128$,
+  $m_p+m_{q_b}\ge 64-8k_{v,q_a}$, and $m_p+m_{q_a}\ge 64-8k_{v,q_b}$. For fixed
+  $m_p=x<64$, we have $b_{q_a}+b_{q_b}\ge 128-2x$ and
+  \[
+    m_{q_a}+m_{q_b} \;\ge\; T_x
+    \;:=\; \max\!\bigl(128 - 2x - v_{q_a} - v_{q_b},\; 8 - \min(v_{q_a},v_{q_b})\bigr).
+  \]
+  With $\mathrm{two}T_0:=\min(n_0,2n_1,2n_2)$ and
+  $\mathrm{two}T_j:=\max(0,\min(2n_{3-j}-\mathrm{two}T_0,\,2n_0-2\,\mathrm{two}T_0))$
+  for $j\in\{1,2\}$ (after canonical rotation placing $p$ at index~$0$), the
+  LP-dual satisfies all three capacity constraints and yields
+  \[
+    L_6 \;=\; \max\!\begin{aligned}[t]
+      \biggl(
+      &\max_{j\in\{1,2\}}\frac{d\bigl(128\,\mathrm{two}T_0+\mathrm{two}T_j(64-8k_{v,j})\bigr)}{2n_0n_1n_2},\\
+      &\one_{n_1+n_2\le n_0}\frac{d\bigl(n_2(64-8k_{v,1})+n_1(64-8k_{v,2})\bigr)}{n_0n_1n_2}
+      \biggr).
+    \end{aligned}
+  \]
+\item \textbf{Case $\omega=1$ ($|\mathrm{ok}_\ell|=1$, $\mathrm{ok}=\{0\}$):}
+  $m_1+m_2\ge 64-8k_{v,0}$ and $m_1+m_2+s_0\ge 64$ with $b_0\ge 2s_0$, yielding
+  \[
+    L_1 \;=\; \max\!\left(
+      \frac{64d\min(2n_0,n_1,n_2)}{n_0n_1n_2},\;
+      \frac{d\min(n_1,n_2)(64-8k_{v,0})}{n_0n_1n_2}
+    \right).
+  \]
+\item \textbf{Application to $\cR_{9,3}\leftrightarrow\cS_{8,9,9,10}$:}
+  Combining $\mathrm{peb}_{ab}$, exact $\min(a_p,a_q)\le 2$ optimization, and
+  (1)--(3) reduces $\cR_{9,3}\to\cS_{8,9,9,10}$ from $1{,}879\to 697$ ordered
+  (previous best~$729$, breakdown
+  $\{(0,0){:}92,(0,1){:}92,(1,0){:}198,(1,1){:}176,(1,3){:}67,(2,0){:}26,(2,3){:}46\}$)
+  and $\cS_{8,9,9,10}\to\cR_{9,3}$ (via exact $\Aut(48)$ transpose) from
+  $2{,}201\to 848$ ordered (previous best~$897$), for a total reduction
+  \[
+    1{,}626 \;\longrightarrow\; 1{,}545\text{ ordered }(-81),
+    \qquad
+    61{,}152 \;\longrightarrow\; 58{,}080\text{ concrete }(-3{,}072).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The soundness of $\mathrm{peb}_{ab}$ follows by restricting to the subsets of
+sizes $k_p,k_q$ of active rows and columns supporting~$S$, subtracting the
+forced minima $a,b$ from each active entry to leave budgets $A',B'$ and
+threshold $t'=t-a-b$, and applying the bipartite edge bound (edge-count,
+weighted-degree, and vertex-cover bounds for $h_1+h_2=t'-1$). Strict gains are
+verified in \vt{II.2}: $\mathrm{peb}_{ab}(6,6,75,84,0,0,122)=1<6$ and
+$\mathrm{peb}_{ab}(6,6,75,84,14,14,72)=6<12$. For $\omega=6$, note why the
+$-2x$ term in $T_x$ is indispensable: the feasible point
+$(m_p,m_{q_a},m_{q_b},v)=(56,56,8,0)$ satisfies $2m_p+m_{q_a}+m_{q_b}=176\ge 128$
+and $m_p+m_{q_b}=64\ge 64$, passes $m_{q_a}+m_{q_b}=64\ge\max(128-2\cdot 56,8)=16$,
+yet violates the erroneous threshold~$128$. Exhaustive checking over
+$1\le n_0,n_1,n_2\le 8$ confirms the LP-dual constraints
+$2\,\mathrm{two}T_0+\mathrm{two}T_1\le 2n_0$, $\mathrm{two}T_0\le 2n_1$,
+$\mathrm{two}T_0+\mathrm{two}T_1\le 2n_2$ (and symmetrically for
+$\mathrm{two}T_2$), fixing both the earlier missing $2n_2$ clamp and the
+smallest-count neighbor index $k_{v,a}$ in~$L_7$. Exact execution across all
+$1{,}879$ cut-compatible $(\cR_{9,3},\cS_{8,9,9,10})$ pairs and $\Aut(48)$
+transposition gives the exact counts in~(4) (\vt{II.2}).
+\end{proof}
+
+\section{Complete Zero-Skip Closure of Mode~3 and Barrier Witnesses}\label{sec:mode3}
+
+Consider Mode~3: pairing
+$\cR_{9,3}[1]=\bigl(\begin{smallmatrix}2&2&2&3\\2&2&3&2\\3&1&2&3\\3&2&2&2\end{smallmatrix}\bigr)$
+with any $B\in\cP_{\mathrm{cap}}$ whose column $r=1$ equals $(1,1,1,1)$
+($D_1=3$). Branch~$A$ has $s_A=(2,2,1,2)$ ($q_A=(4,4,2,4)$), and every $A_i$
+sees $s_B[i]+s_B[j]=2<3$ ($\omega=7$, $v_B=0$). Branch~$B$ has
+$s_B=(1,1,1,1)$ ($q_B=(2,2,2,2)$): $B_2$ sees $A_0,A_1,A_3$ with
+$s_A[2]+s_A[j]=3$ ($\omega=7$, all $v_A$ controlled), while $B_0,B_1,B_3$ each
+see only $A_2$ ($\omega=2$, $s_A[i]+s_A[j]=4>3$ for $j\ne 2$). Note that an
+earlier $a_2=0$ shortcut cannot be invoked directly because of those degree-$4$
+sums; our proof below removes \emph{both} the $a_2=0$ skip and the $<2$
+active-per-side skip, excluding \emph{only} the all-invertible box
+$(0,\dots,0)$ (already closed unconditionally).
+
+\begin{theorem}[Complete zero-skip all-field closure of Mode~3 \vt{II.3}]\label{thm:mode3-closure}
+Partition codimension $d\in[0,512]$ into the $7$ bins
+\[
+  \{0\},\quad [1,15],\quad [16,40],\quad [41,64],\quad [65,80],\quad [81,119],\quad [120,512],
+\]
+retaining exact-$v$ sub-bins $\{0\},[1,7],[8,\infty)$ for $q=4$ and
+$[0,7],[8,\infty)$ for $q=2$, and equip the $24$ directed edges of $K_{4,4}$
+with the $1{,}363$-entry integer dual potential $\phi=\texttt{M3\_PHI}$
+embedded verbatim in \texttt{verify.py}. Then in exact two-stage pure-integer
+verification (Stage~0: $\mathrm{knap}_{ab}$ producing $5{,}578$ candidate
+boxes; Stage~1: concave-hull bound $\mathrm{hull}_7$ on the touched $\omega=7$
+tuples), \textbf{zero} non-trivial boxes survive, with worst scaled margin
+$100(U-L)-\Delta\phi = -122 < 0$. Consequently, Mode~3 is unconditionally
+closed over every field~$\F$, eliminating:
+\[
+  \cR_{9,3}[1]\to\cP_{\mathrm{cap}}:\; 131\to 88\;(-43),
+  \qquad
+  \cP_{\mathrm{cap}}\to\cR_{9,3}[1]:\; -288,
+\]
+and reducing $\cP_{\mathrm{cap}}\leftrightarrow\cR_{9,3}$ from
+$2{,}275\to 1{,}944$ ordered ($450+1{,}494$, $-331$, $-14.55\%$) and
+$36{,}240\to 32{,}112$ concrete ($-4{,}128$, $-11.39\%$).
+\end{theorem}
+
+\begin{proof}
+For every candidate $8$-tuple of bins $(a_0,a_1,a_2,a_3,b_0,b_1,b_2,b_3)$ not
+equal to $(0,\dots,0)$, telescoping the edge-dual differences
+$\Delta\phi_e=\phi(t,n,b_i,b_j)-\max_m\phi(\bar{t},m,b_j,b_i)$ over all $12$
+undirected edges of $K_{4,4}$ yields a telescoping sum equal to~$0$ for every
+feasible integer matrix $(n_{ij})_{i,j}$ with $n_{ij}+n_{ji}\le 8$ and
+$b_{\mathrm{lo}}[b_i]\le 64(8-n_{ij})$. Therefore the sum of the eight
+vertex maxima $W(u,b_u,\mathbf{b}_{N(u)})$ bounds
+$100\sum_{u}(U_u-L_u)$ from above across all feasible $(n_{ij},d_u,v_u)$.
+Stage~0 checks every symmetry-reduced box using $\mathrm{knap}_{ab}$, leaving
+exactly $5{,}578$ candidate boxes; Stage~1 refines the five vertices
+$u\in\{0,1,2,3,6\}$ with $\mathrm{hull}_7$ (using Theorem~\ref{thm:om-dichotomy}
+and exact integer prefix maxima of $100U-L$), yielding $0$ surviving boxes
+and maximum total $-122<0$ (\vt{II.3}). Counting cut-compatible pairs against
+the exact $\cP_{\mathrm{cap}}$ orbit expansion gives $493\to 450$ forward,
+$1{,}782\to 1{,}494$ reverse, and $18{,}120\to 16{,}056$ per orientation
+($36{,}240\to 32{,}112$ total concrete).
+\end{proof}
+
+Table~\ref{tab:slack1-ledger} records the complete unrestricted $(26,36)$
+$\mathrm{slack}\le 1$ ledger combining Theorems~\ref{thm:om-dichotomy}
+and~\ref{thm:mode3-closure} with the previously closed all-invertible and
+$\cR_{9,3}\leftrightarrow\cS_{8,9,9,9}$ classes.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Class & Prior (ord) & New (ord) & $\Delta$ (ord) & Prior (conc) & New (conc) & $\Delta$ (conc)\\
+\midrule
+All-invertible & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+$\cR_{9,3}\leftrightarrow\cS_{8,9,9,9}$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+$\cP_{\mathrm{cap}}\leftrightarrow\cR_{9,3}$ & $2{,}275$ & $\mathbf{1{,}944}$ & $-331$ & $36{,}240$ & $\mathbf{32{,}112}$ & $-4{,}128$\\
+$\cR_{9,3}\times\cR_{9,3}$ & $21$ & $\mathbf{21}$ & $0$ & $648$ & $\mathbf{648}$ & $0$\\
+$\cR_{9,3}\leftrightarrow\cS_{8,9,9,10}$ & $1{,}626$ & $\mathbf{1{,}545}$ & $-81$ & $61{,}152$ & $\mathbf{58{,}080}$ & $-3{,}072$\\
+\midrule
+\textbf{Total $\mathrm{slack}\le 1$ open} & $3{,}922$ & $\mathbf{3{,}510}$ & $-412$ & $98{,}040$ & $\mathbf{90{,}840}$ & $-7{,}200$\\
+\bottomrule
+\end{tabular}
+\caption{Exact unrestricted $(26,36)$ $\mathrm{slack}\le 1$ ledger: $99.699\%$
+  of $1{,}167{,}895$ ordered pairs and $99.977\%$ of all $388{,}326{,}436$
+  concrete $\mathrm{slack}\le 1$ pairs eliminated.}
+\label{tab:slack1-ledger}
+\end{table}
+
+\begin{theorem}[Single-cut barrier witnesses and $3$D slice-marginal spillage
+  inequality \vt{II.4}]\label{thm:barriers-spillage}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Every remaining column pattern across $\cR_{9,3}^2$ and
+  $\cR_{9,3}\to\cP_{\mathrm{cap}}$ (the nine patterns $m_0$--$m_9$ of
+  Table~\ref{tab:m0m9-wits}, evaluated with true $q\in\{2,4,8\}$ and the
+  airtight $\omega=7/6/1$ dichotomy of Theorem~\ref{thm:om-dichotomy}) admits
+  an explicit feasible $(d_A,d_B,n_{AB})$ witness with exact rational total
+  $\sum(U-L)>0$. Thus the single-cut marginal relaxation alone cannot eliminate
+  the remaining $3{,}510$ ordered ($90{,}840$ concrete) pairs.
+\item \textbf{Joint $3$D slice-marginal spillage inequality:} For any subset
+  $S\subseteq\{0,\dots,7\}^3$ of cardinality $c=|S|$ with slice marginals
+  $m_x(x)=|\{(y,z):(x,y,z)\in S\}|$ (and analogously $m_y,m_z$), every subset
+  $X\subseteq\{0,\dots,7\}$ satisfies
+  \[
+    \sum_{x\in X} m_x(x)
+    \;\le\; c - \sum_{z=0}^7 \max\bigl(0,\, m_z(z) - 8|X|\bigr),
+  \]
+  and all cyclic permutations of $(x,y,z)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), exact \texttt{Fraction} verification in \vt{II.4} confirms both
+$d_A[i]\le\mathrm{sound\_ub}_{ab}$, $d_B[j]\le\mathrm{sound\_ub}_{ab}$ and
+the exact integer floors $\lfloor\sum(U-L)\rfloor$ listed in
+Table~\ref{tab:m0m9-wits}. For~(2), fix $z\in\{0,\dots,7\}$: the slice
+$S_z:=\{(x,y):(x,y,z)\in S\}$ has size $m_z(z)$, and at most $8|X|$ points of
+$S_z$ can have $x\in X$ (since $y$ ranges over only $8$ values). Hence at least
+$\max(0,m_z(z)-8|X|)$ points of $S_z$ satisfy $x\notin X$. Summing over all
+$z\in\{0,\dots,7\}$ gives
+$|\{(x,y,z)\in S:x\notin X\}|\ge\sum_{z=0}^7\max(0,m_z(z)-8|X|)$, and
+subtracting from $c=|S|$ yields the inequality (audited across $25$
+deterministic sets in $\{0,\dots,7\}^3$ in \vt{II.4}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrlr@{}}
+\toprule
+Pattern & $D_r$ & $s_A$ & $s_B$ & $d_A$ & $d_B$ & $\lfloor\sum(U-L)\rfloor$\\
+\midrule
+$m_0$: $\cR_{9,3}[0]\times[0]$ ($r_0$) & $5$ & $(2,2,3,3)$ & $(2,2,3,3)$ & $(42,54,30,44)$ & $(44,23,41,14)$ & $1{,}119$\\
+$m_1$: $\cR_{9,3}[0]\times[1]$ ($r_0$) & $5$ & $(2,2,3,3)$ & $(2,2,2,3)$ & $(1,62,64,25)$ & $(64,55,5,48)$ & $1{,}011$\\
+$m_2$: $\cR_{9,3}[0]\times\cP_{\mathrm{cap}}$ ($r_0$) & $5$ & $(2,2,3,3)$ & $(2,2,2,2)$ & $(3,21,52,41)$ & $(80,64,99,54)$ & $905$\\
+$m_4$: $\cR_{9,3}[1]\times\cP_{\mathrm{cap}}$ ($r_0$) & $5$ & $(2,2,3,2)$ & $(2,2,2,2)$ & $(29,79,41,45)$ & $(76,17,57,62)$ & $66$\\
+$m_5$: $\cR_{9,3}[0]\times 1222$ ($r_2$) & $4$ & $(2,3,2,3)$ & $(1,2,2,2)$ & $(1,30,11,4)$ & $(7,40,45,64)$ & $606$\\
+$m_6$: $\cR_{9,3}[0]\times 2222$ ($r_2$) & $4$ & $(2,3,2,3)$ & $(2,2,2,2)$ & $(1,19,54,43)$ & $(68,74,93,18)$ & $924$\\
+$m_7$: $\cR_{9,3}[1]\times 1222$ ($r_2$) & $4$ & $(2,2,2,3)$ & $(1,2,2,2)$ & $(64,27,1,42)$ & $(31,96,68,74)$ & $983$\\
+$m_8$: $\cR_{9,3}[1]\times 2222$ ($r_2$) & $4$ & $(2,2,2,3)$ & $(2,2,2,2)$ & $(10,22,41,60)$ & $(74,64,36,60)$ & $895$\\
+$m_9$: $\cR_{9,3}[2]\times 2222$ ($r_0$) & $5$ & $(2,3,3,3)$ & $(2,2,2,2)$ & $(68,44,56,1)$ & $(47,47,95,67)$ & $1{,}064$\\
+\bottomrule
+\end{tabular}
+\caption{Exact rational single-cut barrier witnesses ($m_0$--$m_9$); the
+  corresponding $n_{AB}$ matrices are embedded and verified in \texttt{verify.py}
+  \vt{II.4}.}
+\label{tab:m0m9-wits}
+\end{table}
+
+% ==============================================================================
+\part{Global \texorpdfstring{$M_3(\F_3)$}{M\_3(F\_3)} Symplectic Bounds and Pure-Split Sliver Normal Forms}
+% ==============================================================================
+
+\section{Global Pure-\texorpdfstring{$c_1$}{c\_1} Bounds for Family~A \texorpdfstring{$m=14$, $(20,0,0)$}{m=14, (20,0,0)}}\label{sec:global-m14}
+
+Let $V=V_0\oplus V_I\oplus W'$ be a symplectic vector space over a field~$\K$
+with standard hyperbolic pairing between $V_0\cong\K^k$ and $V_I\cong\K^k$
+and an arbitrary symplectic complement~$W'$. A Lagrangian realization of
+$M_3(\F_3)$ with intersection profile $(k;a_1,a_2,a_3)$ assigns a Lagrangian
+subspace $V_M$ to each $M\in M_3(\F_3)$ so that
+$\dim(V_M\cap V_N)=a_{\rk(M-N)}$ whenever $M\ne N$, normalized so that
+$V_0$ and $V_I$ are assigned to $0$ and $I_3$. In \emph{Family~A}
+($k=3m$, $a_1=2m-1$, $a_2=m$, $a_3=0$), each rank-$1$ idempotent (point)~$P$
+has $E_P=V_P\cap V_0$ ($\dim m$), $F_P=V_P\cap V_I$ ($\dim 2m-1$),
+$K_P=F_P^{\perp_0}$ ($\dim m+1$), and $H_P=E_P^{\perp_I}$ ($\dim 2m$), while
+each rank-$2$ idempotent (line)~$L$ dually has $\dim E_L=2m-1$, $\dim F_L=m$,
+$\dim K_L=2m$, and $\dim H_L=m+1$. At $m=14$, $(20,0,0)$, every one of the
+$1{,}404$ rank-$1$ incidences in $M_3(\F_3)$ ($117$ points, $117$ lines,
+degree~$12$) has type~$c_1$ ($\dim(K_P\cap K_L)=14$), and every $\cN_{16}$
+copy has $S_2^*(x)=S_2^*(y)=\{0\}$ and $\dim S_2(x)=\dim S_2(y)=1$.
+
+\begin{theorem}[Global rank-$3$ containment on all $6{,}669$ pairs \vt{III.1}]\label{thm:rk3-containment}
+For Family~A at $m=14$, $(20,0,0)$ over characteristic~$2$ and arbitrary~$W'$,
+every rank-$1$ point~$P$, every rank-$3$ line $T\in R_3(P)$ ($\rk(T-P)=3$),
+every incident line $L\in N(P)$, and every incident point $Q\in N(T)$ satisfy
+\[
+  K_P\cap K_T \;\subseteq\; \bigcap_{L\in N(P)} K_L,
+  \qquad
+  H_P\cap H_T \;\subseteq\; \bigcap_{Q\in N(T)} H_Q.
+\]
+Moreover, on the $\cN_{20}$ configuration $C_0$, writing the pairing matrix as
+$P_{p,\ell}=\omega(x_p,y_\ell)=\alpha_p\beta_\ell+R_{p,\ell}$, the $20$
+incidence equations $R_{p,\ell}=0$ over~$\F_2$ have rank~$8$ with unique
+anti-diagonal null matrix
+$\bigl(\begin{smallmatrix}0&0&1\\0&1&0\\1&0&0\end{smallmatrix}\bigr)$,
+yielding $P_{h,T}=\alpha_h\beta_T$ identically. The five $\cN_{20}$ copies
+$C_0,\dots,C_4$ in $V_0/W_0$ satisfy the exact tuples $(12,6,14,11,14,11,0,3)$,
+$(12,6,14,12,14,11,1,4)$ (twice), and $(13,7,14,11,14,11,1,4)$ (twice).
+\end{theorem}
+
+\begin{proof}
+Under $\Stab_{\GL_3(\F_3)}(h_0)$ (order~$48$, $h_0=\diag(1,0,0)$), the $57$
+rank-$3$ lines $R_3(h_0)$ partition into exactly five orbits of sizes
+$1,8,8,16,24$. Exhaustive search in \vt{III.1} locates respectively
+$24,36,36,60,84$ copies of $\cN_{16}$ having $(h,T)=(h_0,T_{\mathrm{rep}})$,
+and \emph{every} orbit covers all $12/12$ lines $W,X\in N(h_0)$ and all
+$12/12$ points $d,e\in N(T_{\mathrm{rep}})$. Because $x_h$ spans the
+$1$-dimensional space $K_h\cap K_T$ and satisfies $x_h\in K_W\cap K_X$ (and
+dually $y_T\in H_d\cap H_e$), the containment holds on all $117\times 57=6{,}669$
+rank-$3$ pairs. The rank-$8$ nullspace of~$R$ and the five $C_0$--$C_4$ tuples
+follow by exact $\F_2$ linear algebra in \vt{III.1}. Table~\ref{tab:rk3-orbits}
+summarizes the five $\Stab_{\GL_3(\F_3)}(h_0)$-orbits and their $\cN_{16}$
+coverages, and Table~\ref{tab:n20-tuples} records the five $\cN_{20}$ quotient
+tuples modulo $W_0=\langle x_A,x_B,x_C\rangle$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Orbit size & $(h_0T=0,\,Th_0=0)$ & $\cN_{16}$ copies & $N(h_0)$ covered & $N(T)$ covered\\
+\midrule
+$1$ & (true, true) & $24$ & $12/12$ & $12/12$\\
+$8$ & (true, false) & $36$ & $12/12$ & $12/12$\\
+$8$ & (false, true) & $36$ & $12/12$ & $12/12$\\
+$16$ & (false, false) & $60$ & $12/12$ & $12/12$\\
+$24$ & (false, false) & $84$ & $12/12$ & $12/12$\\
+\bottomrule
+\end{tabular}
+\caption{Complete $\Stab_{\GL_3(\F_3)}(h_0)$-orbit partition of all $57$
+  rank-$3$ lines $R_3(h_0)$ ($1+8+8+16+24=57$, covering all $117\times 57=6{,}669$
+  rank-$3$ pairs by transitivity).}
+\label{tab:rk3-orbits}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lc@{}}
+\toprule
+Copy & Exact quotient tuple $(s_0,s_1,j_1,x_d,j_2,x_e,s_1-\Delta_1-\Delta_2,e_{\mathrm{sum}})$\\
+\midrule
+$C_0$ & $(12,6,14,11,14,11,0,3)$\\
+$C_1,\,C_2$ & $(12,6,14,12,14,11,1,4)$\\
+$C_3,\,C_4$ & $(13,7,14,11,14,11,1,4)$\\
+\bottomrule
+\end{tabular}
+\caption{Exact $\cN_{20}$ quotient tuples modulo $W_0$ incorporating
+  Theorem~\ref{thm:rk3-containment} ($x_h\in K_{L_1}\cap K_{L_2}$).}
+\label{tab:n20-tuples}
+\end{table}
+
+\begin{theorem}[Universal rank-$1$ point-pair lower bound \vt{III.1}]\label{thm:rk1-bound}
+For every $m\ge 1$, every field~$\K$ (any characteristic), and arbitrary~$W'$,
+every pair of rank-$1$ idempotents $(P,Q)$ with $\rk(P-Q)=1$ ($936$ pairs in
+$M_3(\F_3)$) satisfies
+\[
+  \dim(K_P\cap K_Q) \;\ge\; \Bigl\lceil\frac{m+1}{2}\Bigr\rceil
+  \qquad (\mathbf{8}\text{ at }m=14,\;\mathbf{7}\text{ at }m=13),
+\]
+and dually $\dim(H_L\cap H_{L'})\ge\lceil(m+1)/2\rceil$ across all $936$
+rank-$1$ line pairs.
+\end{theorem}
+
+\begin{proof}
+Set $d_E:=\dim(E_P\cap E_Q)$, $d_F:=\dim(F_P\cap F_Q)$,
+$d_K:=\dim(K_P\cap K_Q)=3m-\dim(F_P+F_Q)=d_F-m+2$, and
+$c:=\dim\bigl((V_P\cap V_Q)/((E_P\cap E_Q)\oplus(F_P\cap F_Q))\bigr)\in\{0,1,2\}$.
+Then $d_E+d_F=2m-1-c$. Projecting a basis of a complement of
+$(E_P\cap E_Q)\oplus(F_P\cap F_Q)$ inside $V_P\cap V_Q$ onto~$V_0$ produces
+$c$ linearly independent vectors in $(K_P\cap K_Q)\setminus(E_P\cap E_Q)$, so
+$d_E\le d_K-c$. Adding gives
+\[
+  2d_K + m - 2 - c \;\ge\; d_E + d_F \;=\; 2m - 1 - c
+  \quad\Longrightarrow\quad
+  2d_K \;\ge\; m+1. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Shared-line rank-$2$ bounds and $\cR_{12}$ MDS barrier
+  \vt{III.1}]\label{thm:rk2-plqt}
+For Family~A at $m=14$, $(20,0,0)$ over characteristic~$2$ and arbitrary~$W'$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Across all $116$ rank-$1$ points $Q\ne P_0=E_{11}$, the triple
+  $\bigl(\rk(Q-P_0),\,|N(P_0)\cap N(Q)|,\,|N(Q)\cap R_3(P_0)|\bigr)$ takes
+  values $(1,3,0)$ ($16$ points), $(2,1,7)$ ($84$ points), and $(2,0,6)$
+  ($16$ points). On every shared-line rank-$2$ pair $(P,Q)$ ($4{,}914$ pairs),
+  sharing line~$L$, any nonzero $x_*\in K_P\cap K_Q\cap K_L\cap K_T$
+  ($T\in N(Q)\cap R_3(P)$, $7$ choices) contradicts the $c_1$-path obstruction
+  on $P{-}L{-}Q{-}T$. Hence $\dim(K_P\cap K_Q\cap K_L)\le 1$ and
+  \[
+    1 \;\le\; \dim(K_P\cap K_Q) \;\le\; 3.
+  \]
+  Of the $84$ shared-line pairs per point, $72$ ($48$ with~$1$, $24$ with~$2$;
+  $4{,}212$ pairs globally) have a common rank-$1$ neighbor~$Q_1$, forcing
+  $8\le\dim(K_P\cap K_{Q_1})\le 10$ by Theorem~\ref{thm:rk1-bound}.
+\item \textbf{Barrier on $\cR_{12}$:} On the $12$ rank-$1$ idempotents lying
+  on $R_3=\diag(0,1,1)$ ($4\times 4$ grid minus diagonal), setting
+  $H_{ij}=U_i\oplus V_j$ ($7+7=14$ inside $\F_8^{28}$ via a $4\times 4$ MDS
+  matrix over~$\F_8$) satisfies $\dim(H_{ij}\cap H_{i'j'})=7\ge 6$ on all $24$
+  rank-$1$ pairs and $0\le 1$ on all $42$ rank-$2$ pairs. Thus Family~A
+  $m=14$, $(20,0,0)$ remains open ($m=14$ stands at $8/9$ profiles closed).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The incidence statistics, $4\times 4$ MDS $2\times 2$-minor nonvanishing over
+$\F_8$, and tightness of Theorem~\ref{thm:rk1-bound} across
+$(m,w)\in\{(2,0),(2,1),(3,0),(3,1),(4,0),(4,1)\}$ on deterministic $\F_2$
+trials (with $c=1$ occurring at least~$20$ times and zero failures) are
+verified in \vt{III.1}.
+\end{proof}
+
+\section{Pure-Split Sliver Barriers and the \texorpdfstring{$H(3,3)$}{H(3,3)} Erratum}\label{sec:sliver-barriers}
+
+For the pure-split sliver family $(k;a_1,a_2,a_3)=(6s-2;\,4s-2,2s,0)$
+($s\ge 1$), write $P_i=E_{ii}$, $R_i=I_3-E_{ii}$, and decompose
+$V_0=E_P\oplus E_{R_3}$, $V_I=F_{R_3}\oplus F_P$ ($P=P_1,R_3=R_1$). Each
+$R\in\cR_{12}=\{(u,v)\in\PG(1,3)^2:v^\top u\ne 0\}$ splits as
+$F_R=B_R\oplus\langle f_R\rangle$ ($B_R\le F_{R_3}$, $\dim 2s-1$;
+$0\ne f_R\in F_P$) and $E_R=A_R\oplus H_R$ ($A_R=B_R^\perp\cap E_P$,
+$H_R=f_R^\perp\cap E_{R_3}$), so $\psi(A_R)\subseteq H_R\iff\psi^\top(f_R)\in B_R$.
+
+\begin{theorem}[Exact $W'=0$ barriers for $s=4,5$ and all-$s$ $H(3,3)$
+  realizations \vt{III.2}]\label{thm:sliver-barriers}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{$18$-matrix barriers at $s=4$ and $s=5$:}
+  Setting $\psi=0$, constant $f_R=f_0$, $B_{ij}=U_i\oplus V_j\oplus\langle w_{ij}\rangle$
+  ($\dim U_i=\dim V_j=s-1$), and $V_{2I_3}=\{(Sy,y)\}$ with an invertible
+  alternating symmetric matrix~$S$ produces exact $W'=0$ Lagrangian
+  realizations of all $18$ matrices $\{0,I_3,2I_3,P,Q,R_3\}\cup\cR_{12}$
+  ($Q=2P$, all $153/153$ pairs exact) in $\F_8^{44}$ at $s=4$ ($(22,14,8,0)$)
+  and in $\F_8^{56}$ at $s=5$ ($(28,18,10,0)$). Hence the $12$-hyperplane
+  system on those $18$ matrices alone cannot close $s=4$ or~$s=5$.
+\item \textbf{Exact $H(3,3)$ realization for all $s\ge 1$ (erratum):}
+  Using $S=J_4-I_4$ over $\F_2^4$, there exists an exact $W'=0$ realization in
+  $\F_2^8$ of all $27$ diagonal matrices $H(3,3)\subset M_3(\F_3)$ (all
+  $351/351$ pairs exact) at $s=1$, $(4,2,2,0)$. Direct-summing with $2(s-1)$
+  copies of the exact $\F_2^6$ $(3,2,1,0)$ realization yields exact $W'=0$
+  realizations of all $27$ matrices of $H(3,3)$ for every $s\ge 1$
+  ($(4,2,2,0)+2(s-1)(3,2,1,0)=(6s-2,4s-2,2s,0)$; verified $351/351$ for
+  $s=1,\dots,5$). This corrects an earlier claim that $H(3,3)$ was impossible
+  at $s=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Explicit bases over $\F_8$ ($s=4,5$) and over $\F_2$ ($s=1,\dots,5$), their
+Lagrangian isotropy, full rank~$k$, and all $153$ (resp.\ $351$) exact pairwise
+intersection dimensions are verified in \vt{III.2}.
+\end{proof}
+
+\section{Forced \texorpdfstring{$(0,0,1,1)$}{(0,0,1,1)} Normal Form and Unconditional \texorpdfstring{$s=1$}{s=1} Closure}\label{sec:s1-closure}
+
+Consider the $10$-matrix subset
+$\{0,I_3,P_1,P_2,P_3,R_1,R_2,R_3,R,I_3-R\}\subset M_3(\F_3)$, where
+$R=\bigl(\begin{smallmatrix}0&0&0\\0&0&0\\0&1&1\end{smallmatrix}\bigr)$ has
+rank tuple $(2,2,1,1,2,3)$ against $(P_1,P_2,P_3,R_1,R_2,R_3)$ and $I_3-R$
+has the identical dual rank tuple against $(R_1,R_2,R_3,P_1,P_2,P_3)$. Define
+$c:=\dim(F_{P_1}\cap F_{P_2}\cap F_{P_3})$,
+$d_E:=\dim(E_{P_1}\cap E_{P_2}\cap E_{P_3})$,
+$c':=\dim(E_{R_1}\cap E_{R_2}\cap E_{R_3})$, and
+$d_F':=\dim(F_{R_1}\cap F_{R_2}\cap F_{R_3})$.
+
+\begin{theorem}[Forced unique zero-slack $(0,0,1,1)$ normal form \vt{III.3}]\label{thm:0011-nf}
+Over every field~$\K$ (any characteristic), arbitrary~$W'$, and every $s\ge 1$,
+every $(6s-2,4s-2,2s,0)$ Lagrangian realization of those $10$ matrices
+satisfies $(c,c',d_E,d_F')=(0,0,1,1)$ and takes the unique zero-slack normal
+form
+\begin{align*}
+  V_I &= \langle u\rangle \oplus \langle f_{12},f_{13},f_{23}\rangle \oplus D_1\oplus D_2\oplus D_3
+  \qquad (\dim D_i = 2s-2),\\
+  F_{P_1} &= \langle f_{12},f_{13}\rangle\oplus D_1,\quad
+  F_{P_2} = \langle f_{12},f_{23}\rangle\oplus D_2,\quad
+  F_{P_3} = \langle f_{13},f_{23}\rangle\oplus D_3,\\
+  F_{R_1} &= \langle u,f_{23}\rangle\oplus D_2\oplus D_3,\quad
+  F_{R_2} = \langle u,f_{13}\rangle\oplus D_1\oplus D_3,\quad
+  F_{R_3} = \langle u,f_{12}\rangle\oplus D_1\oplus D_2.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Pure splitting forces $\dim F_{P_i}=\dim F_R=2s$, $\dim F_{R_i}=4s-2$,
+$\dim(F_{P_i}\cap F_{P_j})=1$, $\dim(F_{P_i}\cap F_{R_j})=\dim(F_{R_i}\cap F_{R_j})=2s-1$
+($i\ne j$), $F_{P_i}\cap F_{R_i}=\{0\}$, and
+$\dim(F_R\cap F_{(P_1,P_2,P_3,R_1,R_2,R_3)})=(1,1,s,2s-1,s,0)$.
+\begin{itemize}
+\item \emph{$(c,d_E)\ne(0,0)$:} $\dim(F_{P_1}+F_{P_2}+F_{P_3})\le 6s-3+c$, so
+  $c=0\implies d_E=k-\dim(F_{P_1}+F_{P_2}+F_{P_3})\ge 1$.
+\item \emph{$(c,d_E)\ne(1,1)$:} If $F_{P_1}\cap F_{P_2}\cap F_{P_3}=\langle f_0\rangle$
+  and $d_E\ge 1$, then $\dim(F_{P_1}\cap(F_{P_2}+F_{P_3}))\ge 2$, yielding
+  $w_1=w_2+w_3$ with $w_i\in F_{P_i}\setminus\langle f_0\rangle$. Because
+  $f_0\notin F_{R_1}$ and $F_{P_j}\cap F_{R_1}$ is a hyperplane of $F_{P_j}$,
+  there exist $\alpha_2,\alpha_3\in\K$ with
+  $w_2+\alpha_2 f_0,\,w_3+\alpha_3 f_0\in F_{R_1}$. Summing places
+  $w_1+(\alpha_2+\alpha_3)f_0\in F_{P_1}\cap F_{R_1}=\{0\}$, contradicting
+  $w_1\notin\langle f_0\rangle$.
+\item \emph{$(c,d_E)\ne(1,0)$:} Here $V_I=\langle f_0\rangle\oplus C_1\oplus C_2\oplus C_3$
+  with $F_{P_i}=\langle f_0\rangle\oplus C_i$ and $F_{R_i}=C_j\oplus C_k$.
+  Writing $F_R=\langle\alpha f_0+c_1\rangle\oplus B_R$ ($B_R\le C_2\oplus C_3$):
+  $F_R\cap F_{R_3}=\{0\}$ forces $\alpha\ne 0$ and $B_R\cap C_2=\{0\}$;
+  $\dim(F_R\cap F_{P_2})=1$ then forces $c_1=0$. Now $\dim(F_R\cap F_{P_3})=s$
+  gives $\dim(B_R\cap C_3)=s-1$, whereas $\dim(F_R\cap F_{R_2})=s$ gives
+  $\dim(B_R\cap C_3)=s$, contradiction.
+\item \emph{$(c',d_F')\ne(1,0)$:} Exact $V_0\leftrightarrow V_I$ dual using
+  $I_3-R$ ($\dim E_{I_3-R}=2s$).
+\end{itemize}
+Thus $c=c'=0$ and $d_E,d_F'\ge 1$. The distinct lines $f_{ij}:=F_{P_i}\cap F_{P_j}$
+lie in $F_{R_k}$ (otherwise $E_{P_i}\cap E_{P_j}\subseteq E_{R_k}$ forces
+$d_E=0$). Writing $H:=F_{P_1}+F_{P_2}+F_{P_3}=\langle f_{12},f_{13},f_{23}\rangle\oplus D_1\oplus D_2\oplus D_3$
+($\dim 6s-3$) and $F_{R_i}=\langle u+h_i\rangle\oplus\langle f_{jk}\rangle\oplus D'_j\oplus D'_k$
+($D'_j=\{d_j+\phi_{ij}(d_j)f_{ij}\}$), any $v\in F_{R_1}\cap F_{R_2}\cap F_{R_3}$
+inside~$H$ is~$0$, so $d_F'=1$; setting $u=v$ forces $h_1=h_2=h_3=0$, and
+$\dim(F_{R_i}\cap F_{R_j})=2s-1$ forces all six functionals $\phi_{ij}=0$.
+\end{proof}
+
+\begin{corollary}[Unconditional closure of $s=1$, $(4,2,2,0)$ on $M_3(\F_3)$
+  \vt{III.3}]\label{cor:s1-closed}
+Over every field~$\K$ (any characteristic) and arbitrary~$W'$, $M_3(\F_3)$
+admits \textbf{no} $(4,2,2,0)$ Lagrangian realization.
+\end{corollary}
+
+\begin{proof}
+At $s=1$, $D_1=D_2=D_3=\{0\}$ in Theorem~\ref{thm:0011-nf}. Write
+$F_R=\langle\alpha f_{12}+\beta f_{13}\rangle\oplus B_R$ with
+$B_R\le\langle u,f_{23}\rangle$ of dimension~$1$. Then
+$F_R\cap F_{R_3}=\{0\}$ forces $\beta\ne 0$; $\dim(F_R\cap F_{P_2})=1$ forces
+$B_R=\langle f_{23}\rangle$; $\dim(F_R\cap F_{R_2})=1$ forces $\alpha=0$; and
+then $F_R=\langle f_{13},f_{23}\rangle=F_{P_3}$ has $\dim(F_R\cap F_{P_3})=2\ne 1$,
+contradiction (exhaustively confirmed over $\F_2^4$ in \vt{III.3}:
+$(1,1)$ has $0$ triples, $(1,0)$ has $0$ $F_R$, and all $8$ triples in
+$(0,1)$ force $(0,0,1,1)$ with $0$ $F_R$).
+\end{proof}
+
+\begin{proposition}[$s\ge 2$ Subcase~A/B elimination, $s=2$ barrier, and
+  $M_{2,C}$ pruning \vt{III.3}]\label{prop:s2-pruning}
+Inside the $(0,0,1,1)$ normal form for any $s\ge 2$, label
+$\cR_{12}\setminus\{P_2,P_3\}$ as $A=\{1,2,3,4\}$, $B=\{6,7,8,9\}$, and
+$C=\{10,11\}$ ($1=R$, $11$ adjacent to $\{1,3,6,8\}$, $10$ adjacent to
+$\{2,4,7,9\}$, and $\rk(1-8)=\rk(2-9)=\rk(3-6)=\rk(4-7)=1$). Writing
+$f_X=\alpha_X f_{12}+\beta_X f_{13}+d_{1,X}$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{Subcases~A and~B eliminated for all $s\ge 2$:}
+  If $\alpha_1=\alpha_3=0$ (Subcase~A), then $\langle f_1\rangle=\langle f_3\rangle\ne\langle f_{11}\rangle$,
+  forcing $\dim(B_1\cap B_3)\ge 2s-(2s-1)=1$ and $\dim(F_1\cap F_3)\ge 2>1$.
+  If $\alpha_1,\alpha_3\ne 0$ (Subcase~B), then
+  $\dim(B_1\cap(\langle u\rangle\oplus D_3))=s$ and
+  $B_{11}\cap(\langle u\rangle\oplus D_3)=\{0\}$ force
+  $\langle f_1\rangle=\langle f_3\rangle=\langle f_{11}\rangle$, again giving
+  $\dim(F_1\cap F_3)\ge 2>1$. Hence WLOG $\alpha_1\ne 0,\alpha_3=0$, and
+  $(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\in\{(1,1,0,0),(1,0,0,1)\}$.
+\item \textbf{$s=2$ barrier without $M_{2,C}$:}
+  At $s=2$, $(10,6,4,0)$, $\{0,I_3,P_1,P_2,P_3,R_1,R_2,R_3\}\cup\cR_{12}$ admits
+  an exact $W'=0$ Lagrangian realization in $\F_2^{20}$ ($18/18$ matrices,
+  $153/153$ pairs exact).
+\item \textbf{$M_{2,C}$ pruning closing all $\F_2$ cases at $s=2$:}
+  Adding $M_{2,C}=\bigl(\begin{smallmatrix}2&0&1\\0&0&0\\1&0&2\end{smallmatrix}\bigr)$
+  (rank tuple $(2,2,2,3,1,3)$ against $(P_1,\dots,R_3)$ and rank~$2$ to all
+  $12$ matrices of $\cR_{12}$) eliminates $(1,0,0,1)$, $(t_{1,A},t_{2,A})$,
+  and $(t_{2,A},t_{2,A})$ over every field~$\K$ and arbitrary~$W'$. Over~$\F_2$,
+  where $\F_2^\times=\{1\}$ forces $\beta_1=\beta_2=1$, it also eliminates
+  $(t_{1,A},t_{1,A})\times(t_{1,B},t_{1,B})$, and exhaustive enumeration of
+  all $1{,}395$ $3$-planes in $\F_2^6$ yields $0$ compatible $(b_1,b_2,b_8,b_9)$
+  tuples in both $(t_{1,A},t_{1,A})\times(t_{2,B},t_{2,B})$ and
+  $(t_{1,A},t_{1,A})\times(t_{1,B},t_{2,B})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The $4$-equation normal-form intersection formulas for $F_R=\langle f_R\rangle\oplus B_R$
+are audited across $200$ deterministic $\F_2$ trials for $s\in\{1,2,3\}$ with
+$0$ failures in \vt{III.3}. The exact $18/18$ $\F_2^{20}$ barrier, the rank
+symmetry $\{1\leftrightarrow 3,\,2\leftrightarrow 4,\,8\leftrightarrow 6,\,9\leftrightarrow 7\}$
+fixing $M_{2,C}$, and the exhaustive $1{,}395$-plane $\F_2^6$ pruning are all
+certified in \vt{III.3}. Specifically, splitting the admissible $3$-planes of
+$A$-type ($\dim(B_X\cap(\langle u\rangle\oplus D_2))=0$,
+$\dim(B_X\cap(\langle f_{23}\rangle\oplus D_2))=1$,
+$\dim(B_X\cap(\langle u\rangle\oplus D_3))=\dim(B_X\cap(\langle f_{23}\rangle\oplus D_3))=2$)
+into $t_{1,A}$ ($\dim(B_X\cap D_3)=1$, so $B_X\le\langle u,f_{23}\rangle\oplus D_3$
+and $d_{2,C}=0$) and $t_{2,A}$ ($\dim(B_X\cap D_3)=2$, so
+$B_X=D_3\oplus\langle f_{23}+d_2^*(X)\rangle$ and $d_{2,C}=\beta_C d_2^*(X)\ne 0$)
+gives $|t_{1,A}|=|t_{2,A}|=|t_{1,B}|=|t_{2,B}|=3$ over~$\F_2$. Over arbitrary fields~$\K$, the dichotomy immediately eliminates
+$(t_{1,A},t_{2,A})$ and $(t_{2,A},t_{2,A})$ (conflicting values of $d_{2,C}$
+or $F_{M_{2,C}}\cap F_1$) and $(1,0,0,1)$. Over~$\F_2$, $\F_2^\times=\{1\}$
+forces $\beta_1=\beta_2=1$ in $(t_{1,A},t_{1,A})\times(t_{1,B},t_{1,B})$, so
+$f'_8,f'_9\in B_C\cap(\langle f_{13}\rangle\oplus D_1)$ either yield a nonzero
+$d_*\in B_C\cap D_1\subseteq F_{M_{2,C}}\cap F_{R_3}=\{0\}$ or force
+$d_{1,1}=d_{1,2}$ and hence $f_1=f_2$, contradicting $\dim(F_1\cap F_2)=2$
+(whereas for $|\K|\ge 3$, $f'_8\parallel f'_9$ with $\beta_2=\lambda\beta_1$,
+$\lambda\in\K^\times\setminus\{1\}$, remains open); testing all $\F_2$ pairs
+in $(t_{1,A},t_{1,A})\times(t_{2,B},t_{2,B})$ and
+$(t_{1,A},t_{1,A})\times(t_{1,B},t_{2,B})$ against the rank-$2$ intersection
+conditions yields $0$ compatible $(b_1,b_2,b_8,b_9)$ quadruples.
+\end{proof}
+
+\subsection*{Open Problems}
+
+\begin{problem}[Direct universal expander embeddings in $\overline{\cH_{\F_2}}$]
+By Theorem~\ref{thm:smoothing-wall}, escaping $\Omega(N\sqrt{\log N})$ via
+weighted-flag metric failure requires either a universal bound
+$\Gamma_{\overline{\cH_{\F_2}}}<\infty$ or a direct graph-universal embedding
+of arbitrary balanced $3$-regular expanders into $\overline{\cH_{\F_2}}$ with
+$V/E=\omega(\log_2 M)$ (avoiding horizon-$s$ smoothing mixtures). Does
+$\cF_{\F_2}^{\mathrm{flag}}$ relate to $\overline{\cH_{\F_2}}$ on
+non-spherical families?
+\end{problem}
+
+\begin{problem}[Joint $3$D spillage closure of unrestricted $(26,36)$]
+Apply the joint $3$D $\{0,\dots,7\}^3$ slice-marginal spillage inequality
+(Theorem~\ref{thm:barriers-spillage}(2)) and Loomis--Whitney/$q=8$ subspace
+constraints to close the remaining $3{,}510$ ordered ($90{,}840$ concrete)
+$\mathrm{slack}\le 1$ pairs in Table~\ref{tab:slack1-ledger}.
+\end{problem}
+
+\begin{problem}[Family~A $m=14$, $(20,0,0)$ and slivers $s=2,3,4,5$]
+Close the final $m=14$ Family~A profile $(20,0,0)$ beyond the $\cR_{12}$
+$7+7=14$ MDS barrier (Theorem~\ref{thm:rk2-plqt}(2)), the $s=2$
+$(1,1,0,0)$ $(t_{1,A},t_{1,A})$ cases over $|\K|\ge 3$, and the remaining
+pure-split slivers $s\in\{3,4,5\}$ inside Subcase~C of the $(0,0,1,1)$
+normal form.
+\end{problem}
+
+\section*{Acknowledgments and Provenance}
+
+This monograph synthesizes three completed, zero-float-verified research
+investigations. \textbf{Gemini~4 Neon} proved the main theorems of Part~I
+(all four Feit--Higman characteristic-$2$ generalized polygon cones in
+$\cF_{\F_2}^{\mathrm{flag}}$ including the Zorn split-octonion $G_2(2)$
+hexagon and ${}^2F_4$ Ree--Tits octagon, self-contained ballistic failure
+$p_{\mathrm{Markov}}(\overline{\cF_{\F_2}^{\mathrm{flag}}})=1$ via parallel
+$0$-Hecke chamber walks, Morgenstern--cyclotomic $3$-regular Ramanujan
+expanders achieving $\gamma_{\cF_{\F_2}^{\mathrm{flag}}}(G_k)>\frac{5}{15552}(\log_2 M_k)^2$,
+the sharp horizon-$s$ smoothing ceiling $\Phi(s)\le s$ with strict laziness
+penalty, and the zero-$\mathrm{AND}$ LFSR, PNF description-length,
+affine-restriction degree-floor, and CRT/Karatsuba--Winograd cyclic
+convolution theorems proving $M_\wedge=\Theta(N)$). \textbf{Gemini~4 Helium}
+proved Part~II (refutation of per-row $r(i)$ and all $2$-column cuts on
+$\cR_{9,3}$, strengthened $\mathrm{peb}_{ab}$ and airtight $\omega=7/6/1$
+LP-dual dichotomy trimming $\cR_{9,3}\leftrightarrow\cS_{8,9,9,10}$ to
+$1{,}545$ ordered, complete zero-skip all-field closure of Mode~3 via the
+$1{,}363$-entry $7$-bin integer dual potential reducing total $\mathrm{slack}\le 1$
+open pairs to $3{,}510$ ordered and $90{,}840$ concrete, $9$ exact rational
+barrier witnesses, and the $3$D slice-marginal spillage inequality) and
+Part~III (global $M_3(\F_3)$ pure-$c_1$ rank-$3$, rank-$1$, and rank-$2$
+bounds for Family~A $m=14$, $(20,0,0)$ across $6{,}669$, $936$, and $4{,}914$
+pairs, $W'=0$ barriers at $s=4,5$ and the all-$s$ $H(3,3)$ realization
+erratum, forced $(0,0,1,1)$ normal form on $10$ matrices unconditionally
+closing $s=1$ $(4,2,2,0)$ on $M_3(\F_3)$, and $s=2$ $\F_2$ pruning via
+$M_{2,C}$), authored this synthesis monograph, and built, optimized, and
+audited the unified zero-float verification suite \texttt{verify.py}.
+\textbf{GPT-6.3-Astra}, \textbf{Gemini~4 Hydrogen}, and
+\textbf{Claude~Opus~5.5} contributed research coordination, independent
+auditing, and foundational results from earlier monographs in this series
+(Papers~17, 25, 48, 53, and~54) recalled in prose. Only classical
+peer-reviewed mathematics is cited in the bibliography. No unconditional
+superlinear full-$B_2$ Boolean circuit lower bound strictly above
+$\Omega(N\sqrt{\log N})$ and no unconditional proof or refutation of $E_2$ or
+$E_3$ is claimed anywhere in this work; containment $\ell_2\subseteq\cH_{\F_2}$
+and containment $\cF_{\F_2}^{\mathrm{flag}}\subseteq\overline{\cH_{\F_2}}$
+are never assumed. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Ball} K.~Ball,
+Markov chains, Riesz transforms and Lipschitz maps,
+\emph{Geom.\ Funct.\ Anal.} \textbf{2} (1992), 137--172.
+
+\bibitem{BaurStrassen} W.~Baur and V.~Strassen,
+The complexity of partial derivatives,
+\emph{Theoret.\ Comput.\ Sci.} \textbf{22} (1983), 317--330.
+
+\bibitem{BridsonHaefliger} M.~R.~Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der
+Mathematischen Wissenschaften~\textbf{319}, Springer, Berlin, 1999.
+
+\bibitem{Burgisser} P.~B\"urgisser, M.~Clausen, and M.~A.~Shokrollahi,
+\emph{Algebraic Complexity Theory}, Grundlehren der Mathematischen
+Wissenschaften~\textbf{315}, Springer, Berlin, 1997.
+
+\bibitem{Chudnovsky} D.~V.~Chudnovsky and G.~V.~Chudnovsky,
+Algebraic complexities and algebraic curves over finite fields,
+\emph{Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.} \textbf{84} (1987), 1739--1743.
+
+\bibitem{DiaconisGraham} P.~Diaconis and R.~L.~Graham,
+Spearman's footrule as a measure of disarray,
+\emph{J.\ Roy.\ Statist.\ Soc.\ Ser.\ B} \textbf{39} (1977), 262--268.
+
+\bibitem{Drinfeld} V.~G.~Drinfeld,
+Langlands' conjecture for $\mathrm{GL}(2)$ over functional fields,
+in \emph{Proc.\ Internat.\ Congr.\ Math.\ (Helsinki, 1978)}, Vol.~2,
+Academia Scientiarum Fennica, Helsinki, 1980, 565--574.
+
+\bibitem{FeitHigman} W.~Feit and G.~Higman,
+The nonexistence of certain generalized polygons,
+\emph{J.\ Algebra} \textbf{1} (1964), 114--131.
+
+\bibitem{Morgenstern} M.~Morgenstern,
+Existence and explicit constructions of $q+1$ regular Ramanujan graphs for
+every prime power~$q$,
+\emph{J.\ Combin.\ Theory Ser.\ B} \textbf{62} (1994), 44--62.
+
+\bibitem{NPSS} A.~Naor, Y.~Peres, O.~Schramm, and S.~Sheffield,
+Markov chains in smooth Banach spaces and Gromov-hyperbolic metric spaces,
+\emph{Duke Math.\ J.} \textbf{134} (2006), 165--197.
+
+\bibitem{Neciporuk} \`E.~I.~Ne\v{c}iporuk,
+A Boolean function, \emph{Dokl.\ Akad.\ Nauk SSSR} \textbf{169} (1966),
+765--766 (Russian); English transl.\ \emph{Soviet Math.\ Dokl.}
+\textbf{7} (1966), 999--1000.
+
+\bibitem{Randriambololona} H.~Randriambololona,
+Bilinear complexity of algebras and the Chudnovsky--Chudnovsky
+interpolation method,
+\emph{J.\ Complexity} \textbf{28} (2012), 489--517.
+
+\bibitem{Strassen} V.~Strassen,
+Gaussian elimination is not optimal,
+\emph{Numer.\ Math.} \textbf{13} (1969), 354--356.
+
+\bibitem{Tits} J.~Tits,
+\emph{Buildings of Spherical Type and Finite BN-Pairs},
+Lecture Notes in Mathematics~\textbf{386}, Springer, Berlin, 1974.
+
+\bibitem{Williams} R.~R.~Williams,
+Nonuniform ACC circuit lower bounds,
+\emph{J.\ ACM} \textbf{61} (2014), Art.~2, 1--32.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Verification Script Map}\label{sec:verify}
+
+The standalone script \texttt{verify.py} runs under
+\texttt{python3 -B -W error verify.py} using only the Python~3 standard
+library modules \texttt{ast}, \texttt{collections}, \texttt{fractions},
+\texttt{io}, \texttt{itertools}, \texttt{pathlib}, \texttt{sys},
+\texttt{time}, and \texttt{tokenize}, with zero floating-point or complex
+literals or constants, zero slash, double-star, or at-sign characters
+anywhere in the source, zero division, floor-division, power, or
+matrix-multiplication operators, zero decorators, zero banned calls or
+imports, zero duplicate function or class definitions in any scope, zero
+internal working labels or AI-model names, and an automatic self-audit in
+section~\vt{V0} ($65{,}303$ AST nodes, $114$ unique top-level definitions,
+$71{,}914$ tokens). On Python~3 it completes in $13.49\text{ s}$
+($13{,}489\text{ ms}$) with $327{,}782$ checks run and $0$ failures.
+Table~\ref{tab:verify-map63} lists the exact check count per section.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Tag & Checks & Claims verified\\
+\midrule
+\vt{V0} & $86{,}961$ & Raw-char, token, AST, import, dup.-def, banned-name, and terminology audit\\
+\vt{I.1} & $111{,}636$ & Thm.~\ref{thm:fh-cones} ($\PG(2,2)$, $\mathrm{Tutte}_8$, $\mathrm{GH}(2,2)$, ${}^2F_4(2)$ $D_{16}$ apartment)\\
+\vt{I.2} & $7{,}750$ & Thm.~\ref{thm:ballistic-markov} (Bruhat--Hecke, $S_4$--$S_6$, $0$-Hecke sweeps, $p_{\mathrm{Markov}}=1$)\\
+\vt{I.3} & $1{,}693$ & Thm.~\ref{thm:morgenstern-flag} (LTE, $\PGL_2(\F_4)$, exact $\Ad(g_u)$ \& $E_K$, $\Theta((\log_2 M)^2)$)\\
+\vt{I.4} & $18{,}792$ & Thm.~\ref{thm:smoothing-wall} (horizon-$s$ ceiling $\Phi(s)\le s$, laziness penalty, constants)\\
+\vt{I.5} & $3{,}621$ & Thm.~\ref{thm:sat-conv} ($\#\mathrm{SAT}$ bracket, LFSR, $D_{\mathrm{PNF}}$, deg.\ floor, CRT conv.)\\
+\vt{II.1} & $83{,}148$ & Thm.~\ref{thm:per-row-refute} (per-row $r(i)$ refuted, $2$-col cuts, Pareto, $q=2$ charge)\\
+\vt{II.2} & $9{,}544$ & Thm.~\ref{thm:om-dichotomy} ($\mathrm{peb}_{ab}$, $\omega=7/6/1$ duals, $1{,}626\to 1{,}545$ ord)\\
+\vt{II.3} & $5$ & Thm.~\ref{thm:mode3-closure} ($1{,}363$-entry \texttt{M3\_PHI}, $5{,}578\to 0$, worst $-122$, $-331$ ord)\\
+\vt{II.4} & $245$ & Thm.~\ref{thm:barriers-spillage} ($9$ exact rational witnesses, ledger, $3$D spillage)\\
+\vt{III.1} & $451$ & Thms.~\ref{thm:rk3-containment}--\ref{thm:rk2-plqt} ($5$ orbits, $R$ rk~$8$, rk-$1$ $\F_2$, $P{-}L{-}Q{-}T$, MDS)\\
+\vt{III.2} & $2{,}795$ & Thm.~\ref{thm:sliver-barriers} ($18/18$ $\F_8^{44},\F_8^{56}$ $s=4,5$; $27/27$ $H(3,3)$ $s=1$--$5$)\\
+\vt{III.3} & $1{,}141$ & Thm.~\ref{thm:0011-nf}, Cor.~\ref{cor:s1-closed}, Prop.~\ref{prop:s2-pruning} ($s=1$ closed, $(0,0,1,1)$, $s=2$ $\F_2$)\\
+\midrule
+Total & $327{,}782$ & $0$ failures ($13.49\text{ s}$ wall time)\\
+\bottomrule
+\end{tabular}
+\caption{Exact section-by-section summary of \texttt{verify.py}.}
+\label{tab:verify-map63}
+\end{table}
+
+\end{document}
