@@ -25,7 +25,7 @@ finite-field arithmetic (zero fp, zero cx, Python 3 stdlib):
           (39 of 39 gauge) vs char-3 Sym^2(F_3^3) (52 = 39 + 13 non-gauge).
   [I.3]   Part I, Theorems 4.1 and 4.2: Universal char-2 six-block canonical
           quadrangle cancellation and 3-concurrent-line ceiling (k_3_bar
-          <= (9 over 10)*(2 over 3 - m)) verified on Wedge^2(F_8^4) [0],
+          <= (11 over 12)*(2 over 3 - m)) verified on Wedge^2(F_8^4) [0],
           Wedge^2(F_64^7) [31 over 78], Wedge^2((F_64^7)*) [5 over 13 and
           31 over 104] vs char-3 Sym^2 [1, L_2 + M_2 = 0]; exhaustive 6D
           reducible (1,1) impossibility over F_4, F_8, F_16 vs unique
@@ -1523,8 +1523,8 @@ def run_v2_4level_morita_a42_ext1(pts, inc, pts_on, lns_thru, U64, V64, W64, Mp,
 def run_v3_universal_ceiling_and_6d(pts, pt_idx, inc, pts_on, lns_thru, Mp, Nh, Mp8, Nh8, Mp3, Nh3):
     set_tag('[I.3]')
     # 1. Exact k_3_bar to s ratio audit across char-2 models vs char-3 control Sym^2(F_3^3)
-    #    Universal char-2 ceiling: k_3_bar to s ratio <= 9 over 10!
-    #    Char-3 Sym^2(F_3^3) violates it at k_3_bar to s ratio == 1 > 9 over 10!
+    #    Universal char-2 ceiling: k_3_bar to s ratio <= 11 over 12!
+    #    Char-3 Sym^2(F_3^3) violates it at k_3_bar to s ratio == 1 > 11 over 12!
     def avg_k3_ratio(Nh_list, D, s_dim, mul, inv):
         tot = 0
         for p in range(13):
@@ -1553,9 +1553,9 @@ def run_v3_universal_ceiling_and_6d(pts, pt_idx, inc, pts_on, lns_thru, Mp, Nh, 
     Nh_perp = [null64(Nh[h], 21) for h in range(13)]  # dim 11, pairwise inter dim 4!
     r_w2_64_11 = avg_k3_ratio(Nh_perp, 21, 4, MUL64, INV64)
     chk(r_w2_8 == Q(0) and r_w2_64 == Q(31, 78) and r_w2_64_dual == Q(5, 13) and r_w2_64_11 == Q(31, 104))
-    chk(r_w2_8 < Q(9, 10) and r_w2_64 < Q(9, 10) and r_w2_64_dual < Q(9, 10) and r_w2_64_11 < Q(9, 10))
+    chk(r_w2_8 < Q(11, 12) and r_w2_64 < Q(11, 12) and r_w2_64_dual < Q(11, 12) and r_w2_64_11 < Q(11, 12))
 
-    # char-3 control Char-3 Sym^2(F_3^3): every triple of concurrent lines meets in dim 1 = s (ratio = 1 > 9 over 10!)
+    # char-3 control Char-3 Sym^2(F_3^3): every triple of concurrent lines meets in dim 1 = s (ratio = 1 > 11 over 12!)
     def rref3_v3(rows, n):
         M = [list(r) for r in rows]
         r = 0
@@ -1608,7 +1608,7 @@ def run_v3_universal_ceiling_and_6d(pts, pt_idx, inc, pts_on, lns_thru, Mp, Nh, 
             n12 = null3_v3(null3_v3(Nh3[g1], 6) + null3_v3(Nh3[g2], 6), 6)
             n123 = null3_v3(null3_v3(n12, 6) + null3_v3(Nh3[g3], 6), 6)
             tot3 += len(n123)
-    chk(Q(tot3, 52) == Q(1))  # Char-3 Sym^2 violates char-2 9 over 10 ceiling!
+    chk(Q(tot3, 52) == Q(1))  # Char-3 Sym^2 violates char-2 11 over 12 ceiling!
 
     # Verify explicit char-3 control Sym^2(F_3^3) 6-block canonical form: B_1 = +1, L_2 = +1, M_2 = -1 -> L_2 + M_2 = 0!
     p1, p2, p3 = pt_idx[(1, 0, 0)], pt_idx[(0, 1, 0)], pt_idx[(0, 0, 1)]
@@ -1745,7 +1745,7 @@ def run_v3_universal_ceiling_and_6d(pts, pt_idx, inc, pts_on, lns_thru, Mp, Nh, 
                 hits_f4 += 1
     chk(hits_f4 == 0)
 
-    print(f"[I.3] PASS ({SECTION_CHECKS['[I.3]']} checks): Universal char-2 k_3_bar to s ratio <= 9 over 10 ceiling verified on Wedge^2(F_8^4) [0], "
+    print(f"[I.3] PASS ({SECTION_CHECKS['[I.3]']} checks): Universal char-2 k_3_bar to s ratio <= 11 over 12 ceiling verified on Wedge^2(F_8^4) [0], "
           "Wedge^2(F_64^7) [31 over 78], Wedge^2((F_64^7)*) [31 over 104] vs char-3 control Sym^2 [1, L_2+M_2=0]; "
           "6D reducible (1,1) = 0 sols over F_4,F_8,F_16 vs unique (2,2,2) over F_3; "
           "exhaustive F_4^6 C_13 search = 0 hits!")
