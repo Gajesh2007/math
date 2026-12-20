@@ -1,0 +1,75 @@
+# Harder–Narasimhan Partial-Transpose Theorems, $\mathbb{F}_{64}$ Projective-Plane Distortions, and All-Odd-Order Group Collapses
+
+Gajesh Naik, December 2026.
+
+Target repository directory: `47-harder-narasimhan-partial-transpose-theorems-f64-projective-plane-distortions-and-all-odd-order-group-collapses`
+
+## Files
+
+| file | content |
+|---|---|
+| `paper.tex` | the monograph (LaTeX source) |
+| `paper.pdf` | the compiled monograph (29 pages, 0 Tectonic warnings) |
+| `verify.py` | unified exact zero-float verification of every Harder–Narasimhan filtration, tensor-amplification, oblique-idempotent, block-unit-diagonal, partial-transpose, $(h+1)$-shore partial-trace, $\mathbb{F}_{64}^7$ $\mathrm{PG}(2,3)$, $\mathfrak{sl}_7(\mathbb{F}_{64})$, $R_3^2$-distortion, rational Gaussian interval-enclosure, tensor/cross-product DP, noncommutative intertwiner, $\mathrm{GL}_4(\mathbb{F}_2)$ / $\mathrm{GL}_2$ / $\mathrm{SL}_2$, central-$C_2$ extension $\widetilde{G}_\infty$, Todd–Coxeter, Reidemeister–Schreier / Tietze, $\mathrm{GL}_5(\mathbb{F}_2)$ / $\mathrm{GL}_6(\mathbb{F}_2)$, $d_{\min}(a)$, and three-threshold rigidity claim in the monograph (Python 3 standard library only) |
+| `README.md` | this file |
+
+## Build and verify
+
+```sh
+/opt/homebrew/bin/tectonic -X compile paper.tex     # compiles with 0 warnings
+python3 -B -W error verify.py                       # 15.23s measured on Python 3
+```
+
+`verify.py` prints a section-by-section report ending with `checks run: 748019, failures: 0, elapsed_ms: 15234` and `ALL CHECKS PASSED`, and exits with status `0`.
+
+The script is strictly float-free. It uses only `int`, `bool`, `fractions.Fraction`, and exact arithmetic over finite fields ($\mathbb{F}_2$, $\mathbb{F}_3$, $\mathbb{F}_4$, $\mathbb{F}_8$, $\mathbb{F}_{16}$, $\mathbb{F}_{64}$). Section `[V0]` audits the script's own source text, token stream, and syntax tree (`41,917` AST nodes, `95` unique top-level definitions, `22,517` operator and numeric tokens), rejecting floating-point or complex literals and constants, the `/`, `/=`, `**`, `**=`, `@`, and `@=` operators, literal `@` characters anywhere in the file, decorators, banned numeric/transcendental/random/dynamic names and calls, imports outside `ast`, `collections`, `fractions`, `io`, `itertools`, `pathlib`, `sys`, `time`, and `tokenize`, duplicate function or class definitions in any scope, and internal working labels or AI-model names.
+
+## Results
+
+No unconditional superlinear full-`B₂` Boolean circuit lower bound strictly above `Ω(N√log N)` and no unconditional refutation of `E₂` or `E₃` is claimed anywhere in this monograph, and `ℓ₂ ⊆ ℋ_𝔽₂` is never assumed. Parts I–III extend Naik (2026), Papers 6, 15, 39, 41, and 43–46.
+
+### Part I — Harder–Narasimhan filtrations and all-field partial-transpose rank theorems
+
+- **Theorems 2.1 and 2.3, Corollary 2.2 (tensor amplification and canonical Harder–Narasimhan `R`-filtrations).** Over every field `𝔽` (finite or infinite, arbitrary characteristic including `char 𝔽 = 2`, without algebraic closure), proves the `5`-line induction establishing King-semistability preservation under `− ⊗ W₂`, its arbitrary-`(W₁, W₂, 𝒰)` intersection corollary, and the unique canonical Harder–Narasimhan `R`-filtration of any subspace `ℐ ⊆ R ⊗ W` via supermodularity and exactness of `− ⊗ W`.
+- **Theorem 3.1 and Corollary 3.3 (all-`r`, all-mixed-rank, weighted complementary-subspace / oblique-idempotent inequality and block-unit-diagonal matrix rank).** For all `r, K ≥ 1`, any `K` complementary pairs `I_α ⊕ K_α = 𝔽^r` (arbitrary idempotents `P_α ∈ M_r(𝔽)`), and any weights `w_α ≥ 0`, proves `r ∑_{α,β} w_α w_β rk_𝔽(P_α P_β) ≥ (∑_α w_α rk_𝔽(P_α))²` with an exact quantified HN gap (strictly sharper on non-complementary `I_α ∩ K_α = {0}` pairs, e.g., `2 > 4/3` at `r = 3, K = 2`), an exact if-and-only-if equality characterization (`m = 1` semistability plus equality at every `K_β`), and the universal block-unit-diagonal matrix rank–block-rank inequality. Verified on all `800` nontrivial mixed-rank idempotents of `M₄(𝔽₂)`, mixed weighted families (`m ∈ {1, 2, 3}`), multi-scale `r = 5..8` instances, tight equality witnesses (including the `r = 7` Fano plane), and `M₈(𝔽₃)`.
+- **Theorem 4.1 (complete all-field resolution of Paper 39, Open Problem 3).** For every field `𝔽`, all `N, M, K ≥ 1`, and every `X ∈ 𝔽^{NK × MK}`, proves `rk_𝔽(Tr₂ X)² ≤ rk_𝔽(X) rk_𝔽(X^Γ)` unconditionally (closing all `d ≥ 7, r ≥ 4` cases left open in Paper 46), together with the general non-split intersection inequality, equivalent matrix-product and idempotent-superoperator forms, universal necessity of `R`-semistability for equality, and a conceptual explanation of Paper 44's border-rank failure.
+- **Lemma 4.3, Theorem 4.5, and Corollary 4.6 (complete all-`h`, all-field `(h + 1)`-shore partial-trace hierarchy).** For every field `𝔽`, every `h ≥ 1`, and every `(2h + 2)`-leg tensor `F` with full trace `M`, proves `rk_𝔽(M)^{h+1} ≤ ∏_{a=1}^{h+1} rk_{C_a}(F)` via a `4`-line algebraic suffix telescoping lemma (sharp `1`-copy constant `8/9` at `h = 2`; `2`-atom barrier `25/27 < 1`) and a `1`-line finitary Bernoulli tensor-power amplification `F ↦ F^{⊗N}` (`N = (h + 1)∏ s_a`), unconditionally closing Witnesses I and II of Paper 43 over every field.
+
+### Part II — `𝔽₆₄` projective-plane distortions, continuous `s ≥ 43/50` barrier, and general-`Γ` closures
+
+- **Theorems 5.1–5.2 and Corollary 5.3 (disproof of `b ≥ 3a` and `3ι − 3μ ≤ ε`, and record `9/7` distortion).** Verifies the explicit `(2, 5)` realization of `PG(2, 3)` in `𝔽₆₄⁷` (Paper 15, `prop:seed`; restricting to `(6, 15)` in `𝔽₄²¹` and `(12, 30)` in `𝔽₂⁴²`, `b/a = 5/2 < 3`, pinning `25277/7583 ≤ frank_{𝔽₂}(PG(2, 3)) ≤ 7/2`). Exploiting `tr(I₇) = 7 ≡ 1 (mod 2)` (`End(𝔽₆₄⁷) = 𝔰𝔩₇(𝔽₆₄) ⊕ ⟨I₇⟩`), verifies all `325` pairs of `𝔰𝔩₇(𝔽₆₄)` (`48/288`, `(5/24, 1/12, 0)`), `End(𝔽₆₄⁷)` (`49/294`, `(10/49, 4/49, 0)`), `𝔽₆₄⁷ ⊕ (𝔽₆₄⁷)*` (`14/84`, `(1/7, 0, 0)`), and `⋀²(𝔽₈⁴)` (`6/18`, `(1/2, 1/3, 1/6)`), disproving Paper 45's open boundary facet `3ι − 3μ ≤ ε` (`+1/24` on `𝔰𝔩₇(𝔽₆₄)`, `+2/49` on `End(𝔽₆₄⁷)`, `+5/192` on `𝔰𝔩₇(𝔽₆₄)^{⊗2}`, `k = 1`). Attains the new best known `ℱ_{𝔽₂}` `R₃²`-distortion **`9/7`** (`ρ = ±2/5`, `γ = 10/3`, strictly beating `3/2`) on both `𝔰𝔩₇(𝔽₆₄)` and the `(2, 5)` flag on `𝔽₆₄⁷`.
+- **Theorem 5.4 and Proposition 5.5 (continuous `s ≥ 43/50` barrier and open tight facet `5ι − 4μ ≤ 2ε`).** Proves analytically (using Mills' ratio, monotonicity, and a single-crossing argument backed by exact rational interval enclosures) that the convex mixture of `⋀²(𝔽₈⁴)`, `𝔰𝔩₇(𝔽₆₄)`, `𝔽₆₄⁷ ⊕ (𝔽₆₄⁷)*`, and zero-pad matches all `11` `S = {−s, +s}` statistics of `(⋆₃)` for **all real** `s ≥ 43/50 = 0.86`. Audits the open tight facet `5ι − 4μ ≤ 2ε`, proving uniqueness of its positive Gaussian crossover `s_* ∈ (852/1000, 857/1000)` on `(0, ∞)` (failing for all real `s ∈ (0, 852/1000]` and on `End(𝔽₃³)`, `𝔭𝔤𝔩₃(𝔽₃)`; passing on tensor and cross-products of `𝔰𝔩₇(𝔽₆₄)`, `𝔽₆₄⁷ ⊕ (𝔽₆₄⁷)*`, `⋀²(𝔽₈⁴)`, `End(𝔽₈⁴)`, and Gaussian `ρ = ±2/5, ±1/3`), and brackets Paper 15's limit facet in `s_{P15} ∈ (680/1000, 686/1000)`.
+- **Proposition 6.1 and Theorems 6.2–6.4 (`2`-power kill, `(L7)–(L9)`, complete `r = 4` kill, and `G̃_∞` closure).** Eliminates every `2`-power-order-`m` quotient (`S₄`, `2O ≤ SL₂(𝔽₇)`, `Q₈`, `Q₁₆`) for all `r ≥ 1` via `(I + m)^{2^k} = 0`. Derives exact noncommutative intertwiners `(L7)` `A_d S₁ = S₁ A_f⁻¹`, `(R2')`, `(R4')`, `(L8)` `S_m(A_d A_e) = A_d⁻¹ S_m`, the conjugacy chain `A_d ~ A_d⁻¹ ~ A_f ~ A_f⁻¹ ~ A_d A_e` (eliminating `H₃(ℤ/3ℤ) × D₅` in one line), and `(L9)` without `z`-centrality. Eliminates all of `r = 4` (`GL₄(𝔽₂) ≅ A₈`: `20,160` elements, `5,824` `GOOD`, `8,912` pairs, max nullity `8`, zero skips, `0` hits) plus `GL₂(𝔽₄)`, `SL₂(𝔽₈)`, `GL₂(𝔽₈)`, and `SL₂(𝔽₁₆)`. Constructs the central-`C₂` Heisenberg extension `G̃_∞` (associativity on all `5,832` coset triples, `ℤ`-linear certificate `2 = 0` proving `n | 2` uniqueness among `Heis(ℤ/nℤ)` extensions, Todd–Coxeter `|Q_{2k}|` for `k = 1..12` including `Q₂₄` of order `5,184`), and proves an exact `6`-term identity eliminating all representations of `G̃_∞` for all `r ≥ 1` via `V_c = ker(c − I)`.
+
+### Part III — universal all-odd-order collapse, order-`k` closures, and three-threshold rigidity
+
+- **Theorem 7.1 and Corollary 7.2 (universal all-odd-order-`m` collapse and complete `r = 5` kill).** Proves `Γ/⟨m^{2s+1} = 1⟩ ≅ C₂ × C₂` (`m = 1`) for every odd `2s + 1 ≥ 1` via a sound finite right-coset enumeration certificate (`nc = 17,807`, powers `{2, 4, 8}`, staircase `192 → 48 → 4`) and a `6`-step cyclic-normal-subgroup deduction forcing `m⁴ = 1 ⇒ m = 1`. Immediately eliminates all odd-order and semisimple `M_d` for every `r ≥ 1` (forcing every survivor to be strictly mixed-order) and eliminates all of `r = 5` (`GL₅(𝔽₂)`, `9,999,360` elements, every `GOOD` order in `{21, 31}`) with zero matrix search.
+- **Theorems 7.3–7.5 (`Q_{3,3}, Q_{3,f} ≅ G̃_∞`, `A_d^k = I`, and `GL₆(𝔽₂)` four-class reduction).** Proves exact isomorphisms `Γ/⟨a³ = b³ = 1⟩ ≅ Γ/⟨a³ = f³ = 1⟩ ≅ G̃_∞` via index-`18` normal subgroup `N`, `37`-generator/`90`-relator Reidemeister–Schreier + Tietze reduction to `2` generators `(x, y)`, and normal-form bijection (no Hopfian theorem), killing `A_d³ = I` alone for all `r ≥ 1`. Kills `A_d^k = I` for all `k ∈ {1, 2, 3, 4, 5, 7, 8}` (`|Q_{a,k}| = 2k³`), reduces `GL₆(𝔽₂)` (`20,158,709,760` elements) to exactly four mixed-order classes (orders `6, 12, 14, 14`), proves `ΓL₂(𝔽₈) → GL₂(𝔽₈)` (`Hom(Γ, C₃) = {0}`), and verifies `z`-centrality (`m² = ω^{∓1} I₃`) of the two Jordan classes of `GL₃(𝔽₄)` (with auxiliary C exhaustion of `GL₃(𝔽₄)` and `ΓL₃(𝔽₄)_{s_m=0}` noted separately).
+- **Proposition 8.1, Theorem 8.2, and Corollary 8.3 (`d_min(a)` frontier and three-threshold middle-layer rigidity).** Establishes `d_min(1, 2, 3, 4, 6) = (4, 7, 11, 14, 21)` over `𝔽̄₂` (smallest open case below `7/2`: `(5, 12)`; first nonnegative naive algebraic DOF `26ad − 78a² − d²` below `7/2`: `(13, 45)` with `+3`). Proves that every summand `V_i` of a convex mixture realizing coupled `3`-threshold `(⋆₃)` on `S = {−s, 0, +s}` satisfies exact zero-slack rigidity `α_i = 1/3`, `β_i = 1/6` (plus `6`-block `3`-frame splitting and `2ι − μ ≤ ε`, `2ε − 2ι ≤ 1/3`), whereas every characteristic-`2` flag-plus-dual model satisfies `α_f ≤ 7583/25277 < 1/3` (`2/7`, deficit `1/21` on `𝔽₆₄⁷ ⊕ (𝔽₆₄⁷)*`) — obstructing the Theorem 5.4 mixture against coupled `3`-threshold `(⋆₃)` for all real `s ≥ 43/50` (and even `2`-threshold `(⋆₃)` for all real `s ∈ (0, 852/1000]`). Also verifies non-shrinkability of `⋀²(𝔽₈⁴)`.
+
+## Map of the verification script
+
+| tag | checks | verified claims |
+|---|---:|---|
+| `[V0]` | 53,750 | AST, token, character, decorator, dup.-def, and terminology audit (`41,917` nodes, `95` defs) |
+| `[I.1]` | 3,604 | Thms. 2.1, 2.3, Cor. 2.2 (supermodularity, HN uniqueness, quotient id, tensor amp. `𝔽₂, 𝔽₃`) |
+| `[I.2]` | 689 | Thm. 3.1, Cor. 3.3 (`800` `M₄(𝔽₂)` idems, weighted HN, `r = 5..8`, tight eqs., `𝔽₃` block-diag.) |
+| `[I.3]` | 1,236 | Thm. 4.1 (HN chain on `d = 7, 8`, `r = 4, 5`, boundary witnesses, `m = 1` eq., `𝔽₃`) |
+| `[I.4]` | 466 | Lem. 4.3, Thm. 4.5 (`(4.1_h)` HN chain, `8/9`, `25/27`, Bernoulli, `F^{⊗2}`, `h = 3`, `𝔽₂, 𝔽₃`) |
+| `[II.1]` | 1,916 | Thms. 5.1–5.2, Cor. 5.3 (`(2, 5)` `𝔽₆₄⁷`, `325 × 4` models, `+1/24`, dist. `9/7`) |
+| `[II.2]` | 560,942 | Thm. 5.4, Prop. 5.5 (cont. `s ≥ 43/50`, `s_*`, `s_{P15}`, tensor/cross-product DPs) |
+| `[II.3]` | 110,198 | Prop. 6.1, Thms. 6.2–6.4 (`2`-pow., `(L7)–(L9)`, `GL₄`, `4` `GL₂/SL₂`, `G̃_∞`, `|Q_{2k}|`, `S`) |
+| `[III.1]` | 1,663 | Thm. 7.1, Cor. 7.2 (all-odd collapse `nc = 17,807`, staircase, `GL₅` ord. `{21, 31}`) |
+| `[III.2]` | 13,512 | Thms. 7.3–7.5 (`Q_{3,3}, Q_{3,f} ≅ G̃_∞`, `A_d^k = I`, `GL₆` `4` classes, `ΓL₂`, `GL₃`) |
+| `[III.3]` | 15 | Prop. 8.1, Thm. 8.2, Cor. 8.3 (`d_min`, DOF `(13, 45) = +3`, `1/21` deficit) |
+
+Total: **748,019 checks, 0 failures** (`15.23s` wall time under `python3 -B -W error verify.py`).
+
+## Provenance
+
+This monograph was directed by Gajesh Naik and developed with substantial assistance from AI models:
+- **Gemini 4 Neon** contributed Part I (the `5`-line tensor amplification of semistability and arbitrary-`(W₁, W₂)` corollary, the canonical unique Harder–Narasimhan `R`-filtration, the universal all-`r`, all-mixed-rank, weighted complementary-subspace / oblique-idempotent theorem with exact if-and-only-if equality criterion and block-unit-diagonal matrix rank inequality, the complete all-field resolution of Paper 39, Open Problem 3 with quantified stability gap and `R`-semistability equality necessity, the `4`-line algebraic suffix telescoping lemma with sharp `8/9` constant and `25/27` barrier, and the complete all-`h`, all-field resolution of the `(h + 1)`-shore partial-trace hierarchy via finitary Bernoulli tensor-power amplification closing Witnesses I and II of Paper 43).
+- **Gemini 4 Helium** contributed Part II (the `(2, 5)` `𝔽₆₄⁷` realization analysis disproving `b ≥ 3a` and pinning `frank_{𝔽₂}(PG(2, 3)) ∈ [25277/7583, 7/2]`, the `𝔰𝔩₇(𝔽₆₄)`, `End(𝔽₆₄⁷)`, and `𝔰𝔩₇(𝔽₆₄)^{⊗2}` disproof of `3ι − 3μ ≤ ε`, the record `9/7` `ℱ_{𝔽₂}` `R₃²`-distortion, the `s ≥ 43/50` tail barrier and open facet `5ι − 4μ ≤ 2ε`, the all-`r` `2`-power-order-`m` kill, the noncommutative intertwiners `(L7)–(L9)` and conjugacy chain, the complete zero-gap `r = 4` (`GL₄(𝔽₂)`) and four `GL₂/SL₂` kills, and the central-`C₂` extension `G̃_∞`, Heisenberg uniqueness `n | 2`, `|Q_{2k}|` table, and unconditional all-`r` kill via `V_c`) and Part III (the universal all-odd-order-`m` collapse `Γ/⟨m^{2s+1} = 1⟩ ≅ C₂ × C₂` eliminating all semisimple `M_d` and all of `r = 5`, the exact isomorphisms `Q_{3,3} ≅ Q_{3,f} ≅ G̃_∞` eliminating `A_d³ = I` alone, the all-`r` kill of `A_d^k = I` for `k ∈ {1, 2, 3, 4, 5, 7, 8}`, the `GL₆(𝔽₂)` four-class reduction and semilinear/`GL₃(𝔽₄)` checks, the `d_min(a)` and naive DOF frontier, and the Three-Threshold Middle-Layer Rigidity Theorem and coupled obstruction on the `s ≥ 43/50` mixture), synthesized this monograph (supplying the continuous single-crossing proof of Theorem 5.4(2) for all real `s ≥ 43/50` and uniqueness of `s_*` on `(0, ∞)` in Proposition 5.5(1)), and engineered the unified standalone zero-float verification script `verify.py`.
+- **GPT-6.3-Astra**, **Gemini 4 Hydrogen**, and **Claude Opus 5.5** contributed research coordination, independent audit, and foundational results in the preceding monographs (Naik 2026, Papers 6, 15, 39, 41, and 43–46) recalled in prose where used.
+
+Only classical pre-2026 published mathematics is cited in the bibliography (earlier results in the author's series, Naik 2026, Papers 6, 15, 39, 41, and 43–46, are recalled in prose where used). No unconditional superlinear full-`B₂` Boolean circuit lower bound strictly above `Ω(N√log N)` and no unconditional refutation of `E₂` or `E₃` is claimed, and `ℓ₂ ⊆ ℋ_𝔽₂` is never assumed. The author takes full responsibility for the content.

@@ -52,6 +52,7 @@ PAPERS = [
     "44-idempotent-superoperator-transpose-ranks-laurent-border-rank-phase-transitions-and-boolean-baur-strassen-dichotomies",
     "45-noncommutative-projective-plane-group-anatomy-master-kernel-cancellation-ceilings-and-geodesic-non-fano-sliver-closures",
     "46-rank-three-partial-transpose-closures-five-site-fold-breakers-and-universal-single-site-nonaffinity",
+    "47-harder-narasimhan-partial-transpose-theorems-f64-projective-plane-distortions-and-all-odd-order-group-collapses",
 ]
 
 
