@@ -72,6 +72,7 @@ PAPERS = [
     "64-all-finite-level-topological-flag-closures-exact-square-transpose-separations-and-triangular-fixed-space-bounds",
     "65-three-block-sliver-barriers-boolean-cycle-quadratic-reductions-and-staircase-transpose-multiplicities",
     "66-four-level-morita-rigidity-three-dimensional-cube-spillage-and-zorn-octonion-transpose-splittings",
+    "67-all-graph-quadratic-complexity-closures-symplectic-fourteen-profile-kills-and-nonantipodal-garland-gaps",
 ]
 
 
