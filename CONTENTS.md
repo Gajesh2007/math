@@ -1,11 +1,11 @@
 # Mathematics & Circuit Complexity Manuscript Collection
 
 **Author:** Gajesh Naik  
-**26 manuscripts covering 7 result families** · **`> 13.68 million` exact zero-float verification checks**
+**27 manuscripts covering 7 result families** · **`> 14.26 million` exact zero-float verification checks**
 
 - [**Read the compiled Research Catalog (`overview.pdf`)**](overview.pdf) ([LaTeX source](overview.tex))
 - [**Read the chronological Release History & Impact Guide (`history.md`)**](history.md)
-- [**Run all 26 exact zero-float verification suites (`verify_all.py`)**](verify_all.py)
+- [**Run all 27 exact zero-float verification suites (`verify_all.py`)**](verify_all.py)
 
 ---
 
@@ -17,7 +17,7 @@
 4. [**Family 04 — Signed Graph Covers, 2-Torsion Rigidity, and Group-Ring Rank Non-Uniqueness**](#family-04) (`Papers 11, 14`)
 5. [**Family 05 — Characteristic-2 Projective Fittings, Sylvester Ranks, and Abelian Functor Dimensions**](#family-05) (`Papers 06, 09, 10, 15, 16`)
 6. [**Family 06 — Kernel-Star Fano Designs, Multi-Center Projectors, and Characteristic-2 Flags on $M_3(\mathbb{F}_3)$**](#family-06) (`Papers 07, 22, 23`)
-7. [**Family 07 — Nonlinear Parity Wire Networks, Jordan–Wigner $\mathrm{CAT}(0)$ Collapse, and Circuit Dichotomies**](#family-07) (`Papers 18, 19, 24, 25, 26`)
+7. [**Family 07 — Nonlinear Parity Wire Networks, Jordan–Wigner $\mathrm{CAT}(0)$ Collapse, and Circuit Dichotomies**](#family-07) (`Papers 18, 19, 24, 25, 26, 27`)
 
 ---
 
@@ -144,3 +144,5 @@ Each result family summarizes what is proved, **why it is useful and what it cha
   Proves single-star $\mathcal{N}_2$ ceilings ($c_b \ge 3, c_f \ge 10$, cone optimum $11$) and Hesse $\mathbb{F}_{16}^3$ realizations, multi-center $M_3(\mathbb{F}_3)$ bounds ($\Lambda_1^{\mathrm{add}} \le 48/17$, range-2 $356/119$, all-range $\frac{63}{3856m^2+29}M_1$), 26-projection $\mathrm{CAT}(0)$ vs. Hilbert optima and char-2 weighted-flag exclusions, the `{0} \cup [1/2, 1]` entropy-comparison dichotomy, arc-width equivalence, and constructive bridges to superlinear Boolean circuit bounds.
 - **[26. Symplectic Spin Realizations, Three-Neighbor Obstructions, Minimal Non-$\ell_1$ Facets, and Masked Routing Circuits](26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits/paper.pdf)** · [`paper.tex`](26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits/paper.tex) · [`verify.py`](26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits/verify.py) (`3,064,743` checks)  
   Breaks single-star $c_b = 3$ on $\mathrm{PG}(2,3)$ via `N23` ($c_b = 56/19$, proving four records on $M_3(\mathbb{F}_3)$ including $\Lambda_1^{\mathrm{add}} \le 149/56$ at $f=0$), constructs 40D $\mathbb{F}_4$ symplectic & $2^{21}$-dim Clifford spin realizations on $H_{81}$ ($M_3/M_1 = 8/3$ at $b=0$) blocked by a single non-Fano matrix, establishes Ratio-2 projective collapse vs. middle-levels escape, reduces odd-prime $\sqrt{\operatorname{rank}_{\mathbb{F}_p}}$ violations to single-network ($K=1$) $M_s(\mathbb{F}_p)$ contractions, proves the universal 3-neighbor 1-term tensor obstruction, $G_{64}$ non-negative-type parity & sharp 3-label ball bounds, minimal non-$\ell_1$ facet dichotomy of $P_{26}$, and linear/nonlinear $r$-bit mask-quotiented unpaired-sparsity bounds paired with extended-BCH, Bruhat–BCH, $(9+o(1))N$ randomized fingerprinting, and Gray-code 3-WI GMW-masked sorting circuits.
+- **[27. Six-Site $\mathrm{CAT}(0)$ Subspace Cones, Root-Entropy Plücker Laws, Non-Fano Symplectic Bounds, and Octagon Chord Obstructions](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/paper.pdf)** · [`paper.tex`](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/paper.tex) · [`verify.py`](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/verify.py) (`576,026` checks)  
+  Proves $\mathcal{H}_{\mathbb{F}_2} \subsetneq \mathrm{Adm}_{\mathrm{aff}}(5)$ (`150 < 152` at $m=19$, `258 < 264` at $m=33$), classifies the complete 6-site $\mathrm{CAT}(0)$ = subspace cone (`1,016` rays, `150` facets), proves $\mathcal{H}_{\mathbb{F}_2} \subsetneq \mathcal{H}_{\mathbb{F}_2}^{\mathrm{env}}$ (`36 > 35` on 4-cycle $\ell_1$) and 8-site $\mathrm{Star}_4\times_2\mathrm{Star}_4$ book obstructions, establishes the universal Plücker-8 law on all root-pseudometrics $d=\sqrt{h}$, the symmetric vs. asymmetric `SHANNON_6 + INGLETON + ZY98` $\mathrm{CAT}(0)$ midpoint dichotomy (`8 < 9`), and 12-coset harmonic-box separations, constructs $\mathrm{GL}_3(\mathbb{F}_3)^2$-equivariant Clifford spin models (`M1`, `M1_sym`) paired with the generalized non-Fano symplectic theorem on full $M_3(\mathbb{F}_3)$, proves the dimension-free middle-levels selector $\rho_k > 1/514$, $G_{64}$ leg-ownership chord bounds ($\ge 5$ profiles), $O(N)$ 8-lane global sliding permutation masks, shared-node min-entropy tree splicing, and the exact 9-gate minimum for `PermEq_2`.

@@ -2,19 +2,19 @@
 
 This page tracks new manuscripts, result-family expansions, adversarial verification milestones, and proof repairs in [`Gajesh2007/math`](https://github.com/Gajesh2007/math).
 
-For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 13.68 million` exact checks** across `26/26` manuscripts).
+For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 14.26 million` exact checks** across `27/27` manuscripts).
 
 ---
 
 ## December 19, 2026
 
-**New Results Added (14 Manuscripts across 6 Result Families)**
+**New Results Added (15 Manuscripts across 6 Result Families)**
 
-We have added fourteen new self-contained manuscripts ([`13`](13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas/) through [`26`](26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits/)), expanding the catalog to **26 manuscripts across 7 result families** and pushing automated exact-arithmetic verification past **13.68 million zero-float checks**.
+We have added fifteen new self-contained manuscripts ([`13`](13-smooth-fourier-potentials-and-quadratic-affine-leaf-formulas/) through [`27`](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/)), expanding the catalog to **27 manuscripts across 7 result families** and pushing automated exact-arithmetic verification past **14.26 million zero-float checks**.
 
 ### *Nonlinear parity wire networks, metric cones, Jordan–Wigner $\mathrm{CAT}(0)$ collapse, and circuit dichotomies* ([Family 07](CONTENTS.md#family-07))
 
-Five new manuscripts develop an exact algebraic and geometric theory of binary tensor-network coding, metric admissibility cones, and Boolean circuit sparsity—answering *when* nonlinear parity cancellation beats linear network coding, *why* characteristic $2$ is uniquely required for such gains, and *how* finite geometric or algebraic threshold crossings compile into superlinear unrestricted Boolean circuit lower bounds.
+Six new manuscripts develop an exact algebraic and geometric theory of binary tensor-network coding, metric admissibility cones, and Boolean circuit sparsity—answering *when* nonlinear parity cancellation beats linear network coding, *why* characteristic $2$ is uniquely required for such gains, and *how* finite geometric or algebraic threshold crossings compile into superlinear unrestricted Boolean circuit lower bounds.
 
 - **Why this is useful and what it changes:**
   1. **Nonlinear coding strictly beats linear coding on symmetric demands:** Classical multicommodity flow and affine network coding treat parity cancellation over $\mathbb{F}_2$ as either linear subspace routing or cut capacity. Paper 18 exhibits explicit single-term (`478 < 480` bits) and two-term (`473 < 480` bits) nonlinear parity-cancelling $\mathbb{F}_2$ wire networks on $K_{4,4}$—and Paper 21/25 extend this to 26 ternary projections (`2086` bits vs. `2940` cut optimum; `3586 + 2668\sqrt{2} < \mathrm{SP}(D')`)—proving that nonlinear Boolean interference strictly outperforms all affine network codes even on simple bipartite demands.
@@ -26,6 +26,7 @@ Five new manuscripts develop an exact algebraic and geometric theory of binary t
 - [Jordan–Wigner $\mathrm{CAT}(0)$ Collapse, Boolean-Semiring Metric Cones, Coupled Tight-Cut Monogamy on 26 Ternary Projections, and Unpaired-Sparsity Circuit Bounds](24-jordan-wigner-cat0-collapse-coupled-monogamy-and-unpaired-circuit-sparsity/paper.pdf) ([`verify.py`](24-jordan-wigner-cat0-collapse-coupled-monogamy-and-unpaired-circuit-sparsity/verify.py) — `1,960,638` checks)
 - [Kernel-Star Ceilings, Multi-Center Bounds on $M_3(\mathbb{F}_3)$, the Entropy-Comparison Dichotomy, and Ternary-Projection Bridges](25-multistar-maschke-ceilings-entropy-comparison-dichotomy-and-projection-bridges/paper.pdf) ([`verify.py`](25-multistar-maschke-ceilings-entropy-comparison-dichotomy-and-projection-bridges/verify.py) — `23,048` checks)
 - [Symplectic Spin Realizations, Three-Neighbor Obstructions, Minimal Non-$\ell_1$ Facets, and Masked Routing Circuits](26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits/paper.pdf) ([`verify.py`](26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits/verify.py) — `3,064,743` checks)
+- [Six-Site $\mathrm{CAT}(0)$ Subspace Cones, Root-Entropy Plücker Laws, Non-Fano Symplectic Bounds, and Octagon Chord Obstructions](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/paper.pdf) ([`verify.py`](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/verify.py) — `576,026` checks)
 
 ### *Kernel-star Fano designs, multi-center projectors, and all-depth affine bounds on ternary projections* ([Family 06](CONTENTS.md#family-06))
 

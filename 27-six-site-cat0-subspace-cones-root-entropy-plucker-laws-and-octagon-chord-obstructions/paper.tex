@@ -1,0 +1,2070 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Six-Site CAT(0) Subspace Cones, Root-Entropy Plucker Laws, Non-Fano Symplectic Bounds, and Octagon Chord Obstructions},
+  pdfauthor={Gajesh Naik}
+}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\MET}{\mathrm{MET}}
+\newcommand{\CUT}{\mathrm{CUT}}
+\newcommand{\NEG}{\mathrm{NEG}}
+\newcommand{\Adm}{\mathrm{Adm}}
+\newcommand{\MST}{\mathrm{MST}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\maj}{\mathrm{maj}}
+\newcommand{\PermEq}{\mathrm{PermEq}}
+\newcommand{\vt}[1]{\textup{[V:\,#1]}}
+\newcommand{\qbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\newcommand{\sm}[1]{\bigl(\begin{smallmatrix}#1\end{smallmatrix}\bigr)}
+
+\title{Six-Site $\mathrm{CAT}(0)$ Subspace Cones, Root-Entropy Pl\"ucker Laws,\\
+Non-Fano Symplectic Bounds, and Octagon Chord Obstructions}
+\author{Gajesh Naik}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This monograph develops four tightly linked investigations advancing the
+metric-geometric, characteristic-two rank, entropy-theoretic, and circuit-structural
+framework of Naik~(2026), Papers~15--26. No unconditional superlinear full-$B_2$
+Boolean circuit lower bound is claimed anywhere in this work.\par
+
+\textbf{Part~I} resolves the affine versus nonlinear binary wire hierarchy on five, six,
+and eight sites. At five sites, we show $\Adm_{\mathrm{aff}}(5)=\MET_5$ ($25$ extreme
+rays realized over $\F_4^2\otimes_{\F_4}\F_4^2$), exhibit strict affine gaps
+$200>63\sqrt{10}$ and $9180>9168$, and construct explicit single-term nonlinear binary
+contractions on $K_{2,3}$ achieving $150<152$ ($m=19$) and $258<264$ ($m=33$, width $43$
+per spoke), proving $\cH_{\F_2}\subsetneq\Adm_{\mathrm{aff}}(5)$ (with asymptotic
+uniform spoke width $((9+\sqrt{29})/12+o(1))m$). We also prove the two-branch
+neighboring-subspace tip-rank floor $R\ge a^2+\lfloor(a-1)/2\rfloor$ ($67$ at $m=4$,
+$16{,}779{,}263$ at $m=13$, sharpened to $16{,}788{,}217$ by neighborhood counting) and a
+singular-tip defect bound via the sharp rank-one span floor $n^2-\binom{d+1}{2}$. At six
+sites, every $\mathrm{CAT}(0)$ and real-weight subspace flag metric belongs to the
+equal-dimension subspace distance cone over $\F_2$ and over every field ($1{,}016$ extreme
+rays in $10$ orbits, $150$ facets in $2$ orbits: $60$ triangles and $90$ permutations of
+$(\mathrm{H})$). We determine the exact $K_{3,3}-e$ distortions: $\frac98$ for
+equal-singleton polymatroids, $\frac54$ for subspace distances over any field, and
+$\sqrt{(51-12\sqrt{6})/9}$ for $\mathrm{CAT}(0)$ and flag metrics; rule out unit-width
+triangular matrix flows for $(\mathrm{H})$ over every field; prove
+$\Adm_{\mathrm{aff}}(6)=\Adm_{\mathrm{lin}}(6)=\MET_6$ ($296$ primitive rays); and
+establish the nonlinear $1$-term separation $171>170$ together with the sharp width gap
+$m<w(m)\le m+O(\sqrt{m})$ versus $w_{\mathrm{aff}}(m)=\frac54 m+O(1)$. At eight sites,
+we prove equivalence of $H(d_*)$, $H(T_8)$, and $H$ on all finite lists in
+$\mathrm{Star}_4\times_2\mathrm{Star}_4$; prove sharp centered book obstructions
+$C\ge 3R+3B$ ($1116<1179$) and $5C\ge 12R+13B$ ($4380<4476$) and an uncentered
+Cauchy-density bound separating the bare eight-site table; analyze the six-site folded
+marginal tensor gain $M\in[0,48]$; reduce $K_{n,n}\to K_n\sqcup K_n$ ($n=14,32$) to
+eight-site $a(K_4\sqcup K_4)\leftarrow bK_{4,4}$ with $8b^2<9a^2$; prove the sharp
+local-cut replacement-tree bound $(\log_2 K)/m\ge n/(2n-3)$; and exhibit a $9$-bit
+$2$-term Pl\"ucker construction on the $4$-cycle $\ell_1$ square ($36>32+3$, rescaled
+$18>17$) proving $\cH_{\F_2}\subsetneq\cH_{\F_2}^{\mathrm{env}}$.
+
+\textbf{Part~II} studies root-pseudometrics and non-CI harmonic-mean boxes. We prove the
+universal \emph{Pl\"ucker-8 Theorem}: for every pseudometric $h$ on any number of sites,
+$d=\sqrt{h}$ satisfies the $8$-term $2$-wire Pl\"ucker inequality for all $t,u\ge 0$ and
+$-S\le\delta\le S$, explaining why $2$-wire Pl\"ucker tests cannot fire directly on
+$[L,U]$ from $L=\sqrt{h}$ alone (alongside $v\le 5$, $\ell_1$/Markov-tree Schoenberg,
+$6$-site gadget $\frac{31}{24}<\frac{31}{16}<2$, and $36$-site CI defect bounds). On
+$K_{3,3}-e$, exact rational Farkas certificates on all $20$ symmetric $\mathrm{SHANNON}_6$
+orbits force $2\sqrt{u_z}+\sqrt{u_m}\ge\sqrt{w_z}$, whereas an explicit asymmetric entropy
+vector ($u_z=\frac16,u_w=\frac13,u_m=0,w_z=1$) passes all $101$ Shannon, $2{,}880$
+Ingleton, $1{,}260$ Zhang--Yeung~1998, and $210$ cut-cone dual rays while violating the
+$\mathrm{CAT}(0)$ midpoint bound ($8<9$, erased inside $[L,U]$ at edge residual
+$z_e=\frac{1}{1000}$); an exact $8$-edge-CI monotonicity theorem ($I(w;z)\ge I(a;b)$)
+rules out $8$-edge-CI realizability. We then construct $12$ (and $20$) equal-entropy
+cosets of one symmetric group separating the entire harmonic box $[h,2he/(h+e)]$ from the
+closed sum of squared CI, squared Hilbert (at relative tolerance $2^{-20}$), and
+arbitrary-field $\le 2$-score flag tables (at $2^{-44}$), while $3$-score $\F_2$ flags
+attain $h$ exactly via an invertible $45$-vector ternary certificate; we also prove a
+$>88$-bit simultaneous deterministic recoding loss on the underlying nine-coset law.
+
+\textbf{Part~III} turns to full $M_3(\F_3)$, ternary middle levels, and octagon/chord
+obstructions on $G_{64}$. We prove the sharp ternary-line lemma $c_i\le x/2$ and a
+generalized non-Fano symplectic theorem $9a_1+4r_2\le 4k+20r_1+5(k-r_3)$ on $15$ symmetric
+matrices of $M_3(\F_3)$, capping odd-$k$ majority at $262{,}144/104{,}171$ (and Gaussian
+limit $\pi/\arccos(4/13)<\pi/\arccos(1/3)$) when $r_1=a_3=0,r_3=k$. In contrast,
+explicit $\GL_3(\F_3)^2$-equivariant characteristic-two Clifford spin models on all
+$19{,}683$ matrices of $M_3(\F_3)$ and $729$ symmetric matrices $\mathrm{Sym}_3(\F_3)$
+realize $b=0$ with $M_3/M_1=\frac{13}{5}$ (count score), $\frac{13}{6}$ ($r_1=0$), and
+$131{,}072/55{,}589$ (range-$1$ $\maj_{13}$), while a $20$-matrix projection argument
+gives $M_3/M_1\le\frac{205}{69}<3$ unconditionally and exact hyperplane checks show
+$d^2=2\rk$ fails Hilbert negative type on $M_2(\F_3)$, $H_{81}$, and $M_3(\F_3)$. On the
+ternary middle levels ($d=2k+1$, $k\ge 3$), a dimension-free projected selector proves
+that ternary $\sqrt{\rk}$ homogeneous admissibility implies $\rho_k>\frac{1}{514}$ for
+all $k\ge 3$; we sharpen the asymptotic sandwich to
+$g(\frac{12}{5})\le\liminf\rho_k\le\limsup\rho_k\le g(\frac{37}{20})$, compare with the
+$\mathrm{CAT}(0)$ plus zero-supply asymptotic
+$Z_k=\lambda(1-\frac{12}{5\sqrt{d}})+O(\sqrt{\log d}/d)$, and exhibit a five-dimensional
+$\cL_2\cup\cL_3(\F_3^5)$ escape ($2\sqrt{5}>3+\sqrt{2}$). On $G_{64}$, we disprove
+full-table rigidity at the sharp octagon radius via a $9$-dimensional binary flag simplex,
+a $672$-parameter $\mathrm{CAT}(0)$ cone, and a $24$-center spherical deformation, while
+proving $O(\sqrt{\delta})$ stability, two stricter mixed walks ($300{:}1$ and
+$600{:}1{:}1$), and the uniform gap $R^2\le(\lambda-2^{-4500})E/3$ on $\ell_2$ products
+of real trees. Leg-ownership nested-cut packings prove $B_3\ge 368m-12$ ($367{,}988$ at
+$m=1000$), $B_4>360m-36$, and $32\log_2\sum_j n_j 2^{B_j/32}\ge\frac{1774}{5}m$, forcing
+at least five distinct supply profiles. A four-group partial-transpose rank inequality
+$\rk A\le k\,\rk A^\Gamma$ yields a local nonaffine criterion $3(d-t)\ge g$ forcing
+nonaffine supports at every site for strict width-$17$, width-$3$, and $32$-site unit
+profiles. Finally, we analyze a sparse rank-$1$ ternary walk ($k=25,m=1438$) and a
+Mersenne-prime ($p=2^{127}-1,d=4225$) moment-column walk with sharp matrix-pencil bound
+$2113E$ and degree-$95{,}382{,}505$ resampling.
+
+\textbf{Part~IV} addresses full-$B_2$ permutation-equality circuits under masking,
+disclosure, and graph-cover lifts. We prove a multi-scale conditional disclosure
+certificate lower bound accommodating adaptive pins, construct an $O(N)$-gate eight-lane
+global sliding quadratic mask $G_\pi=P_\pi FP_\pi^{-1}$ crossing arbitrary word
+permutations (with interface certificate mass $\Theta(n^2/(h+1))$), and establish a
+bounded-raw-support hybrid gate bound $\sum_g P_g\ge D(n-\frac{r}{\delta_r}h)$. We show
+that a sparse involution shifts balanced terminal min-cuts by $+2Dd$ while the
+word-hiding edge-entropy functional $B(G,T)\ge L((1-3/d)n-h(T))$ survives gatewise
+compilers (and $4$-word hiding absorbs a permutation-commuting mask that defeats $1$-word
+hiding). For trivalent binary cacti we prove the sharp packing bound $H(X)\le p(G)$,
+along with outerplanar fractional routing and a $1/d$-integral versus half-integral
+permutation obstruction. Three-execution simultaneous splicing and a self-contained binary
+corners bound give $H(T)\ge(\log_2\log_2\delta-21)/12$, complementing fixed-control
+near-minimum pair bounds, a shared-node min-entropy tree-splicing inequality
+$S\ge R(M-\E_\pi h_\pi-SR2^R/D)$, and a $3$-XOR bypass-peeling obstruction. Lastly, we
+characterize two-copy graph-cover lifts ($\frac{\ell}{\ell+1}F\le\nu\le F$) and exhaust
+all normalized exact minima for six-input total permutation equality, proving minimum
+size $9$ ($7$ for five inputs) with strictly $1$ or $2$ signed paths per minimum. All
+finite computations are reproduced by the standalone zero-float script \texttt{verify.py}.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+This monograph continues the program of Naik~(2026), Papers~15--26, investigating the
+exact boundaries between affine, subspace, $\mathrm{CAT}(0)$, entropic, and unrestricted
+nonlinear binary wire admissibility, together with mask-robust structural criteria for
+unrestricted fan-in-$2$ Boolean (full-$B_2$) circuits computing permutation equality.
+
+We recall the notation of Paper~26. Given a finite label set $V$, a nonnegative symmetric
+zero-diagonal table $d$ on $V$ is \emph{ordinarily admissible} if
+\[
+ d\cdot D \;\le\; \log\sum_{j=1}^K 2^{d\cdot S_j}
+\]
+for every exact binary tensor-wire identity $D\leftarrow\sum_{j=1}^K S_j$ with arbitrary
+local binary arrays (allowing cancellation between terms), and \emph{homogeneously
+admissible} ($d\in\cH_{\F_2}$) if for every exact network and every spanning tree $T$ of
+the active sites,
+\begin{equation}\label{eq:hom-adm-27}
+ d\cdot D \;\le\; \max_{1\le j\le K} d\cdot S_j + (d\cdot T)\log K.
+\end{equation}
+We write $\cH_{\F_2}^{\mathrm{env}}\supseteq\cH_{\F_2}$ for the strictly larger
+common-envelope cone imposing \eqref{eq:hom-adm-27} whenever all branches share a
+coordinatewise envelope $S_1,\dots,S_K\le S$ (in particular, all single-term $K=1$
+networks). Here $d\cdot S=\sum_{\{u,v\}}d_{uv}S_{uv}$, and $\log$ denotes $\log_2$ unless
+stated otherwise. We denote by $\MET_v$, $\CUT_v$, $\NEG_v$, and $\cK_{\mathrm{sub}}(\F)$
+the metric cone, cut cone, negative-type cone~\cite{DL}, and cone of equal-dimension subspace
+distances $\delta_{ij}=h-\dim(U_i\cap U_j)$ over a field $\F$.
+
+No unconditional superlinear full-$B_2$ circuit lower bound is claimed anywhere in this
+monograph. Every finite algebraic check, cone enumeration, rational Farkas or dual
+certificate, finite-field construction, exact radical enclosure, and circuit exhaustion is
+reproduced without floating-point arithmetic by the standalone script \texttt{verify.py}
+(Appendix~\ref{sec:verify}); tags such as \vt{I.2--I.3} link claims to its sections.
+Table~\ref{tab:overview27} summarizes the main results.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Headline statement & Status\\
+\midrule
+Thms.~\ref{thm:5site-sep}--\ref{thm:tip-rank} & $\cH_{\F_2}\subsetneq\Adm_{\mathrm{aff}}(5)=\MET_5$ ($150<152$, $258<264$); tip rank $\ge 16{,}788{,}217$ & uncond.\\
+Thms.~\ref{thm:6site-cone}--\ref{thm:6site-aff} & $6$-site $\mathrm{CAT}(0)\subseteq\cK_{\mathrm{sub}}(\F)$ ($1{,}016$ rays, $150$ facets); $K_{3,3}-e$: $\frac98,\frac54,\sqrt{\frac{51-12\sqrt{6}}{9}}$ & uncond.\\
+Thm.~\ref{thm:6site-aff}, \ref{thm:6site-tri} & $\Adm_{\mathrm{aff}}(6)=\Adm_{\mathrm{lin}}(6)=\MET_6$; $171>170$; $m<w(m)\le m+O(\sqrt{m})$ vs.\ $\frac54 m$ & uncond.\\
+Thms.~\ref{thm:8site-book}--\ref{thm:knn-plucker} & $\mathrm{Star}_4\times_2\mathrm{Star}_4$; book obs.; $M\in[0,48]$; $n/(2n-3)$; $\cH_{\F_2}\subsetneq\cH_{\F_2}^{\mathrm{env}}$ & uncond.\\
+\midrule
+Thms.~\ref{thm:plucker8}--\ref{thm:nogo-sqrt} & Universal Pl\"ucker-8 on all $\sqrt{h}$; $v\le 5$, $\ell_1$, $\frac{31}{24}<\frac{31}{16}$; $36$-site defect & uncond.\\
+Thms.~\ref{thm:shannon6-sym}--\ref{thm:8edge-ci} & Symmetric $\mathrm{SHANNON}_6$ vs.\ asym.\ $u_z=\frac16$ ($8<9$); $8$-edge-CI $I(w;z)\ge I(a;b)$ & uncond.\\
+Thms.~\ref{thm:12coset}--\ref{thm:recoding-loss} & $12$-coset box vs.\ $\mathrm{CI}+\ell_2^2+(\le 2\text{-score})$; $3$-score hit; $>88$-bit loss & uncond.\\
+\midrule
+Thms.~\ref{thm:nonfano-gen}--\ref{thm:m3f3-spin}, Prop.~\ref{prop:l2-fail} & $9a_1+4r_2\le 4k+20r_1+5(k-r_3)$; \texttt{M1} $\frac{13}{5}$, \texttt{M1\_sym} $\frac{131072}{55589}$; $\frac{205}{69}$; $L_2$ fails & uncond.\\
+Thms.~\ref{thm:mid-514}--\ref{thm:f35-escape} & $\rho_k>\frac{1}{514}$ (cond.); $g(\frac{12}{5})\le\liminf\rho_k\le\limsup\rho_k\le g(\frac{37}{20})$; $\F_3^5$ escape & uncond.\\
+Thms.~\ref{thm:g64-nonrigid}--\ref{thm:walks} & $9$D flag simplex; $2^{-4500}$ trees; $B_3\ge 368m-12$, $B_4>360m-36$; $g\ge 5$; $M_{127}$ walk & uncond.\\
+\midrule
+Thms.~\ref{thm:disclosure}--\ref{thm:bounded-supp} & Multi-scale disclosure; $O(N)$ $8$-lane mask $G_\pi$; $\sum P_g\ge D(n-\frac{r}{\delta_r}h)$ & uncond.\\
+Thms.~\ref{thm:word-hide}--\ref{thm:9gate} & $B(G,T)$ survival; cacti $2^{p(G)}$; corners; $h_\pi$ splice; exact $9$-gate $\PermEq_2$ & uncond.\\
+\bottomrule
+\end{tabular}
+\caption{Overview of main theorems proved and verified in this monograph. All finite
+checks are executed in exact integer and rational arithmetic by \texttt{verify.py}.}
+\label{tab:overview27}
+\end{table}
+
+%======================================================================
+\part{Five-, Six-, and Eight-Site Cones and Separations}
+\label{part:I}
+
+%----------------------------------------------------------------------
+\section{Five-Site Nonlinear Separation and Neighboring-Subspace Rank Floors}\label{sec:5site}
+
+Let $A,B,C$ be the tips and $U,V$ the poles of $K_{2,3}$. Place $m$ independent binary
+equality bits on each of the four demanded pairs $AB,AC,BC,UV$, and restrict supplies to
+the six spokes $\{A,B,C\}\times\{U,V\}$. Let $\pi$ denote the spoke graph metric ($\pi=1$
+on spokes, $\pi=2$ on the four non-spokes), and let $\Adm_{\mathrm{aff}}(v)$ denote the
+cone of tables obeying $d\cdot D\le d\cdot S$ for every single-term ($K=1$) binary
+network whose local tensors are indicators of affine subspaces (as in Paper~24, Part~II).
+
+\begin{theorem}[Five-site affine versus nonlinear separation \vt{I.1}]\label{thm:5site-sep}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Exact affine cone.)} $\Adm_{\mathrm{aff}}(5)=\MET_5$. Its $25$ extreme rays
+consist of $15$ cuts and $10$ complete bipartite path metrics $\pi(X|Y)$ with
+$|X|=3,|Y|=2$. For any partition with $|X|,|Y|\le 5$, setting $E=\F_4^2$ and placing
+distinct lines $\ell_i\otimes E$ and $E\otimes\ell_j$ in $E\otimes_{\F_4}E$ yields an
+equal-dimension binary subspace distance $\delta=2\pi(X|Y)$.
+\item \emph{(Strict affine obstructions.)} Writing $T=\{A,B,C\}$, $P=\{U,V\}$, and
+$\delta_i$ for singleton cuts, the five-site table $d_5=(6,2,\sqrt{10})$ (on tip pairs,
+pole pair, and spokes) satisfies
+\[
+ d_5=(4-\sqrt{10})\,\pi(T|P)+(\sqrt{10}-1)\sum_{i\in T}\delta_i+(\sqrt{10}-3)\sum_{i\in P}\delta_i\in\MET_5\setminus\CUT_5,
+\]
+and the eight-site table $d_8$ with red radii $(55,55,55,36)$ ($X\sqcup\{z\}$), blue
+radii $(48,48,48,48)$ ($P$), and cross distances $(73,73,73,60)$ satisfies
+\[
+ d_8=27\,\pi(X\cup\{z\}|P)+3\,\pi(X|P\cup\{z\})+25\sum_{i\in X}\delta_i+9\delta_z+18\sum_{i\in P}\delta_i\in\Adm_{\mathrm{aff}}(8).
+\]
+Consequently the strict gaps $200>63\sqrt{10}$ (since $200^2-63^2\cdot 10=310>0$) and
+$9180>9168$ obstruct all single-term affine implementations.
+\item \emph{(Explicit nonlinear separation $\cH_{\F_2}\subsetneq\Adm_{\mathrm{aff}}(5)$.)}
+There exist exact single-term ($K=1$) nonlinear binary networks supplying $m$ bits on each
+of $AB,AC,BC,UV$ exclusively over the six spokes with:
+\begin{itemize}[leftmargin=1.5em]
+\item at $m=19$: widths $(28,28),(28,27),(20,19)$ (rows $A,B,C$; columns $U,V$),
+totalling $150<152=\pi\cdot D$;
+\item at $m=33$: uniform width $43$ on every spoke, totalling $258<264=\pi\cdot D$.
+\end{itemize}
+Hence $\pi\notin\cH_{\F_2}$, proving $\cH_{\F_2}\subsetneq\Adm_{\mathrm{aff}}(5)$.
+Moreover, for every $\epsilon>0$ and all sufficiently large $m$, one ordinary binary
+contraction achieves uniform spoke width at most $((9+\sqrt{29})/12+\epsilon)m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In any $1$-term affine network, all global solutions form an affine flat whose
+boundary fibers have equal cardinality $2^c$; exact parity forces $c=0$. Translating by a
+lift of the zero boundary splits the local solution spaces as $L=\bigoplus L_i$ with
+$\dim L=p+e$ ($p$ demanded bits, $e$ independent supply-matching equations). For any
+equal-dimension subspace placement $V_i\le F$ ($\dim V_i=h$, $\delta_{ij}=h-\dim(V_i\cap
+V_j)$), tensoring $L_i\otimes V_i$ yields kernel dimension at least $hp-\delta\cdot S$
+and at most $hp-\delta\cdot D$ (by coordinatewise boundary injectivity and intersection
+containment), so $\delta\cdot D\le\delta\cdot S$. Over $E=\F_4^2$, there are $5$
+projective lines; for distinct lines $\ell,\ell'$, $\dim_{\F_2}(\ell\otimes E)=4$,
+$\dim_{\F_2}((\ell\otimes E)\cap(\ell'\otimes E))=0$, and
+$\dim_{\F_2}((\ell\otimes E)\cap(E\otimes\ell'))=2$, giving $\delta=2\pi(X|Y)$.
+Compact clipping on the sum-$1$ slice of $\R_{\ge 0}^{10}$ by the $30$ triangle
+inequalities (recording tight constraint bitmasks and intersecting only edges whose
+midpoint mask contains no third vertex) yields precisely the $15$ cuts and $10$ path
+metrics \vt{I.1}. Conversely, routing along paths enforces all triangles in
+$\Adm_{\mathrm{aff}}(5)$.
+
+(b) Direct evaluation verifies both identities (all coefficients strictly positive);
+for $d_5$, on any cut choosing $a$ tips and $b$ poles, the spoke crossings minus
+non-spoke crossings equal $(a-b)(a-b-1)\ge 0$, whereas on $d_5$ this functional gives
+$6\sqrt{10}-20<0$, so $d_5\notin\CUT_5$. For $d_8$, demanding $4$ bits on all $28$ pairs
+gives $4(1179+1116)=9180$, while cross row widths $(8,8,8,9)$ give $9168$. Note that
+$d_5$ satisfies the squared quadrangle identity $36+4=4\cdot 10$ (unlike $\pi$, which
+gives $4+4>4$); our $m=33$ network has $43/33>\sqrt{10}/3$ (since $20^2\cdot 33^2<10\cdot
+6^2\cdot 43^2$), so $\pi$ is excluded without deciding $d_5$.
+
+(c) We use the $11$-bit majority split: for tips $i,j$ and poles $P_0=U,P_1=V$, the
+product of $11$ equalities on $ij$ and $11$ on $UV$ splits as a sum of two branches
+indexed by $s\in\{0,1\}$ with supplies $iP_s{:}11$, $jP_{1-s}{:}11$, and $iP_{1-s}{:}16$.
+Indeed, toggling one end of each bit turns the indicator into $(a+b)(c+d)=(a+c)(b+d)+(a+d)(b+c)=P+Q$.
+Grouping words with at least six $P$'s into branch $0$ and the rest into branch $1$,
+flattening branch $0$ across $ac|bd$ and multiplying on the right by $Q^{-1}$ replaces
+$Q$ by $I$ and $P$ by a rank-$1$ square-zero operator $N=\eta\eta^{\mathsf T}$.
+Decomposing by the $k$ coordinates lying in the $2$-dimensional Jordan block gives block
+rank multiplicity $\binom{11}{k}2^{11-k}$; exact binary pivot elimination sums these to
+$44{,}528\le 2^{16}$ \vt{I.1}, giving a $16$-bit bridge.
+
+For $m=19$, apply this split to $AB,UV$ with $i=A$, route the $8$ residual $UV$ bits
+through $B$, and route $(AB,AC,BC)=(8,19,19)$ via $U$ as $(8,8,11)$ in branch $0$ and
+$(0,11,8)$ in branch $1$ (complements via $V$). A $1$-bit selector on the spanning tree
+$\{AU,AV,BU,CU\}$ selects the branch uniquely, giving loads $(28,28),(28,27),(20,19)$
+summing to $150<152$. For $m=33$, index tips mod $3$, apply the split to $(i,i+1)$ with
+branch bit $s_i$ and disjoint $11$-bit pole packets, and route the remaining $22$ bits
+via $U$ in number $x_i=15-8s_i+3(s_{i+1}-s_{i-1})\in[4,18]$ (complements via $V$).
+Each selector $s_i$ travels on the tree $\{iU,iV,(i+1)U,(i-1)V\}$ (load $2$ per spoke),
+giving total load $2+11+5s_i+11s_{i-1}+x_i+x_{i-1}=43$ on every spoke ($258<264$).
+
+For the asymptotic uniform bound, set $x=\frac52$, $R=3-x=\frac12$, $b=\sqrt{29}/2$,
+$H=x+1+b$, $L=x+1-b$, $a=b-x+1$, and $B=b+x-1$. By the shifted two-wire Laurent
+fermionic identity
+\[
+ (z+w)^{\ell}\big(Y_I(z)Y_J(w)+Y_J(w)Y_I(z)\big)
+ =\det\!\Big[\tbinom{i+j}{i}\Big]_{i\in I,j\in J}\sum_{s\in\Z}z^{-s-1}w^s\,\mathrm{Id}
+\]
+over $\F_2$ (with $\ell=h(I)+h(J)-1$, energy counting $\log_2 D(H)\sim c\sqrt{H}$, and
+unit-triangular Pascal minors $PP^{\mathsf T}$), for any $|\delta|<b^2$ there is a
+$2$-branch split on $(xn,n)$ bits with bridge widths $n\sqrt{b^2\pm\delta}+o(n)$ on the
+two opposite mixed cuts. Given any normalized spoke prices $(p_i,q_i)$ with
+$r_i=p_i+q_i$, $c_i=p_i-q_i$, $w=r_i+r_j$, $v=c_i-c_j$, write
+$D_0=\sum_{i<j}|c_i+c_j|$ and $K_0=\sum_{i\to j}|a(r_i-r_j)-B(c_i+c_j)|$, orienting
+$i\to j$ toward the heavier unshifted branch. Four times the unshifted excess over
+$\sum Hw$ is at most $2LD_0-K_0$ (vanishing for cyclic orientations or $c_1<c_3$). In
+the remaining case $c_1\ge c_3$, shifting bridge coefficients to $b\mp L(v/w)$ yields
+excess at most $\frac{L}{B}(2aD_0+4K_0)$ via
+\[
+ B\sum_{i<j}\frac{(c_i-c_j)^2}{r_i+r_j}\le 2aD_0+4K_0.
+\]
+Weighting the two strategies by $(4L,B)$ bounds the excess by
+$2LD_0\frac{a+4L}{B+4L}\le 2RD_0$ because $4[R(B+4L)-L(a+4L)]=43\sqrt{29}-231>0$
+($43^2\cdot 29-231^2=260>0$). Residual routing cancels $2RD_0/4$, giving weighted branch
+cost at most $(H/2+R)\sum r_i=\frac{9+\sqrt{29}}{4}\sum r_i$ in units of $n$ (i.e.\
+$\frac{9+\sqrt{29}}{12}$ per demanded bit). Compactness of the price simplex yields a
+finite strategy menu; choosing the next block's strategy at prices proportional to
+cumulative excess $z_e^+=\max(0,z_e)$ keeps every branch history within
+$hg+O(\sqrt{h})$ via the quadratic potential $\sum(z_e^+)^2$. Transmitting the $3$
+history-dependent selector bits per block on the fixed trees eliminates any disjointness
+assumption. (Rational sample checks at $x=\frac{12}{5},b=\frac{13}{5}$ are verified in
+\vt{I.1}.)
+\end{proof}
+
+\begin{remark}
+For the five-site uniform multi-term test on $d_5$, a spanning tree using $UV$ and three
+spokes has price $2+3\sqrt{10}<4\sqrt{10}$, so $K=2$ first clears the arithmetic tree
+test at $m=12$ ($238^2>75^2\cdot 10$, whereas $218^2<69^2\cdot 10$ at $m=11$). This is
+purely an arithmetic threshold; actual multi-term arrays at $m=12$ or $13$ are unknown.
+\end{remark}
+
+We next strengthen the local rank lower bound on exact two-branch five-site sums, ruling
+out any $2$-bit tip saving even with arbitrary nonlinear arrays everywhere.
+
+\begin{theorem}[Neighboring-subspace tip-rank floor and singular-tip defect \vt{I.1}]\label{thm:tip-rank}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Exact two-branch rank floor.)} Consider the five-site demand with
+$n=2^m=2a\ge 8$. Fix a tip $i$ and a distinguished branch having at most $m$ bits on each
+spoke and no other supplies. Let $R$ be the dimension of the sum of the column images of
+all other branches' local maps at $i$ (with no capacity constraint on those branches).
+Then
+\begin{equation}\label{eq:tip-rank}
+ R \;\ge\; a^2 + \lfloor (a-1)/2 \rfloor.
+\end{equation}
+In particular, $R\ge 67$ at $m=4$, and $R\ge 16{,}779{,}263$ at $m=13$ (and if one branch
+obeys uniform width $m$, any second branch needs at least $2m-1$ total bits incident to
+every tip). For $n=8192s$ ($s\ge 1$), neighborhood counting strengthens \eqref{eq:tip-rank}
+to $R>(4096^2+11000)s^2$, giving $R\ge 16{,}788{,}217$ at $m=13$.
+\item \emph{(Rank-one span and singular-tip defect.)} Over an extension field, every
+codimension-$d$ subspace of $M_n$ ($0\le d\le n$) has rank-one span of dimension at least
+$n^2-\binom{d+1}{2}$ (sharply attained by vanishing on the first $d$ antidiagonals).
+Consequently, in a $2$-term $m$-bit-cap sum with tip defects $d_j,d_k\le n$ in the
+second term, if a nonzero $X$ lies in the kernel of the first term at tip $i$ and either
+the kernel has dimension $\ge 2$ or the second term maps $X$ to a singular matrix, then
+$n\,\rk X\le\binom{d_j}{2}+\binom{d_k}{2}$ (forcing $\max(d_j,d_k)\ge 92$ at $m=13$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $L\subset M_n$ ($\codim L=R$) annihilate all non-distinguished tip images at $i$,
+and let $F(X)$ be the induced matrix on the two spokes of the distinguished branch. For
+any $u$-space $U\le\F_2^n$, set $L_U=\{X\in L:F(X)\in U\otimes\F_2^n\}$, and let
+$J_U,K_U\le\F_2^n$ be the joint column and row spans of $L_U$. Counting constraints gives
+$\dim L_U\ge nu-R$. Placing a basis index of $L_U$ on the $B,k$ side of $A,j\mid B,k$,
+the demand rank is $n^2\dim J_U$ while fixing crossing labels $Ak,Bj$ and expanding on
+$U$ gives supply rank at most $n^2 u$; thus $\dim J_U\le u$, and symmetrically
+$\dim K_U\le u$. Hence
+\begin{equation}\label{eq:lu-sandwich}
+ nu-R\;\le\;\dim L_U\;\le\;\dim(J_U\otimes K_U)\;\le\;u^2.
+\end{equation}
+Setting $u=a$ yields $R\ge a^2$. Suppose $R=a^2+t$ with $2t<a-2$. For
+$u\in\{a-1,a,a+1\}$, the deficit $u^2-\dim L_U\le e_u:=t+(u-a)^2<u$, forcing
+$\dim J_U=\dim K_U=u$ and nesting under inclusion. If two adjacent $u$-planes $U,U'$
+($u\in\{a,a+1\}$) shared $J_U=J_{U'}$, then $J_U\otimes K_U$ and $J_{U'}\otimes K_{U'}$
+would meet in dimension at least $u(u-1)$, giving
+$\dim L_{U\cap U'}=\dim(L_U\cap L_{U'})\ge u(u-1)-2e_u>(u-1)^2$, contradicting
+\eqref{eq:lu-sandwich}. By counting ($2^a-1$ extensions of an $a$-plane and $2^{a+1}-1$
+hyperplanes of an $(a+1)$-plane), the images $J_U,K_U$ exhaust all extensions and
+hyperplanes locally, hence attain every $a$-plane by single-vector replacement. Picking
+$a$ extensions $U$ of a fixed $a$-plane $W$ whose $K_U/K_W$ span $\F_2^n/K_W$, each
+$J_W\otimes K_U$ has dimension at most $t+1$ modulo $L$, so
+$\dim((J_W\otimes\F_2^n+L)/L)\le a(t+1)$. Choosing $W'$ with $J_{W'}$ complementary to
+$J_W$ gives $R\le 2a(t+1)<a^2$, a contradiction, proving \eqref{eq:tip-rank}.
+
+For $n=8192s$, put $a=4096s$, $b=96s$, and assume $R=a^2+t$ with $t\le 11000s^2$. For
+$a\le u\le a+b$, the loss in \eqref{eq:lu-sandwich} is at most $E:=t+b^2=20216s^2$, so
+$\dim J_U,\dim K_U\ge u-5s$ (and $\ge a-3s$ at $u=a$). For $U,U'$ with
+$w=\dim(U\cap U')\ge a$, intersecting $L_U,L_{U'}$ inside $(J_U\cap J_{U'})\otimes(K_U\cap K_{U'})$
+gives $\dim(J_U\cap J_{U'})\dim(K_U\cap K_{U'})\le w^2+2E$; since
+$(w-5s)(w+15s)\ge w^2+2E$, we get $\dim(K_U\cap K_{U'})\le w+15s$. For any fixed
+$a$-plane $W_0$ and subspace $D_0$ of $\F_2^n/K_{W_0}$ of dimension $\le 2760s$, some
+$(a+b)$-extension $U\supseteq W_0$ satisfies $\dim((K_U/K_{W_0})\cap D_0)<64s$ (otherwise
+pigeonholing over $\le 2^{64\cdot 2760s^2}$ subspaces and using $p=46s$ contradicts
+$64\cdot 2760+bp+(a-p)(b-p)<b(a-b)$ \vt{I.1}). Greedily picking at most $103$ extensions
+yields $B_{W_0}$ of codimension $\le a+3s-2760s=1339s$ and
+$\dim((J_{W_0}\otimes\F_2^n+L)/L)\le 103E+1339sa$. Picking complementary $a$-planes
+$W_0,W_1$, we have $\min(\dim(J_{W_0}\cap J_{W_1}),\dim(K_{W_0}\cap K_{W_1}))\le 149s$
+(since $149^2>22000$), so (swapping $J,K$ if needed)
+$R\le 206E+2\cdot 1339sa+155sn<a^2$, a contradiction.
+
+(b) Any $d$ homogeneous bilinear equations on $(u,v)$ with $u+v\ge d+2$ have a nonzero
+rank-$1$ solution over an extension field: in the Segre coordinate ring generated by
+$\{x_iy_j\}$, quotienting by the $d$ linear forms leaves a non-nilpotent generator
+(otherwise degree-$h$ dimension would be $O(h^{d-1})$ versus
+$\binom{h+u-1}{u-1}\binom{h+v-1}{v-1}$), and inverting it and passing to a residue field
+produces a nonzero rank-$1$ matrix. Extracting $q_i=\min(n,\max(0,2n-d-1-i))$ solutions
+with nested left spaces of dimension $n-i$ and independent right factors gives total
+dimension $\sum_{i=0}^{n-1}q_i=n^2-\binom{d+1}{2}$. Contracting the three tips against
+$X,Y,Z$ yields $A_{Y,Z}F(X)B_{Y,Z}=\tr(XYZ)I_n$ on probes $Y,Z$ with $\rk G(Y),\rk H(Z)\le 1$;
+if any pairing is nonzero, $A_{Y,Z},B_{Y,Z}$ are invertible and force $\dim\ker\le 1$
+and $F(X)$ invertible, else restricting the form of rank $n\,\rk X$ gives
+$n\,\rk X\le\binom{d_j}{2}+\binom{d_k}{2}$ (and $2\binom{91}{2}=8190<8192$ at $m=13$).
+\end{proof}
+
+%----------------------------------------------------------------------
+\section{Complete Six-Site \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Subspace Cone and Affine Equivalence}\label{sec:6site}
+
+Label six sites as $(X,Y,A,B,C,D)$, and denote distance $d(I,J)$ simply by $IJ$. Define
+the $90$ permutations of the facet inequality
+\begin{equation}\label{eq:H-facet}
+ 2XY + AB + CD \;\le\; XC + XD + YA + YB + AC + AD + BC + BD.
+ \tag{H}
+\end{equation}
+The right-hand side consists of the eight edges of $K_{3,3}-e$ with bipartition
+$\{X,A,B\}\sqcup\{Y,C,D\}$ and missing edge $XY$.
+
+\begin{theorem}[Complete six-site $\mathrm{CAT}(0)$ = subspace cone \vt{I.2--I.3}]\label{thm:6site-cone}
+On six labels, every $\mathrm{CAT}(0)$ metric and every real-weight subspace flag metric
+(over any field, even with incompatible bases) lies in the equal-dimension binary
+subspace distance cone $\cK_{\mathrm{sub}}(\F_2)$. In fact, $\cK_{\mathrm{sub}}(\F)$ is
+independent of the field $\F$ and is precisely the polyhedral cone cut out by $150$
+facets in two $S_6$-orbits---the $60$ triangle inequalities and the $90$ permutations of
+\eqref{eq:H-facet}. It has exactly $1{,}016$ extreme rays in ten $S_6$-orbits:
+\[
+ \begin{array}{@{}l@{\quad}r@{\qquad}l@{\quad}r@{}}
+ \text{cuts of sizes }1,2,3 & 6,\,15,\,10 & K_{2,3}\text{ with twin (}2\text{-side / }3\text{-side)} & 60,\,90\\
+ K_{3,3},\;K_{2,4} & 10,\,15 & v_1,\,v_2,\,v_3\text{ (below)} & 360,\,90,\,360.
+ \end{array}
+\]
+Here, in lexicographic pair order on $(X,Y,A,B,C,D)$,
+\begin{align*}
+ v_1 &= (3,3,2,2,1,2,1,3,2,3,1,2,2,1,3),\\
+ v_2 &= (2,2,2,1,1,1,1,2,2,2,1,1,1,1,2),\\
+ v_3 &= (2,2,2,1,1,1,1,2,1,2,1,1,1,1,2).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity for $\mathrm{CAT}(0)$ and flags.} In any $\mathrm{CAT}(0)$ space, let
+$M=[A,B]_{1/2}$, $N=[C,D]_{1/2}$, $a=AB/2$, $b=CD/2$, $h=MN$, and write
+$(x,y,z,w)=(AC,AD,BC,BD)$ with $4(\ell,r,t,s)=(x+y+z+w,x+y-z-w,x-y+z-w,x-y-z+w)$.
+Squared midpoint convexity gives $2MN\le\min(AC+BD,AD+BC)$, so $a\le\ell-|t|$,
+$b\le\ell-|r|$, and $h\le\ell-|s|$. Applying squared midpoint convexity to $(M,N)$,
+$(M,C)$, and $(M,D)$ gives
+\[
+ a^2+b^2+h^2 \;\le\; \tfrac14(x^2+y^2+z^2+w^2) \;=\; \ell^2+r^2+t^2+s^2
+ \;\le\; \ell^2+(\ell-a)^2+(\ell-b)^2+(\ell-h)^2,
+\]
+which simplifies to $AB+CD+2MN\le AC+AD+BC+BD$. Adding $2XY\le 2XN+2NM+2MY$ and using
+$2XN\le XC+XD$, $2YM\le YA+YB$ proves \eqref{eq:H-facet}. For weighted flags, any two
+flags admit a common adapted basis (by splitting each intersection modulo the sum of its
+two preceding intersections); shifting scores nonnegative, the inner product of a fixed
+flag $T$ with a linear interpolation in a common basis is the double integral of
+intersection dimensions $\dim(U\cap\spn\{e_i:i\in S\})$, which is supermodular in $S$, so
+the decreasing-score pairing is a minimum of linear forms and hence concave. Thus
+weighted flags satisfy the squared segment comparison inequality at every fraction (and
+hence triangles and \eqref{eq:H-facet}).
+
+\emph{Necessity for subspace placements over any field.} For $n$-dimensional subspaces
+$X,Y,A,B,C,D$ with $d(I,J)=n-\dim(I\cap J)$, set $Z=A+B$, $W=C+D$, $u=\dim(A\cap B)$,
+$v=\dim(C\cap D)$, $h=\dim(Z\cap W)$, $T=A\cap B\cap C\cap D$, and $e=\dim(X\cap Y)$.
+The four intersection dimensions across $\{A,B\}\times\{C,D\}$ satisfy
+$\sum\dim(I\cap J)\le\dim(A\cap W)+\dim(B\cap W)+\dim(A\cap C\cap D)+\dim(B\cap C\cap D)\le h+u+v+\dim T$.
+The remaining four sum to at most
+$\dim(X\cap W)+\dim(Y\cap Z)+\dim(X\cap C\cap D)+\dim(Y\cap A\cap B)\le(4n-u-v-h+e)+(u+v-\dim T+e)$
+since $\codim_T(T\cap X)+\codim_T(T\cap Y)\ge\dim T-e$. Adding gives at most
+$4n+2e+u+v$, which is \eqref{eq:H-facet}.
+
+\emph{Sufficiency and enumeration.} Intersecting $\R_{\ge 0}^{15}$ first with the $60$
+triangles produces the $296$ rays of $\MET_6$ (including $90$ copies of $K_{3,3}-e$), and
+intersecting next with the $90$ permutations of \eqref{eq:H-facet} yields exactly
+$1{,}016$ primitive rays, each verified to have tight normal rank $14$ (and facet
+representatives incident ray rank $14$) \vt{I.2--I.3}. Every one of the $10$ orbits is
+realized over $\F_2$ (and every field): cuts use two distinct lines; bipartite/twin
+tables use $4$ pairwise complementary $2$-planes $S_0,\dots,S_3\le\F_2^4$ (bitmasks
+$(1,2),(4,8),(5,10),(9,14)$) placed inside $V\oplus V$ as $L=V\oplus 0$, $R=0\oplus V$,
+$J=\mathrm{diag}(V)$, and $S_i\oplus S_i$; $v_2,v_3$ place $(J,Y,L,R,S_0\oplus S_0,S_1\oplus S_1)$
+with $Y=S_2\oplus S_3$ or $S_1\oplus S_2$; and $v_1$ uses $A=\langle f_1+e_2,f_2+e_3,f_3+e_2\rangle$,
+$B=\langle e_1,f_1,f_2\rangle$, $C=\langle e_1+f_2,e_2+f_3,e_3+f_2\rangle$,
+$D=\langle e_1,e_2,f_1\rangle$ (with $X=\langle e_1,e_2,e_3\rangle$, $Y=\langle f_1,f_2,f_3\rangle$).
+Since these constructions use only coordinate spaces and graphs, they work identically
+over every field.
+\end{proof}
+
+\begin{theorem}[Sharp $K_{3,3}-e$ distortions and unit-width flow impossibility \vt{I.2--I.3}]\label{thm:6site-dist}
+Let $g$ be the shortest-path metric of $K_{3,3}-e$ (missing $XY$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The minimum $L$ for which a rescaled table $d$ satisfies $g\le d\le Lg$ entrywise
+is attained in all three classes and equals:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\frac98$ for equal-singleton polymatroid distances $d(i,j)=f(ij)-n$ (forced by
+submodularity $XY+2AB+CD\le\sum_{e\in E(g)}e$, attained by an explicit $64$-entry
+monotone submodular function $f$ with distances $\max(9,8g)$);
+\item $\frac54$ for subspace distances over any field (forced by \eqref{eq:H-facet},
+attained by averaging the five placements $\delta_X,\delta_{XAC},2\delta_{XC}$, and
+$K_{2,3}$ with $B=Y$ over the $8$-element group $\mathrm{Aut}(g)$, giving $4\max(5,4g)$);
+\item $\sqrt{(51-12\sqrt{6})/9}$ for $\mathrm{CAT}(0)$ and real-weight flag metrics
+(forced by $3\le 2\sqrt{L^2-1}+\sqrt{L^2-2}$, attained in $\R^3$ by
+$C,D=(0,\pm 1,0)$, $A,B=(q,0,\pm 1)$, $X=(-r,0,0)$, $Y=(q+r,0,0)$ with
+$q=(2\sqrt{6}-3)/3$ and $r=(6-\sqrt{6})/3$).
+\end{enumerate}
+\item \emph{(No unit-width triangular flow for \eqref{eq:H-facet}.)} Over every field,
+there is no family of rank-$\le 1$ matrices $M_e$ ($e\in E(K_{3,3}-e)$) whose signed
+incident sums at all six vertices are lower triangular with diagonals equal to the signed
+incidences of the demand multiset $\{XY,XY,AB,CD\}$ in any order.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) combines the stated inequalities with the exact witnesses checked in
+\vt{I.2--I.3} (all $64\times 64$ monotonicity and submodularity pairs for $f$, full cone
+membership and tightness on \eqref{eq:H-facet} for $\frac54$, and exact
+$\Z[\sqrt{6}]$ identities $2r+q=3$, $q^2+2=r^2+1=(51-12\sqrt{6})/9$, and
+$4\le 1+(q+r)^2\le 4L^2$). Note that every triangular matrix flow satisfies $d\cdot D\le
+d\cdot S$ for every subspace placement (by choosing generic indeterminate projections
+$P:W\to K^n$ with inverse sections $Z_i$ satisfying $\rk(Z_i-Z_j)=n-\dim(V_i\cap V_j)$
+and inspecting diagonal minors of $\sum M_e\otimes(Z_i-Z_j)$).
+
+For (b), every tight cut of \eqref{eq:H-facet} has as many crossing edges as crossing
+demands, so every crossing edge matrix $M_e=u_ev_e^{\mathsf T}$ lies in the column and
+row spans of the cut sum, forcing the first nonzero entry of $u_e$ and last nonzero entry
+of $v_e$ to be crossing demands. All $10$ tight cuts of \eqref{eq:H-facet} intersect on
+each of the $8$ edges precisely in the two $XY$ positions \vt{I.2--I.3}. Thus (swapping
+$X,Y$ if needed) the demand order is $(XY,AB,CD,XY)$. Define $w_e=u_{e,1}v_{e,4}$, and
+on active edges ($w_e\ne 0$) put $p_e=u_{e,2}/u_{e,1}$ and $q_e=v_{e,3}/v_{e,4}$. Entries
+$(1,4),(2,4),(1,3),(2,3)$ make the signed vertex sums of $w,wp,wq,wpq$ vanish. Nonzero
+diagonals $(2,2)$ at $A,B$ and $(3,3)$ at $C,D$ with zero $(1,2)$ and $(3,4)$ force $p$
+nonconstant at $A,B$, $q$ nonconstant at $C,D$, and degree $3$ active at all four
+vertices (hence all $8$ edges active). At $C,D$, $w$ and $wq$ are independent, so $p$ is
+constant on the edges at $C$ and on those at $D$, sharing the common value from $X$; at
+$A$ this forces two values of $p$ equal, and the zero sums of $w,wp$ force the third
+equal, contradicting nonconstancy of $p$ at $A$.
+\end{proof}
+
+Surprisingly, removing the subspace-placement restriction collapses the entire six-site
+one-term affine cone to $\MET_6$, while unrestricted nonlinear binary contractions still
+separate strictly from $\Adm_{\mathrm{aff}}(6)$ even on $K_{3,3}-e$.
+
+\begin{theorem}[Six-site affine equivalence and sharp $\frac54$ nonlinear separation \vt{I.2--I.3}]\label{thm:6site-aff}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\Adm_{\mathrm{aff}}(6)=\Adm_{\mathrm{lin}}(6)=\MET_6$. More generally, for any
+bipartite graph obtained from a complete bipartite graph on $(A\sqcup X)\sqcup(C\sqcup Y)$
+($A,C\ne\varnothing$) by deleting the rectangle $X\times Y$, its unit shortest-path
+metric $d$ satisfies $d\cdot D\le d\cdot S$ for every $1$-term affine network over every
+field.
+\item \emph{(Explicit $1$-term nonlinear violation $171>170$.)} On $K_{3,3}-e$
+($A=\{a,b\},X=\{x\},C=\{c,d\},Y=\{y\}$) with $19$ copies of the four demands
+$(bx,cd,ab,xy)$ (price $9\cdot 19=171$) and supplies on the eight edges of $K_{3,3}-e$
+(width $19$ on each edge plus $6$ extra bits on $xc,bc,ac$; price $8\cdot 19+18=170$),
+there is an exact single-term ($K=1$) binary contraction over $\F_2$.
+\item \emph{(Sharp asymptotic width gap.)} For $mD_*=m(ab+cd+2xy)$ supplied solely on
+the eight edges of $K_{3,3}-e$, let $w(m)$ and $w_{\mathrm{aff}}(m)$ be the minimum
+achievable maximum edge width in a $1$-term binary or affine network, respectively. Then
+\[
+ m \;<\; w(m) \;\le\; m + O(\sqrt{m}), \qquad
+ \tfrac54 m \;\le\; w_{\mathrm{aff}}(m) \;=\; \tfrac54 m + O(1).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Every $1$-term affine network is equivalent to a matrix flow $\sum_e\epsilon_{ve}M_e=P_v$
+with $\rk M_e\le s_e$, where $P_v$ is diagonal with signed demand incidences at $v$.
+Routing supplies along shortest paths preserves this relation and price, so assume
+supplies lie on edges of the graph. Partition individual demand coordinates by endpoint
+types: $k_S$ counts demands crossing $S$, $w_X$ counts those inside $X$, $T$ counts
+those internal to one of $A,C,Y$, and $J$ counts those crossing $A\cup Y$. Then
+$d\cdot D=k_X+2w_X+k_Y+|J|+2|T|$. Factoring edges incident to $X$ as $M_e=U_eV_e$ and
+concatenating gives $UV=\sum_{x\in X}P_x$ ($\rk UV=k_X$) with total width $s_X$. Letting
+$a=\rk U_T$ and $b=\rk V_T$ (rows/columns indexed by $T$), we have
+$\rk U\ge k_X+w_X+a$, $\rk V\ge k_X+w_X+b$, and $\dim(\im V\cap\ker U)\le s_X-\rk U$, so
+$s_X\ge k_X+2w_X+a+b$.
+
+For the remaining edges (total width $s_0$), extend scalars by indeterminates and take
+$n=8=2^3$ with three commuting families of projections $P_i'$ ($i\in A$), $R_i$ ($i\in C$),
+$Q_i$ ($i\in Y$) acting on separate tensor factors such that distinct members of the same
+family have invertible difference. With a further indeterminate $u$, set
+\begin{align*}
+ \Phi_i &= \begin{pmatrix}P_i'&0\\I&I-P_i'\end{pmatrix}\ (i\in A), &
+ \Phi_i &= 0\ (i\in X),\\
+ \Phi_i &= \begin{pmatrix}R_i&0\\0&R_i\end{pmatrix}\ (i\in C), &
+ \Phi_i &= \begin{pmatrix}Q_i&uI\\I&Q_i\end{pmatrix}\ (i\in Y).
+\end{align*}
+Every edge difference off $X$ has rank $n$ (since $(P_i'-R_j)(I-P_i'-R_j)=0$ and the
+pivot block is $I$ or $-uI$). Forming
+$F=\sum_{e=ij,i\notin X}(\Phi_i-\Phi_j)\otimes M_e=\sum_i\Phi_i\otimes P_i+\mathrm{diag}(M,M)$
+with $M=\sum_{e=xc,x\in X}R_c\otimes M_e$, we have $\rk F\le ns_0$ and
+$\rk M_T\le n\min(a,b)$. Extracting the coefficient of $u^{nk_Y}$ leaves an upper
+block-triangular matrix with diagonal blocks $(L_T+M_T)_{\mathrm{minor}}$, $\pm I_{n|J|}$,
+and $(R_T+M_T)_{\mathrm{minor}}$ (where $L_T,R_T$ are invertible of order $n|T|$). Thus
+\[
+ ns_0\;\ge\;\rk F\;\ge\;nk_Y+n|J|+\rk(L_T+M_T)+\rk(R_T+M_T)\;\ge\;nk_Y+n|J|+2n|T|-2n\min(a,b).
+\]
+Dividing by $n$ and adding the bound on $s_X$ proves $s_X+s_0\ge d\cdot D+|a-b|\ge d\cdot D$.
+(The scalar $K_{3,3}-e$ version over $\F_{16}=\F_2[t]/(t^4+t+1)$ is exhaustively checked
+over all $186{,}368$ three-coordinate configurations in \vt{I.2--I.3}.) Since all $296$
+rays of $\MET_6$ are $31$ cuts, $175$ complete bipartite/twin rays, and $90$ copies of
+$K_{3,3}-e$, this yields $\Adm_{\mathrm{aff}}(6)=\Adm_{\mathrm{lin}}(6)=\MET_6$.
+
+(b) Assigning $1$ binary wire per edge of $K_{3,3}-e$ and exposing the $8$ bits
+$(x_{bx},b_{bx},c_{cd},d_{cd},$ $a_{ab},b_{ab},x_{xy},y_{xy})$, each site accepts pairs of
+distinctly colored incident positions (Table in \vt{I.2--I.3}). Exhaustive contraction
+over all $256$ wire assignments yields precisely the coefficients of
+$(h_0+h_1)(h_2+h_3+h_1)(h_4+h_5+h_3)(h_6+h_7+h_5)$ in $\F_2[h_0,\dots,h_7]/(h_i^2)$
+\vt{I.2--I.3}. The weight $H=2+z_0+z_1-z_4-z_5-2(z_6+z_7)$ takes values $0,1,2,3$ with
+multiplicities $16,12,5,1$, and $H=0$ cuts out exactly the $16$ matched words. On $19$
+copies, $0\le\sum H\le 57<64$; since $z_7=s_{ay}+s_{by}$ as an integer, sites $x,b,a$
+transmit their sums mod $64$ of $z_0-2z_6$, $z_1-z_5-2s_{by}$, and $-z_4-2s_{ay}$ over
+$6$ extra bits on $xc,bc,ac$ to $c$, which checks $\sum+38\equiv 0\pmod{64}$. This gives
+$171>170$. (Notably, $K_{3,3}-e$ is the unique violator among the $296$ rays of $\MET_6$,
+and the underlying $4$-demand/$8$-edge triangular flow is verified over $\F_2$ in
+\vt{I.2--I.3}.)
+
+(c) For affine width, $d\cdot D_*=10$ gives $w_{\mathrm{aff}}(m)\ge\frac54 m$, while
+routing $m=8$ copies by $4$ copies of $xy$ on each of the $4$ length-$3$ paths, $2$ of
+$ab$ via $y$, $2$ of $cd$ via $x$, and $6$ via $c,d$ (resp.\ $a,b$) achieves load $10$
+on all edges \vt{I.2--I.3}. For $w(m)$, flattening at $x$ gives $w(m)\ge m$; at equality
+the maps at $x,y$ are invertible, reducing the remaining $4$-site network to
+$T_{ab}^m\otimes T_{cd}^m\otimes U$ where $U$ has rank $2^{2m}$ across $ab|cd$ yet rank
+$1$ across both $ac|bd$ and $ad|bc$ (since the $2m$ core crossing bits are saturated by
+$T_{ab}^m,T_{cd}^m$), impossible for $m>0$. For the upper bound, we invoke the following
+theorem.
+\end{proof}
+
+\begin{theorem}[Triangular-admissibility cone equivalence \vt{I.2--I.3}]\label{thm:6site-tri}
+A nonnegative symmetric zero-diagonal six-site table $d$ passes all triangular matrix-flow
+inequalities (over $\F_2$, with arbitrary demand orderings) if and only if $d$ belongs to
+the $1{,}016$-ray subspace cone of Theorem~\ref{thm:6site-cone}. Moreover, any table
+outside this cone violates a finite single-term ($K=1$) binary wire test, and the finite
+rank derivation of \eqref{eq:H-facet} yields an exterior-tensor degeneration processing
+$g$ copies of $E-D_*$ with a reusable finite tensor $R$; choosing $k=\lceil\sqrt{m}\rceil$
+stages (with exponent base $b>6B+1$) and $\ell=\lceil m/(gk)\rceil$ parallel copies
+costs $O(\ell+k+\log(\ell+1))$ extra bits per edge, proving $w(m)\le m+O(\sqrt{m})$.
+\end{theorem}
+
+\begin{proof}
+Sufficiency follows from the generic section $Z_i$ argument in Theorem~\ref{thm:6site-dist}.
+Conversely, for any triangular-admissible $d$, compactness/diagonalization and Farkas
+elimination produce a nonnegative additive rank $r$ on matrix pencils over
+$L=\spn_{\F_2}\{z_i-z_j\}$ with $r(z_i-z_j)=d_{ij}$, monotonic under scalar compression
+and superadditive on block-triangular matrices (if a finite subsystem failed, Laurent
+degeneration $S^{\oplus j}\oplus B\succeq D^{\oplus j}$ truncated mod $t^k$ would yield a
+violating triangular flow). Extending $r$ to triples $\sm{a&m\\0&b}$ via
+$\rho(A,M,B)=\frac{(a+b)D_0+r(\bar M)}{2D_0}$ and to subspace presentations
+$|U|=\rho\binom{P}{Q}-\rho(Q)$ satisfies modularity, universal inclusion monotonicity,
+and gives graph objects $g_i=(0,z_i-z_o,0)$ of dimension $1$ with
+$|g_i\cap g_j|=1-d_{ij}/(2D_0)$. Applying the proof of \eqref{eq:H-facet} from
+Theorem~\ref{thm:6site-cone} forces $d$ into the $1{,}016$-ray cone. Converting each
+elementary rule into a local exterior-tensor Laurent map over $\F_2$ (using the choice
+$\im(w\mapsto(M_i^{\mathsf T}w)_i)\subseteq W\subseteq\ker((e_i)\mapsto\sum e_i)$) yields
+a cyclic self-map on a finite set of space choices for the cancelled list $\cC$; along a
+cycle of length $p$ with $g=pc$, iterating $k$ stages via substitution $t\mapsto t^b$
+($b>6B+1$) and running $\ell$ parallel copies requires at most $(2\ell Bb^k+1)^6$ terms
+of zero total exponent, selected over a spanning tree at cost $O(k+\log(\ell+1))$ per
+edge.
+\end{proof}
+
+%----------------------------------------------------------------------
+\section{Eight-Site \texorpdfstring{$\mathrm{Star}_4\times_2\mathrm{Star}_4$}{Star4 x2 Star4} Rigidity and Replacement-Tree Sharpness}\label{sec:8site}
+
+Recall the eight-site table $d_*$ from Theorem~\ref{thm:5site-sep}(b): four red radii
+$(55,55,55,36)$, four blue radii $(48,48,48,48)$, like-color distances equal to sums of
+radii, and cross distances $(73,73,73,60)$. Write $T_8=\mathrm{Star}_4\times_2\mathrm{Star}_4$
+for the $\ell_2$ product of two four-ray stars.
+
+\begin{theorem}[Forced center, tangent-cone equivalence, and book obstructions \vt{I.4}]\label{thm:8site-book}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Equivalence with $T_8$.)} $H(d_*)$ holds (i.e.\ $d_*\in\cH_{\F_2}$) if and
+only if every finite list in $T_8$ belongs to $\cH_{\F_2}$. In fact, in every complete
+$\mathrm{CAT}(0)$ realization of $d_*$, there is a unique center $o$ lying on every
+same-color segment (since $\sqrt{73^2-55^2}=48$ and $\sqrt{60^2-48^2}=36=91-55$), and
+its tangent cone at $o$ contains all quadrants of $T_8$ isometrically.
+\item \emph{(Sharp centered book obstructions.)} A \emph{book} is a star times a line
+with squared distances added. For $m$ red and $n$ blue sites in a real tree times $\R$
+with a common center $o$ on all same-color segments, letting $R,B$ be the red and blue
+radius sums and $C$ the cross distance sum,
+\[
+ (m,n)=(4,4)\implies C\ge 3R+3B,\qquad
+ (m,n)=(3,4)\implies 5C\ge 12R+13B.
+\]
+Both bounds are sharp. On the forced $9$-label centered extension of $d_*$, we have
+$C=1116<1179=3(R+B)$ and $5C_{3,4}=4380<4476=12\cdot 165+13\cdot 192$, excluding the
+$9$-label restriction (and the $7$-label restriction dropping the short red ray, plus $o$)
+from the closed cone of sums of book distances.
+\item \emph{(Uncentered Cauchy-density separation.)} For four red and four blue sites in
+a book with arbitrary spine coordinates $s_i$ and radial heights $r_i\ge 0$, letting $W$
+sum all same-color distances and $J$ be the set of cross pairs sharing a positive-height
+page,
+\begin{equation}\label{eq:uncentered-book}
+ C - W \;\ge\; \frac{\pi-3}{4}\sum_i r_i - 2\sum_{ij\in J}\min(r_i,r_j).
+\end{equation}
+Thus the bare eight-site table ($C-W=-63<0$) lies outside the closed cone generated by
+books with $J=\varnothing$ (including every placement with one color on the spine).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Grouping $n$-th powers of any identity into at most $(n+1)^k$ multinomial classes
+converts $H(d_*)$ into ordinary admissibility of $d_*/L$ and yields a complete
+$\mathrm{CAT}(0)$ realization in $\cH_{\F_2}$. Midpoint convexity forces the midpoint $o$
+of any two long red tips and any two blue tips to coincide (since $48^2+55^2=73^2$ and
+blue separation is $96$), and similarly places $o$ at distance $36$ from the short red tip.
+Passing to the tangent cone at $o$ preserves $\cH_{\F_2}$ by scaling and density; the
+cone pairing $K(p,q)=(\|p\|^2+\|q\|^2-d(p,q)^2)/2$ vanishes on every red-blue pair
+($K(u_i,v_j)\ge 0$ and $K(z,e)+K(z,e')\le 0$ for opposite units $e,e'$). For any
+$(au_i,bv_j)$ taking $z=[2au_i,2bv_j]_{1/2}$, midpoint convexity gives
+$K(z,w)\ge\langle z,w\rangle_{\ell_2}$, while subdividing the two segments and
+telescoping the squared quadrilateral inequality gives
+$|K(z,P)-K(w,P)-K(z,Q)+K(w,Q)|\le d(z,w)d(P,Q)$, forcing equality on every pair of
+quadrants (which involve at most two axes per color).
+
+(b) Collapsing tree coordinates radially away from $o$ never increases cross distances
+while fixing radii and same-color distances. If one color has $\ge 3$ noncentral
+(active) sites, segment equality forces all sites of that color to be purely radial. For
+purely radial pairs, $C\ge nR+mB-2\min(R,B)$; for $\le 2$ active sites per color,
+$C\ge(n-2)R+(m-2)B+2\max(R,B)$; for $\ge 3$ active reds and $\le 2$ active blues, placing
+blues at radial fraction $u\in[0,1]$ and line fractions $\pm\sqrt{1-u^2}$ gives a concave
+function of $u$ whose $u=0$ endpoint obeys $\sqrt{r^2+s^2}\ge xr+ys$ with $x=(A-n+2)/2$,
+$y=D/m$ ($x^2+y^2\le 1$ in all ordered cases \vt{I.4}). Tightness at $o$ forces every
+positively weighted summand to be centered, and compactness of the normalized book set
+makes its convex cone closed.
+
+(c) Let $Z$ have density $\frac12(1+z^2)^{-3/2}$, so $\E|x+rZ|=\sqrt{x^2+r^2}$, and let
+$E_{ij}=\E|s_i-s_j+r_iZ-r_jZ'|$. Giving red and blue signs $\sigma_i=\pm 1$, integrating
+the cut identity gives $0\le-\frac12\sum_{ij}\sigma_i\sigma_j E_{ij}=\sum_{\mathrm{cross}}E_{ij}-\sum_{\mathrm{same}}E_{ij}-\frac12\sum_i E_{ii}$.
+With $d=s_i-s_j$, $U=\sqrt{d^2+(r_i+r_j)^2}$, $V=\sqrt{d^2+(r_i-r_j)^2}$, substituting
+$Z'=\tan\theta$ gives $E_{ij}=UF(V/U)$ where
+$F(u)=\frac18\int_0^{2\pi}\sqrt{1+u^2+2u\cos\phi}\,d\phi=\frac{\pi}{4}\sum_{k\ge 0}\binom{1/2}{k}^2 u^{2k}$.
+Thus $E_{ii}=\pi r_i/2$, and convexity of $f(z)=F(\sqrt{z})$ with $F(1)=1$, $f'(1-)=\frac14$
+gives $E_{ij}\ge U-r_ir_j/U\ge U-(r_i+r_j)/4$. Since same-color distances are at most $U$
+and cross distances equal $U$ outside $J$ (losing at most $U-V\le 2\min(r_i,r_j)$ on $J$),
+each site having $3$ same-color partners yields
+$C-W\ge(\frac{\pi}{4}-\frac{3}{4})\sum r_i-2\sum_{ij\in J}\min(r_i,r_j)$ (with $\pi>3$
+verified by the $8$-term arctangent sum in \vt{I.4}).
+\end{proof}
+
+\begin{theorem}[Six-site folded marginal tensor gain \vt{I.4}]\label{thm:folded-M}
+Fold the four blue sites of $d_*$ onto a single axial point $a$ at height $48$ above $o$,
+forming $S=\{o,\text{four reds}\}$ and $a$ ($6$ sites). Given any full tensor price $P$
+on $S\cup\{a\}$ with common-label price $w=P(\Delta_S(2))$, define
+\[
+ M \;=\; \sup\frac{P(X)-w\log m}{\log h},\qquad
+ X=\sum_{i=1}^m e_i^{\otimes S}\otimes v_i^{(a)},\quad v_i\in\F_2^h\setminus\{0\}\text{ (}X\ne 0\text{)}.
+\]
+Then $0\le M\le 48$, there exists a free-site extension $z$ with
+$P(\Delta_{S\cup\{z\}}(2))=w$ and $d(a,z)=M$, and for any unfolded four-page demand with
+$b$ blue-blue bits and remaining cost $d_0D$ supplied over available pairs (with
+spanning tree cost $R_0>0$),
+\begin{equation}\label{eq:unfold-M}
+ d_0D + 2bM \;\le\; R_0\log\sum_j 2^{d_0 S_j/R_0}.
+\end{equation}
+For the $112$-bit profile ($b=24$, $d_0D=9180-24\cdot 96$, $d_0S=9168$), a $1$-term
+implementation forces $M\le\frac{191}{4}$; a $2$-term implementation at $m=32$ (using the
+four auxiliary page points $(11,11)$ and $(9,8)$ of tree cost $<379743/1000$) forces
+$48-M>\frac{1419}{512000}$; and sequential copying at $m=19$ (cost $219$ per selector
+bit) forces $(48m+2\ell)(48-M)\ge 12m-219\ell$, giving $48-M\ge\frac{9}{914}$. Conversely,
+if $\sup M=48$ across all such six-site systems, then $H(d_*)$ (and hence $H$ on all of
+$T_8$) holds.
+\end{theorem}
+
+\begin{proof}
+Constant vectors give $M\ge 0$ and routing from $o$ gives $M\le 48$. Allowing $\Delta_{S\cup\{z\}}(2)$
+at price $w$ and $az$ at price $M$ yields no reduction on old tensors after closing $z$,
+so Hahn--Banach separation over the countable tensor list produces the extension $z$. For
+\eqref{eq:unfold-M}, take $n=BlG$ copies with $q=2b/4$ incidences per page, extract a
+symbol-count type $Z$ of $Y=X^{\otimes q}$ with $P(Z)-w\log F\ge lq(M-\epsilon)\log h-O(\log l)$,
+and permute blocks per page across $G$ matrix-tuple slots $(R_e,T_e=R_e+vu^{\mathsf T})$
+using $[I\;R_e\;0]$ and $[T_e^{\mathsf T}\;I\;0]$ (verified on all $2\times 2$ binary
+matrices and $K_4$ incidence matchings in \vt{I.4}). Taking $l\to\infty$, $B\to\infty$,
+$\epsilon\to 0$, and grouping powers gives \eqref{eq:unfold-M}. Substituting $b=24$,
+$R_0=393$ (or $379.743$ with the four auxiliary points), and chaining $2J$ sequential
+blue-bridge steps returning $2J(2k)-(2J-1)(k+2)$ independent bits gives the stated
+bounds \vt{I.4}. If $\sup M=48$, taking the limit at $48$ with $R_0=393$ forces equality
+on every available and blue-blue path price, establishing $H(d_*)$ and Theorem~\ref{thm:8site-book}(a).
+\end{proof}
+
+Finally, we reduce $K_{n,n}\to K_n\sqcup K_n$ ($n=14,32$) to eight sites, determine the
+exact limitation of local-cut replacement trees, and separate $\cH_{\F_2}$ from the
+common-envelope cone $\cH_{\F_2}^{\mathrm{env}}$.
+
+\begin{theorem}[$K_{n,n}$ eight-site reduction, replacement-tree sharpness, and $\cH_{\F_2}\subsetneq\cH_{\F_2}^{\mathrm{env}}$ \vt{I.4}]\label{thm:knn-plucker}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Reduction to $8$ sites.)} Let $X_n=K_{n,n}$ and $W_n=K_n\sqcup K_n$. If
+$mW_n$ is a sum of $K$ exact binary terms each bounded by $mX_n$ coordinatewise with
+$(\log K)/m<\frac{1}{40}$ ($n=14$) or $<\frac15$ ($n=32$), then grouping each side into
+four parts (tensoring $12$ balanced partitions for $n=14$, or four blocks of $8$ for
+$n=32$) yields a single-term ($K=1$) eight-site implementation $aW_4\leftarrow bX_4$ with
+$b/a\le\frac{1473}{1460}$ ($n=14$) or $\frac{161}{160}$ ($n=32$), both satisfying
+$8b^2<9a^2$ (strictly violating the binary weighted-flag price with cross distance $1$ and
+within distance $\sqrt{2}$). Returning auxiliary packets and cycling over an alternating
+$8$-cycle sharpens the asymptotic ratios to $\frac{1801}{1800}$ and $\frac{15371}{15360}$.
+\item \emph{(Sharp local-cut replacement-tree bound.)} For even $n$ ($k=n-1$,
+$M=2-\frac{1}{k}$), the price $d=1$ within sides and $\frac{k-1}{k}$ across sides
+decomposes into cuts of total mass at most $M$ on every subset of at most $2n-2$ labels,
+and yields $d\cdot(W_n-X_n)=n/k$. Hence every replacement tree of exact wire identities
+on $\le 2n-2$ labels with common child supply envelopes at every node satisfies
+\begin{equation}\label{eq:repl-tree}
+ \frac{\log K}{m} \;\ge\; \frac{n}{2n-3}
+\end{equation}
+($\frac{14}{25}$ at $n=14$, $\frac{32}{61}$ at $n=32$), with explicit variation penalty
+$V=\sum_i\lambda_i\max_j(\delta_i-d/M)\cdot S_j$ when envelopes vary across branches.
+The ratio $n/(2n-3)$ is exact over all prices of local cut mass $\le M$ on $\le 2n-2$
+labels, whereas allowing $2n-1$ labels collapses the cut separation completely.
+\item \emph{(Strict separation $\cH_{\F_2}\subsetneq\cH_{\F_2}^{\mathrm{env}}$.)} On
+the $4$-cycle $(a,b,c,d)$ with $\ell_1$ metric $d=\delta_{ab|cd}+\delta_{ad|bc}$ (sides
+$1$, diagonals $2$, spanning tree $T$ of price $3$), there is an exact $9$-bit $2$-term
+binary identity demanding $ac,bd$ ($d\cdot D=36$) using branch supplies of price
+$9+9+14=32$ each. Hence $36>32+3=35$ violates \eqref{eq:hom-adm-27} (and rescaling by
+$\frac12$ gives ordinary violation $18>17=\log(2^{16}+2^{16})$), while $d$ satisfies
+every common-envelope test because $\CUT_4\subseteq\cH_{\F_2}^{\mathrm{env}}$. Thus
+$\cH_{\F_2}\subsetneq\cH_{\F_2}^{\mathrm{env}}$ strictly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Exact $\MST$ brackets on the signed squared-length histograms of $W_n-X_n$ (using
+$2^{-60}$ integer square-root precision \vt{I.4}) verify $(\log K)/m<\frac{1}{40},\frac15$
+(and catalytic caps $\frac{1}{50},\frac{11}{60}$). For $n=32$, four blocks of $8$ per
+side give $a=64m$, $b=64m+s$ ($s=\lceil\log K\rceil\le 2\log K$); for $n=14$, tensoring
+$12$ copies over the $3$ partitions into two pairs and $4$ heavy choices gives $a=146m$,
+$b=147m+6s$. Cross price $1$ and within price $\sqrt{2}$ are realized over $\F_4^2$ by
+placing four distinct lines on opposite planes for the two sides, and $8b^2<9a^2$ gives
+$12\sqrt{2}\,a>16b$. For returning packets ($n=4q+r$), routing the $r+r$ leftovers to
+$A_0$ creates common packet $C$ ($10mqr$ cross bits); chaining $T$ copies over $16$
+cyclic shift pairs gives $a=16mq^2T$ and $b=a+10mqr+4Th+O(\sqrt{Th}+1)$ using a
+fixed-squared-norm digit-class selector on the alternating $8$-cycle.
+
+(b) Extending any subset of size $\le 2n-2$ to $(k,k)$ or $(n,n-2)$, uniform cuts
+selecting $(a,b)$ labels give the exact price with total mass $\frac{2k}{k+1}\le M$ on
+$(k,k)$ and $\frac{2(n-3)}{n-2}+\frac{n}{k(n-2)}=M$ on $(n,n-2)$. For each cut $\delta$,
+matrix rank gives $\delta\cdot U\le\max_j(\delta\cdot S_j+\log(L/L_j))$; writing
+$\delta_i=d/M+(\delta_i-d/M)$, averaging, and telescoping down a maximizing root-to-leaf
+path yields $mn/k\le M\log K+\max_{\mathrm{paths}}\sum V$, proving \eqref{eq:repl-tree}.
+Symmetrizing any feasible price gives $(n-2)w-(n-1)x\le 0$ and
+$(n^2-3n+3)w-n(n-2)x\le M$; adding $n$ times the first to the second proves optimality of
+$n/(2n-3)$. On $2n-1$ labels, deleting one vertex gives cut-feasible profiles summing to
+$(2n-2)(W_n-X_n)$.
+
+(c) Over $\F_2$, $[a=c][b=d]=(a+b)(c+d)+(1+a+d)(1+b+c)=A+B$, where $A$ has rank $1$
+across $ab|cd$ and $B$ has rank $1$ across $ad|bc$. Taking $9$ copies and sorting
+expanded terms by majority letter, every product in the first group has $\ge 5$ factors
+in one fixed line of $\F_2^4$, bounding its flattening rank across $ab|cd$ by
+$\sum_{j=5}^9\binom{9}{j}3^{9-j}=12{,}826<2^{14}$ \vt{I.4}. Factorizing gives a $14$-bit
+bridge plus $9+9$ forwarding bits (cost $32$) per branch, versus demand $36$ and MST
+$3$. Meanwhile, every cut $\delta_i$ satisfies $\delta_i\cdot D\le\delta_i\cdot S+\log K$
+for common-envelope $S$, and summing over $\delta_i$ gives
+$d\cdot D\le d\cdot S+(\sum\lambda_i)\log K\le d\cdot S+(d\cdot T)\log K$, so
+$\CUT_v\subseteq\cH_{\F_2}^{\mathrm{env}}$.
+\end{proof}
+
+%======================================================================
+\part{Root-Pseudometric Pl\"ucker Laws and Non-CI Harmonic Boxes}
+\label{part:II}
+
+%----------------------------------------------------------------------
+\section{Universal Pl\"ucker-8 Law and Low-Variable No-Go Theorems}\label{sec:plucker8}
+
+For any finite tuple of discrete random variables $(X_1,\dots,X_v)$ of equal entropy $H$
+with deterministic pair common records $C_{ij}$, write $h_{ij}=H(X_i\mid X_j)$,
+$e_{ij}=H-H(C_{ij})$, and $z_{ij}=e_{ij}-h_{ij}=I(X_i;X_j\mid C_{ij})\ge 0$. The
+harmonic-mean box $[L,U]$ in root coordinates is defined by
+\[
+ L_{ij}=\sqrt{h_{ij}},\qquad
+ U_{ij}=\sqrt{\frac{2e_{ij}h_{ij}}{e_{ij}+h_{ij}}}\in[L_{ij},\sqrt{2}\,L_{ij}]
+\]
+(with $0$ at $e=h=0$). Because $L_{ij}\le U_{ij}$ entrywise, any direct violation of an
+inequality on $[L,U]$ requires $L=\sqrt{h}$ itself to violate it. We prove that the
+$8$-term $2$-wire Pl\"ucker inequality can \emph{never} detect such a violation, even
+when $h$ is a non-$\mathrm{CAT}(0)$ metric such as $K_{3,3}-e$.
+
+\begin{theorem}[Universal Pl\"ucker-8 Law on root-pseudometrics \vt{II.1--II.2}]\label{thm:plucker8}
+For \emph{every} pseudometric $h$ on \emph{any} set of sites, the root-pseudometric
+$d=\sqrt{h}$ satisfies the $8$-term $2$-wire Pl\"ucker inequality
+\begin{equation}\label{eq:plucker8}
+\begin{aligned}
+ t\,d(X_+,X_-)+u\,d(Y_+,Y_-)
+ \;\le\; \max_{\sigma=\pm}\Big\{&t\big[d(X_+,z_\sigma)+d(X_-,w_\sigma)\big]\\
+ &+ u\big[d(Y_\sigma,z_\sigma)+d(Y_{-\sigma},w_\sigma)\big]
+ + \sqrt{S+\sigma\delta}\,d(z_\sigma,w_\sigma)\Big\}
+\end{aligned}
+\end{equation}
+for all $t,u\ge 0$, $S=t^2+u^2$, $-S\le\delta\le S$, and all $8$-point assignments.
+\end{theorem}
+
+\begin{proof}
+Degenerate cases ($t=0$, $u=0$, $X=d(X_+,X_-)=0$, $Y=d(Y_+,Y_-)=0$, or
+$r_\sigma=d(z_\sigma,w_\sigma)=0$) follow immediately from the triangle inequality on
+$d=\sqrt{h}$. Assume $t\ge u>0$ and $X,Y,r_+,r_->0$. Suppose \eqref{eq:plucker8} fails;
+writing $S_+=d(X_+,z_+)+d(X_-,w_+)$, $T_+=d(Y_+,z_+)+d(Y_-,w_+)$,
+$S_-=d(X_+,z_-)+d(X_-,w_-)$, $T_-=d(Y_-,z_-)+d(Y_+,w_-)$, and
+$g_\sigma=(\mathrm{LHS}-A_\sigma)/r_\sigma$, failure forces
+$g_+>\sqrt{S+\delta}\ge 0$ and $g_->\sqrt{S-\delta}\ge 0$, hence $g_+^2+g_-^2>2S$.
+
+The triangle inequality on $h=d^2$ plus $\sqrt{a}+\sqrt{b}\ge\sqrt{a+b}$ gives
+$X^2\le d(X_+,z_+)^2+r_+^2+d(X_-,w_+)^2\le S_+^2+r_+^2$, so
+\[
+ a_+:=X-S_+\;\le\;M(X,r_+):=X-\sqrt{(X^2-r_+^2)_+}\;\le\;\min(X,r_+,r_+^2/X),
+\]
+and analogously for $b_+:=Y-T_+$, $a_-:=X-S_-$, $b_-:=Y-T_-$. Pairing endpoints across
+the two branches gives $S_++T_++S_-+T_-\ge 2\max(X,Y)$, hence $a_++b_++a_-+b_-\le 2Z$
+where $Z=\min(X,Y)$. We maximize $((tc_1+uc_2)_+/r_+)^2+((tc_3+uc_4)_+/r_-)^2$ subject to
+$c_1\le M(X,r_+)$, $c_2\le M(Y,r_+)$, $c_3\le M(X,r_-)$, $c_4\le M(Y,r_-)$, and
+$c_1+c_2+c_3+c_4=2Z$, with $g_+,g_->0$.
+
+\emph{Case 1: all $c_i\ge 0$.} Using $c_i^2/r_\sigma^2\le c_i/\text{endpoint}$ and
+Cauchy--Schwarz,
+\[
+ g_+^2+g_-^2 \;\le\; (t^2+u^2)\left(\frac{c_1+c_3}{X}+\frac{c_2+c_4}{Y}\right)
+ \;\le\; (t^2+u^2)\frac{c_1+c_2+c_3+c_4}{Z} \;=\; 2(t^2+u^2).
+\]
+
+\emph{Case 2: some $c_i<0$.} Since $t\ge u>0$, convexity lets us shift deficit onto
+$c_2$ or $c_4$; if either $g_\sigma=0$, the other satisfies
+$g_{-\sigma}^2\le(t+u)^2\le 2(t^2+u^2)$ (Identity~1). By symmetry assume
+$c_1,c_2,c_3\ge 0>c_4$ and maximize $c_3=M(X,r_-)$, so
+$g_-=(t-u)(c_3/r_-)+u(2Z-c_1-c_2)/r_-$. For $r_-\ge X$ this decreases in $r_-$; for
+$0<r_-\le X$ it is increasing or convex in $r_-$, reducing to $r_-=X$ (or $c_4=0$,
+Case~1). With $r_-=X$, $g_+^2+g_-^2$ is convex on $[0,M_1]\times[0,M_2]$
+($M_1=M(X,r_+)$, $M_2=M(Y,r_+)$), reducing to the four corners:
+\begin{itemize}[leftmargin=1.5em]
+\item $(0,0)$: $g_+=0$, $g_-\le t+u$, giving $\le(t+u)^2\le 2S$.
+\item $(0,M_2)$: if $Y\le X$ ($Z=Y$), put $s=M_2/Y\in[0,1]$, so $g_+\le u\sqrt{s}$ and
+$g_-\le t+u(1-s)$, giving $g_+^2+g_-^2\le(t+u)^2-us(2t+u-us)\le 2S$. If $Y>X$ ($Z=X$),
+put $s'=M_2/X$: for $s'\le 1$ the same bound holds; for $s'>1$, $g_+\le u$ and $g_-<t$,
+giving $<S$.
+\item $(M_1,0)$: if $r_+\ge X$, $g_+,g_-\le t$, giving $\le 2t^2\le 2S$. If $r_+<X$, put
+$\rho=r_+/X\in(0,1)$ and $k=1-\rho^2\in(0,1)$; then $g_+=t\rho$, $g_-\le t+uk$, and
+Identity~3 gives $2S-t^2(1-k)-(t+uk)^2=k(t-u)^2+u^2(2-k-k^2)\ge 0$.
+\item $(M_1,M_2)$: if $r_+\ge X$, put $w=M_2/X\ge 0$. For $w\le 1$,
+$g_+^2+g_-^2\le(t+uw)^2+(t-uw)^2=2t^2+2u^2w^2\le 2S$. For $1<w<t/u$, $g_+\le t/w+u$,
+$g_-\le t-uw$, and Identity~4 gives
+$w^2[2S-(t/w+u)^2-(t-uw)^2]=(w^2-1)(t^2+2tuw-u^2w^2)\ge 0$. If $r_+<X$ and $Y\ge X$,
+putting $\tau=M_2/r_+\in[0,\rho]$, convexity reduces to $\tau=0$ (above) and $\tau=\rho$,
+where Identity~5 gives $2S-(t+u)^2(1-k)-(t+u(2k-1))^2=k(t-u)^2+4k(1-k)u^2\ge 0$. Finally,
+if $r_+<X$ and $Y<X$ ($s=Y/X\in(0,1)$), $\tau=\min(\rho/s,s/\rho)$ splits into:
+(i) $s\le\rho\le 1$, where Identity~6 gives
+$2S-(t\rho+u)^2-(t-u(1-\rho+\rho^2))^2=(1-\rho)(1+\rho)t^2+2(1-\rho)^2tu+\rho(1-\rho)(2-\rho+\rho^2)u^2\ge 0$;
+and (ii) $0<\rho<s\le 1$, where writing $\lambda=t/u\ge 1$ and $Q(\lambda)=(2S-g_+^2-g_-^2)/u^2$,
+Identity~7 cancels $\rho^2/s$ identically from $ab+c=2s-1-\rho^2$, yielding
+$Q'(\lambda)=2(1-\rho^2)(\lambda-1)+4(1-s)\ge 0$ and a concave quadratic $Q(1)$ in
+$w=\rho^2(1+1/s)\in[0,s(s+1)]$ with nonnegative endpoints $4-4s^2$ and
+$(1-s)(3+s-s^2+s^3)$.
+\end{itemize}
+All seven polynomial identities (including the auxiliary Identity~2) are verified
+symbolically over $\Q$, and \eqref{eq:plucker8} is checked directly in exact rational
+$\sqrt{\cdot}$ enclosures on all $1{,}800$ configurations of $K_{3,3}-e$ with
+$(t,u)\in\{(1,1),(1,2)\}$ \vt{II.1--II.2}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:plucker8} does not contradict deducing $\mathrm{CAT}(0)$ from
+\eqref{eq:plucker8} in complete spaces with midpoints (Bridson--Haefliger~\cite{BH}):
+here \eqref{eq:plucker8} is imposed only on the finite tuple $d=\sqrt{h}$, not on free
+midpoints added by completion.
+\end{remark}
+
+\begin{theorem}[Low-variable, tree, gadget, and $36$-site defect barriers \vt{II.1--II.2}]\label{thm:nogo-sqrt}
+For every pseudometric $h$ on any finite set of sites, $d=\sqrt{h}$ satisfies:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item all $4$- and $5$-point $\mathrm{CAT}(0)$ inequalities (hence no $v\le 5$ joint
+distribution can produce a direct violation via $[L,U]$), and every $6$-site cut-cone
+inequality;
+\item if $h\in\ell_1$ (including all Markov/broadcast tree metrics, such as BSC and BEC),
+then $\sqrt{h}\in\ell_2\subseteq\mathrm{CAT}(0)$ by Schoenberg's theorem~\cite{Schoenberg};
+\item the $6$-site gadget inequality with supply masses
+$(q_1,q_2,q_3,q_4)=\frac{16}{31}(\frac12,\frac14,\frac56,1)$ and demand masses
+$(\frac13,1)$, because $\frac13 h_{AB}+h_{CD}\le\frac{31}{24}\sum_e q_e h_e$ and
+$\frac{31}{24}<\frac{31}{16}<2$ (verified on $6$-variable $\mathrm{BSC}(\frac{1}{10},\frac{1}{10})$
+and $\mathrm{BEC}(\frac12,\frac15)$ trees over all $6!$ permutations \vt{II.1--II.2}).
+\end{enumerate}
+Moreover, on the $36$-site uniform $6$-symbol CI candidate ($|P|=324$, $|Q|=289$, $17$-edge
+deleted tree leaving cut slack $\ge 1$ on all $359$ proper nonempty cuts, $G_6-19>1$,
+and $K_v$-MST $30+5\sqrt{2}$), common-envelope thresholds require $n\ge 26,40,51,76$ for
+$K=2,3,4,8$ (versus $n\ge 66$ for $K=2$ on the $12$-site candidate), and the $4$-copy
+defect bound forces at least $33/36$ strictly nonaffine sites ($\ge 15$ in $L_1$, $\ge 16$
+in $L_2$), total charge $\ge 254n$, and at least $116$ local $\mathrm{AND}$ gates at
+$n=1$ ($21^{115}<2^{508}<21^{116}$) for every $K=1$ binary network.
+\end{theorem}
+
+%----------------------------------------------------------------------
+\section{Shannon/Ingleton \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Midpoint Dichotomy and \texorpdfstring{$8$}{8}-Edge CI}\label{sec:shannon6}
+
+Because $K_{3,3}-e$ violates the $\mathrm{CAT}(0)$ midpoint inequality
+\begin{equation}\label{eq:k33e-mid}
+ \sqrt{u_z} + \sqrt{u_w} + \sqrt{u_m} \;\ge\; \sqrt{h_{wz}},
+\end{equation}
+where $u_z=\frac12(h_{az}+h_{bz})-\frac14 h_{ab}$,
+$u_w=\frac12(h_{xw}+h_{yw})-\frac14 h_{xy}$, and
+$u_m=\frac14(h_{ax}+h_{ay}+h_{bx}+h_{by}-h_{ab}-h_{xy})$, we examine whether
+$\sqrt{h}$ from six-variable entropy vectors can violate \eqref{eq:k33e-mid}.
+
+\begin{theorem}[Symmetric $\mathrm{SHANNON}_6$ midpoint theorem \vt{II.3}]\label{thm:shannon6-sym}
+Under the order-$8$ automorphism group $\mathrm{Aut}(K_{3,3}-e)$ ($20$ subset orbits,
+$54$ elemental Shannon inequalities~\cite{CT,Yeung}), every equal-marginal ($H_0$) polymatroid satisfies
+\[
+ wz - 4u_z - 4u_m \;\le\; 0, \qquad
+ wz - 6u_z - u_m \;\le\; 0, \qquad
+ 2wz + ab + xy - 8e \;\le\; \tfrac25 H_0.
+\]
+All three bounds are certified by exact rational Farkas combinations with zero residual
+on all $20$ orbits (and the third is tight at the Shannon-feasible point $h_5$ with
+$H=1,h_{ab}=h_{xy}=\frac35,h_{ax}=\frac{3}{10},h_{az}=\frac25,h_{aw}=\frac35,h_{wz}=1$,
+$u_z=u_w=\frac14,u_m=0$). Consequently, every symmetric $\mathrm{SHANNON}_6$ vector obeys
+$2\sqrt{u_z}+\sqrt{u_m}\ge\sqrt{w_z}$.
+\end{theorem}
+
+\begin{proof}
+Normalizing $w_z=1$, the concave function $2\sqrt{u_z}+\sqrt{u_m}$ on the polyhedron
+$\{4u_z+4u_m\ge 1,\;6u_z+u_m\ge 1,\;u_z,u_m\ge 0\}$ attains its minimum at one of the
+three extreme points $(0,1)$, $(\frac14,0)$, or $(\frac{3}{20},\frac{1}{10})$. At
+$(\frac{3}{20},\frac{1}{10})$,
+$(2\sqrt{\frac{3}{20}}+\sqrt{\frac{1}{10}})^2=\frac{7}{10}+4\sqrt{\frac{3}{200}}>1$
+since $16\cdot 3\cdot 100=4800>1800=9\cdot 200$. The exact $12$-, $11$-, and $17$-term
+Farkas multipliers are verified in \vt{II.3}.
+\end{proof}
+
+Dropping $z\leftrightarrow w$ symmetry breaks this barrier in the linear outer
+relaxations—yet exact $8$-edge conditional independence destroys the resulting point.
+
+\begin{theorem}[Asymmetric $\mathrm{SHANNON}_6+\mathrm{INGLETON}+\mathrm{ZY98}$ violation \vt{II.3}]\label{thm:shannon6-asym}
+Consider the integer polymatroid $f$ (scaled by $6$, $H_0=6$, $f(\text{all})=12$)
+symmetric under swapping $a\leftrightarrow b$ and $x\leftrightarrow y$ ($35$ orbits),
+defined by $f(\text{single})=6$, $f(ab)=f(xy)=f(xz)=f(aw)=f(abxyz)=10$,
+$f(ax)=f(ay)=f(bx)=f(by)=f(az)=f(bz)=8$, $f(xw)=f(yw)=9$, $f(axw)=11$, and
+$f(abw)=f(xyw)=f(wz)=12$ (giving $u_z=\frac16,u_w=\frac13,u_m=0,w_z=1$). Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $f$ satisfies all $101$ elemental Shannon inequalities, all $2{,}880$ disjoint
+Ingleton~\cite{Ingleton} inequalities (subsets of size $\le 2$), all $1{,}260$ disjoint
+Zhang--Yeung~1998~\cite{ZY98} inequalities, and all $210$ six-site cut-cone dual rays
+(on $\sqrt{h}$);
+\item $\sqrt{h}$ strictly violates \eqref{eq:k33e-mid}:
+$\sqrt{1/6}+\sqrt{1/3}=(1+\sqrt{2})/\sqrt{6}<1$ (equivalently $8<9$);
+\item inside the harmonic-mean box $[L,U]$, adding a uniform edge residual
+$z_e=I(X_i;X_j\mid C_{ij})=\frac{15}{1000}$ forces $\sqrt{u_z^U}+\sqrt{u_w^U}>1$ alone,
+and $z_e=\frac{1}{1000}$ already forces $\sqrt{u_z^U}+\sqrt{u_w^U}+\sqrt{u_m^U}>1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$8$-Edge-CI Monotonicity Theorem \vt{II.3}]\label{thm:8edge-ci}
+Let $(a,b,x,y,z,w)$ be six finite discrete random variables satisfying exact conditional
+independence on the eight edges of $K_{3,3}-e$: $a\perp i\mid U_i$ and $b\perp i\mid V_i$
+for each $i\in\{x,y,z\}$ (with maximal common records $U_i=a\wedge i$, $V_i=b\wedge i$).
+If $I(a;b\mid i)=0$ and $H(i\mid a,b)=0$ for each $i\in\{x,y,z\}$, and $I(x;y\mid w)=0$,
+then $I(w;z)\ge I(a;b)$. In particular, the vector of Theorem~\ref{thm:shannon6-asym}
+(which has $I(a;b)=I(x;y)=2>0=I(w;z)$) is not realizable by any $8$-edge-CI distribution.
+\end{theorem}
+
+\begin{proof}
+For each $i\in\{x,y,z\}$, since $H(i\mid a,b)=0$, every positive pair $(a,b)$ determines
+a unique $i$, and conditional independence gives
+$p(a,b)=p(i)p(a\mid U_i(a))p(b\mid V_i(b))$, hence
+$p(a,b)/(p(a)p(b))=p(i)/(p(U_i(a))p(V_i(b)))$. Taking expectations of $\log$ gives
+$I(a;b)=I(U_i;V_i)-H(i\mid U_i,V_i)$. By data processing $I(U_i;V_i)\le I(a;b)$, forcing
+$H(i\mid U_i,V_i)=0$ and making $R(a,b):=p(a,b)/(p(a)p(b))=p(U_i,V_i)/(p(U_i)p(V_i))$ on
+all of $\supp(a)\times\supp(b)$. Put $a_0=U_x\wedge U_y\wedge U_z$ and
+$b_0=V_x\wedge V_y\wedge V_z$. Since $a\mapsto R(a,b)$ is constant on fibers of each
+$U_i$, it is constant on equivalence classes of $a_0$ (and symmetrically for $b_0$).
+Summing over cells gives $I(a_0;b_0)=I(a;b)$. Since each of $x,y,z$ determines
+$(a_0,b_0)$, we have $H(a_0,b_0\mid w)\le I(x;y\mid w)=0$, so $w$ determines $(a_0,b_0)$
+and $I(w;z)\ge H(a_0,b_0)\ge I(a_0;b_0)=I(a;b)$.
+\end{proof}
+
+%----------------------------------------------------------------------
+\section{Twelve-Coset Harmonic-Box Separation and Local Recoding Loss}\label{sec:12coset}
+
+On equal-entropy observations with maximal common records $C_{ij}$, write
+$h_{ij}=H(X_i\mid X_j)$ and $e_{ij}=H-H(C_{ij})$; the \emph{squared} harmonic box is
+$h_{ij}\le p_{ij}\le 2h_{ij}e_{ij}/(h_{ij}+e_{ij})$. Let $\mathrm{CI}_2$ be the closed
+cone generated by $h$ from pairwise-CI laws, and $\ell_2^2$ the cone of squared Hilbert
+tables $\|v_i-v_j\|^2$. Recall the nine-coset construction: repeat each letter of the six
+words $a=0001$, $b=0120$, $x=0010$, $y=0102$, $z=0110$, $w=0101$ eight times, apply a
+uniform permutation in $S_{32}$, append three ordered-pair observations
+$J_{by},J_{az},J_{xw}$, and attach five independent pairs of cyclic pads of orders
+$(B,A),(B,A),(A,Z),(A,Z),(T,T)$ where $A=\binom{32}{8}$, $B=A\binom{24}{8}$,
+$Z=\binom{32}{16}$, $T=B\binom{16}{8}$, yielding equal observation size $L=A^2BZ^2T$
+($2^{204}<L<2^{205}$) inside a group $G$ of order $M=32!(A^2BZT)^2$ ($2^{467}<M<2^{468}$)
+\vt{II.4--II.5}. Let
+\[
+ F(p)=p_{ax}+p_{ay}+p_{bx}+p_{by}+p_{az}+p_{bz}+p_{xw}+p_{yw}-p_{ab}-p_{xy}-2p_{zw},
+\]
+and obtain $F_*$ (absolute coefficient sum $15$) by replacing $p_{ij}$ for
+$ij\in\{by,az,xw\}$ with $p_{i,J_{ij}}+p_{J_{ij},j}$. On $\mathrm{CI}_2$, $F_*\ge 0$.
+
+\begin{theorem}[Twelve-coset harmonic-box separation and $3$-score threshold \vt{II.4--II.5}]\label{thm:12coset}
+There exist $12$ (and $20$) equal-entropy coset observations of one symmetric group such
+that, for every table $p$ of squared prices in their harmonic box $[h,2he/(h+e)]$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item even allowing entrywise relative error $2^{-20}$, $p$ does not lie in the closed
+cone $\mathrm{CI}_2+\ell_2^2$;
+\item even allowing entrywise relative error $2^{-44}$, $p$ does not lie in the closure of
+sums of $\mathrm{CI}_2$, $\ell_2^2$, and squared weighted flag distances (over arbitrary
+fields) having at most \emph{two} scores per flag per summand;
+\item the lower endpoint $h$ itself is a finite sum of squared weighted flag distances
+over $\F_2$ with at most \emph{three} common scores per summand.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the nine cosets $F_1,\dots,F_9$ above, exact index arithmetic gives
+$F_*(p)\le-\frac12\log\frac{A^2T^2}{BZ^4}<-\frac{1}{18}$ because
+$(A^2T^2)^9>2(BZ^4)^9$ \vt{II.4--II.5}. Taking $s=2^{52}$ i.i.d.\ copies $X\in G^s$, a
+random-binning averaging argument (using collision probability $\le 2/Q$ for $Q=(M/L)^s$)
+yields a balanced projection $P:G^s\to[Q]$ with $c_i=I(P(X);F_i^s(X))\ge 0$ and
+$\sum_{i=1}^9 c_i\le 9$. Taking $Y$ independent with the same law, form the $20$ uniform
+size-$M^s$ observations $X,Y,g_i=(F_i^s(X),P(Y)),k_j=(P(X),F_j^s(Y))$ (retaining one $k$
+for $12$ sites). Permuting $N^2$ copies of each joint outcome ($N=M^{2s}$, $n=N^3$) turns
+them into genuine cosets of word stabilizers in $S_n$ with entropy-per-$n$ loss in
+$[0,1]$ \vt{II.4--II.5}.
+
+For any $p'$ within relative tolerance $t$ of the normalized box, with $\eta=2+468st$,
+we have $F_*(p'|_g)\le-\frac{s}{18}+15\eta$ and
+$q_i(p'):=p'_{Xg_i}+p'_{Yg_i}+p'_{Xk}+p'_{Yk}-p'_{XY}-p'_{g_ik}\le 18+6\eta=:Q_*$.
+
+(a) On $\mathrm{CI}_2$, $q_i\ge 0$ by triangle; on $\ell_2^2$,
+$q_i=\|X+Y-g_i-k\|^2$, so all squared Hilbert distances on the gadget are at most $4Q_*$,
+giving $F_*(p'|_g)\ge -16Q_*$. At $t=2^{-20}$, $\frac{s}{18}>15\eta+16Q_*$ \vt{II.4--II.5}.
+
+(b) Every flag space satisfies the midpoint inequality
+$d_F(T,m_{AB})^2\le\frac12 d_F(T,A)^2+\frac12 d_F(T,B)^2-\frac14 d_F(A,B)^2$ and the
+complete-chain contraction $r_K$ (listing scores in a basis adapted to $K$). Putting
+$o=m_{XY}$, $m_i=m_{g_ik}$, we get $4d_F(o,m_i)^2\le q_i\le Q_*$, and fixing $K$ refining
+$k$ yields $\|r_K(g_i)-r_K(g_j)\|\le 2\sqrt{Q_*}$. Sorting profiles in each flag factor
+and replacing them by one anchor's profile moves each site by at most $2\sqrt{Q_*}$, and
+turns every $\le 2$-score flag (over \emph{any} field) into a common two-level subspace
+distance $U\mapsto U\oplus U^\perp$, for which $F_*\ge 0$ holds directly by modularity.
+At $t=2^{-44}$, $Q_*<2^{20}$ and residual lengths are $\le 22\sqrt{s}$, so
+$F_*(p'|_g)\ge -15\cdot 2^{11}\cdot 45\sqrt{s}>-\frac{s}{18}+15\eta$ \vt{II.4--II.5}.
+
+(c) On all $20$ labels, subtracting a $\delta/2$ cut on $\{X,Y\}$, an $(\alpha-\beta)$
+cut separating $\{X,k_j\}$ from $\{Y,g_i\}$, and anchor scores $\pm\sqrt{\beta'/2}$
+(with $\beta'=\beta-\delta/2$, $c'_{ij}=\gamma-h'_{g_ik_j}$, $C=\sum c'_{ij}\le 324$),
+plus $2$-dimensional opposite-line blocks per $(i,j)$ of squared norm $c'_{ij}/4$, reduces
+the remaining within-group Gram matrix to $B_{ij}=2\beta'-2D_{ij}+C(1-2\mathbf{1}_{i=j})$.
+We exhibit an explicit list of $45$ vectors in $\{-1,0,1\}^9$ whose flattened outer
+products $vv^{\mathsf T}$ form an invertible $45\times 45$ matrix $A_0$ containing
+$\mathbf{1}$; using $20$-bit outward $\log_2$ enclosures, every row $w$ of $A_0^{-1}$
+satisfies $w\cdot b>\frac{88}{100000}\sum|w_j|$, while $\|B/s-(b+(2\beta'/s-210)\mathbf{1})\|_\infty<\frac{1}{2000}$
+\vt{II.4--II.5}. Expressing the strictly positive real coefficients as a convex
+combination of positive rational solutions with constant diagonal, pairing each row with
+its negative yields $3$-score common-histogram blocks; placing the two groups in bases
+whose change-of-basis matrix has all square minors nonzero (over a finite extension of
+$\F_2$, then restricting scalars) produces opposite cross pairings and matches $h$
+identically.
+\end{proof}
+
+\begin{theorem}[Simultaneous deterministic recoding loss on the nine cosets \vt{II.4--II.5}]\label{thm:recoding-loss}
+For any uniform left-coset pair $(gH,gJ)$ of a finite group with $V=\langle H,J\rangle$,
+let $\rho=|V|/|HJ|=P/Q$ in lowest terms (so $I(X;Y\mid K)=\log\rho$, and CI holds iff
+$HJ=JH$). Any deterministic local recodings $(f(X^r),g_0(Y^r))$ making the pair CI
+discard at least $r\log P$ bits of total entropy per copy. Applied to the nine-coset law
+($36$ pairs: $18$ exact CI and $18$ non-CI in five reduced-ratio classes), enforcing CI
+on $ax$ alone ($\rho=1{,}168{,}700/81{,}719$) loses $>20$ bits per copy, and enforcing
+simultaneous pairwise CI on all $36$ pairs discards at least
+\begin{align*}
+ \log_2\lcm\!\big(1{,}168{,}700\cdot 6{,}678{,}671^2\cdot 7{,}429,\;
+ &8{,}990^2\cdot 6{,}678{,}671^2\big)\\
+ &=\log_2(348{,}155{,}447{,}039{,}407{,}478{,}684{,}445{,}700)>88
+\end{align*}
+bits per copy summed over the nine observations.
+\end{theorem}
+
+\begin{proof}
+In each component of $(X^r,Y^r)$, a recorded cell joins $h\ge 1$ components with left
+and right fiber cardinalities $s_u,t_v$, and CI forces the edge count to be
+$s_ut_v/(h\rho^r)\in\Z$, so $P^r\mid s_ut_v$. Averaging $\log(s_ut_v)\ge r\log P$ over
+uniform marginals gives the pairwise lower bound. Combining the two disjoint matchings
+$(ax,bw,yz,J_{az}J_{xw})$ and $(aJ_{xw},xJ_{az},bw,yz)$ yields the stated $\lcm$
+divisor across the product of all nine fiber sizes \vt{II.4--II.5}.
+\end{proof}
+
+%======================================================================
+\part{Non-Fano Symplectic Bounds, Middle Levels, and \texorpdfstring{$G_{64}$}{G64} Chords}
+\label{part:III}
+
+%----------------------------------------------------------------------
+\section{Full-\texorpdfstring{$M_3(\F_3)$}{M3(F3)} Non-Fano Symplectic Theorem and Clifford Spin Models}\label{sec:m3f3}
+
+In Paper~26, Section~3, a $40$-dimensional $\F_4$ alternating space $W$ on the
+$81$-element subgroup $H_{81}\le M_3(\F_3)$ produced a $2^{21}$-dimensional Clifford spin
+majority cut with $b=0$ and $M_3/M_1=\frac83>\pi/\arccos(1/3)$, against the
+unconditional upper bound $M_3/M_1\le\frac{29}{10}$. We first prove a sharp ternary-line
+lemma saturating on that majority cut, and then analyze the full $19{,}683$-element
+matrix group $M_3(\F_3)$ and its $729$-element symmetric subgroup $\mathrm{Sym}_3(\F_3)$ (for background on finite fields see~\cite{LN}).
+
+\begin{theorem}[Ternary-line lemma and generalized non-Fano symplectic theorem \vt{III.1--III.2}]\label{thm:nonfano-gen}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Ternary-line lemma.)} In any dualized $\Z_3$-equivariant placement with
+$|U|=r$, $|V|=2r$, $d(0,\pm e_i)=x$, and triple intersection
+$p_i=|U\cap T_{e_i}U\cap T_{-e_i}U|=r-x-c_i$, we have $c_i\le x/2$. The $H_{81}$ majority
+cut ($s=2$, $x=\frac38,r=1,p_1=\frac{7}{16}$) attains exact equality $c_1=\frac{3}{16}=x/2$
+(refuting $c_i\le\alpha/2$ since $\alpha=2x-y=\frac18$).
+\item \emph{(Generalized non-Fano symplectic theorem.)} On the $15$ symmetric matrices
+consisting of $0$, the $7$ rank-$1$ points $A,B',C,D,p,q,r$ (outer products of
+$e_1,e_2,e_3,111$ with sign $+1$ and $110,101,011$ with sign $-1$), and the $7$ rank-$2$
+lines $AB',AC,B'C,AD,B'D,CD,p+q$ ($20$ rank-$1$ incidences, $29$ rank-$3$ non-incidences),
+let $V_x$ be any $k$-dimensional isotropic subspaces in a characteristic-two vector space
+with bilinear pairing $B$ (no equivariance required), with $a_j=\dim(V_x\cap V_y)$ and
+$r_j=\rk(B|_{V_x\times V_y})$ at difference rank $j$. Then
+\begin{equation}\label{eq:nonfano-symp}
+ 9a_1 + 4r_2 \;\le\; 4k + 20r_1 + 5(k-r_3).
+\end{equation}
+\item \emph{(Consequence for $r_1=a_3=0,r_3=k$.)} When $r_1=a_3=0$ and $r_3=k$,
+\eqref{eq:nonfano-symp} reduces to $9a_1+4r_2\le 4k$. For every odd-$k$ majority cut
+$\maj_k$ with $b\ge 0$ (including $b=0$), monotonicity forces $r_2\ge a_1$, hence
+$13a_1\le 4k$. For all odd $3\le k\le 151$, the exact maximum of $M_3/M_1$ is
+$262{,}144/104{,}171\approx 2.516478$ at $(k,a_1)=(13,4)$, below
+$\pi/\arccos(1/3)\in(2.552149,2.552150)$; the Gaussian limit is
+$\pi/\arccos(4/13)\in(2.4972,2.4973)<\pi/\arccos(1/3)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By modularity,
+$|U+T_{e_i}U+T_{-e_i}U|\le(r+x)+r-(2(r-x)-p_i)=3x+p_i$, while duality gives
+$|U+T_{e_i}U+T_{-e_i}U|=2r-p_i$; hence $2r-p_i\le 3x+p_i$, i.e.\ $2(x+c_i)\le 3x$, so
+$c_i\le x/2$. On $H_{81}$ ($s=2$), conditioned on the shared bit $u_1$, the three
+majority outputs agree with probability $\frac12(\frac34)^3+\frac12(\frac14)^3=\frac{7}{32}$,
+giving $2p_1=\frac{7}{16}$ and $c_1=1-\frac38-\frac{7}{16}=\frac{3}{16}=x/2$ \vt{III.1--III.2}.
+
+(b) Set $E_i=V_0\cap V_{p_i}$ ($\dim a_1$), $F_\ell=V_0\cap V_{q_\ell}^\perp$
+($\dim f=k-r_2$), and $\varepsilon=k-r_3$. For incident $(i,\ell)$,
+$|E_i|-|E_i\cap F_\ell|\le r_1$; for non-incident $(i,\ell)$, $|E_i\cap F_\ell|\le\varepsilon$.
+Consider $S_0=\{(a,b,c,d',z'):a+d'=b+c=z'\in E_r\cap F_{AD}\cap F_{BC}\}$; since the
+$|E_A\cap E_D|$ and $|E_B\cap E_C|$ terms cancel, $\dim S_0\ge 5a_1-2f-6r_1$. Imposing
+the six incidences $AU,BU,DZ,AV,CV,DY$ drops dimension by at most $6r_1$, giving
+$\dim S_1\ge 5a_1-2f-12r_1$. On $S_1$, $a+b=c+d'\in J_1=F_{AB}\cap(E_C+F_{CD})$ with
+$\dim J_1\le f-a_1+r_1+\varepsilon$ and $\dim(J_1\cap F_{p+q})\ge\dim(E_p\cap F_{AB}\cap F_{CD}\cap F_{p+q})\ge a_1-3r_1$,
+so requiring $a+b\in F_{p+q}$ costs at most $f-2a_1+4r_1+\varepsilon$ (and identically
+for $a+c=b+d'$), yielding $\dim S_2\ge 9a_1-4f-20r_1-2\varepsilon$. In characteristic
+two, $z'=(a+b)+(a+c)\in E_r\cap F_{p+q}$ ($\dim\le\varepsilon$), and its kernel $z'=0$
+has $a=d'\in E_D\cap F_{AB}$ and $b=c\in E_C\cap F_{AB}$ ($\dim\le 2\varepsilon$), so
+$\dim S_2\le 3\varepsilon$. Substituting $f=k-r_2$ and $\varepsilon=k-r_3$ gives
+\eqref{eq:nonfano-symp}.
+
+(c) Monotonicity of $\maj_k(k,a,r)$ (decreasing in $a$, increasing in $r$) with
+$b\ge 0$ implies $M_2(a_2,r_2)\ge 1-M_1(a_1,0)=M_2(0,a_1)$, hence $r_2\ge a_1$. Exact
+binomial evaluations for all odd $3\le k\le 151$ and exact $\arctan$ enclosures for
+$\pi/\arccos(1/3)$ and $\pi/\arccos(4/13)$ are verified in \vt{III.1--III.2}.
+\end{proof}
+
+\begin{theorem}[Equivariant Clifford spin models on $M_3(\F_3)$ and $20$-matrix bound \vt{III.1--III.2}]\label{thm:m3f3-spin}
+Let $P^2(\F_3)$ denote the $13$ projective lines of $\F_3^3$. For translation-invariant
+alternating forms $A(h)$ over $\F_4$ on $M_3(\F_3)$ (resp.\ $\mathrm{Sym}_3(\F_3)$), the
+following $\GL_3(\F_3)^2$-equivariant Clifford spin models exist:
+\begin{center}
+\small
+\begin{tabular}{@{}lrrllrr@{}}
+\toprule
+Model (group) & $k$ & pairs & $(a_j,r_j)_{j=0}^3$ & Cut / score & $b$ & $M_3/M_1$\\
+\midrule
+\texttt{M1} ($M_3(\F_3)$) & $26$ & $338$ & $(26,0),(8,2),(2,8),(0,26)$ & count ($m=26$) & $0$ & $13/5=2.60$\\
+\texttt{M1} ($M_3(\F_3)$) & $26$ & $338$ & same & range-$2$ ($T=2$) & $0$ & $>2.46$\\
+\texttt{M\_line} ($M_3(\F_3)$) & $26$ & $4056$ & $(26,0),(2,0),(0,2),(0,26)$ & count ($m=26$) & $0$ & $13/6\approx 2.167$\\
+\texttt{M1\_sym} ($\mathrm{Sym}_3(\F_3)$) & $13$ & $169$ & $(13,0),(4,1),(1,4),(0,13)$ & $\maj_{13}$ ($m=1$) & $0$ & $131{,}072/55{,}589$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, allowing $r_1>0$ breaks $M_3/M_1>2$ even at range $1$ on the $15$ non-Fano
+symmetric matrices (via \texttt{M1\_sym}). Conversely, on $20$ symmetric matrices of
+$\mathrm{Sym}_3(\F_3)$ ($0$, the $7$ rank-$1$ points $P_0,\dots,P_6$, the $9$ rank-$2$ lines
+$L_0,\dots,L_8$ with $L_6=P_4+P_5,L_7=P_4+P_6,L_8=P_5+P_6$, and the $3$ unique $8$th $3$-cube corners for
+$(0,1,3),(0,2,4),(6,7,8)$---the other $6$ triples having $0$ valid $8$th corners in all of
+$M_3(\F_3)$), every radial $b=0$ binary $1$-cut in every $\F_2$-linear abelian category
+satisfies $M_3/M_1\le\frac{205}{69}<3$.
+\end{theorem}
+
+\begin{proof}
+Setting $M_{uv}(h)=\mathbf{1}_{u^{\mathsf T}hv\ne 0}$ (bipartite for \texttt{M1},
+symmetric for \texttt{M1\_sym}) and $M_{LL'}(h)=\mathbf{1}_{\rk(h|_{L\times L'})=2}$ for
+\texttt{M\_line}, $\F_2$-rank checks on the orbit representatives verify every $(a_j,r_j)$
+pair, and exact binomial sums verify $b=0$ and the stated $M_3/M_1$ ratios (with
+$13/5>\pi/\arccos(1/3)>131{,}072/55{,}589>13/6>2$) \vt{III.1--III.2}. (Note that
+\texttt{M1} has correlation $B_1/B_0=\frac{3}{13}<\frac13$, so it does not realize the
+$\frac13$-correlation Student-$\nu$ target.) For the $20$-matrix bound, checking all
+$338$ rank-$1$ matrices of $M_3(\F_3)$ confirms that only $(0,1,3)$, $(0,2,4)$, and
+$(6,7,8)$ admit an $8$th $3$-cube corner (all symmetric). Letting $\pi_{p,L}$ project
+$U_0$ ($\dim z=x+y$) onto $C_p$ along $C_L$, a full $3$-cube satisfies
+$\rk(\pi_a+\pi_b+\pi_c)\le 2(3x-z)$ while a $7$-vertex triple satisfies
+$\rk(\pi_a+\pi_b+\pi_c)\le 5(3x-z)$ (via three disjoint kernel pieces of dimension
+$\ge 2z-5x$). Summing the $8$ triples cancels all pairs except $(0,6)$ and $(0,7)$,
+giving $(z-x)/2=\rk(\pi_{0,6}+\pi_{0,7})\le(2\cdot 2+6\cdot 5)(3x-z)=34(3x-z)$, i.e.\
+$69z\le 205x$.
+\end{proof}
+
+\begin{proposition}[Failure of classical $L_2$ negative type for $d^2=2\rk$ \vt{III.1--III.2}]\label{prop:l2-fail}
+Testing the zero-sum hyperplane character $c_x=+1$ on $\{\langle y,x\rangle=0\}$ and
+$-\frac12$ on $\{\langle y,x\rangle\ne 0\}$ against $d^2(x,z)=2\rk(z-x)$ yields strictly
+positive values $E_{AA}+E_{BB}-2E_{AB}=+\frac59$ on $H_{81}$ (eigenvalue $-10$ of
+$3-2\rk$ at $y=(0,1,1,1)$), $+\frac{38}{2187}$ on $M_3(\F_3)$ (eigenvalue $-76$ at
+$y=\operatorname{diag}(1,1,0)$, shells $[1,338,8112,11232]$), and $+\frac29$ on
+$M_2(\F_3)$ (eigenvalue $-4$ at $y=\operatorname{diag}(1,1)$), whereas $H_{27}$
+($x_1=0$) is exact $L_2$ (value $-3$ at weight $1$, $0$ at weight $\ge 2$). Thus
+classical Fourier PSD does not hold for $2\rk$ (and cannot be imposed on non-commuting
+binary count moments), without contradicting $\mathrm{CAT}(0)$ nonpositive curvature.
+\end{proposition}
+
+%----------------------------------------------------------------------
+\section{Dimension-Free Middle-Levels Comparison and \texorpdfstring{$\F_3^5$}{F3^5} Escape}\label{sec:midlevels}
+
+For $d=2k+1$ ($k\ge 3$) over $\F_3$, let $v=\qbinom{d}{k}_3$ be the size of each middle
+level, $B$ the incidence relation (degree $(3^{k+1}-1)/2$), and $C$ the complement
+relation (degree $3^{k(k+1)}$). Demanding $5$ bits on every $C$-edge ($M=5v3^{k(k+1)}$)
+and supplying $8\cdot 3^{k^2}$ bits on every $B$-edge gives supply-to-demand ratio
+$x_d=\frac{12}{5}(1-3^{-k-1})$. Define the optimal ordinary rate
+$\rho_k:=\kappa/M=f_d(x_d)=\max_{p\text{ ordinary}}(c-xb)$ (where $b,c$ are the mean
+prices on $B,C$), and let $g_d(x)=\max_p(i(p)-xb)$ where $i(p)$ is the mean price on
+independent uniform opposite-layer pairs, with limit $g(x)=\lim_{d\to\infty}g_d(x)$.
+
+\begin{theorem}[Dimension-free projected selector \vt{III.3}]\label{thm:mid-514}
+If every finite ternary square-root matrix rank table satisfies homogeneous binary wire
+admissibility ($\cH_{\F_2}$), then $\rho_k>\frac{1}{514}$ for every $k\ge 3$.
+Equivalently, a single implementation achieving $(\log K)/n\le M/514$ at any $k\ge 3$
+refutes $\cH_{\F_2}$ on ternary square-root rank tables.
+\end{theorem}
+
+\begin{proof}
+Embedding each $U\le\F_3^r$ as $U\oplus U^\perp\le\F_3^{2r}$ and choosing a common
+transverse $r$-space after a finite ternary field extension converts subspace lists into
+matrix-rank tables, so homogeneous admissibility applies to all finite weighted flag
+lists. For $k\ge 5$, sample independent uniform linear maps $H:\F_3^{2k+1}\to\F_3^{k-4}$
+and $G:\F_3^{2k+1}\to\F_3^9$ and map $U\mapsto G(U\cap\ker H)$. Complementary inputs
+yield independent uniform images; incident inputs remain nested with rank jump $0$ or
+$1$, so jump probability from $i$ to $i+1$ is exactly $P_i-Q_i$ (difference of
+cumulative rank probabilities). A chart in $\F_3^9$ with $36$ codimension-$2$ seeds
+($H_{i,a,b}=\{z_{2i-1}=az_0,z_{2i}=bz_0\}$) and one hyperplane $H_0=\{z_0=0\}$ at
+$m=\frac{47}{10},T=68$ has returned-wire selector cost $J<277.6$ \vt{III.3}. Letting
+$z_i=\Pr[\dim(U\cap\ker H)-i\ge 1]\in[3^{-i-1},3^{-i}/2]$ ($i=4,5$) and clipping excess
+nullity $\ge 2$ (probability $\le 3^{-2i}/48$), the objective is biaffine on the
+rectangle $[3^{-5},3^{-4}/2]\times[3^{-6},3^{-5}/2]$. Exact outward rational enclosures
+at all four vertices give lower bound $>540{,}240/10^6$, and subtracting the tail error
+$\frac{123}{5}(3^{-8}+3^{-10})/48$ still exceeds $2776/5140=J/514$ \vt{III.3}. Direct
+unprojected charts handle $d=7$ ($T=35$, cost $<147$, gap $>0.346$) and $d=9$ ($T=72$,
+cost $<296$, gap $>0.702$), both exceeding $1/514$.
+\end{proof}
+
+\begin{theorem}[Asymptotic sandwich for the unrestricted rate \vt{III.3}]\label{thm:mid-sandwich}
+The unrestricted middle-levels rate satisfies
+\[
+ g(12/5) \;\le\; \liminf_{k\to\infty}\rho_k \;\le\; \limsup_{k\to\infty}\rho_k \;\le\; g(37/20).
+\]
+Specifically, for every $k\ge 6$ and $x\ge\frac{11}{20}$, $f_d(x)\le g_d(x-\frac{11}{20})$.
+By contrast, in the relaxation imposing $\mathrm{CAT}(0)$ and all zero-supply
+identities, the optimum satisfies
+$0\le\rho_k\le Z_k=\lambda(1-\frac{12}{5\sqrt{d}})+O(\sqrt{\log d}/d)$ with
+$\frac12\le\lambda\le\frac{199}{250}$ and $Z_k>\frac{1}{18}$ (where
+$\lambda=\inf_{h\ge 2,n\ge 1}(\log R(nK_h))/(n\binom{h}{2})$).
+\end{theorem}
+
+\begin{proof}
+For any ordinary price $p$, let $c_j$ be the cross-layer mean at intersection dimension
+$j$ ($c_0=c$) and $a_j$ the same-layer mean at exchange distance $j$. Put
+$\alpha=\sqrt{2}-1$. In the $\mathrm{CAT}(0)$ extension, two $4$-tuples $A_i,B_i$ obey
+$\sum_{i\ne i'}(p(A_i,A_{i'})+p(B_i,B_{i'}))\le\sum_{i,j}p(A_i,B_j)+(3\alpha-1)\sum_i p(A_i,B_i)$
+(proved by subdividing opposite matched pairs in parallel and applying
+$e+f\le\sqrt{(u+v)^2+(s+t)^2}\le s+t+\alpha(u+v)$). Applying this to the two explicit
+ternary block configurations over $\F_3^k\oplus\F_3^k$—diagonal copies of $U_{xy},V_{xy}$
+(size $3$) and $(I,-I,J,-J),(K,-K,H,-H)$ (size $2$)—gives
+\[
+ c-c_j\;\le\;\tfrac32\alpha a_j\quad(j=1,2),\qquad
+ c-c_1\;\le\;\tfrac12\big((1+3\alpha)a_1-a_2\big).
+\]
+For independent sites, $P_2/P_1\le\frac{3}{64}$, so $P_1\ge 3\alpha P_2$; whether
+$a_2\le a_1$ or $a_2>a_1$, we get $\sum_{j=1}^2 P_j(c-c_j)\le 3\alpha(1-P_0)b$. Since
+$P_0=\prod_{j=1}^k\frac{1-3^{-j}}{1-3^{-k-1-j}}\ge\prod_{j=1}^7(1-3^{-j})(1-\frac{1}{2\cdot 3^7})>\frac{14}{25}$
+and $\sum_{j\ge 3}jP_j\le\frac{3}{11232}$, we obtain
+\[
+ c-i(p)\;\le\;\left(3\alpha\frac{11}{25}+\frac{6}{11232}\right)b\;\le\;\frac{11}{20}b
+\]
+using $\alpha<41422/100000$ \vt{III.3}. Taking maxima yields
+$f_d(x)\le g_d(x-\frac{11}{20})$; combining with the random-flag quotient limit
+$\lim_d f_d(x)=g(x)$ (valid up to error $O(3^{-k/2})$) gives the sandwich.
+\end{proof}
+
+\begin{theorem}[Five-dimensional $\F_3^5$ two-level escape and optimal radial selector \vt{III.3}]\label{thm:f35-escape}
+On the uncentered middle levels $\cL_2\cup\cL_3$ of $\F_3^5$, let $E_C,E_B,E_A$ be the
+mean prices on complements, inclusions, and adjacent same-layer pairs. Every metric in
+the cut-plus-two-level cone satisfies $2E_C\le 3E_B+E_A$, whereas the square-root
+subspace metric violates it strictly: $2\sqrt{5}>3+\sqrt{2}$. Moreover, the mixed
+integral supply of $89$ bits per incidence and $2$ per adjacent pair against $1$ per
+complement has strict price slack ($13\cdot 89+312\sqrt{2}<729\sqrt{5}$). Among all odd
+prime powers $q$ and all $k\ge 2$, the optimal inclusion-only centered radial selector
+rate occurs at $(q,k)=(9,2)$ (exceeding $7093/10^6$), and under supply-to-demand ratio
+$\ge 2$ at $(q,k)=(5,2)$ (exceeding $4264/10^6$); at $(q,k)=(3,2)$ ($\lambda=\frac{104}{45}$),
+the centered rate exceeds $1617/10^6$.
+\end{theorem}
+
+\begin{proof}
+All exact rational and $10^{16}$-scale integer square-root checks are verified in
+\vt{III.3}.
+\end{proof}
+
+%----------------------------------------------------------------------
+\section{Octagon Non-Rigidity, Chord Obstructions, Nonaffine Criteria, and Walks}\label{sec:g64}
+
+Let $G_{64}\le\SL_2(\F_2[z]/z^4)$ be the cubic Cayley graph generated by the involutions
+$a=I+ze_{12}$, $b=I+ze_{21}$, and $c=I+z\mathbf{1}\mathbf{1}^{\mathsf T}$ (girth $8$,
+$96$ edges, $192$ two-step chords, $24$ alternating octagons, shell counts
+$(1,3,6,12,21,17,4)$, $672$ pairs at distance $5$ or $6$). Write $s=\sqrt{2}$ and
+$\lambda=2+s$, and let $R$ be the least radius of a ball covering three distinct sites,
+with uniform hold-$\frac14$ step energy $E$. Paper~26 proved $R^2\le\lambda E/3$.
+
+\begin{theorem}[Octagon non-rigidity, stability, and tree-product strictness \vt{III.4}]\label{thm:g64-nonrigid}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Non-rigidity at equality.)} Equality $R^2=\lambda E/3$ does not fix the
+full degree-flag table $D_{64}^*$:
+\begin{itemize}[leftmargin=1.5em]
+\item Using polar embeddings of the even subgroup in symplectic $\F_8^4$ and $\F_{16}^4$
+(point scores $(s,0,0,-s)$, plane scores $(1,1,-1,-1)$), we obtain a squared binary
+weighted-flag table $J$ with shell squares $(0,1,\lambda,3+2s,2\lambda,3+2s,2\lambda)$
+(differing from $D_{64}^*$ on all $672$ pairs at lengths $5,6$), together with eight
+models over $\F_{16}$ lowering disjoint $16$-pair matchings of length $6$ from $2\lambda$
+to $\lambda$. Together with $D_{64}^*$, their convex hull is a simplex of dimension at
+least $9$ of squared binary weighted-flag equality tables.
+\item A Euclidean cone over $G_{64}$ (edges $\pi/4$) with new edges of arbitrary lengths
+in $[7\pi/8,\pi]$ on all $672$ pairs of length $5,6$ gives a complete $\mathrm{CAT}(0)$
+family with $672$ continuous parameters.
+\item A spherical surface $S_u$ ($u\uparrow 1$) glued from $24$ regular spherical
+octagons gives complete $\mathrm{CAT}(0)$ equality tables in which all $24$ octagon
+centers are distinct and every three-color $3$-step path has strictly larger square
+$d^2(x,w)/u-\lambda=\frac{(16-8\sqrt{2})(1-u)}{4-2u(1-1/\sqrt{2})}>0$.
+\end{itemize}
+\item \emph{(Stability, stricter walks, and tree-product strictness.)} Writing
+$\delta=\lambda E/(3R^2)-1$, every face obeys $|e_i-k|,|d_{3,i}-\lambda/2|,|d_{4,i}-2|=O(\sqrt{\delta})$.
+Mixing edges with nonbacktracking $5$-step paths in ratio $300{:}1$ (or additionally with
+the even-side permutation $x\mapsto x(abc)^2$ in ratio $600{:}1{:}1$) yields sharp
+$\mathrm{CAT}(0)$ bounds $R^2\le\frac{301\lambda}{3(300+c_3)}E'$ and
+$R^2\le\frac{602\lambda}{3(600+c_3+\lambda/2)}E''$ ($c_3=3+2s$), fixing all squared
+distances at lengths $1$ through $5$ (and the $16$ even length-$6$ pairs). On every
+$\ell_2$ product of real trees (with no center hypothesis),
+\begin{equation}\label{eq:tree-4500}
+ R^2 \;\le\; \frac{\lambda - 2^{-4500}}{3}\,E.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a)'s polar $\F_8,\F_{16}$ homomorphisms, exact disjointness of the eight length-$6$
+matchings ($8\cdot 16=128$ pairs), and $D_{64}^*$ histogram are checked in \vt{III.4}.
+For the $672$-parameter cone, every simple cycle has length $\ge 2\pi$ (since
+$2(7\pi/8)+\pi/4=2\pi$), ensuring concavity of $r\cos\min(\pi,d_L(u,w))$. For $S_u$, no
+closed local geodesic has length $<2\pi$ for $u$ close to $1$ (any limit in $S_1$ is a
+face boundary, and approaching curves cannot exit through third edges or close inside a
+convex open hemisphere), so the Euclidean cone is complete $\mathrm{CAT}(0)$ with exact
+excess polynomial verified in $\Q[\sqrt{2}]$ \vt{III.4}.
+
+For (b), the mixed walks satisfy $A_5\ge c_3T/\lambda-(159+98s)\delta$ and
+$A_6^+\ge T-(266+232s)\delta$ with $159+98s<300$ and $266+232s<600$ \vt{III.4}. For a
+single $\mathrm{CAT}(0)$ factor containing no flat disk, equality $X_2=\lambda X_1$ on a
+face forces collinearity of both parity sets and scalar increments obeying
+$v_i+v_{i+2}=\sqrt{2}v_{i+1},v_{i+4}=-v_i$. Global equality forces cube descent (rank
+$89$ verified over $\Q$ in \vt{III.4}), yielding adjacent-level magnitudes $(1,\rho,1)$
+or $(1,\rho,\rho^2)$ ($\rho=1+\sqrt{2}$); the first contradicts a farthest label on
+levels $1$--$2$, and the second forces $ab=ba=bc=bcba=abcb$, contradicting distinct
+coordinates of $ab,abcb$. On trees ($\le 62$ unlabeled vertices, $\le 125$ edges), the
+determinant height bound $125!\cdot 1152^{125}<2^{2250}=M$ in $\Z[\sqrt{2}]$ gives
+spectral gap $\ge 1/M^2=2^{-4500}$, yielding \eqref{eq:tree-4500}.
+\end{proof}
+
+Next, we rule out $3$-term, $4$-term, and any $\le 4$-profile binary wire sums for the
+$m$-bit-per-chord demand on $G_{64}$ (price $192m\sqrt{\lambda}$ with selector cost
+$32\log K$ and arbitrary edge-varying, branch-varying local binary arrays).
+
+\begin{theorem}[Leg-ownership chord obstructions on $G_{64}$ \vt{III.5}]\label{thm:chord-bounds}
+Demand $m\ge 1$ bits on each of the $192$ two-step chords of $G_{64}$ with supply solely
+on the $96$ edges. Write $B_K$ for the maximum total edge width among $K$ arbitrary
+binary branches. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For $K=3$ branches (or $3$ groups of rank overhead $t$), $B_3\ge 368m-12(t+1)$;
+thus $B_3\ge 368m-12$ ($367{,}988$ at $m=1000$, ruling out $354{,}719$).
+\item For $K=4$ branches (or $4$ groups of overhead $t$), $B_4>360m-12(t+3)$; thus
+$B_4>360m-36$ ($359{,}965$ at $m=1000$).
+\item For \emph{any} number of branches using at most four distinct edge-width profiles
+of totals $B_j$ and multiplicities $n_j\ge 1$,
+\[
+ 32\log\sum_j n_j 2^{B_j/32} \;\ge\; \tfrac{1774}{5}m \;>\; 192m\sqrt{2+\sqrt{2}}.
+\]
+Hence at least \emph{five} distinct supply profiles are necessary under this selector test.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any pairwise compatible selection of leg cuts $X_j$ (some shores disjoint), nested
+pivot elimination gives $1\le\sum_j 2^{-b(X_j)}\rk_{X_j}(T_j)$, where $b(X)$ counts
+separated demand bits. Removing one end of an internal bit incurs $0$ deficit loss;
+removing one end of a crossing bit costs at most $2$ units.
+
+(a) Encode vertices as $(p_0,p_1,p_2,z_{12},z_{02},z_{01})\in\F_2^6$ with
+$z_{ij}+z_{ji}=p_ip_j$. Each color-$i$ shore partitions into $4$ octagons cutting all
+$32$ chords and $8$ edges of that color. Nine exact integer cut-packing certificates
+cover $1{,}536$ of the $2{,}304$ ordered choice pairs, directly forcing
+$B_3\ge 368m-12(t+1)$ \vt{III.5}. The remaining $768$ pairs have distinct colors and a
+unique disjoint cross choice. Assuming $B_3<368m-12(t+1)$, conflict analysis and left
+translation normalize $(L,R,H)=(O(0,1,0,0),O(1,1,0,0),O(2,0,0,0))$ with $H$ the unique
+deficient octagon on its shore (deficit $\ge 16m+t+2$). Picking fresh disjoint
+maximum-deficit octagons $L',R'$ (deficit $\ge 4m+t+2$) and reassigning individual
+shared demand legs loses at most $(2m,0,16m)$ in deficits (exhaustively checked as
+$\{(0,0,0),(0,0,8),(2,0,16)\}$), leaving three disjoint leg cuts of deficit $\ge 2$ after
+subtracting $t$, a contradiction.
+
+(b) For $k$ owners of intersecting octagons with private capacities
+$q_j=\lfloor(\delta_j(X)-\theta)/(2m)\rfloor$ (merging equal choices with minimum
+capacity), Hall's marriage theorem~\cite{Hall} guarantees disjoint leg cuts whenever
+$\sum_{j\in J}q_j\ge\sum_e(n_e-\min(2,n_e,\ell_e))$ for every subset $J$. Two-color
+matching exhaustion excludes $\le 2$ colors, reducing to four groups $P,Q,B,C$ with
+$D_{P,0},D_{Q,0}\ge 8m+4\theta$ and $D_{B,1},D_{C,2}>16m+4\theta$. Checking all $16$
+normalized configurations (with $9\times 20$ refinements using the $220$ weak compositions
+of $9$ per shore) leaves zero failures \vt{III.5}.
+
+(c) Variable thresholds $\theta_j=\lfloor(360m-B_j)/12\rfloor$ yield
+$\sum_j n_j 2^{-\theta_j}\ge 1$. If the bound fails, some $B_H>360m-12$ with $m\in\{1,2\}$
+and $n_H=1$; setting $\theta_H=1$, $\theta_j=3+\lceil\log n_j\rceil$ gives capacities
+$(1,4,4,4)$, and checking all $6\cdot 16^3=24{,}576$ color-shore configurations finds a
+Hall-feasible selection in every case \vt{III.5}.
+\end{proof}
+
+\begin{theorem}[Four-group partial-transpose bound and local nonaffine criterion \vt{III.5}]\label{thm:nonaffine64}
+Let $A$ be a four-group binary tensor displayed as a block matrix with block-span
+dimension $k$ and blockwise transpose $A^\Gamma$. Then $\rk A\le k\,\rk A^\Gamma$.
+Consequently, at any site $v$ of a $1$-term binary network with $d$ demand bits, $s$
+supply bits ($\sigma=s-d$), partition of remaining sites into $H=J\sqcup J'$ and
+$T=P\sqcup P'$, $X=\sum_{u\in H}M_{vu}$, and $g=X-2\sigma-q(P\cup J)-q(P\cup J')$
+(where $q(C)$ sums crossing supply minus demand among remaining sites), if the local row
+space contains all cosets of $K\le U$ with $t=\dim U-\dim K$, then $3(d-t)\ge g$; in
+particular, $g>0$ excludes affine support at $v$.
+
+Applied to $G_{64}$ (with $10^{80}$-scale exact enclosures), the width-$17$ profile
+($D=5856,S=6592$, cosine gap $55{,}489{,}848/10^6$, linear gap $13{,}358{,}611/10^6$,
+strict cuts via grounded Laplacian pivots), the width-$3$ profile ($D=2004,S=2130$,
+cosine gap $5{,}043{,}304/10^6$, linear gap $-4{,}588{,}939/10^6$), and the $32$-site
+unit profile for the alternative flag table $J$ ($D=225,S=256$, gap $1{,}392{,}892/10^6$,
+minimal at $n=16$ per parity) all force strictly nonaffine support at \emph{every} site
+($g=5$ and paired $g=158$ for width $17$, $g\in[14,18]$ for width $3$, and $g\ge 5$ for
+$J$).
+\end{theorem}
+
+\begin{proof}
+To prove $\rk A\le k\,\rk A^\Gamma$, pass to an infinite extension and pick a block-row
+combination with maximal block-span dimension $r$. Place $r$ independent blocks first;
+all trailing blocks lie in their span. Putting the joint row space of these $r$ blocks
+in the first $z$ coordinates, induction bounds the trailing block columns $N$ by
+$r(\rk A^\Gamma-z)$; discarding the first $z$ columns in each of the $r$ blocks costs
+at most $rz$ and leaves residual block span $\le k-r$, adding $(k-r)\rk A^\Gamma$.
+Applying this to the coset-indicator matrix $L=RW$ ($\rk R=2^t$, $r_C(L)\le 2^{s-t}$,
+$r_C(R)\le 2^{q(C)}r_C(L)$) gives $2^{t-d+X}\le r_H(R)\le r_{P\cup J}(R)r_{P\cup J'}(R)\le 2^{q(P\cup J)+q(P\cup J')+2(s-t)}$,
+i.e.\ $3(d-t)\ge g$. All finite profile, Laplacian, and gap evaluations are verified in
+\vt{III.5}.
+\end{proof}
+
+We conclude Part~III with two sparse translation-walk analyses relevant to matrix-rank
+variance comparisons ($2v\le B(P)E_P$).
+
+\begin{theorem}[Sparse rank-$1$ ternary walk and Mersenne moment-column walk \vt{III.6}]\label{thm:walks}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{($k=25$ rank-$1$ ternary walk.)} On $M_{25}(\F_3)$ ($d=625$), there exists a
+list of $m=1438$ signed rank-$1$ pairs $(u_i,v_i)$ (distinct up to sign) hitting every
+nonzero $T$ at least $h=278$ times, with at most $359$ vectors in any codimension-$2$
+subspace and $179$ in any codimension-$12$ subspace (union bound $<0.63$ via exact
+binomial/Chernoff tails \vt{III.6}). Its spectral gap is $\gamma=\frac{417}{1438}$,
+demanding $417$ bits per $\pm X$ pair against $\le 32$ terms suffices for
+$B(P)\le\frac{191}{4}$ (passing the $35$-step entropy threshold $47.752561$), and every
+projected rank probe passes the $1$-term first-power test—yet the square-root word
+metric fails ($A>\frac{99}{100}\sqrt{60}>\frac{2881}{417}$).
+\item \emph{(Mersenne-prime moment-column walk.)} For $p=2^{127}-1$ (verified prime by
+Lucas--Lehmer $c_{125}\equiv 0\pmod p$), $d=65^2=4225$, and $100d$ scaled moment columns
+$a_{z,j}u_z$ ($u_z=(1,z,\dots,z^{d-1})^{\mathsf T}$, $0\le z<2d$, $0\le j<50$), the
+heat criterion succeeds at $B\le\frac{13}{2}d$. Every linear matrix pencil probe
+$L(X)$ obeys the sharp bound
+\[
+ \max_X\rk L(X)\;\le\;\frac{r(d+1)-\Delta}{2}\;\le\;\frac{d+1}{2}E\;=\;2113E
+\]
+(attained to within $1/(p-1)$ by Hankel matrices). For signed subset sums up to size $6$
+($N=1{,}088{,}651{,}720$, $A=6{,}456{,}249{,}900$; verified collision-free for $a_{z,j}=6^j$),
+every weighted flag of matrix degree $\le 95{,}382{,}505$ per line obeys $W\le\frac{13}{2}E$.
+A probabilistic selection gives $W\le 6E$ on every Hilbert list (exponential moment
+$<489/100$), yet \emph{every} single line in isolation fails $W\le\frac{13}{2}E$ for
+every choice of $50$ scales (by a $50$-dimensional torus ball-packing bound at
+$x=\frac{77}{200}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All primality, Chernoff, binomial, signed-sum, heat-entropy, exponential-moment, and
+torus-volume inequalities are verified in exact integer and rational arithmetic in
+\vt{III.6}. The matrix-pencil bound follows by taking minimal-degree polynomial column
+and row bases $A,B_0$ of $C(Z)=L(u_Z)=AXB_0$, yielding
+$\sum\alpha_i+\sum\beta_i+\Delta\le r(d-1)$ and $\max\rk\le r+\min(\sum\alpha_i,\sum\beta_i)$.
+\end{proof}
+
+%======================================================================
+\part{Masked Permutation Equality, Cacti, and Exact Minima}
+\label{part:IV}
+
+Throughout Part~IV, let $D=2^d$, $b=d^2$, $n=Db$, and $N_d=2n+Dd$. The total polynomial-time
+language $\PermEq$ reads two $D\times b$ binary banks $X,Y$ and a control list $A$ of $D$
+words of $d$ bits (taking the largest $d$ fitting $N_d\le N$, ignoring trailing bits),
+rejecting nonpermutations and otherwise accepting iff $Y_{\pi(i)}=X_i$ for all $i$. Every
+data bit is essential, so $S_{\min}\ge 2n-1$. Gates have fan-in $2$, arbitrary $B_2$
+tables, and arbitrary fan-out.
+
+%----------------------------------------------------------------------
+\section{Disclosure Certificates, Global Sliding Mask, and Bounded Supports}\label{sec:mask}
+
+\begin{theorem}[Multi-scale conditional disclosure certificate bound \vt{IV.1--IV.2}]\label{thm:disclosure}
+For any exact full-$B_2$ circuit of size $S$ for $\PermEq$, draw a uniform permutation
+$A$ and independent fair matched bits $W=X$ ($Y=P_\pi X$). Allow a deterministic decision
+tree given $A$ pinning an expected $\mu$ bits (path $P$), followed by a deterministic
+record $T=T(A,W)$, a predecessor-closed omitted region whose boundary values are fixed on
+all same-transcript hybrids, and sample-dependent gate certificate weights $w_{gi}\ge 0$
+(summing to $\ge 1$ on differing positions for every same-transcript alternative changing
+the gate label). With $k_g=\sum_i w_{gi}$, independent $2^{-j}$-thinning $B_j$,
+$Q_J=\E\sum_g\min(k_g,2^J)$, and $\cH_J=\frac1J\sum_{j<J}2^j H(T\mid A,P,B_j,W_{\overline B_j})$,
+every pair of integers $J\ge 1$, $R\ge 2$ satisfies
+\begin{equation}\label{eq:disclosure}
+ \left(\frac{J}{R-1}+81920\right)Q_J
+ \;\ge\; J\left(n-\mu-\frac{S2^{R-2}}{D}-\frac{10}{3}\cH_J\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $m=4096$ and $\phi=(1+\sqrt{5})/2$. Using $\phi^{200}=F_{200}\phi+F_{199}<2^{139}$
+\vt{IV.1--IV.2}, we have $\log\phi+H_2(1/m)<\frac{139}{200}+\frac{14}{4096}<\frac{7}{10}$.
+At stage $j$, iteratively reveal any bit with conditional probability $<1/m$ and any
+pair pattern $(a,b')$ of probability $<1/m$ (revealing the second only when the first
+equals $a$). Each step loses entropy $\le\frac{7}{10}$ per expected deleted bit, so
+persistent regularization deletions $D_j$ and final entropy deficit $\Delta_j$ obey
+$\frac{3}{10}\E D_j+\E\Delta_j\le t_j:=H(T\mid A,P,B_j,W_{\overline B_j})$ (by future
+thinning independence). Exceptional gates $e_j$ (neither constant nor a signed surviving
+bit) split into gates with forcing literals on $\le 1$ position (cost $\le 4mQ_J$) and
+$\ge 2$ positions (cost $\le 2mQ_J$, via telescoping $\E[M_{j+1}]\le M_j/2-I_j/4$),
+giving $\sum_{j<J}2^j\E e_j\le 6mQ_J$. Recording exceptional labels and enforcing formal
+gate identities adds $\le\frac{10}{3}(t_j+\E e_j)$ lost bits. Unmet surviving positions
+are injective (by splicing $X$ and $Y$ along origin carriers), at most $S2^{R-2}/D$
+pairs are short, and nonshort meetings consume $\ge R-1$ disjoint carriers of mass
+$\le p_jQ_J$. Summing $2^j$ times the count and using $6m\cdot\frac{10}{3}=81920$ proves
+\eqref{eq:disclosure}.
+\end{proof}
+
+A striking consequence of allowing fixed wire reorderings is that a global quadratic
+mask can be pushed across an \emph{arbitrary} word permutation in strictly linear size.
+
+\begin{theorem}[Eight-lane global sliding quadratic mask \vt{IV.1--IV.2}]\label{thm:sliding-mask}
+For every $d\ge 3$ and every exact full-$B_2$ decision circuit $C$ for $\PermEq$, there
+is an exact circuit $C'$ of size $|C|+O(N)$ feeding $(F(X),G_\pi(Y),\pi)$ to $C$, where
+$G_\pi=P_\pi FP_\pi^{-1}$ and $F$ is the global sliding quadratic involution
+$q_j=X_j+X_{j+2u}$, $z_j=q_jq_{j+u}$, $B_j=\sum_{a=0}^{L-1}z_{j+a}$, $F(X)_j=X_j+B_j$
+($u=n/4$, $L=u/2-1$) laid out in eight lanes of core chunks plus tail remainders. Each
+mask has polar rank $n/4-2$ and entropy $\Theta(n)$, and on accepting samples with record
+entropy $h$ and error count $E$ satisfying $h+E=o(n)$ (even with $o(n)$ control-dependent
+matched pins), the $n$ first-bank interface gates alone have optimal certificate mass
+$\Theta(n^2/(h+1))$.
+\end{theorem}
+
+\begin{proof}
+A self-contained $O(Dd(w+d))$-gate permutation router for $w$-bit payloads uses exact
+binary splits via $2^{50}$ bipartite expander matchings ($\eta=2^{-24}$) and unique-slot
+peeling on an $8$-regular slot multigraph with full-bucket path repair. Writing $b=8m+r$
+($0\le r<8$), $a=Dr/8$, each core chunk of $z$ is local to one row; routing only $2$
+parities, $2$ last bits, and $r$ leftover bits per row from $\pi(i)$ to $i$ computes all
+half-period sums $H_v$ and extra chunks, and reverse routing ($\le 11$ payload bits per
+row each way) reconstructs every mask $B_{v,t}$ locally in $O(Dd^2+n)=O(N)$ gates. On
+the interface, setting $\ell=\lfloor L/(8(h+1))\rfloor$ and revealing all first-period
+bits outside one random position per length-$\ell$ block makes the output mask matrix
+upper triangular with unit diagonal, yielding
+$\sum_{g\in\mathrm{int}}\E\min(1,K_g/\ell)\ge\frac{3L}{8}-o(n)$ (and checkpointing masks
+at stride $s=\lceil u/\lfloor h\rfloor\rceil$ matches the upper bound).
+\end{proof}
+
+\begin{theorem}[Bounded-raw-support hybrid gate bound \vt{IV.1--IV.2}]\label{thm:bounded-supp}
+For each circuit node $v$, fix a control-independent set $U_v$ of physical data inputs
+(singletons for raw data, $\varnothing$ for controls). Let $T=T(A,W)$ be a deterministic
+record with $h=H(T\mid A)$, allowing a hybrid-safe omitted region per $(A,T)$ cell.
+Suppose each retained gate's accepting value is a cell-dependent function of a subset of
+$U_v$, and each retained gate equation $(u,v,g)$ uses at most $r\ge 1$ matched positions.
+Let $P_g$ count pairs of physical inputs in $U_u\cup U_v\cup U_g$ sharing a lane across
+opposite banks, and set $\delta_r=-\log(1-2^{-r})$. Then
+\begin{equation}\label{eq:bounded-supp}
+ \sum_g P_g \;\ge\; D\!\left(n - \frac{r}{\delta_r}h\right).
+\end{equation}
+In particular, if each gate chooses among $m$ fixed sets of $\le a$ raw positions, then
+$S\ge\frac{4D}{9m^2a^2}(n-3a\,2^{3a}h)$.
+\end{theorem}
+
+\begin{proof}
+Whenever the unqueried matched positions in a retained gate equation miss a binary
+pattern, reveal and remove all $s\le r$ of them. This lowers the entropy deficit by at
+least $\delta_r$ and entropy by at most $r-\delta_r$, so the expected step count is at
+most $h/\delta_r$ and final mean entropy is at least $n-h-(r-\delta_r)h/\delta_r=n-rh/\delta_r$.
+In any final cell, mark every unqueried position whose \emph{both} physical copies appear
+in one retained equation. Projection onto marked bits is injective: given two words
+agreeing there, splice $X$ from the first with $Y$ from the second; every retained gate
+equation is locally consistent and has full support on its unqueried matched bits, so
+topological evaluation forces acceptance and hence coincidence. Thus final entropy is at
+most the number of marks, and each fixed pair in $P_g$ matches with probability $1/D$
+over $A$. Summing gives \eqref{eq:bounded-supp}.
+\end{proof}
+
+%----------------------------------------------------------------------
+\section{Word-Hiding Entropy, Cacti, Three-Execution Corners, and Exact \texorpdfstring{$9$}{9}-Gate Minimum}\label{sec:cacti-9gate}
+
+Convert any trimmed full-$B_2$ circuit of size $S$ into a trivalent undirected accounting
+graph by inserting binary copy trees for fan-out and an output-$1$ test ($\le 3S+2$
+edges). Every deterministic circuit is both a single-copy parity (O1) and existential
+(O2) network.
+
+\begin{theorem}[Cut-change counterexample and word-hiding entropy survival \vt{IV.1--IV.2}]\label{thm:word-hide}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For $d\ge 20$ ($m=Dd$), prepending the permutation-commuting $O(S/d)$-overhead
+involution $P=\bigoplus u_iv_i$, $\psi_i=p_i\oplus x_ia_i\oplus P$, $z_i'=z_i\oplus\psi_i$
+(polar rank $2m+2$, mask entropy $m$) increases a balanced minimum terminal cut by
+\emph{exactly} $+2Dd$ in both physical width and sum of conditional edge entropies
+(verified at $m=1$: width $1\to 3$, entropy sum $0\to 2$ \vt{IV.1--IV.2}). By contrast,
+for any cut family $\cF$ lifted along a gatewise mask compiler with record $R$, the joint
+crossing transcripts $Z,Z'$ satisfy $|H(Z'\mid T)-H(Z\mid T)|\le H(R\mid T)$ once,
+independently of $|\cF|$.
+\item Define $h(T)=\sum_{w=1}^D H(T\mid A,X_{-w})$ and
+$B(G,T)=\sum_e\sum_{w=1}^D H(W_e\mid A,X_{-w},T)$, and set $L=d-3\lceil\log d\rceil>0$.
+Every trivalent O2 witness network for $\PermEq$ obeys
+\begin{equation}\label{eq:word-hide}
+ B(G,T) \;\ge\; L\big((1-3/d)n - h(T)\big).
+\end{equation}
+For any gatewise mask compiler with $k$ sextuple/quadruple blocks, adding the block
+disclosure $R$ gives $h(T,R)\le h(T)+10k+D$ and
+$B(G,(T,R))\le B(G',(T,R))\le O(B(G,T)+n)$. (For a different permutation-commuting mask
+$F(X)_w=L_0(X_w+V)+P\mathbf{1}$, $1$-word hiding forces $B(G',T)\ge(D-1)(n-h(T))$,
+whereas hiding $4$-word blocks absorbs it with $h_4(R)\le D(b+1)/4$ and $+O(n)$ cost.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In the $2$-bank lift, the $m$ disjoint $x_i\to(x_ia_i)\to a_i$ paths per bank carry
+fair bits across the balanced cut, forcing $+2m$, while placing the encoder on the right
+attains $+2m$. For the gatewise compiler, $Z$ and $Z'$ determine each other given $R$.
+
+(b) For each word $w$, take the $L$ consecutive shells of radii $0,\dots,L-1$ around its
+$b$ source terminals. Each matched target lies inside with probability $\le 3b2^L/D\le 3/d$;
+by O2 splicing, each shell determines all outside matched bits, losing at most
+$H(T\mid A,X_{-w})$. Each edge crosses at most one shell per word, so summing proves
+\eqref{eq:word-hide}. Block-subtotal disclosures and the $4$-word involution identity
+$P(F(X))=P(X)$, $F^2=I$ are verified in \vt{IV.1--IV.2}.
+\end{proof}
+
+\begin{theorem}[Trivalent cactus packing and permutation routing obstruction \vt{IV.1--IV.2}]\label{thm:cactus}
+Let $p(G)$ be the maximum number of prescribed terminal pairs connectible simultaneously
+by edge-disjoint paths in a trivalent graph $G$ with binary edge labels and sound O2
+local tests, and let $X$ be the vector of accepted pair bits.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item If $G$ is a cactus (each edge in at most one simple cycle), then $H(X)\le p(G)$, so
+at most $2^{p(G)}$ words are accepted (sharply attained for every such $G$). If deleting
+$F$ leaves a trivalent cactus, then $p(G)\ge p(G-F)\ge H(X\mid W_F)\ge H(X)-H(W_F)$.
+\item If deleting $F$ leaves an outerplanar graph (even over arbitrary finite alphabets),
+the chain-rule demands $c_i=H(X_i\mid X_{<i},W_F=w)$ admit a fractional routing with
+capacities $h_e=H(W_e\mid W_F=w)$.
+\item A connected $11$-edge binary XOR gadget (hexagon plus one chord, $4$ terminal stubs)
+has $p=1$ yet routes both pairs half-integrally; chaining $\binom{m}{2}$-gadget bit
+reversals before a trivalent Bene\v{s} network gives an $O(n(d+m))$-edge trivalent
+$\PermEq$ network (and $O(n(d^2+m))$-gate Boolean circuit) whose positive-entropy subgraph
+$G_\pi^+$ satisfies $p(G_\pi^+)=n/m$ (just $1/d$ at $m=d$) while routing all $n$ pairs
+half-integrally. Conversely, any fractional routing of total value $\lambda$ and edge
+loads $u_e$ satisfies $p(G)\ge\lambda^2/\sum_e u_e^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Discarding constant and complementary-duplicate coordinates, induct on nonleaf
+vertices. Splitting a bridge carrying a nonconstant bit $Z$ gives
+$H(U_j,Z)\le p_j^0+\delta_j H(Z)$ ($\delta_j\in\{0,1\}$), so
+$H(X)\le p_1^0+p_2^0+(\delta_1+\delta_2-1)H(Z)$, and $\delta_1=\delta_2=1$ joins the
+paths through the bridge. On a single cycle, three patterns $00,10,01$ on alternating
+pairs $X,Z,X,Z$ force two neighboring cut bits to share type $X$, enabling a $4$-arc
+splice violating $X$. In the noncrossing case, marking one edge in each empty arc of an
+exposed pair cuts every pair twice with capacity $2$ each, giving $2H(X)\le 2q$.
+
+(b) For any shortest-path metric $d$ on edge lengths $\ell_e\ge 0$, the cyclic gap
+weights $\omega_{ij}=\frac12[d(i,j)+d(i+1,j+1)-d(i+1,j)-d(i,j+1)]\ge 0$ telescope to
+$\sum_i c_id(s_i,t_i)\le\sum_e h_e\ell_e$, proving fractional feasibility by Farkas.
+
+(c) Alternating boundary pairs force crossing paths to share an edge at degree $3$.
+For the converse, ordering replicated paths uniformly at random and keeping paths first
+among conflicting replicas yields expected count $\sum f_P/C_P\ge\lambda^2/\sum u_e^2$
+by Cauchy--Schwarz.
+\end{proof}
+
+\begin{theorem}[Three-execution corners bound, shared-node min-entropy, and bypass peeling \vt{IV.3}]\label{thm:corners-hpi}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Three-execution splice and binary corners.)} Fix a selector with $M$
+independent matched bits, assign each vertex a permutation $\sigma_v\in S_3$, and let
+$d(u,v)\in\{0,1,2\}$ be $3$ minus the component count of $\{\sigma_u(i)\sigma_v(i)\}$.
+Suppose on every fiber of a record $T$ there is a compatible injection into $\F_2^M$ in
+which every edge label is determined by linear forms $L_e$ with
+$B-S_t=\sum d(f)-\sum d(e)\rk L_e\ge\delta>0$. Then $H(T)\ge 1$, and for $\delta\ge 4$,
+\begin{equation}\label{eq:corners}
+ H(T) \;\ge\; \frac{\log\log\delta - 21}{12}.
+\end{equation}
+On the $5$-processor relaxation ($B=88,S=78,\delta=10$, no degenerate direction
+\vt{IV.3}), even $k$ independent copies force diverging repair entropy
+($>\log(512/171)>1$ already at $k=1$).
+\item \emph{(Fixed-control near-minima and shared-node min-entropy.)} Any trimmed
+full-$B_2$ circuit of size $2M-1+r$ for $M$ fixed equalities contains at least $M-9r/2$
+direct XOR/XNOR pairs and at least $M-5r/2$ gate-disjoint comparison paths. For any
+$\PermEq$ circuit of size $S$ and any correct signed-predecessor bypass simplification
+per control $\pi$, letting $T_\pi$ be all remaining shared node values and
+$h_\pi=-\log\max_t\Pr[T_\pi=t]$ on uniform accepting data,
+\begin{equation}\label{eq:shared-minent}
+ S \;\ge\; R\big(M - \E_\pi h_\pi - SR2^R/D\big) \qquad (R\ge 1).
+\end{equation}
+\item \emph{(Bypass-peeling obstruction.)} Prepending the reversible $3$-XOR identity
+$t=x\oplus y$, $u=t\oplus y$, $v=t\oplus x$ on consecutive lane pairs before a
+column-by-column router gives $h_\pi=M$ for every control and every bypass
+simplification (since among all $4{,}096$ $3$-gate triples only XOR/XNOR triples work
+\vt{IV.3}), even though joint rewiring deletes the entire $3M/2$-gate layer.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The three-execution agreement space $R=\{a\in P,b\in Q,a+b\in U\}\le(\F_2^M)^2$
+satisfies $\dim(R/(R\cap D))\ge\delta$. If any degenerate type $(a,0),(0,b),(a,a)$ has
+image dimension $\mu\ge\delta/6$, fiber density is $\le 2^{-\mu}$. Otherwise a
+complement $R'=(Ah,B'h)$ of dimension $n>\delta/2$ makes every fiber coset corner-free
+in $(\F_2^n)^2$ (avoiding $(x,y),(x+h,y),(x,y+h)$ for $h\ne 0$; elementary double
+counting yields $\rho(n)\le(2^n+2)/(3\cdot 2^n)$). A self-contained Fourier density
+increment (analogous to~\cite{Shkredov}) proves that if $X,Y\subseteq\F_2^m$ are $\epsilon$-uniform with
+$\epsilon\le 2^{-12}\beta^{12}(pq)^4$ and $2^{-m}\le\beta^3(pq)^2/2$, any corner-free
+$A\subseteq X\times Y$ of relative density $\beta$ boosts density by
+$\tau=2^{-9}\beta^{12}$ on a subrectangle of relative size $\ge\tau^2$ (via
+$Z=\E(A-\beta XY)(x,y)A(x,z+x)A(z+y,y)$ and two Cauchy--Schwarz steps). Iterating at most
+$L=\lceil 128\alpha^{-11}\rceil$ times yields $\log n<2^{20}\alpha^{-12}$, proving
+\eqref{eq:corners}.
+
+(b) Cutting shared nodes creates a formula forest with $H\le 2r$ placeholders; each
+placeholder-free subtree splits cleanly into XOR/XNOR pairs, and each unary run carries
+at most two unpaired leaves (verified on all $2$-, $3$-, and $4$-leaf transfer tables in
+\vt{IV.3}). For \eqref{eq:shared-minent}, retaining one outgoing use per shared node
+produces a tree whose deleted edges are constant on the largest $T_\pi$-fiber of size
+$2^{M-h_\pi}$; splicing across each tree edge forces $\ge M-h_\pi$ edge-disjoint (hence
+gate-disjoint) paths. Lifting through bypasses and counting at most $R2^R$ short pairs
+per top gate (each matching with probability $\le 1/D$) yields \eqref{eq:shared-minent}.
+\end{proof}
+
+\begin{theorem}[Two-copy graph-cover lifts and exact $9$-gate minimum for $\PermEq_2$ \vt{IV.3}]\label{thm:9gate}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Two-copy graph covers.)} Fix a valid control on a trivalent binary O2
+network with $m$ donor accepting transcripts. Identify edge bit-columns up to complement
+and ignore constants; let $F$ be the number of nonconstant matched pairs whose terminals
+lie in distinct connected components of their class subgraph. In any lift with two
+copies per sheet and $L=12\ell m$ sheets ($\ell\ge 1$) where each donor occurs $12\ell$
+times per position at every vertex, the maximum simultaneous terminal disagreements
+$\nu$ obey $\frac{\ell}{\ell+1}F\le\nu\le F$ (all $5{,}635$ local swap targets checked
+for $\ell=1,2$ in \vt{IV.3}). On a single trivalent graph for $\PermEq$ with $m=4R+5$,
+\[
+ \sum_e H(W_e\mid\pi)\;\ge\; R\!\left[n\!\left(1-\frac{4}{m}-12\cdot 2^{2R-m}-\frac{3\cdot 2^{2R}}{D}\right)-(1+1/\ell)\E\nu\right].
+\]
+\item \emph{(Exact $9$-gate minimum fails $1$-copy $2$-sheet agreement.)} The total
+$6$-input permutation equality predicate ($D=2,b=1$, control $(g,h)$ requiring $g\ne h$
+and $Y_{i\oplus g}=X_i$) has exact full-$B_2$ circuit minimum $9$ gates ($7$ gates for
+the $5$-input variant omitting $h$). Exhaustive normalized-frontier enumeration (using
+the $32$-element symmetry group at depth $2$ for $6$ inputs) shows:
+\begin{center}
+\small
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+Inputs & Frontier counts by depth ($0$ upward) & $1$-path & $2$-path & $0,3,4$-path\\
+\midrule
+$5$ & $1,\,70,\,2545,\,7533,\,638,\,104,\,6,\,1$ & $1{,}600$ & $1{,}024$ & $0$\\
+$6$ & $1,\,105,\,600,\,29985,\,129767,\,9239,\,856,\,134,\,22,\,1$ & $11{,}956$ & $8{,}802$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(covering $188$ and $390$ distinct normalized gate sets). Every signal in every exact
+minimum is affine on each valid control slice, and every exact minimum has strictly $1$
+or $2$ (never $3$ or $4$) signed source-to-target paths among the four valid $(g,i)$
+pairs—so the remaining demands fail a $1$-copy, $2$-sheet agreement test.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Transporting ordered-pair multisets along a class path forces $\nu\le F$. Conversely,
+assigning each component an even off-diagonal count $r\in\{2\ell,2\ell+2,\dots,4\ell\}$
+realizes consistent edge multisets by swapping diagonal donor pairs $(a,a),(b,b)$ into
+$(a,b),(b,a)$ (covering $t\le 3$ classes via affine span analysis), and uniform random
+choices yield $\E\nu=\frac{\ell}{\ell+1}F$. For the quantitative bound, discarding
+imbalanced columns, distance-$<2R$ pairs, nearby same-class pairs, and disconnected
+pairs leaves disjoint $R$-edge end-segments of empirical entropy $\ge 1/2$ per edge.
+
+(b) A minimum circuit contains no constant, unary, repeated-pin, projection, or
+duplicate-up-to-complement gate, leaving five normalized two-input tables (XOR, AND, two
+negated-input ANDs, OR). Pruning by accepted-versus-rejected pair separation and
+retaining representatives of the $32$ input symmetries at depth $2$ produces all
+surviving histories \vt{IV.3}; verifying even weight on each $4$-point valid control
+slice confirms affinity, and component connectivity counts yield exclusively $1$ or $2$
+paths. On any missing path, placing donors with $X_i=0$ on the source component and
+$X_i=1$ outside creates a valid $1$-copy, $2$-sheet lift with disjoint terminal
+multisets.
+\end{proof}
+
+%======================================================================
+\section*{Acknowledgments and Provenance}
+
+This monograph was directed by Gajesh Naik and developed with substantial assistance from
+AI models.
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{GPT-6.3-Astra} discovered, proved, and verified the five-site nonlinear
+versus affine separation, neighboring-subspace tip-rank floor, singular-tip defect
+bound, complete six-site $\mathrm{CAT}(0)$ = subspace cone classification, sharp
+$K_{3,3}-e$ distortions, affine equivalence $\Adm_{\mathrm{aff}}(6)=\MET_6$, $171>170$
+and $O(\sqrt{m})$ nonlinear width bounds, eight-site $\mathrm{Star}_4\times_2\mathrm{Star}_4$
+book obstructions and folded gain $M$, $K_{n,n}$ reduction, sharp $n/(2n-3)$
+replacement-tree bound, and $4$-cycle $\ell_1$ Pl\"ucker separation of Part~I; the
+twelve-coset harmonic-box separation and $>88$-bit recoding loss of Section~\ref{sec:12coset};
+the middle-levels dimension-free selector, $\frac{11}{20}$ shift, $\F_3^5$ escape,
+octagon non-rigidity, tree-product $2^{-4500}$ gap, leg-ownership chord bounds,
+four-group nonaffine criterion, and sparse matrix walks of Sections~\ref{sec:midlevels}--\ref{sec:g64};
+and the disclosure, global sliding mask, bounded-raw-support, word-hiding, cactus,
+three-execution corners, shared-node min-entropy, and exact $9$-gate minimum theorems of
+Part~IV.
+\item \textbf{Gemini 4 Helium} discovered, proved, and verified the universal Pl\"ucker-8
+Theorem (all seven polynomial identities and $1{,}800$-configuration check), low-variable
+and gadget no-go bounds, symmetric vs.\ asymmetric $\mathrm{SHANNON}_6+\mathrm{INGLETON}+\mathrm{ZY98}$
+midpoint dichotomy, exact $8$-edge-CI monotonicity theorem, and $36$-site CI defect audit
+of Part~II, as well as the ternary-line lemma, generalized non-Fano symplectic theorem,
+$\GL_3(\F_3)^2$-equivariant Clifford spin models (\texttt{M1}, \texttt{M\_line},
+\texttt{M1\_sym}), $20$-matrix projection bound, and $L_2$ negative-type analysis of
+Section~\ref{sec:m3f3}; synthesized this monograph; and assembled the unified zero-float
+verification script \texttt{verify.py}.
+\item \textbf{Gemini 4 Neon}, \textbf{Gemini 4 Hydrogen}, and \textbf{Claude Opus 5.5}
+contributed upstream characteristic-two rank, $H_{81}$ symplectic spin, $\PG(2,3)$,
+$P_{26}$ metric-facet, and masked-routing frameworks recalled from Naik~(2026),
+Papers~15--26.
+\end{itemize}
+Only classical published mathematics is cited in the bibliography below; earlier results
+in the author's series (Naik, 2026, Papers~15--26) are recalled cleanly in prose. No
+unconditional superlinear full-$B_2$ circuit lower bound is claimed. The author takes
+full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{BH} M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive
+Curvature}, Grundlehren der mathematischen Wissenschaften 319, Springer, Berlin, 1999.
+
+\bibitem{CT} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed.,
+Wiley-Interscience, Hoboken, NJ, 2006.
+
+\bibitem{DL} M.~M.~Deza and M.~Laurent, \emph{Geometry of Cuts and Metrics}, Algorithms
+and Combinatorics 15, Springer, Berlin, 1997.
+
+\bibitem{Hall} P.~Hall, On representatives of subsets, \emph{J.\ London Math.\ Soc.}
+\textbf{10} (1935), 26--30.
+
+\bibitem{Ingleton} A.~W.~Ingleton, Representation of matroids, in \emph{Combinatorial
+Mathematics and Its Applications}, Academic Press, London, 1971, pp.~149--167.
+
+\bibitem{LN} R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Encyclopedia of
+Mathematics and its Applications 20, Cambridge University Press, Cambridge, 1997.
+
+\bibitem{Schoenberg} I.~J.~Schoenberg, Metric spaces and positive definite functions,
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{44} (1938), 522--536.
+
+\bibitem{Shkredov} I.~D.~Shkredov, On a problem of Gowers, \emph{Izv.\ Ross.\ Akad.\
+Nauk Ser.\ Mat.} \textbf{70} (2006), 179--221.
+
+\bibitem{Yeung} R.~W.~Yeung, \emph{Information Theory and Network Coding}, Springer,
+New York, 2008.
+
+\bibitem{ZY98} Z.~Zhang and R.~W.~Yeung, On characterization of entropy function via
+information inequalities, \emph{IEEE Trans.\ Inform.\ Theory} \textbf{44} (1998),
+1440--1452.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Verification Script Map}\label{sec:verify}
+
+The standalone script \texttt{verify.py} ($3{,}031$ lines) runs under
+\texttt{python3 -B -W error verify.py} using only the Python~3 standard library modules
+\texttt{ast}, \texttt{sys}, \texttt{fractions}, \texttt{itertools}, and
+\texttt{collections}, with zero floating-point arithmetic, zero division or power
+operators, zero slashes, double-stars, or backslashes anywhere in the source, and an
+automatic AST and raw-text self-audit in section~\vt{0} ($43{,}627$ AST nodes, $67$ unique
+top-level names). On the reference Python~3.12 interpreter it finishes in $8.60\text{ s}$
+with $576{,}026$ checks run and $0$ failures. Table~\ref{tab:verify-map27} lists the
+exact check count for every verification section.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Tag & Checks & Claims verified\\
+\midrule
+\vt{0} & $59{,}331$ & AST and raw-text zero-float self-audit ($43{,}627$ nodes, $67$ names)\\
+\vt{I.1} & $8{,}623$ & Thms.~\ref{thm:5site-sep}--\ref{thm:tip-rank} ($\MET_5$, $150<152$, $258<264$, tip rank, defect)\\
+\vt{I.2--I.3} & $381{,}402$ & Thms.~\ref{thm:6site-cone}--\ref{thm:6site-tri} ($1{,}016$ rays, $150$ facets, $\frac98/\frac54$, $186{,}368$ $\F_{16}$, $171>170$)\\
+\vt{I.4} & $9{,}347$ & Thms.~\ref{thm:8site-book}--\ref{thm:knn-plucker} (book obs., $M$, $K_{n,n}$, $n/(2n-3)$, $36>35$)\\
+\vt{II.1--II.2} & $1{,}895$ & Thms.~\ref{thm:plucker8}--\ref{thm:nogo-sqrt} ($7$ Pl\"ucker ids, $1{,}800$ $K_{3,3}-e$, trees, $36$-site)\\
+\vt{II.3} & $4{,}730$ & Thms.~\ref{thm:shannon6-sym}--\ref{thm:8edge-ci} ($3$ Farkas certs, $101/2880/1260/210$, $z_e$)\\
+\vt{II.4--II.5} & $2{,}614$ & Thms.~\ref{thm:12coset}--\ref{thm:recoding-loss} ($45$-ray ternary cert, $2^{-20}/2^{-44}$, $>88$-bit)\\
+\vt{III.1--III.2} & $147$ & Thms.~\ref{thm:nonfano-gen}--\ref{thm:m3f3-spin}, Prop.~\ref{prop:l2-fail} ($M_3(\F_3)$ spin, $\frac{205}{69}$, $L_2$)\\
+\vt{III.3} & $341$ & Thms.~\ref{thm:mid-514}--\ref{thm:f35-escape} ($\rho_k>\frac{1}{514}$, $\frac{11}{20}$ shift, $\F_3^5$ escape)\\
+\vt{III.4} & $463$ & Thm.~\ref{thm:g64-nonrigid} ($9$D flag simplex, $3$-step excess, $2^{-4500}$, $300{:}1/600{:}1{:}1$)\\
+\vt{III.5} & $26{,}211$ & Thms.~\ref{thm:chord-bounds}--\ref{thm:nonaffine64} ($9$ packings, $9\times 20$, $24{,}576$ wtd., $g=5,158,14..18$)\\
+\vt{III.6} & $30$ & Thm.~\ref{thm:walks} ($k=25$ Chernoff tails, Lucas--Lehmer $M_{127}$, torus bound)\\
+\vt{IV.1--IV.2} & $69{,}801$ & Thms.~\ref{thm:disclosure}--\ref{thm:cactus} ($\phi^{200}$, involution cut $1\to 3$, $4$-word mask)\\
+\vt{IV.3} & $11{,}091$ & Thms.~\ref{thm:corners-hpi}--\ref{thm:9gate} (corners, hub $88/78$, $5{,}635$ swaps, $9$-gate min)\\
+\midrule
+Total & $576{,}026$ & $0$ failures ($8.60\text{ s}$ wall time)\\
+\bottomrule
+\end{tabular}
+\caption{Exact section-by-section summary of \texttt{verify.py}.}
+\label{tab:verify-map27}
+\end{table}
+
+\end{document}

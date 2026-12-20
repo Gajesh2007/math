@@ -32,6 +32,7 @@ PAPERS = [
     "24-jordan-wigner-cat0-collapse-coupled-monogamy-and-unpaired-circuit-sparsity",
     "25-multistar-maschke-ceilings-entropy-comparison-dichotomy-and-projection-bridges",
     "26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits",
+    "27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions",
 ]
 
 
