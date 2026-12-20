@@ -66,6 +66,7 @@ PAPERS = [
     "58-projective-plane-garland-gaps-multilayout-rademacher-floors-and-multicopy-symplectic-closures",
     "59-four-row-wire-collapses-tangent-cone-garland-upgrades-and-all-invertible-cube-closures",
     "60-unrestricted-tau-two-quadratics-six-level-projective-plane-closures-and-zerosum-symplectic-cancellations",
+    "61-koszul-hurwitz-transpose-splittings-rank-delta-graph-quadratics-and-symplectic-holonomy-closures",
 ]
 
 
