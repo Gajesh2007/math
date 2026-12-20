@@ -29,6 +29,7 @@ PAPERS = [
     "21-exact-regrading-lps-fano-laws-and-nonconvolution-indirect-addressing",
     "22-kernel-star-fano-designs-and-distributed-control-network-bounds",
     "23-kernel-star-ceilings-and-all-depth-affine-bounds-on-ternary-projections",
+    "24-jordan-wigner-cat0-collapse-coupled-monogamy-and-unpaired-circuit-sparsity",
 ]
 
 
