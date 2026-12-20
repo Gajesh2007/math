@@ -57,7 +57,7 @@ No unconditional superlinear full-B₂ Boolean circuit lower bound strictly abov
 | `[III.2]` | 27,052 | Thms. 7.1–7.2 (`𝒢_{m, B}`, `YYᵀ = J_{2t}`, Cholesky, `rk_𝔽`, `IP`) |
 | `[III.3]` | 3,270 | Thms. 8.1–8.2 (`3`-bit/ISW, `H₄`, Nechiporuk, `BlockQuadraticRAM`) |
 
-Total: **974,170 checks, 0 failures** (`13.11s` wall time under `python3 -B -W error verify.py`).
+Total: **974,170 checks, 0 failures** (`13.11s` wall time under `python3 -B -W error verify.py`; updated December 20, 2026 to standardize all four `U_new` repetition terms to `21v` per Paper 30, preserving every bound with `0` survivors).
 
 ## Provenance
 

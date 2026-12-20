@@ -61,7 +61,7 @@ No unconditional superlinear full-`B₂` Boolean circuit lower bound strictly ab
 | `[III.4]` | 4,703 | Thm. 8.1 (planar polygon, `ℝ`-tree gap identity, `K_q^{□r}` product bound) |
 | `[III.5]` | 926 | Thms. 8.2–8.3 (`PG(2, q)` `q = 2, 3, 4`, `π₁ = 1`, Garland contraction, bootstrap) |
 
-Total: **321,520 checks, 0 failures** (`16.03s`–`17.29s` wall time under `python3 -B -W error verify.py`).
+Total: **321,520 checks, 0 failures** (`16.03s`–`17.29s` wall time under `python3 -B -W error verify.py`; updated December 20, 2026 with sound `need_lt - 1` pruning guard and standardized `21v` repetition terms in `U`, preserving every bound with `0` survivors).
 
 ## Provenance
 

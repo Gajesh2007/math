@@ -2727,10 +2727,10 @@ def _U_new(a, b, g, d):
         if c < 0:
             continue
         u = 3 * c + 21 * v
-        u2 = 2 * c + rst + 19 * v
+        u2 = 2 * c + rst + 21 * v
         if u2 < u:
             u = u2
-        u3 = c + sr + 20 * v
+        u3 = c + sr + 21 * v
         if u3 < u:
             u = u3
         u4 = s64 + 21 * v
@@ -3124,8 +3124,8 @@ def verify_part_iii2():
             u_old = max(
                 min(
                     3 * min(512, 3 * d - 44 * v, (3 * d - 6) - v) + 21 * v,
-                    2 * min(512, 3 * d - 44 * v, (3 * d - 6) - v) + r * s * t + 19 * v,
-                    min(512, 3 * d - 44 * v, (3 * d - 6) - v) + 8 * (r * s + r * t + s * t) - r * s * t + 20 * v,
+                    2 * min(512, 3 * d - 44 * v, (3 * d - 6) - v) + r * s * t + 21 * v,
+                    min(512, 3 * d - 44 * v, (3 * d - 6) - v) + 8 * (r * s + r * t + s * t) - r * s * t + 21 * v,
                     64 * (r + s + t) + 21 * v,
                 )
                 for v in range(d // 15 + 1)
@@ -3135,7 +3135,7 @@ def verify_part_iii2():
             ok(u_new <= u_old, "U_new <= u_old")
             if u_new < u_old:
                 improved += 1
-    ok(improved == 425, f"improved={improved}")
+    ok(improved == 422, f"improved={improved}")
     ok(c_of(162, 0) == 350, "c_of(162,0)=350")
     ok(CAP_C_LE[42] == 120 and CAP_C_LE[84] == 246 and CAP_C_LE[126] == 372 and CAP_C_LE[162] == 381,
        "CAP_C_LE checkpoints")

@@ -61,7 +61,7 @@ No unconditional superlinear full-`B₂` Boolean circuit lower bound strictly ab
 | `[III.3]` | 2,093 | Thms. 8.1–8.2 (`PG(2, q)` rigidity, `CUT₁₄` vs. `CUT₁₅`, `𝒦_sub(𝔽₂)`) |
 | `[III.4]` | 564 | Thms. 9.1–9.2 (`X₂` `60,480` BFS, `X₃`, `D_e = 2^{8e+4}`, snapshots) |
 
-Total: **212,877 checks, 0 failures** (`16.30s` wall time under `python3 -B -W error verify.py`).
+Total: **212,877 checks, 0 failures** (`16.30s` wall time under `python3 -B -W error verify.py`; updated December 20, 2026 to standardize all four `U_i` repetition terms to `21v` per Paper 30, preserving every bound with `0` survivors).
 
 ## Provenance
 

@@ -3041,8 +3041,8 @@ def verify_III2_eight_site():
                 continue
             u = min(
                 3 * ci + 21 * vi,
-                2 * ci + r * s * t + 19 * vi,
-                ci + 8 * (r * s + r * t + s * t) - r * s * t + 20 * vi,
+                2 * ci + r * s * t + 21 * vi,
+                ci + 8 * (r * s + r * t + s * t) - r * s * t + 21 * vi,
                 64 * (r + s + t) + 21 * vi,
             )
             if u > best:
@@ -3078,7 +3078,7 @@ def verify_III2_eight_site():
     ok(6 * w_all + max_excess(F_max, 41, 343) + max_excess(F_max, 163, 343) == Q(-39, 35), "d_max <= 162")
     ok(6 * max_excess(F_b7, 4, 343) + 2 * max_excess(F_b7, 116, 343) == Q(-1, 70), "min branch max <= 115")
     a_ab = Q(19, 10)
-    ok((6 * w_all + 2 * max_excess(F_max, 41, 343, a_ab)) * qinv(a_ab) < Q(248, 1), "max_A + max_B <= 247")
+    ok((6 * w_all + 2 * max_excess(F_max, 41, 162, a_ab)) * qinv(a_ab) < Q(248, 1), "max_A + max_B <= 247")
     a_sum = Q(43, 20)
     ok((6 * max_excess(F_sum, 4, 343, a_sum) + 2 * max_excess(F_sum, 41, 343, a_sum)) * qinv(a_sum) < Q(487, 1),
        "sum d_i <= 486")

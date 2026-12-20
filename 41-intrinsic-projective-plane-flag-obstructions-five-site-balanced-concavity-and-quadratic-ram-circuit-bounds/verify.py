@@ -2237,8 +2237,8 @@ def U_new(a, b, g, d):
             continue
         u = min(
             3 * c + 21 * v,
-            2 * c + r * s * t + 19 * v,
-            c + 8 * (r * s + r * t + s * t) - r * s * t + 20 * v,
+            2 * c + r * s * t + 21 * v,
+            c + 8 * (r * s + r * t + s * t) - r * s * t + 21 * v,
             64 * (r + s + t) + 21 * v,
         )
         if u > best:
