@@ -37,6 +37,7 @@ PAPERS = [
     "29-ordinary-cube-gaussian-width-decay-beyond-hilbert-tree-cosets-and-shared-wire-circuit-fibers",
     "30-partial-transpose-rank-dichotomies-unrestricted-ternary-matrix-bounds-and-multi-hop-lookup-entropy",
     "31-tangent-versus-lipschitz-gaussian-widths-sparse-matrix-pinches-and-thirty-four-label-flag-obstructions",
+    "32-symplectic-majority-ceilings-all-range-abelian-category-bounds-and-uniform-subspace-cone-gaps",
 ]
 
 
