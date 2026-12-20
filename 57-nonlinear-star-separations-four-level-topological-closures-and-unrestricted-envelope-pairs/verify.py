@@ -2405,7 +2405,7 @@ def verify_i3():
     chk([p for p in surv_pY_254 if sum(p) == 27] == [(6, 6, 7, 8), (6, 7, 7, 7)])
     chk(min_sum_pX + 2 * min_sum_pY == 106)
     chk(min_prod_pX * min_prod_pY * min_prod_pY == 114124308480)
-    # Verify new V_Y subspace cap at (6, 6, 7, 7): 64 -> 49 (rho=7 survives!)
+    # Verify new V_Y subspace cap at (6, 6, 7, 7): 64 -> 56 (rho=7 survives!)
     for ri, ro in ((6, (6, 7, 7)), (7, (6, 6, 7))):
         ach7 = ach_cross_Y_ordered(16, 8, 7, ri, ro, "v3")
         chk(exact_full_subtriple_feasible( 8, 8, 16 * ri, 512 * 7, (16 * ro[0] * 64, 16 * ro[1] * 64, 16 * ro[2] * 64), ach7, use_I_amb=True ))
@@ -2556,7 +2556,7 @@ def verify_i3():
         f"(14,8) max_b={xb148_new} & min_u={mu148_new}; "
         f"27-40 411601->349->292->279->269 (-10 new kills, sum-116 4->3, unique min_vol={min_vol}, n7={n7_strat}); "
         f"pX 72->67->66 (kills (12,12,14,14), V_X cap 64->49), "
-        f"pY 13->12->11 (kills (6,6,7,7), thin sum 26->27 & prod 1764->2016, V_Y cap 64->49, "
+        f"pY 13->12->11 (kills (6,6,7,7), thin sum 26->27 & prod 1764->2016, V_Y cap 64->56, "
         f"coupled triple sum 104->106 & prod 87376423680->114124308480)"
     )
 

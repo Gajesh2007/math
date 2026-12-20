@@ -63,6 +63,7 @@ PAPERS = [
     "55-bipartite-star-intersection-rigidity-cut-feasible-cube-closures-and-segment-wedge-equivalences",
     "56-unrestricted-clique-quadratics-four-level-flag-closures-and-lagrangian-extension-witnesses",
     "57-nonlinear-star-separations-four-level-topological-closures-and-unrestricted-envelope-pairs",
+    "58-projective-plane-garland-gaps-multilayout-rademacher-floors-and-multicopy-symplectic-closures",
 ]
 
 
