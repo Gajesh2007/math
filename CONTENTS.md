@@ -1,11 +1,11 @@
 # Mathematics & Circuit Complexity Manuscript Collection
 
 **Author:** Gajesh Naik  
-**27 manuscripts covering 7 result families** · **`> 14.26 million` exact zero-float verification checks**
+**28 manuscripts covering 7 result families** · **`> 14.34 million` exact zero-float verification checks**
 
 - [**Read the compiled Research Catalog (`overview.pdf`)**](overview.pdf) ([LaTeX source](overview.tex))
 - [**Read the chronological Release History & Impact Guide (`history.md`)**](history.md)
-- [**Run all 27 exact zero-float verification suites (`verify_all.py`)**](verify_all.py)
+- [**Run all 28 exact zero-float verification suites (`verify_all.py`)**](verify_all.py)
 
 ---
 
@@ -17,7 +17,7 @@
 4. [**Family 04 — Signed Graph Covers, 2-Torsion Rigidity, and Group-Ring Rank Non-Uniqueness**](#family-04) (`Papers 11, 14`)
 5. [**Family 05 — Characteristic-2 Projective Fittings, Sylvester Ranks, and Abelian Functor Dimensions**](#family-05) (`Papers 06, 09, 10, 15, 16`)
 6. [**Family 06 — Kernel-Star Fano Designs, Multi-Center Projectors, and Characteristic-2 Flags on $M_3(\mathbb{F}_3)$**](#family-06) (`Papers 07, 22, 23`)
-7. [**Family 07 — Nonlinear Parity Wire Networks, Jordan–Wigner $\mathrm{CAT}(0)$ Collapse, and Circuit Dichotomies**](#family-07) (`Papers 18, 19, 24, 25, 26, 27`)
+7. [**Family 07 — Nonlinear Parity Wire Networks, Jordan–Wigner $\mathrm{CAT}(0)$ Collapse, and Circuit Dichotomies**](#family-07) (`Papers 18, 19, 24, 25, 26, 27, 28`)
 
 ---
 
@@ -146,3 +146,5 @@ Each result family summarizes what is proved, **why it is useful and what it cha
   Breaks single-star $c_b = 3$ on $\mathrm{PG}(2,3)$ via `N23` ($c_b = 56/19$, proving four records on $M_3(\mathbb{F}_3)$ including $\Lambda_1^{\mathrm{add}} \le 149/56$ at $f=0$), constructs 40D $\mathbb{F}_4$ symplectic & $2^{21}$-dim Clifford spin realizations on $H_{81}$ ($M_3/M_1 = 8/3$ at $b=0$) blocked by a single non-Fano matrix, establishes Ratio-2 projective collapse vs. middle-levels escape, reduces odd-prime $\sqrt{\operatorname{rank}_{\mathbb{F}_p}}$ violations to single-network ($K=1$) $M_s(\mathbb{F}_p)$ contractions, proves the universal 3-neighbor 1-term tensor obstruction, $G_{64}$ non-negative-type parity & sharp 3-label ball bounds, minimal non-$\ell_1$ facet dichotomy of $P_{26}$, and linear/nonlinear $r$-bit mask-quotiented unpaired-sparsity bounds paired with extended-BCH, Bruhat–BCH, $(9+o(1))N$ randomized fingerprinting, and Gray-code 3-WI GMW-masked sorting circuits.
 - **[27. Six-Site $\mathrm{CAT}(0)$ Subspace Cones, Root-Entropy Plücker Laws, Non-Fano Symplectic Bounds, and Octagon Chord Obstructions](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/paper.pdf)** · [`paper.tex`](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/paper.tex) · [`verify.py`](27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions/verify.py) (`576,026` checks)  
   Proves $\mathcal{H}_{\mathbb{F}_2} \subsetneq \mathrm{Adm}_{\mathrm{aff}}(5)$ (`150 < 152` at $m=19$, `258 < 264` at $m=33$), classifies the complete 6-site $\mathrm{CAT}(0)$ = subspace cone (`1,016` rays, `150` facets), proves $\mathcal{H}_{\mathbb{F}_2} \subsetneq \mathcal{H}_{\mathbb{F}_2}^{\mathrm{env}}$ (`36 > 35` on 4-cycle $\ell_1$) and 8-site $\mathrm{Star}_4\times_2\mathrm{Star}_4$ book obstructions, establishes the universal Plücker-8 law on all root-pseudometrics $d=\sqrt{h}$, the symmetric vs. asymmetric `SHANNON_6 + INGLETON + ZY98` $\mathrm{CAT}(0)$ midpoint dichotomy (`8 < 9`), and 12-coset harmonic-box separations, constructs $\mathrm{GL}_3(\mathbb{F}_3)^2$-equivariant Clifford spin models (`M1`, `M1_sym`) paired with the generalized non-Fano symplectic theorem on full $M_3(\mathbb{F}_3)$, proves the dimension-free middle-levels selector $\rho_k > 1/514$, $G_{64}$ leg-ownership chord bounds ($\ge 5$ profiles), $O(N)$ 8-lane global sliding permutation masks, shared-node min-entropy tree splicing, and the exact 9-gate minimum for `PermEq_2`.
+- **[28. Unit-Supply Polynomial-Chain Obstructions, Octahedral Matching Rates, and Ternary Cayley $\mathrm{CAT}(0)$ Cones](28-unit-supply-polynomial-chain-obstructions-octahedral-matching-rates-and-ternary-cayley-cat0-cones/paper.pdf)** · [`paper.tex`](28-unit-supply-polynomial-chain-obstructions-octahedral-matching-rates-and-ternary-cayley-cat0-cones/paper.tex) · [`verify.py`](28-unit-supply-polynomial-chain-obstructions-octahedral-matching-rates-and-ternary-cayley-cat0-cones/verify.py) (`81,230` checks)  
+  Proves unconditional all-field 6-vertex polynomial-chain unit-supply impossibility (`225/256` and `89`-demand core), all-field 5-site two-term spoke rigidity (`> 131n/256`, `> 133n/256`), star-product variational duality ($w_{3,2}, w_{4,3}, w_{4,4}$) and legal-history floor $b/a \ge 5/4$, the exact 3-value 6-site octahedral matching trichotomy $Q \in \{3, 2+\sqrt{3}, 3\sqrt{2}\}$ characterizing $E_2$ vs. $E_3$, unrestricted range-2 bound $H_2 \le 13f + Cb$ on full $M_3(\mathbb{F}_3)$ with the 338D projective graph flag ($H_2/f = 5/2$) and `6,806`-label compression, directed-heat ternary walk comparisons and tripod-chamber $\mathrm{CAT}(0)$ cones ($B_{\mathrm{CAT}(0)} = \Theta(d)$), and $\mathbb{F}_2[S_D]$-Specht linear-mask threshold $D-1$ alongside $o(N\sqrt{\log N})$ cyclotomic rational-fraction moment trees on `PermEq_{D, 2d}`.
