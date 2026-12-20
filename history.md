@@ -2,7 +2,22 @@
 
 This page tracks new manuscripts, result-family expansions, adversarial verification milestones, and proof repairs in [`Gajesh2007/math`](https://github.com/Gajesh2007/math).
 
-For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 18.03 million` exact checks** across `43/43` manuscripts).
+For any updated manuscripts, version notes and exact verification breakdowns are recorded in each directory's `README.md` and `Acknowledgments and Provenance` section. If a gap is ever found in a released manuscript, it will be documented transparently here and in the paper's `README.md` with a link to the archived version. Every paper in this collection ships with an independent, stdlib-only, **100% zero-float** Python verification suite (`verify.py`, using only exact integer and `fractions.Fraction` arithmetic under `python3 -B -W error`, currently totaling **`> 18.08 million` exact checks** across `44/44` manuscripts).
+
+---
+
+## December 20, 2026
+
+**New Results Added (Paper 44: Idempotent-Superoperator Transpose Ranks, Laurent Border-Rank Phase Transitions, and Boolean Baur–Strassen Dichotomies)**
+
+We have added [`44-idempotent-superoperator-transpose-ranks-laurent-border-rank-phase-transitions-and-boolean-baur-strassen-dichotomies`](44-idempotent-superoperator-transpose-ranks-laurent-border-rank-phase-transitions-and-boolean-baur-strassen-dichotomies/), expanding the catalog to **44 manuscripts across 7 result families** (`> 18.08 million` exact zero-float checks):
+
+- **Why this is useful and what it changes:**
+  1. **Discrete partial-transpose rank diverges sharply from continuous singular-value / border-rank bounds:** Reformulates $\operatorname{rk}_{\mathbb{F}}(X^\Gamma)$ via idempotent products $\mathbf{E}_{13}\mathbf{E}_{12}$ on $\mathbb{F}^r\otimes\mathbb{F}^K\otimes\mathbb{F}^K$ (yielding a 3-line trace-norm proof for all PSD $X \succeq 0$ over $\mathbb{C}$ and settling $m^*(X) = d-1$ for all $d \ge 4$ plus all $d \le 5$ and $Kr-d \le 5$ over every field $\mathbb{F}$), while proving that approximate/border-rank partial-transpose rank drops by a factor of $2$ ($d(d+1)/2$ vs. $d^2$, already `3 < 4` at $d=2, r=1, K=2$)—explaining why continuous norm inequalities cannot replace discrete algebraic rank proofs.
+  2. **Genuine Laurent border-rank cancellation on $K_{r,c}$ star contractions:** Proves an infinite family of degree-$n(n+1)$ $C_4((n,2)^2)$ border-rank invariants $D_n(I_n\otimes I_2) = \prod_{j=0}^n\binom{n}{j}$ and rules out `((2,2),(2,2),(q_3,2))` ($q_3 \le 7$) in arbitrary border order over every field, yet constructs an **explicit exact 51-entry order-2 $\mathbb{Q}[t]$ Laurent border-rank witness on 9-bit `(4,2)^3`** (where exact contraction is impossible over every field), alongside a `411,600 / 411,601` (`99.9998%`) graded 12-edge collapse on 7-site `27/40`.
+  3. **Exact ring-theoretic boundary for Boolean Baur–Strassen gradient compilation:** Compiles any zero-diagonal-defect ($\Delta_q \equiv 0$) full-$B_2$ circuit of size $S = S_\oplus + S_\wedge$ for $\bigoplus_{q=1}^k u_q F_q(Z)$ into a simultaneous $k$-output full-$B_2$ circuit of size $\le 3S_\oplus + 5S_\wedge \le 5S$, pins the unrestricted Boolean obstruction to the Hadamard cross-term in $\mathcal{R}_B = \mathbb{F}_2[u]/(u_i u_j : i\ne j, u_i^2-u_i)$, proves $\mathrm{MC}(\mathsf{MuxIP}_2) = 4$ (`63`-hyperplane exterior-wedge proof), and establishes all-length $\frac{3}{2}N - o(N)$ full-$B_2$ bounds on `QuadraticRAM`/`QuadSum` plus the sharp $r=1$ ($O(N)$) vs. $r \ge 2$ ($\Omega(N^2/\log^2 N)$) formula phase transition on `PointerChain_{D,r}`.
+
+- [Idempotent-Superoperator Transpose Ranks, Laurent Border-Rank Phase Transitions, and Boolean Baur–Strassen Dichotomies](44-idempotent-superoperator-transpose-ranks-laurent-border-rank-phase-transitions-and-boolean-baur-strassen-dichotomies/paper.pdf) ([`verify.py`](44-idempotent-superoperator-transpose-ranks-laurent-border-rank-phase-transitions-and-boolean-baur-strassen-dichotomies/verify.py) — `48,228` checks)
 
 ---
 

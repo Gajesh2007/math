@@ -49,6 +49,7 @@ PAPERS = [
     "41-intrinsic-projective-plane-flag-obstructions-five-site-balanced-concavity-and-quadratic-ram-circuit-bounds",
     "42-universal-double-centralizer-rigidity-lagrangian-sliver-parity-closures-and-ternary-triad-defect-ceilings",
     "43-partial-transpose-complement-duality-noncommutative-projective-plane-groups-and-symplectic-cocycle-rigidity",
+    "44-idempotent-superoperator-transpose-ranks-laurent-border-rank-phase-transitions-and-boolean-baur-strassen-dichotomies",
 ]
 
 
