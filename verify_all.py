@@ -64,6 +64,7 @@ PAPERS = [
     "56-unrestricted-clique-quadratics-four-level-flag-closures-and-lagrangian-extension-witnesses",
     "57-nonlinear-star-separations-four-level-topological-closures-and-unrestricted-envelope-pairs",
     "58-projective-plane-garland-gaps-multilayout-rademacher-floors-and-multicopy-symplectic-closures",
+    "59-four-row-wire-collapses-tangent-cone-garland-upgrades-and-all-invertible-cube-closures",
 ]
 
 
