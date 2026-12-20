@@ -71,6 +71,7 @@ PAPERS = [
     "63-generalized-polygon-flag-cones-unrestricted-cube-closures-and-pure-split-sliver-normal-forms",
     "64-all-finite-level-topological-flag-closures-exact-square-transpose-separations-and-triangular-fixed-space-bounds",
     "65-three-block-sliver-barriers-boolean-cycle-quadratic-reductions-and-staircase-transpose-multiplicities",
+    "66-four-level-morita-rigidity-three-dimensional-cube-spillage-and-zorn-octonion-transpose-splittings",
 ]
 
 
