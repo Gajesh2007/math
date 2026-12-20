@@ -1541,9 +1541,10 @@ def get_md(a, b, g, r0, r1, r2, need_lt):
                 if val > best:
                     best = val
                     ts = need_lt if need_lt > best + 1 else best + 1
-    if res is None or best < res:
-        _MD_CACHE[key] = best
-    return best
+    ret = best if best >= need_lt else need_lt - 1
+    if res is None or ret < res:
+        _MD_CACHE[key] = ret
+    return ret
 
 
 def verify_f12_cert(d_cap, DM, lo, hi, f_arr, scale=100):
@@ -2499,7 +2500,12 @@ def verify_t8_all():
                     true_best = dp[cap]
             got_h = hull_dp_ub(ni, c, v, 1000000000)
             chk(got_h >= true_best, (ni, c, v, got_h, true_best))
-    print("[I.3a] PASS: T_8 regressions (c_of, CAP_C_LE[89]=261, v_max=5, G_14=752/7, hull_dp_ub>=true_dp) passed.")
+    _MD_CACHE.clear()
+    chk(get_md(1, 2, 5, (60, 64), (20, 24), (20, 24), 8) == 7, "get_md pruning bound 8->7")
+    _MD_CACHE.clear()
+    chk(get_md(1, 2, 5, (60, 64), (20, 24), (20, 24), 7) == 6, "get_md pruning bound 7->6")
+    _MD_CACHE.clear()
+    print("[I.3a] PASS: T_8 regressions (c_of, CAP_C_LE[89]=261, v_max=5, G_14=752/7, sound get_md, hull_dp_ub>=true_dp) passed.")
 
     verify_q3_round("I.3b", YE_112_98_HDR, YE_112_98_BNDS, YE_112_98_EDGES, TIGHT_112_98, F12_112_98)
     verify_q3_round("I.3c", YE_97_90_HDR, YE_97_90_BNDS, YE_97_90_EDGES, TIGHT_97_90, F12_97_90)

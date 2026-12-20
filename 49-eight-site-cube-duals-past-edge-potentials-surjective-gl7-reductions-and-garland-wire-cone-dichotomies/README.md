@@ -20,9 +20,9 @@ Target repository directory: `49-eight-site-cube-duals-past-edge-potentials-surj
 python3 -B -W error verify.py                       # 16.03s measured on Python 3
 ```
 
-`verify.py` prints a section-by-section report ending with `checks run: 321381, failures: 0, elapsed_ms: 16029` and `ALL CHECKS PASSED`, and exits with status `0`.
+`verify.py` prints a section-by-section report ending with `checks run: 321520, failures: 0` and `ALL CHECKS PASSED`, and exits with status `0`.
 
-The script is strictly float-free. It uses only `int`, `bool`, `fractions.Fraction`, and exact arithmetic over finite fields (`𝔽₂`, `𝔽₃`, `𝔽₈`, `𝔽₆₄`) and quadratic fields `ℚ(√D)` (`D ∈ {2, 3, 5, 6}`). Section `[V0]` audits the script's own source text, token stream, and syntax tree (`107,381` AST nodes, `78` unique top-level definitions, `129,555` tokens), rejecting floating-point or complex literals and constants, the `/`, `/=`, `**`, `**=`, `@`, and `@=` operators, literal `@` characters anywhere in the file, decorators, banned numeric/transcendental/random/dynamic names and calls, imports outside `ast`, `collections`, `fractions`, `io`, `itertools`, `pathlib`, `sys`, `time`, and `tokenize`, duplicate function or class definitions in any scope, and internal working labels or AI-model names.
+The script is strictly float-free. It uses only `int`, `bool`, `fractions.Fraction`, and exact arithmetic over finite fields (`𝔽₂`, `𝔽₃`, `𝔽₈`, `𝔽₆₄`) and quadratic fields `ℚ(√D)` (`D ∈ {2, 3, 5, 6}`). Section `[V0]` audits the script's own source text, token stream, and syntax tree (`107,470` AST nodes, `78` unique top-level definitions, `129,657` tokens), rejecting floating-point or complex literals and constants, the `/`, `/=`, `**`, `**=`, `@`, and `@=` operators, literal `@` characters anywhere in the file, decorators, banned numeric/transcendental/random/dynamic names and calls, imports outside `ast`, `collections`, `fractions`, `io`, `itertools`, `pathlib`, `sys`, `time`, and `tokenize`, duplicate function or class definitions in any scope, and internal working labels or AI-model names.
 
 ## Results
 
@@ -49,10 +49,10 @@ No unconditional superlinear full-`B₂` Boolean circuit lower bound strictly ab
 
 | tag | checks | verified claims |
 |---|---:|---|
-| `[V0]` | 179,100 | AST, token, character, decorator, dup.-def, and terminology audit (`107,381` nodes, `78` defs) |
+| `[V0]` | 179,237 | AST, token, character, decorator, dup.-def, and terminology audit (`107,470` nodes, `78` defs) |
 | `[I.1]` | 4,188 | Thm. 3.1 (`make_etlo`, `bal_tlo`, `kr_valid_rc_int`, `build_cv_w1_v2`, `OI_int_S` regressions) |
 | `[I.2]` | 1,065 | Thm. 3.1 (`liminf d/n >= 43/100`, `4/9` Path I/II, `N₀ = 10^{18}`, `145`-leaf R4 cover) |
-| `[I.3]` | 22,455 | Thm. 2.1 (`G₁₄ = 752/7`, `hull_dp_ub`, rounds `112 -> 97 -> 89`, `0` survivors) |
+| `[I.3]` | 22,457 | Thm. 2.1 (`G₁₄ = 752/7`, `hull_dp_ub`, sound `get_md`, rounds `112 -> 97 -> 89`, `0` survivors) |
 | `[II.1]` | 103,492 | Thms. 4.1–4.2, 4.4 (JH `r <= 11`, `r = 12`, `GL₇(𝔽₂)`, `Q_{a,6} + m^{2,4,6,12}`, mixed `3/6`) |
 | `[II.2]` | 270 | Thms. 5.1–5.2, 5.4, Lem. 5.3 (`41/252`, `5` product kills, `7` sanity checks) |
 | `[III.1]` | 4,573 | Thm. 6.2 (Naslund RREF, Flanders, Behrend `m = 3, 4, 5`, DFS tours, `3`-star) |
@@ -61,7 +61,7 @@ No unconditional superlinear full-`B₂` Boolean circuit lower bound strictly ab
 | `[III.4]` | 4,703 | Thm. 8.1 (planar polygon, `ℝ`-tree gap identity, `K_q^{□r}` product bound) |
 | `[III.5]` | 926 | Thms. 8.2–8.3 (`PG(2, q)` `q = 2, 3, 4`, `π₁ = 1`, Garland contraction, bootstrap) |
 
-Total: **321,381 checks, 0 failures** (`16.03s` wall time under `python3 -B -W error verify.py`).
+Total: **321,520 checks, 0 failures** (`16.03s`–`17.29s` wall time under `python3 -B -W error verify.py`).
 
 ## Provenance
 
