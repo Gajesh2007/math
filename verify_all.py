@@ -51,6 +51,7 @@ PAPERS = [
     "43-partial-transpose-complement-duality-noncommutative-projective-plane-groups-and-symplectic-cocycle-rigidity",
     "44-idempotent-superoperator-transpose-ranks-laurent-border-rank-phase-transitions-and-boolean-baur-strassen-dichotomies",
     "45-noncommutative-projective-plane-group-anatomy-master-kernel-cancellation-ceilings-and-geodesic-non-fano-sliver-closures",
+    "46-rank-three-partial-transpose-closures-five-site-fold-breakers-and-universal-single-site-nonaffinity",
 ]
 
 
