@@ -70,6 +70,7 @@ PAPERS = [
     "62-all-finite-level-projective-plane-closures-equivariant-garland-gaps-and-positive-slack-star-collapses",
     "63-generalized-polygon-flag-cones-unrestricted-cube-closures-and-pure-split-sliver-normal-forms",
     "64-all-finite-level-topological-flag-closures-exact-square-transpose-separations-and-triangular-fixed-space-bounds",
+    "65-three-block-sliver-barriers-boolean-cycle-quadratic-reductions-and-staircase-transpose-multiplicities",
 ]
 
 
