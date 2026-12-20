@@ -5776,7 +5776,7 @@ def verify_part3_s4() -> None:
     chk((a_lns | b_lns) == {"U", "V", "W", "X", "Y", "Z", "T"}, "III.L1414")  # ALL 7 of 7 lines!
     chk(len(a_pts | b_pts) + len(a_lns | b_lns) == 13, "III.L1415")
     # Verify explicit self-duality (mp, ml) fixing h <-> T and connectivity of N_16 \ {h, T}
-    # (which forces omega(x_*, y_*) = 0 over EVERY characteristic-2 field K via Case 1: 32 - 15 = 17 = 16 + 1!).
+    # (which forces omega(x_*, y_*) = 0 over EVERY characteristic-2 field K via Case-1 syzygy alpha_L = beta_PL * alpha_P => v_P = v_L!).
     pnames, lnames, _pts_m, _lns_m, nf_inc = build_N16()
     mp = {"A": "U", "B": "V", "C": "Y", "D": "Z", "d": "X", "e": "W", "h": "T"}
     ml = {"U": "A", "V": "B", "W": "e", "X": "d", "Y": "C", "Z": "D", "T": "h"}
@@ -5802,7 +5802,16 @@ def verify_part3_s4() -> None:
                     visited.add(p)
                     queue.append(p)
     chk(visited == set(sub_pts) | set(sub_lns) and len(visited) == 12, "III.L1442")
-    chk((k - m) - (m - 1) == m + 1, "III.L1443")  # Case 1: dim(proj_{V_0}(V_P cap V_L)) = 32 - 15 = 17 = dim(E_L + <x_L>)!
+    # Case-1 syzygy check over GF(8)^x (a1 = 31 = 15 + 15 + 1; alpha_L = beta_PL * alpha_P, beta_L = beta_PL * beta_P => r_P = r_L & alpha_P * z_P = alpha_L * z_L):
+    chk(a1 == (m - 1) + (m - 1) + 1, "III.L1443a")
+    for aP in range(1, 8):
+        for bP in range(1, 8):
+            for bPL in range(1, 8):
+                aL = G8_TBL[bPL][aP]
+                bL = G8_TBL[bPL][bP]
+                rP = G8_TBL[bP][G8_INV[aP]]
+                rL = G8_TBL[bL][G8_INV[aL]]
+                chk(rP == rL and G8_TBL[aP][bPL] == aL, "III.L1443b")
 
     # 2. Verify tightened Step 1-4 S_0, S_1, S_2 dimension inequalities on 500 random F_2^12 configurations!
     #    (Checking that the exact tightened S_2 with a+b in H_d cap G_U cap G_Z cap G_T holds universally!)

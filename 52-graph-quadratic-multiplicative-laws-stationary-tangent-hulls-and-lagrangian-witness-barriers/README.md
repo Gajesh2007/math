@@ -17,12 +17,12 @@ Target repository directory: `52-graph-quadratic-multiplicative-laws-stationary-
 
 ```sh
 /opt/homebrew/bin/tectonic -X compile paper.tex     # compiles with 0 warnings
-python3 -B -W error verify.py                       # 14.77s measured on Python 3
+python3 -B -W error verify.py                       # 15.64s measured on Python 3
 ```
 
-`verify.py` prints a section-by-section report ending with `checks run: 324225, failures: 0, elapsed_ms: 14771` and `ALL CHECKS PASSED`, and exits with status `0`.
+`verify.py` prints a section-by-section report ending with `checks run: 324665, failures: 0, elapsed_ms: 15639` and `ALL CHECKS PASSED`, and exits with status `0`.
 
-The script is strictly float-free. It uses only `int`, `bool`, `fractions.Fraction`, and exact arithmetic over finite fields (`𝔽₂`, `𝔽₃`, `𝔽₈`, `𝔽₁₀₁`) and `ℚ`. Section `[V0]` audits the script's own source text, token stream, and syntax tree (`72,688` AST nodes, `101` unique top-level definitions, `73,130` tokens), rejecting floating-point or complex literals and constants, the `/`, `/=`, `**`, `**=`, `@`, and `@=` operators, literal `@` characters anywhere in the file, decorators, banned numeric/transcendental/random/dynamic names and calls, imports outside `ast`, `collections`, `fractions`, `io`, `itertools`, `pathlib`, `sys`, `time`, and `tokenize`, duplicate function or class definitions in any scope, and internal working labels or AI-model names.
+The script is strictly float-free. It uses only `int`, `bool`, `fractions.Fraction`, and exact arithmetic over finite fields (`𝔽₂`, `𝔽₃`, `𝔽₈`, `𝔽₁₀₁`) and `ℚ`. Section `[V0]` audits the script's own source text, token stream, and syntax tree (`72,798` AST nodes, `101` unique top-level definitions, `73,235` tokens), rejecting floating-point or complex literals and constants, the `/`, `/=`, `**`, `**=`, `@`, and `@=` operators, literal `@` characters anywhere in the file, decorators, banned numeric/transcendental/random/dynamic names and calls, imports outside `ast`, `collections`, `fractions`, `io`, `itertools`, `pathlib`, `sys`, `time`, and `tokenize`, duplicate function or class definitions in any scope, and internal working labels or AI-model names.
 
 ## Results
 
@@ -46,14 +46,14 @@ No unconditional superlinear full-`B₂` Boolean circuit lower bound strictly ab
 
 ### Part III — Coupled hybrid `F₇⁻` designs, odd-`t` sliver closures, and Lagrangian witness barriers
 
-- **Lemma 7.1, Theorem 7.2, and Proposition 7.3 (modular localization, `4δ` `Y₄`, and `x_{2c}`).** Proves depth-`d` Multi-Step Pure-Modular Target-Localization (`500+500` `𝔽₂¹²` trials, `8/8` benchmark soundness audit). Constructs the zero-defect `4δ` four-matrix hybrid `F₇⁻` design on `Y₄ ⊂ M₃(𝔽₃)` yielding pure-modular `LHS_{4,safe} = 23 => δ >= 3 => σ_P <= 10u` (strictly separating distributive-only `LHS_{4,dist} = 24 => 13/4`). Reports the `24/24/24` inner-line rank-`2` census, `M_{12n}/M_{12b}`, `6`-bit `R_{4b}` grid `(1, 84/881)`, exact `392/881` class-`0` inflation deficit at `x_{2c}`, and rejected trap; Paper 50's `148/15 u` ray ceiling and Paper 15's `9068/881 u` global ceiling remain unbroken.
-- **Theorems 8.1–8.4 (odd-`t` closure, `𝒩₂₀`, `𝔽₈³²` non-extendability, and Family A `m = 16`).** Closes `(8t, 5t, 3t, 0)/(2t, 6t, 0)` on full `M₃(𝔽₃)` for all odd `t >= 1` (`2 ceil(3t/2) = 3t+1 > 3t`), strictly separating the `Sym₃(𝔽₃)` (`21/227`, `11/31`) and `M₃(𝔽₃)` (`25/227`, `15/31`, `16` open / `58` cands / `7` single survivors) `227`-sliver censuses. Exhausts `110 + 110` matrices to isolate the unique `20`-matrix pure-`{1, 3}` extension `𝒩₂₀ = 𝒩₁₆ ∪ {Q₁, Q₂, L₁, L₂}`. Proves zero-ansatz `585/585` non-extendability of Paper 48's explicit `120/120`-pair `𝔽₈³²` witness (`K̄ = Ā` identically in `W_must^⊥ / W_must ≅ 𝔽₈⁸`, scoped strictly to that witness). Proves exact zero-slack `13/14`-subspace common hyperplane (`6/7` `H_P`, `7/7` `G_L`, dual `w_* ∈ V_{I₃}^*`) and all-char-`2` symplectic orthogonality `ω(x_*, y_*) = 0` at Family A `m = 16`.
+- **Lemma 7.1, Theorem 7.2, and Proposition 7.3 (modular localization, `4δ` `Y₄`, and `x_{2c}`).** Proves depth-`d` Multi-Step Pure-Modular Target-Localization (`500+500` `𝔽₂¹²` trials, `8/8` benchmark soundness audit). Constructs the zero-defect `4δ` four-matrix hybrid `F₇⁻` design on `Y₄ ⊂ M₃(𝔽₃)` yielding pure-modular `LHS_{4,safe} = 23 => δ >= 3 => σ_P <= 10u` (strictly separating distributive-only `LHS_{4,dist} = 24 => 13/4`). Reports the `24/24/24` inner-line rank-`2` census, `M_{12n}/M_{12b}`, `6`-bit `R_{4b}` grid `(1, 84/881)`, exact `392/881` deficit and class-`0` indicator audit at `x_{2c}`, and rejected trap; Paper 50's `148/15 u` ray ceiling and Paper 15's `9068/881 u` global ceiling remain unbroken.
+- **Theorems 8.1–8.4 (odd-`t` closure, `𝒩₂₀`, `𝔽₈³²` non-extendability, and Family A `m = 16`).** Closes `(8t, 5t, 3t, 0)/(2t, 6t, 0)` on full `M₃(𝔽₃)` for all odd `t >= 1` (`2 ceil(3t/2) = 3t+1 > 3t`), strictly separating the `Sym₃(𝔽₃)` (`21/227`, `11/31`) and `M₃(𝔽₃)` (`25/227`, `15/31`, `16` open / `58` cands / `7` single survivors) `227`-sliver censuses. Exhausts `110 + 110` matrices to isolate the unique `20`-matrix pure-`{1, 3}` extension `𝒩₂₀ = 𝒩₁₆ ∪ {Q₁, Q₂, L₁, L₂}`. Proves zero-ansatz `585/585` non-extendability of Paper 48's explicit `120/120`-pair `𝔽₈³²` witness (`K̄ = Ā` identically in `W_must^⊥ / W_must ≅ 𝔽₈⁸`, scoped strictly to that witness). Proves exact zero-slack `13/14`-subspace common hyperplane (`6/7` `H_P`, `7/7` `G_L`, dual `w_* ∈ V_{I₃}^*`) and all-char-`2` symplectic orthogonality `ω(x_*, y_*) = 0` (repaired to the direct Case-`1` `α_L = β_{PL} α_P` proof for arbitrary `W'`, replacing an `r₂ = 32` vs. `a₁ = 31` typo) at Family A `m = 16`.
 
 ## Map of the verification script
 
 | tag | checks | verified claims |
 |---|---:|---|
-| `[V0]` | 72,524 | AST, token, character, decorator, dup.-def, and terminology audit (`72,688` nodes, `101` defs) |
+| `[V0]` | 72,621 | AST, token, character, decorator, dup.-def, and terminology audit (`72,798` nodes, `101` defs) |
 | `[I.1]` | 418 | Thms. 2.1, 2.2, 2.6 (`|E|+τ`, vertex deletion, `3/4 <= inf <= 4/5`) |
 | `[I.2]` | 570 | Cor. 2.3, Thm. 2.4 (`K_n` log excess, depth-`2` `MAJ₃` `Q_{3,1}`, explicit circuits) |
 | `[I.3]` | 26,805 | Thm. 2.5 (rigidity, `29`-graph census, `C₅, K₄`, unres. `Q_paw = 6`) |
@@ -63,9 +63,9 @@ No unconditional superlinear full-`B₂` Boolean circuit lower bound strictly ab
 | `[II.2]` | 10,941 | Thms. 5.1, 5.2 (`27/40` `349 -> 292`, `p_X` `72 -> 68`, `p_Y` `13 -> 12`, caps) |
 | `[II.3]` | 17,677 | Thms. 6.1, 6.2 (Laurent `21/34`, `P_Q` `12 <= 16`, `P_{F₂}` `8 == 8`) |
 | `[III.1]` | 2,335 | Lem. 7.1, Thm. 7.2, Prop. 7.3 (`Y₄`, `24/24/24`, `R_{4b}`, `x_{2c}` gap `392/881`) |
-| `[III.2]` | 3,761 | Thms. 8.1–8.4 (odd-`t`, `227`-sliver, `𝒩₂₀`, `585/585`, Fam. A `m = 16`) |
+| `[III.2]` | 4,104 | Thms. 8.1–8.4 (odd-`t`, `227`-sliver, `𝒩₂₀`, `585/585`, Fam. A `m = 16`) |
 
-Total: **324,225 checks, 0 failures** (`14.77s` wall time under `python3 -B -W error verify.py`).
+Total: **324,665 checks, 0 failures** (`15.64s` wall time under `python3 -B -W error verify.py`).
 
 ## Provenance
 
