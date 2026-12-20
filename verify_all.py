@@ -28,6 +28,7 @@ PAPERS = [
     "20-characteristic-barriers-two-level-flags-and-multiplicative-complexity-of-shifts",
     "21-exact-regrading-lps-fano-laws-and-nonconvolution-indirect-addressing",
     "22-kernel-star-fano-designs-and-distributed-control-network-bounds",
+    "23-kernel-star-ceilings-and-all-depth-affine-bounds-on-ternary-projections",
 ]
 
 
