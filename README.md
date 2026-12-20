@@ -6,6 +6,24 @@ Self-contained LaTeX preprints, compiled PDFs, and exact zero-float Python verif
 
 Every paper in this repository is self-contained (relying only on cited classical literature and zero external 2026 preprints) and ships with a standalone pure-Python verifier tested under `python3 -B -W error` using exact rational/integer arithmetic only (zero floating-point operations, zero warnings).
 
+## Navigating the Collection
+
+The catalog currently contains **25 manuscripts organized into 7 result families**, verified by **`> 10.62 million` exact zero-float checks**:
+
+- Start with the **[Research Catalog (`overview.pdf`)](overview.pdf)** ([`overview.tex`](overview.tex)) for a concise, discipline-grouped overview of all 7 result families and why each changes its field.
+- Use the **[Manuscript Map (`CONTENTS.md`)](CONTENTS.md)** to browse families, plain-English impact summaries, and per-paper abstracts.
+- Read **[Release History & Impact (`history.md`)](history.md)** for chronological release notes, explanations of how each breakthrough is useful and what barriers or conjectures it overturns, and our adversarial verification protocol.
+- Each numbered directory (`01-...` through `25-...`) contains `paper.pdf`, `paper.tex`, a standalone zero-float `verify.py`, and build/citation notes in `README.md`.
+
+### Highlights of What These Results Change
+
+- **Exact `#SAT` & `CircuitSAT` ([Family 01](CONTENTS.md#family-01)):** Decouples exponential `#SAT` runtime from circuit depth and `XOR` fan-out ($2^{\min(n,bM)}$ with $1/b > 1.406678$ counting *only* `AND` gates) and pushes unrestricted full-$B_2$ `CircuitSAT` past $3n$ to $3.15713\,n$ (and 3-CNF fixed-wire compilation to $< 1.1971^k$).
+- **Formulas, Thresholds & Commutativity ([Family 02](CONTENTS.md#family-02)):** Proves superquadratic average-case bounds for all-depth real-threshold formulas, closes $\mathrm{DM}\circ\oplus$ formulas for $\mathrm{IP}_m$ to exact $\Theta(N^2)$ via smooth signed-Fourier potentials, and shows non-abelian Heisenberg circuits compute equality in $O(N)$ wires where all abelian depth-4 circuits require superlinear wires.
+- **Cryptographic Shift Complexity vs. Indirect Addressing ([Family 03](CONTENTS.md#family-03)):** Proves cyclic shift verification needs only $D \cdot 2^{O(\log^* D)}$ `AND` gates (almost linear for `FHE`/`MPC`/`ZK`), whereas general indirect addressing hits an intrinsic quadratic operator-span and $\Theta(N\log N)$ switching barrier.
+- **Group-Ring Lück Approximation Refutation ([Family 04](CONTENTS.md#family-04)):** Constructs a single binary matrix over $\mathbb{F}_2[\Gamma]$ with distinct normalized $\mathbb{F}_2$-rank limits (gap $\ge 2^{-36}$) along two nested descending residual normal chains, **disproving Conjecture 2(2)–(3) of Jaikin-Zapirain and Souza**.
+- **Exponential Projective Fittings & Irrational Sylvester Ranks ([Family 05](CONTENTS.md#family-05)):** Breaks $10/3$ on $\mathrm{PG}(2,3)$ for all char-2 Sylvester ranks ($\ge 25277/7583$), amplifies char-2 non-Fano mismatches exponentially to $(1309/1000)^D$, and exhibits faithful irrational extreme Sylvester ranks $\sigma(c) = (\sqrt{2}-1)/2 \notin \mathbb{Q}$.
+- **Characteristic-2 Subobject Geometry & Nonlinear Coding ([Families 06](CONTENTS.md#family-06) & [07](CONTENTS.md#family-07)):** Proves all-architecture affine lower bounds ($\ge 3762+2442\sqrt{2} \gg \mathrm{pr}(D')$) alongside nonlinear parity-cancelling networks (`478 < 480`, `2086 < 2940`), proves Jordan–Wigner $\mathrm{CAT}(0)$ collapse of char $0$ and odd $\mathbb{F}_p$ (explaining why char $2$ is uniquely special), and establishes the `{0} \cup [1/2, 1]` entropy-comparison dichotomy bridging finite geometric thresholds to superlinear full-$B_2$ circuit lower bounds.
+
 ## Papers
 
 | # | Directory | Main Results | PDF | Source | Verifier |
