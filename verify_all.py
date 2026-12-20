@@ -34,6 +34,7 @@ PAPERS = [
     "26-symplectic-spin-realizations-three-neighbor-obstructions-and-masked-routing-circuits",
     "27-six-site-cat0-subspace-cones-root-entropy-plucker-laws-and-octagon-chord-obstructions",
     "28-unit-supply-polynomial-chain-obstructions-octahedral-matching-rates-and-ternary-cayley-cat0-cones",
+    "29-ordinary-cube-gaussian-width-decay-beyond-hilbert-tree-cosets-and-shared-wire-circuit-fibers",
 ]
 
 
